@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-02T14:35:44+00:00",
+  "generated_at": "2026-11-30T18:09:15+00:00",
   "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
   "caption": "Le marché des logements anciens au niveau national : volumes de transactions (IGEDD), puis prix Notaires-INSEE et lecture de l'accessibilité.",
   "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée à mensualité constante : elle baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage type achète moins de surface qu'en 2015.",
   "kpi": {
     "label": "Ventes de logements anciens, sur 12 mois",
-    "value": "951 000",
-    "delta": "+2,7 % sur un an",
+    "value": "956 000",
+    "delta": "+3,2 % sur un an",
     "subs": [
-      "au plateau depuis novembre 2025 (10 mois)",
-      "16 % au-dessus de la normale 2010-19 · plus haut que 72 % des mois depuis 2001",
-      "Dernier mois (septembre 2026) : 60 500"
+      "au plateau depuis décembre 2025 (9 mois)",
+      "17 % au-dessus de la normale 2010-19 · plus haut que 73 % des mois depuis 2001",
+      "Dernier mois (septembre 2026) : 63 500"
     ]
   },
   "main_series": {
@@ -2772,16 +2772,16 @@
         "date": "2026-06-01",
         "series": "Transactions Ancien",
         "key": "tx",
-        "raw": 94500.0,
-        "roll12": 958000.0,
-        "roll6": 485000.0,
-        "roll3": 244500.0
+        "raw": 95500.0,
+        "roll12": 959000.0,
+        "roll6": 486000.0,
+        "roll3": 245500.0
       },
       {
         "date": "2026-07-01",
         "series": "Transactions Ancien",
         "key": "tx",
-        "raw": 82500.0,
+        "raw": 81500.0,
         "roll12": 959000.0,
         "roll6": 498000.0,
         "roll3": 246500.0
@@ -2790,19 +2790,19 @@
         "date": "2026-08-01",
         "series": "Transactions Ancien",
         "key": "tx",
-        "raw": 60500.0,
-        "roll12": 954000.0,
-        "roll6": 457000.0,
-        "roll3": 237500.0
+        "raw": 62500.0,
+        "roll12": 956000.0,
+        "roll6": 459000.0,
+        "roll3": 239500.0
       },
       {
         "date": "2026-09-01",
         "series": "Transactions Ancien",
         "key": "tx",
-        "raw": 60500.0,
-        "roll12": 951000.0,
-        "roll6": 448000.0,
-        "roll3": 203500.0
+        "raw": 63500.0,
+        "roll12": 956000.0,
+        "roll6": 453000.0,
+        "roll3": 207500.0
       }
     ],
     "last_month": "septembre 2026",
@@ -4032,19 +4032,19 @@
       },
       {
         "date": "2026-06-01",
-        "tx": 94500.0
+        "tx": 95500.0
       },
       {
         "date": "2026-07-01",
-        "tx": 82500.0
+        "tx": 81500.0
       },
       {
         "date": "2026-08-01",
-        "tx": 60500.0
+        "tx": 62500.0
       },
       {
         "date": "2026-09-01",
-        "tx": 60500.0
+        "tx": 63500.0
       }
     ],
     "last_month_num": 9
@@ -4055,23 +4055,23 @@
       {
         "label": "Ensemble",
         "color": "#E64A19",
-        "value": "125,7",
-        "yoy": "-0,9 %"
+        "value": "125,4",
+        "yoy": "-1,1 %"
       },
       {
         "label": "Appartements",
         "color": "#1F78B4",
-        "value": "125,5",
-        "yoy": "-0,1 %"
+        "value": "125,0",
+        "yoy": "-1,0 %"
       },
       {
         "label": "Maisons",
         "color": "#388E3C",
-        "value": "125,9",
-        "yoy": "-1,3 %"
+        "value": "125,8",
+        "yoy": "-1,2 %"
       }
     ],
-    "last_date": "2026-04",
+    "last_date": "2026-07",
     "price_levels": [
       {
         "date": "2001-01-01",
@@ -4686,6 +4686,12 @@
         "value": 125.7
       },
       {
+        "date": "2026-07-01",
+        "series": "Ensemble",
+        "key": "ensemble",
+        "value": 125.4
+      },
+      {
         "date": "2001-01-01",
         "series": "Appartements",
         "key": "appartements",
@@ -5298,6 +5304,12 @@
         "value": 125.5
       },
       {
+        "date": "2026-07-01",
+        "series": "Appartements",
+        "key": "appartements",
+        "value": 125.0
+      },
+      {
         "date": "2001-01-01",
         "series": "Maisons",
         "key": "maisons",
@@ -5908,6 +5920,12 @@
         "series": "Maisons",
         "key": "maisons",
         "value": 125.9
+      },
+      {
+        "date": "2026-07-01",
+        "series": "Maisons",
+        "key": "maisons",
+        "value": 125.8
       }
     ],
     "price_yoy": [
@@ -6500,6 +6518,12 @@
         "value": -0.868
       },
       {
+        "date": "2026-07-01",
+        "series": "Ensemble",
+        "key": "ensemble",
+        "value": -1.104
+      },
+      {
         "date": "2002-01-01",
         "series": "Appartements",
         "key": "appartements",
@@ -7088,6 +7112,12 @@
         "value": -0.08
       },
       {
+        "date": "2026-07-01",
+        "series": "Appartements",
+        "key": "appartements",
+        "value": -0.951
+      },
+      {
         "date": "2002-01-01",
         "series": "Maisons",
         "key": "maisons",
@@ -7674,6 +7704,12 @@
         "series": "Maisons",
         "key": "maisons",
         "value": -1.332
+      },
+      {
+        "date": "2026-07-01",
+        "series": "Maisons",
+        "key": "maisons",
+        "value": -1.178
       }
     ],
     "capacity": {
@@ -8241,6 +8277,12 @@
           "capidx": 91.4337793,
           "prix": 125.7,
           "access": 72.7396812
+        },
+        {
+          "date": "2026-07-01",
+          "capidx": 90.7391865,
+          "prix": 125.4,
+          "access": 72.3597978
         }
       ],
       "20": [
@@ -8807,6 +8849,12 @@
           "capidx": 92.916758,
           "prix": 125.7,
           "access": 73.9194575
+        },
+        {
+          "date": "2026-07-01",
+          "capidx": 92.3346435,
+          "prix": 125.4,
+          "access": 73.6320921
         }
       ]
     },
@@ -10036,6 +10084,12 @@
           "series": "Ancien",
           "key": "ancien",
           "value": 125.7
+        },
+        {
+          "date": "2026-07-01",
+          "series": "Ancien",
+          "key": "ancien",
+          "value": 125.4
         }
       ],
       "yoy": [
@@ -11214,6 +11268,12 @@
           "series": "Ancien",
           "key": "ancien",
           "value": -0.868
+        },
+        {
+          "date": "2026-07-01",
+          "series": "Ancien",
+          "key": "ancien",
+          "value": -1.104
         }
       ],
       "series_meta": [

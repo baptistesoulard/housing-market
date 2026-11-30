@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-23T17:13:28+00:00",
+  "generated_at": "2026-11-30T18:09:14+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
     {
       "key": "neuf",
       "label": "Neuf",
-      "status": "up",
-      "dot": "🟢",
-      "word": "en reprise"
+      "status": "flat",
+      "dot": "🟠",
+      "word": "chantiers en hausse"
     },
     {
       "key": "ancien",
       "label": "Ancien",
       "status": "flat",
       "dot": "🟠",
-      "word": "au plateau depuis 10 mois"
+      "word": "au plateau depuis 9 mois"
     },
     {
       "key": "fin",
@@ -26,18 +26,18 @@
     }
   ],
   "takeaways": [
-    "🟠 **Aujourd'hui** — **Ancien** : 951 k ventes sur 12 mois, 16 % au-dessus de la normale 2010-19, mais au plateau depuis novembre 2025. **Neuf** : 318 k chantiers, 17 % sous la normale 2010-19, sur un stock de 124 027 invendus qui met 22 mois à s'écouler contre 15 habituellement.",
-    "🟢 **Le carnet** — les deux étages accélèrent — permis +2,5 % et chantiers +13,2 % sur 3 mois (+24,8 % sur 12 mois). Et seulement 84 % des permis deviennent des chantiers, contre 85 % dans les années 2010. La maison individuelle pure reste le segment porteur (+4,4 % sur 3 mois, +25,7 % sur 12 mois).",
+    "🟠 **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
+    "🟠 **Le carnet** — permis +2,0 % et chantiers +11,8 % sur 3 mois ; tendance 12 mois +24,6 %. Et seulement 85 % des permis deviennent des chantiers, contre 85 % dans les années 2010. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
     "🔴 **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
-    "🎯 **Ce que ça implique** — signal favorable à 12-18 mois côté neuf : les permis repartent ; ventes anciennes projetées en recul d'environ 7 % d'ici mai 2027."
+    "🎯 **Ce que ça implique** — signal neuf neutre à 12-18 mois : les permis ne bougent pas ; ventes anciennes projetées en recul d'environ 8 % d'ici mai 2027."
   ],
   "freshness": [
-    "permis et mises en chantier : septembre 2026",
+    "permis et mises en chantier : octobre 2026",
     "ventes de logements anciens : septembre 2026",
-    "commercialisation du neuf : 2e trimestre 2026"
+    "commercialisation du neuf : 3e trimestre 2026"
   ],
-  "resume": "Aujourd'hui, les ventes de logements anciens plafonnent depuis 10 mois, les permis de construire et les mises en chantier repartent et le crédit renchérit (3,19 %, +0,2 pt sur un an).",
-  "dernier_mois": "septembre 2026",
+  "resume": "Aujourd'hui, les ventes de logements anciens plafonnent depuis 9 mois, les mises en chantier progressent et le crédit renchérit (3,19 %, +0,2 pt sur un an).",
+  "dernier_mois": "octobre 2026",
   "how_to_read": "🟢 vent favorable · 🟠 stable ou signaux partagés · 🔴 vent contraire. Pour les taux et l'accessibilité, 🟢 signifie des conditions qui s'améliorent (taux en baisse), pas une valeur qui monte.\n\nLes blocs vont du présent vers l'avenir : ce qui se construit et se vend aujourd'hui, puis ce qui est déjà autorisé, puis les conditions de crédit, qui pilotent la prévision, et enfin la prévision elle-même.\n\nChaque carte porte deux lignes. La première dit si le rythme tourne : sur les 3 derniers mois comparés aux 3 précédents pour les permis et les mises en chantier, publiés corrigés des variations saisonnières ; sur douze mois pour les ventes anciennes, trop heurtées d'un mois sur l'autre, avec la date depuis laquelle leur niveau ne bouge plus. La seconde situe le NIVEAU : l'écart à la moyenne 2010-2019, une décennie de marché ordinaire, sans la bulle de crédit de 2004-2007 ni l'après-2020. Une pente ne dit rien de l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.\n\nLe pilier « Neuf » ne fait pas la moyenne des permis et des chantiers : quand les deux divergent, la pastille le dit.\n\nLe bloc « Où va le marché » publie la prévision du site à six mois, avec sa fourchette et la part de fois où le sens annoncé s'est avéré juste ; ses erreurs passées sont sur « Le modèle face au réel ». Chiffres nationaux.",
   "blocks": [
     {
@@ -46,23 +46,23 @@
         {
           "emoji": "🟢",
           "title": "Mises en chantier, sur 12 mois",
-          "value": "318 k",
-          "sub": "+13,2 % sur 3 mois vs les 3 précédents · tendance 12 mois : +24,8 % · total exact : 318 419",
-          "level": "17 % sous la normale 2010-19 · plus bas que 88 % des mois depuis 2002"
+          "value": "320 k",
+          "sub": "+11,8 % sur 3 mois vs les 3 précédents · tendance 12 mois : +24,6 % · total exact : 319 569",
+          "level": "16 % sous la normale 2010-19 · plus bas que 88 % des mois depuis 2002"
         },
         {
           "emoji": "🟠",
           "title": "Ventes de logements anciens, sur 12 mois",
-          "value": "951 k",
-          "sub": "+2,7 % sur 12 mois vs les 12 précédents · au plateau depuis novembre 2025 · total exact : 951 000",
-          "level": "16 % au-dessus de la normale 2010-19 · plus haut que 72 % des mois depuis 2001"
+          "value": "956 k",
+          "sub": "+3,2 % sur 12 mois vs les 12 précédents · au plateau depuis décembre 2025 · total exact : 956 000",
+          "level": "17 % au-dessus de la normale 2010-19 · plus haut que 73 % des mois depuis 2001"
         },
         {
           "emoji": "🔴",
           "title": "Stock de logements neufs à vendre",
-          "value": "124 027",
-          "sub": "22 mois pour l'écouler au rythme actuel · +1,6 % vs le trimestre précédent",
-          "level": "15 mois en moyenne depuis 2017 — il faut aujourd'hui 53 % de temps de plus pour écouler le stock"
+          "value": "126 178",
+          "sub": "23 mois pour l'écouler au rythme actuel · +2,1 % vs le trimestre précédent",
+          "level": "15 mois en moyenne depuis 2017 — il faut aujourd'hui 57 % de temps de plus pour écouler le stock"
         }
       ],
       "links": [
@@ -82,24 +82,24 @@
       "title": "Le carnet — ce qui est déjà autorisé, pour les 12 à 18 prochains mois",
       "cards": [
         {
-          "emoji": "🟢",
+          "emoji": "🟠",
           "title": "Permis de construire, sur 12 mois",
-          "value": "378 k",
-          "sub": "+2,5 % sur 3 mois vs les 3 précédents · tendance 12 mois : +1,9 % · total exact : 377 834",
-          "level": "16 % sous la normale 2010-19 · plus bas que 88 % des mois depuis 2002"
+          "value": "374 k",
+          "sub": "+2,0 % sur 3 mois vs les 3 précédents · tendance 12 mois : +0,3 % · total exact : 373 979",
+          "level": "17 % sous la normale 2010-19 · plus bas que 91 % des mois depuis 2002"
         },
         {
           "emoji": "🟠",
           "title": "Taux de transformation permis → chantiers",
-          "value": "84,3 %",
+          "value": "85,5 %",
           "sub": "part des logements autorisés effectivement ouverts en chantier · contre 85,0 % en moyenne sur 2010-19",
-          "level": "au taux des années 2010, les permis des 12 derniers mois auraient donné 321 k chantiers au lieu de 318 k — environ 3 000 manquent à l'appel"
+          "level": "au taux des années 2010, les permis des 12 derniers mois auraient donné 318 k chantiers au lieu de 320 k — environ 2 000 de plus"
         },
         {
           "emoji": "🔴",
           "title": "Logements neufs réservés par des particuliers, au trimestre",
-          "value": "16 112",
-          "sub": "-4,8 % vs le trimestre précédent · tendance 4 trimestres : -4,3 %",
+          "value": "15 823",
+          "sub": "-3,5 % vs le trimestre précédent · tendance 4 trimestres : -3,5 %",
           "level": "la demande qui décide des mises en vente, donc des chantiers suivants"
         }
       ],
@@ -129,8 +129,8 @@
         {
           "emoji": "🟠",
           "title": "Indice d'accessibilité",
-          "value": "73",
-          "sub": "logement ≈ 27 % moins accessible qu'en 2015 · sur un an : 0,0 pt"
+          "value": "72",
+          "sub": "logement ≈ 28 % moins accessible qu'en 2015 · sur un an : -0,5 pt"
         }
       ],
       "links": [
@@ -147,13 +147,13 @@
       ]
     },
     {
-      "title": "Où va le marché — ventes anciennes en recul d'environ 7 % d'ici mai 2027",
+      "title": "Où va le marché — ventes anciennes en recul d'environ 8 % d'ici mai 2027",
       "cards": [
         {
           "emoji": "🔴",
           "title": "Ventes anciennes sur 12 mois, prévues pour mai 2027",
           "value": "884 k",
-          "sub": "-7,1 % vs les 12 derniers mois · fourchette 801 k – 961 k · sens juste 74 % du temps à cet horizon (sur 205 prévisions passées)",
+          "sub": "-7,5 % vs les 12 derniers mois · fourchette 801 k – 961 k · sens juste 75 % du temps à cet horizon (sur 205 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {
@@ -213,69 +213,69 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 376.81,
-        "index_100": 98.62
+        "index_100": 98.61
       },
       {
         "date": "2003-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 377.58,
-        "index_100": 98.82
+        "level_k": 377.57,
+        "index_100": 98.81
       },
       {
         "date": "2003-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 380.32,
-        "index_100": 99.54
+        "level_k": 380.31,
+        "index_100": 99.53
       },
       {
         "date": "2003-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 382.01,
-        "index_100": 99.98
+        "level_k": 382.0,
+        "index_100": 99.97
       },
       {
         "date": "2003-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 381.84,
-        "index_100": 99.93
+        "level_k": 381.82,
+        "index_100": 99.92
       },
       {
         "date": "2003-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 385.67,
+        "level_k": 385.66,
         "index_100": 100.93
       },
       {
         "date": "2003-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.01,
+        "level_k": 388.02,
         "index_100": 101.55
       },
       {
         "date": "2003-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 392.95,
-        "index_100": 102.84
+        "level_k": 392.94,
+        "index_100": 102.83
       },
       {
         "date": "2003-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 398.36,
-        "index_100": 104.26
+        "level_k": 398.37,
+        "index_100": 104.25
       },
       {
         "date": "2003-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 402.14,
+        "level_k": 402.13,
         "index_100": 105.24
       },
       {
@@ -283,266 +283,266 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 404.59,
-        "index_100": 105.89
+        "index_100": 105.88
       },
       {
         "date": "2003-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 408.33,
+        "level_k": 408.38,
         "index_100": 106.87
       },
       {
         "date": "2003-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 413.78,
-        "index_100": 108.29
+        "level_k": 413.84,
+        "index_100": 108.3
       },
       {
         "date": "2004-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 420.69,
-        "index_100": 110.1
+        "level_k": 420.74,
+        "index_100": 110.11
       },
       {
         "date": "2004-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 427.64,
-        "index_100": 111.92
+        "level_k": 427.69,
+        "index_100": 111.93
       },
       {
         "date": "2004-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 433.22,
-        "index_100": 113.38
+        "level_k": 433.29,
+        "index_100": 113.39
       },
       {
         "date": "2004-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 439.84,
-        "index_100": 115.11
+        "level_k": 439.93,
+        "index_100": 115.13
       },
       {
         "date": "2004-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 446.04,
-        "index_100": 116.73
+        "level_k": 446.17,
+        "index_100": 116.76
       },
       {
         "date": "2004-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 455.52,
-        "index_100": 119.22
+        "level_k": 455.62,
+        "index_100": 119.24
       },
       {
         "date": "2004-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 460.02,
-        "index_100": 120.39
+        "level_k": 460.12,
+        "index_100": 120.41
       },
       {
         "date": "2004-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 467.17,
-        "index_100": 122.26
+        "level_k": 467.26,
+        "index_100": 122.28
       },
       {
         "date": "2004-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 473.61,
-        "index_100": 123.95
+        "level_k": 473.7,
+        "index_100": 123.97
       },
       {
         "date": "2004-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 481.81,
-        "index_100": 126.09
+        "level_k": 481.88,
+        "index_100": 126.11
       },
       {
         "date": "2004-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 488.67,
-        "index_100": 127.89
+        "level_k": 488.72,
+        "index_100": 127.9
       },
       {
         "date": "2004-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 495.77,
-        "index_100": 129.75
+        "level_k": 495.82,
+        "index_100": 129.76
       },
       {
         "date": "2005-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 502.95,
-        "index_100": 131.63
+        "level_k": 503.04,
+        "index_100": 131.65
       },
       {
         "date": "2005-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 505.11,
-        "index_100": 132.19
+        "level_k": 505.19,
+        "index_100": 132.21
       },
       {
         "date": "2005-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 509.96,
-        "index_100": 133.46
+        "level_k": 510.01,
+        "index_100": 133.47
       },
       {
         "date": "2005-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 514.81,
-        "index_100": 134.73
+        "level_k": 514.9,
+        "index_100": 134.75
       },
       {
         "date": "2005-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 515.98,
+        "level_k": 516.02,
         "index_100": 135.04
       },
       {
         "date": "2005-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 523.08,
+        "level_k": 523.13,
         "index_100": 136.9
       },
       {
         "date": "2005-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 528.09,
-        "index_100": 138.21
+        "level_k": 528.17,
+        "index_100": 138.22
       },
       {
         "date": "2005-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 531.38,
-        "index_100": 139.07
+        "level_k": 531.46,
+        "index_100": 139.08
       },
       {
         "date": "2005-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 535.51,
-        "index_100": 140.15
+        "level_k": 535.6,
+        "index_100": 140.17
       },
       {
         "date": "2005-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 537.06,
-        "index_100": 140.55
+        "level_k": 537.16,
+        "index_100": 140.57
       },
       {
         "date": "2005-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 541.27,
-        "index_100": 141.66
+        "level_k": 541.38,
+        "index_100": 141.68
       },
       {
         "date": "2005-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 550.69,
-        "index_100": 144.12
+        "level_k": 550.75,
+        "index_100": 144.13
       },
       {
         "date": "2006-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 554.5,
+        "level_k": 554.54,
         "index_100": 145.12
       },
       {
         "date": "2006-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 562.46,
-        "index_100": 147.2
+        "level_k": 562.5,
+        "index_100": 147.21
       },
       {
         "date": "2006-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 570.4,
-        "index_100": 149.28
+        "level_k": 570.47,
+        "index_100": 149.29
       },
       {
         "date": "2006-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 577.31,
+        "level_k": 577.34,
         "index_100": 151.09
       },
       {
         "date": "2006-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 585.02,
+        "level_k": 585.04,
         "index_100": 153.11
       },
       {
         "date": "2006-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 588.27,
-        "index_100": 153.96
+        "level_k": 588.28,
+        "index_100": 153.95
       },
       {
         "date": "2006-07-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 592.5,
-        "index_100": 155.07
+        "index_100": 155.06
       },
       {
         "date": "2006-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 595.9,
-        "index_100": 155.96
+        "level_k": 595.89,
+        "index_100": 155.95
       },
       {
         "date": "2006-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 595.05,
-        "index_100": 155.73
+        "level_k": 595.03,
+        "index_100": 155.72
       },
       {
         "date": "2006-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 600.34,
-        "index_100": 157.12
+        "level_k": 600.32,
+        "index_100": 157.1
       },
       {
         "date": "2006-11-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 604.73,
-        "index_100": 158.27
+        "index_100": 158.26
       },
       {
         "date": "2006-12-01",
@@ -556,300 +556,300 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 600.74,
-        "index_100": 157.22
+        "index_100": 157.21
       },
       {
         "date": "2007-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 601.17,
-        "index_100": 157.33
+        "level_k": 601.16,
+        "index_100": 157.32
       },
       {
         "date": "2007-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 603.35,
-        "index_100": 157.91
+        "level_k": 603.32,
+        "index_100": 157.89
       },
       {
         "date": "2007-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 599.28,
+        "level_k": 599.3,
         "index_100": 156.84
       },
       {
         "date": "2007-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 598.93,
+        "level_k": 598.98,
         "index_100": 156.75
       },
       {
         "date": "2007-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 595.11,
-        "index_100": 155.75
+        "level_k": 595.17,
+        "index_100": 155.76
       },
       {
         "date": "2007-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 592.9,
-        "index_100": 155.17
+        "level_k": 592.98,
+        "index_100": 155.18
       },
       {
         "date": "2007-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 592.15,
-        "index_100": 154.97
+        "level_k": 592.22,
+        "index_100": 154.98
       },
       {
         "date": "2007-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 591.15,
-        "index_100": 154.71
+        "level_k": 591.22,
+        "index_100": 154.72
       },
       {
         "date": "2007-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 587.34,
-        "index_100": 153.71
+        "level_k": 587.41,
+        "index_100": 153.73
       },
       {
         "date": "2007-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 575.66,
-        "index_100": 150.66
+        "level_k": 575.73,
+        "index_100": 150.67
       },
       {
         "date": "2007-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 570.33,
-        "index_100": 149.26
+        "level_k": 570.44,
+        "index_100": 149.28
       },
       {
         "date": "2008-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 569.31,
-        "index_100": 148.99
+        "level_k": 569.41,
+        "index_100": 149.02
       },
       {
         "date": "2008-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 566.12,
-        "index_100": 148.16
+        "level_k": 566.23,
+        "index_100": 148.18
       },
       {
         "date": "2008-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 559.96,
-        "index_100": 146.55
+        "level_k": 560.09,
+        "index_100": 146.58
       },
       {
         "date": "2008-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 554.6,
-        "index_100": 145.15
+        "level_k": 554.71,
+        "index_100": 145.17
       },
       {
         "date": "2008-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 547.75,
-        "index_100": 143.35
+        "level_k": 547.82,
+        "index_100": 143.36
       },
       {
         "date": "2008-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 538.23,
-        "index_100": 140.86
+        "level_k": 538.33,
+        "index_100": 140.88
       },
       {
         "date": "2008-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 527.62,
-        "index_100": 138.08
+        "level_k": 527.67,
+        "index_100": 138.09
       },
       {
         "date": "2008-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 515.35,
-        "index_100": 134.87
+        "level_k": 515.39,
+        "index_100": 134.88
       },
       {
         "date": "2008-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 505.81,
+        "level_k": 505.86,
         "index_100": 132.38
       },
       {
         "date": "2008-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 496.88,
+        "level_k": 496.92,
         "index_100": 130.04
       },
       {
         "date": "2008-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 490.04,
-        "index_100": 128.25
+        "level_k": 490.1,
+        "index_100": 128.26
       },
       {
         "date": "2008-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 475.07,
-        "index_100": 124.33
+        "level_k": 475.12,
+        "index_100": 124.34
       },
       {
         "date": "2009-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 462.57,
-        "index_100": 121.06
+        "level_k": 462.62,
+        "index_100": 121.07
       },
       {
         "date": "2009-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 443.9,
-        "index_100": 116.17
+        "level_k": 443.95,
+        "index_100": 116.18
       },
       {
         "date": "2009-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 426.97,
-        "index_100": 111.74
+        "level_k": 427.04,
+        "index_100": 111.76
       },
       {
         "date": "2009-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 415.08,
-        "index_100": 108.63
+        "level_k": 415.07,
+        "index_100": 108.62
       },
       {
         "date": "2009-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 401.16,
+        "level_k": 401.17,
         "index_100": 104.99
       },
       {
         "date": "2009-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 390.68,
-        "index_100": 102.25
+        "level_k": 390.67,
+        "index_100": 102.24
       },
       {
         "date": "2009-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 385.21,
-        "index_100": 100.81
+        "level_k": 385.24,
+        "index_100": 100.82
       },
       {
         "date": "2009-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 379.74,
-        "index_100": 99.38
+        "level_k": 379.79,
+        "index_100": 99.39
       },
       {
         "date": "2009-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 376.38,
-        "index_100": 98.5
+        "level_k": 376.43,
+        "index_100": 98.51
       },
       {
         "date": "2009-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 372.85,
+        "level_k": 372.88,
         "index_100": 97.58
       },
       {
         "date": "2009-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 373.3,
+        "level_k": 373.33,
         "index_100": 97.7
       },
       {
         "date": "2009-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 376.67,
+        "level_k": 376.68,
         "index_100": 98.58
       },
       {
         "date": "2010-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 378.97,
+        "level_k": 378.98,
         "index_100": 99.18
       },
       {
         "date": "2010-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.07,
+        "level_k": 388.08,
         "index_100": 101.56
       },
       {
         "date": "2010-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 399.6,
+        "level_k": 399.61,
         "index_100": 104.58
       },
       {
         "date": "2010-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 409.49,
+        "level_k": 409.52,
         "index_100": 107.17
       },
       {
         "date": "2010-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 419.77,
-        "index_100": 109.86
+        "level_k": 419.84,
+        "index_100": 109.87
       },
       {
         "date": "2010-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 431.16,
-        "index_100": 112.84
+        "level_k": 431.22,
+        "index_100": 112.85
       },
       {
         "date": "2010-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 442.78,
+        "level_k": 442.8,
         "index_100": 115.88
       },
       {
@@ -857,20 +857,20 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 449.92,
-        "index_100": 117.75
+        "index_100": 117.74
       },
       {
         "date": "2010-09-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 457.58,
-        "index_100": 119.76
+        "index_100": 119.75
       },
       {
         "date": "2010-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 462.03,
+        "level_k": 462.04,
         "index_100": 120.92
       },
       {
@@ -884,84 +884,84 @@
         "date": "2010-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 469.52,
+        "level_k": 469.55,
         "index_100": 122.88
       },
       {
         "date": "2011-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 476.58,
-        "index_100": 124.73
+        "level_k": 476.64,
+        "index_100": 124.74
       },
       {
         "date": "2011-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 477.41,
-        "index_100": 124.94
+        "level_k": 477.48,
+        "index_100": 124.96
       },
       {
         "date": "2011-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 474.87,
-        "index_100": 124.28
+        "level_k": 474.93,
+        "index_100": 124.29
       },
       {
         "date": "2011-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 474.86,
-        "index_100": 124.28
+        "level_k": 474.87,
+        "index_100": 124.27
       },
       {
         "date": "2011-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 480.95,
-        "index_100": 125.87
+        "level_k": 480.93,
+        "index_100": 125.86
       },
       {
         "date": "2011-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 484.3,
-        "index_100": 126.75
+        "level_k": 484.29,
+        "index_100": 126.74
       },
       {
         "date": "2011-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 485.97,
+        "level_k": 485.99,
         "index_100": 127.18
       },
       {
         "date": "2011-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 492.89,
-        "index_100": 128.99
+        "level_k": 492.91,
+        "index_100": 129.0
       },
       {
         "date": "2011-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 499.9,
+        "level_k": 499.92,
         "index_100": 130.83
       },
       {
         "date": "2011-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 502.9,
+        "level_k": 502.93,
         "index_100": 131.62
       },
       {
         "date": "2011-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 509.42,
+        "level_k": 509.45,
         "index_100": 133.32
       },
       {
@@ -969,139 +969,139 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 515.21,
-        "index_100": 134.84
+        "index_100": 134.83
       },
       {
         "date": "2012-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 513.67,
-        "index_100": 134.43
+        "level_k": 513.65,
+        "index_100": 134.42
       },
       {
         "date": "2012-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 515.21,
-        "index_100": 134.84
+        "level_k": 515.2,
+        "index_100": 134.83
       },
       {
         "date": "2012-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 515.71,
-        "index_100": 134.97
+        "level_k": 515.7,
+        "index_100": 134.96
       },
       {
         "date": "2012-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 517.16,
+        "level_k": 517.18,
         "index_100": 135.35
       },
       {
         "date": "2012-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 512.9,
+        "level_k": 512.93,
         "index_100": 134.23
       },
       {
         "date": "2012-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 509.99,
+        "level_k": 510.01,
         "index_100": 133.47
       },
       {
         "date": "2012-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 504.18,
+        "level_k": 504.21,
         "index_100": 131.95
       },
       {
         "date": "2012-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 503.81,
-        "index_100": 131.85
+        "level_k": 503.84,
+        "index_100": 131.86
       },
       {
         "date": "2012-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 495.24,
+        "level_k": 495.27,
         "index_100": 129.61
       },
       {
         "date": "2012-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.34,
+        "level_k": 491.38,
         "index_100": 128.59
       },
       {
         "date": "2012-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 483.85,
+        "level_k": 483.89,
         "index_100": 126.63
       },
       {
         "date": "2012-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 477.23,
-        "index_100": 124.9
+        "level_k": 477.31,
+        "index_100": 124.91
       },
       {
         "date": "2013-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 477.55,
-        "index_100": 124.98
+        "level_k": 477.62,
+        "index_100": 124.99
       },
       {
         "date": "2013-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 485.08,
-        "index_100": 126.95
+        "level_k": 485.15,
+        "index_100": 126.97
       },
       {
         "date": "2013-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 487.19,
-        "index_100": 127.5
+        "level_k": 487.27,
+        "index_100": 127.52
       },
       {
         "date": "2013-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 479.64,
+        "level_k": 479.68,
         "index_100": 125.53
       },
       {
         "date": "2013-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 469.8,
+        "level_k": 469.82,
         "index_100": 122.95
       },
       {
         "date": "2013-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 462.81,
+        "level_k": 462.83,
         "index_100": 121.12
       },
       {
         "date": "2013-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 455.23,
+        "level_k": 455.24,
         "index_100": 119.14
       },
       {
@@ -1115,7 +1115,7 @@
         "date": "2013-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 432.75,
+        "level_k": 432.77,
         "index_100": 113.26
       },
       {
@@ -1129,98 +1129,98 @@
         "date": "2013-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 426.93,
-        "index_100": 111.73
+        "level_k": 426.91,
+        "index_100": 111.72
       },
       {
         "date": "2013-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 420.79,
-        "index_100": 110.12
+        "level_k": 420.75,
+        "index_100": 110.11
       },
       {
         "date": "2014-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 411.73,
-        "index_100": 107.76
+        "level_k": 411.7,
+        "index_100": 107.74
       },
       {
         "date": "2014-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 397.13,
-        "index_100": 103.93
+        "level_k": 397.1,
+        "index_100": 103.92
       },
       {
         "date": "2014-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 393.08,
-        "index_100": 102.87
+        "level_k": 393.06,
+        "index_100": 102.86
       },
       {
         "date": "2014-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 387.52,
-        "index_100": 101.42
+        "level_k": 387.49,
+        "index_100": 101.41
       },
       {
         "date": "2014-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.77,
-        "index_100": 101.75
+        "level_k": 388.74,
+        "index_100": 101.73
       },
       {
         "date": "2014-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 387.53,
-        "index_100": 101.42
+        "level_k": 387.52,
+        "index_100": 101.41
       },
       {
         "date": "2014-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 389.12,
-        "index_100": 101.84
+        "level_k": 389.07,
+        "index_100": 101.82
       },
       {
         "date": "2014-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.71,
-        "index_100": 101.73
+        "level_k": 388.67,
+        "index_100": 101.71
       },
       {
         "date": "2014-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.9,
-        "index_100": 101.78
+        "level_k": 388.85,
+        "index_100": 101.76
       },
       {
         "date": "2014-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 384.87,
-        "index_100": 100.72
+        "level_k": 384.84,
+        "index_100": 100.71
       },
       {
         "date": "2014-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 380.09,
-        "index_100": 99.48
+        "level_k": 380.1,
+        "index_100": 99.47
       },
       {
         "date": "2014-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 379.26,
+        "level_k": 379.27,
         "index_100": 99.26
       },
       {
@@ -1228,14 +1228,14 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 379.26,
-        "index_100": 99.26
+        "index_100": 99.25
       },
       {
         "date": "2015-02-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 376.39,
-        "index_100": 98.51
+        "index_100": 98.5
       },
       {
         "date": "2015-03-01",
@@ -1248,92 +1248,92 @@
         "date": "2015-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 376.54,
+        "level_k": 376.55,
         "index_100": 98.54
       },
       {
         "date": "2015-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 374.89,
+        "level_k": 374.88,
         "index_100": 98.11
       },
       {
         "date": "2015-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 378.01,
-        "index_100": 98.93
+        "level_k": 378.0,
+        "index_100": 98.92
       },
       {
         "date": "2015-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 377.27,
+        "level_k": 377.31,
         "index_100": 98.74
       },
       {
         "date": "2015-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 381.47,
+        "level_k": 381.52,
         "index_100": 99.84
       },
       {
         "date": "2015-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 383.9,
-        "index_100": 100.47
+        "level_k": 383.95,
+        "index_100": 100.48
       },
       {
         "date": "2015-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 387.54,
+        "level_k": 387.56,
         "index_100": 101.42
       },
       {
         "date": "2015-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 396.58,
+        "level_k": 396.61,
         "index_100": 103.79
       },
       {
         "date": "2015-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 401.76,
-        "index_100": 105.15
+        "level_k": 401.77,
+        "index_100": 105.14
       },
       {
         "date": "2016-01-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 404.41,
-        "index_100": 105.84
+        "index_100": 105.83
       },
       {
         "date": "2016-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 411.87,
+        "level_k": 411.88,
         "index_100": 107.79
       },
       {
         "date": "2016-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 413.88,
-        "index_100": 108.32
+        "level_k": 413.87,
+        "index_100": 108.31
       },
       {
         "date": "2016-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 419.31,
-        "index_100": 109.74
+        "level_k": 419.3,
+        "index_100": 109.73
       },
       {
         "date": "2016-05-01",
@@ -1346,64 +1346,64 @@
         "date": "2016-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 429.59,
-        "index_100": 112.43
+        "level_k": 429.58,
+        "index_100": 112.42
       },
       {
         "date": "2016-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 434.82,
-        "index_100": 113.8
+        "level_k": 434.79,
+        "index_100": 113.79
       },
       {
         "date": "2016-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 440.18,
-        "index_100": 115.2
+        "level_k": 440.13,
+        "index_100": 115.18
       },
       {
         "date": "2016-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 448.87,
-        "index_100": 117.47
+        "level_k": 448.83,
+        "index_100": 117.46
       },
       {
         "date": "2016-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 452.99,
-        "index_100": 118.55
+        "level_k": 452.97,
+        "index_100": 118.54
       },
       {
         "date": "2016-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 458.43,
-        "index_100": 119.98
+        "level_k": 458.42,
+        "index_100": 119.97
       },
       {
         "date": "2016-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 463.66,
-        "index_100": 121.35
+        "level_k": 463.65,
+        "index_100": 121.34
       },
       {
         "date": "2017-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 465.41,
-        "index_100": 121.8
+        "level_k": 465.4,
+        "index_100": 121.79
       },
       {
         "date": "2017-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 467.03,
-        "index_100": 122.23
+        "level_k": 467.01,
+        "index_100": 122.22
       },
       {
         "date": "2017-03-01",
@@ -1416,112 +1416,112 @@
         "date": "2017-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 477.36,
-        "index_100": 124.93
+        "level_k": 477.34,
+        "index_100": 124.92
       },
       {
         "date": "2017-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 480.71,
-        "index_100": 125.81
+        "level_k": 480.68,
+        "index_100": 125.79
       },
       {
         "date": "2017-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 485.65,
-        "index_100": 127.1
+        "level_k": 485.61,
+        "index_100": 127.08
       },
       {
         "date": "2017-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.38,
-        "index_100": 128.6
+        "level_k": 491.33,
+        "index_100": 128.58
       },
       {
         "date": "2017-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 493.86,
-        "index_100": 129.25
+        "level_k": 493.83,
+        "index_100": 129.23
       },
       {
         "date": "2017-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 496.1,
-        "index_100": 129.83
+        "level_k": 496.06,
+        "index_100": 129.82
       },
       {
         "date": "2017-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 497.02,
-        "index_100": 130.08
+        "level_k": 496.99,
+        "index_100": 130.06
       },
       {
         "date": "2017-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.83,
-        "index_100": 128.72
+        "level_k": 491.81,
+        "index_100": 128.71
       },
       {
         "date": "2017-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.77,
-        "index_100": 128.7
+        "level_k": 491.75,
+        "index_100": 128.69
       },
       {
         "date": "2018-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 493.21,
-        "index_100": 129.08
+        "level_k": 493.18,
+        "index_100": 129.07
       },
       {
         "date": "2018-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 496.82,
-        "index_100": 130.02
+        "level_k": 496.76,
+        "index_100": 130.0
       },
       {
         "date": "2018-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 492.14,
-        "index_100": 128.8
+        "level_k": 492.07,
+        "index_100": 128.78
       },
       {
         "date": "2018-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.87,
-        "index_100": 128.73
+        "level_k": 491.82,
+        "index_100": 128.71
       },
       {
         "date": "2018-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 491.44,
-        "index_100": 128.62
+        "level_k": 491.41,
+        "index_100": 128.6
       },
       {
         "date": "2018-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 486.09,
-        "index_100": 127.22
+        "level_k": 486.07,
+        "index_100": 127.21
       },
       {
         "date": "2018-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 478.67,
+        "level_k": 478.66,
         "index_100": 125.27
       },
       {
@@ -1529,27 +1529,27 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 475.63,
-        "index_100": 124.48
+        "index_100": 124.47
       },
       {
         "date": "2018-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 472.08,
+        "level_k": 472.09,
         "index_100": 123.55
       },
       {
         "date": "2018-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 471.86,
+        "level_k": 471.87,
         "index_100": 123.49
       },
       {
         "date": "2018-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 470.6,
+        "level_k": 470.62,
         "index_100": 123.16
       },
       {
@@ -1563,7 +1563,7 @@
         "date": "2019-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 464.38,
+        "level_k": 464.39,
         "index_100": 121.53
       },
       {
@@ -1571,175 +1571,175 @@
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 456.15,
-        "index_100": 119.38
+        "index_100": 119.37
       },
       {
         "date": "2019-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 454.21,
+        "level_k": 454.2,
         "index_100": 118.87
       },
       {
         "date": "2019-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 454.66,
-        "index_100": 118.99
+        "level_k": 454.62,
+        "index_100": 118.98
       },
       {
         "date": "2019-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 450.06,
-        "index_100": 117.79
+        "level_k": 450.02,
+        "index_100": 117.77
       },
       {
         "date": "2019-06-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 450.32,
-        "index_100": 117.86
+        "index_100": 117.85
       },
       {
         "date": "2019-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 451.49,
-        "index_100": 118.16
+        "level_k": 451.47,
+        "index_100": 118.15
       },
       {
         "date": "2019-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 447.66,
-        "index_100": 117.16
+        "level_k": 447.73,
+        "index_100": 117.17
       },
       {
         "date": "2019-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 442.21,
-        "index_100": 115.73
+        "level_k": 442.32,
+        "index_100": 115.75
       },
       {
         "date": "2019-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 445.2,
-        "index_100": 116.51
+        "level_k": 445.3,
+        "index_100": 116.54
       },
       {
         "date": "2019-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 446.64,
-        "index_100": 116.89
+        "level_k": 446.72,
+        "index_100": 116.91
       },
       {
         "date": "2019-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 452.5,
-        "index_100": 118.43
+        "level_k": 452.6,
+        "index_100": 118.45
       },
       {
         "date": "2020-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 455.46,
-        "index_100": 119.2
+        "level_k": 455.55,
+        "index_100": 119.22
       },
       {
         "date": "2020-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 461.12,
-        "index_100": 120.68
+        "level_k": 461.18,
+        "index_100": 120.69
       },
       {
         "date": "2020-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 459.36,
-        "index_100": 120.22
+        "level_k": 459.4,
+        "index_100": 120.23
       },
       {
         "date": "2020-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 435.68,
-        "index_100": 114.02
+        "level_k": 435.75,
+        "index_100": 114.04
       },
       {
         "date": "2020-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 420.51,
-        "index_100": 110.05
+        "level_k": 420.58,
+        "index_100": 110.07
       },
       {
         "date": "2020-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 414.91,
+        "level_k": 414.94,
         "index_100": 108.59
       },
       {
         "date": "2020-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 407.7,
-        "index_100": 106.7
+        "level_k": 407.74,
+        "index_100": 106.71
       },
       {
         "date": "2020-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 404.78,
-        "index_100": 105.94
+        "level_k": 404.7,
+        "index_100": 105.91
       },
       {
         "date": "2020-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 404.91,
-        "index_100": 105.97
+        "level_k": 404.82,
+        "index_100": 105.94
       },
       {
         "date": "2020-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 399.81,
-        "index_100": 104.64
+        "level_k": 399.72,
+        "index_100": 104.61
       },
       {
         "date": "2020-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 400.75,
-        "index_100": 104.88
+        "level_k": 400.68,
+        "index_100": 104.86
       },
       {
         "date": "2020-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 396.55,
-        "index_100": 103.78
+        "level_k": 396.5,
+        "index_100": 103.76
       },
       {
         "date": "2021-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 394.26,
-        "index_100": 103.18
+        "level_k": 394.18,
+        "index_100": 103.16
       },
       {
         "date": "2021-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 392.15,
-        "index_100": 102.63
+        "level_k": 392.1,
+        "index_100": 102.61
       },
       {
         "date": "2021-03-01",
@@ -1752,463 +1752,470 @@
         "date": "2021-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 417.4,
-        "index_100": 109.24
+        "level_k": 417.37,
+        "index_100": 109.22
       },
       {
         "date": "2021-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 434.97,
-        "index_100": 113.84
+        "level_k": 434.96,
+        "index_100": 113.83
       },
       {
         "date": "2021-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 442.79,
+        "level_k": 442.78,
         "index_100": 115.88
       },
       {
         "date": "2021-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 453.81,
-        "index_100": 118.77
+        "level_k": 453.75,
+        "index_100": 118.75
       },
       {
         "date": "2021-08-01",
         "series": "Permis de construire",
         "key": "permis",
         "level_k": 458.58,
-        "index_100": 120.02
+        "index_100": 120.01
       },
       {
         "date": "2021-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 465.94,
-        "index_100": 121.94
+        "level_k": 466.01,
+        "index_100": 121.95
       },
       {
         "date": "2021-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 468.75,
-        "index_100": 122.68
+        "level_k": 468.85,
+        "index_100": 122.7
       },
       {
         "date": "2021-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 469.8,
-        "index_100": 122.95
+        "level_k": 469.88,
+        "index_100": 122.97
       },
       {
         "date": "2021-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 471.91,
-        "index_100": 123.51
+        "level_k": 471.98,
+        "index_100": 123.52
       },
       {
         "date": "2022-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 475.49,
-        "index_100": 124.44
+        "level_k": 475.57,
+        "index_100": 124.46
       },
       {
         "date": "2022-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 488.3,
-        "index_100": 127.79
+        "level_k": 488.38,
+        "index_100": 127.81
       },
       {
         "date": "2022-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 500.67,
-        "index_100": 131.03
+        "level_k": 500.6,
+        "index_100": 131.01
       },
       {
         "date": "2022-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 507.21,
-        "index_100": 132.74
+        "level_k": 507.11,
+        "index_100": 132.71
       },
       {
         "date": "2022-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 513.51,
-        "index_100": 134.39
+        "level_k": 513.38,
+        "index_100": 134.35
       },
       {
         "date": "2022-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 516.05,
-        "index_100": 135.06
+        "level_k": 515.91,
+        "index_100": 135.01
       },
       {
         "date": "2022-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 517.49,
-        "index_100": 135.43
+        "level_k": 517.35,
+        "index_100": 135.39
       },
       {
         "date": "2022-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 531.3,
-        "index_100": 139.05
+        "level_k": 531.17,
+        "index_100": 139.01
       },
       {
         "date": "2022-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 523.14,
-        "index_100": 136.91
+        "level_k": 523.04,
+        "index_100": 136.88
       },
       {
         "date": "2022-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 513.67,
-        "index_100": 134.43
+        "level_k": 513.59,
+        "index_100": 134.41
       },
       {
         "date": "2022-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 505.12,
-        "index_100": 132.2
+        "level_k": 505.05,
+        "index_100": 132.17
       },
       {
         "date": "2022-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 496.49,
-        "index_100": 129.94
+        "level_k": 496.38,
+        "index_100": 129.9
       },
       {
         "date": "2023-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 488.42,
-        "index_100": 127.83
+        "level_k": 488.28,
+        "index_100": 127.78
       },
       {
         "date": "2023-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 472.63,
-        "index_100": 123.69
+        "level_k": 472.44,
+        "index_100": 123.64
       },
       {
         "date": "2023-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 454.29,
-        "index_100": 118.89
+        "level_k": 454.2,
+        "index_100": 118.87
       },
       {
         "date": "2023-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 440.84,
-        "index_100": 115.37
+        "level_k": 440.77,
+        "index_100": 115.35
       },
       {
         "date": "2023-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 425.46,
-        "index_100": 111.35
+        "level_k": 425.34,
+        "index_100": 111.31
       },
       {
         "date": "2023-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 417.18,
-        "index_100": 109.18
+        "level_k": 417.04,
+        "index_100": 109.14
       },
       {
         "date": "2023-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 405.71,
-        "index_100": 106.18
+        "level_k": 405.57,
+        "index_100": 106.14
       },
       {
         "date": "2023-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 386.98,
-        "index_100": 101.28
+        "level_k": 386.87,
+        "index_100": 101.24
       },
       {
         "date": "2023-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 380.36,
-        "index_100": 99.55
+        "level_k": 380.37,
+        "index_100": 99.54
       },
       {
         "date": "2023-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 381.46,
-        "index_100": 99.83
+        "level_k": 381.49,
+        "index_100": 99.84
       },
       {
         "date": "2023-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 380.77,
-        "index_100": 99.65
+        "level_k": 380.81,
+        "index_100": 99.66
       },
       {
         "date": "2023-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 380.95,
+        "level_k": 380.96,
         "index_100": 99.7
       },
       {
         "date": "2024-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 376.59,
-        "index_100": 98.56
+        "level_k": 376.58,
+        "index_100": 98.55
       },
       {
         "date": "2024-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 370.56,
+        "level_k": 370.59,
         "index_100": 96.98
       },
       {
         "date": "2024-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 365.99,
-        "index_100": 95.78
+        "level_k": 365.96,
+        "index_100": 95.77
       },
       {
         "date": "2024-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 360.11,
-        "index_100": 94.25
+        "level_k": 360.09,
+        "index_100": 94.24
       },
       {
         "date": "2024-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 355.28,
-        "index_100": 92.98
+        "level_k": 355.25,
+        "index_100": 92.97
       },
       {
         "date": "2024-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 348.67,
-        "index_100": 91.25
+        "level_k": 348.65,
+        "index_100": 91.24
       },
       {
         "date": "2024-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 345.48,
-        "index_100": 90.42
+        "level_k": 345.49,
+        "index_100": 90.41
       },
       {
         "date": "2024-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 340.73,
-        "index_100": 89.17
+        "level_k": 340.79,
+        "index_100": 89.19
       },
       {
         "date": "2024-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 338.96,
-        "index_100": 88.71
+        "level_k": 338.35,
+        "index_100": 88.55
       },
       {
         "date": "2024-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 335.8,
-        "index_100": 87.88
+        "level_k": 335.13,
+        "index_100": 87.7
       },
       {
         "date": "2024-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 332.4,
-        "index_100": 86.99
+        "level_k": 331.66,
+        "index_100": 86.79
       },
       {
         "date": "2024-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 329.07,
-        "index_100": 86.12
+        "level_k": 328.34,
+        "index_100": 85.93
       },
       {
         "date": "2025-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 327.5,
-        "index_100": 85.71
+        "level_k": 326.8,
+        "index_100": 85.52
       },
       {
         "date": "2025-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 326.47,
-        "index_100": 85.44
+        "level_k": 325.73,
+        "index_100": 85.24
       },
       {
         "date": "2025-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 330.0,
-        "index_100": 86.37
+        "level_k": 329.24,
+        "index_100": 86.16
       },
       {
         "date": "2025-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 338.83,
-        "index_100": 88.68
+        "level_k": 338.04,
+        "index_100": 88.47
       },
       {
         "date": "2025-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 344.59,
-        "index_100": 90.18
+        "level_k": 343.77,
+        "index_100": 89.96
       },
       {
         "date": "2025-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 353.77,
-        "index_100": 92.59
+        "level_k": 352.93,
+        "index_100": 92.36
       },
       {
         "date": "2025-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 360.15,
-        "index_100": 94.25
+        "level_k": 359.34,
+        "index_100": 94.04
       },
       {
         "date": "2025-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 364.04,
-        "index_100": 95.27
+        "level_k": 363.19,
+        "index_100": 95.05
       },
       {
         "date": "2025-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 370.71,
-        "index_100": 97.02
+        "level_k": 370.69,
+        "index_100": 97.01
       },
       {
         "date": "2025-10-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 372.81,
-        "index_100": 97.57
+        "level_k": 372.8,
+        "index_100": 97.56
       },
       {
         "date": "2025-11-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 374.23,
-        "index_100": 97.94
+        "level_k": 374.17,
+        "index_100": 97.92
       },
       {
         "date": "2025-12-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 377.55,
-        "index_100": 98.81
+        "level_k": 377.36,
+        "index_100": 98.75
       },
       {
         "date": "2026-01-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 381.18,
-        "index_100": 99.76
+        "level_k": 380.63,
+        "index_100": 99.61
       },
       {
         "date": "2026-02-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 384.46,
-        "index_100": 100.62
+        "level_k": 383.69,
+        "index_100": 100.41
       },
       {
         "date": "2026-03-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 394.8,
-        "index_100": 103.32
+        "level_k": 393.7,
+        "index_100": 103.03
       },
       {
         "date": "2026-04-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 387.92,
-        "index_100": 101.52
+        "level_k": 386.39,
+        "index_100": 101.12
       },
       {
         "date": "2026-05-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 388.12,
-        "index_100": 101.58
+        "level_k": 386.6,
+        "index_100": 101.17
       },
       {
         "date": "2026-06-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 382.67,
-        "index_100": 100.15
+        "level_k": 380.65,
+        "index_100": 99.62
       },
       {
         "date": "2026-07-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 379.05,
-        "index_100": 99.2
+        "level_k": 375.91,
+        "index_100": 98.38
       },
       {
         "date": "2026-08-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 378.9,
-        "index_100": 99.16
+        "level_k": 375.13,
+        "index_100": 98.17
       },
       {
         "date": "2026-09-01",
         "series": "Permis de construire",
         "key": "permis",
-        "level_k": 377.83,
-        "index_100": 98.88
+        "level_k": 373.19,
+        "index_100": 97.67
+      },
+      {
+        "date": "2026-10-01",
+        "series": "Permis de construire",
+        "key": "permis",
+        "level_k": 373.98,
+        "index_100": 97.87
       },
       {
         "date": "2002-12-01",
@@ -2229,27 +2236,27 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 342.07,
-        "index_100": 102.9
+        "index_100": 102.89
       },
       {
         "date": "2003-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 345.45,
+        "level_k": 345.47,
         "index_100": 103.91
       },
       {
         "date": "2003-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 345.33,
-        "index_100": 103.87
+        "level_k": 345.34,
+        "index_100": 103.88
       },
       {
         "date": "2003-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 347.14,
+        "level_k": 347.15,
         "index_100": 104.42
       },
       {
@@ -2270,14 +2277,14 @@
         "date": "2003-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 351.08,
+        "level_k": 351.11,
         "index_100": 105.61
       },
       {
         "date": "2003-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 355.42,
+        "level_k": 355.44,
         "index_100": 106.91
       },
       {
@@ -2319,22 +2326,22 @@
         "date": "2004-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 374.1,
+        "level_k": 374.09,
         "index_100": 112.53
       },
       {
         "date": "2004-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 379.37,
-        "index_100": 114.12
+        "level_k": 379.35,
+        "index_100": 114.11
       },
       {
         "date": "2004-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 382.5,
-        "index_100": 115.06
+        "level_k": 382.49,
+        "index_100": 115.05
       },
       {
         "date": "2004-06-01",
@@ -2347,8 +2354,8 @@
         "date": "2004-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 390.09,
-        "index_100": 117.34
+        "level_k": 390.08,
+        "index_100": 117.33
       },
       {
         "date": "2004-08-01",
@@ -2361,8 +2368,8 @@
         "date": "2004-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 399.8,
-        "index_100": 120.26
+        "level_k": 399.78,
+        "index_100": 120.25
       },
       {
         "date": "2004-10-01",
@@ -2375,78 +2382,78 @@
         "date": "2004-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 410.66,
+        "level_k": 410.67,
         "index_100": 123.53
       },
       {
         "date": "2004-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 413.87,
+        "level_k": 413.86,
         "index_100": 124.49
       },
       {
         "date": "2005-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 420.15,
-        "index_100": 126.38
+        "level_k": 420.13,
+        "index_100": 126.37
       },
       {
         "date": "2005-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 422.05,
-        "index_100": 126.95
+        "level_k": 422.02,
+        "index_100": 126.94
       },
       {
         "date": "2005-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 426.81,
-        "index_100": 128.38
+        "level_k": 426.78,
+        "index_100": 128.37
       },
       {
         "date": "2005-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 429.16,
-        "index_100": 129.09
+        "level_k": 429.13,
+        "index_100": 129.08
       },
       {
         "date": "2005-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 437.55,
-        "index_100": 131.61
+        "level_k": 437.52,
+        "index_100": 131.6
       },
       {
         "date": "2005-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 440.52,
-        "index_100": 132.51
+        "level_k": 440.5,
+        "index_100": 132.5
       },
       {
         "date": "2005-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 443.24,
-        "index_100": 133.33
+        "level_k": 443.22,
+        "index_100": 133.32
       },
       {
         "date": "2005-08-01",
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 448.59,
-        "index_100": 134.94
+        "index_100": 134.93
       },
       {
         "date": "2005-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 454.18,
-        "index_100": 136.62
+        "level_k": 454.17,
+        "index_100": 136.61
       },
       {
         "date": "2005-10-01",
@@ -2459,57 +2466,57 @@
         "date": "2005-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 457.94,
+        "level_k": 457.95,
         "index_100": 137.75
       },
       {
         "date": "2005-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 463.98,
-        "index_100": 139.57
+        "level_k": 463.99,
+        "index_100": 139.56
       },
       {
         "date": "2006-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 464.82,
-        "index_100": 139.82
+        "level_k": 464.81,
+        "index_100": 139.81
       },
       {
         "date": "2006-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 469.32,
-        "index_100": 141.17
+        "level_k": 469.3,
+        "index_100": 141.16
       },
       {
         "date": "2006-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 472.94,
-        "index_100": 142.26
+        "level_k": 472.91,
+        "index_100": 142.25
       },
       {
         "date": "2006-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 478.67,
-        "index_100": 143.98
+        "level_k": 478.65,
+        "index_100": 143.97
       },
       {
         "date": "2006-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 481.05,
-        "index_100": 144.7
+        "level_k": 481.02,
+        "index_100": 144.69
       },
       {
         "date": "2006-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 486.26,
-        "index_100": 146.27
+        "level_k": 486.23,
+        "index_100": 146.26
       },
       {
         "date": "2006-07-01",
@@ -2523,7 +2530,7 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 492.24,
-        "index_100": 148.07
+        "index_100": 148.06
       },
       {
         "date": "2006-09-01",
@@ -2536,14 +2543,14 @@
         "date": "2006-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 494.31,
+        "level_k": 494.33,
         "index_100": 148.69
       },
       {
         "date": "2006-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 498.06,
+        "level_k": 498.07,
         "index_100": 149.82
       },
       {
@@ -2557,35 +2564,35 @@
         "date": "2007-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 496.69,
+        "level_k": 496.7,
         "index_100": 149.4
       },
       {
         "date": "2007-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 496.93,
+        "level_k": 496.94,
         "index_100": 149.48
       },
       {
         "date": "2007-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 496.39,
+        "level_k": 496.4,
         "index_100": 149.31
       },
       {
         "date": "2007-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 495.09,
+        "level_k": 495.1,
         "index_100": 148.92
       },
       {
         "date": "2007-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 494.2,
+        "level_k": 494.19,
         "index_100": 148.65
       },
       {
@@ -2593,146 +2600,146 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 492.8,
-        "index_100": 148.24
+        "index_100": 148.23
       },
       {
         "date": "2007-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 497.67,
-        "index_100": 149.7
+        "level_k": 497.66,
+        "index_100": 149.69
       },
       {
         "date": "2007-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 491.89,
-        "index_100": 147.96
+        "level_k": 491.87,
+        "index_100": 147.95
       },
       {
         "date": "2007-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 491.58,
-        "index_100": 147.87
+        "level_k": 491.56,
+        "index_100": 147.86
       },
       {
         "date": "2007-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 493.55,
-        "index_100": 148.46
+        "level_k": 493.54,
+        "index_100": 148.45
       },
       {
         "date": "2007-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 490.28,
-        "index_100": 147.48
+        "level_k": 490.26,
+        "index_100": 147.47
       },
       {
         "date": "2007-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 487.76,
-        "index_100": 146.72
+        "level_k": 487.74,
+        "index_100": 146.71
       },
       {
         "date": "2008-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 486.89,
-        "index_100": 146.46
+        "level_k": 486.87,
+        "index_100": 146.45
       },
       {
         "date": "2008-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 486.74,
-        "index_100": 146.41
+        "level_k": 486.7,
+        "index_100": 146.4
       },
       {
         "date": "2008-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 482.28,
-        "index_100": 145.07
+        "level_k": 482.27,
+        "index_100": 145.06
       },
       {
         "date": "2008-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 476.6,
-        "index_100": 143.36
+        "level_k": 476.58,
+        "index_100": 143.35
       },
       {
         "date": "2008-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 468.87,
-        "index_100": 141.04
+        "level_k": 468.84,
+        "index_100": 141.03
       },
       {
         "date": "2008-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 461.45,
-        "index_100": 138.8
+        "level_k": 461.43,
+        "index_100": 138.79
       },
       {
         "date": "2008-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 449.51,
-        "index_100": 135.21
+        "level_k": 449.49,
+        "index_100": 135.2
       },
       {
         "date": "2008-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 443.16,
+        "level_k": 443.14,
         "index_100": 133.3
       },
       {
         "date": "2008-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 434.93,
-        "index_100": 130.83
+        "level_k": 434.92,
+        "index_100": 130.82
       },
       {
         "date": "2008-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 422.83,
-        "index_100": 127.19
+        "level_k": 422.81,
+        "index_100": 127.18
       },
       {
         "date": "2008-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 410.08,
+        "level_k": 410.07,
         "index_100": 123.35
       },
       {
         "date": "2008-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 398.57,
-        "index_100": 119.89
+        "level_k": 398.55,
+        "index_100": 119.88
       },
       {
         "date": "2009-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 385.66,
-        "index_100": 116.01
+        "level_k": 385.64,
+        "index_100": 116.0
       },
       {
         "date": "2009-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 370.65,
+        "level_k": 370.66,
         "index_100": 111.49
       },
       {
@@ -2746,21 +2753,21 @@
         "date": "2009-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 354.12,
+        "level_k": 354.13,
         "index_100": 106.52
       },
       {
         "date": "2009-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 346.48,
+        "level_k": 346.5,
         "index_100": 104.22
       },
       {
         "date": "2009-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 341.94,
+        "level_k": 341.95,
         "index_100": 102.86
       },
       {
@@ -2774,7 +2781,7 @@
         "date": "2009-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 343.35,
+        "level_k": 343.34,
         "index_100": 103.28
       },
       {
@@ -2782,14 +2789,14 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 339.38,
-        "index_100": 102.09
+        "index_100": 102.08
       },
       {
         "date": "2009-10-01",
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 337.52,
-        "index_100": 101.53
+        "index_100": 101.52
       },
       {
         "date": "2009-11-01",
@@ -2802,43 +2809,43 @@
         "date": "2009-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 346.12,
+        "level_k": 346.13,
         "index_100": 104.11
       },
       {
         "date": "2010-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 347.31,
+        "level_k": 347.33,
         "index_100": 104.47
       },
       {
         "date": "2010-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 350.6,
-        "index_100": 105.46
+        "level_k": 350.63,
+        "index_100": 105.47
       },
       {
         "date": "2010-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 355.07,
+        "level_k": 355.1,
         "index_100": 106.81
       },
       {
         "date": "2010-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 357.87,
+        "level_k": 357.89,
         "index_100": 107.65
       },
       {
         "date": "2010-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 363.91,
-        "index_100": 109.46
+        "level_k": 363.92,
+        "index_100": 109.47
       },
       {
         "date": "2010-06-01",
@@ -2858,49 +2865,49 @@
         "date": "2010-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 377.3,
+        "level_k": 377.31,
         "index_100": 113.49
       },
       {
         "date": "2010-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 386.8,
+        "level_k": 386.81,
         "index_100": 116.35
       },
       {
         "date": "2010-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 397.48,
+        "level_k": 397.49,
         "index_100": 119.56
       },
       {
         "date": "2010-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 406.72,
+        "level_k": 406.74,
         "index_100": 122.34
       },
       {
         "date": "2010-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 411.22,
-        "index_100": 123.7
+        "level_k": 411.23,
+        "index_100": 123.69
       },
       {
         "date": "2011-01-01",
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 417.51,
-        "index_100": 125.59
+        "index_100": 125.58
       },
       {
         "date": "2011-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 421.82,
+        "level_k": 421.83,
         "index_100": 126.88
       },
       {
@@ -2914,7 +2921,7 @@
         "date": "2011-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 428.52,
+        "level_k": 428.54,
         "index_100": 128.9
       },
       {
@@ -2928,7 +2935,7 @@
         "date": "2011-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 428.93,
+        "level_k": 428.94,
         "index_100": 129.02
       },
       {
@@ -2942,14 +2949,14 @@
         "date": "2011-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 425.37,
+        "level_k": 425.38,
         "index_100": 127.95
       },
       {
         "date": "2011-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 423.61,
+        "level_k": 423.6,
         "index_100": 127.42
       },
       {
@@ -2963,28 +2970,28 @@
         "date": "2011-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 424.45,
-        "index_100": 127.68
+        "level_k": 424.46,
+        "index_100": 127.67
       },
       {
         "date": "2011-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 426.61,
+        "level_k": 426.62,
         "index_100": 128.32
       },
       {
         "date": "2012-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 424.28,
+        "level_k": 424.29,
         "index_100": 127.62
       },
       {
         "date": "2012-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 424.25,
+        "level_k": 424.27,
         "index_100": 127.62
       },
       {
@@ -2998,14 +3005,14 @@
         "date": "2012-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 418.64,
+        "level_k": 418.65,
         "index_100": 125.93
       },
       {
         "date": "2012-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 410.66,
+        "level_k": 410.67,
         "index_100": 123.53
       },
       {
@@ -3026,7 +3033,7 @@
         "date": "2012-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 402.47,
+        "level_k": 402.46,
         "index_100": 121.06
       },
       {
@@ -3047,35 +3054,35 @@
         "date": "2012-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 380.77,
+        "level_k": 380.74,
         "index_100": 114.53
       },
       {
         "date": "2012-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 379.48,
-        "index_100": 114.15
+        "level_k": 379.47,
+        "index_100": 114.14
       },
       {
         "date": "2013-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 377.93,
-        "index_100": 113.68
+        "level_k": 377.92,
+        "index_100": 113.67
       },
       {
         "date": "2013-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 378.67,
+        "level_k": 378.66,
         "index_100": 113.9
       },
       {
         "date": "2013-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 375.5,
+        "level_k": 375.49,
         "index_100": 112.95
       },
       {
@@ -3083,14 +3090,14 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 379.25,
-        "index_100": 114.08
+        "index_100": 114.07
       },
       {
         "date": "2013-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 380.68,
-        "index_100": 114.51
+        "level_k": 380.67,
+        "index_100": 114.5
       },
       {
         "date": "2013-06-01",
@@ -3111,34 +3118,34 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 375.62,
-        "index_100": 112.99
+        "index_100": 112.98
       },
       {
         "date": "2013-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 375.93,
-        "index_100": 113.08
+        "level_k": 375.92,
+        "index_100": 113.07
       },
       {
         "date": "2013-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 370.88,
-        "index_100": 111.56
+        "level_k": 370.87,
+        "index_100": 111.55
       },
       {
         "date": "2013-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 367.58,
-        "index_100": 110.57
+        "level_k": 367.57,
+        "index_100": 110.56
       },
       {
         "date": "2013-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 358.81,
+        "level_k": 358.82,
         "index_100": 107.93
       },
       {
@@ -3146,69 +3153,69 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 357.17,
-        "index_100": 107.44
+        "index_100": 107.43
       },
       {
         "date": "2014-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 349.35,
-        "index_100": 105.09
+        "level_k": 349.36,
+        "index_100": 105.08
       },
       {
         "date": "2014-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 344.53,
+        "level_k": 344.54,
         "index_100": 103.63
       },
       {
         "date": "2014-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 343.85,
+        "level_k": 343.86,
         "index_100": 103.43
       },
       {
         "date": "2014-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 341.61,
+        "level_k": 341.62,
         "index_100": 102.76
       },
       {
         "date": "2014-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 338.47,
+        "level_k": 338.49,
         "index_100": 101.81
       },
       {
         "date": "2014-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 338.79,
+        "level_k": 338.8,
         "index_100": 101.91
       },
       {
         "date": "2014-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 336.76,
+        "level_k": 336.77,
         "index_100": 101.3
       },
       {
         "date": "2014-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 337.01,
+        "level_k": 337.02,
         "index_100": 101.37
       },
       {
         "date": "2014-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 336.65,
+        "level_k": 336.66,
         "index_100": 101.26
       },
       {
@@ -3243,14 +3250,14 @@
         "date": "2015-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 334.21,
+        "level_k": 334.22,
         "index_100": 100.53
       },
       {
         "date": "2015-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 330.25,
+        "level_k": 330.24,
         "index_100": 99.34
       },
       {
@@ -3258,13 +3265,13 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 327.31,
-        "index_100": 98.46
+        "index_100": 98.45
       },
       {
         "date": "2015-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 328.62,
+        "level_k": 328.63,
         "index_100": 98.85
       },
       {
@@ -3278,71 +3285,71 @@
         "date": "2015-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 331.21,
+        "level_k": 331.22,
         "index_100": 99.63
       },
       {
         "date": "2015-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 332.69,
-        "index_100": 100.07
+        "level_k": 332.7,
+        "index_100": 100.08
       },
       {
         "date": "2015-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 333.73,
-        "index_100": 100.38
+        "level_k": 333.74,
+        "index_100": 100.39
       },
       {
         "date": "2015-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 336.76,
+        "level_k": 336.78,
         "index_100": 101.3
       },
       {
         "date": "2015-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 339.69,
+        "level_k": 339.71,
         "index_100": 102.18
       },
       {
         "date": "2016-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 340.66,
-        "index_100": 102.47
+        "level_k": 340.69,
+        "index_100": 102.48
       },
       {
         "date": "2016-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 346.04,
-        "index_100": 104.09
+        "level_k": 346.07,
+        "index_100": 104.1
       },
       {
         "date": "2016-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 343.71,
+        "level_k": 343.74,
         "index_100": 103.39
       },
       {
         "date": "2016-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 347.18,
-        "index_100": 104.43
+        "level_k": 347.2,
+        "index_100": 104.44
       },
       {
         "date": "2016-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 356.32,
-        "index_100": 107.18
+        "level_k": 356.34,
+        "index_100": 107.19
       },
       {
         "date": "2016-06-01",
@@ -3355,15 +3362,15 @@
         "date": "2016-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 358.91,
+        "level_k": 358.92,
         "index_100": 107.96
       },
       {
         "date": "2016-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 359.95,
-        "index_100": 108.27
+        "level_k": 359.96,
+        "index_100": 108.28
       },
       {
         "date": "2016-09-01",
@@ -3376,42 +3383,42 @@
         "date": "2016-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 364.98,
+        "level_k": 364.99,
         "index_100": 109.79
       },
       {
         "date": "2016-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 366.96,
+        "level_k": 366.98,
         "index_100": 110.38
       },
       {
         "date": "2016-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 369.23,
+        "level_k": 369.22,
         "index_100": 111.06
       },
       {
         "date": "2017-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 376.28,
+        "level_k": 376.27,
         "index_100": 113.18
       },
       {
         "date": "2017-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 379.51,
+        "level_k": 379.52,
         "index_100": 114.16
       },
       {
         "date": "2017-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 392.0,
+        "level_k": 391.99,
         "index_100": 117.91
       },
       {
@@ -3425,78 +3432,78 @@
         "date": "2017-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 396.88,
+        "level_k": 396.9,
         "index_100": 119.38
       },
       {
         "date": "2017-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 401.89,
+        "level_k": 401.9,
         "index_100": 120.89
       },
       {
         "date": "2017-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 408.15,
-        "index_100": 122.77
+        "level_k": 408.18,
+        "index_100": 122.78
       },
       {
         "date": "2017-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 412.37,
-        "index_100": 124.04
+        "level_k": 412.41,
+        "index_100": 124.05
       },
       {
         "date": "2017-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 415.5,
-        "index_100": 124.98
+        "level_k": 415.53,
+        "index_100": 124.99
       },
       {
         "date": "2017-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 418.04,
+        "level_k": 418.06,
         "index_100": 125.75
       },
       {
         "date": "2017-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 423.43,
+        "level_k": 423.45,
         "index_100": 127.37
       },
       {
         "date": "2017-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 431.78,
-        "index_100": 129.88
+        "level_k": 431.81,
+        "index_100": 129.89
       },
       {
         "date": "2018-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 429.61,
+        "level_k": 429.63,
         "index_100": 129.23
       },
       {
         "date": "2018-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 427.19,
+        "level_k": 427.21,
         "index_100": 128.5
       },
       {
         "date": "2018-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 422.22,
-        "index_100": 127.0
+        "level_k": 422.25,
+        "index_100": 127.01
       },
       {
         "date": "2018-04-01",
@@ -3510,7 +3517,7 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 423.0,
-        "index_100": 127.24
+        "index_100": 127.23
       },
       {
         "date": "2018-06-01",
@@ -3531,76 +3538,76 @@
         "series": "Mises en chantier",
         "key": "mises",
         "level_k": 413.82,
-        "index_100": 124.48
+        "index_100": 124.47
       },
       {
         "date": "2018-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 412.04,
+        "level_k": 412.03,
         "index_100": 123.94
       },
       {
         "date": "2018-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 413.02,
-        "index_100": 124.24
+        "level_k": 413.01,
+        "index_100": 124.23
       },
       {
         "date": "2018-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 408.97,
-        "index_100": 123.02
+        "level_k": 408.96,
+        "index_100": 123.01
       },
       {
         "date": "2018-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 400.14,
+        "level_k": 400.13,
         "index_100": 120.36
       },
       {
         "date": "2019-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 401.21,
-        "index_100": 120.68
+        "level_k": 401.19,
+        "index_100": 120.67
       },
       {
         "date": "2019-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 401.14,
-        "index_100": 120.66
+        "level_k": 401.11,
+        "index_100": 120.65
       },
       {
         "date": "2019-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 398.35,
-        "index_100": 119.82
+        "level_k": 398.32,
+        "index_100": 119.81
       },
       {
         "date": "2019-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 397.59,
-        "index_100": 119.6
+        "level_k": 397.57,
+        "index_100": 119.59
       },
       {
         "date": "2019-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 392.85,
-        "index_100": 118.17
+        "level_k": 392.84,
+        "index_100": 118.16
       },
       {
         "date": "2019-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 388.34,
+        "level_k": 388.33,
         "index_100": 116.81
       },
       {
@@ -3614,309 +3621,309 @@
         "date": "2019-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 385.45,
-        "index_100": 115.94
+        "level_k": 385.47,
+        "index_100": 115.95
       },
       {
         "date": "2019-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 385.03,
+        "level_k": 385.05,
         "index_100": 115.82
       },
       {
         "date": "2019-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 381.61,
+        "level_k": 381.62,
         "index_100": 114.79
       },
       {
         "date": "2019-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 381.21,
-        "index_100": 114.67
+        "level_k": 381.24,
+        "index_100": 114.68
       },
       {
         "date": "2019-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 382.33,
+        "level_k": 382.36,
         "index_100": 115.01
       },
       {
         "date": "2020-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 382.84,
+        "level_k": 382.86,
         "index_100": 115.16
       },
       {
         "date": "2020-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 382.88,
+        "level_k": 382.9,
         "index_100": 115.17
       },
       {
         "date": "2020-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 376.87,
-        "index_100": 113.36
+        "level_k": 376.91,
+        "index_100": 113.37
       },
       {
         "date": "2020-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 360.05,
-        "index_100": 108.3
+        "level_k": 360.1,
+        "index_100": 108.31
       },
       {
         "date": "2020-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 356.42,
-        "index_100": 107.21
+        "level_k": 356.48,
+        "index_100": 107.23
       },
       {
         "date": "2020-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 359.41,
-        "index_100": 108.11
+        "level_k": 359.48,
+        "index_100": 108.13
       },
       {
         "date": "2020-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 360.46,
-        "index_100": 108.43
+        "level_k": 360.5,
+        "index_100": 108.44
       },
       {
         "date": "2020-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 372.08,
-        "index_100": 111.92
+        "level_k": 372.15,
+        "index_100": 111.94
       },
       {
         "date": "2020-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 372.24,
-        "index_100": 111.97
+        "level_k": 372.33,
+        "index_100": 112.0
       },
       {
         "date": "2020-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 372.96,
-        "index_100": 112.19
+        "level_k": 373.06,
+        "index_100": 112.21
       },
       {
         "date": "2020-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 373.41,
-        "index_100": 112.32
+        "level_k": 373.51,
+        "index_100": 112.35
       },
       {
         "date": "2020-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 371.57,
-        "index_100": 111.77
+        "level_k": 371.65,
+        "index_100": 111.79
       },
       {
         "date": "2021-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 370.9,
-        "index_100": 111.57
+        "level_k": 370.96,
+        "index_100": 111.58
       },
       {
         "date": "2021-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 373.81,
-        "index_100": 112.44
+        "level_k": 373.88,
+        "index_100": 112.46
       },
       {
         "date": "2021-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 387.25,
-        "index_100": 116.48
+        "level_k": 387.4,
+        "index_100": 116.53
       },
       {
         "date": "2021-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 406.5,
-        "index_100": 122.28
+        "level_k": 406.63,
+        "index_100": 122.31
       },
       {
         "date": "2021-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 415.79,
-        "index_100": 125.07
+        "level_k": 416.0,
+        "index_100": 125.13
       },
       {
         "date": "2021-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 416.2,
-        "index_100": 125.19
+        "level_k": 416.4,
+        "index_100": 125.25
       },
       {
         "date": "2021-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 415.16,
-        "index_100": 124.88
+        "level_k": 415.38,
+        "index_100": 124.94
       },
       {
         "date": "2021-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 412.86,
-        "index_100": 124.19
+        "level_k": 413.13,
+        "index_100": 124.27
       },
       {
         "date": "2021-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 415.14,
-        "index_100": 124.87
+        "level_k": 415.47,
+        "index_100": 124.97
       },
       {
         "date": "2021-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 419.56,
-        "index_100": 126.21
+        "level_k": 419.87,
+        "index_100": 126.29
       },
       {
         "date": "2021-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 422.12,
-        "index_100": 126.98
+        "level_k": 422.44,
+        "index_100": 127.07
       },
       {
         "date": "2021-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 424.21,
-        "index_100": 127.6
+        "level_k": 424.49,
+        "index_100": 127.68
       },
       {
         "date": "2022-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 426.25,
-        "index_100": 128.21
+        "level_k": 426.53,
+        "index_100": 128.3
       },
       {
         "date": "2022-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 425.84,
-        "index_100": 128.09
+        "level_k": 426.09,
+        "index_100": 128.17
       },
       {
         "date": "2022-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 425.24,
-        "index_100": 127.91
+        "level_k": 425.44,
+        "index_100": 127.97
       },
       {
         "date": "2022-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 421.94,
-        "index_100": 126.92
+        "level_k": 422.12,
+        "index_100": 126.97
       },
       {
         "date": "2022-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 418.2,
-        "index_100": 125.8
+        "level_k": 418.34,
+        "index_100": 125.83
       },
       {
         "date": "2022-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 418.14,
-        "index_100": 125.78
+        "level_k": 418.24,
+        "index_100": 125.8
       },
       {
         "date": "2022-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 415.78,
-        "index_100": 125.07
+        "level_k": 415.89,
+        "index_100": 125.1
       },
       {
         "date": "2022-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 414.6,
-        "index_100": 124.71
+        "level_k": 414.7,
+        "index_100": 124.74
       },
       {
         "date": "2022-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 411.32,
-        "index_100": 123.73
+        "level_k": 411.49,
+        "index_100": 123.77
       },
       {
         "date": "2022-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 405.67,
-        "index_100": 122.02
+        "level_k": 405.74,
+        "index_100": 122.05
       },
       {
         "date": "2022-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 401.35,
-        "index_100": 120.72
+        "level_k": 401.41,
+        "index_100": 120.74
       },
       {
         "date": "2022-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 399.71,
-        "index_100": 120.23
+        "level_k": 399.77,
+        "index_100": 120.25
       },
       {
         "date": "2023-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 394.87,
-        "index_100": 118.78
+        "level_k": 394.93,
+        "index_100": 118.79
       },
       {
         "date": "2023-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 387.44,
+        "level_k": 387.45,
         "index_100": 116.54
       },
       {
         "date": "2023-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 376.9,
-        "index_100": 113.37
+        "level_k": 376.87,
+        "index_100": 113.36
       },
       {
         "date": "2023-04-01",
@@ -3929,288 +3936,295 @@
         "date": "2023-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 365.3,
-        "index_100": 109.88
+        "level_k": 365.21,
+        "index_100": 109.85
       },
       {
         "date": "2023-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 357.93,
-        "index_100": 107.67
+        "level_k": 357.87,
+        "index_100": 107.64
       },
       {
         "date": "2023-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 351.2,
-        "index_100": 105.64
+        "level_k": 351.12,
+        "index_100": 105.62
       },
       {
         "date": "2023-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 337.34,
-        "index_100": 101.47
+        "level_k": 337.21,
+        "index_100": 101.43
       },
       {
         "date": "2023-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 329.75,
-        "index_100": 99.19
+        "level_k": 329.58,
+        "index_100": 99.14
       },
       {
         "date": "2023-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 320.54,
-        "index_100": 96.42
+        "level_k": 320.44,
+        "index_100": 96.39
       },
       {
         "date": "2023-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 311.79,
-        "index_100": 93.79
+        "level_k": 311.76,
+        "index_100": 93.77
       },
       {
         "date": "2023-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 303.24,
-        "index_100": 91.22
+        "level_k": 303.3,
+        "index_100": 91.23
       },
       {
         "date": "2024-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 294.21,
-        "index_100": 88.5
+        "level_k": 294.48,
+        "index_100": 88.58
       },
       {
         "date": "2024-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 288.63,
-        "index_100": 86.82
+        "level_k": 288.88,
+        "index_100": 86.9
       },
       {
         "date": "2024-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 283.13,
-        "index_100": 85.16
+        "level_k": 283.4,
+        "index_100": 85.24
       },
       {
         "date": "2024-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 278.63,
-        "index_100": 83.81
+        "level_k": 278.97,
+        "index_100": 83.91
       },
       {
         "date": "2024-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 275.79,
-        "index_100": 82.96
+        "level_k": 276.21,
+        "index_100": 83.08
       },
       {
         "date": "2024-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 271.21,
-        "index_100": 81.58
+        "level_k": 272.02,
+        "index_100": 81.82
       },
       {
         "date": "2024-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 269.4,
-        "index_100": 81.04
+        "level_k": 270.19,
+        "index_100": 81.27
       },
       {
         "date": "2024-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 271.43,
-        "index_100": 81.65
+        "level_k": 272.27,
+        "index_100": 81.9
       },
       {
         "date": "2024-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 266.95,
-        "index_100": 80.3
+        "level_k": 267.76,
+        "index_100": 80.54
       },
       {
         "date": "2024-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 266.33,
-        "index_100": 80.11
+        "level_k": 267.19,
+        "index_100": 80.37
       },
       {
         "date": "2024-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 265.36,
-        "index_100": 79.82
+        "level_k": 266.19,
+        "index_100": 80.07
       },
       {
         "date": "2024-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 264.34,
-        "index_100": 79.51
+        "level_k": 265.31,
+        "index_100": 79.8
       },
       {
         "date": "2025-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 264.94,
-        "index_100": 79.69
+        "level_k": 265.75,
+        "index_100": 79.94
       },
       {
         "date": "2025-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 264.03,
-        "index_100": 79.42
+        "level_k": 264.9,
+        "index_100": 79.68
       },
       {
         "date": "2025-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 262.88,
-        "index_100": 79.08
+        "level_k": 263.75,
+        "index_100": 79.33
       },
       {
         "date": "2025-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 261.31,
-        "index_100": 78.6
+        "level_k": 262.15,
+        "index_100": 78.85
       },
       {
         "date": "2025-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 255.29,
-        "index_100": 76.79
+        "level_k": 256.14,
+        "index_100": 77.05
       },
       {
         "date": "2025-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 257.54,
-        "index_100": 77.47
+        "level_k": 258.0,
+        "index_100": 77.6
       },
       {
         "date": "2025-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 257.5,
-        "index_100": 77.46
+        "level_k": 257.91,
+        "index_100": 77.58
       },
       {
         "date": "2025-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 252.99,
-        "index_100": 76.1
+        "level_k": 253.23,
+        "index_100": 76.17
       },
       {
         "date": "2025-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 255.12,
-        "index_100": 76.74
+        "level_k": 255.56,
+        "index_100": 76.87
       },
       {
         "date": "2025-10-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 256.3,
-        "index_100": 77.09
+        "level_k": 256.42,
+        "index_100": 77.13
       },
       {
         "date": "2025-11-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 257.58,
-        "index_100": 77.48
+        "level_k": 257.55,
+        "index_100": 77.47
       },
       {
         "date": "2025-12-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 261.9,
-        "index_100": 78.78
+        "level_k": 261.57,
+        "index_100": 78.68
       },
       {
         "date": "2026-01-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 265.34,
-        "index_100": 79.82
+        "level_k": 264.85,
+        "index_100": 79.67
       },
       {
         "date": "2026-02-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 267.84,
-        "index_100": 80.57
+        "level_k": 266.96,
+        "index_100": 80.3
       },
       {
         "date": "2026-03-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 277.58,
-        "index_100": 83.49
+        "level_k": 276.37,
+        "index_100": 83.13
       },
       {
         "date": "2026-04-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 283.83,
-        "index_100": 85.38
+        "level_k": 282.22,
+        "index_100": 84.89
       },
       {
         "date": "2026-05-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 290.51,
-        "index_100": 87.39
+        "level_k": 288.41,
+        "index_100": 86.75
       },
       {
         "date": "2026-06-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 293.18,
-        "index_100": 88.19
+        "level_k": 290.67,
+        "index_100": 87.43
       },
       {
         "date": "2026-07-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 298.31,
-        "index_100": 89.73
+        "level_k": 295.81,
+        "index_100": 88.98
       },
       {
         "date": "2026-08-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 311.7,
-        "index_100": 93.76
+        "level_k": 308.76,
+        "index_100": 92.87
       },
       {
         "date": "2026-09-01",
         "series": "Mises en chantier",
         "key": "mises",
-        "level_k": 318.42,
-        "index_100": 95.78
+        "level_k": 314.28,
+        "index_100": 94.53
+      },
+      {
+        "date": "2026-10-01",
+        "series": "Mises en chantier",
+        "key": "mises",
+        "level_k": 319.57,
+        "index_100": 96.12
       },
       {
         "date": "2001-12-01",
@@ -6274,8 +6288,8 @@
         "date": "2026-06-01",
         "series": "Ventes anciennes",
         "key": "transactions",
-        "level_k": 958.0,
-        "index_100": 130.84
+        "level_k": 959.0,
+        "index_100": 130.98
       },
       {
         "date": "2026-07-01",
@@ -6288,15 +6302,15 @@
         "date": "2026-08-01",
         "series": "Ventes anciennes",
         "key": "transactions",
-        "level_k": 954.0,
-        "index_100": 130.3
+        "level_k": 956.0,
+        "index_100": 130.57
       },
       {
         "date": "2026-09-01",
         "series": "Ventes anciennes",
         "key": "transactions",
-        "level_k": 951.0,
-        "index_100": 129.89
+        "level_k": 956.0,
+        "index_100": 130.57
       }
     ],
     "source": "Source : SIT@DEL (SDES) · IGEDD (CGEDD) — cumul 12 mois glissant"
@@ -6305,59 +6319,59 @@
     "target_month": "mai 2027",
     "target_date": "2027-05-01",
     "direction": "baisse",
-    "change_pct": -7.1,
-    "from_value": 951000,
-    "predicted": 883822,
-    "lo": 800588,
-    "hi": 960883,
+    "change_pct": -7.5,
+    "from_value": 956000,
+    "predicted": 883828,
+    "lo": 800594,
+    "hi": 960889,
     "trajet": [
       {
         "date": "2026-10-01",
-        "predicted": 933149,
-        "lo": 882033,
-        "hi": 968789
+        "predicted": 933153,
+        "lo": 882037,
+        "hi": 968792
       },
       {
         "date": "2026-11-01",
-        "predicted": 936021,
-        "lo": 874091,
-        "hi": 980902
+        "predicted": 936023,
+        "lo": 874093,
+        "hi": 980904
       },
       {
         "date": "2026-12-01",
-        "predicted": 913957,
-        "lo": 848355,
-        "hi": 964199
+        "predicted": 913961,
+        "lo": 848359,
+        "hi": 964203
       },
       {
         "date": "2027-01-01",
-        "predicted": 909394,
-        "lo": 840816,
-        "hi": 960665
+        "predicted": 909399,
+        "lo": 840820,
+        "hi": 960670
       },
       {
         "date": "2027-02-01",
-        "predicted": 903916,
-        "lo": 825372,
-        "hi": 959256
+        "predicted": 903922,
+        "lo": 825378,
+        "hi": 959261
       },
       {
         "date": "2027-03-01",
-        "predicted": 900269,
-        "lo": 815754,
-        "hi": 962949
+        "predicted": 900275,
+        "lo": 815759,
+        "hi": 962954
       },
       {
         "date": "2027-04-01",
-        "predicted": 890215,
-        "lo": 804079,
-        "hi": 960322
+        "predicted": 890221,
+        "lo": 804084,
+        "hi": 960328
       },
       {
         "date": "2027-05-01",
-        "predicted": 883822,
-        "lo": 800588,
-        "hi": 960883
+        "predicted": 883828,
+        "lo": 800594,
+        "hi": 960889
       }
     ]
   },

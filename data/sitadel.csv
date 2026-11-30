@@ -1,1189 +1,1193 @@
 Date,Region,Department,Type,Permis,MisesEnChantier,SurfacePermis,SurfaceChantiers
-2002-01-01,France,France,Logement Collectif,11085,10689,773871,737949
+2002-01-01,France,France,Logement Collectif,11083,10689,773731,737949
 2002-01-01,France,France,Logement en Résidence,839,879,50807,37671
-2002-01-01,France,France,Maison Individuelle Groupée,3351,3246,316477,306167
-2002-01-01,France,France,Maison Individuelle Pure,15149,14473,1906393,1819278
-2002-02-01,France,France,Logement Collectif,10551,10805,753626,727418
-2002-02-01,France,France,Logement en Résidence,1111,1500,49426,88934
-2002-02-01,France,France,Maison Individuelle Groupée,3202,3358,304041,323565
-2002-02-01,France,France,Maison Individuelle Pure,15144,14490,1925703,1825579
-2002-03-01,France,France,Logement Collectif,10200,9352,713746,650714
-2002-03-01,France,France,Logement en Résidence,935,902,38836,46990
-2002-03-01,France,France,Maison Individuelle Groupée,3575,3455,339731,327093
-2002-03-01,France,France,Maison Individuelle Pure,15910,14322,2020673,1819396
-2002-04-01,France,France,Logement Collectif,12332,10313,855112,763973
-2002-04-01,France,France,Logement en Résidence,1254,1109,56249,56105
-2002-04-01,France,France,Maison Individuelle Groupée,3592,3211,348991,304416
-2002-04-01,France,France,Maison Individuelle Pure,16192,14501,2067830,1856124
-2002-05-01,France,France,Logement Collectif,10885,9257,790141,650859
-2002-05-01,France,France,Logement en Résidence,602,917,31590,54385
-2002-05-01,France,France,Maison Individuelle Groupée,3388,3247,328348,315904
-2002-05-01,France,France,Maison Individuelle Pure,15811,14321,2001359,1815445
-2002-06-01,France,France,Logement Collectif,10531,9125,741346,651521
-2002-06-01,France,France,Logement en Résidence,1108,1279,66372,50932
-2002-06-01,France,France,Maison Individuelle Groupée,3133,3081,297624,299644
-2002-06-01,France,France,Maison Individuelle Pure,15419,14442,1964602,1836282
-2002-07-01,France,France,Logement Collectif,11475,10887,822574,770301
+2002-01-01,France,France,Maison Individuelle Groupée,3352,3248,316571,306356
+2002-01-01,France,France,Maison Individuelle Pure,15160,14476,1907778,1819655
+2002-02-01,France,France,Logement Collectif,10549,10805,753483,727418
+2002-02-01,France,France,Logement en Résidence,1110,1500,49381,88934
+2002-02-01,France,France,Maison Individuelle Groupée,3201,3358,303946,323565
+2002-02-01,France,France,Maison Individuelle Pure,15146,14486,1925957,1825075
+2002-03-01,France,France,Logement Collectif,10188,9352,712906,650714
+2002-03-01,France,France,Logement en Résidence,933,902,38753,46990
+2002-03-01,France,France,Maison Individuelle Groupée,3573,3457,339541,327283
+2002-03-01,France,France,Maison Individuelle Pure,15910,14312,2020673,1818126
+2002-04-01,France,France,Logement Collectif,12397,10313,859619,763973
+2002-04-01,France,France,Logement en Résidence,1261,1109,56563,56105
+2002-04-01,France,France,Maison Individuelle Groupée,3593,3211,349088,304416
+2002-04-01,France,France,Maison Individuelle Pure,16193,14510,2067957,1857276
+2002-05-01,France,France,Logement Collectif,10890,9257,790504,650859
+2002-05-01,France,France,Logement en Résidence,603,917,31643,54385
+2002-05-01,France,France,Maison Individuelle Groupée,3384,3255,327960,316683
+2002-05-01,France,France,Maison Individuelle Pure,15807,14337,2000852,1817474
+2002-06-01,France,France,Logement Collectif,10519,9125,740501,651521
+2002-06-01,France,France,Logement en Résidence,1107,1279,66312,50932
+2002-06-01,France,France,Maison Individuelle Groupée,3126,3062,296959,297796
+2002-06-01,France,France,Maison Individuelle Pure,15416,14454,1964219,1837808
+2002-07-01,France,France,Logement Collectif,11472,10887,822359,770301
 2002-07-01,France,France,Logement en Résidence,1030,221,60953,10057
-2002-07-01,France,France,Maison Individuelle Groupée,3542,3258,340820,323194
-2002-07-01,France,France,Maison Individuelle Pure,15162,14683,1917612,1865682
-2002-08-01,France,France,Logement Collectif,10384,10052,711353,744512
-2002-08-01,France,France,Logement en Résidence,1006,998,55345,48535
-2002-08-01,France,France,Maison Individuelle Groupée,3776,3229,366093,305963
-2002-08-01,France,France,Maison Individuelle Pure,15176,14647,1927937,1857822
-2002-09-01,France,France,Logement Collectif,12380,9092,845016,626966
-2002-09-01,France,France,Logement en Résidence,1055,1177,49332,50272
-2002-09-01,France,France,Maison Individuelle Groupée,3718,2991,350580,278701
-2002-09-01,France,France,Maison Individuelle Pure,15517,14258,1976912,1829627
-2002-10-01,France,France,Logement Collectif,12538,10892,867357,755291
+2002-07-01,France,France,Maison Individuelle Groupée,3557,3258,342263,323194
+2002-07-01,France,France,Maison Individuelle Pure,15150,14683,1916094,1865682
+2002-08-01,France,France,Logement Collectif,10404,10052,712724,744512
+2002-08-01,France,France,Logement en Résidence,1008,998,55455,48535
+2002-08-01,France,France,Maison Individuelle Groupée,3777,3224,366190,305489
+2002-08-01,France,France,Maison Individuelle Pure,15172,14625,1927428,1855031
+2002-09-01,France,France,Logement Collectif,12374,9092,844606,626966
+2002-09-01,France,France,Logement en Résidence,1054,1177,49286,50272
+2002-09-01,France,France,Maison Individuelle Groupée,3719,2994,350674,278980
+2002-09-01,France,France,Maison Individuelle Pure,15527,14269,1978186,1831039
+2002-10-01,France,France,Logement Collectif,12531,10892,866873,755291
 2002-10-01,France,France,Logement en Résidence,1028,399,45363,21034
-2002-10-01,France,France,Maison Individuelle Groupée,4088,3320,401414,332872
-2002-10-01,France,France,Maison Individuelle Pure,15624,14560,1995129,1848522
-2002-11-01,France,France,Logement Collectif,12473,9504,832003,669936
-2002-11-01,France,France,Logement en Résidence,1345,873,60163,41244
-2002-11-01,France,France,Maison Individuelle Groupée,4015,3088,384912,305950
-2002-11-01,France,France,Maison Individuelle Pure,15353,13784,1949134,1752422
-2002-12-01,France,France,Logement Collectif,10623,10579,748200,734444
-2002-12-01,France,France,Logement en Résidence,869,1678,46911,85536
-2002-12-01,France,France,Maison Individuelle Groupée,3831,3134,359957,285723
-2002-12-01,France,France,Maison Individuelle Pure,15502,14198,1963914,1785679
-2003-01-01,France,France,Logement Collectif,11050,10546,776852,774650
-2003-01-01,France,France,Logement en Résidence,1212,570,57965,34789
-2003-01-01,France,France,Maison Individuelle Groupée,3538,3317,341695,316392
-2003-01-01,France,France,Maison Individuelle Pure,15395,13858,1957806,1743964
-2003-02-01,France,France,Logement Collectif,12766,10500,884778,743163
+2002-10-01,France,France,Maison Individuelle Groupée,4086,3317,401218,332571
+2002-10-01,France,France,Maison Individuelle Pure,15621,14546,1994746,1846745
+2002-11-01,France,France,Logement Collectif,12457,9504,830935,669936
+2002-11-01,France,France,Logement en Résidence,1344,873,60118,41244
+2002-11-01,France,France,Maison Individuelle Groupée,4005,3096,383953,306742
+2002-11-01,France,France,Maison Individuelle Pure,15340,13763,1947484,1749752
+2002-12-01,France,France,Logement Collectif,10610,10579,747285,734444
+2002-12-01,France,France,Logement en Résidence,868,1678,46857,85536
+2002-12-01,France,France,Maison Individuelle Groupée,3829,3140,359769,286270
+2002-12-01,France,France,Maison Individuelle Pure,15503,14220,1964041,1788640
+2003-01-01,France,France,Logement Collectif,11048,10546,776711,774650
+2003-01-01,France,France,Logement en Résidence,1211,570,57917,34789
+2003-01-01,France,France,Maison Individuelle Groupée,3538,3316,341695,316297
+2003-01-01,France,France,Maison Individuelle Pure,15400,13859,1958442,1744090
+2003-02-01,France,France,Logement Collectif,12764,10500,884639,743163
 2003-02-01,France,France,Logement en Résidence,853,696,54038,38212
-2003-02-01,France,France,Maison Individuelle Groupée,4013,3422,380270,334006
-2003-02-01,France,France,Maison Individuelle Pure,15121,14827,1931251,1882385
-2003-03-01,France,France,Logement Collectif,11898,11788,803459,832372
-2003-03-01,France,France,Logement en Résidence,1636,687,66802,37973
-2003-03-01,France,France,Maison Individuelle Groupée,3579,3482,333378,339158
-2003-03-01,France,France,Maison Individuelle Pure,15194,15453,1950943,1981768
-2003-04-01,France,France,Logement Collectif,12389,10592,837966,760232
-2003-04-01,France,France,Logement en Résidence,1019,775,56051,41794
-2003-04-01,France,France,Maison Individuelle Groupée,3850,3154,360192,302934
-2003-04-01,France,France,Maison Individuelle Pure,15943,14488,2042119,1865953
-2003-05-01,France,France,Logement Collectif,13707,10881,930387,775725
-2003-05-01,France,France,Logement en Résidence,1715,1143,54227,48496
-2003-05-01,France,France,Maison Individuelle Groupée,3599,3303,354395,319614
-2003-05-01,France,France,Maison Individuelle Pure,15490,14234,1981958,1823194
-2003-06-01,France,France,Logement Collectif,11702,11590,819394,811894
-2003-06-01,France,France,Logement en Résidence,1099,373,58472,17726
-2003-06-01,France,France,Maison Individuelle Groupée,3703,3701,355838,352940
-2003-06-01,France,France,Maison Individuelle Pure,16027,14825,2038916,1906484
-2003-07-01,France,France,Logement Collectif,13627,12567,909689,864480
+2003-02-01,France,France,Maison Individuelle Groupée,4012,3422,380175,334006
+2003-02-01,France,France,Maison Individuelle Pure,15122,14827,1931379,1882385
+2003-03-01,France,France,Logement Collectif,11878,11788,802108,832372
+2003-03-01,France,France,Logement en Résidence,1633,687,66680,37973
+2003-03-01,France,France,Maison Individuelle Groupée,3579,3481,333378,339061
+2003-03-01,France,France,Maison Individuelle Pure,15200,15458,1951714,1982409
+2003-04-01,France,France,Logement Collectif,12447,10592,841889,760232
+2003-04-01,France,France,Logement en Résidence,1025,775,56381,41794
+2003-04-01,France,France,Maison Individuelle Groupée,3849,3158,360098,303318
+2003-04-01,France,France,Maison Individuelle Pure,15942,14496,2041991,1866983
+2003-05-01,France,France,Logement Collectif,13715,10881,930930,775725
+2003-05-01,France,France,Logement en Résidence,1718,1143,54322,48496
+2003-05-01,France,France,Maison Individuelle Groupée,3601,3314,354592,320678
+2003-05-01,France,France,Maison Individuelle Pure,15490,14231,1981958,1822809
+2003-06-01,France,France,Logement Collectif,11694,11590,818834,811894
+2003-06-01,France,France,Logement en Résidence,1098,373,58418,17726
+2003-06-01,France,France,Maison Individuelle Groupée,3700,3679,355549,350842
+2003-06-01,France,France,Maison Individuelle Pure,16038,14842,2040315,1908670
+2003-07-01,France,France,Logement Collectif,13615,12567,908888,864480
 2003-07-01,France,France,Logement en Résidence,1432,546,57850,26784
-2003-07-01,France,France,Maison Individuelle Groupée,4438,3272,427640,318085
-2003-07-01,France,France,Maison Individuelle Pure,16658,14997,2112313,1910808
-2003-08-01,France,France,Logement Collectif,14129,9878,967065,667115
-2003-08-01,France,France,Logement en Résidence,1582,996,74234,42781
-2003-08-01,France,France,Maison Individuelle Groupée,3974,3257,357729,308069
-2003-08-01,France,France,Maison Individuelle Pure,16065,13840,2058733,1769955
-2003-09-01,France,France,Logement Collectif,13767,12209,943600,818772
-2003-09-01,France,France,Logement en Résidence,1513,1147,70443,48300
-2003-09-01,France,France,Maison Individuelle Groupée,4470,3648,402522,347561
-2003-09-01,France,France,Maison Individuelle Pure,16697,14848,2124527,1898908
+2003-07-01,France,France,Maison Individuelle Groupée,4447,3276,428507,318474
+2003-07-01,France,France,Maison Individuelle Pure,16631,14993,2108890,1910298
+2003-08-01,France,France,Logement Collectif,14165,9878,969529,667115
+2003-08-01,France,France,Logement en Résidence,1587,996,74469,42781
+2003-08-01,France,France,Maison Individuelle Groupée,3973,3253,357639,307690
+2003-08-01,France,France,Maison Individuelle Pure,16067,13835,2058989,1769315
+2003-09-01,France,France,Logement Collectif,13757,12209,942915,818772
+2003-09-01,France,France,Logement en Résidence,1512,1147,70397,48300
+2003-09-01,France,France,Maison Individuelle Groupée,4472,3651,402703,347847
+2003-09-01,France,France,Maison Individuelle Pure,16691,14857,2123764,1900059
 2003-10-01,France,France,Logement Collectif,13604,11328,932639,803788
-2003-10-01,France,France,Logement en Résidence,1172,1088,58265,48044
-2003-10-01,France,France,Maison Individuelle Groupée,4312,3817,411415,380985
-2003-10-01,France,France,Maison Individuelle Pure,16639,14960,2124755,1902846
-2003-11-01,France,France,Logement Collectif,14455,10996,1010940,767200
-2003-11-01,France,France,Logement en Résidence,1083,1366,52001,59593
-2003-11-01,France,France,Maison Individuelle Groupée,4483,3040,417782,297622
-2003-11-01,France,France,Maison Individuelle Pure,16910,14842,2148767,1887040
-2003-12-01,France,France,Logement Collectif,13312,11768,900581,809312
-2003-12-01,France,France,Logement en Résidence,1329,798,52741,43814
-2003-12-01,France,France,Maison Individuelle Groupée,4480,4007,427541,384609
-2003-12-01,France,France,Maison Individuelle Pure,17151,15709,2159009,1979403
-2004-01-01,France,France,Logement Collectif,14596,11717,995761,801397
+2003-10-01,France,France,Logement en Résidence,1171,1088,58215,48044
+2003-10-01,France,France,Maison Individuelle Groupée,4312,3812,411415,380486
+2003-10-01,France,France,Maison Individuelle Pure,16642,14928,2125138,1898775
+2003-11-01,France,France,Logement Collectif,14448,10996,1010450,767200
+2003-11-01,France,France,Logement en Résidence,1082,1366,51953,59593
+2003-11-01,France,France,Maison Individuelle Groupée,4480,3046,417503,298209
+2003-11-01,France,France,Maison Individuelle Pure,16925,14828,2150673,1885260
+2003-12-01,France,France,Logement Collectif,13300,11768,899769,809312
+2003-12-01,France,France,Logement en Résidence,1327,798,52661,43814
+2003-12-01,France,France,Maison Individuelle Groupée,4488,4020,428304,385856
+2003-12-01,France,France,Maison Individuelle Pure,17158,15724,2159890,1981293
+2004-01-01,France,France,Logement Collectif,14589,11717,995283,801397
 2004-01-01,France,France,Logement en Résidence,1431,1859,62769,70809
-2004-01-01,France,France,Maison Individuelle Groupée,4709,3878,454127,376781
-2004-01-01,France,France,Maison Individuelle Pure,17366,15503,2453980,1967726
-2004-02-01,France,France,Logement Collectif,15852,12767,1053414,885292
-2004-02-01,France,France,Logement en Résidence,2114,974,104688,37955
-2004-02-01,France,France,Maison Individuelle Groupée,4506,3899,415554,377219
-2004-02-01,France,France,Maison Individuelle Pure,17238,16698,2188451,2125325
-2004-03-01,France,France,Logement Collectif,14812,12065,983822,842557
-2004-03-01,France,France,Logement en Résidence,1052,1075,55924,44407
-2004-03-01,France,France,Maison Individuelle Groupée,4997,3778,471140,371426
-2004-03-01,France,France,Maison Individuelle Pure,17026,15903,2190362,2237841
-2004-04-01,France,France,Logement Collectif,17084,12827,1138107,877303
-2004-04-01,France,France,Logement en Résidence,1500,1362,66018,55535
-2004-04-01,France,France,Maison Individuelle Groupée,4180,4244,384370,399873
-2004-04-01,France,France,Maison Individuelle Pure,17052,15851,2170121,2024089
-2004-05-01,France,France,Logement Collectif,17225,12280,1120734,820758
-2004-05-01,France,France,Logement en Résidence,1595,922,74739,51800
-2004-05-01,France,France,Maison Individuelle Groupée,5059,4090,485118,394205
-2004-05-01,France,France,Maison Individuelle Pure,16835,15399,2147129,1976481
-2004-06-01,France,France,Logement Collectif,17235,13450,1157016,930077
-2004-06-01,France,France,Logement en Résidence,2597,1229,109408,56805
-2004-06-01,France,France,Maison Individuelle Groupée,5151,4110,496718,403184
-2004-06-01,France,France,Maison Individuelle Pure,17027,15926,2171844,2033144
-2004-07-01,France,France,Logement Collectif,17745,13702,1178430,930732
-2004-07-01,France,France,Logement en Résidence,1425,1327,64392,57863
-2004-07-01,France,France,Maison Individuelle Groupée,4999,4290,466181,413938
-2004-07-01,France,France,Maison Individuelle Pure,16483,15422,2097038,1957720
-2004-08-01,France,France,Logement Collectif,18246,13225,1262775,923674
-2004-08-01,France,France,Logement en Résidence,1957,1501,93432,80806
-2004-08-01,France,France,Maison Individuelle Groupée,5753,4347,545396,411711
-2004-08-01,France,France,Maison Individuelle Pure,16944,15450,2164631,1982086
-2004-09-01,France,France,Logement Collectif,19009,13516,1288968,947688
-2004-09-01,France,France,Logement en Résidence,1854,1133,83521,55374
-2004-09-01,France,France,Maison Individuelle Groupée,5284,4369,478166,422363
-2004-09-01,France,France,Maison Individuelle Pure,16743,15989,2157524,2041696
-2004-10-01,France,France,Logement Collectif,18698,13272,1228496,895015
-2004-10-01,France,France,Logement en Résidence,2685,1559,147356,70899
-2004-10-01,France,France,Maison Individuelle Groupée,4936,4069,469882,392556
-2004-10-01,France,France,Maison Individuelle Pure,17603,15816,2257536,2022708
-2004-11-01,France,France,Logement Collectif,18631,16025,1278423,1090768
-2004-11-01,France,France,Logement en Résidence,2924,1043,110939,48429
-2004-11-01,France,France,Maison Individuelle Groupée,5275,4453,489879,437278
-2004-11-01,France,France,Maison Individuelle Pure,16967,16061,2139482,2050743
-2004-12-01,France,France,Logement Collectif,19242,13965,1301703,929845
-2004-12-01,France,France,Logement en Résidence,2217,1782,101458,82595
-2004-12-01,France,France,Maison Individuelle Groupée,5007,3754,475191,360062
-2004-12-01,France,France,Maison Individuelle Pure,16907,15997,2413421,2033112
-2005-01-01,France,France,Logement Collectif,19349,16271,1309428,1077194
-2005-01-01,France,France,Logement en Résidence,2287,1621,100888,60182
-2005-01-01,France,France,Maison Individuelle Groupée,5787,4662,536994,445738
-2005-01-01,France,France,Maison Individuelle Pure,17860,16678,2268542,2119767
-2005-02-01,France,France,Logement Collectif,17581,15211,1182611,1023888
+2004-01-01,France,France,Maison Individuelle Groupée,4708,3879,454030,376878
+2004-01-01,France,France,Maison Individuelle Pure,17365,15497,2453838,1966964
+2004-02-01,France,France,Logement Collectif,15848,12767,1053148,885292
+2004-02-01,France,France,Logement en Résidence,2113,974,104639,37955
+2004-02-01,France,France,Maison Individuelle Groupée,4505,3898,415462,377122
+2004-02-01,France,France,Maison Individuelle Pure,17242,16696,2188959,2125071
+2004-03-01,France,France,Logement Collectif,14796,12065,982759,842557
+2004-03-01,France,France,Logement en Résidence,1051,1075,55871,44407
+2004-03-01,France,France,Maison Individuelle Groupée,5004,3776,471800,371230
+2004-03-01,France,France,Maison Individuelle Pure,17030,15906,2190876,2238264
+2004-04-01,France,France,Logement Collectif,17170,12827,1143836,877303
+2004-04-01,France,France,Logement en Résidence,1507,1362,66326,55535
+2004-04-01,France,France,Maison Individuelle Groupée,4176,4243,384002,399778
+2004-04-01,France,France,Maison Individuelle Pure,17055,15850,2170503,2023961
+2004-05-01,France,France,Logement Collectif,17235,12280,1121385,820758
+2004-05-01,France,France,Logement en Résidence,1597,922,74832,51800
+2004-05-01,France,France,Maison Individuelle Groupée,5066,4105,485790,395651
+2004-05-01,France,France,Maison Individuelle Pure,16862,15402,2150572,1976866
+2004-06-01,France,France,Logement Collectif,17220,13450,1156009,930077
+2004-06-01,France,France,Logement en Résidence,2596,1229,109365,56805
+2004-06-01,France,France,Maison Individuelle Groupée,5149,4090,496526,401222
+2004-06-01,France,France,Maison Individuelle Pure,17022,15949,2171206,2036080
+2004-07-01,France,France,Logement Collectif,17733,13702,1177633,930732
+2004-07-01,France,France,Logement en Résidence,1424,1327,64347,57863
+2004-07-01,France,France,Maison Individuelle Groupée,5002,4292,466460,414130
+2004-07-01,France,France,Maison Individuelle Pure,16458,15413,2093858,1956578
+2004-08-01,France,France,Logement Collectif,18274,13225,1264712,923674
+2004-08-01,France,France,Logement en Résidence,1960,1501,93576,80806
+2004-08-01,France,France,Maison Individuelle Groupée,5760,4332,546060,410291
+2004-08-01,France,France,Maison Individuelle Pure,16942,15461,2164376,1983497
+2004-09-01,France,France,Logement Collectif,18991,13516,1287748,947688
+2004-09-01,France,France,Logement en Résidence,1852,1133,83431,55374
+2004-09-01,France,France,Maison Individuelle Groupée,5282,4377,477985,423136
+2004-09-01,France,France,Maison Individuelle Pure,16746,15984,2157910,2041058
+2004-10-01,France,France,Logement Collectif,18693,13272,1228168,895015
+2004-10-01,France,France,Logement en Résidence,2684,1559,147301,70899
+2004-10-01,France,France,Maison Individuelle Groupée,4933,4067,469596,392363
+2004-10-01,France,France,Maison Individuelle Pure,17603,15795,2257536,2020022
+2004-11-01,France,France,Logement Collectif,18613,16025,1277188,1090768
+2004-11-01,France,France,Logement en Résidence,2923,1043,110901,48429
+2004-11-01,France,France,Maison Individuelle Groupée,5277,4464,490065,438358
+2004-11-01,France,France,Maison Individuelle Pure,16959,16051,2138473,2049466
+2004-12-01,France,France,Logement Collectif,19234,13965,1301162,929845
+2004-12-01,France,France,Logement en Résidence,2214,1782,101320,82595
+2004-12-01,France,France,Maison Individuelle Groupée,5010,3759,475475,360542
+2004-12-01,France,France,Maison Individuelle Pure,16918,15993,2414991,2032604
+2005-01-01,France,France,Logement Collectif,19350,16271,1309496,1077194
+2005-01-01,France,France,Logement en Résidence,2286,1621,100843,60182
+2005-01-01,France,France,Maison Individuelle Groupée,5794,4657,537643,445260
+2005-01-01,France,France,Maison Individuelle Pure,17878,16676,2270828,2119513
+2005-02-01,France,France,Logement Collectif,17578,15211,1182409,1023888
 2005-02-01,France,France,Logement en Résidence,1082,1260,50251,47178
-2005-02-01,France,France,Maison Individuelle Groupée,5505,4471,504448,418988
-2005-02-01,France,France,Maison Individuelle Pure,17696,15294,2254257,1929697
-2005-03-01,France,France,Logement Collectif,18328,15215,1213362,1035991
-2005-03-01,France,France,Logement en Résidence,2019,1785,106429,80071
-2005-03-01,France,France,Maison Individuelle Groupée,5030,4664,483500,448553
-2005-03-01,France,France,Maison Individuelle Pure,17361,15919,2219401,2042806
-2005-04-01,France,France,Logement Collectif,19101,14292,1293282,963774
-2005-04-01,France,France,Logement en Résidence,2346,1337,113773,73719
-2005-04-01,France,France,Maison Individuelle Groupée,5223,4703,493269,448348
-2005-04-01,France,France,Maison Individuelle Pure,17997,16304,2312336,2084576
-2005-05-01,France,France,Logement Collectif,17695,18342,1186151,1237304
-2005-05-01,France,France,Logement en Résidence,1254,1418,68285,63153
-2005-05-01,France,France,Maison Individuelle Groupée,5435,4577,521081,442194
-2005-05-01,France,France,Maison Individuelle Pure,17498,16741,2223186,2154575
-2005-06-01,France,France,Logement Collectif,23133,14912,1517600,1018554
-2005-06-01,France,France,Logement en Résidence,2094,2038,96805,91239
-2005-06-01,France,France,Maison Individuelle Groupée,5920,4491,569304,434078
-2005-06-01,France,France,Maison Individuelle Pure,17962,16243,2292644,2090764
-2005-07-01,France,France,Logement Collectif,19200,14097,1287919,939690
-2005-07-01,France,France,Logement en Résidence,2679,2258,120517,106278
-2005-07-01,France,France,Maison Individuelle Groupée,5821,4682,552840,450993
-2005-07-01,France,France,Maison Individuelle Pure,17964,16425,2268512,2098642
-2005-08-01,France,France,Logement Collectif,20980,16429,1393343,1060566
-2005-08-01,France,France,Logement en Résidence,2239,1721,90689,86254
-2005-08-01,France,France,Maison Individuelle Groupée,5467,4958,533561,467474
-2005-08-01,France,France,Maison Individuelle Pure,17504,16769,2263185,2139404
-2005-09-01,France,France,Logement Collectif,20993,17596,1405260,1200612
-2005-09-01,France,France,Logement en Résidence,2440,1587,118096,72145
-2005-09-01,France,France,Maison Individuelle Groupée,5619,4940,523410,474963
-2005-09-01,France,France,Maison Individuelle Pure,17972,16476,2304927,2108157
-2005-10-01,France,France,Logement Collectif,20044,15659,1351081,1072345
+2005-02-01,France,France,Maison Individuelle Groupée,5503,4467,504265,418614
+2005-02-01,France,France,Maison Individuelle Pure,17697,15292,2254384,1929444
+2005-03-01,France,France,Logement Collectif,18304,15215,1211774,1035991
+2005-03-01,France,France,Logement en Résidence,2017,1785,106323,80071
+2005-03-01,France,France,Maison Individuelle Groupée,5025,4664,483020,448553
+2005-03-01,France,France,Maison Individuelle Pure,17354,15916,2218506,2042420
+2005-04-01,France,France,Logement Collectif,19222,14292,1301474,963774
+2005-04-01,France,France,Logement en Résidence,2360,1337,114452,73719
+2005-04-01,France,France,Maison Individuelle Groupée,5221,4699,493080,447966
+2005-04-01,France,France,Maison Individuelle Pure,17994,16307,2311950,2084959
+2005-05-01,France,France,Logement Collectif,17698,18342,1186352,1237304
+2005-05-01,France,France,Logement en Résidence,1256,1418,68394,63153
+2005-05-01,France,France,Maison Individuelle Groupée,5437,4593,521273,443740
+2005-05-01,France,France,Maison Individuelle Pure,17493,16743,2222550,2154833
+2005-06-01,France,France,Logement Collectif,23128,14912,1517272,1018554
+2005-06-01,France,France,Logement en Résidence,2092,2038,96712,91239
+2005-06-01,France,France,Maison Individuelle Groupée,5915,4476,568823,432629
+2005-06-01,France,France,Maison Individuelle Pure,17962,16265,2292644,2093595
+2005-07-01,France,France,Logement Collectif,19193,14097,1287450,939690
+2005-07-01,France,France,Logement en Résidence,2677,2258,120427,106278
+2005-07-01,France,France,Maison Individuelle Groupée,5833,4695,553980,452245
+2005-07-01,France,France,Maison Individuelle Pure,17958,16411,2267755,2096853
+2005-08-01,France,France,Logement Collectif,21009,16429,1395269,1060566
+2005-08-01,France,France,Logement en Résidence,2243,1721,90851,86254
+2005-08-01,France,France,Maison Individuelle Groupée,5475,4946,534342,466342
+2005-08-01,France,France,Maison Individuelle Pure,17497,16792,2262280,2142338
+2005-09-01,France,France,Logement Collectif,20981,17596,1404457,1200612
+2005-09-01,France,France,Logement en Résidence,2439,1587,118048,72145
+2005-09-01,France,France,Maison Individuelle Groupée,5617,4944,523224,475348
+2005-09-01,France,France,Maison Individuelle Pure,17972,16457,2304927,2105726
+2005-10-01,France,France,Logement Collectif,20041,15659,1350879,1072345
 2005-10-01,France,France,Logement en Résidence,1897,1799,88992,76062
-2005-10-01,France,France,Maison Individuelle Groupée,6203,4646,597228,445188
-2005-10-01,France,France,Maison Individuelle Pure,17322,16034,2222307,2057867
-2005-11-01,France,France,Logement Collectif,21110,14590,1411850,1021060
-2005-11-01,France,France,Logement en Résidence,2295,1651,109094,75708
-2005-11-01,France,France,Maison Individuelle Groupée,5607,4736,540191,458168
-2005-11-01,France,France,Maison Individuelle Pure,18995,16937,2407982,2163054
-2005-12-01,France,France,Logement Collectif,26336,17993,1712224,1223140
+2005-10-01,France,France,Maison Individuelle Groupée,6200,4642,596939,444805
+2005-10-01,France,France,Maison Individuelle Pure,17331,16035,2223462,2057995
+2005-11-01,France,France,Logement Collectif,21090,14590,1410512,1021060
+2005-11-01,France,France,Logement en Résidence,2293,1651,108999,75708
+2005-11-01,France,France,Maison Individuelle Groupée,5606,4748,540095,459329
+2005-11-01,France,France,Maison Individuelle Pure,19001,16933,2408743,2162543
+2005-12-01,France,France,Logement Collectif,26320,17993,1711184,1223140
 2005-12-01,France,France,Logement en Résidence,2215,1554,98455,80804
-2005-12-01,France,France,Maison Individuelle Groupée,6015,4581,556657,437907
-2005-12-01,France,France,Maison Individuelle Pure,18228,17415,2336901,2201339
-2006-01-01,France,France,Logement Collectif,21882,17028,1450218,1135628
+2005-12-01,France,France,Maison Individuelle Groupée,6005,4576,555732,437429
+2005-12-01,France,France,Maison Individuelle Pure,18211,17416,2334721,2201465
+2006-01-01,France,France,Logement Collectif,21878,17028,1449953,1135628
 2006-01-01,France,France,Logement en Résidence,2677,1844,121522,87297
-2006-01-01,France,France,Maison Individuelle Groupée,6006,4339,562376,421712
-2006-01-01,France,France,Maison Individuelle Pure,18527,16859,2381844,2144192
-2006-02-01,France,France,Logement Collectif,23098,17067,1544085,1149223
-2006-02-01,France,France,Logement en Résidence,2601,2271,136400,87793
-2006-02-01,France,France,Maison Individuelle Groupée,5918,4766,575003,462573
-2006-02-01,France,France,Maison Individuelle Pure,18212,16628,2339888,2102572
-2006-03-01,France,France,Logement Collectif,24657,18208,1617832,1239623
-2006-03-01,France,France,Logement en Résidence,1289,1472,65125,68956
-2006-03-01,France,France,Maison Individuelle Groupée,5785,4575,548721,440802
-2006-03-01,France,France,Maison Individuelle Pure,18946,16952,2439652,2167150
-2006-04-01,France,France,Logement Collectif,23845,18072,1595839,1174700
-2006-04-01,France,France,Logement en Résidence,2793,1798,105971,67068
-2006-04-01,France,France,Maison Individuelle Groupée,6324,5152,582189,505579
-2006-04-01,France,France,Maison Individuelle Pure,18617,17342,2413215,2237632
-2006-05-01,France,France,Logement Collectif,22325,18405,1463128,1247251
-2006-05-01,France,France,Logement en Résidence,2498,2075,105499,82947
-2006-05-01,France,France,Maison Individuelle Groupée,6410,5689,603373,541522
-2006-05-01,France,France,Maison Individuelle Pure,18361,17288,2365325,2237929
-2006-06-01,France,France,Logement Collectif,25181,18631,1672227,1236318
-2006-06-01,France,France,Logement en Résidence,2658,1470,122496,67132
-2006-06-01,France,France,Maison Individuelle Groupée,6114,5270,559861,499227
-2006-06-01,France,France,Maison Individuelle Pure,18404,17522,2365608,2257032
-2006-07-01,France,France,Logement Collectif,23341,16257,1554299,1065186
-2006-07-01,France,France,Logement en Résidence,2625,1677,123236,72564
-2006-07-01,France,France,Maison Individuelle Groupée,5919,4122,563756,402832
-2006-07-01,France,France,Maison Individuelle Pure,18011,16653,2300179,2138904
-2006-08-01,France,France,Logement Collectif,22919,19988,1554099,1390653
-2006-08-01,France,France,Logement en Résidence,2968,1542,138703,83674
-2006-08-01,France,France,Maison Individuelle Groupée,6314,6043,596434,608742
-2006-08-01,France,France,Maison Individuelle Pure,17388,17038,2233765,2183606
-2006-09-01,France,France,Logement Collectif,19867,17250,1340921,1177633
+2006-01-01,France,France,Maison Individuelle Groupée,6013,4328,563031,420643
+2006-01-01,France,France,Maison Individuelle Pure,18529,16846,2382101,2142538
+2006-02-01,France,France,Logement Collectif,23095,17067,1543885,1149223
+2006-02-01,France,France,Logement en Résidence,2600,2271,136348,87793
+2006-02-01,France,France,Maison Individuelle Groupée,5918,4762,575003,462185
+2006-02-01,France,France,Maison Individuelle Pure,18212,16623,2339888,2101940
+2006-03-01,France,France,Logement Collectif,24642,18208,1616848,1239623
+2006-03-01,France,France,Logement en Résidence,1287,1472,65024,68956
+2006-03-01,France,France,Maison Individuelle Groupée,5783,4571,548532,440416
+2006-03-01,France,France,Maison Individuelle Pure,18952,16939,2440425,2165488
+2006-04-01,France,France,Logement Collectif,23923,18072,1601059,1174700
+2006-04-01,France,France,Logement en Résidence,2803,1798,106350,67068
+2006-04-01,France,France,Maison Individuelle Groupée,6315,5154,581360,505775
+2006-04-01,France,France,Maison Individuelle Pure,18623,17347,2413993,2238277
+2006-05-01,France,France,Logement Collectif,22324,18405,1463062,1247251
+2006-05-01,France,France,Logement en Résidence,2502,2075,105668,82947
+2006-05-01,France,France,Maison Individuelle Groupée,6411,5714,603467,543902
+2006-05-01,France,France,Maison Individuelle Pure,18352,17278,2364166,2236634
+2006-06-01,France,France,Logement Collectif,25168,18631,1671364,1236318
+2006-06-01,France,France,Logement en Résidence,2657,1470,122450,67132
+2006-06-01,France,France,Maison Individuelle Groupée,6109,5264,559403,498658
+2006-06-01,France,France,Maison Individuelle Pure,18402,17534,2365350,2258578
+2006-07-01,France,France,Logement Collectif,23325,16257,1553233,1065186
+2006-07-01,France,France,Logement en Résidence,2623,1677,123142,72564
+2006-07-01,France,France,Maison Individuelle Groupée,5919,4130,563756,403614
+2006-07-01,France,France,Maison Individuelle Pure,18012,16665,2300307,2140445
+2006-08-01,France,France,Logement Collectif,22943,19988,1555726,1390653
+2006-08-01,France,France,Logement en Résidence,2970,1542,138796,83674
+2006-08-01,France,France,Maison Individuelle Groupée,6320,6025,597000,606928
+2006-08-01,France,France,Maison Individuelle Pure,17385,17074,2233380,2188220
+2006-09-01,France,France,Logement Collectif,19853,17250,1339976,1177633
 2006-09-01,France,France,Logement en Résidence,2099,2176,94082,97287
-2006-09-01,France,France,Maison Individuelle Groupée,6130,4368,584084,427230
-2006-09-01,France,France,Maison Individuelle Pure,18075,16488,2324138,2134904
-2006-10-01,France,France,Logement Collectif,24082,18566,1634936,1264338
+2006-09-01,France,France,Maison Individuelle Groupée,6127,4374,583798,427817
+2006-09-01,France,France,Maison Individuelle Pure,18073,16469,2323881,2132444
+2006-10-01,France,France,Logement Collectif,24076,18566,1634529,1264338
 2006-10-01,France,France,Logement en Résidence,2241,1066,106679,48113
-2006-10-01,France,France,Maison Individuelle Groupée,6089,4486,556156,433715
-2006-10-01,France,France,Maison Individuelle Pure,18343,16413,2354893,2107300
-2006-11-01,France,France,Logement Collectif,25306,17362,1693028,1171810
-2006-11-01,France,France,Logement en Résidence,1798,2673,89274,112582
-2006-11-01,France,France,Maison Individuelle Groupée,7734,4721,683940,452582
-2006-11-01,France,France,Maison Individuelle Pure,17561,16902,2241829,2161482
-2006-12-01,France,France,Logement Collectif,24726,16367,1663192,1109770
+2006-10-01,France,France,Maison Individuelle Groupée,6093,4487,556522,433811
+2006-10-01,France,France,Maison Individuelle Pure,18348,16424,2355535,2108713
+2006-11-01,France,France,Logement Collectif,25292,17362,1692092,1171810
+2006-11-01,France,France,Logement en Résidence,1797,2673,89224,112582
+2006-11-01,France,France,Maison Individuelle Groupée,7736,4728,684117,453253
+2006-11-01,France,France,Maison Individuelle Pure,17567,16895,2242595,2160587
+2006-12-01,France,France,Logement Collectif,24706,16367,1661847,1109770
 2006-12-01,France,France,Logement en Résidence,2497,1355,117036,62888
-2006-12-01,France,France,Maison Individuelle Groupée,6838,4733,651110,459708
-2006-12-01,France,France,Maison Individuelle Pure,17040,16948,2210882,2164125
-2007-01-01,France,France,Logement Collectif,21963,17440,1475328,1179812
+2006-12-01,France,France,Maison Individuelle Groupée,6833,4726,650634,459028
+2006-12-01,France,France,Maison Individuelle Pure,17035,16947,2210233,2163997
+2007-01-01,France,France,Logement Collectif,21956,17440,1474858,1179812
 2007-01-01,France,France,Logement en Résidence,1905,2067,86695,107280
-2007-01-01,France,France,Maison Individuelle Groupée,6189,4858,581494,470814
-2007-01-01,France,France,Maison Individuelle Pure,16740,16473,2126876,2105367
-2007-02-01,France,France,Logement Collectif,24073,18103,1645258,1241109
-2007-02-01,France,France,Logement en Résidence,2235,1885,116953,84786
-2007-02-01,France,France,Maison Individuelle Groupée,6215,4607,575420,431118
-2007-02-01,France,France,Maison Individuelle Pure,17730,16381,2274123,2092222
-2007-03-01,France,France,Logement Collectif,24790,17268,1677183,1223909
-2007-03-01,France,France,Logement en Résidence,2863,2297,151599,104504
-2007-03-01,France,France,Maison Individuelle Groupée,6453,4809,610602,462546
-2007-03-01,France,France,Maison Individuelle Pure,18757,16292,2418415,2087311
-2007-04-01,France,France,Logement Collectif,21877,18051,1483808,1243507
-2007-04-01,France,France,Logement en Résidence,2106,1722,108046,72652
-2007-04-01,France,France,Maison Individuelle Groupée,6214,4834,571600,469943
-2007-04-01,France,France,Maison Individuelle Pure,17307,16460,2216411,2113815
-2007-05-01,France,France,Logement Collectif,22474,19032,1551301,1308033
+2007-01-01,France,France,Maison Individuelle Groupée,6195,4854,582058,470426
+2007-01-01,France,France,Maison Individuelle Pure,16735,16459,2126241,2103577
+2007-02-01,France,France,Logement Collectif,24068,18103,1644917,1241109
+2007-02-01,France,France,Logement en Résidence,2234,1885,116900,84786
+2007-02-01,France,France,Maison Individuelle Groupée,6213,4603,575235,430743
+2007-02-01,France,France,Maison Individuelle Pure,17728,16373,2273866,2091200
+2007-03-01,France,France,Logement Collectif,24775,17268,1676168,1223909
+2007-03-01,France,France,Logement en Résidence,2860,2297,151440,104504
+2007-03-01,France,France,Maison Individuelle Groupée,6438,4802,609182,461873
+2007-03-01,France,France,Maison Individuelle Pure,18753,16283,2417899,2086158
+2007-04-01,France,France,Logement Collectif,21989,18050,1491404,1243438
+2007-04-01,France,France,Logement en Résidence,2115,1722,108508,72652
+2007-04-01,France,France,Maison Individuelle Groupée,6215,4829,571692,469457
+2007-04-01,France,France,Maison Individuelle Pure,17326,16469,2218844,2114971
+2007-05-01,France,France,Logement Collectif,22481,19032,1551784,1308033
 2007-05-01,France,France,Logement en Résidence,2736,1946,148631,84545
-2007-05-01,France,France,Maison Individuelle Groupée,5792,4913,551754,475196
-2007-05-01,France,France,Maison Individuelle Pure,18243,16671,2337394,2148351
-2007-06-01,France,France,Logement Collectif,22931,18262,1525828,1239866
+2007-05-01,France,France,Maison Individuelle Groupée,5791,4932,551659,477034
+2007-05-01,France,France,Maison Individuelle Pure,18260,16651,2339572,2145773
+2007-06-01,France,France,Logement Collectif,22925,18262,1525429,1239866
 2007-06-01,France,France,Logement en Résidence,2144,1867,97990,85816
-2007-06-01,France,France,Maison Individuelle Groupée,5516,4796,504862,467027
-2007-06-01,France,France,Maison Individuelle Pure,17950,16574,2296944,2150673
-2007-07-01,France,France,Logement Collectif,21769,20437,1468166,1364235
-2007-07-01,France,France,Logement en Résidence,2236,2085,117373,87629
-2007-07-01,France,France,Maison Individuelle Groupée,5708,4740,529166,465105
-2007-07-01,France,France,Maison Individuelle Pure,17968,16317,2297832,2094162
-2007-08-01,France,France,Logement Collectif,22277,15711,1441443,1071524
-2007-08-01,France,France,Logement en Résidence,1762,1669,88252,62641
-2007-08-01,France,France,Maison Individuelle Groupée,6491,4290,627361,394802
-2007-08-01,France,France,Maison Individuelle Pure,18308,17164,2330088,2226834
-2007-09-01,France,France,Logement Collectif,18230,17207,1221641,1192652
+2007-06-01,France,France,Maison Individuelle Groupée,5514,4797,504679,467125
+2007-06-01,France,France,Maison Individuelle Pure,17940,16586,2295665,2152230
+2007-07-01,France,France,Logement Collectif,21767,20437,1468032,1364235
+2007-07-01,France,France,Logement en Résidence,2235,2085,117321,87629
+2007-07-01,France,France,Maison Individuelle Groupée,5720,4744,530279,465498
+2007-07-01,France,France,Maison Individuelle Pure,17974,16325,2298599,2095188
+2007-08-01,France,France,Logement Collectif,22298,15711,1442802,1071524
+2007-08-01,France,France,Logement en Résidence,1763,1669,88302,62641
+2007-08-01,France,France,Maison Individuelle Groupée,6497,4272,627941,393145
+2007-08-01,France,France,Maison Individuelle Pure,18298,17186,2328816,2229688
+2007-09-01,France,France,Logement Collectif,18212,17207,1220435,1192652
 2007-09-01,France,France,Logement en Résidence,2734,1703,147306,86864
-2007-09-01,France,France,Maison Individuelle Groupée,5654,4599,529929,446484
-2007-09-01,France,France,Maison Individuelle Pure,18555,16454,2382107,2113212
-2007-10-01,France,France,Logement Collectif,20977,18952,1395431,1277238
-2007-10-01,France,France,Logement en Résidence,2496,2206,123373,93885
-2007-10-01,France,France,Maison Individuelle Groupée,5858,4738,559584,465981
-2007-10-01,France,France,Maison Individuelle Pure,17613,16608,2270632,2139408
-2007-11-01,France,France,Logement Collectif,18876,16697,1254982,1166457
-2007-11-01,France,France,Logement en Résidence,2364,1544,113160,79987
-2007-11-01,France,France,Maison Individuelle Groupée,5429,3660,501484,369948
-2007-11-01,France,France,Maison Individuelle Pure,14055,16487,1798236,2101308
-2007-12-01,France,France,Logement Collectif,21108,15199,1419943,1061635
-2007-12-01,France,France,Logement en Résidence,2728,1368,151865,62166
-2007-12-01,France,France,Maison Individuelle Groupée,5464,4489,504765,417468
-2007-12-01,France,France,Maison Individuelle Pure,16469,15827,2097844,2019320
-2008-01-01,France,France,Logement Collectif,21555,18160,1479190,1306914
-2008-01-01,France,France,Logement en Résidence,1819,995,101289,56383
-2008-01-01,France,France,Maison Individuelle Groupée,5963,4725,557199,460026
-2008-01-01,France,France,Maison Individuelle Pure,16434,16085,2069324,2045510
-2008-02-01,France,France,Logement Collectif,21488,17586,1428508,1260831
+2007-09-01,France,France,Maison Individuelle Groupée,5647,4606,529273,447164
+2007-09-01,France,France,Maison Individuelle Pure,18562,16442,2383006,2111671
+2007-10-01,France,France,Logement Collectif,20973,18952,1395165,1277238
+2007-10-01,France,France,Logement en Résidence,2497,2206,123423,93885
+2007-10-01,France,France,Maison Individuelle Groupée,5864,4744,560157,466571
+2007-10-01,France,France,Maison Individuelle Pure,17614,16616,2270760,2140438
+2007-11-01,France,France,Logement Collectif,18867,16697,1254383,1166457
+2007-11-01,France,France,Logement en Résidence,2363,1544,113112,79987
+2007-11-01,France,France,Maison Individuelle Groupée,5432,3665,501761,370453
+2007-11-01,France,France,Maison Individuelle Pure,14047,16474,1797212,2099652
+2007-12-01,France,France,Logement Collectif,21103,15199,1419606,1061635
+2007-12-01,France,France,Logement en Résidence,2725,1368,151698,62166
+2007-12-01,France,France,Maison Individuelle Groupée,5464,4471,504765,415794
+2007-12-01,France,France,Maison Individuelle Pure,16487,15837,2100137,2020595
+2008-01-01,France,France,Logement Collectif,21554,18160,1479121,1306914
+2008-01-01,France,France,Logement en Résidence,1817,995,101178,56383
+2008-01-01,France,France,Maison Individuelle Groupée,5962,4723,557105,459832
+2008-01-01,France,France,Maison Individuelle Pure,16434,16073,2069324,2043984
+2008-02-01,France,France,Logement Collectif,21487,17586,1428442,1260831
 2008-02-01,France,France,Logement en Résidence,2862,2111,133011,79191
-2008-02-01,France,France,Maison Individuelle Groupée,6927,4872,617638,490006
-2008-02-01,France,France,Maison Individuelle Pure,15789,16256,1966937,2068453
-2008-03-01,France,France,Logement Collectif,21792,15105,1501279,1044465
-2008-03-01,France,France,Logement en Résidence,2435,2321,138745,134862
-2008-03-01,France,France,Maison Individuelle Groupée,6964,4455,625214,427688
-2008-03-01,France,France,Maison Individuelle Pure,15516,14329,1955973,1821097
-2008-04-01,France,France,Logement Collectif,18823,15041,1257209,1092546
-2008-04-01,France,France,Logement en Résidence,2279,2090,130487,87544
-2008-04-01,France,France,Maison Individuelle Groupée,5612,3922,512882,400496
-2008-04-01,France,France,Maison Individuelle Pure,15426,14338,1956836,1834073
-2008-05-01,France,France,Logement Collectif,18864,14419,1200900,1030238
-2008-05-01,France,France,Logement en Résidence,3065,1912,146490,114775
-2008-05-01,France,France,Maison Individuelle Groupée,5982,3877,543070,374136
-2008-05-01,France,France,Maison Individuelle Pure,14488,14617,1829444,1874177
-2008-06-01,France,France,Logement Collectif,15365,13775,980155,983121
-2008-06-01,France,France,Logement en Résidence,3791,2164,206232,98942
-2008-06-01,France,France,Maison Individuelle Groupée,5842,4067,501375,394644
-2008-06-01,France,France,Maison Individuelle Pure,14018,14073,1761039,1788211
-2008-07-01,France,France,Logement Collectif,15399,13327,1016821,921708
+2008-02-01,France,France,Maison Individuelle Groupée,6926,4869,617548,489704
+2008-02-01,France,France,Maison Individuelle Pure,15784,16229,1966314,2065017
+2008-03-01,France,France,Logement Collectif,21770,15105,1499763,1044465
+2008-03-01,France,France,Logement en Résidence,2431,2321,138517,134862
+2008-03-01,France,France,Maison Individuelle Groupée,6954,4459,624316,428072
+2008-03-01,France,France,Maison Individuelle Pure,15530,14335,1957738,1821859
+2008-04-01,France,France,Logement Collectif,18925,15041,1264022,1092546
+2008-04-01,France,France,Logement en Résidence,2291,2090,131174,87544
+2008-04-01,France,France,Maison Individuelle Groupée,5615,3917,513156,399985
+2008-04-01,France,France,Maison Individuelle Pure,15429,14337,1957217,1833945
+2008-05-01,France,France,Logement Collectif,18856,14419,1200390,1030238
+2008-05-01,France,France,Logement en Résidence,3066,1912,146538,114775
+2008-05-01,France,France,Maison Individuelle Groupée,5981,3887,542979,375102
+2008-05-01,France,France,Maison Individuelle Pure,14476,14601,1827929,1872125
+2008-06-01,France,France,Logement Collectif,15368,13775,980346,983121
+2008-06-01,France,France,Logement en Résidence,3790,2164,206178,98942
+2008-06-01,France,France,Maison Individuelle Groupée,5847,4067,501804,394644
+2008-06-01,France,France,Maison Individuelle Pure,14030,14090,1762546,1790371
+2008-07-01,France,France,Logement Collectif,15387,13327,1016029,921708
 2008-07-01,France,France,Logement en Résidence,2248,145,111878,6980
-2008-07-01,France,France,Maison Individuelle Groupée,5471,4185,495308,407517
-2008-07-01,France,France,Maison Individuelle Pure,13954,13982,1748125,1782087
-2008-08-01,France,France,Logement Collectif,14510,13445,987338,875130
-2008-08-01,France,France,Logement en Résidence,2695,1830,139910,84076
-2008-08-01,France,France,Maison Individuelle Groupée,5168,3754,451344,362164
-2008-08-01,France,France,Maison Individuelle Pure,14200,13463,1772210,1708716
-2008-09-01,France,France,Logement Collectif,14911,13084,997990,942726
+2008-07-01,France,France,Maison Individuelle Groupée,5468,4193,495036,408296
+2008-07-01,France,France,Maison Individuelle Pure,13939,13985,1746246,1782469
+2008-08-01,France,France,Logement Collectif,14507,13444,987134,875064
+2008-08-01,France,France,Logement en Résidence,2696,1831,139961,84122
+2008-08-01,France,France,Maison Individuelle Groupée,5171,3743,451606,361103
+2008-08-01,France,France,Maison Individuelle Pure,14196,13480,1771710,1710873
+2008-09-01,France,France,Logement Collectif,14902,13084,997387,942726
 2008-09-01,France,France,Logement en Résidence,2621,1437,142767,73704
-2008-09-01,France,France,Maison Individuelle Groupée,4783,3991,431432,383597
-2008-09-01,France,France,Maison Individuelle Pure,13316,13220,1672594,1674376
+2008-09-01,France,France,Maison Individuelle Groupée,4782,3990,431342,383501
+2008-09-01,France,France,Maison Individuelle Pure,13320,13222,1673096,1674630
 2008-10-01,France,France,Logement Collectif,16436,12481,1088415,811083
 2008-10-01,France,France,Logement en Résidence,3164,1328,191501,66400
-2008-10-01,France,France,Maison Individuelle Groupée,5497,3550,497452,334898
-2008-10-01,France,France,Maison Individuelle Pure,12913,13046,1604681,1646385
-2008-11-01,France,France,Logement Collectif,13559,8204,886631,563987
-2008-11-01,France,France,Logement en Résidence,2995,1227,142212,55517
-2008-11-01,France,France,Maison Individuelle Groupée,5194,3427,469340,311360
-2008-11-01,France,France,Maison Individuelle Pure,12142,12779,1489205,1590653
-2008-12-01,France,France,Logement Collectif,11698,9722,769655,663933
+2008-10-01,France,France,Maison Individuelle Groupée,5497,3555,497452,335370
+2008-10-01,France,France,Maison Individuelle Pure,12913,13040,1604681,1645628
+2008-11-01,France,France,Logement Collectif,13551,8204,886108,563987
+2008-11-01,France,France,Logement en Résidence,2993,1227,142118,55517
+2008-11-01,France,France,Maison Individuelle Groupée,5195,3435,469431,312086
+2008-11-01,France,France,Maison Individuelle Pure,12151,12774,1490308,1590031
+2008-12-01,France,France,Logement Collectif,11695,9722,769458,663933
 2008-12-01,France,France,Logement en Résidence,1533,1452,84386,58492
-2008-12-01,France,France,Maison Individuelle Groupée,5338,2470,464114,259253
-2008-12-01,France,France,Maison Individuelle Pure,12223,11729,1497311,1457614
-2009-01-01,France,France,Logement Collectif,14305,11453,968080,819151
-2009-01-01,France,France,Logement en Résidence,2835,1293,146725,60703
-2009-01-01,France,France,Maison Individuelle Groupée,5244,3134,454880,316992
-2009-01-01,France,France,Maison Individuelle Pure,10887,11170,1335712,1379134
-2009-02-01,France,France,Logement Collectif,11365,9625,817973,681002
+2008-12-01,France,France,Maison Individuelle Groupée,5348,2462,464983,258413
+2008-12-01,France,France,Maison Individuelle Pure,12226,11725,1497679,1457117
+2009-01-01,France,France,Logement Collectif,14308,11453,968283,819151
+2009-01-01,France,France,Logement en Résidence,2831,1293,146518,60703
+2009-01-01,France,France,Maison Individuelle Groupée,5242,3134,454706,316992
+2009-01-01,France,France,Maison Individuelle Pure,10879,11164,1334731,1378393
+2009-02-01,France,France,Logement Collectif,11362,9625,817757,681002
 2009-02-01,France,France,Logement en Résidence,2792,1564,165276,67982
-2009-02-01,France,France,Maison Individuelle Groupée,4597,3390,407775,315340
-2009-02-01,France,France,Maison Individuelle Pure,9641,11242,1188577,1390948
-2009-03-01,France,France,Logement Collectif,11885,11306,788670,786461
-2009-03-01,France,France,Logement en Résidence,2757,964,142033,42631
-2009-03-01,France,France,Maison Individuelle Groupée,4615,3236,403371,316082
-2009-03-01,France,France,Maison Individuelle Pure,10527,10630,1287128,1325239
-2009-04-01,France,France,Logement Collectif,11641,13312,757781,930636
-2009-04-01,France,France,Logement en Résidence,2317,1734,120069,103973
-2009-04-01,France,France,Maison Individuelle Groupée,5179,3429,438420,329379
-2009-04-01,France,France,Maison Individuelle Pure,11106,10458,1357258,1300965
-2009-05-01,France,France,Logement Collectif,10577,11988,707126,827656
+2009-02-01,France,France,Maison Individuelle Groupée,4595,3388,407597,315154
+2009-02-01,France,France,Maison Individuelle Pure,9641,11230,1188577,1389464
+2009-03-01,France,France,Logement Collectif,11879,11306,788272,786461
+2009-03-01,France,France,Logement en Résidence,2750,964,141672,42631
+2009-03-01,France,France,Maison Individuelle Groupée,4613,3237,403196,316180
+2009-03-01,France,France,Maison Individuelle Pure,10535,10640,1288106,1326485
+2009-04-01,France,France,Logement Collectif,11679,13312,760254,930636
+2009-04-01,France,France,Logement en Résidence,2325,1734,120483,103973
+2009-04-01,France,France,Maison Individuelle Groupée,5174,3426,437997,329090
+2009-04-01,France,France,Maison Individuelle Pure,11112,10455,1357992,1300592
+2009-05-01,France,France,Logement Collectif,10572,11988,706792,827656
 2009-05-01,France,France,Logement en Résidence,2296,1463,134980,69717
-2009-05-01,France,France,Maison Individuelle Groupée,4552,3490,399656,364597
-2009-05-01,France,France,Maison Individuelle Pure,11057,10242,1372142,1264651
-2009-06-01,France,France,Logement Collectif,9832,13110,701928,881238
-2009-06-01,France,France,Logement en Résidence,2187,1833,112862,100021
-2009-06-01,France,France,Maison Individuelle Groupée,5248,3857,452703,376035
-2009-06-01,France,France,Maison Individuelle Pure,11270,10740,1369999,1339526
-2009-07-01,France,France,Logement Collectif,12237,15484,839959,1081578
-2009-07-01,France,France,Logement en Résidence,2638,2014,143827,97791
-2009-07-01,France,France,Maison Individuelle Groupée,5223,3649,462266,381933
-2009-07-01,France,France,Maison Individuelle Pure,11502,10860,1395955,1349624
-2009-08-01,France,France,Logement Collectif,11712,16096,791363,1172521
-2009-08-01,France,France,Logement en Résidence,2438,2736,136635,213812
-2009-08-01,France,France,Maison Individuelle Groupée,5423,4006,455798,423146
-2009-08-01,France,France,Maison Individuelle Pure,11528,10692,1411790,1343350
-2009-09-01,France,France,Logement Collectif,12322,12344,831538,878270
+2009-05-01,France,France,Maison Individuelle Groupée,4554,3495,399832,365120
+2009-05-01,France,France,Maison Individuelle Pure,11057,10244,1372142,1264898
+2009-06-01,France,France,Logement Collectif,9828,13110,701642,881238
+2009-06-01,France,France,Logement en Résidence,2187,1834,112862,100075
+2009-06-01,France,France,Maison Individuelle Groupée,5249,3858,452790,376132
+2009-06-01,France,France,Maison Individuelle Pure,11268,10752,1369756,1341023
+2009-07-01,France,France,Logement Collectif,12241,15484,840234,1081578
+2009-07-01,France,France,Logement en Résidence,2637,2014,143772,97791
+2009-07-01,France,France,Maison Individuelle Groupée,5227,3653,462620,382352
+2009-07-01,France,France,Maison Individuelle Pure,11507,10854,1396562,1348878
+2009-08-01,France,France,Logement Collectif,11713,16096,791430,1172521
+2009-08-01,France,France,Logement en Résidence,2437,2736,136579,213812
+2009-08-01,France,France,Maison Individuelle Groupée,5435,3996,456807,422090
+2009-08-01,France,France,Maison Individuelle Pure,11536,10704,1412770,1344857
+2009-09-01,France,France,Logement Collectif,12310,12344,830728,878270
 2009-09-01,France,France,Logement en Résidence,2882,1039,158659,54398
-2009-09-01,France,France,Maison Individuelle Groupée,5158,3822,440387,353070
-2009-09-01,France,France,Maison Individuelle Pure,11916,10559,1450467,1306546
-2009-10-01,France,France,Logement Collectif,15132,11322,999432,779640
-2009-10-01,France,France,Logement en Résidence,1418,2067,61908,108342
-2009-10-01,France,France,Maison Individuelle Groupée,5474,4597,484513,434313
-2009-10-01,France,France,Maison Individuelle Pure,12450,10561,1506551,1285436
-2009-11-01,France,France,Logement Collectif,13004,12855,884098,877742
-2009-11-01,France,France,Logement en Résidence,3045,926,160568,52775
-2009-11-01,France,France,Maison Individuelle Groupée,5709,4236,496604,420847
-2009-11-01,France,France,Maison Individuelle Pure,12589,10806,1514791,1306636
-2009-12-01,France,France,Logement Collectif,12181,13227,801526,888877
-2009-12-01,France,France,Logement en Résidence,3708,2239,183540,95927
-2009-12-01,France,France,Maison Individuelle Groupée,5546,4386,472067,428083
-2009-12-01,France,France,Maison Individuelle Pure,12726,10938,1531859,1325032
-2010-01-01,France,France,Logement Collectif,13121,12072,914660,819100
-2010-01-01,France,France,Logement en Résidence,3953,1950,135878,102998
-2010-01-01,France,France,Maison Individuelle Groupée,5404,4064,466954,393255
-2010-01-01,France,France,Maison Individuelle Pure,13088,10147,1583339,1227266
-2010-02-01,France,France,Logement Collectif,16437,12810,1081357,899674
-2010-02-01,France,France,Logement en Résidence,2076,1516,106423,68691
-2010-02-01,France,France,Maison Individuelle Groupée,5991,3989,533645,376484
-2010-02-01,France,France,Maison Individuelle Pure,12991,10803,1577065,1299152
-2010-03-01,France,France,Logement Collectif,18458,12583,1211310,900913
-2010-03-01,France,France,Logement en Résidence,2745,1838,128365,89112
-2010-03-01,France,France,Maison Individuelle Groupée,6334,4274,542115,387012
-2010-03-01,France,France,Maison Individuelle Pure,13775,11912,1670542,1448178
-2010-04-01,France,France,Logement Collectif,16205,13568,1047662,934274
-2010-04-01,France,France,Logement en Résidence,4548,1423,225654,72702
-2010-04-01,France,France,Maison Individuelle Groupée,5724,4518,478353,433031
-2010-04-01,France,France,Maison Individuelle Pure,13663,12217,1670182,1502228
-2010-05-01,France,France,Logement Collectif,16785,14270,1105502,967822
-2010-05-01,France,France,Logement en Résidence,2296,1857,101117,103044
-2010-05-01,France,France,Maison Individuelle Groupée,5634,4875,484579,476032
-2010-05-01,France,France,Maison Individuelle Pure,14046,12219,1701693,1497409
-2010-06-01,France,France,Logement Collectif,17119,14874,1117149,1003880
-2010-06-01,France,France,Logement en Résidence,2575,2003,118492,89522
-2010-06-01,France,France,Maison Individuelle Groupée,5378,4583,528890,423363
-2010-06-01,France,France,Maison Individuelle Pure,14855,12574,1786960,1532511
-2010-07-01,France,France,Logement Collectif,15989,14088,1045936,949132
-2010-07-01,France,France,Logement en Résidence,4761,2871,228605,126142
-2010-07-01,France,France,Maison Individuelle Groupée,6764,4582,581617,447995
-2010-07-01,France,France,Maison Individuelle Pure,15703,13252,1888351,1613361
-2010-08-01,France,France,Logement Collectif,15511,18124,996485,1184717
-2010-08-01,France,France,Logement en Résidence,2779,3097,147626,135523
-2010-08-01,France,France,Maison Individuelle Groupée,5263,5387,452442,496668
-2010-08-01,France,France,Maison Individuelle Pure,14685,13031,1779270,1602325
-2010-09-01,France,France,Logement Collectif,18062,16490,1169330,1136626
+2009-09-01,France,France,Maison Individuelle Groupée,5157,3826,440302,353440
+2009-09-01,France,France,Maison Individuelle Pure,11919,10564,1450833,1307164
+2009-10-01,France,France,Logement Collectif,15125,11322,998970,779640
+2009-10-01,France,France,Logement en Résidence,1419,2067,61952,108342
+2009-10-01,France,France,Maison Individuelle Groupée,5468,4598,483982,434407
+2009-10-01,France,France,Maison Individuelle Pure,12445,10554,1505946,1284584
+2009-11-01,France,France,Logement Collectif,13001,12855,883894,877742
+2009-11-01,France,France,Logement en Résidence,3045,925,160568,52718
+2009-11-01,France,France,Maison Individuelle Groupée,5710,4239,496691,421145
+2009-11-01,France,France,Maison Individuelle Pure,12588,10809,1514671,1306998
+2009-12-01,France,France,Logement Collectif,12172,13226,800934,888810
+2009-12-01,France,France,Logement en Résidence,3711,2239,183689,95927
+2009-12-01,France,France,Maison Individuelle Groupée,5543,4376,471812,427107
+2009-12-01,France,France,Maison Individuelle Pure,12722,10939,1531378,1325153
+2010-01-01,France,France,Logement Collectif,13125,12073,914939,819167
+2010-01-01,France,France,Logement en Résidence,3946,1950,135637,102998
+2010-01-01,France,France,Maison Individuelle Groupée,5402,4067,466781,393545
+2010-01-01,France,France,Maison Individuelle Pure,13089,10152,1583429,1227871
+2010-02-01,France,France,Logement Collectif,16435,12810,1081226,899674
+2010-02-01,France,France,Logement en Résidence,2077,1516,106474,68691
+2010-02-01,France,France,Maison Individuelle Groupée,5989,3988,533467,376390
+2010-02-01,France,France,Maison Individuelle Pure,12989,10795,1576822,1298190
+2010-03-01,France,France,Logement Collectif,18454,12583,1211047,900913
+2010-03-01,France,France,Logement en Résidence,2735,1838,127898,89112
+2010-03-01,France,France,Maison Individuelle Groupée,6333,4278,542029,387374
+2010-03-01,France,France,Maison Individuelle Pure,13781,11918,1671269,1448907
+2010-04-01,France,France,Logement Collectif,16253,13568,1050765,934274
+2010-04-01,France,France,Logement en Résidence,4563,1423,226398,72702
+2010-04-01,France,France,Maison Individuelle Groupée,5720,4512,478019,432456
+2010-04-01,France,France,Maison Individuelle Pure,13669,12217,1670915,1502228
+2010-05-01,France,France,Logement Collectif,16788,14269,1105699,967754
+2010-05-01,France,France,Logement en Résidence,2294,1857,101029,103044
+2010-05-01,France,France,Maison Individuelle Groupée,5652,4875,486128,476032
+2010-05-01,France,France,Maison Individuelle Pure,14060,12218,1703390,1497287
+2010-06-01,France,France,Logement Collectif,17111,14877,1116627,1004082
+2010-06-01,France,France,Logement en Résidence,2576,2003,118538,89522
+2010-06-01,France,France,Maison Individuelle Groupée,5381,4584,529185,423455
+2010-06-01,France,France,Maison Individuelle Pure,14849,12574,1786239,1532511
+2010-07-01,France,France,Logement Collectif,15985,14088,1045674,949132
+2010-07-01,France,France,Logement en Résidence,4763,2871,228701,126142
+2010-07-01,France,France,Maison Individuelle Groupée,6756,4578,580929,447604
+2010-07-01,France,France,Maison Individuelle Pure,15689,13254,1886667,1613604
+2010-08-01,France,France,Logement Collectif,15504,18122,996036,1184586
+2010-08-01,France,France,Logement en Résidence,2780,3098,147679,135567
+2010-08-01,France,France,Maison Individuelle Groupée,5271,5379,453130,495931
+2010-08-01,France,France,Maison Individuelle Pure,14680,13049,1778664,1604539
+2010-09-01,France,France,Logement Collectif,18053,16489,1168748,1136557
 2010-09-01,France,France,Logement en Résidence,2261,2544,106720,117264
-2010-09-01,France,France,Maison Individuelle Groupée,6002,4848,502061,448728
-2010-09-01,France,France,Maison Individuelle Pure,13620,13385,1676671,1620082
-2010-10-01,France,France,Logement Collectif,16137,18584,1064092,1209980
-2010-10-01,France,France,Logement en Résidence,2643,2587,132714,117168
-2010-10-01,France,France,Maison Individuelle Groupée,6079,4813,519873,432799
-2010-10-01,France,France,Maison Individuelle Pure,14061,13245,1717945,1593965
-2010-11-01,France,France,Logement Collectif,15306,16581,1000831,1071852
-2010-11-01,France,France,Logement en Résidence,1972,3164,102568,157715
-2010-11-01,France,France,Maison Individuelle Groupée,5295,5395,475668,487309
-2010-11-01,France,France,Maison Individuelle Pure,14420,12923,1742724,1563510
-2010-12-01,France,France,Logement Collectif,16518,14995,1087657,986111
-2010-12-01,France,France,Logement en Résidence,2359,2059,120815,99469
-2010-12-01,France,France,Maison Individuelle Groupée,5225,4174,453200,389980
-2010-12-01,France,France,Maison Individuelle Pure,14902,14065,1805438,1728990
-2011-01-01,France,France,Logement Collectif,18761,13310,1204924,878459
-2011-01-01,France,France,Logement en Résidence,1989,2576,89626,117819
-2011-01-01,France,France,Maison Individuelle Groupée,7066,5102,593935,548186
-2011-01-01,France,France,Maison Individuelle Pure,14809,13529,1805823,1628525
+2010-09-01,France,France,Maison Individuelle Groupée,5995,4850,501475,448913
+2010-09-01,France,France,Maison Individuelle Pure,13626,13392,1677410,1620929
+2010-10-01,France,France,Logement Collectif,16129,18584,1063564,1209980
+2010-10-01,France,France,Logement en Résidence,2645,2586,132815,117122
+2010-10-01,France,France,Maison Individuelle Groupée,6079,4815,519873,432979
+2010-10-01,France,France,Maison Individuelle Pure,14063,13235,1718189,1592762
+2010-11-01,France,France,Logement Collectif,15296,16580,1000178,1071787
+2010-11-01,France,France,Logement en Résidence,1973,3164,102620,157715
+2010-11-01,France,France,Maison Individuelle Groupée,5300,5406,476117,488303
+2010-11-01,France,France,Maison Individuelle Pure,14412,12929,1741757,1564236
+2010-12-01,France,France,Logement Collectif,16523,14995,1087986,986111
+2010-12-01,France,France,Logement en Résidence,2360,2059,120866,99469
+2010-12-01,France,France,Maison Individuelle Groupée,5230,4173,453634,389887
+2010-12-01,France,France,Maison Individuelle Pure,14907,14041,1806044,1726039
+2011-01-01,France,France,Logement Collectif,18773,13312,1205695,878591
+2011-01-01,France,France,Logement en Résidence,1985,2576,89446,117819
+2011-01-01,France,France,Maison Individuelle Groupée,7074,5097,594608,547649
+2011-01-01,France,France,Maison Individuelle Pure,14822,13537,1807408,1629488
 2011-02-01,France,France,Logement Collectif,16698,13122,1091595,910898
-2011-02-01,France,France,Logement en Résidence,1870,1760,94813,85125
-2011-02-01,France,France,Maison Individuelle Groupée,5300,4882,462172,450506
-2011-02-01,France,France,Maison Individuelle Pure,14461,13670,1763294,1639810
-2011-03-01,France,France,Logement Collectif,16505,14972,1081462,988547
-2011-03-01,France,France,Logement en Résidence,2662,1595,135369,77900
-2011-03-01,France,France,Maison Individuelle Groupée,5554,4799,498715,434050
-2011-03-01,France,France,Maison Individuelle Pure,14052,13327,1743141,1621673
-2011-04-01,France,France,Logement Collectif,17072,13278,1127394,921320
-2011-04-01,France,France,Logement en Résidence,3075,2711,141000,140900
-2011-04-01,France,France,Maison Individuelle Groupée,5300,4992,465464,467630
-2011-04-01,France,France,Maison Individuelle Pure,14682,13361,1805558,1656176
-2011-05-01,France,France,Logement Collectif,20028,15981,1321399,1056258
-2011-05-01,France,France,Logement en Résidence,3289,2715,155748,144205
-2011-05-01,France,France,Maison Individuelle Groupée,6161,4935,529807,452445
-2011-05-01,France,France,Maison Individuelle Pure,15370,13300,1890636,1630090
-2011-06-01,France,France,Logement Collectif,20067,12288,1293567,814137
-2011-06-01,France,France,Logement en Résidence,2268,1323,109395,62141
-2011-06-01,France,France,Maison Individuelle Groupée,6402,4334,556970,394326
-2011-06-01,France,France,Maison Individuelle Pure,14539,12786,1797727,1578295
-2011-07-01,France,France,Logement Collectif,21374,15360,1407884,1034367
-2011-07-01,France,France,Logement en Résidence,3265,1165,167348,57221
-2011-07-01,France,France,Maison Individuelle Groupée,6319,4820,570072,458439
-2011-07-01,France,France,Maison Individuelle Pure,13932,12713,1720070,1553087
-2011-08-01,France,France,Logement Collectif,23575,17379,1528006,1189219
-2011-08-01,France,France,Logement en Résidence,2378,1634,114941,85569
-2011-08-01,France,France,Maison Individuelle Groupée,5773,4420,504460,412365
-2011-08-01,France,France,Maison Individuelle Pure,13430,13383,1657755,1667883
-2011-09-01,France,France,Logement Collectif,24162,15716,1573190,1041552
+2011-02-01,France,France,Logement en Résidence,1872,1759,94914,85077
+2011-02-01,France,France,Maison Individuelle Groupée,5300,4881,462172,450414
+2011-02-01,France,France,Maison Individuelle Pure,14458,13668,1762929,1639570
+2011-03-01,France,France,Logement Collectif,16507,14973,1081593,988613
+2011-03-01,France,France,Logement en Résidence,2650,1595,134759,77900
+2011-03-01,France,France,Maison Individuelle Groupée,5546,4804,498096,434503
+2011-03-01,France,France,Maison Individuelle Pure,14048,13332,1742645,1622282
+2011-04-01,France,France,Logement Collectif,17092,13278,1128715,921320
+2011-04-01,France,France,Logement en Résidence,3082,2710,141321,140848
+2011-04-01,France,France,Maison Individuelle Groupée,5295,4987,465025,467162
+2011-04-01,France,France,Maison Individuelle Pure,14679,13366,1805189,1656795
+2011-05-01,France,France,Logement Collectif,20038,15980,1322059,1056192
+2011-05-01,France,France,Logement en Résidence,3290,2715,155795,144205
+2011-05-01,France,France,Maison Individuelle Groupée,6168,4926,530409,451620
+2011-05-01,France,France,Maison Individuelle Pure,15353,13304,1888438,1630580
+2011-06-01,France,France,Logement Collectif,20057,12290,1292922,814270
+2011-06-01,France,France,Logement en Résidence,2269,1324,109443,62188
+2011-06-01,France,France,Maison Individuelle Groupée,6403,4339,557057,394781
+2011-06-01,France,France,Maison Individuelle Pure,14552,12780,1799334,1577554
+2011-07-01,France,France,Logement Collectif,21372,15359,1407753,1034300
+2011-07-01,France,France,Logement en Résidence,3267,1165,167450,57221
+2011-07-01,France,France,Maison Individuelle Groupée,6326,4825,570704,458914
+2011-07-01,France,France,Maison Individuelle Pure,13929,12710,1719700,1552721
+2011-08-01,France,France,Logement Collectif,23592,17380,1528298,1187747
+2011-08-01,France,France,Logement en Résidence,2380,1633,115038,85306
+2011-08-01,France,France,Maison Individuelle Groupée,5755,4422,505292,414603
+2011-08-01,France,France,Maison Individuelle Pure,13427,13391,1657385,1668880
+2011-09-01,France,France,Logement Collectif,24156,15714,1572799,1041419
 2011-09-01,France,France,Logement en Résidence,3051,2423,144670,115028
-2011-09-01,France,France,Maison Individuelle Groupée,6439,4364,552078,394508
-2011-09-01,France,France,Maison Individuelle Pure,13304,12998,1657115,1615969
-2011-10-01,France,France,Logement Collectif,19459,17598,1289246,1156196
-2011-10-01,France,France,Logement en Résidence,3461,1957,165215,105920
-2011-10-01,France,France,Maison Individuelle Groupée,5658,3926,500566,359766
-2011-10-01,France,France,Maison Individuelle Pure,13346,11978,1637188,1465914
-2011-11-01,France,France,Logement Collectif,21760,21610,1460435,1397061
-2011-11-01,France,France,Logement en Résidence,1825,2731,99546,127601
-2011-11-01,France,France,Maison Individuelle Groupée,6321,5423,593893,503989
-2011-11-01,France,France,Maison Individuelle Pure,13599,12912,1663425,1582735
-2011-12-01,France,France,Logement Collectif,23318,17218,1526480,1115766
-2011-12-01,France,France,Logement en Résidence,1962,2890,105031,130306
-2011-12-01,France,France,Maison Individuelle Groupée,5971,5008,531052,459430
-2011-12-01,France,France,Maison Individuelle Pure,13548,12334,1661556,1491370
-2012-01-01,France,France,Logement Collectif,18959,13944,1266836,944603
-2012-01-01,France,France,Logement en Résidence,2298,1621,130371,100784
-2012-01-01,France,France,Maison Individuelle Groupée,6101,4101,550386,383503
-2012-01-01,France,France,Maison Individuelle Pure,13724,12523,1685712,1533377
-2012-02-01,France,France,Logement Collectif,18259,16217,1207905,1078258
-2012-02-01,France,France,Logement en Résidence,3016,1913,188620,108366
-2012-02-01,France,France,Maison Individuelle Groupée,5221,4429,477494,399988
-2012-02-01,France,France,Maison Individuelle Pure,13373,10850,1639287,1338474
-2012-03-01,France,France,Logement Collectif,18483,16380,1350903,1098297
-2012-03-01,France,France,Logement en Résidence,3510,2175,206616,117278
-2012-03-01,France,France,Maison Individuelle Groupée,4549,4636,408825,416597
-2012-03-01,France,France,Maison Individuelle Pure,12737,12805,1568102,1572688
-2012-04-01,France,France,Logement Collectif,21199,11467,1430461,799218
-2012-04-01,France,France,Logement en Résidence,2311,1055,110526,88524
-2012-04-01,France,France,Maison Individuelle Groupée,5646,3424,512065,329432
-2012-04-01,France,France,Maison Individuelle Pure,12425,11480,1546676,1409325
-2012-05-01,France,France,Logement Collectif,21802,12379,1460849,844806
-2012-05-01,France,France,Logement en Résidence,1910,1110,94597,64281
-2012-05-01,France,France,Maison Individuelle Groupée,5471,3989,490750,365550
-2012-05-01,France,France,Maison Individuelle Pure,11400,11469,1420851,1424453
-2012-06-01,France,France,Logement Collectif,19816,12655,1302231,839833
-2012-06-01,France,France,Logement en Résidence,2821,3210,143867,143571
-2012-06-01,France,France,Maison Individuelle Groupée,5342,3859,481623,359738
-2012-06-01,France,France,Maison Individuelle Pure,12389,11463,1537741,1428906
-2012-07-01,France,France,Logement Collectif,19765,14549,1293142,973628
-2012-07-01,France,France,Logement en Résidence,2362,1387,131565,71379
-2012-07-01,France,France,Maison Individuelle Groupée,5206,3753,453938,353109
-2012-07-01,France,France,Maison Individuelle Pure,11744,11071,1460994,1377814
-2012-08-01,France,France,Logement Collectif,21498,14691,1385343,999921
-2012-08-01,France,France,Logement en Résidence,5515,1533,256123,72796
-2012-08-01,France,France,Maison Individuelle Groupée,5626,4105,512956,368679
-2012-08-01,France,France,Maison Individuelle Pure,12143,11140,1504156,1408625
-2012-09-01,France,France,Logement Collectif,18365,12219,1215620,815668
-2012-09-01,France,France,Logement en Résidence,2441,1372,124664,66903
-2012-09-01,France,France,Maison Individuelle Groupée,5255,4049,469754,389240
-2012-09-01,France,France,Maison Individuelle Pure,12332,11130,1552251,1387129
-2012-10-01,France,France,Logement Collectif,18195,15927,1229053,1052947
-2012-10-01,France,France,Logement en Résidence,2137,1446,110464,87209
-2012-10-01,France,France,Maison Individuelle Groupée,5037,4284,449562,396421
-2012-10-01,France,France,Maison Individuelle Pure,12655,11060,1570436,1364545
-2012-11-01,France,France,Logement Collectif,15736,14706,1036706,960233
-2012-11-01,France,France,Logement en Résidence,2703,1313,115843,59651
-2012-11-01,France,France,Maison Individuelle Groupée,5048,3813,447749,345243
-2012-11-01,France,France,Maison Individuelle Pure,12526,10614,1535846,1300299
-2012-12-01,France,France,Logement Collectif,16648,16728,1092883,1089259
-2012-12-01,France,France,Logement en Résidence,1648,3946,81614,170234
-2012-12-01,France,France,Maison Individuelle Groupée,5674,4681,487384,440576
-2012-12-01,France,France,Maison Individuelle Pure,14210,10811,1737720,1325581
-2013-01-01,France,France,Logement Collectif,16417,15360,1126063,1032850
-2013-01-01,France,France,Logement en Résidence,2106,858,110724,53661
-2013-01-01,France,France,Maison Individuelle Groupée,5541,3682,490523,333979
-2013-01-01,France,France,Maison Individuelle Pure,17332,10738,2119236,1310193
-2013-02-01,France,France,Logement Collectif,18515,17194,1241145,1098932
-2013-02-01,France,France,Logement en Résidence,2148,1436,108349,75771
-2013-02-01,France,France,Maison Individuelle Groupée,6450,3953,577171,375623
-2013-02-01,France,France,Maison Individuelle Pure,20296,11564,2515561,1395927
-2013-03-01,France,France,Logement Collectif,19633,15360,1303896,1037913
-2013-03-01,France,France,Logement en Résidence,2163,2011,99040,88569
-2013-03-01,France,France,Maison Individuelle Groupée,9002,3806,794412,357079
-2013-03-01,France,France,Maison Individuelle Pure,10590,11650,1324946,1433120
-2013-04-01,France,France,Logement Collectif,18000,12859,1197709,893176
-2013-04-01,France,France,Logement en Résidence,2232,2038,111444,97966
-2013-04-01,France,France,Maison Individuelle Groupée,4987,4025,455391,367542
-2013-04-01,France,France,Maison Individuelle Pure,8805,12250,1074994,1519701
-2013-05-01,France,France,Logement Collectif,15278,13524,1010219,900569
-2013-05-01,France,France,Logement en Résidence,2423,2067,106465,105109
-2013-05-01,France,France,Maison Individuelle Groupée,4413,3890,388565,374569
-2013-05-01,France,France,Maison Individuelle Pure,8629,10897,1048942,1351755
-2013-06-01,France,France,Logement Collectif,17474,14394,1127607,962111
-2013-06-01,France,France,Logement en Résidence,2659,2141,129648,108255
-2013-06-01,France,France,Maison Individuelle Groupée,4307,4059,386577,383466
-2013-06-01,France,France,Maison Individuelle Pure,8940,10399,1077082,1299407
-2013-07-01,France,France,Logement Collectif,17421,13856,1135257,923912
-2013-07-01,France,France,Logement en Résidence,1695,1741,78375,71313
-2013-07-01,France,France,Maison Individuelle Groupée,3755,4043,342368,383203
-2013-07-01,France,France,Maison Individuelle Pure,8630,10059,1053436,1245146
-2013-08-01,France,France,Logement Collectif,14920,12609,998729,834642
+2011-09-01,France,France,Maison Individuelle Groupée,6431,4361,551392,394237
+2011-09-01,France,France,Maison Individuelle Pure,13305,12994,1657240,1615414
+2011-10-01,France,France,Logement Collectif,19450,17598,1288650,1156196
+2011-10-01,France,France,Logement en Résidence,3463,1957,165311,105920
+2011-10-01,France,France,Maison Individuelle Groupée,5658,3924,500566,359583
+2011-10-01,France,France,Maison Individuelle Pure,13352,11982,1637924,1466403
+2011-11-01,France,France,Logement Collectif,21750,21610,1459764,1397061
+2011-11-01,France,France,Logement en Résidence,1826,2731,99600,127601
+2011-11-01,France,France,Maison Individuelle Groupée,6321,5433,593893,504918
+2011-11-01,France,France,Maison Individuelle Pure,13605,12923,1664159,1584083
+2011-12-01,France,France,Logement Collectif,23322,17216,1526742,1115636
+2011-12-01,France,France,Logement en Résidence,1965,2889,105192,130261
+2011-12-01,France,France,Maison Individuelle Groupée,5962,5010,530251,459614
+2011-12-01,France,France,Maison Individuelle Pure,13535,12314,1659961,1488952
+2012-01-01,France,France,Logement Collectif,18968,13947,1267438,944806
+2012-01-01,France,France,Logement en Résidence,2295,1622,130200,100846
+2012-01-01,France,France,Maison Individuelle Groupée,6109,4092,551108,382661
+2012-01-01,France,France,Maison Individuelle Pure,13725,12532,1685835,1534479
+2012-02-01,France,France,Logement Collectif,18258,16217,1207839,1078258
+2012-02-01,France,France,Logement en Résidence,3020,1912,188870,108310
+2012-02-01,France,France,Maison Individuelle Groupée,5225,4433,477860,400349
+2012-02-01,France,France,Maison Individuelle Pure,13370,10848,1638919,1338227
+2012-03-01,France,France,Logement Collectif,18492,16382,1351561,1098431
+2012-03-01,France,France,Logement en Résidence,3494,2175,205675,117278
+2012-03-01,France,France,Maison Individuelle Groupée,4539,4640,407926,416956
+2012-03-01,France,France,Maison Individuelle Pure,12730,12799,1567240,1571951
+2012-04-01,France,France,Logement Collectif,21222,11466,1432013,799148
+2012-04-01,France,France,Logement en Résidence,2314,1055,110670,88524
+2012-04-01,France,France,Maison Individuelle Groupée,5648,3419,512246,328951
+2012-04-01,France,France,Maison Individuelle Pure,12437,11492,1548170,1410798
+2012-05-01,France,France,Logement Collectif,21810,12379,1461385,844806
+2012-05-01,France,France,Logement en Résidence,1909,1110,94548,64281
+2012-05-01,France,France,Maison Individuelle Groupée,5476,3993,491198,365917
+2012-05-01,France,France,Maison Individuelle Pure,11409,11460,1421973,1423336
+2012-06-01,France,France,Logement Collectif,19814,12657,1302099,839965
+2012-06-01,France,France,Logement en Résidence,2823,3210,143969,143571
+2012-06-01,France,France,Maison Individuelle Groupée,5334,3857,480902,359552
+2012-06-01,France,France,Maison Individuelle Pure,12387,11452,1537493,1427535
+2012-07-01,France,France,Logement Collectif,19767,14549,1293273,973628
+2012-07-01,France,France,Logement en Résidence,2363,1387,131620,71379
+2012-07-01,France,France,Maison Individuelle Groupée,5217,3749,454898,352733
+2012-07-01,France,France,Maison Individuelle Pure,11750,11078,1461740,1378685
+2012-08-01,France,France,Logement Collectif,21496,14692,1385214,999989
+2012-08-01,France,France,Logement en Résidence,5516,1533,256169,72796
+2012-08-01,France,France,Maison Individuelle Groupée,5630,4103,513321,368499
+2012-08-01,France,France,Maison Individuelle Pure,12144,11138,1504280,1408372
+2012-09-01,France,France,Logement Collectif,18351,12218,1214694,815601
+2012-09-01,France,France,Logement en Résidence,2442,1372,124715,66903
+2012-09-01,France,France,Maison Individuelle Groupée,5248,4052,469128,389528
+2012-09-01,France,France,Maison Individuelle Pure,12331,11130,1552125,1387054
+2012-10-01,France,France,Logement Collectif,18189,15929,1228648,1053079
+2012-10-01,France,France,Logement en Résidence,2138,1445,110515,87149
+2012-10-01,France,France,Maison Individuelle Groupée,5043,4281,450097,396144
+2012-10-01,France,France,Maison Individuelle Pure,12659,11068,1570933,1365532
+2012-11-01,France,France,Logement Collectif,15737,14704,1036772,960103
+2012-11-01,France,France,Logement en Résidence,2704,1312,115886,59606
+2012-11-01,France,France,Maison Individuelle Groupée,5050,3815,447926,345424
+2012-11-01,France,France,Maison Individuelle Pure,12519,10609,1534988,1299686
+2012-12-01,France,France,Logement Collectif,16659,16725,1093605,1089064
+2012-12-01,France,France,Logement en Résidence,1649,3945,81664,170191
+2012-12-01,France,France,Maison Individuelle Groupée,5673,4692,487298,441611
+2012-12-01,France,France,Maison Individuelle Pure,14223,10798,1739310,1323963
+2013-01-01,France,France,Logement Collectif,16422,15361,1126406,1032918
+2013-01-01,France,France,Logement en Résidence,2106,859,110724,53723
+2013-01-01,France,France,Maison Individuelle Groupée,5542,3672,490611,333072
+2013-01-01,France,France,Maison Individuelle Pure,17336,10743,2119725,1310803
+2013-02-01,France,France,Logement Collectif,18518,17194,1241346,1098932
+2013-02-01,France,France,Logement en Résidence,2151,1436,108500,75771
+2013-02-01,France,France,Maison Individuelle Groupée,6456,3954,577708,375718
+2013-02-01,France,France,Maison Individuelle Pure,20288,11568,2514569,1396371
+2013-03-01,France,France,Logement Collectif,19638,15364,1304228,1038184
+2013-03-01,France,France,Logement en Résidence,2151,2011,98491,88569
+2013-03-01,France,France,Maison Individuelle Groupée,8993,3816,793618,358017
+2013-03-01,France,France,Maison Individuelle Pure,10593,11639,1325322,1431732
+2013-04-01,France,France,Logement Collectif,17999,12859,1197642,893176
+2013-04-01,France,France,Logement en Résidence,2234,2038,111543,97966
+2013-04-01,France,France,Maison Individuelle Groupée,4988,4019,455483,366994
+2013-04-01,France,France,Maison Individuelle Pure,8804,12270,1074834,1522182
+2013-05-01,France,France,Logement Collectif,15282,13521,1010484,900370
+2013-05-01,France,France,Logement en Résidence,2424,2068,106509,105160
+2013-05-01,France,France,Maison Individuelle Groupée,4414,3886,388653,374183
+2013-05-01,France,France,Maison Individuelle Pure,8626,10889,1048577,1350775
+2013-06-01,France,France,Logement Collectif,17467,14396,1127156,962245
+2013-06-01,France,France,Logement en Résidence,2660,2142,129697,108306
+2013-06-01,France,France,Maison Individuelle Groupée,4296,4057,385590,383277
+2013-06-01,France,France,Maison Individuelle Pure,8948,10394,1078046,1298783
+2013-07-01,France,France,Logement Collectif,17423,13855,1135387,923846
+2013-07-01,France,France,Logement en Résidence,1696,1741,78421,71313
+2013-07-01,France,France,Maison Individuelle Groupée,3759,4039,342733,382824
+2013-07-01,France,France,Maison Individuelle Pure,8625,10063,1052825,1245642
+2013-08-01,France,France,Logement Collectif,14917,12611,998529,834774
 2013-08-01,France,France,Logement en Résidence,2197,1775,98006,102440
-2013-08-01,France,France,Maison Individuelle Groupée,3940,3740,355160,352694
-2013-08-01,France,France,Maison Individuelle Pure,9299,9542,1132448,1208512
-2013-09-01,France,France,Logement Collectif,14579,13503,971362,916050
+2013-08-01,France,France,Maison Individuelle Groupée,3942,3740,355340,352694
+2013-08-01,France,France,Maison Individuelle Pure,9295,9540,1131961,1208259
+2013-09-01,France,France,Logement Collectif,14575,13502,971096,915982
 2013-09-01,France,France,Logement en Résidence,2034,2295,89393,112883
-2013-09-01,France,France,Maison Individuelle Groupée,3900,3993,345888,365158
-2013-09-01,France,France,Maison Individuelle Pure,9824,9285,1204056,1150142
-2013-10-01,France,France,Logement Collectif,18728,12763,1225628,856041
-2013-10-01,France,France,Logement en Résidence,1846,1783,100489,88802
+2013-09-01,France,France,Maison Individuelle Groupée,3901,3992,345976,365066
+2013-09-01,France,France,Maison Individuelle Pure,9828,9284,1204547,1150049
+2013-10-01,France,France,Logement Collectif,18716,12762,1224842,855974
+2013-10-01,France,France,Logement en Résidence,1847,1783,100543,88802
 2013-10-01,France,France,Maison Individuelle Groupée,3963,3630,359202,331508
-2013-10-01,France,France,Maison Individuelle Pure,10109,9494,1229620,1163322
-2013-11-01,France,France,Logement Collectif,17197,13107,1121593,872943
-2013-11-01,France,France,Logement en Résidence,2406,1153,107037,57742
-2013-11-01,France,France,Maison Individuelle Groupée,3854,3606,351143,343590
-2013-11-01,France,France,Maison Individuelle Pure,10109,9282,1210792,1146666
-2013-12-01,France,France,Logement Collectif,16174,12699,1041972,831162
-2013-12-01,France,France,Logement en Résidence,2510,1357,133829,60322
-2013-12-01,France,France,Maison Individuelle Groupée,3611,3641,328662,331143
-2013-12-01,France,France,Maison Individuelle Pure,9744,9700,1174301,1166899
-2014-01-01,France,France,Logement Collectif,16539,13801,1093069,945288
-2014-01-01,France,France,Logement en Résidence,2572,2673,124316,128716
-2014-01-01,France,France,Maison Individuelle Groupée,3570,3497,327961,331023
-2014-01-01,France,France,Maison Individuelle Pure,9663,9025,1166917,1100069
-2014-02-01,France,France,Logement Collectif,16723,12222,1090057,832163
-2014-02-01,France,France,Logement en Résidence,2213,1821,100054,77180
-2014-02-01,France,France,Maison Individuelle Groupée,4104,3404,363001,298873
-2014-02-01,France,France,Maison Individuelle Pure,9767,8883,1184042,1063455
-2014-03-01,France,France,Logement Collectif,19417,13157,1242591,890707
-2014-03-01,France,France,Logement en Résidence,3735,2255,156086,108299
-2014-03-01,France,France,Maison Individuelle Groupée,4201,3503,375187,337054
-2014-03-01,France,France,Maison Individuelle Pure,9988,9087,1224196,1115494
-2014-04-01,France,France,Logement Collectif,13236,15679,861579,1026647
-2014-04-01,France,France,Logement en Résidence,1568,2545,78400,108138
-2014-04-01,France,France,Maison Individuelle Groupée,3906,3315,346136,309740
-2014-04-01,France,France,Maison Individuelle Pure,9749,8960,1194362,1099776
-2014-05-01,France,France,Logement Collectif,15773,14629,971268,977209
-2014-05-01,France,France,Logement en Résidence,2655,1811,122657,75528
-2014-05-01,France,France,Maison Individuelle Groupée,4132,3258,368235,307676
-2014-05-01,France,France,Maison Individuelle Pure,9432,8438,1148898,1040596
-2014-06-01,France,France,Logement Collectif,16358,11554,1084519,772438
-2014-06-01,France,France,Logement en Résidence,3039,3631,129927,197590
-2014-06-01,France,France,Maison Individuelle Groupée,3035,3575,277629,330800
-2014-06-01,France,France,Maison Individuelle Pure,9713,9091,1179665,1115357
-2014-07-01,France,France,Logement Collectif,16468,15434,1061880,1026453
-2014-07-01,France,France,Logement en Résidence,3305,2372,126011,103769
-2014-07-01,France,France,Maison Individuelle Groupée,3705,3187,334988,294186
-2014-07-01,France,France,Maison Individuelle Pure,9605,9024,1173510,1105232
-2014-08-01,France,France,Logement Collectif,13179,11198,851260,754363
-2014-08-01,France,France,Logement en Résidence,3438,2692,178262,149014
-2014-08-01,France,France,Maison Individuelle Groupée,3930,3036,336959,274566
-2014-08-01,France,France,Maison Individuelle Pure,9406,8710,1134212,1070590
-2014-09-01,France,France,Logement Collectif,14975,16214,959557,1081349
-2014-09-01,France,France,Logement en Résidence,2248,1198,96499,60571
-2014-09-01,France,France,Maison Individuelle Groupée,3690,3027,329597,275254
-2014-09-01,France,France,Maison Individuelle Pure,9610,8887,1171151,1086005
-2014-10-01,France,France,Logement Collectif,14848,12877,920388,850781
-2014-10-01,France,France,Logement en Résidence,2839,2167,131940,96332
-2014-10-01,France,France,Maison Individuelle Groupée,3612,3501,318432,324850
-2014-10-01,France,France,Maison Individuelle Pure,9317,8763,1143606,1058093
-2014-11-01,France,France,Logement Collectif,14761,12712,977486,859410
-2014-11-01,France,France,Logement en Résidence,1455,2620,67147,124081
-2014-11-01,France,France,Maison Individuelle Groupée,3628,3106,322628,284725
-2014-11-01,France,France,Maison Individuelle Pure,8948,8169,1073896,987754
-2014-12-01,France,France,Logement Collectif,15818,13858,995738,881242
-2014-12-01,France,France,Logement en Résidence,2724,2180,120726,98415
-2014-12-01,France,France,Maison Individuelle Groupée,3575,3033,320655,276727
-2014-12-01,France,France,Maison Individuelle Pure,9086,8316,1092691,998952
-2015-01-01,France,France,Logement Collectif,16464,13387,1060872,861540
-2015-01-01,France,France,Logement en Résidence,2488,1733,103202,82060
-2015-01-01,France,France,Maison Individuelle Groupée,4063,3088,365841,286386
-2015-01-01,France,France,Maison Individuelle Pure,9331,8585,1124618,1036720
-2015-02-01,France,France,Logement Collectif,14336,13178,926864,832080
-2015-02-01,France,France,Logement en Résidence,2431,2277,105091,84952
-2015-02-01,France,France,Maison Individuelle Groupée,4074,2903,366768,277051
-2015-02-01,France,France,Maison Individuelle Pure,9094,8118,1107123,978934
-2015-03-01,France,France,Logement Collectif,17153,14681,1092387,980887
-2015-03-01,France,France,Logement en Résidence,2543,2301,107035,151607
-2015-03-01,France,France,Maison Individuelle Groupée,3414,3096,297507,272896
-2015-03-01,France,France,Maison Individuelle Pure,9429,8099,1148349,982840
-2015-04-01,France,France,Logement Collectif,17604,13809,1133131,919410
+2013-10-01,France,France,Maison Individuelle Pure,10106,9499,1229255,1163935
+2013-11-01,France,France,Logement Collectif,17187,13106,1120941,872876
+2013-11-01,France,France,Logement en Résidence,2408,1153,107126,57742
+2013-11-01,France,France,Maison Individuelle Groupée,3849,3610,350687,343972
+2013-11-01,France,France,Maison Individuelle Pure,10101,9277,1209834,1146049
+2013-12-01,France,France,Logement Collectif,16180,12697,1042358,831031
+2013-12-01,France,France,Logement en Résidence,2513,1356,133989,60278
+2013-12-01,France,France,Maison Individuelle Groupée,3614,3645,328935,331507
+2013-12-01,France,France,Maison Individuelle Pure,9741,9706,1173940,1167621
+2014-01-01,France,France,Logement Collectif,16541,13803,1093201,945425
+2014-01-01,France,France,Logement en Résidence,2578,2674,124606,128764
+2014-01-01,France,France,Maison Individuelle Groupée,3572,3481,328145,329509
+2014-01-01,France,France,Maison Individuelle Pure,9663,9030,1166917,1100679
+2014-02-01,France,France,Logement Collectif,16725,12222,1090187,832163
+2014-02-01,France,France,Logement en Résidence,2214,1821,100100,77180
+2014-02-01,France,France,Maison Individuelle Groupée,4110,3407,363532,299136
+2014-02-01,France,France,Maison Individuelle Pure,9760,8889,1183194,1064173
+2014-03-01,France,France,Logement Collectif,19431,13162,1243487,891046
+2014-03-01,France,France,Logement en Résidence,3716,2255,155292,108299
+2014-03-01,France,France,Maison Individuelle Groupée,4197,3515,374830,338208
+2014-03-01,France,France,Maison Individuelle Pure,9992,9076,1224686,1114144
+2014-04-01,France,France,Logement Collectif,13233,15679,861384,1026647
+2014-04-01,France,France,Logement en Résidence,1569,2545,78450,108138
+2014-04-01,France,France,Maison Individuelle Groupée,3907,3316,346224,309834
+2014-04-01,France,France,Maison Individuelle Pure,9745,8974,1193872,1101494
+2014-05-01,France,France,Logement Collectif,15779,14628,971638,977142
+2014-05-01,France,France,Logement en Résidence,2656,1812,122703,75570
+2014-05-01,France,France,Maison Individuelle Groupée,4139,3255,368859,307393
+2014-05-01,France,France,Maison Individuelle Pure,9429,8431,1148532,1039733
+2014-06-01,France,France,Logement Collectif,16351,11554,1084055,772438
+2014-06-01,France,France,Logement en Résidence,3039,3632,129927,197644
+2014-06-01,France,France,Maison Individuelle Groupée,3027,3574,276898,330708
+2014-06-01,France,France,Maison Individuelle Pure,9726,9089,1181262,1115026
+2014-07-01,France,France,Logement Collectif,16454,15432,1060978,1026320
+2014-07-01,France,France,Logement en Résidence,3307,2371,126087,103726
+2014-07-01,France,France,Maison Individuelle Groupée,3702,3185,334717,294001
+2014-07-01,France,France,Maison Individuelle Pure,9596,9021,1172411,1104915
+2014-08-01,France,France,Logement Collectif,13173,11201,850872,754565
+2014-08-01,France,France,Logement en Résidence,3437,2692,178210,149014
+2014-08-01,France,France,Maison Individuelle Groupée,3929,3035,336873,274476
+2014-08-01,France,France,Maison Individuelle Pure,9408,8708,1134453,1070344
+2014-09-01,France,France,Logement Collectif,14974,16210,959493,1081082
+2014-09-01,France,France,Logement en Résidence,2249,1197,96542,60520
+2014-09-01,France,France,Maison Individuelle Groupée,3691,3025,329687,275072
+2014-09-01,France,France,Maison Individuelle Pure,9607,8892,1170785,1086616
+2014-10-01,France,France,Logement Collectif,14843,12878,920078,850847
+2014-10-01,France,France,Logement en Résidence,2838,2167,131894,96332
+2014-10-01,France,France,Maison Individuelle Groupée,3616,3505,318785,325221
+2014-10-01,France,France,Maison Individuelle Pure,9320,8763,1143974,1058212
+2014-11-01,France,France,Logement Collectif,14766,12715,977817,859613
+2014-11-01,France,France,Logement en Résidence,1455,2615,67147,123845
+2014-11-01,France,France,Maison Individuelle Groupée,3627,3107,322539,284817
+2014-11-01,France,France,Maison Individuelle Pure,8956,8158,1074856,986424
+2014-12-01,France,France,Logement Collectif,15828,13854,996368,880987
+2014-12-01,France,France,Logement en Résidence,2725,2180,120770,98415
+2014-12-01,France,France,Maison Individuelle Groupée,3585,3042,321552,277548
+2014-12-01,France,France,Maison Individuelle Pure,9085,8319,1092571,999312
+2015-01-01,France,France,Logement Collectif,16457,13389,1060422,861669
+2015-01-01,France,France,Logement en Résidence,2497,1734,103575,82107
+2015-01-01,France,France,Maison Individuelle Groupée,4064,3070,365931,284716
+2015-01-01,France,France,Maison Individuelle Pure,9330,8592,1124497,1037526
+2015-02-01,France,France,Logement Collectif,14334,13178,926826,832080
+2015-02-01,France,France,Logement en Résidence,2433,2277,105177,84952
+2015-02-01,France,France,Maison Individuelle Groupée,4080,2905,367308,277242
+2015-02-01,France,France,Maison Individuelle Pure,9091,8125,1106758,979778
+2015-03-01,France,France,Logement Collectif,17162,14689,1092960,981421
+2015-03-01,France,France,Logement en Résidence,2532,2301,106572,151607
+2015-03-01,France,France,Maison Individuelle Groupée,3413,3112,297420,274307
+2015-03-01,France,France,Maison Individuelle Pure,9429,8083,1148349,980853
+2015-04-01,France,France,Logement Collectif,17603,13807,1133066,919277
 2015-04-01,France,France,Logement en Résidence,2533,1327,104910,61693
-2015-04-01,France,France,Maison Individuelle Groupée,3429,3109,305931,286238
-2015-04-01,France,France,Maison Individuelle Pure,9846,8288,1190878,1010334
-2015-05-01,France,France,Logement Collectif,15050,12238,957975,813434
-2015-05-01,France,France,Logement en Résidence,1742,1592,84255,63216
-2015-05-01,France,France,Maison Individuelle Groupée,3488,3038,299979,267166
-2015-05-01,France,France,Maison Individuelle Pure,10061,8335,1219102,1021174
-2015-06-01,France,France,Logement Collectif,16901,15426,1065696,999263
-2015-06-01,France,France,Logement en Résidence,3738,1841,159189,79508
-2015-06-01,France,France,Maison Individuelle Groupée,4292,3230,362956,309670
-2015-06-01,France,France,Maison Individuelle Pure,10332,8663,1250434,1068028
-2015-07-01,France,France,Logement Collectif,15521,14384,988923,936202
-2015-07-01,France,France,Logement en Résidence,2445,2549,113852,114382
-2015-07-01,France,France,Maison Individuelle Groupée,4099,2522,352979,241919
-2015-07-01,France,France,Maison Individuelle Pure,10286,8876,1255395,1069710
-2015-08-01,France,France,Logement Collectif,17324,15553,1099480,1020510
-2015-08-01,France,France,Logement en Résidence,2524,1840,102922,91508
-2015-08-01,France,France,Maison Individuelle Groupée,3813,3823,341827,350180
-2015-08-01,France,France,Maison Individuelle Pure,10491,8698,1258664,1068860
-2015-09-01,France,France,Logement Collectif,16182,16207,1016823,1070801
-2015-09-01,France,France,Logement en Résidence,2661,2218,111962,112438
-2015-09-01,France,France,Maison Individuelle Groupée,4125,3366,357965,318849
-2015-09-01,France,France,Maison Individuelle Pure,9981,9012,1219045,1107231
-2015-10-01,France,France,Logement Collectif,18436,14395,1154708,928668
-2015-10-01,France,France,Logement en Résidence,1503,2186,60420,92622
-2015-10-01,France,France,Maison Individuelle Groupée,4119,2540,352988,239745
-2015-10-01,France,France,Maison Individuelle Pure,10195,9221,1223553,1108144
-2015-11-01,France,France,Logement Collectif,20393,15195,1297268,964937
-2015-11-01,France,France,Logement en Résidence,3283,1966,152992,88874
-2015-11-01,France,France,Maison Individuelle Groupée,3856,3393,338578,300918
-2015-11-01,France,France,Maison Individuelle Pure,10305,9091,1229865,1088934
-2015-12-01,France,France,Logement Collectif,19118,14437,1205056,936720
-2015-12-01,France,France,Logement en Résidence,3516,3206,171562,122540
-2015-12-01,France,France,Maison Individuelle Groupée,3786,3304,329326,284302
-2015-12-01,France,France,Maison Individuelle Pure,9963,9371,1198869,1111577
-2016-01-01,France,France,Logement Collectif,18605,12700,1202759,828738
-2016-01-01,France,France,Logement en Résidence,2737,2270,118091,118121
-2016-01-01,France,France,Maison Individuelle Groupée,3680,3651,326839,314808
-2016-01-01,France,France,Maison Individuelle Pure,9973,9137,1196413,1092023
-2016-02-01,France,France,Logement Collectif,20436,16747,1294755,1061911
-2016-02-01,France,France,Logement en Résidence,3380,2881,140530,114731
-2016-02-01,France,France,Maison Individuelle Groupée,3649,3413,314503,315956
-2016-02-01,France,France,Maison Individuelle Pure,9929,8813,1204428,1057421
-2016-03-01,France,France,Logement Collectif,17478,12660,1108078,818781
-2016-03-01,France,France,Logement en Résidence,2673,1744,129861,80785
-2016-03-01,France,France,Maison Individuelle Groupée,3868,2767,335681,248239
-2016-03-01,France,France,Maison Individuelle Pure,10531,8681,1273859,1042831
-2016-04-01,France,France,Logement Collectif,19965,15499,1223879,983507
-2016-04-01,France,France,Logement en Résidence,3517,2453,188423,102773
-2016-04-01,France,France,Maison Individuelle Groupée,4300,3205,366488,306258
-2016-04-01,France,France,Maison Individuelle Pure,11061,8839,1334104,1064980
-2016-05-01,France,France,Logement Collectif,19909,18556,1266576,1199213
-2016-05-01,France,France,Logement en Résidence,3323,3007,157647,124387
-2016-05-01,France,France,Maison Individuelle Groupée,4285,3864,384459,337013
-2016-05-01,France,France,Maison Individuelle Pure,11167,8925,1345176,1091618
-2016-06-01,France,France,Logement Collectif,18578,15936,1182639,1031521
-2016-06-01,France,France,Logement en Résidence,2715,1994,319342,87280
-2016-06-01,France,France,Maison Individuelle Groupée,4657,3005,396465,269349
-2016-06-01,France,France,Maison Individuelle Pure,11251,9411,1358616,1139678
-2016-07-01,France,France,Logement Collectif,19507,14678,1207748,912337
-2016-07-01,France,France,Logement en Résidence,3111,2197,150578,95714
-2016-07-01,France,France,Maison Individuelle Groupée,3578,3414,320582,311754
-2016-07-01,France,France,Maison Individuelle Pure,11381,9440,1365634,1133577
-2016-08-01,France,France,Logement Collectif,20812,14944,1308901,927730
-2016-08-01,France,France,Logement en Résidence,2790,2503,146289,102621
-2016-08-01,France,France,Maison Individuelle Groupée,4236,3241,366753,272250
-2016-08-01,France,France,Maison Individuelle Pure,11675,10271,1391104,1245102
-2016-09-01,France,France,Logement Collectif,22727,16517,1439060,1048184
-2016-09-01,France,France,Logement en Résidence,2971,2397,144367,111164
-2016-09-01,France,France,Maison Individuelle Groupée,4323,3039,386788,280914
-2016-09-01,France,France,Maison Individuelle Pure,11617,9868,1388786,1191462
-2016-10-01,France,France,Logement Collectif,20081,16212,1254777,1060546
-2016-10-01,France,France,Logement en Résidence,2474,3080,110527,147238
-2016-10-01,France,France,Maison Individuelle Groupée,4360,3152,382833,277838
-2016-10-01,France,France,Maison Individuelle Pure,11460,9908,1371318,1186189
-2016-11-01,France,France,Logement Collectif,23926,15574,1535524,978156
-2016-11-01,France,France,Logement en Résidence,2981,2786,149485,129495
-2016-11-01,France,France,Maison Individuelle Groupée,4500,3049,404944,273404
-2016-11-01,France,France,Maison Individuelle Pure,11873,10210,1406960,1213472
-2016-12-01,France,France,Logement Collectif,22886,16388,1412228,1020374
-2016-12-01,France,France,Logement en Résidence,3297,2327,152915,118332
-2016-12-01,France,France,Maison Individuelle Groupée,3976,3405,352647,305500
-2016-12-01,France,France,Maison Individuelle Pure,11454,10467,1353833,1252399
-2017-01-01,France,France,Logement Collectif,17940,18236,1128992,1151766
-2017-01-01,France,France,Logement en Résidence,2414,3125,107494,129430
-2017-01-01,France,France,Maison Individuelle Groupée,4085,3425,362162,304898
-2017-01-01,France,France,Maison Individuelle Pure,12300,10023,1450258,1185889
-2017-02-01,France,France,Logement Collectif,20020,19241,1255824,1242950
-2017-02-01,France,France,Logement en Résidence,3028,1447,131440,64469
-2017-02-01,France,France,Maison Individuelle Groupée,3769,3604,337866,315843
-2017-02-01,France,France,Maison Individuelle Pure,12200,10799,1476422,1279267
-2017-03-01,France,France,Logement Collectif,21709,21024,1320172,1306737
-2017-03-01,France,France,Logement en Résidence,4612,2921,199288,113920
-2017-03-01,France,France,Maison Individuelle Groupée,4449,3903,393756,355816
-2017-03-01,France,France,Maison Individuelle Pure,13426,10486,1629209,1247912
-2017-04-01,France,France,Logement Collectif,20993,17984,1309366,1127975
-2017-04-01,France,France,Logement en Résidence,2758,2767,136246,135696
-2017-04-01,France,France,Maison Individuelle Groupée,3998,3307,344822,294810
-2017-04-01,France,France,Maison Individuelle Pure,11780,10482,1410278,1270223
-2017-05-01,France,France,Logement Collectif,22305,17376,1410602,1095452
-2017-05-01,France,France,Logement en Résidence,2552,2776,123592,116237
-2017-05-01,France,France,Maison Individuelle Groupée,4378,3560,375571,324854
-2017-05-01,France,France,Maison Individuelle Pure,12795,10980,1523613,1318895
-2017-06-01,France,France,Logement Collectif,22552,17394,1408678,1124518
-2017-06-01,France,France,Logement en Résidence,3105,3318,132837,150576
-2017-06-01,France,France,Maison Individuelle Groupée,4021,3646,359505,327068
-2017-06-01,France,France,Maison Individuelle Pure,12464,10998,1483167,1326551
-2017-07-01,France,France,Logement Collectif,24313,18695,1540923,1156051
-2017-07-01,France,France,Logement en Résidence,2673,2730,141409,119063
-2017-07-01,France,France,Maison Individuelle Groupée,4102,3587,362658,317841
-2017-07-01,France,France,Maison Individuelle Pure,12222,10981,1468818,1309066
-2017-08-01,France,France,Logement Collectif,23218,17651,1452907,1135238
-2017-08-01,France,France,Logement en Résidence,2486,2609,112230,119424
+2015-04-01,France,France,Maison Individuelle Groupée,3427,3106,305753,285962
+2015-04-01,France,France,Maison Individuelle Pure,9846,8300,1190878,1011797
+2015-05-01,France,France,Logement Collectif,15041,12234,957402,813168
+2015-05-01,France,France,Logement en Résidence,1743,1595,84304,63335
+2015-05-01,France,France,Maison Individuelle Groupée,3487,3035,299893,266902
+2015-05-01,France,France,Maison Individuelle Pure,10067,8333,1219828,1020928
+2015-06-01,France,France,Logement Collectif,16899,15428,1065570,999393
+2015-06-01,France,France,Logement en Résidence,3738,1843,159189,79595
+2015-06-01,France,France,Maison Individuelle Groupée,4282,3227,362110,309383
+2015-06-01,France,France,Maison Individuelle Pure,10340,8669,1251402,1068767
+2015-07-01,France,France,Logement Collectif,15529,14383,989433,936137
+2015-07-01,France,France,Logement en Résidence,2444,2549,113806,114382
+2015-07-01,France,France,Maison Individuelle Groupée,4101,2520,353152,241727
+2015-07-01,France,France,Maison Individuelle Pure,10294,8869,1256372,1068898
+2015-08-01,France,France,Logement Collectif,17321,15555,1099290,1020641
+2015-08-01,France,France,Logement en Résidence,2521,1842,102800,91608
+2015-08-01,France,France,Maison Individuelle Groupée,3817,3817,342185,349630
+2015-08-01,France,France,Maison Individuelle Pure,10501,8696,1259864,1068614
+2015-09-01,France,France,Logement Collectif,16181,16206,1016761,1070735
+2015-09-01,France,France,Logement en Résidence,2661,2219,111962,112489
+2015-09-01,France,France,Maison Individuelle Groupée,4126,3369,358052,319133
+2015-09-01,France,France,Maison Individuelle Pure,9978,9016,1218678,1107674
+2015-10-01,France,France,Logement Collectif,18426,14395,1154082,928668
+2015-10-01,France,France,Logement en Résidence,1502,2186,60380,92622
+2015-10-01,France,France,Maison Individuelle Groupée,4118,2544,352902,240178
+2015-10-01,France,France,Maison Individuelle Pure,10185,9224,1222353,1108594
+2015-11-01,France,France,Logement Collectif,20406,15208,1298095,965763
+2015-11-01,France,France,Logement en Résidence,3284,1952,153039,88241
+2015-11-01,France,France,Maison Individuelle Groupée,3853,3390,338314,300652
+2015-11-01,France,France,Maison Individuelle Pure,10309,9087,1230343,1088455
+2015-12-01,France,France,Logement Collectif,19119,14433,1205119,936460
+2015-12-01,France,France,Logement en Résidence,3520,3206,171757,122540
+2015-12-01,France,France,Maison Individuelle Groupée,3789,3313,329587,285076
+2015-12-01,France,France,Maison Individuelle Pure,9954,9376,1197786,1112170
+2016-01-01,France,France,Logement Collectif,18589,12698,1201724,828607
+2016-01-01,France,France,Logement en Résidence,2749,2272,118609,118225
+2016-01-01,France,France,Maison Individuelle Groupée,3679,3626,326750,312653
+2016-01-01,France,France,Maison Individuelle Pure,9975,9161,1196653,1094891
+2016-02-01,France,France,Logement Collectif,20434,16750,1294614,1062101
+2016-02-01,France,France,Logement en Résidence,3385,2883,140738,114811
+2016-02-01,France,France,Maison Individuelle Groupée,3655,3416,315020,316234
+2016-02-01,France,France,Maison Individuelle Pure,9929,8824,1204428,1058741
+2016-03-01,France,France,Logement Collectif,17472,12661,1107697,818845
+2016-03-01,France,France,Logement en Résidence,2665,1744,129472,80785
+2016-03-01,France,France,Maison Individuelle Groupée,3864,2788,335334,250123
+2016-03-01,France,France,Maison Individuelle Pure,10525,8657,1273133,1039948
+2016-04-01,France,France,Logement Collectif,19971,15501,1224247,983634
+2016-04-01,France,France,Logement en Résidence,3515,2454,188316,102815
+2016-04-01,France,France,Maison Individuelle Groupée,4301,3198,366574,305590
+2016-04-01,France,France,Maison Individuelle Pure,11055,8850,1333380,1066305
+2016-05-01,France,France,Logement Collectif,19907,18550,1266448,1198825
+2016-05-01,France,France,Logement en Résidence,3326,3011,157790,124552
+2016-05-01,France,France,Maison Individuelle Groupée,4290,3856,384908,336316
+2016-05-01,France,France,Maison Individuelle Pure,11165,8919,1344963,1090884
+2016-06-01,France,France,Logement Collectif,18575,15936,1182448,1031521
+2016-06-01,France,France,Logement en Résidence,2714,1996,319224,87368
+2016-06-01,France,France,Maison Individuelle Groupée,4641,3004,395103,269259
+2016-06-01,France,France,Maison Individuelle Pure,11261,9405,1359824,1138951
+2016-07-01,France,France,Logement Collectif,19506,14677,1207686,912274
+2016-07-01,France,France,Logement en Résidence,3110,2199,150530,95801
+2016-07-01,France,France,Maison Individuelle Groupée,3580,3406,320762,311024
+2016-07-01,France,France,Maison Individuelle Pure,11383,9447,1365874,1134417
+2016-08-01,France,France,Logement Collectif,20801,14946,1308209,927854
+2016-08-01,France,France,Logement en Résidence,2790,2505,146289,102703
+2016-08-01,France,France,Maison Individuelle Groupée,4240,3239,367099,272082
+2016-08-01,France,France,Maison Individuelle Pure,11670,10261,1390508,1243890
+2016-09-01,France,France,Logement Collectif,22732,16514,1439376,1047994
+2016-09-01,France,France,Logement en Résidence,2970,2400,144319,111303
+2016-09-01,France,France,Maison Individuelle Groupée,4321,3039,386609,280914
+2016-09-01,France,France,Maison Individuelle Pure,11618,9867,1388938,1191286
+2016-10-01,France,France,Logement Collectif,20081,16214,1254777,1060676
+2016-10-01,France,France,Logement en Résidence,2470,3081,110348,147286
+2016-10-01,France,France,Maison Individuelle Groupée,4366,3159,383360,278455
+2016-10-01,France,France,Maison Individuelle Pure,11459,9914,1371246,1186908
+2016-11-01,France,France,Logement Collectif,23935,15593,1536101,979349
+2016-11-01,France,France,Logement en Résidence,2982,2765,149536,128519
+2016-11-01,France,France,Maison Individuelle Groupée,4493,3056,404314,274031
+2016-11-01,France,France,Maison Individuelle Pure,11886,10205,1408500,1212878
+2016-12-01,France,France,Logement Collectif,22894,16379,1412721,1019814
+2016-12-01,France,France,Logement en Résidence,3304,2328,153239,118383
+2016-12-01,France,France,Maison Individuelle Groupée,3979,3416,352913,306488
+2016-12-01,France,France,Maison Individuelle Pure,11437,10451,1351787,1250548
+2017-01-01,France,France,Logement Collectif,17932,18228,1128488,1151260
+2017-01-01,France,France,Logement en Résidence,2423,3125,107894,129430
+2017-01-01,France,France,Maison Individuelle Groupée,4087,3389,362339,301694
+2017-01-01,France,France,Maison Individuelle Pure,12298,10066,1450022,1190977
+2017-02-01,France,France,Logement Collectif,20009,19253,1255134,1243725
+2017-02-01,France,France,Logement en Résidence,3034,1451,131700,64648
+2017-02-01,France,France,Maison Individuelle Groupée,3775,3610,338418,316369
+2017-02-01,France,France,Maison Individuelle Pure,12200,10805,1476422,1280018
+2017-03-01,France,France,Logement Collectif,21721,21028,1320901,1306986
+2017-03-01,France,France,Logement en Résidence,4599,2923,198726,113998
+2017-03-01,France,France,Maison Individuelle Groupée,4447,3931,393579,358368
+2017-03-01,France,France,Maison Individuelle Pure,13428,10443,1629421,1242915
+2017-04-01,France,France,Logement Collectif,20974,17986,1308180,1128100
+2017-04-01,France,France,Logement en Résidence,2754,2769,136048,135794
+2017-04-01,France,France,Maison Individuelle Groupée,3994,3301,344477,294275
+2017-04-01,France,France,Maison Individuelle Pure,11778,10492,1410039,1271470
+2017-05-01,France,France,Logement Collectif,22296,17376,1409902,1095452
+2017-05-01,France,France,Logement en Résidence,2556,2783,123786,116530
+2017-05-01,France,France,Maison Individuelle Groupée,4381,3562,375828,325037
+2017-05-01,France,France,Maison Individuelle Pure,12791,10973,1523137,1318061
+2017-06-01,France,France,Logement Collectif,22543,17391,1408116,1124324
+2017-06-01,France,France,Logement en Résidence,3103,3319,132751,150622
+2017-06-01,France,France,Maison Individuelle Groupée,4010,3649,358522,327337
+2017-06-01,France,France,Maison Individuelle Pure,12469,10991,1483762,1325706
+2017-07-01,France,France,Logement Collectif,24312,18693,1540860,1155927
+2017-07-01,France,France,Logement en Résidence,2669,2732,141198,119150
+2017-07-01,France,France,Maison Individuelle Groupée,4098,3567,362305,316069
+2017-07-01,France,France,Maison Individuelle Pure,12226,11015,1469299,1313120
+2017-08-01,France,France,Logement Collectif,23220,17656,1453032,1135559
+2017-08-01,France,France,Logement en Résidence,2485,2608,112185,119379
 2017-08-01,France,France,Maison Individuelle Groupée,4162,3849,363995,362235
-2017-08-01,France,France,Maison Individuelle Pure,12123,11069,1453660,1335286
-2017-09-01,France,France,Logement Collectif,24324,17473,1509648,1075821
-2017-09-01,France,France,Logement en Résidence,3543,3091,193813,140889
-2017-09-01,France,France,Maison Individuelle Groupée,4107,3311,356775,304004
-2017-09-01,France,France,Maison Individuelle Pure,11901,11073,1439338,1323246
-2017-10-01,France,France,Logement Collectif,20016,18626,1265653,1150753
-2017-10-01,France,France,Logement en Résidence,3470,1725,161259,95389
-2017-10-01,France,France,Maison Individuelle Groupée,4104,3265,358415,298682
-2017-10-01,France,France,Maison Individuelle Pure,11712,11276,1397808,1355082
-2017-11-01,France,France,Logement Collectif,19517,18246,1234611,1136471
-2017-11-01,France,France,Logement en Résidence,2993,3181,147185,152349
-2017-11-01,France,France,Maison Individuelle Groupée,3643,4463,320700,388110
-2017-11-01,France,France,Maison Individuelle Pure,11938,11115,1405448,1330909
-2017-12-01,France,France,Logement Collectif,21886,21313,1412540,1304837
-2017-12-01,France,France,Logement en Résidence,1903,4261,86183,209712
-2017-12-01,France,France,Maison Individuelle Groupée,4611,3980,398293,352245
-2017-12-01,France,France,Maison Individuelle Pure,13151,11392,1560914,1340512
-2018-01-01,France,France,Logement Collectif,18889,16692,1199098,1047333
-2018-01-01,France,France,Logement en Résidence,2734,2371,124987,111298
-2018-01-01,France,France,Maison Individuelle Groupée,4347,3153,374597,289643
-2018-01-01,France,France,Maison Individuelle Pure,12213,10422,1443202,1241862
-2018-02-01,France,France,Logement Collectif,24080,16196,1566134,1072846
-2018-02-01,France,France,Logement en Résidence,2537,2574,132084,117743
-2018-02-01,France,France,Maison Individuelle Groupée,4392,3136,390508,284765
-2018-02-01,France,France,Maison Individuelle Pure,11610,10759,1389233,1263557
-2018-03-01,France,France,Logement Collectif,21575,17189,1366026,1120183
-2018-03-01,France,France,Logement en Résidence,2213,2704,114580,120319
-2018-03-01,France,France,Maison Individuelle Groupée,4503,3023,402092,268320
-2018-03-01,France,France,Maison Individuelle Pure,11231,10451,1355181,1241609
-2018-04-01,France,France,Logement Collectif,21546,17508,1363812,1116652
-2018-04-01,France,France,Logement en Résidence,2239,2424,108797,111376
-2018-04-01,France,France,Maison Individuelle Groupée,4241,3512,379720,319168
-2018-04-01,France,France,Maison Individuelle Pure,11230,10991,1359640,1324539
-2018-05-01,France,France,Logement Collectif,23610,19174,1497912,1212011
-2018-05-01,France,France,Logement en Résidence,3335,3080,159621,149760
-2018-05-01,France,France,Maison Individuelle Groupée,3859,3153,350984,285996
-2018-05-01,France,France,Maison Individuelle Pure,10796,10169,1313609,1225523
-2018-06-01,France,France,Logement Collectif,19828,18567,1273757,1174523
-2018-06-01,France,France,Logement en Résidence,2092,2233,93648,96246
-2018-06-01,France,France,Maison Individuelle Groupée,4152,3206,377998,287512
-2018-06-01,France,France,Maison Individuelle Pure,10724,10237,1312072,1239805
-2018-07-01,France,France,Logement Collectif,18219,16546,1170242,1040779
-2018-07-01,France,France,Logement en Résidence,2795,2442,143348,114196
-2018-07-01,France,France,Maison Individuelle Groupée,4279,3031,388522,275000
-2018-07-01,France,France,Maison Individuelle Pure,10590,10088,1279768,1217157
-2018-08-01,France,France,Logement Collectif,20238,15629,1306503,1014573
-2018-08-01,France,France,Logement en Résidence,4835,2423,240328,126129
-2018-08-01,France,France,Maison Individuelle Groupée,3324,3372,308942,304119
-2018-08-01,France,France,Maison Individuelle Pure,10553,9574,1268957,1153140
-2018-09-01,France,France,Logement Collectif,20947,17064,1341257,1103348
-2018-09-01,France,France,Logement en Résidence,3732,2664,169890,145398
-2018-09-01,France,France,Maison Individuelle Groupée,4819,3564,429384,306160
-2018-09-01,France,France,Maison Individuelle Pure,10833,9874,1308743,1195361
-2018-10-01,France,France,Logement Collectif,22268,19567,1472534,1251269
-2018-10-01,France,France,Logement en Résidence,1414,2487,68295,116484
-2018-10-01,France,France,Maison Individuelle Groupée,4257,3691,376737,333570
-2018-10-01,France,France,Maison Individuelle Pure,11134,10131,1344835,1218443
-2018-11-01,France,France,Logement Collectif,18954,19202,1243356,1208150
-2018-11-01,France,France,Logement en Résidence,2897,610,137621,35746
-2018-11-01,France,France,Maison Individuelle Groupée,4124,3301,365346,306881
-2018-11-01,France,France,Maison Individuelle Pure,10863,9837,1302580,1183681
-2018-12-01,France,France,Logement Collectif,18292,16345,1184055,1020538
-2018-12-01,France,France,Logement en Résidence,2573,2719,120327,124077
-2018-12-01,France,France,Maison Individuelle Groupée,4254,3017,374377,298592
-2018-12-01,France,France,Maison Individuelle Pure,10886,10041,1306822,1186538
-2019-01-01,France,France,Logement Collectif,20227,18163,1283137,1197593
-2019-01-01,France,France,Logement en Résidence,2654,2272,120799,99368
-2019-01-01,France,France,Maison Individuelle Groupée,3689,3293,331732,298668
-2019-01-01,France,France,Maison Individuelle Pure,10936,9973,1305863,1196876
-2019-02-01,France,France,Logement Collectif,17356,16507,1120620,1045747
-2019-02-01,France,France,Logement en Résidence,2199,2781,110543,114738
-2019-02-01,France,France,Maison Individuelle Groupée,3882,3364,349818,297501
-2019-02-01,France,France,Maison Individuelle Pure,10958,9944,1322866,1198996
-2019-03-01,France,France,Logement Collectif,19861,15196,1278315,970889
-2019-03-01,France,France,Logement en Résidence,2935,2200,145822,99473
-2019-03-01,France,France,Maison Individuelle Groupée,3638,3147,329939,290960
-2019-03-01,France,France,Maison Individuelle Pure,11139,10032,1354078,1202259
-2019-04-01,France,France,Logement Collectif,20566,17580,1320575,1147713
-2019-04-01,France,France,Logement en Résidence,3814,2877,182037,127136
-2019-04-01,France,France,Maison Individuelle Groupée,3914,3372,348996,308415
-2019-04-01,France,France,Maison Individuelle Pure,11416,9851,1378842,1193492
-2019-05-01,France,France,Logement Collectif,18510,16734,1178579,1101952
-2019-05-01,France,France,Logement en Résidence,2766,1397,119030,74922
-2019-05-01,France,France,Maison Individuelle Groupée,4117,3050,375756,284169
-2019-05-01,France,France,Maison Individuelle Pure,11608,9652,1403105,1169687
-2019-06-01,France,France,Logement Collectif,19285,14401,1236182,940585
-2019-06-01,France,France,Logement en Résidence,3155,2385,146142,336286
-2019-06-01,France,France,Maison Individuelle Groupée,3837,3197,341397,293660
-2019-06-01,France,France,Maison Individuelle Pure,10783,9750,1314003,1180925
-2019-07-01,France,France,Logement Collectif,19579,17353,1256313,1096712
-2019-07-01,France,France,Logement en Résidence,1810,2819,97630,127896
-2019-07-01,France,France,Maison Individuelle Groupée,4061,3646,360223,317930
-2019-07-01,France,France,Maison Individuelle Pure,11598,9844,1397544,1187464
-2019-08-01,France,France,Logement Collectif,16353,13045,1053732,849671
-2019-08-01,France,France,Logement en Résidence,3127,1761,150959,84176
-2019-08-01,France,France,Maison Individuelle Groupée,4202,2884,365963,274797
-2019-08-01,France,France,Maison Individuelle Pure,11435,8867,1369996,1072491
-2019-09-01,France,France,Logement Collectif,17330,16872,1123011,1088584
-2019-09-01,France,France,Logement en Résidence,1876,2084,81316,104894
-2019-09-01,France,France,Maison Individuelle Groupée,3859,3410,345036,308192
-2019-09-01,France,France,Maison Individuelle Pure,11817,10380,1426199,1255391
-2019-10-01,France,France,Logement Collectif,21195,15860,1392458,999380
-2019-10-01,France,France,Logement en Résidence,5007,3116,184962,153476
-2019-10-01,France,France,Maison Individuelle Groupée,4129,3147,358246,285802
-2019-10-01,France,France,Maison Individuelle Pure,11732,10328,1426040,1240661
-2019-11-01,France,France,Logement Collectif,19228,17460,1239169,1123284
-2019-11-01,France,France,Logement en Résidence,2266,2349,119569,121096
-2019-11-01,France,France,Maison Individuelle Groupée,4727,2941,423082,266635
-2019-11-01,France,France,Maison Individuelle Pure,12057,9807,1433478,1189264
-2019-12-01,France,France,Logement Collectif,21694,16910,1380385,1069897
-2019-12-01,France,France,Logement en Résidence,3943,2962,158017,136777
-2019-12-01,France,France,Maison Individuelle Groupée,4183,3031,378718,268762
-2019-12-01,France,France,Maison Individuelle Pure,12051,10341,1434083,1232025
-2020-01-01,France,France,Logement Collectif,21106,16429,1374662,1104057
-2020-01-01,France,France,Logement en Résidence,2987,3091,153090,127562
-2020-01-01,France,France,Maison Individuelle Groupée,4629,3851,412083,343651
-2020-01-01,France,France,Maison Individuelle Pure,11742,10839,1402056,1301434
-2020-02-01,France,France,Logement Collectif,20590,16118,1328527,1051031
-2020-02-01,France,France,Logement en Résidence,3462,2462,182186,116513
-2020-02-01,France,France,Maison Individuelle Groupée,4382,3200,391516,299547
-2020-02-01,France,France,Maison Individuelle Pure,11623,10851,1404380,1290107
-2020-03-01,France,France,Logement Collectif,18623,13196,1206672,874290
-2020-03-01,France,France,Logement en Résidence,4067,2395,193239,112889
-2020-03-01,France,France,Maison Individuelle Groupée,3724,2562,339871,232507
-2020-03-01,France,France,Maison Individuelle Pure,9390,6413,1151465,768463
-2020-04-01,France,France,Logement Collectif,5902,7823,398316,526437
-2020-04-01,France,France,Logement en Résidence,1436,1093,99292,54066
-2020-04-01,France,France,Maison Individuelle Groupée,2163,1669,197439,165550
-2020-04-01,France,France,Maison Individuelle Pure,6532,6273,791058,759461
-2020-05-01,France,France,Logement Collectif,9181,13707,582057,877536
-2020-05-01,France,France,Logement en Résidence,3004,1586,123652,69339
-2020-05-01,France,France,Maison Individuelle Groupée,2179,2653,198101,249483
-2020-05-01,France,France,Maison Individuelle Pure,7474,9259,909938,1130975
-2020-06-01,France,France,Logement Collectif,16235,16891,1065553,1092965
-2020-06-01,France,France,Logement en Résidence,3186,2540,130373,128115
-2020-06-01,France,France,Maison Individuelle Groupée,2736,3199,248718,291806
-2020-06-01,France,France,Maison Individuelle Pure,9296,10096,1131135,1238061
-2020-07-01,France,France,Logement Collectif,12343,18401,792079,1146528
-2020-07-01,France,France,Logement en Résidence,3185,2548,146290,125931
-2020-07-01,France,France,Maison Individuelle Groupée,3294,3501,281758,312342
-2020-07-01,France,France,Maison Individuelle Pure,11021,10258,1330382,1231859
-2020-08-01,France,France,Logement Collectif,14513,20191,912684,1298878
-2020-08-01,France,France,Logement en Résidence,2609,3613,100484,170282
-2020-08-01,France,France,Maison Individuelle Groupée,4310,3485,379403,322970
-2020-08-01,France,France,Maison Individuelle Pure,10764,10889,1296133,1339563
-2020-09-01,France,France,Logement Collectif,16671,16784,1082342,1111952
-2020-09-01,France,France,Logement en Résidence,3204,2546,162976,113320
-2020-09-01,France,France,Maison Individuelle Groupée,4093,3529,370575,329863
-2020-09-01,France,France,Maison Individuelle Pure,11045,10048,1338097,1233792
-2020-10-01,France,France,Logement Collectif,16931,17521,1100582,1120606
-2020-10-01,France,France,Logement en Résidence,4178,2391,173799,121042
-2020-10-01,France,France,Maison Individuelle Groupée,3866,3404,342880,312329
-2020-10-01,France,France,Maison Individuelle Pure,11990,9856,1441942,1200835
-2020-11-01,France,France,Logement Collectif,18803,15228,1233227,978231
-2020-11-01,France,France,Logement en Résidence,3692,3572,147906,164370
-2020-11-01,France,France,Maison Individuelle Groupée,4065,3740,362861,342991
-2020-11-01,France,France,Maison Individuelle Pure,12650,10466,1514828,1270471
-2020-12-01,France,France,Logement Collectif,17686,15177,1162419,975852
-2020-12-01,France,France,Logement en Résidence,3655,2901,151750,128452
-2020-12-01,France,France,Maison Individuelle Groupée,4060,2983,361224,263187
-2020-12-01,France,France,Maison Individuelle Pure,12277,10341,1475961,1239590
-2021-01-01,France,France,Logement Collectif,16758,16459,1109777,1043452
-2021-01-01,France,France,Logement en Résidence,4466,2724,185518,114447
-2021-01-01,France,France,Maison Individuelle Groupée,4155,3742,373882,338558
-2021-01-01,France,France,Maison Individuelle Pure,12787,10621,1533843,1270623
-2021-02-01,France,France,Logement Collectif,18084,17794,1177316,1155323
-2021-02-01,France,France,Logement en Résidence,3224,3486,148114,140012
-2021-02-01,France,France,Maison Individuelle Groupée,3973,3684,367801,335183
-2021-02-01,France,France,Maison Individuelle Pure,12671,10574,1543918,1265582
-2021-03-01,France,France,Logement Collectif,17713,19299,1172336,1276306
-2021-03-01,France,France,Logement en Résidence,2803,4449,137295,213148
-2021-03-01,France,France,Maison Individuelle Groupée,4494,3405,413390,305267
-2021-03-01,France,France,Maison Individuelle Pure,12706,10846,1530599,1307988
-2021-04-01,France,France,Logement Collectif,17599,18457,1146721,1212981
-2021-04-01,France,France,Logement en Résidence,3704,3585,160084,168154
-2021-04-01,France,France,Maison Individuelle Groupée,4644,3115,422661,290497
-2021-04-01,France,France,Maison Individuelle Pure,13423,10955,1620993,1335375
-2021-05-01,France,France,Logement Collectif,18750,18082,1212042,1173820
-2021-05-01,France,France,Logement en Résidence,2868,4303,151278,185573
-2021-05-01,France,France,Maison Individuelle Groupée,4624,3258,409972,307793
-2021-05-01,France,France,Maison Individuelle Pure,13164,10856,1595183,1322861
-2021-06-01,France,France,Logement Collectif,17841,15869,1148461,1020014
-2021-06-01,France,France,Logement en Résidence,2968,3117,137746,154424
-2021-06-01,France,France,Maison Individuelle Groupée,4715,3238,416859,293434
-2021-06-01,France,France,Maison Individuelle Pure,13749,10905,1654699,1324481
-2021-07-01,France,France,Logement Collectif,19060,16791,1245542,1087956
-2021-07-01,France,France,Logement en Résidence,3892,2684,190488,122212
-2021-07-01,France,France,Maison Individuelle Groupée,3864,3374,363280,309588
-2021-07-01,France,France,Maison Individuelle Pure,14044,10819,1716002,1299844
-2021-08-01,France,France,Logement Collectif,15388,17556,987994,1129978
-2021-08-01,France,France,Logement en Résidence,2855,3564,122430,170414
-2021-08-01,France,France,Maison Individuelle Groupée,4564,3889,408328,355108
-2021-08-01,France,France,Maison Individuelle Pure,14162,10877,1704009,1350000
-2021-09-01,France,France,Logement Collectif,19507,17209,1263083,1118329
-2021-09-01,France,France,Logement en Résidence,4645,2771,228057,137142
-2021-09-01,France,France,Maison Individuelle Groupée,4443,3568,405642,330544
-2021-09-01,France,France,Maison Individuelle Pure,13779,11631,1671964,1418350
-2021-10-01,France,France,Logement Collectif,18382,18364,1183075,1169152
-2021-10-01,France,France,Logement en Résidence,3116,3952,136890,170761
-2021-10-01,France,France,Maison Individuelle Groupée,4820,3661,441083,331971
-2021-10-01,France,France,Maison Individuelle Pure,13460,11624,1644220,1404058
-2021-11-01,France,France,Logement Collectif,18577,16697,1201957,1073835
-2021-11-01,France,France,Logement en Résidence,4213,3656,172516,177586
-2021-11-01,France,France,Maison Individuelle Groupée,4454,3580,402215,330131
-2021-11-01,France,France,Maison Individuelle Pure,13012,11633,1584338,1395286
-2021-12-01,France,France,Logement Collectif,18353,15846,1201681,1003118
-2021-12-01,France,France,Logement en Résidence,3921,2688,190847,137885
-2021-12-01,France,France,Maison Individuelle Groupée,4467,3440,393750,303620
-2021-12-01,France,France,Maison Individuelle Pure,13051,11515,1579097,1381095
-2022-01-01,France,France,Logement Collectif,18388,16805,1229307,1089969
-2022-01-01,France,France,Logement en Résidence,2878,3418,148555,141358
-2022-01-01,France,France,Maison Individuelle Groupée,4501,3631,415040,318906
-2022-01-01,France,France,Maison Individuelle Pure,15977,11726,1923610,1427045
-2022-02-01,France,France,Logement Collectif,20712,16949,1390605,1096210
-2022-02-01,France,France,Logement en Résidence,4548,2852,202780,130885
-2022-02-01,France,France,Maison Individuelle Groupée,5943,3677,554336,332842
-2022-02-01,France,France,Maison Individuelle Pure,19560,11650,2420796,1408628
-2022-03-01,France,France,Logement Collectif,24448,17299,1619833,1106118
-2022-03-01,France,France,Logement en Résidence,4520,4923,242183,214342
-2022-03-01,France,France,Maison Individuelle Groupée,7267,3756,647350,334416
-2022-03-01,France,France,Maison Individuelle Pure,13849,11424,1710115,1378888
-2022-04-01,France,France,Logement Collectif,24493,16149,1600511,1063708
-2022-04-01,France,France,Logement en Résidence,4151,1636,211597,89581
-2022-04-01,France,France,Maison Individuelle Groupée,5969,3694,542029,324652
-2022-04-01,France,France,Maison Individuelle Pure,11300,11334,1382756,1380538
-2022-05-01,France,France,Logement Collectif,24174,14084,1587512,915995
-2022-05-01,France,France,Logement en Résidence,5088,3991,238638,177062
-2022-05-01,France,France,Maison Individuelle Groupée,5607,3483,534413,334833
-2022-05-01,France,France,Maison Individuelle Pure,10839,11204,1321191,1363355
-2022-06-01,France,France,Logement Collectif,21609,15053,1412251,961985
-2022-06-01,France,France,Logement en Résidence,4711,3349,236576,152410
-2022-06-01,France,France,Maison Individuelle Groupée,5088,3559,481736,327602
-2022-06-01,France,France,Maison Individuelle Pure,10397,11107,1242867,1349468
-2022-07-01,France,France,Logement Collectif,23639,14147,1523964,888851
-2022-07-01,France,France,Logement en Résidence,4227,3488,184383,157526
-2022-07-01,France,France,Maison Individuelle Groupée,4635,2975,415332,286273
-2022-07-01,France,France,Maison Individuelle Pure,9805,10693,1172662,1291938
-2022-08-01,France,France,Logement Collectif,29538,17046,1922094,1076967
-2022-08-01,France,France,Logement en Résidence,7332,3623,318935,155435
-2022-08-01,France,France,Maison Individuelle Groupée,3927,3420,357920,313055
-2022-08-01,France,France,Maison Individuelle Pure,9978,10617,1183415,1298280
-2022-09-01,France,France,Logement Collectif,16831,15028,1103505,944512
-2022-09-01,France,France,Logement en Résidence,3545,3791,201422,162612
-2022-09-01,France,France,Maison Individuelle Groupée,3759,3086,340725,284451
-2022-09-01,France,France,Maison Individuelle Pure,10077,10002,1215191,1219256
-2022-10-01,France,France,Logement Collectif,13534,16484,896488,1037122
-2022-10-01,France,France,Logement en Résidence,3024,2239,149154,103646
-2022-10-01,France,France,Maison Individuelle Groupée,3733,3271,326440,297038
-2022-10-01,France,France,Maison Individuelle Pure,10019,9947,1213378,1199940
-2022-11-01,France,France,Logement Collectif,14967,16062,991220,1040548
-2022-11-01,France,France,Logement en Résidence,3334,2299,148345,107180
-2022-11-01,France,France,Maison Individuelle Groupée,3678,3194,339695,291293
-2022-11-01,France,France,Maison Individuelle Pure,9734,9691,1162833,1164365
-2022-12-01,France,France,Logement Collectif,15524,15262,1010196,976850
-2022-12-01,France,France,Logement en Résidence,3037,3713,147446,170727
-2022-12-01,France,France,Maison Individuelle Groupée,3530,3348,321960,291065
-2022-12-01,France,France,Maison Individuelle Pure,9070,9528,1074934,1126520
-2023-01-01,France,France,Logement Collectif,15544,15966,1023388,1021693
-2023-01-01,France,France,Logement en Résidence,5267,2961,266511,129698
-2023-01-01,France,France,Maison Individuelle Groupée,3766,2900,342853,269208
-2023-01-01,France,France,Maison Individuelle Pure,9092,8912,1082200,1066996
-2023-02-01,France,France,Logement Collectif,17277,13655,1136822,878656
-2023-02-01,France,France,Logement en Résidence,5334,2383,223673,118906
-2023-02-01,France,France,Maison Individuelle Groupée,3643,2866,338776,257634
-2023-02-01,France,France,Maison Individuelle Pure,8717,8800,1040022,1042524
-2023-03-01,France,France,Logement Collectif,16610,13955,1073091,927206
-2023-03-01,France,France,Logement en Résidence,2702,1626,128635,104946
-2023-03-01,France,France,Maison Individuelle Groupée,3531,2834,319122,256092
-2023-03-01,France,France,Maison Individuelle Pure,8900,8447,1062876,1006321
-2023-04-01,France,France,Logement Collectif,16087,12367,1058793,797730
-2023-04-01,France,France,Logement en Résidence,4502,3417,241243,140799
-2023-04-01,France,France,Maison Individuelle Groupée,3379,2577,306864,238440
-2023-04-01,France,France,Maison Individuelle Pure,8498,8350,1010551,995552
-2023-05-01,France,France,Logement Collectif,15180,13649,981020,896826
-2023-05-01,France,France,Logement en Résidence,3147,2493,137638,121672
-2023-05-01,France,France,Maison Individuelle Groupée,3489,2923,309956,259370
-2023-05-01,France,France,Maison Individuelle Pure,8517,8197,999910,986238
-2023-06-01,France,France,Logement Collectif,17866,11112,1170260,715865
-2023-06-01,France,France,Logement en Résidence,3963,3769,184922,178310
-2023-06-01,France,France,Maison Individuelle Groupée,3500,2843,315677,252692
-2023-06-01,France,France,Maison Individuelle Pure,8190,7978,976793,946976
-2023-07-01,France,France,Logement Collectif,15125,11762,999503,740006
-2023-07-01,France,France,Logement en Résidence,4143,2246,189148,96512
-2023-07-01,France,France,Maison Individuelle Groupée,3757,2769,322898,234412
-2023-07-01,France,France,Maison Individuelle Pure,7809,7790,912948,918001
-2023-08-01,France,France,Logement Collectif,16279,9104,1053041,591700
-2023-08-01,France,France,Logement en Résidence,4460,1503,186440,85038
-2023-08-01,France,France,Maison Individuelle Groupée,3726,2790,330052,230671
-2023-08-01,France,France,Maison Individuelle Pure,7586,7451,891885,883753
-2023-09-01,France,France,Logement Collectif,13678,11607,902183,751374
-2023-09-01,France,France,Logement en Résidence,2897,2765,131502,134929
-2023-09-01,France,France,Maison Individuelle Groupée,3764,2870,333575,254466
-2023-09-01,France,France,Maison Individuelle Pure,7252,7072,860679,844020
-2023-10-01,France,France,Logement Collectif,16700,9963,1103157,651846
-2023-10-01,France,France,Logement en Résidence,3418,3318,159546,157927
-2023-10-01,France,France,Maison Individuelle Groupée,3947,2612,354038,233044
-2023-10-01,France,France,Maison Individuelle Pure,7342,6841,862644,805500
-2023-11-01,France,France,Logement Collectif,15957,10463,995789,684637
-2023-11-01,France,France,Logement en Résidence,4214,2811,214280,138812
-2023-11-01,France,France,Maison Individuelle Groupée,3707,2772,330774,242716
-2023-11-01,France,France,Maison Individuelle Pure,7150,6448,825119,753223
-2023-12-01,France,France,Logement Collectif,15857,11076,1037917,717539
-2023-12-01,France,France,Logement en Résidence,4692,2117,192901,103016
-2023-12-01,France,France,Maison Individuelle Groupée,3675,3115,326927,267973
-2023-12-01,France,France,Maison Individuelle Pure,7119,6996,826057,810595
-2024-01-01,France,France,Logement Collectif,15491,10097,999478,660832
-2024-01-01,France,France,Logement en Résidence,3776,2909,166332,122984
-2024-01-01,France,France,Maison Individuelle Groupée,3602,2542,307962,232950
-2024-01-01,France,France,Maison Individuelle Pure,6432,6158,744611,721221
-2024-02-01,France,France,Logement Collectif,14900,10078,959978,640617
-2024-02-01,France,France,Logement en Résidence,4194,3405,171872,171091
-2024-02-01,France,France,Maison Individuelle Groupée,3479,2625,304104,221365
-2024-02-01,France,France,Maison Individuelle Pure,6376,6015,747536,703225
-2024-03-01,France,France,Logement Collectif,12866,10726,829744,713328
-2024-03-01,France,France,Logement en Résidence,5236,2322,269528,102847
-2024-03-01,France,France,Maison Individuelle Groupée,2926,2633,251262,234666
-2024-03-01,France,France,Maison Individuelle Pure,6136,5680,701925,656711
-2024-04-01,France,France,Logement Collectif,13248,11341,869886,731567
-2024-04-01,France,France,Logement en Résidence,3357,2160,150243,97281
-2024-04-01,France,France,Maison Individuelle Groupée,3376,2773,293069,249061
-2024-04-01,France,France,Maison Individuelle Pure,6611,5945,796488,693143
-2024-05-01,France,France,Logement Collectif,12607,13208,817525,877790
-2024-05-01,France,France,Logement en Résidence,3074,3225,163381,135617
-2024-05-01,France,France,Maison Individuelle Groupée,3717,2567,312278,232885
-2024-05-01,France,France,Maison Individuelle Pure,6100,5416,707662,643712
-2024-06-01,France,France,Logement Collectif,13528,10815,865226,706665
-2024-06-01,France,France,Logement en Résidence,3981,2455,179930,113520
-2024-06-01,France,France,Maison Individuelle Groupée,3451,2440,302269,217530
-2024-06-01,France,France,Maison Individuelle Pure,5956,5416,692804,633492
-2024-07-01,France,France,Logement Collectif,13791,11873,878036,750931
-2024-07-01,France,France,Logement en Résidence,4229,3329,187247,148800
-2024-07-01,France,France,Maison Individuelle Groupée,3357,2216,293913,190228
-2024-07-01,France,France,Maison Individuelle Pure,6263,5339,727515,624270
-2024-08-01,France,France,Logement Collectif,14232,11409,901551,727322
-2024-08-01,France,France,Logement en Résidence,3641,3245,174491,162468
-2024-08-01,France,France,Maison Individuelle Groupée,3458,2848,297458,243431
-2024-08-01,France,France,Maison Individuelle Pure,5972,5378,704339,621605
-2024-09-01,France,France,Logement Collectif,12586,10287,825059,674420
-2024-09-01,France,France,Logement en Résidence,3314,1939,154394,94194
-2024-09-01,France,France,Maison Individuelle Groupée,3806,2555,327772,217146
-2024-09-01,France,France,Maison Individuelle Pure,6116,5051,719442,600760
-2024-10-01,France,France,Logement Collectif,12369,12695,802150,811693
-2024-10-01,France,France,Logement en Résidence,5915,1956,233768,93321
-2024-10-01,France,France,Maison Individuelle Groupée,3528,2540,306690,223241
-2024-10-01,France,France,Maison Individuelle Pure,6436,4917,756580,575064
-2024-11-01,France,France,Logement Collectif,14019,11510,916862,731749
-2024-11-01,France,France,Logement en Résidence,3611,2325,161964,110773
-2024-11-01,France,France,Maison Individuelle Groupée,3699,2636,334141,236136
-2024-11-01,France,France,Maison Individuelle Pure,6294,5059,721440,582958
-2024-12-01,France,France,Logement Collectif,14423,11206,927819,703462
-2024-12-01,France,France,Logement en Résidence,3613,3151,155639,143695
-2024-12-01,France,France,Maison Individuelle Groupée,3631,2737,308901,235422
-2024-12-01,France,France,Maison Individuelle Pure,6344,5189,726964,593115
-2025-01-01,France,France,Logement Collectif,13940,11497,931231,732422
-2025-01-01,France,France,Logement en Résidence,3912,3180,175385,126370
-2025-01-01,France,France,Maison Individuelle Groupée,3458,2612,305296,229657
-2025-01-01,France,France,Maison Individuelle Pure,6427,5019,739963,596883
-2025-02-01,France,France,Logement Collectif,13845,10765,910565,654551
-2025-02-01,France,France,Logement en Résidence,3937,2990,183536,143344
-2025-02-01,France,France,Maison Individuelle Groupée,3588,2576,311830,217824
-2025-02-01,France,France,Maison Individuelle Pure,6542,4882,764774,563231
-2025-03-01,France,France,Logement Collectif,15757,9629,1012137,611387
-2025-03-01,France,France,Logement en Résidence,4301,3165,238481,144034
-2025-03-01,France,France,Maison Individuelle Groupée,3785,2399,321841,219668
-2025-03-01,France,France,Maison Individuelle Pure,6858,5019,785023,593245
-2025-04-01,France,France,Logement Collectif,17574,10801,1117548,695718
-2025-04-01,France,France,Logement en Résidence,7034,2154,316732,107914
-2025-04-01,France,France,Maison Individuelle Groupée,3894,2565,328526,233717
-2025-04-01,France,France,Maison Individuelle Pure,6917,5127,790150,595943
-2025-05-01,France,France,Logement Collectif,15849,8680,1031114,565844
-2025-05-01,France,France,Logement en Résidence,4778,2169,193261,107857
-2025-05-01,France,France,Maison Individuelle Groupée,3659,2587,322050,218325
-2025-05-01,France,France,Maison Individuelle Pure,6973,4963,794546,595950
-2025-06-01,France,France,Logement Collectif,18651,11337,1175135,723714
-2025-06-01,France,France,Logement en Résidence,6059,4184,282432,164469
-2025-06-01,France,France,Maison Individuelle Groupée,4185,2739,355739,248408
-2025-06-01,France,France,Maison Individuelle Pure,7202,5111,819441,600938
-2025-07-01,France,France,Logement Collectif,17913,11513,1120893,731099
-2025-07-01,France,France,Logement en Résidence,4762,3125,212075,138382
-2025-07-01,France,France,Maison Individuelle Groupée,3912,2761,333518,232980
-2025-07-01,France,France,Maison Individuelle Pure,7427,5315,841302,623067
-2025-08-01,France,France,Logement Collectif,17319,8308,1077971,533795
-2025-08-01,France,France,Logement en Résidence,3035,2649,158732,125520
-2025-08-01,France,France,Maison Individuelle Groupée,3551,2626,305870,221345
-2025-08-01,France,France,Maison Individuelle Pure,7290,4789,823371,549628
-2025-09-01,France,France,Logement Collectif,15669,10740,989295,694635
-2025-09-01,France,France,Logement en Résidence,5504,3157,254437,139176
-2025-09-01,France,France,Maison Individuelle Groupée,3671,2564,324771,226590
-2025-09-01,France,France,Maison Individuelle Pure,7655,5498,865699,639811
-2025-10-01,France,France,Logement Collectif,14371,11400,873992,742392
-2025-10-01,France,France,Logement en Résidence,4842,3581,209852,176948
-2025-10-01,France,France,Maison Individuelle Groupée,3507,2786,304419,242868
-2025-10-01,France,France,Maison Individuelle Pure,7624,5524,862824,631177
-2025-11-01,France,France,Logement Collectif,13482,11142,842927,698848
-2025-11-01,France,France,Logement en Résidence,4269,3447,196203,159954
-2025-11-01,France,France,Maison Individuelle Groupée,3544,2591,307235,229905
-2025-11-01,France,France,Maison Individuelle Pure,7746,5630,864554,644251
-2025-12-01,France,France,Logement Collectif,14846,11398,899700,720036
-2025-12-01,France,France,Logement en Résidence,4950,6035,231320,267157
-2025-12-01,France,France,Maison Individuelle Groupée,3557,3091,309565,265476
-2025-12-01,France,France,Maison Individuelle Pure,7980,6078,893055,680898
-2026-01-01,France,France,Logement Collectif,14949,13653,924846,862602
-2026-01-01,France,France,Logement en Résidence,4401,3338,220902,131581
-2026-01-01,France,France,Maison Individuelle Groupée,3690,2907,321735,253249
-2026-01-01,France,France,Maison Individuelle Pure,8321,5856,920273,672931
-2026-02-01,France,France,Logement Collectif,15305,12649,943220,771526
-2026-02-01,France,France,Logement en Résidence,4334,2348,189151,125655
-2026-02-01,France,France,Maison Individuelle Groupée,3537,2760,292500,242648
-2026-02-01,France,France,Maison Individuelle Pure,8017,5952,823407,676957
-2026-03-01,France,France,Logement Collectif,21472,14192,1336923,886166
-2026-03-01,France,France,Logement en Résidence,7493,6432,343473,301994
-2026-03-01,France,France,Maison Individuelle Groupée,3681,2986,309050,262946
-2026-03-01,France,France,Maison Individuelle Pure,8394,6338,865779,717740
-2026-04-01,France,France,Logement Collectif,12354,13257,774259,831851
-2026-04-01,France,France,Logement en Résidence,4747,4072,214523,185001
-2026-04-01,France,France,Maison Individuelle Groupée,3320,3055,272557,272614
-2026-04-01,France,France,Maison Individuelle Pure,8119,6516,820144,748711
-2026-05-01,France,France,Logement Collectif,14121,12104,851305,752638
-2026-05-01,France,France,Logement en Résidence,5425,3630,262511,172280
-2026-05-01,France,France,Maison Individuelle Groupée,3520,2729,292773,235361
-2026-05-01,France,France,Maison Individuelle Pure,8401,6616,853466,753130
-2026-06-01,France,France,Logement Collectif,13868,13385,861391,836213
-2026-06-01,France,France,Logement en Résidence,5017,3088,263659,145535
-2026-06-01,France,France,Maison Individuelle Groupée,3461,2554,281823,225000
-2026-06-01,France,France,Maison Individuelle Pure,8294,7010,842056,804223
-2026-07-01,France,France,Logement Collectif,13546,14200,829277,921846
-2026-07-01,France,France,Logement en Résidence,4943,3445,270447,166616
-2026-07-01,France,France,Maison Individuelle Groupée,3474,3339,284770,294364
-2026-07-01,France,France,Maison Individuelle Pure,8435,6868,853012,756967
-2026-08-01,France,France,Logement Collectif,13604,17504,799348,1157203
-2026-08-01,France,France,Logement en Résidence,5636,3490,296862,211354
-2026-08-01,France,France,Maison Individuelle Groupée,3569,3104,309178,295288
-2026-08-01,France,France,Maison Individuelle Pure,8240,7657,822261,864730
-2026-09-01,France,France,Logement Collectif,14007,13933,843805,880142
-2026-09-01,France,France,Logement en Résidence,6257,4761,280226,255620
-2026-09-01,France,France,Maison Individuelle Groupée,3428,3475,306831,311276
-2026-09-01,France,France,Maison Individuelle Pure,7736,6513,808321,728783
+2017-08-01,France,France,Maison Individuelle Pure,12125,11064,1453772,1334682
+2017-09-01,France,France,Logement Collectif,24328,17471,1509897,1075698
+2017-09-01,France,France,Logement en Résidence,3542,3092,193758,140935
+2017-09-01,France,France,Maison Individuelle Groupée,4102,3311,356340,304004
+2017-09-01,France,France,Maison Individuelle Pure,11900,11063,1439217,1322051
+2017-10-01,France,France,Logement Collectif,20018,18628,1265779,1150876
+2017-10-01,France,France,Logement en Résidence,3468,1726,161166,95444
+2017-10-01,France,France,Maison Individuelle Groupée,4116,3271,359463,299231
+2017-10-01,France,France,Maison Individuelle Pure,11710,11282,1397569,1355803
+2017-11-01,France,France,Logement Collectif,19536,18266,1235813,1137716
+2017-11-01,France,France,Logement en Résidence,2994,3156,147234,151151
+2017-11-01,France,France,Maison Individuelle Groupée,3635,4471,319996,388806
+2017-11-01,France,France,Maison Individuelle Pure,11950,11107,1406860,1329975
+2017-12-01,France,France,Logement Collectif,21888,21306,1412669,1304409
+2017-12-01,France,France,Logement en Résidence,1912,4263,86591,209811
+2017-12-01,France,France,Maison Individuelle Groupée,4616,4002,398725,354192
+2017-12-01,France,France,Maison Individuelle Pure,13134,11367,1558910,1337502
+2018-01-01,France,France,Logement Collectif,18875,16674,1198209,1046203
+2018-01-01,France,France,Logement en Résidence,2741,2371,125307,111298
+2018-01-01,France,France,Maison Individuelle Groupée,4349,3118,374770,286428
+2018-01-01,France,France,Maison Individuelle Pure,12206,10465,1442375,1246986
+2018-02-01,France,France,Logement Collectif,24054,16218,1564444,1074303
+2018-02-01,France,France,Logement en Résidence,2540,2582,132240,118108
+2018-02-01,France,France,Maison Individuelle Groupée,4397,3142,390953,285310
+2018-02-01,France,France,Maison Individuelle Pure,11609,10761,1389113,1263792
+2018-03-01,France,France,Logement Collectif,21577,17187,1366153,1120053
+2018-03-01,France,France,Logement en Résidence,2206,2707,114217,120452
+2018-03-01,France,France,Maison Individuelle Groupée,4497,3042,401556,270006
+2018-03-01,France,France,Maison Individuelle Pure,11227,10420,1354767,1237831
+2018-04-01,France,France,Logement Collectif,21534,17500,1363052,1116142
+2018-04-01,France,France,Logement en Résidence,2235,2425,108603,111422
+2018-04-01,France,France,Maison Individuelle Groupée,4243,3503,379987,318350
+2018-04-01,France,France,Maison Individuelle Pure,11238,10992,1360609,1324624
+2018-05-01,France,France,Logement Collectif,23609,19165,1497848,1211442
+2018-05-01,France,France,Logement en Résidence,3338,3088,159765,150150
+2018-05-01,France,France,Maison Individuelle Groupée,3857,3157,350802,286359
+2018-05-01,France,France,Maison Individuelle Pure,10811,10162,1315483,1224680
+2018-06-01,France,France,Logement Collectif,19822,18565,1273372,1174397
+2018-06-01,France,France,Logement en Résidence,2091,2234,93603,96290
+2018-06-01,France,France,Maison Individuelle Groupée,4148,3212,377634,288050
+2018-06-01,France,France,Maison Individuelle Pure,10721,10231,1311705,1239078
+2018-07-01,France,France,Logement Collectif,18229,16549,1170885,1040968
+2018-07-01,France,France,Logement en Résidence,2788,2444,142988,114289
+2018-07-01,France,France,Maison Individuelle Groupée,4283,3004,388885,272550
+2018-07-01,France,France,Maison Individuelle Pure,10596,10122,1280493,1221246
+2018-08-01,France,France,Logement Collectif,20245,15633,1306955,1014833
+2018-08-01,France,France,Logement en Résidence,4836,2420,240377,125973
+2018-08-01,France,France,Maison Individuelle Groupée,3326,3371,309128,304028
+2018-08-01,France,France,Maison Individuelle Pure,10549,9572,1268476,1152899
+2018-09-01,France,France,Logement Collectif,20954,17065,1341706,1103412
+2018-09-01,France,France,Logement en Résidence,3736,2664,170072,145398
+2018-09-01,France,France,Maison Individuelle Groupée,4809,3564,428493,306160
+2018-09-01,France,France,Maison Individuelle Pure,10839,9858,1309468,1193480
+2018-10-01,France,France,Logement Collectif,22283,19569,1473526,1251397
+2018-10-01,France,France,Logement en Résidence,1411,2487,68150,116484
+2018-10-01,France,France,Maison Individuelle Groupée,4269,3699,377799,334293
+2018-10-01,France,France,Maison Individuelle Pure,11129,10131,1344231,1218443
+2018-11-01,France,France,Logement Collectif,18975,19229,1244909,1209848
+2018-11-01,France,France,Logement en Résidence,2897,580,137621,33988
+2018-11-01,France,France,Maison Individuelle Groupée,4116,3310,364638,307718
+2018-11-01,France,France,Maison Individuelle Pure,10871,9827,1303539,1182478
+2018-12-01,France,France,Logement Collectif,18302,16341,1184727,1020289
+2018-12-01,France,France,Logement en Résidence,2548,2720,119590,124123
+2018-12-01,France,France,Maison Individuelle Groupée,4262,3032,375081,300076
+2018-12-01,France,France,Maison Individuelle Pure,10887,10023,1306942,1184411
+2019-01-01,France,France,Logement Collectif,20207,18132,1281868,1195549
+2019-01-01,France,France,Logement en Résidence,2663,2269,121208,99237
+2019-01-01,France,France,Maison Individuelle Groupée,3686,3257,331462,295417
+2019-01-01,France,France,Maison Individuelle Pure,10937,10020,1305982,1202517
+2019-02-01,France,France,Logement Collectif,17320,16531,1118296,1047268
+2019-02-01,France,France,Logement en Résidence,2198,2787,110493,114986
+2019-02-01,France,France,Maison Individuelle Groupée,3886,3367,350179,297767
+2019-02-01,France,France,Maison Individuelle Pure,10957,9940,1322740,1198681
+2019-03-01,France,France,Logement Collectif,19857,15171,1278058,969292
+2019-03-01,France,France,Logement en Résidence,2930,2225,145574,100603
+2019-03-01,France,France,Maison Individuelle Groupée,3637,3164,329849,292531
+2019-03-01,France,France,Maison Individuelle Pure,11140,10009,1354200,1199630
+2019-04-01,France,France,Logement Collectif,20542,17575,1319034,1147386
+2019-04-01,France,France,Logement en Résidence,3804,2883,181560,127401
+2019-04-01,France,France,Maison Individuelle Groupée,3915,3364,349085,307683
+2019-04-01,France,France,Maison Individuelle Pure,11409,9847,1377996,1193009
+2019-05-01,France,France,Logement Collectif,18516,16734,1178961,1101952
+2019-05-01,France,France,Logement en Résidence,2771,1403,119246,75244
+2019-05-01,France,France,Maison Individuelle Groupée,4114,3051,375482,284262
+2019-05-01,France,France,Maison Individuelle Pure,11607,9651,1402984,1169566
+2019-06-01,France,France,Logement Collectif,19318,14396,1238476,940258
+2019-06-01,France,France,Logement en Résidence,3151,2381,145956,335722
+2019-06-01,France,France,Maison Individuelle Groupée,3833,3208,341041,294670
+2019-06-01,France,France,Maison Individuelle Pure,10785,9748,1314259,1180683
+2019-07-01,France,France,Logement Collectif,19587,17366,1256827,1097533
+2019-07-01,France,France,Logement en Résidence,1803,2816,97252,127760
+2019-07-01,France,France,Maison Individuelle Groupée,4061,3622,360223,315837
+2019-07-01,France,France,Maison Individuelle Pure,11596,9878,1397291,1191568
+2019-08-01,France,France,Logement Collectif,16449,13064,1055888,850909
+2019-08-01,France,France,Logement en Résidence,3126,1753,150779,83793
+2019-08-01,France,France,Maison Individuelle Groupée,4206,2884,366311,274797
+2019-08-01,France,France,Maison Individuelle Pure,11427,8873,1368990,1073216
+2019-09-01,France,France,Logement Collectif,17348,16877,1124178,1088906
+2019-09-01,France,France,Logement en Résidence,1889,2079,81880,104642
+2019-09-01,France,France,Maison Individuelle Groupée,3854,3408,344589,308012
+2019-09-01,France,France,Maison Individuelle Pure,11837,10365,1428596,1253606
+2019-10-01,France,France,Logement Collectif,21205,15870,1393115,1000010
+2019-10-01,France,France,Logement en Résidence,5013,3113,185184,153328
+2019-10-01,France,France,Maison Individuelle Groupée,4134,3154,358680,286437
+2019-10-01,France,France,Maison Individuelle Pure,11724,10325,1425068,1240300
+2019-11-01,France,France,Logement Collectif,19239,17490,1239878,1125100
+2019-11-01,France,France,Logement en Résidence,2270,2325,119780,119828
+2019-11-01,France,France,Maison Individuelle Groupée,4712,2952,421739,267632
+2019-11-01,France,France,Maison Individuelle Pure,12062,9798,1434114,1188099
+2019-12-01,France,France,Logement Collectif,21694,16899,1380385,1069201
+2019-12-01,France,France,Logement en Résidence,3953,2971,158418,137192
+2019-12-01,France,France,Maison Individuelle Groupée,4190,3033,379351,268940
+2019-12-01,France,France,Maison Individuelle Pure,12041,10328,1432893,1230476
+2020-01-01,France,France,Logement Collectif,21099,16387,1374206,1101235
+2020-01-01,France,France,Logement en Résidence,2979,3089,152680,127479
+2020-01-01,France,France,Maison Individuelle Groupée,4627,3817,411905,340617
+2020-01-01,France,France,Maison Individuelle Pure,11733,10884,1400982,1306837
+2020-02-01,France,France,Logement Collectif,20561,16148,1326656,1053174
+2020-02-01,France,France,Logement en Résidence,3435,2472,180765,116935
+2020-02-01,France,France,Maison Individuelle Groupée,4382,3203,391516,299828
+2020-02-01,France,France,Maison Individuelle Pure,11615,10846,1403413,1289513
+2020-03-01,France,France,Logement Collectif,18579,13143,1203890,870779
+2020-03-01,France,France,Logement en Résidence,4084,2451,194046,115528
+2020-03-01,France,France,Maison Individuelle Groupée,3728,2569,340348,233143
+2020-03-01,France,France,Maison Individuelle Pure,9393,6415,1151671,768703
+2020-04-01,France,France,Logement Collectif,5896,7812,397911,525696
+2020-04-01,France,France,Logement en Résidence,1429,1107,98808,54759
+2020-04-01,France,France,Maison Individuelle Groupée,2162,1669,197348,165550
+2020-04-01,France,France,Maison Individuelle Pure,6530,6269,790816,758977
+2020-05-01,France,France,Logement Collectif,9178,13703,581866,877280
+2020-05-01,France,France,Logement en Résidence,3010,1591,123899,69558
+2020-05-01,France,France,Maison Individuelle Groupée,2175,2661,197737,250235
+2020-05-01,France,France,Maison Individuelle Pure,7476,9271,910182,1132263
+2020-06-01,France,France,Logement Collectif,16227,16953,1065028,1096976
+2020-06-01,France,France,Logement en Résidence,3182,2474,130209,124786
+2020-06-01,France,France,Maison Individuelle Groupée,2739,3204,248991,292262
+2020-06-01,France,France,Maison Individuelle Pure,9297,10094,1131256,1237812
+2020-07-01,France,France,Logement Collectif,12354,18402,792784,1146590
+2020-07-01,France,France,Logement en Résidence,3172,2544,145692,125733
+2020-07-01,France,France,Maison Individuelle Groupée,3291,3483,281501,310736
+2020-07-01,France,France,Maison Individuelle Pure,11034,10275,1331908,1233900
+2020-08-01,France,France,Logement Collectif,14460,20228,908811,1301259
+2020-08-01,France,France,Logement en Résidence,2609,3605,100484,169905
+2020-08-01,France,France,Maison Individuelle Groupée,4321,3486,380656,323063
+2020-08-01,France,France,Maison Individuelle Pure,10774,10911,1297337,1342278
+2020-09-01,France,France,Logement Collectif,16687,16795,1083381,1112680
+2020-09-01,France,France,Logement en Résidence,3231,2545,164349,113275
+2020-09-01,France,France,Maison Individuelle Groupée,4086,3534,369941,330330
+2020-09-01,France,France,Maison Individuelle Pure,11051,10034,1338828,1232073
+2020-10-01,France,France,Logement Collectif,16933,17546,1100712,1122196
+2020-10-01,France,France,Logement en Résidence,4190,2384,174298,120691
+2020-10-01,France,France,Maison Individuelle Groupée,3866,3413,342880,313155
+2020-10-01,France,France,Maison Individuelle Pure,11983,9843,1441087,1199254
+2020-11-01,France,France,Logement Collectif,18826,15247,1235518,979452
+2020-11-01,France,France,Logement en Résidence,3700,3560,148339,163818
+2020-11-01,France,France,Maison Individuelle Groupée,4062,3748,362593,343725
+2020-11-01,France,France,Maison Individuelle Pure,12658,10462,1515799,1270772
+2020-12-01,France,France,Logement Collectif,17709,15145,1164140,973794
+2020-12-01,France,France,Logement en Résidence,3665,2920,152166,129293
+2020-12-01,France,France,Maison Individuelle Groupée,4062,2973,361402,262305
+2020-12-01,France,France,Maison Individuelle Pure,12260,10338,1473917,1239287
+2021-01-01,France,France,Logement Collectif,16753,16398,1109446,1039556
+2021-01-01,France,France,Logement en Résidence,4442,2727,184521,114548
+2021-01-01,France,France,Maison Individuelle Groupée,4154,3703,373792,335005
+2021-01-01,France,France,Maison Individuelle Pure,12770,10660,1531880,1275110
+2021-02-01,France,France,Logement Collectif,18088,17826,1177601,1157407
+2021-02-01,France,France,Logement en Résidence,3172,3499,145726,140601
+2021-02-01,France,France,Maison Individuelle Groupée,3980,3686,368449,335257
+2021-02-01,France,France,Maison Individuelle Pure,12672,10570,1544039,1265067
+2021-03-01,France,France,Logement Collectif,17677,19281,1169892,1274890
+2021-03-01,France,France,Logement en Résidence,2865,4550,141023,218139
+2021-03-01,France,France,Maison Individuelle Groupée,4501,3406,414034,305364
+2021-03-01,France,France,Maison Individuelle Pure,12706,10862,1530579,1309825
+2021-04-01,France,France,Logement Collectif,17569,18414,1144691,1210116
+2021-04-01,France,France,Logement en Résidence,3694,3609,160017,169494
+2021-04-01,France,France,Maison Individuelle Groupée,4643,3122,422570,291171
+2021-04-01,France,France,Maison Individuelle Pure,13412,10945,1619460,1334220
+2021-05-01,France,France,Logement Collectif,18755,18164,1212366,1179021
+2021-05-01,France,France,Logement en Résidence,2873,4308,151542,185757
+2021-05-01,France,France,Maison Individuelle Groupée,4613,3263,408996,308253
+2021-05-01,France,France,Maison Individuelle Pure,13197,10866,1599316,1323874
+2021-06-01,France,France,Logement Collectif,17829,16013,1147688,1029410
+2021-06-01,France,France,Logement en Résidence,2965,2956,137607,146404
+2021-06-01,France,France,Maison Individuelle Groupée,4719,3241,417253,293681
+2021-06-01,France,France,Maison Individuelle Pure,13746,10909,1654357,1325093
+2021-07-01,France,France,Logement Collectif,19052,16794,1245019,1088279
+2021-07-01,France,France,Logement en Résidence,3879,2687,189852,122295
+2021-07-01,France,France,Maison Individuelle Groupée,3855,3364,362434,308679
+2021-07-01,France,France,Maison Individuelle Pure,14040,10836,1715510,1301937
+2021-08-01,France,France,Logement Collectif,15391,17594,988657,1132408
+2021-08-01,France,France,Logement en Résidence,2860,3561,122645,170179
+2021-08-01,France,France,Maison Individuelle Groupée,4578,3895,409580,355743
+2021-08-01,France,France,Maison Individuelle Pure,14161,10935,1704024,1356952
+2021-09-01,France,France,Logement Collectif,19554,17255,1266126,1121299
+2021-09-01,France,France,Logement en Résidence,4691,2783,230316,137611
+2021-09-01,France,France,Maison Individuelle Groupée,4426,3572,404044,330850
+2021-09-01,France,France,Maison Individuelle Pure,13810,11637,1675696,1419252
+2021-10-01,France,France,Logement Collectif,18408,18353,1184855,1168469
+2021-10-01,France,France,Logement en Résidence,3131,3944,137548,170320
+2021-10-01,France,France,Maison Individuelle Groupée,4824,3668,441417,332526
+2021-10-01,France,France,Maison Individuelle Pure,13452,11620,1643288,1403516
+2021-11-01,France,France,Logement Collectif,18584,16716,1202410,1074858
+2021-11-01,France,France,Logement en Résidence,4229,3652,173171,177313
+2021-11-01,France,France,Maison Individuelle Groupée,4462,3590,402938,330952
+2021-11-01,France,France,Maison Individuelle Pure,13002,11625,1583120,1394373
+2021-12-01,France,France,Logement Collectif,18350,15784,1201485,999308
+2021-12-01,France,France,Logement en Résidence,3931,2725,191333,139755
+2021-12-01,France,France,Maison Individuelle Groupée,4480,3410,394896,300885
+2021-12-01,France,France,Maison Individuelle Pure,13039,11508,1577713,1380326
+2022-01-01,France,France,Logement Collectif,18397,16734,1230022,1085513
+2022-01-01,France,France,Logement en Résidence,2833,3435,146232,141988
+2022-01-01,France,France,Maison Individuelle Groupée,4510,3608,415870,317065
+2022-01-01,France,France,Maison Individuelle Pure,15965,11757,1922143,1430897
+2022-02-01,France,France,Logement Collectif,20741,16945,1392552,1096036
+2022-02-01,France,France,Logement en Résidence,4472,2872,199392,131803
+2022-02-01,France,France,Maison Individuelle Groupée,5957,3677,555479,332801
+2022-02-01,France,France,Maison Individuelle Pure,19556,11645,2420199,1407892
+2022-03-01,France,France,Logement Collectif,24402,17224,1617084,1101450
+2022-03-01,France,France,Logement en Résidence,4446,5030,237211,218931
+2022-03-01,France,France,Maison Individuelle Groupée,7273,3758,647954,334562
+2022-03-01,France,France,Maison Individuelle Pure,13844,11439,1709622,1380752
+2022-04-01,France,France,Logement Collectif,24432,16052,1596525,1057532
+2022-04-01,France,France,Logement en Résidence,4139,1681,210985,92046
+2022-04-01,France,France,Maison Individuelle Groupée,5969,3694,542029,324828
+2022-04-01,France,France,Maison Individuelle Pure,11285,11336,1381104,1380887
+2022-05-01,France,France,Logement Collectif,24168,14115,1587118,917938
+2022-05-01,France,France,Logement en Résidence,5104,4006,239388,177813
+2022-05-01,France,France,Maison Individuelle Groupée,5562,3475,530124,333982
+2022-05-01,France,France,Maison Individuelle Pure,10878,11227,1325976,1366142
+2022-06-01,France,France,Logement Collectif,21585,15319,1410622,979114
+2022-06-01,France,France,Logement en Résidence,4710,3044,236526,138529
+2022-06-01,France,France,Maison Individuelle Groupée,5089,3555,481466,327252
+2022-06-01,France,France,Maison Individuelle Pure,10401,11103,1243325,1349056
+2022-07-01,France,France,Logement Collectif,23596,14140,1521033,888288
+2022-07-01,France,France,Logement en Résidence,4217,3512,183947,158610
+2022-07-01,France,France,Maison Individuelle Groupée,4638,2973,415289,286056
+2022-07-01,France,France,Maison Individuelle Pure,9814,10703,1173700,1293194
+2022-08-01,France,France,Logement Collectif,29549,17056,1922590,1077650
+2022-08-01,France,France,Logement en Résidence,7347,3635,319588,155922
+2022-08-01,France,France,Maison Individuelle Groupée,3942,3435,359494,314581
+2022-08-01,France,France,Maison Individuelle Pure,9981,10676,1183775,1305004
+2022-09-01,France,France,Logement Collectif,16895,15109,1107701,949600
+2022-09-01,France,France,Logement en Résidence,3602,3837,204661,164601
+2022-09-01,France,France,Maison Individuelle Groupée,3743,3087,339275,284767
+2022-09-01,France,France,Maison Individuelle Pure,10110,9998,1218921,1218718
+2022-10-01,France,France,Logement Collectif,13571,16403,899304,1032093
+2022-10-01,France,France,Logement en Résidence,3041,2228,148817,103058
+2022-10-01,France,France,Maison Individuelle Groupée,3738,3275,326739,297695
+2022-10-01,France,France,Maison Individuelle Pure,10009,9935,1212214,1198861
+2022-11-01,France,France,Logement Collectif,14976,16047,991816,1039273
+2022-11-01,France,France,Logement en Résidence,3347,2314,148924,107776
+2022-11-01,France,France,Maison Individuelle Groupée,3688,3200,340619,291765
+2022-11-01,France,France,Maison Individuelle Pure,9727,9685,1161996,1163266
+2022-12-01,France,France,Logement Collectif,15508,15207,1009181,973417
+2022-12-01,France,France,Logement en Résidence,3049,3762,148029,173049
+2022-12-01,France,France,Maison Individuelle Groupée,3533,3305,322234,287278
+2022-12-01,France,France,Maison Individuelle Pure,9038,9519,1071151,1125523
+2023-01-01,France,France,Logement Collectif,15546,15935,1023517,1019771
+2023-01-01,France,France,Logement en Résidence,5220,2998,264133,131434
+2023-01-01,France,France,Maison Individuelle Groupée,3777,2861,343880,265608
+2023-01-01,France,France,Maison Individuelle Pure,9066,8900,1079286,1065740
+2023-02-01,France,France,Logement Collectif,17279,13597,1137104,874889
+2023-02-01,France,France,Logement en Résidence,5250,2387,220151,118981
+2023-02-01,France,France,Maison Individuelle Groupée,3652,2880,339639,258963
+2023-02-01,France,France,Maison Individuelle Pure,8707,8791,1038954,1041290
+2023-03-01,France,France,Logement Collectif,16572,13875,1070636,921586
+2023-03-01,France,France,Logement en Résidence,2711,1750,129064,112950
+2023-03-01,France,France,Maison Individuelle Groupée,3541,2827,320092,255453
+2023-03-01,France,France,Maison Individuelle Pure,8901,8422,1063228,1003269
+2023-04-01,France,France,Logement Collectif,16045,12280,1056282,792408
+2023-04-01,France,France,Logement en Résidence,4481,3472,240340,142994
+2023-04-01,France,France,Maison Individuelle Groupée,3379,2581,306864,238910
+2023-04-01,France,France,Maison Individuelle Pure,8484,8362,1008864,997748
+2023-05-01,France,France,Logement Collectif,15138,13592,978388,893285
+2023-05-01,France,France,Logement en Résidence,3151,2509,137814,122445
+2023-05-01,France,France,Maison Individuelle Groupée,3431,2935,304759,260327
+2023-05-01,France,France,Maison Individuelle Pure,8564,8197,1005597,985652
+2023-06-01,France,France,Logement Collectif,17832,11430,1168033,736405
+2023-06-01,France,France,Logement en Résidence,3959,3413,184735,161591
+2023-06-01,France,France,Maison Individuelle Groupée,3507,2853,316296,253531
+2023-06-01,France,France,Maison Individuelle Pure,8189,7978,976674,946905
+2023-07-01,France,France,Logement Collectif,15067,11731,995670,738103
+2023-07-01,France,France,Logement en Résidence,4138,2291,188919,98407
+2023-07-01,France,France,Maison Individuelle Groupée,3756,2782,322812,235495
+2023-07-01,France,France,Maison Individuelle Pure,7833,7783,915757,917043
+2023-08-01,France,France,Logement Collectif,16283,9107,1053259,591915
+2023-08-01,France,France,Logement en Résidence,4488,1537,187610,87398
+2023-08-01,France,France,Maison Individuelle Groupée,3747,2760,331912,228093
+2023-08-01,France,France,Maison Individuelle Pure,7600,7488,893682,888109
+2023-09-01,France,France,Logement Collectif,13780,11694,908834,757488
+2023-09-01,France,France,Logement en Résidence,2990,2782,135724,135748
+2023-09-01,France,France,Maison Individuelle Groupée,3783,2859,335062,253440
+2023-09-01,France,France,Maison Individuelle Pure,7293,7066,865700,843287
+2023-10-01,France,France,Logement Collectif,16800,9967,1109873,652231
+2023-10-01,France,France,Logement en Résidence,3423,3293,159779,156737
+2023-10-01,France,France,Maison Individuelle Groupée,3952,2623,354486,234178
+2023-10-01,France,France,Maison Individuelle Pure,7310,6817,858831,802700
+2023-11-01,France,France,Logement Collectif,15973,10476,996735,685158
+2023-11-01,France,France,Logement en Résidence,4224,2845,214788,140492
+2023-11-01,France,France,Maison Individuelle Groupée,3725,2785,332358,244882
+2023-11-01,France,France,Maison Individuelle Pure,7132,6452,823129,753516
+2023-12-01,France,France,Logement Collectif,15816,11075,1035233,718162
+2023-12-01,France,France,Logement en Résidence,4700,2166,193230,105234
+2023-12-01,France,France,Maison Individuelle Groupée,3682,3089,327549,265714
+2023-12-01,France,France,Maison Individuelle Pure,7084,7005,822053,811549
+2024-01-01,France,France,Logement Collectif,15492,10218,999543,670014
+2024-01-01,France,France,Logement en Résidence,3722,2934,163953,123680
+2024-01-01,France,France,Maison Individuelle Groupée,3612,2593,308826,238983
+2024-01-01,France,France,Maison Individuelle Pure,6406,6130,741641,717820
+2024-02-01,France,France,Logement Collectif,14950,10007,962576,635496
+2024-02-01,France,France,Logement en Résidence,4107,3415,168306,171532
+2024-02-01,France,France,Maison Individuelle Groupée,3481,2622,304279,221495
+2024-02-01,France,France,Maison Individuelle Pure,6358,6017,745407,703494
+2024-03-01,France,France,Logement Collectif,12809,10637,826068,707338
+2024-03-01,France,France,Logement en Résidence,5224,2423,268910,106918
+2024-03-01,France,France,Maison Individuelle Groupée,2932,2648,251777,236114
+2024-03-01,France,France,Maison Individuelle Pure,6133,5678,701413,656573
+2024-04-01,France,France,Logement Collectif,13206,11306,867095,730103
+2024-04-01,France,France,Logement en Résidence,3330,2232,149035,100796
+2024-04-01,France,France,Maison Individuelle Groupée,3381,2778,293526,249930
+2024-04-01,France,France,Maison Individuelle Pure,6599,5954,795027,696384
+2024-05-01,France,France,Logement Collectif,12567,13215,815160,878210
+2024-05-01,France,France,Logement en Résidence,3072,3259,163394,136821
+2024-05-01,France,France,Maison Individuelle Groupée,3643,2574,306599,233264
+2024-05-01,France,France,Maison Individuelle Pure,6165,5420,715268,644068
+2024-06-01,France,France,Logement Collectif,13483,10945,862348,711204
+2024-06-01,France,France,Logement en Résidence,3980,2704,179885,111214
+2024-06-01,France,France,Maison Individuelle Groupée,3458,2418,302882,215727
+2024-06-01,France,France,Maison Individuelle Pure,5958,5420,693070,634057
+2024-07-01,France,France,Logement Collectif,13732,11835,874574,748788
+2024-07-01,France,France,Logement en Résidence,4237,3376,187601,150670
+2024-07-01,France,France,Maison Individuelle Groupée,3363,2221,294474,190834
+2024-07-01,France,France,Maison Individuelle Pure,6302,5324,732087,622562
+2024-08-01,France,France,Logement Collectif,14241,11365,902121,724442
+2024-08-01,France,France,Logement en Résidence,3689,3314,176791,165588
+2024-08-01,France,France,Maison Individuelle Groupée,3492,2856,300464,244019
+2024-08-01,France,France,Maison Individuelle Pure,6001,5443,707815,630134
+2024-09-01,France,France,Logement Collectif,12364,10396,811702,681840
+2024-09-01,France,France,Logement en Résidence,3342,1934,154362,93746
+2024-09-01,France,France,Maison Individuelle Groupée,3678,2514,316274,213514
+2024-09-01,France,France,Maison Individuelle Pure,6021,5040,707680,599678
+2024-10-01,France,France,Logement Collectif,12458,12689,807771,814218
+2024-10-01,France,France,Logement en Résidence,5896,1974,233055,96088
+2024-10-01,France,France,Maison Individuelle Groupée,3527,2582,306578,226566
+2024-10-01,France,France,Maison Individuelle Pure,6384,4889,750141,571834
+2024-11-01,France,France,Logement Collectif,14029,11460,917463,729026
+2024-11-01,France,France,Logement en Résidence,3598,2397,161051,114160
+2024-11-01,France,France,Maison Individuelle Groupée,3697,2649,333889,237260
+2024-11-01,France,France,Maison Individuelle Pure,6255,5050,716560,581932
+2024-12-01,France,France,Logement Collectif,14401,11237,926542,705957
+2024-12-01,France,France,Logement en Résidence,3621,3219,155984,146830
+2024-12-01,France,France,Maison Individuelle Groupée,3643,2747,310055,236593
+2024-12-01,France,France,Maison Individuelle Pure,6297,5250,721306,599945
+2025-01-01,France,France,Logement Collectif,13979,11430,933952,728648
+2025-01-01,France,France,Logement en Résidence,3869,3240,173457,128622
+2025-01-01,France,France,Maison Individuelle Groupée,3463,2631,305677,229668
+2025-01-01,France,France,Maison Individuelle Pure,6388,5016,735133,596861
+2025-02-01,France,France,Logement Collectif,13841,10746,910193,653991
+2025-02-01,France,France,Logement en Résidence,3886,2971,181619,142472
+2025-02-01,France,France,Maison Individuelle Groupée,3588,2617,311775,220311
+2025-02-01,France,France,Maison Individuelle Pure,6507,4879,761086,562806
+2025-03-01,France,France,Logement Collectif,15713,9573,1009262,607980
+2025-03-01,France,France,Logement en Résidence,4255,3238,235803,147240
+2025-03-01,France,France,Maison Individuelle Groupée,3793,2407,322476,220359
+2025-03-01,France,France,Maison Individuelle Pure,6851,5013,784240,592234
+2025-04-01,France,France,Logement Collectif,17520,10741,1113891,691520
+2025-04-01,France,France,Logement en Résidence,6992,2206,314779,110300
+2025-04-01,France,France,Maison Individuelle Groupée,3900,2564,329182,233710
+2025-04-01,France,France,Maison Individuelle Pure,6902,5167,788564,600900
+2025-05-01,France,France,Logement Collectif,15789,8641,1027524,563221
+2025-05-01,France,France,Logement en Résidence,4761,2206,192386,109627
+2025-05-01,France,France,Maison Individuelle Groupée,3577,2593,314872,218720
+2025-05-01,France,France,Maison Individuelle Pure,7049,5018,803286,602616
+2025-06-01,France,France,Logement Collectif,18568,11616,1170262,741722
+2025-06-01,France,France,Logement en Résidence,6051,3813,281895,149855
+2025-06-01,France,France,Maison Individuelle Groupée,4216,2739,358405,248271
+2025-06-01,France,France,Maison Individuelle Pure,7207,5171,819976,608106
+2025-07-01,France,France,Logement Collectif,17843,11436,1117036,726225
+2025-07-01,France,France,Logement en Résidence,4770,3191,212199,141215
+2025-07-01,France,France,Maison Individuelle Groupée,3956,2756,338126,232570
+2025-07-01,France,France,Maison Individuelle Pure,7476,5290,846836,619533
+2025-08-01,France,France,Logement Collectif,17269,8102,1075274,521395
+2025-08-01,France,France,Logement en Résidence,3089,2748,161821,130595
+2025-08-01,France,France,Maison Individuelle Groupée,3596,2642,309026,218699
+2025-08-01,France,France,Maison Individuelle Pure,7319,4800,826876,551249
+2025-09-01,France,France,Logement Collectif,15820,11014,997934,712523
+2025-09-01,France,France,Logement en Résidence,5697,3136,263178,138022
+2025-09-01,France,France,Maison Individuelle Groupée,3666,2537,324327,223765
+2025-09-01,France,France,Maison Individuelle Pure,7716,5525,872552,642451
+2025-10-01,France,France,Logement Collectif,14625,11160,889989,726732
+2025-10-01,France,France,Logement en Résidence,4716,3528,204304,172540
+2025-10-01,France,France,Maison Individuelle Groupée,3499,2828,303884,245570
+2025-10-01,France,France,Maison Individuelle Pure,7541,5481,853378,626173
+2025-11-01,France,France,Logement Collectif,13455,11028,841675,692102
+2025-11-01,France,France,Logement en Résidence,4261,3491,196063,161683
+2025-11-01,France,France,Maison Individuelle Groupée,3559,2581,308521,229107
+2025-11-01,France,France,Maison Individuelle Pure,7673,5584,856421,639687
+2025-12-01,France,France,Logement Collectif,14750,11247,893772,710844
+2025-12-01,France,France,Logement en Résidence,4932,6065,230280,267995
+2025-12-01,France,France,Maison Individuelle Groupée,3562,3088,309781,265071
+2025-12-01,France,France,Maison Individuelle Pure,7902,6072,884114,679150
+2026-01-01,France,France,Logement Collectif,14730,13500,911240,855624
+2026-01-01,France,France,Logement en Résidence,4336,3378,217387,132707
+2026-01-01,France,France,Maison Individuelle Groupée,3658,2893,315758,252000
+2026-01-01,France,France,Maison Individuelle Pure,8245,5834,912621,672190
+2026-02-01,France,France,Logement Collectif,15179,12422,935520,759069
+2026-02-01,France,France,Logement en Résidence,4260,2296,185508,122567
+2026-02-01,France,France,Maison Individuelle Groupée,3519,2715,291360,238560
+2026-02-01,France,France,Maison Individuelle Pure,7926,5891,815196,669848
+2026-03-01,France,France,Logement Collectif,21171,14034,1325207,876421
+2026-03-01,France,France,Logement en Résidence,7514,6401,347195,299089
+2026-03-01,France,France,Maison Individuelle Groupée,3640,2955,305547,259489
+2026-03-01,France,France,Maison Individuelle Pure,8300,6243,858069,707580
+2026-04-01,France,France,Logement Collectif,12036,13068,760000,821413
+2026-04-01,France,France,Logement en Résidence,4667,4059,211643,183535
+2026-04-01,France,France,Maison Individuelle Groupée,3270,3038,269004,271584
+2026-04-01,France,France,Maison Individuelle Pure,8032,6370,813180,731181
+2026-05-01,France,France,Logement Collectif,14117,11884,853061,740239
+2026-05-01,France,France,Logement en Résidence,5451,3630,266550,172001
+2026-05-01,France,France,Maison Individuelle Groupée,3436,2689,288562,231819
+2026-05-01,France,France,Maison Individuelle Pure,8378,6443,852028,734144
+2026-06-01,France,France,Logement Collectif,13622,13585,846944,843267
+2026-06-01,France,France,Logement en Résidence,4930,2661,257117,124824
+2026-06-01,France,France,Maison Individuelle Groupée,3320,2573,275499,226664
+2026-06-01,France,France,Maison Individuelle Pure,8226,6780,836828,777365
+2026-07-01,France,France,Logement Collectif,13069,14152,800772,920288
+2026-07-01,France,France,Logement en Résidence,4769,3505,261244,169594
+2026-07-01,France,France,Maison Individuelle Groupée,3294,3220,272440,282734
+2026-07-01,France,France,Maison Individuelle Pure,8167,6933,829052,764148
+2026-08-01,France,France,Logement Collectif,13497,17599,792686,1113124
+2026-08-01,France,France,Logement en Résidence,5571,3392,289607,200478
+2026-08-01,France,France,Maison Individuelle Groupée,3306,2859,283983,268639
+2026-08-01,France,France,Maison Individuelle Pure,8124,7391,815797,831059
+2026-09-01,France,France,Logement Collectif,14047,13511,854541,867536
+2026-09-01,France,France,Logement en Résidence,5982,4352,271712,229652
+2026-09-01,France,France,Maison Individuelle Groupée,3024,3024,271706,271385
+2026-09-01,France,France,Maison Individuelle Pure,7906,6843,830472,763227
+2026-10-01,France,France,Logement Collectif,13926,14503,869074,915684
+2026-10-01,France,France,Logement en Résidence,5620,3902,249890,218030
+2026-10-01,France,France,Maison Individuelle Groupée,3451,2851,293066,250506
+2026-10-01,France,France,Maison Individuelle Pure,8169,7034,873069,767569
