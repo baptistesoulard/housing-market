@@ -16,10 +16,11 @@ const INFO = PREV.available ? PREV.projection.informative_months : null;
 ```
 
 ```js
-// La frise reste montée pour être présente sur tous les onglets, mais cette page ne la
-// consomme pas : elle porte sur des prévisions à venir, hors du domaine du curseur.
-const periodeArchive = periodFilter({min: A.period.min, max: A.period.max,
-                                     note: "Sans effet sur cet onglet."});
+// Sur cette page, la frise borne le DÉBUT du grand graphique (réel et faisceaux) ; la
+// borne haute est sans effet, sinon la prévision en cours disparaîtrait. Les tableaux
+// par horizon et par épisode n'ont pas d'axe du temps.
+const periodeArchive = Generators.input(periodFilter({min: A.period.min, max: A.period.max,
+  note: "Borne le début du graphique « Toutes nos prévisions » ; sans effet sur les autres."}));
 ```
 
 ```js
@@ -32,9 +33,11 @@ const moisFR = (s) => fmtMonthFR(d(s));
 // trajectoires ne sont PAS 210 séries à distinguer — c'est un nuage. Elles partagent donc
 // une seule teinte discrète, et les couleurs sont réservées à ce qu'on doit lire : le
 // réalisé, la prévision en cours, et le millésime éventuellement mis en avant.
+const anDebut = Math.min(periodeArchive[0], periodeArchive[1]);
+const apresDebut = (r) => r.date.getUTCFullYear() >= anDebut;
 const faisceaux = RETRO.fans.flatMap((f) =>
-  f.points.map(([date, value]) => ({vintage: f.vintage, date: d(date), value})));
-const reel = A.realized.map((r) => ({date: d(r.date), value: r.value}));
+  f.points.map(([date, value]) => ({vintage: f.vintage, date: d(date), value}))).filter(apresDebut);
+const reel = A.realized.map((r) => ({date: d(r.date), value: r.value})).filter(apresDebut);
 const encours = (A.current?.points ?? []).map((p) => ({...p, date: d(p.date)}));
 ```
 
@@ -119,7 +122,7 @@ const spot = view(Inputs.select(["Aucun"].concat(choix.map((c) => c.key)), {
 
 ```js
 const spotChoix = choix.find((c) => c.key === spot);
-const spotRows = spotChoix ? spotChoix.points.map(([date, value]) => ({date: d(date), value})) : [];
+const spotRows = spotChoix ? spotChoix.points.map(([date, value]) => ({date: d(date), value})).filter(apresDebut) : [];
 const dernierReel = reel[reel.length - 1];
 
 const legende = [
