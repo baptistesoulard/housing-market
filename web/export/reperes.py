@@ -181,6 +181,24 @@ REFUTATIONS = [
         "mesure_le": "2026-12-06",
     },
     {
+        "titre": "Modéliser les ventes mois par mois plutôt que leur cumul sur douze mois",
+        "idee": ("Le modèle explique le niveau d'un cumul sur douze mois. Or ce cumul a une "
+                 "mécanique connue : le mois suivant, il gagne le mois qui entre et perd celui "
+                 "qui sort, déjà observé. Prévoir l'évolution sur un an de chaque mois de "
+                 "ventes, avec les mêmes trois indicateurs, puis refaire le cumul, respecterait "
+                 "cette mécanique."),
+        "mesure": ("+44,6 % et +18,0 % d'erreur évitée à 1-3 et 4-6 mois, mais −7,0 % à 7-12 "
+                   "et −31,9 % à 13-18 mois, sur 212 millésimes — 2 plages d'horizon sur 4"),
+        "lecon": ("À court terme, le gain est spectaculaire : à 1-3 mois, ce modèle bat même la "
+                  "prévision naïve, ce que le modèle publié ne fait pas. Mais l'erreur s'accumule "
+                  "mois après mois, chaque mois prévu servant de base à celui d'un an plus tard, "
+                  "et au-delà de six mois il fait nettement moins bien, là où le site est "
+                  "consulté. Il ne remplace donc pas le modèle publié. Reste une piste : s'en "
+                  "servir pour les premiers mois, où le site renvoie aujourd'hui au dernier "
+                  "chiffre connu."),
+        "mesure_le": "2026-12-06",
+    },
+    {
         "titre": "Prévoir les chantiers à partir des permis de construire",
         "idee": ("Une autorisation d'urbanisme précède forcément l'ouverture du chantier. "
                  "Les permis devraient donc donner plusieurs mois d'avance sur les mises en "
