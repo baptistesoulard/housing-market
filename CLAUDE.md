@@ -156,7 +156,8 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   DÉJÀ dans la leur. Un total se lit sur `Niveau = 'Destination'`, jamais en sommant tout.
   Séries en **date de prise en compte** (chantiers en retard, non révisés) : on ne les
   compare aux logements qu'en cumul 12 mois. Lecture 12 mois vs 12 précédents (trop
-  bruitées pour le séquentiel), niveau vs **2013-19** (la série démarre en 2013), et pas
+  bruitées pour le séquentiel), niveau vs **2013-19** (choisi quand la série démarrait en 2013 ; elle remonte à 2002
+  depuis novembre 2026, voir `docs/idees.md`), et pas
   de taux de transformation (journal 05).
 - **Locaux par département (`locaux_departements`)** : BRUT seulement (le SDES ne publie
   pas mieux), format large, une valeur mensuelle peut être négative. Les régions ne sont

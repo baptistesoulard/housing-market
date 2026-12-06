@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-30T18:09:15+00:00",
+  "generated_at": "2026-12-06T14:51:20+00:00",
   "available": true,
   "regions": {
-    "date": "2026-08-01",
-    "periode": "août 2026",
+    "date": "2026-10-01",
+    "periode": "octobre 2026",
     "destinations": [
       {
         "type": "Exploitation agricole ou forestière",
@@ -26,468 +26,496 @@
       {
         "nom": "Île-de-France",
         "SurfaceChantiers": {
-          "val12": 2324446.0,
-          "val12_txt": "2,3 M m²",
-          "yoy": -11.6727655,
-          "yoy_txt": "-11,7 %",
-          "ecart_ref": -27.9740667,
-          "ecart_ref_txt": "-28,0 %"
+          "val12": 2393838.0,
+          "val12_txt": "2,4 M m²",
+          "yoy": -5.92289636,
+          "yoy_txt": "-5,9 %",
+          "ecart_ref": -24.9315738,
+          "ecart_ref_txt": "-24,9 %"
         },
         "SurfacePermis": {
-          "val12": 3860437.0,
+          "val12": 3930951.0,
           "val12_txt": "3,9 M m²",
-          "yoy": 5.19440778,
-          "yoy_txt": "+5,2 %",
-          "ecart_ref": -19.5685955,
-          "ecart_ref_txt": "-19,6 %"
+          "yoy": -1.83521246,
+          "yoy_txt": "-1,8 %",
+          "ecart_ref": -20.6786718,
+          "ecart_ref_txt": "-20,7 %"
         },
-        "hab": 186.5,
-        "hab_txt": "186 m²",
-        "part": 11.2,
+        "hab": 192.1,
+        "hab_txt": "192 m²",
+        "part": 11.4,
         "dest": [
-          55445.0,
-          431170.0,
-          989727.0,
-          848104.0
+          33702.0,
+          441025.0,
+          1071667.0,
+          847445.0
         ]
       },
       {
         "nom": "Auvergne-Rhône-Alpes",
         "SurfaceChantiers": {
-          "val12": 2309915.0,
+          "val12": 2349593.0,
           "val12_txt": "2,3 M m²",
-          "yoy": -13.0516203,
-          "yoy_txt": "-13,1 %",
-          "ecart_ref": -28.0989812,
-          "ecart_ref_txt": "-28,1 %"
+          "yoy": -11.9278583,
+          "yoy_txt": "-11,9 %",
+          "ecart_ref": -26.9948917,
+          "ecart_ref_txt": "-27,0 %"
         },
         "SurfacePermis": {
-          "val12": 4153543.0,
-          "val12_txt": "4,2 M m²",
-          "yoy": 0.562792322,
-          "yoy_txt": "+0,6 %",
-          "ecart_ref": -14.6031153,
-          "ecart_ref_txt": "-14,6 %"
+          "val12": 4405445.0,
+          "val12_txt": "4,4 M m²",
+          "yoy": 6.82140344,
+          "yoy_txt": "+6,8 %",
+          "ecart_ref": -10.1538814,
+          "ecart_ref_txt": "-10,2 %"
         },
-        "hab": 281.5,
-        "hab_txt": "282 m²",
-        "part": 11.1,
+        "hab": 286.3,
+        "hab_txt": "286 m²",
+        "part": 11.2,
         "dest": [
-          285813.0,
-          544105.0,
-          450689.0,
-          1029308.0
-        ]
-      },
-      {
-        "nom": "Nouvelle-Aquitaine",
-        "SurfaceChantiers": {
-          "val12": 2178360.0,
-          "val12_txt": "2,2 M m²",
-          "yoy": 18.6920532,
-          "yoy_txt": "+18,7 %",
-          "ecart_ref": -18.1295193,
-          "ecart_ref_txt": "-18,1 %"
-        },
-        "SurfacePermis": {
-          "val12": 3925989.0,
-          "val12_txt": "3,9 M m²",
-          "yoy": 6.18828431,
-          "yoy_txt": "+6,2 %",
-          "ecart_ref": -2.33409284,
-          "ecart_ref_txt": "-2,3 %"
-        },
-        "hab": 354.2,
-        "hab_txt": "354 m²",
-        "part": 10.5,
-        "dest": [
-          582893.0,
-          462608.0,
-          372439.0,
-          760420.0
-        ]
-      },
-      {
-        "nom": "Pays de la Loire",
-        "SurfaceChantiers": {
-          "val12": 2176910.0,
-          "val12_txt": "2,2 M m²",
-          "yoy": 11.6213557,
-          "yoy_txt": "+11,6 %",
-          "ecart_ref": -11.2520253,
-          "ecart_ref_txt": "-11,3 %"
-        },
-        "SurfacePermis": {
-          "val12": 3003360.0,
-          "val12_txt": "3,0 M m²",
-          "yoy": -3.70052819,
-          "yoy_txt": "-3,7 %",
-          "ecart_ref": -9.89299953,
-          "ecart_ref_txt": "-9,9 %"
-        },
-        "hab": 557.2,
-        "hab_txt": "557 m²",
-        "part": 10.5,
-        "dest": [
-          616984.0,
-          344576.0,
-          306602.0,
-          908748.0
+          289292.0,
+          565764.0,
+          566112.0,
+          928422.0
         ]
       },
       {
         "nom": "Occitanie",
         "SurfaceChantiers": {
-          "val12": 2055537.0,
+          "val12": 2072067.0,
           "val12_txt": "2,1 M m²",
-          "yoy": 11.2927485,
-          "yoy_txt": "+11,3 %",
-          "ecart_ref": -7.93673388,
-          "ecart_ref_txt": "-7,9 %"
+          "yoy": 10.1537531,
+          "yoy_txt": "+10,2 %",
+          "ecart_ref": -8.56620846,
+          "ecart_ref_txt": "-8,6 %"
         },
         "SurfacePermis": {
-          "val12": 3639870.0,
-          "val12_txt": "3,6 M m²",
-          "yoy": -9.15797668,
-          "yoy_txt": "-9,2 %",
-          "ecart_ref": 2.10738501,
-          "ecart_ref_txt": "+2,1 %"
+          "val12": 3828556.0,
+          "val12_txt": "3,8 M m²",
+          "yoy": -5.39389024,
+          "yoy_txt": "-5,4 %",
+          "ecart_ref": 3.49202386,
+          "ecart_ref_txt": "+3,5 %"
         },
-        "hab": 335.6,
-        "hab_txt": "336 m²",
-        "part": 9.9,
+        "hab": 338.3,
+        "hab_txt": "338 m²",
+        "part": 9.8,
         "dest": [
-          658304.0,
-          355114.0,
-          437968.0,
-          604151.0
+          639663.0,
+          362991.0,
+          457205.0,
+          612211.0
         ]
       },
       {
         "nom": "Hauts-de-France",
         "SurfaceChantiers": {
-          "val12": 1983618.0,
-          "val12_txt": "2,0 M m²",
-          "yoy": 21.0166625,
-          "yoy_txt": "+21,0 %",
-          "ecart_ref": -2.60898476,
-          "ecart_ref_txt": "-2,6 %"
+          "val12": 2070018.0,
+          "val12_txt": "2,1 M m²",
+          "yoy": 24.2526448,
+          "yoy_txt": "+24,3 %",
+          "ecart_ref": 1.90399584,
+          "ecart_ref_txt": "+1,9 %"
         },
         "SurfacePermis": {
-          "val12": 3466174.0,
-          "val12_txt": "3,5 M m²",
-          "yoy": -23.4874126,
-          "yoy_txt": "-23,5 %",
-          "ecart_ref": 0.40723208,
-          "ecart_ref_txt": "+0,4 %"
+          "val12": 3288805.0,
+          "val12_txt": "3,3 M m²",
+          "yoy": -30.5782736,
+          "yoy_txt": "-30,6 %",
+          "ecart_ref": -6.06122534,
+          "ecart_ref_txt": "-6,1 %"
         },
-        "hab": 331.0,
-        "hab_txt": "331 m²",
-        "part": 9.5,
+        "hab": 345.5,
+        "hab_txt": "346 m²",
+        "part": 9.8,
         "dest": [
-          308149.0,
-          318203.0,
-          406000.0,
-          951266.0
+          314955.0,
+          300974.0,
+          342448.0,
+          1111643.0
+        ]
+      },
+      {
+        "nom": "Pays de la Loire",
+        "SurfaceChantiers": {
+          "val12": 2021195.0,
+          "val12_txt": "2,0 M m²",
+          "yoy": -2.61474187,
+          "yoy_txt": "-2,6 %",
+          "ecart_ref": -16.3392248,
+          "ecart_ref_txt": "-16,3 %"
+        },
+        "SurfacePermis": {
+          "val12": 2908141.0,
+          "val12_txt": "2,9 M m²",
+          "yoy": -10.7265396,
+          "yoy_txt": "-10,7 %",
+          "ecart_ref": -12.3801723,
+          "ecart_ref_txt": "-12,4 %"
+        },
+        "hab": 517.3,
+        "hab_txt": "517 m²",
+        "part": 9.6,
+        "dest": [
+          605864.0,
+          321012.0,
+          299859.0,
+          794460.0
+        ]
+      },
+      {
+        "nom": "Nouvelle-Aquitaine",
+        "SurfaceChantiers": {
+          "val12": 2017028.0,
+          "val12_txt": "2,0 M m²",
+          "yoy": 1.19394149,
+          "yoy_txt": "+1,2 %",
+          "ecart_ref": -26.2281094,
+          "ecart_ref_txt": "-26,2 %"
+        },
+        "SurfacePermis": {
+          "val12": 3840304.0,
+          "val12_txt": "3,8 M m²",
+          "yoy": 3.3001239,
+          "yoy_txt": "+3,3 %",
+          "ecart_ref": -8.94284628,
+          "ecart_ref_txt": "-8,9 %"
+        },
+        "hab": 327.9,
+        "hab_txt": "328 m²",
+        "part": 9.6,
+        "dest": [
+          481107.0,
+          407157.0,
+          361144.0,
+          767619.0
         ]
       },
       {
         "nom": "Grand Est",
         "SurfaceChantiers": {
-          "val12": 1754117.0,
-          "val12_txt": "1,8 M m²",
-          "yoy": 18.535515,
-          "yoy_txt": "+18,5 %",
-          "ecart_ref": -9.13463621,
-          "ecart_ref_txt": "-9,1 %"
+          "val12": 1717803.0,
+          "val12_txt": "1,7 M m²",
+          "yoy": 13.1422034,
+          "yoy_txt": "+13,1 %",
+          "ecart_ref": -12.7044757,
+          "ecart_ref_txt": "-12,7 %"
         },
         "SurfacePermis": {
-          "val12": 2583771.0,
-          "val12_txt": "2,6 M m²",
-          "yoy": -16.9192911,
-          "yoy_txt": "-16,9 %",
-          "ecart_ref": -7.72607579,
-          "ecart_ref_txt": "-7,7 %"
+          "val12": 2702406.0,
+          "val12_txt": "2,7 M m²",
+          "yoy": -15.4420011,
+          "yoy_txt": "-15,4 %",
+          "ecart_ref": -6.22419178,
+          "ecart_ref_txt": "-6,2 %"
         },
-        "hab": 315.3,
-        "hab_txt": "315 m²",
-        "part": 8.4,
+        "hab": 308.8,
+        "hab_txt": "309 m²",
+        "part": 8.2,
         "dest": [
-          236107.0,
-          300729.0,
-          249033.0,
-          968248.0
-        ]
-      },
-      {
-        "nom": "Bretagne",
-        "SurfaceChantiers": {
-          "val12": 1435674.0,
-          "val12_txt": "1,4 M m²",
-          "yoy": -5.46068748,
-          "yoy_txt": "-5,5 %",
-          "ecart_ref": -26.1800032,
-          "ecart_ref_txt": "-26,2 %"
-        },
-        "SurfacePermis": {
-          "val12": 2546303.0,
-          "val12_txt": "2,5 M m²",
-          "yoy": -7.96596086,
-          "yoy_txt": "-8,0 %",
-          "ecart_ref": -8.515134,
-          "ecart_ref_txt": "-8,5 %"
-        },
-        "hab": 416.2,
-        "hab_txt": "416 m²",
-        "part": 6.9,
-        "dest": [
-          439152.0,
-          247521.0,
-          258141.0,
-          490859.0
+          225627.0,
+          284556.0,
+          246769.0,
+          960851.0
         ]
       },
       {
         "nom": "Provence-Alpes-Côte d'Azur",
         "SurfaceChantiers": {
-          "val12": 1276986.0,
-          "val12_txt": "1,3 M m²",
-          "yoy": 0.39134974,
-          "yoy_txt": "+0,4 %",
-          "ecart_ref": -2.10890052,
-          "ecart_ref_txt": "-2,1 %"
+          "val12": 1498128.0,
+          "val12_txt": "1,5 M m²",
+          "yoy": 15.8756137,
+          "yoy_txt": "+15,9 %",
+          "ecart_ref": 4.33241923,
+          "ecart_ref_txt": "+4,3 %"
         },
         "SurfacePermis": {
-          "val12": 2352629.0,
+          "val12": 2363700.0,
           "val12_txt": "2,4 M m²",
-          "yoy": 1.14284068,
-          "yoy_txt": "+1,1 %",
-          "ecart_ref": 9.30531943,
-          "ecart_ref_txt": "+9,3 %"
+          "yoy": 5.4621515,
+          "yoy_txt": "+5,5 %",
+          "ecart_ref": -3.77572502,
+          "ecart_ref_txt": "-3,8 %"
         },
-        "hab": 244.7,
-        "hab_txt": "245 m²",
-        "part": 6.1,
+        "hab": 287.1,
+        "hab_txt": "287 m²",
+        "part": 7.1,
         "dest": [
-          286762.0,
-          228675.0,
-          272322.0,
-          489227.0
+          353738.0,
+          242898.0,
+          296927.0,
+          604565.0
+        ]
+      },
+      {
+        "nom": "Bretagne",
+        "SurfaceChantiers": {
+          "val12": 1409396.0,
+          "val12_txt": "1,4 M m²",
+          "yoy": -4.67714991,
+          "yoy_txt": "-4,7 %",
+          "ecart_ref": -26.6963217,
+          "ecart_ref_txt": "-26,7 %"
+        },
+        "SurfacePermis": {
+          "val12": 2680288.0,
+          "val12_txt": "2,7 M m²",
+          "yoy": -2.98218104,
+          "yoy_txt": "-3,0 %",
+          "ecart_ref": -4.57834203,
+          "ecart_ref_txt": "-4,6 %"
+        },
+        "hab": 408.6,
+        "hab_txt": "409 m²",
+        "part": 6.7,
+        "dest": [
+          425474.0,
+          246373.0,
+          231647.0,
+          505898.0
         ]
       },
       {
         "nom": "Centre-Val de Loire",
         "SurfaceChantiers": {
-          "val12": 1014989.0,
-          "val12_txt": "1,0 M m²",
-          "yoy": 8.26560882,
-          "yoy_txt": "+8,3 %",
-          "ecart_ref": 6.78184089,
-          "ecart_ref_txt": "+6,8 %"
+          "val12": 1121784.0,
+          "val12_txt": "1,1 M m²",
+          "yoy": 14.838637,
+          "yoy_txt": "+14,8 %",
+          "ecart_ref": 12.4221245,
+          "ecart_ref_txt": "+12,4 %"
         },
         "SurfacePermis": {
-          "val12": 1806481.0,
-          "val12_txt": "1,8 M m²",
-          "yoy": -14.03776,
-          "yoy_txt": "-14,0 %",
-          "ecart_ref": 29.1333375,
-          "ecart_ref_txt": "+29,1 %"
+          "val12": 1977136.0,
+          "val12_txt": "2,0 M m²",
+          "yoy": 1.77604222,
+          "yoy_txt": "+1,8 %",
+          "ecart_ref": 34.6972297,
+          "ecart_ref_txt": "+34,7 %"
         },
-        "hab": 392.3,
-        "hab_txt": "392 m²",
-        "part": 4.9,
+        "hab": 433.6,
+        "hab_txt": "434 m²",
+        "part": 5.3,
         "dest": [
-          129715.0,
-          139661.0,
-          111846.0,
-          633767.0
+          126206.0,
+          112230.0,
+          99880.0,
+          783469.0
         ]
       },
       {
         "nom": "Normandie",
         "SurfaceChantiers": {
-          "val12": 960472.0,
-          "val12_txt": "960 000 m²",
-          "yoy": -11.5074938,
-          "yoy_txt": "-11,5 %",
-          "ecart_ref": -29.4013573,
-          "ecart_ref_txt": "-29,4 %"
+          "val12": 1005712.0,
+          "val12_txt": "1,0 M m²",
+          "yoy": -8.70799342,
+          "yoy_txt": "-8,7 %",
+          "ecart_ref": -25.6174597,
+          "ecart_ref_txt": "-25,6 %"
         },
         "SurfacePermis": {
-          "val12": 1870405.0,
-          "val12_txt": "1,9 M m²",
-          "yoy": -0.218032406,
-          "yoy_txt": "-0,2 %",
-          "ecart_ref": -6.88158466,
-          "ecart_ref_txt": "-6,9 %"
+          "val12": 1994659.0,
+          "val12_txt": "2,0 M m²",
+          "yoy": 7.09112785,
+          "yoy_txt": "+7,1 %",
+          "ecart_ref": -2.05708388,
+          "ecart_ref_txt": "-2,1 %"
         },
-        "hab": 287.1,
-        "hab_txt": "287 m²",
-        "part": 4.6,
+        "hab": 300.6,
+        "hab_txt": "301 m²",
+        "part": 4.8,
         "dest": [
-          187495.0,
-          176343.0,
-          187750.0,
-          408883.0
+          171087.0,
+          172700.0,
+          174790.0,
+          487135.0
         ]
       },
       {
         "nom": "Bourgogne-Franche-Comté",
         "SurfaceChantiers": {
-          "val12": 820989.0,
-          "val12_txt": "821 000 m²",
-          "yoy": 9.69600038,
-          "yoy_txt": "+9,7 %",
-          "ecart_ref": -23.668189,
-          "ecart_ref_txt": "-23,7 %"
+          "val12": 929767.0,
+          "val12_txt": "930 000 m²",
+          "yoy": 26.3134799,
+          "yoy_txt": "+26,3 %",
+          "ecart_ref": -14.7817017,
+          "ecart_ref_txt": "-14,8 %"
         },
         "SurfacePermis": {
-          "val12": 1668762.0,
+          "val12": 1725641.0,
           "val12_txt": "1,7 M m²",
-          "yoy": 16.0341936,
-          "yoy_txt": "+16,0 %",
-          "ecart_ref": 4.26681005,
-          "ecart_ref_txt": "+4,3 %"
+          "yoy": 18.6432393,
+          "yoy_txt": "+18,6 %",
+          "ecart_ref": 6.25701616,
+          "ecart_ref_txt": "+6,3 %"
         },
-        "hab": 292.9,
-        "hab_txt": "293 m²",
-        "part": 4.0,
+        "hab": 331.7,
+        "hab_txt": "332 m²",
+        "part": 4.4,
         "dest": [
-          166557.0,
-          137049.0,
-          194169.0,
-          323214.0
+          154516.0,
+          139112.0,
+          200703.0,
+          435435.0
         ]
       },
       {
         "nom": "La Réunion",
         "SurfaceChantiers": {
-          "val12": 282665.0,
-          "val12_txt": "283 000 m²",
-          "yoy": 90.9214943,
-          "yoy_txt": "+90,9 %",
-          "ecart_ref": 42.4277302,
-          "ecart_ref_txt": "+42,4 %"
+          "val12": 259942.0,
+          "val12_txt": "260 000 m²",
+          "yoy": 63.1162149,
+          "yoy_txt": "+63,1 %",
+          "ecart_ref": 36.7175813,
+          "ecart_ref_txt": "+36,7 %"
         },
         "SurfacePermis": {
-          "val12": 478331.0,
-          "val12_txt": "478 000 m²",
-          "yoy": 51.0703412,
-          "yoy_txt": "+51,1 %",
-          "ecart_ref": 22.8407993,
-          "ecart_ref_txt": "+22,8 %"
+          "val12": 474412.0,
+          "val12_txt": "474 000 m²",
+          "yoy": 40.2353553,
+          "yoy_txt": "+40,2 %",
+          "ecart_ref": 24.2216487,
+          "ecart_ref_txt": "+24,2 %"
         },
-        "hab": 317.7,
-        "hab_txt": "318 m²",
-        "part": 1.4,
+        "hab": 292.2,
+        "hab_txt": "292 m²",
+        "part": 1.2,
         "dest": [
-          31138.0,
-          90955.0,
-          55683.0,
-          104889.0
+          34084.0,
+          83713.0,
+          55690.0,
+          86455.0
         ]
       },
       {
         "nom": "Guadeloupe",
         "SurfaceChantiers": {
-          "val12": 64524.0,
+          "val12": 64619.0,
           "val12_txt": "65 000 m²",
-          "yoy": 44.0814595,
-          "yoy_txt": "+44,1 %",
-          "ecart_ref": -13.3356909,
-          "ecart_ref_txt": "-13,3 %"
+          "yoy": 38.1338179,
+          "yoy_txt": "+38,1 %",
+          "ecart_ref": -16.7510557,
+          "ecart_ref_txt": "-16,8 %"
         },
         "SurfacePermis": {
-          "val12": 131325.0,
-          "val12_txt": "131 000 m²",
-          "yoy": 42.3330371,
-          "yoy_txt": "+42,3 %",
-          "ecart_ref": -5.85975283,
-          "ecart_ref_txt": "-5,9 %"
+          "val12": 110904.0,
+          "val12_txt": "111 000 m²",
+          "yoy": -13.0246565,
+          "yoy_txt": "-13,0 %",
+          "ecart_ref": -22.0188452,
+          "ecart_ref_txt": "-22,0 %"
         },
-        "hab": 168.0,
+        "hab": 168.2,
         "hab_txt": "168 m²",
         "part": 0.3,
         "dest": [
           969.0,
-          19581.0,
-          23101.0,
-          20873.0
+          19486.0,
+          27551.0,
+          16614.0
         ]
       },
       {
         "nom": "Corse",
         "SurfaceChantiers": {
-          "val12": 63677.0,
-          "val12_txt": "64 000 m²",
-          "yoy": -26.6655918,
-          "yoy_txt": "-26,7 %",
-          "ecart_ref": -38.1640675,
-          "ecart_ref_txt": "-38,2 %"
+          "val12": 60714.0,
+          "val12_txt": "61 000 m²",
+          "yoy": -28.6154353,
+          "yoy_txt": "-28,6 %",
+          "ecart_ref": -41.7048863,
+          "ecart_ref_txt": "-41,7 %"
         },
         "SurfacePermis": {
-          "val12": 155429.0,
-          "val12_txt": "155 000 m²",
-          "yoy": 6.64009166,
-          "yoy_txt": "+6,6 %",
-          "ecart_ref": -24.1418781,
-          "ecart_ref_txt": "-24,1 %"
+          "val12": 153643.0,
+          "val12_txt": "154 000 m²",
+          "yoy": 22.8033857,
+          "yoy_txt": "+22,8 %",
+          "ecart_ref": -31.8531013,
+          "ecart_ref_txt": "-31,9 %"
         },
-        "hab": 179.1,
-        "hab_txt": "179 m²",
+        "hab": 170.8,
+        "hab_txt": "171 m²",
         "part": 0.3,
         "dest": [
-          10916.0,
-          16180.0,
-          16459.0,
-          20122.0
+          9904.0,
+          19215.0,
+          15535.0,
+          16060.0
         ]
       },
       {
         "nom": "Martinique",
         "SurfaceChantiers": {
-          "val12": 50542.0,
-          "val12_txt": "51 000 m²",
-          "yoy": 38.0024028,
-          "yoy_txt": "+38,0 %",
-          "ecart_ref": -9.82656558,
-          "ecart_ref_txt": "-9,8 %"
+          "val12": 43938.0,
+          "val12_txt": "44 000 m²",
+          "yoy": 13.5965252,
+          "yoy_txt": "+13,6 %",
+          "ecart_ref": -22.0373089,
+          "ecart_ref_txt": "-22,0 %"
         },
         "SurfacePermis": {
-          "val12": 79901.0,
-          "val12_txt": "80 000 m²",
-          "yoy": 14.49103,
-          "yoy_txt": "+14,5 %",
-          "ecart_ref": -25.3438502,
-          "ecart_ref_txt": "-25,3 %"
+          "val12": 69097.0,
+          "val12_txt": "69 000 m²",
+          "yoy": -16.5706765,
+          "yoy_txt": "-16,6 %",
+          "ecart_ref": -38.6227071,
+          "ecart_ref_txt": "-38,6 %"
         },
-        "hab": 140.1,
-        "hab_txt": "140 m²",
+        "hab": 121.8,
+        "hab_txt": "122 m²",
         "part": 0.2,
         "dest": [
-          3523.0,
-          9958.0,
-          10532.0,
-          26529.0
+          3843.0,
+          9636.0,
+          9624.0,
+          20835.0
+        ]
+      },
+      {
+        "nom": "Guyane",
+        "SurfaceChantiers": {
+          "val12": 13617.0,
+          "val12_txt": "14 000 m²",
+          "yoy": -55.1068179,
+          "yoy_txt": "-55,1 %",
+          "ecart_ref": -60.3290135,
+          "ecart_ref_txt": "-60,3 %"
+        },
+        "SurfacePermis": {
+          "val12": 88284.0,
+          "val12_txt": "88 000 m²",
+          "yoy": -47.3076051,
+          "yoy_txt": "-47,3 %",
+          "ecart_ref": 13.2599319,
+          "ecart_ref_txt": "+13,3 %"
+        },
+        "hab": 46.3,
+        "hab_txt": "46 m²",
+        "part": 0.1,
+        "dest": [
+          1902.0,
+          5438.0,
+          2732.0,
+          3545.0
         ]
       },
       {
         "nom": "Mayotte",
         "SurfaceChantiers": {
-          "val12": 13690.0,
-          "val12_txt": "14 000 m²",
-          "yoy": -0.602628331,
-          "yoy_txt": "-0,6 %",
-          "ecart_ref": 38.263888,
-          "ecart_ref_txt": "+38,3 %"
+          "val12": 13440.0,
+          "val12_txt": "13 000 m²",
+          "yoy": -0.525497743,
+          "yoy_txt": "-0,5 %",
+          "ecart_ref": 55.4521007,
+          "ecart_ref_txt": "+55,5 %"
         },
         "SurfacePermis": {
-          "val12": 58264.0,
-          "val12_txt": "58 000 m²",
-          "yoy": -7.77364464,
-          "yoy_txt": "-7,8 %",
-          "ecart_ref": 33.5197195,
-          "ecart_ref_txt": "+33,5 %"
+          "val12": 53034.0,
+          "val12_txt": "53 000 m²",
+          "yoy": -29.8278577,
+          "yoy_txt": "-29,8 %",
+          "ecart_ref": 38.9967201,
+          "ecart_ref_txt": "+39,0 %"
         },
         "hab": null,
         "hab_txt": "—",
@@ -495,41 +523,13 @@
         "dest": [
           0.0,
           2471.0,
-          5577.0,
+          5327.0,
           5642.0
-        ]
-      },
-      {
-        "nom": "Guyane",
-        "SurfaceChantiers": {
-          "val12": 10586.0,
-          "val12_txt": "11 000 m²",
-          "yoy": -63.6769146,
-          "yoy_txt": "-63,7 %",
-          "ecart_ref": -67.4272804,
-          "ecart_ref_txt": "-67,4 %"
-        },
-        "SurfacePermis": {
-          "val12": 61661.0,
-          "val12_txt": "62 000 m²",
-          "yoy": -63.8107815,
-          "yoy_txt": "-63,8 %",
-          "ecart_ref": -20.9269941,
-          "ecart_ref_txt": "-20,9 %"
-        },
-        "hab": 36.0,
-        "hab_txt": "36 m²",
-        "part": 0.1,
-        "dest": [
-          1838.0,
-          3070.0,
-          2048.0,
-          3630.0
         ]
       }
     ]
   },
-  "how_to_read": "Toutes les valeurs sont des surfaces de plancher, en m², cumulées sur 12 mois glissants.\n\nLa tendance compare les 12 derniers mois aux 12 précédents : d'un mois à l'autre, ces séries sont trop heurtées pour qu'un rythme sur trois mois veuille dire quelque chose. Le niveau se lit par rapport à la moyenne 2013-2019, la série commençant en 2013.\n\nLes quatre destinations s'additionnent au total ; les sous-destinations (hôtels, industrie, entrepôts, bureaux) sont un zoom à l'intérieur de la leur.\n\nLes m² commencés sont datés du jour où l'administration enregistre la déclaration, pas du premier coup de pelle : ils arrivent avec retard, et les m² autorisés sont le signal le plus frais.",
+  "how_to_read": "Toutes les valeurs sont des surfaces de plancher, en m², cumulées sur 12 mois glissants.\n\nLa tendance compare les 12 derniers mois aux 12 précédents : d'un mois à l'autre, ces séries sont trop heurtées pour qu'un rythme sur trois mois veuille dire quelque chose. Le niveau se lit par rapport à la moyenne 2013-2019.\n\nLes quatre destinations s'additionnent au total ; les sous-destinations (hôtels, industrie, entrepôts, bureaux) sont un zoom à l'intérieur de la leur.\n\nLes m² commencés sont datés du jour où l'administration enregistre la déclaration, pas du premier coup de pelle : ils arrivent avec retard, et les m² autorisés sont le signal le plus frais.",
   "last_month": "octobre 2026",
   "ref_label": "2013-19",
   "mesures": [

@@ -50,7 +50,7 @@ const data = await FileAttachment("./data/synthese.json").json();
 <div class="hm-hero-grille">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre"><span class="n">−8 %</span> <span class="l"><strong>de ventes de logements anciens d'ici mai 2027</strong> <span class="s">dans six mois : de 956 000 à 884 000 ventes sur douze mois, selon le modèle du site.</span></span></p>
+<p class="hm-reponse-chiffre"><span class="n">−8 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 956 000 à 877 000 ventes sur douze mois, selon le modèle du site.</span></span></p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 9 mois, les mises en chantier progressent et le crédit renchérit (3,19 %, +0,2 pt sur un an).</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </div>
@@ -85,8 +85,8 @@ ventes à 12-18 mois — archivée le jour même, puis confrontée au réel.</p>
 <ul class="hm-stats">
   <!-- hm:erreur:début — régénéré par web/export/accueil.py -->
   <li>
-    <span class="n">6,1 %</span>
-    <span class="d">d'erreur moyenne pour une échéance comme mai 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,5 % pour une prévision naïve</span>
+    <span class="n">6,3 %</span>
+    <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 8,2 % pour une prévision naïve</span>
   </li>
   <!-- hm:erreur:fin -->
   <li>

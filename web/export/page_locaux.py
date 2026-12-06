@@ -14,7 +14,7 @@ et le journal 05) :
 * **cumul 12 mois comparé aux 12 précédents**, pas le séquentiel à 3 mois des pages
   logement : les m² commencés varient de 19 % d'un mois à l'autre, le séquentiel y vaut
   ±12,5 points — du bruit en carte de tête (ana.RAW_TWELVE_MONTHS) ;
-* **niveau rapporté à 2013-2019**, pas à 2010-2019 : la série démarre en 2013. Chaque
+* **niveau rapporté à 2013-2019**, pas à 2010-2019 (voir REF_LOCAUX). Chaque
   ligne de niveau nomme sa période, comme le taux de transformation le fait déjà ;
 * **un total se lit sur les DESTINATIONS**, jamais en sommant toutes les lignes : les
   sous-destinations (hôtels, industrie, entrepôts, bureaux) sont déjà comptées dans la
@@ -43,10 +43,12 @@ import departements                             # noqa: E402
 import queries as q                             # noqa: E402
 from housing_data.schema import LOCAUX_DESTINATIONS, LOCAUX_SOUS_DESTINATIONS  # noqa: E402
 
-#: Période de référence du NIVEAU. La série commence en janvier 2013 : la décennie
-#: 2010-19 des pages logement n'existe pas ici, et 2013-19 en est la partie disponible —
-#: même esprit (un marché ordinaire, avant le Covid et le choc de taux), fenêtre plus
-#: courte, et nommée à chaque affichage.
+#: Période de référence du NIVEAU. Choisie quand la série commençait en janvier 2013 :
+#: la décennie 2010-19 des pages logement n'existait pas ici, et 2013-19 en était la
+#: partie disponible — même esprit (un marché ordinaire, avant le Covid et le choc de
+#: taux), fenêtre plus courte, et nommée à chaque affichage. Depuis le millésime de
+#: novembre 2026 la série remonte à 2002 : passer à 2010-19 est une décision ouverte
+#: (docs/idees.md), qui changerait tous les écarts publiés.
 REF_LOCAUX = ("2013", "2019")
 
 #: Les deux mesures, dans l'ordre d'affichage : les chantiers d'abord (l'activité qui
@@ -221,8 +223,7 @@ def build_locaux(con, frames: dict) -> dict:
             "glissants.\n\n"
             "La tendance compare les 12 derniers mois aux 12 précédents : d'un mois à "
             "l'autre, ces séries sont trop heurtées pour qu'un rythme sur trois mois veuille "
-            "dire quelque chose. Le niveau se lit par rapport à la moyenne 2013-2019, la série "
-            "commençant en 2013.\n\n"
+            "dire quelque chose. Le niveau se lit par rapport à la moyenne 2013-2019.\n\n"
             "Les quatre destinations s'additionnent au total ; les sous-destinations (hôtels, "
             "industrie, entrepôts, bureaux) sont un zoom à l'intérieur de la leur.\n\n"
             "Les m² commencés sont datés du jour où l'administration enregistre la "

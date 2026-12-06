@@ -10768,33 +10768,33 @@
     "tx_now": 956000.0
   },
   "verdict": {
-    "horizon": 8,
+    "horizon": 9,
     "months_ahead": 6,
-    "target_month": "mai 2027",
-    "target_date": "2027-05-01",
+    "target_month": "juin 2027",
+    "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -7.5,
+    "change_pct": -8.2,
     "from_value": 956000,
-    "predicted": 883828,
-    "lo": 800594,
-    "hi": 960889,
-    "sentence": "D'ici mai 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 956 000 à 884 000 ventes sur douze mois.",
+    "predicted": 877436,
+    "lo": 795083,
+    "hi": 961380,
+    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 956 000 à 877 000 ventes sur douze mois.",
     "reliability": {
-      "horizon": 8,
-      "direction": 0.746,
-      "mape": 6.12,
-      "naive_mape": 7.47,
-      "n": 205
+      "horizon": 9,
+      "direction": 0.74,
+      "mape": 6.28,
+      "naive_mape": 8.21,
+      "n": 204
     },
     "pourquoi": {
-      "horizon": 8,
+      "horizon": 9,
       "depuis": {
         "mois": "2026-09-01",
         "valeur": 956000.0
       },
       "cible": {
-        "mois": "2027-05-01",
-        "valeur": 883828.378
+        "mois": "2027-06-01",
+        "valeur": 877435.744
       },
       "entrees": [
         {
@@ -10806,11 +10806,11 @@
             "valeur": 3.0
           },
           "a": {
-            "mois": "2026-07-01",
-            "valeur": 3.18,
+            "mois": "2026-08-01",
+            "valeur": 3.2,
             "reporte": false
           },
-          "effet": -16474.1771
+          "effet": -18304.6412
         },
         {
           "cle": "ki",
@@ -10844,8 +10844,8 @@
         }
       ],
       "ecart_actuel": 51898.2735,
-      "ecart_restant": 9124.33997,
-      "resorption": -42773.9335
+      "ecart_restant": 4562.16998,
+      "resorption": -47336.1035
     },
     "trajet": [
       {
@@ -10895,6 +10895,12 @@
         "predicted": 883828,
         "lo": 800594,
         "hi": 960889
+      },
+      {
+        "date": "2027-06-01",
+        "predicted": 877436,
+        "lo": 795083,
+        "hi": 961380
       }
     ]
   },
@@ -10949,10 +10955,10 @@
     "naive_mape": 6.36,
     "skill_pct": 13.9,
     "direction": 0.686,
-    "direction_horizon": 0.667,
-    "horizon": 8,
+    "direction_horizon": 0.71,
+    "horizon": 9,
     "skill_pct_tous": 24.8,
-    "direction_horizon_tous": 0.746
+    "direction_horizon_tous": 0.74
   },
   "refutations": [
     {

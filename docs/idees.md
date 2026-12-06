@@ -15,11 +15,12 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 *(ajouter ici ; trier à la séance suivante)*
 
-- **Deux tests sur les vrais fichiers échouent** — 2026-12-06, après les rafraîchissements
-  automatiques de novembre : `test_locaux.py` et `test_logements_territoires.py`,
-  `test_sur_les_vrais_fichiers_les_departements_redonnent_le_national` (la somme des
-  départements ne redonne plus le national sur certains mois). Données, pas code : à
-  diagnostiquer (révision SDES décalée entre fichiers ?) avant la prochaine régénération.
+- **Locaux : passer la référence du niveau de 2013-19 à 2010-19 ?** — 2026-12-06.
+  2013-19 avait été choisi parce que la série SDES commençait en 2013 ; depuis le
+  millésime de novembre 2026 elle remonte à 2002 (national et départements). 2010-19
+  alignerait les locaux sur les pages logement, mais changerait tous les écarts publiés
+  (page Non résidentiel, carte, 101 pages départementales) : décision d'auteur, à prendre
+  avant de toucher `page_locaux.REF_LOCAUX`.
 
 ## Dette technique, par ordre d'intérêt
 
