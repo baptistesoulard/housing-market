@@ -25,6 +25,7 @@ const T = data.available ? data.transactions : null;
 const P = data.available ? data.projection : null;
 const V = data.available ? data.verdict : null;
 const B = data.available ? data.benchmark : null;
+const BB = data.available ? (data.benchmark_bpce ?? null) : null;
 const W = V?.pourquoi ?? null;
 const ARCHIVE = await FileAttachment("./data/archive.json").json();
 // Les ventes OBSERVÉES jusqu'au dernier chiffre publié. La série du modèle (T.series)
@@ -186,6 +187,7 @@ const LEGENDE_PROJ = P && P.available ? legendStatic([
   {name: "Projection du modèle", color: series.blue, dash: true},
   {name: "Fourchette probable (8 cas sur 10)", color: "rgba(230, 74, 25, 0.25)"},
   ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: series.violet}] : []),
+  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: series.violet}] : []),
 ]) : null;
 ```
 
@@ -227,6 +229,9 @@ if (P && P.available) {
         // total d'année, comparable au nôtre à ce mois-là seulement.
         B ? Plot.ruleX([B], {x: (d) => new Date(d.date), y1: "lo", y2: "hi",
                              stroke: series.violet, strokeWidth: 6, strokeOpacity: 0.45}) : null,
+        // Le scénario BPCE : un POINT (chiffre unique, sans fourchette), sur décembre.
+        BB ? Plot.dot([BB], {x: (d) => new Date(d.date), y: "lo", r: 5, symbol: "diamond",
+                             fill: series.violet, stroke: "white", strokeWidth: 1.5}) : null,
         Plot.tip(observe.concat(projete.slice(1)), Plot.pointerX({x: "date", y: "v", ...TIP,
           title: (d) => `${fmtMonthFR(d.date)}\n${d.date > projete[0].date ? "projeté" : "observé"} : ≈ ${k1(d.v)} ventes`})),
       ].filter(Boolean),
@@ -406,6 +411,17 @@ if (B) display(html`<div class="hm-note"><p><strong>Repère extérieur.</strong>
   ${B.dans_la_fourchette ? html`<b>dans leur fourchette</b>` : html`<b>en dehors de leur fourchette</b>`}.
   Les deux estimations sont indépendantes : la leur vient de leur réseau d'agences, la nôtre
   de trois indicateurs publics.</p></div>`);
+
+// LE SCÉNARIO BPCE pour 2027. Un scénario n'est pas une prévision archivée : on le dit, avec
+// ses hypothèses. L'écart de méthode est sur la page Méthode.
+if (BB) display(html`<div class="hm-note"><p><strong>Un autre regard sur 2027.</strong>
+  <a href=${BB.url}>${BB.source}</a> table sur <strong>${k1(BB.lo)} ventes</strong> en
+  ${BB.annee}, dans un scénario où ${BB.scenario}. Notre courbe s'arrête à environ
+  ${k1(BB.notre_prevision)} : ${BB.ecart_au_milieu_pct >= 0 ? "plus haute" : "plus basse"} de ${nf1.format(Math.abs(BB.ecart_au_milieu_pct))} %,
+  car elle ne tient compte que des taux déjà publiés. Au-delà d'une dizaine de mois, elle ne
+  dit plus rien de précis. Leur chiffre est un scénario, sans fourchette ni historique
+  d'erreurs publié. ${B ? html`La <a href=${B.url}>${B.source}</a> ne chiffre pas 2027 et
+  s'attend à un premier semestre « très mauvais ».` : ""}</p></div>`);
 ```
 
 ## 4. Et si les conditions changeaient ?

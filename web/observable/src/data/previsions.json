@@ -10910,12 +10910,26 @@
     "annee": 2026,
     "lo": 900000,
     "hi": 920000,
-    "releve_le": "2026-01-01",
-    "note": "Prévision annuelle publiée par la FNAIM. Son chiffre est un TOTAL d'année ; le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février 2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en voit 952 000 en mars.",
+    "releve_le": "2026-11-11",
+    "note": "Prévision annuelle publiée par la FNAIM en juin 2026, dont son président a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier semestre « très mauvais ». Son chiffre est un TOTAL d'année ; le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février 2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en voit 952 000 en mars.",
     "date": "2026-12-01",
     "notre_prevision": 913961,
     "dans_la_fourchette": true,
     "ecart_au_milieu_pct": 0.4
+  },
+  "benchmark_bpce": {
+    "source": "BPCE L'Observatoire",
+    "url": "https://newsroom.groupebpce.fr/actualites/les-rendez-vous-de-l-immobilier-de-bpce-l-observatoire-le-logement-en-france-entre-tendances-nationales-et-realites-locales-91d0e-7b707.html",
+    "annee": 2027,
+    "lo": 840000,
+    "hi": 840000,
+    "releve_le": "2026-12-06",
+    "scenario": "deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % au T3 2027",
+    "note": "Scénario publié le 1er décembre 2026, un chiffre unique sans fourchette. Il ne précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois : notre valeur de décembre 2027 est la dernière projetée, reportée à plat.",
+    "date": "2027-12-01",
+    "notre_prevision": 873789,
+    "dans_la_fourchette": false,
+    "ecart_au_milieu_pct": 4.0
   },
   "horizon_blocks": [
     {

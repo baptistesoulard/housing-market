@@ -9,30 +9,30 @@ from __future__ import annotations
 import pandas as pd
 
 from commun import iso_mois
-from reperes import BENCHMARK_FNAIM, BENCHMARK_TAUX, REFUTATIONS
+from reperes import BENCHMARK_BPCE, BENCHMARK_FNAIM, BENCHMARK_TAUX, REFUTATIONS
 from verdict import HORIZON_MIN, blocs_horizon, fiabilite_regime, partage
 
 from api import engine                          # noqa: E402  (moteur de prévision, sans Flask)
 
 
-def _benchmark(projection: dict) -> dict | None:
+def _benchmark(projection: dict, repere: dict = BENCHMARK_FNAIM) -> dict | None:
     """Le repère externe, aligné sur le mois où il est comparable — décembre, et lui seul.
 
     Renvoie None si le mois cible n'est plus dans la projection : un repère qu'on ne peut
     plus confronter n'a rien à faire sur un graphique.
     """
-    cible = pd.Timestamp(BENCHMARK_FNAIM["mois_cible"])
+    cible = pd.Timestamp(repere["mois_cible"])
     point = next((p for p in projection.get("series", [])
                   if pd.Timestamp(p["date"]) == cible), None)
     if point is None:
         return None
-    milieu = (BENCHMARK_FNAIM["lo"] + BENCHMARK_FNAIM["hi"]) / 2
+    milieu = (repere["lo"] + repere["hi"]) / 2
     return {
-        **{k: v for k, v in BENCHMARK_FNAIM.items() if k != "mois_cible"},
+        **{k: v for k, v in repere.items() if k != "mois_cible"},
         "date": iso_mois(cible),
         "notre_prevision": int(round(point["predicted"])),
-        "dans_la_fourchette": bool(BENCHMARK_FNAIM["lo"] <= point["predicted"]
-                                   <= BENCHMARK_FNAIM["hi"]),
+        "dans_la_fourchette": bool(repere["lo"] <= point["predicted"]
+                                   <= repere["hi"]),
         "ecart_au_milieu_pct": round((point["predicted"] / milieu - 1) * 100, 1),
     }
 
@@ -77,6 +77,7 @@ def build_previsions(con, frames: dict) -> dict:
     if payload["available"]:
         payload["verdict"] = partage(con)
         payload["benchmark"] = _benchmark(payload["projection"])
+        payload["benchmark_bpce"] = _benchmark(payload["projection"], BENCHMARK_BPCE)
     if payload["available"]:
         _hb = blocs_horizon(con)
         payload["horizon_blocks"] = _hb["blocks"]

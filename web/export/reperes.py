@@ -38,12 +38,43 @@ BENCHMARK_FNAIM = {
     "mois_cible": "2026-12-01",
     "lo": 900_000,
     "hi": 920_000,
-    "releve_le": "2026-01-01",
-    "note": ("Prévision annuelle publiée par la FNAIM. Son chiffre est un TOTAL d'année ; "
+    "releve_le": "2026-11-11",
+    "note": ("Prévision annuelle publiée par la FNAIM en juin 2026, dont son président "
+             "a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, "
+             "mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier "
+             "semestre « très mauvais ». Son chiffre est un TOTAL d'année ; "
              "le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en "
              "décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février "
              "2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en "
              "voit 952 000 en mars."),
+}
+
+
+#: Repère BPCE L'Observatoire pour 2027 : le seul chiffre de volumes de l'ancien publié pour
+#: l'an prochain. C'est un SCÉNARIO (inflation à 4 %, deux hausses de la BCE, OAT à 5 %,
+#: crédit à 4,25 % au T3 2027), publié sans fourchette ni archive de ses erreurs. Le document
+#: ne dit pas si les 840 000 sont une année civile ou douze mois glissants ; sa base est
+#: « environ 940 000 » en 2026. Ne pas le comparer à notre plateau comme à une prévision :
+#: au-delà de `informative_months`, notre courbe est reportée à plat (voir la note).
+#: Saisi à la main, daté (`releve_le`), mêmes gardes que BENCHMARK_FNAIM. Source à citer :
+#: « BPCE L'Observatoire ».
+BENCHMARK_BPCE = {
+    "source": "BPCE L'Observatoire",
+    "url": ("https://newsroom.groupebpce.fr/actualites/les-rendez-vous-de-l-immobilier-de-bpce-"
+            "l-observatoire-le-logement-en-france-entre-tendances-nationales-et-realites-"
+            "locales-91d0e-7b707.html"),
+    "annee": 2027,
+    "mois_cible": "2027-12-01",
+    "lo": 840_000,
+    "hi": 840_000,
+    "releve_le": "2026-12-06",
+    "scenario": ("deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), "
+                 "OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % "
+                 "au T3 2027"),
+    "note": ("Scénario publié le 1er décembre 2026, un chiffre unique sans fourchette. Il ne "
+             "précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne "
+             "voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois "
+             ": notre valeur de décembre 2027 est la dernière projetée, reportée à plat."),
 }
 
 

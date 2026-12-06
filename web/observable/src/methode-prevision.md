@@ -24,6 +24,7 @@ const T = data.available ? data.transactions : null;
 const P = data.available ? data.projection : null;
 const V = data.available ? data.verdict : null;
 const B = data.available ? data.benchmark : null;
+const BB = data.available ? (data.benchmark_bpce ?? null) : null;
 const RG = data.available ? (data.regime ?? null) : null;
 const B2 = data.available ? data.benchmark_taux : null;
 const pct = (v) => nf1.format(v * 100) + " %";
@@ -849,6 +850,16 @@ if (B) display(html`<div class="hm-note">
     : html`<b>en dehors</b>, à ${nf1.format(Math.abs(B.ecart_au_milieu_pct))} % de son
            milieu`}.</p>
   <p class="hm-caption">${B.note} Fourchette relevée le ${B.releve_le}.</p>
+</div>`);
+
+// LE SCÉNARIO BPCE, avec ses précautions : ce qui le sépare de notre projection.
+if (BB) display(html`<div class="hm-note">
+  <p><strong>Le scénario ${BB.source} pour ${BB.annee}.</strong> Ils publient
+  <strong>${nf0.format(BB.lo)}</strong> ventes ; notre modèle projette
+  <strong>${nf0.format(BB.notre_prevision)}</strong> pour décembre, soit
+  ${nf1.format(Math.abs(BB.ecart_au_milieu_pct))} % ${BB.ecart_au_milieu_pct >= 0 ? "de plus" : "de moins"}. Leur hypothèse de taux est plus dure
+  que celle que nos données publiées permettent de poser : ${BB.scenario}.</p>
+  <p class="hm-caption">${BB.note} Relevé le ${BB.releve_le}. À citer : « ${BB.source} ».</p>
 </div>`);
 ```
 

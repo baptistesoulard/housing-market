@@ -288,6 +288,23 @@ def test_le_repere_de_taux_dit_sa_source_et_sa_date_de_releve():
     assert b.get("note"), "le décalage d'horizon doit être explicité"
 
 
+def test_le_repere_bpce_dit_sa_source_son_scenario_et_sa_date_de_releve():
+    """Le scénario BPCE 2027 : chiffre unique saisi à la main, donc daté et sourcé.
+
+    La reprise exige de citer « BPCE L'Observatoire » ; la note doit dire que c'est un
+    scénario, pas une prévision archivée.
+    """
+    data = json.loads(PREVISIONS_JSON.read_text(encoding="utf-8"))
+    if not data.get("available") or not data.get("benchmark_bpce"):
+        return
+    b = data["benchmark_bpce"]
+    assert b["source"] == "BPCE L'Observatoire"
+    assert b.get("url", "").startswith("http")
+    datetime.date.fromisoformat(b["releve_le"])
+    assert b["annee"] == 2027 and 500_000 < b["lo"] <= b["hi"] < 1_500_000
+    assert b.get("scenario") and b.get("note")
+
+
 # --- Stabilité d'écriture des flottants ------------------------------------------------
 # Le 2026-09-07, le job hebdomadaire (runner Linux) et un export lancé en local ont écrit
 # des valeurs distinctes d'un ULP pour la MÊME donnée — numpy n'est pas compilé de la même
