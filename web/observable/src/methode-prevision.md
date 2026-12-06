@@ -914,9 +914,18 @@ if (RG && V) {
     <b>${lecture}</b> pour ce modèle.
     ${faible ? html` <b>La projection publiée est à prendre avec prudence : le modèle y fait à
              peine mieux qu'une simple reconduction.</b>` : ""}</p>
+    ${RG.oat_mouvement_pt != null ? html`<p>En amont, l'OAT à 10 ans a bougé de
+    <b>${RG.oat_mouvement_pt.toLocaleString("fr-FR", {minimumFractionDigits: 2,
+      maximumFractionDigits: 2})} point</b> sur la même durée${RG.oat_percentile != null
+      ? html` (${RG.oat_percentile}<sup>e</sup> centile)` : ""}. Le taux de crédit la suit
+    avec plusieurs mois de retard : ce mouvement-là n'est pas encore dans le taux que lit
+    le modèle, et le régime le rattrapera à mesure que les banques le répercutent.</p>` : ""}
     <p class="hm-caption">Régimes définis par terciles de l'amplitude du mouvement de taux
     sur ${RG.fenetre_mois} mois, mesurés sur les millésimes archivés. Le centile est donné
-    à côté du libellé parce qu'un régime peut être proche d'une frontière.</p>
+    à côté du libellé parce qu'un régime peut être proche d'une frontière. Pourquoi le
+    crédit et pas l'OAT : mesuré sur les mêmes millésimes, le mouvement de l'OAT distingue
+    bien moins les périodes où le modèle réussit que celui du crédit, qui est le seul taux
+    qu'il lit.</p>
   </div>`);
 }
 ```

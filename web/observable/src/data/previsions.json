@@ -10959,6 +10959,8 @@
   ],
   "crossover_horizon": 6,
   "regime": {
+    "oat_mouvement_pt": 1.45,
+    "oat_percentile": 93,
     "kind": "inter",
     "label": "taux en mouvement modéré",
     "mouvement_pt": 0.2,
@@ -10995,6 +10997,13 @@
       "mesure": "0 plage d'horizon sur 4 — et légèrement PIRE que le report à plat",
       "lecon": "Sur les mois réellement concernés, le report à plat se trompe de 7,18 % et les anticipations de marché de 7,20 %. C'est un résultat connu de la littérature sur les taux : les taux à terme prédisent mal les taux futurs, et une marche aléatoire est très difficile à battre. Ce qui ressemblait à la faiblesse la plus évidente du modèle est en réalité son hypothèse la plus raisonnable.",
       "mesure_le": "2026-08-24"
+    },
+    {
+      "titre": "Prolonger le taux de crédit par ce que l'OAT publiée annonce",
+      "idee": "Le taux du crédit suit l'OAT avec sept mois de retard : l'OAT déjà publiée fixe donc le taux des sept prochains mois, sans aucune hypothèse. Plutôt que de maintenir le taux à plat au-delà de son dernier chiffre, la prévision des ventes pourrait utiliser ce taux déjà déterminé.",
+      "mesure": "−3,2 % et −1,0 % d'erreur à 7-12 et 13-18 mois sur 212 millésimes ; −8,2 % et +3,6 % sur les 33 millésimes qui suivent un mouvement de l'OAT de plus de 0,75 point en six mois — 0 plage d'horizon sur 4",
+      "lecon": "L'idée paraissait imparable : c'est le modèle lui-même qui fournit le taux. Mais le taux ainsi prolongé fait reculer le marché trop tôt et trop fort ; même après les chocs de taux, là où le report à plat devait coûter cher, elle dégrade l'erreur à 7-12 mois et le sens annoncé. Le taux que l'OAT annonce reste publié, sur la page Méthode, et sert de scénario sur la page Prévision : ce n'est pas la prévision centrale.",
+      "mesure_le": "2026-12-06"
     },
     {
       "titre": "Prévoir les chantiers à partir des permis de construire",

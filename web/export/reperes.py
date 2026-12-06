@@ -164,6 +164,23 @@ REFUTATIONS = [
         "mesure_le": "2026-08-24",
     },
     {
+        "titre": "Prolonger le taux de crédit par ce que l'OAT publiée annonce",
+        "idee": ("Le taux du crédit suit l'OAT avec sept mois de retard : l'OAT déjà publiée "
+                 "fixe donc le taux des sept prochains mois, sans aucune hypothèse. Plutôt "
+                 "que de maintenir le taux à plat au-delà de son dernier chiffre, la "
+                 "prévision des ventes pourrait utiliser ce taux déjà déterminé."),
+        "mesure": ("−3,2 % et −1,0 % d'erreur à 7-12 et 13-18 mois sur 212 millésimes ; "
+                   "−8,2 % et +3,6 % sur les 33 millésimes qui suivent un mouvement de "
+                   "l'OAT de plus de 0,75 point en six mois — 0 plage d'horizon sur 4"),
+        "lecon": ("L'idée paraissait imparable : c'est le modèle lui-même qui fournit le taux. "
+                  "Mais le taux ainsi prolongé fait reculer le marché trop tôt et trop fort ; "
+                  "même après les chocs de taux, là où le report à plat devait coûter cher, "
+                  "elle dégrade l'erreur à 7-12 mois et le sens annoncé. Le taux que l'OAT "
+                  "annonce reste publié, sur la page Méthode, et sert de scénario sur la page "
+                  "Prévision : ce n'est pas la prévision centrale."),
+        "mesure_le": "2026-12-06",
+    },
+    {
         "titre": "Prévoir les chantiers à partir des permis de construire",
         "idee": ("Une autorisation d'urbanisme précède forcément l'ouverture du chantier. "
                  "Les permis devraient donc donner plusieurs mois d'avance sur les mises en "

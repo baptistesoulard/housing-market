@@ -479,13 +479,21 @@ const envieInput = base ? Inputs.select(ENVIES, {label: "Envie d'acheter des mé
 ```js
 // SCÉNARIOS NOMMÉS : ils écrivent dans les curseurs, qui restent la source de vérité — le
 // lecteur voit ainsi à quelles hypothèses correspond le scénario choisi.
+// Le dernier mois de taux du crédit que l'étage 1 déduit de l'OAT déjà publiée.
+const OAT_IMPLIQUE = R && R.projected && R.projected.length ? R.projected[R.projected.length - 1] : null;
 const SCENARIOS = base ? [
   {nom: "Sans changement", taux: r05(base.rate_now), chom: r1(base.unemployment), envie: 0,
    aide: "Les conditions actuelles, prolongées : le résultat est la prévision centrale."},
   {nom: "Détente du crédit", taux: r05(base.rate_now - 0.4), chom: r1(base.unemployment), envie: 0.5,
    aide: "Le taux du crédit baisse de 0,4 point et les ménages reprennent confiance."},
-  {nom: "Remontée des taux", taux: r05(base.rate_now + 0.7), chom: r1(base.unemployment), envie: -0.5,
-   aide: "Le taux du crédit gagne 0,7 point et l'envie d'acheter recule."},
+  // Revue du 2026-12-06 : l'étage 1 du modèle donne DÉJÀ le taux du crédit des mois que
+  // l'OAT publiée détermine. Ce scénario le pose dans le curseur, seul, sans autre
+  // hypothèse. Ce n'est pas la prévision centrale : mesuré sur 212 millésimes, prolonger
+  // ainsi le taux dans l'étage 2 dégradait l'erreur à 7-12 et 13-18 mois (journal 06,
+  // reperes.REFUTATIONS).
+  ...(OAT_IMPLIQUE ? [{nom: "Ce que l'OAT publiée implique déjà",
+   taux: Math.min(5, Math.max(2, r05(OAT_IMPLIQUE.rate))), chom: r1(base.unemployment), envie: 0,
+   aide: `Le taux du crédit rejoint ${OAT_IMPLIQUE.rate.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2})} %, le niveau que l'OAT déjà publiée annonce pour ${moisIso(OAT_IMPLIQUE.date)}, et rien d'autre ne bouge.`}] : []),
   {nom: "Choc sur l'emploi", taux: r05(base.rate_now), chom: 9.5, envie: -1,
    aide: "Le chômage monte à 9,5 % et les ménages se retiennent nettement."},
 ] : [];

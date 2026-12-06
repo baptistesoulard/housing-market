@@ -13,6 +13,7 @@ import pandas as pd
 
 from commun import MOIS_FR, arrondi_millier
 
+import forecast as fc                           # noqa: E402
 import forecast_archive as fa                   # noqa: E402
 import queries as q                             # noqa: E402
 from api import engine                          # noqa: E402  (moteur de prévision, sans Flask)
@@ -282,7 +283,32 @@ def fiabilite_regime(con, horizon: int = HORIZON_MIN) -> dict | None:
     hit_tous_h = (np.sign(tous_h["predicted"] - tous_h["naive"])
                   == np.sign(tous_h["realized"] - tous_h["naive"])).astype(float)
     mape_tous, naive_tous = float(ev["ape"].mean()), float(ev["naive_ape"].mean())
+
+    # L'OAT, EN AMONT. La revue du 2026-12-06 proposait de lire le régime sur elle plutôt
+    # que sur le crédit. Mesuré le même jour sur les mêmes millésimes : corrélation de rang
+    # entre erreur évitée et mouvement sur 12 mois de +0,19 pour l'OAT contre +0,52 pour le
+    # crédit, et un bon sens à six mois presque identique d'un tercile d'OAT à l'autre
+    # (71 / 69 / 73 %, contre 54 / 61 / 97 % pour le crédit). Le régime reste donc lu sur
+    # le crédit ; le mouvement de l'OAT est publié À CÔTÉ, parce qu'il dit ce que le crédit
+    # va faire et que le modèle ne voit pas encore.
+    oat = q.macro_series(con, fc.RATE_DRIVER)
+    oat_mv = oat_pct = None
+    if oat:
+        o = pd.Series({pd.Timestamp(p["date"]): p["value"] for p in oat}).sort_index()
+        av = o.index[o.index <= o.index[-1] - pd.DateOffset(months=_REGIME_WINDOW_M)]
+        if len(av):
+            oat_mv = abs(float(o.iloc[-1]) - float(o.loc[av[-1]]))
+
+            def _mv_oat(d):
+                b = o.index[o.index <= d - pd.DateOffset(months=_REGIME_WINDOW_M)]
+                a = o.index[o.index <= d]
+                return None if not len(b) or not len(a) else abs(float(o.loc[a[-1]]) - float(o.loc[b[-1]]))
+            hist = pd.Series([_mv_oat(v) for v in par_millesime.index]).dropna()
+            if len(hist):
+                oat_pct = round(float((hist <= oat_mv).mean()) * 100)
     return {
+        "oat_mouvement_pt": None if oat_mv is None else round(oat_mv, 2),
+        "oat_percentile": oat_pct,
         "kind": kind,
         "label": _REGIME_LABELS[kind],
         "mouvement_pt": round(float(now), 2),
