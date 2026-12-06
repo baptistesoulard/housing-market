@@ -8,10 +8,15 @@ name: Refresh data sources
 on:
   schedule:
     - cron: "0 6 * * 1"        # tous les lundis 06:00 UTC
+    # Reprise du mardi : GitHub tient mal ses départs programmés (retards de plusieurs heures,
+    # parfois aucun départ). Le job est sans effet quand le lundi a déjà tout rafraîchi
+    # (écriture gardée par le contenu : aucun diff, aucun commit).
+    - cron: "0 6 * * 2"
   workflow_dispatch: {}         # déclenchement manuel depuis l'onglet Actions
 
 permissions:
   contents: write               # nécessaire pour committer/pusher les CSV rafraîchis
+  issues: write                 # ouvrir (et refermer) l'alerte quand le job échoue
 
 concurrency:
   group: refresh-data
@@ -100,3 +105,35 @@ jobs:
             git commit -m "chore(data): rafraîchissement automatique des sources"
             git push
           fi
+
+      # Une source qui cesse de publier ou change de format laisse le job « vert » : rien de
+      # neuf à commiter ressemble à une semaine calme. Après le commit, pour que les données
+      # fraîches de la semaine soient publiées même si une autre source est périmée.
+      - name: Vérifier la fraîcheur des sources
+        run: python verifier_fraicheur.py
+
+      # Alerte : une issue ouverte tant que le job échoue (un commentaire par nouvel échec,
+      # jamais une issue par échec), refermée au premier run réussi. Le titre sert de clé.
+      - name: Ouvrir ou mettre à jour l'alerte en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITRE: "Alerte : le rafraîchissement hebdomadaire des données a échoué"
+        run: |
+          n=$(gh issue list --state open --search "$TITRE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Nouvel échec : $RUN_URL"
+          else
+            gh issue create --title "$TITRE" --body "Le job a échoué : $RUN_URL. Source périmée (étape « Vérifier la fraîcheur »), format modifié ou endpoint public en panne. Le site reste en ligne sur les dernières données publiées. Cette issue se referme au prochain run réussi."
+          fi
+
+      - name: Refermer l'alerte au premier run réussi
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITRE: "Alerte : le rafraîchissement hebdomadaire des données a échoué"
+        run: |
+          for n in $(gh issue list --state open --search "$TITRE in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Run réussi, alerte refermée."
+          done
