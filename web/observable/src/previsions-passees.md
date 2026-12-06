@@ -110,10 +110,13 @@ const choix = [
   ...RETRO.fans.map((f) => ({key: `retro:${f.vintage}`, vintage: f.vintage, kind: "retro", points: f.points})),
   ...LIVE.fans.map((f) => ({key: `archive:${f.vintage}`, vintage: f.vintage, kind: "archive", points: f.points})),
 ];
-const spot = view(Inputs.select(["Aucun"].concat(choix.map((c) => c.key)), {
-  label: "Mettre en avant un millésime",
+// Plusieurs millésimes à la fois (trois au plus : une couleur chacun, au-delà elles ne se
+// distinguent plus). Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
+const COULEURS_SPOT = [series.blue, series.violet, series.gold];
+const spot = view(Inputs.select(choix.map((c) => c.key), {
+  label: "Mettre en avant jusqu'à 3 millésimes (Ctrl/Cmd + clic)",
+  multiple: true, size: 8,
   format: (k) => {
-    if (k === "Aucun") return "Aucun — tout le faisceau";
     const c = choix.find((x) => x.key === k);
     return moisFR(c.vintage) + (c.kind === "archive" ? " (publiée en direct)" : "");
   },
@@ -121,8 +124,11 @@ const spot = view(Inputs.select(["Aucun"].concat(choix.map((c) => c.key)), {
 ```
 
 ```js
-const spotChoix = choix.find((c) => c.key === spot);
-const spotRows = spotChoix ? spotChoix.points.map(([date, value]) => ({date: d(date), value})).filter(apresDebut) : [];
+const spotChoix = spot.slice(0, COULEURS_SPOT.length).map((k, i) => {
+  const c = choix.find((x) => x.key === k);
+  return {...c, color: COULEURS_SPOT[i],
+          rows: c.points.map(([date, value]) => ({date: d(date), value})).filter(apresDebut)};
+}).filter((c) => c.rows.length);
 const dernierReel = reel[reel.length - 1];
 
 const legende = [
@@ -130,7 +136,9 @@ const legende = [
   {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
   {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
    color: series.green, dash: true},
-].concat(!spotChoix ? [] : [{name: `Millésime ${moisFR(spotChoix.vintage)}`, color: series.blue}]);
+].concat(spotChoix.map((c) => ({
+  name: `Millésime ${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`,
+  color: c.color})));
 ```
 
 ```js
@@ -164,10 +172,11 @@ display(cadreGraphique({
                                           fill: series.green, fillOpacity: 0.1}) : null,
     encours.length ? Plot.line(encours, {x: "date", y: "predicted", stroke: series.green,
                                          strokeWidth: 2, strokeDasharray: "5 3"}) : null,
-    spotRows.length ? Plot.line(spotRows, {x: "date", y: "value", stroke: series.blue,
-                                           strokeWidth: 2.5}) : null,
-    spotRows.length ? Plot.dot([spotRows[0]], {x: "date", y: "value", r: 4,
-                                               fill: series.blue, stroke: "white", strokeWidth: 2}) : null,
+    ...spotChoix.flatMap((c) => [
+      Plot.line(c.rows, {x: "date", y: "value", stroke: c.color, strokeWidth: 2.5}),
+      Plot.dot([c.rows[0]], {x: "date", y: "value", r: 4, fill: c.color,
+                             stroke: "white", strokeWidth: 2}),
+    ]),
     // Le réalisé passe DERNIER : il doit rester lisible par-dessus le nuage.
     Plot.line(reel, {x: "date", y: "value", stroke: series.brick, strokeWidth: 2.5}),
     Plot.dot([dernierReel], {x: "date", y: "value", r: 4.5, fill: series.brick,
