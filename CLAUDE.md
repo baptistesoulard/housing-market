@@ -41,6 +41,12 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
 - **Job hebdomadaire** (`.github/workflows/refresh-data.yml`, lundi) : `fetch_new_sources.py`
   → `forecast_archive.py --record` → `web_export.py` → commit de `data_manual_input`, `data`,
   `web/observable/src/data`, `a-propos.md`, `index.md`. Le commit déclenche Cloudflare.
+  Puis `verifier_fraicheur.py` (échoue si une source a un retard anormal) ; tout échec ouvre une
+  issue « Alerte » (un commentaire par nouvel échec), refermée au run suivant réussi. Reprise
+  le mardi (même job, sans effet si le lundi a tout fait).
+- **Tests** (`.github/workflows/tests.yml`) : pytest (avec Node et Flask, sans quoi la parité JS,
+  le SEO et l'API sont sautés) et le build du site, à chaque poussée. Ne bloque pas Cloudflare :
+  il dit si le dernier commit est cassé. Lire l'onglet Actions avant de croire un `main` sain.
 - L'app **Streamlit a été retirée le 2026-09-23** (journal 04). Ne pas la restaurer : le
   site est la seule interface.
 
@@ -244,6 +250,9 @@ Détail et mesures : journal 06.
   « Ce qui a changé récemment » (journal des changements, flux RSS, contact ; ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages :
   la barre latérale et le pied de page le portent déjà.
+- **Compteur de visites : désactivé** (`COMPTEUR` vide dans `site.config.js`). L'activer exige de
+  réécrire la section « Ce que le site ne fait pas » des mentions légales (test
+  `test_web_compteur.py`) : c'est une décision d'auteur, voir `docs/idees.md`.
 - **Aucune requête vers un tiers.** La police (Source Sans 3) est servie par le site :
   `assets/fonts/`, copiée à `/fonts/` par `postbuild.mjs` (la préversion `dev` ne la sert
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script
