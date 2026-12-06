@@ -1,0 +1,69 @@
+name: Tests
+
+# Chaque poussée et chaque pull request : la suite pytest (parité SQL, parité JS, SEO,
+# structure des pages, contrats) et la construction du site. Cloudflare déploie `main` de son
+# côté, sans attendre ce workflow : il ne bloque rien, il dit si le dernier commit est cassé.
+# Les branches `apercu/**` (captures d'écran de apercu-rendu.yml) ne portent pas de code.
+on:
+  push:
+    branches-ignore: ["apercu/**"]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Node et Flask installés : sans eux, la parité JS, le SEO et l'API seraient SAUTÉS
+      # (tests/ skippe proprement) et le workflow resterait vert sans les avoir exécutés.
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt pytest
+
+      - name: Installer les dépendances du site
+        run: npm --prefix web/observable ci --no-audit --no-fund
+
+      - name: Tests
+        run: python -m pytest tests -q -ra
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Construire le site
+        run: |
+          npm --prefix web/observable ci --no-audit --no-fund
+          npm --prefix web/observable run build 2>&1 | tee build.log
+
+      # Une ancre morte ne fait pas échouer le build du framework : elle sort en simple
+      # avertissement (CLAUDE.md, « Le front »). On la signale ici en annotation (jamais mesuré sur un build propre : à durcir en `exit 1`
+      # une fois le premier passage lu).
+      - name: Refuser les liens cassés
+        run: |
+          if grep -i "broken link" build.log; then
+            echo "::warning::Le build signale des liens cassés"
+          fi
