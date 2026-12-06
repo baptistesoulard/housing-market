@@ -51,27 +51,6 @@ export function shiftMonths(rows, lag, dateKey = "date") {
   });
 }
 
-/** Cherche le décalage (0..18 mois) qui maximise le R² de `sales ~ driver(t − lag)`.
- *
- * Même critère et même grille que `forecast.best_tx_to_monthly` côté Python : les deux
- * drivers amont (transactions et permis) restent ainsi comparables à armes égales.
- */
-export function bestLagFit(driverRows, salesRows, lags = 19) {
-  const sales = new Map(salesRows.map((r) => [r.date, r.value]));
-  let best = null;
-  for (let lag = 0; lag < lags; lag++) {
-    const shifted = shiftMonths(driverRows, lag);
-    const xs = [], ys = [];
-    for (const r of shifted) {
-      const y = sales.get(r.date);
-      if (y != null && r.value != null) { xs.push(r.value); ys.push(y); }
-    }
-    const fit = ols1(xs, ys);
-    if (fit && (!best || fit.r2 > best.r2)) best = {...fit, lag};
-  }
-  return best;
-}
-
 /** Effet à terme d'un jeu d'hypothèses macro sur le taux de crédit et les transactions.
  *
  * Port terme à terme de `forecast.scenario` : approche EN ÉCART, ancrée sur les valeurs
@@ -102,4 +81,107 @@ export function computeScenario(rateCoef, txCoef, base, {oat, chom, intentZ}) {
     transactions: tx0 + dTx, transactions_change: dTx,
     transactions_change_pct: tx0 ? (dTx / tx0 * 100) : null,
   };
+}
+
+// ------------------------------------------------ « Confronter vos ventes » (refonte)
+// Port de `forecast.confronter` (voir son commentaire de tête, revue du 2026-12-06) :
+// glissements annuels de cumuls sur 12 mois, décalage choisi sur les deux premiers tiers
+// et jugé sur le dernier, profil complet, et le R² que le hasard donnerait (décalages
+// circulaires de l'indicateur). tests/test_web_js_parity.py compare les deux.
+export const CONFRONTER = {maxLag: 18, partTrain: 2 / 3, minTrain: 12, minTest: 6, quantileHasard: 0.95};
+
+const moisIdx = (iso) => { const [y, m] = String(iso).slice(0, 7).split("-").map(Number); return y * 12 + m - 1; };
+export const moisIso = (k) => `${String(Math.floor(k / 12)).padStart(4, "0")}-${String(k % 12 + 1).padStart(2, "0")}-01`;
+
+/** {mois: cumul des 12 mois finissant à ce mois}, si les 12 sont présents (`forecast.cumul12`). */
+export function cumul12(rows) {
+  const v = new Map();
+  for (const r of rows) if (r.value != null && !Number.isNaN(r.value)) v.set(moisIdx(r.date), Number(r.value));
+  const out = new Map();
+  for (const m of v.keys()) {
+    let s = 0, ok = true;
+    for (let k = 0; k < 12; k++) { const x = v.get(m - k); if (x == null) { ok = false; break; } s += x; }
+    if (ok) out.set(m, s);
+  }
+  return out;
+}
+
+/** {mois: cumul(t) / cumul(t−12) − 1} (`forecast.glissement`). */
+export function glissement(cumuls) {
+  const out = new Map();
+  for (const [m, c] of cumuls) { const p = cumuls.get(m - 12); if (p != null && p > 0) out.set(m, c / p - 1); }
+  return out;
+}
+
+function r2ParDecalage(gd, gs, moisTrain, maxLag) {
+  const profil = [];
+  for (let lag = 0; lag <= maxLag; lag++) {
+    const xs = [], ys = [];
+    for (const m of moisTrain) { const x = gd.get(m - lag); if (x != null) { xs.push(x); ys.push(gs.get(m)); } }
+    profil.push([lag, xs.length >= CONFRONTER.minTrain ? ols1(xs, ys) : null]);
+  }
+  return profil;
+}
+
+/** Le décalage qui relie l'indicateur (cumul 12 mois, `driverRows`) aux ventes mensuelles
+ *  du visiteur (`salesRows`), et ce qu'il vaut hors de l'échantillon où il a été choisi. */
+export function confronter(driverRows, salesRows, maxLag = CONFRONTER.maxLag) {
+  const dmap = new Map();
+  for (const r of driverRows) if (r.value != null && !Number.isNaN(r.value)) dmap.set(moisIdx(r.date), Number(r.value));
+  const gd = glissement(dmap);
+  const gs = glissement(cumul12(salesRows));
+  const mois = [...gs.keys()].sort((a, b) => a - b);
+  const nTrain = Math.floor(mois.length * CONFRONTER.partTrain);
+  const train = mois.slice(0, nTrain), test = mois.slice(nTrain);
+  const profil = r2ParDecalage(gd, gs, train, maxLag);
+  let best = null;
+  for (const [lag, fit] of profil) if (fit && (!best || fit.r2 > best[1].r2)) best = [lag, fit];
+  if (!best) return null;
+  const [lag, fit] = best;
+  const xs = [], ys = [];
+  for (const m of test) { const x = gd.get(m - lag); if (x != null) { xs.push(x); ys.push(gs.get(m)); } }
+  let r2Oos = null;
+  if (xs.length >= CONFRONTER.minTest) {
+    const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let sst = 0, sse = 0;
+    for (let i = 0; i < xs.length; i++) { sst += (ys[i] - my) ** 2; sse += (ys[i] - (fit.a + fit.b * xs[i])) ** 2; }
+    r2Oos = sst > 0 ? 1 - sse / sst : null;
+  }
+  const dm = [...gd.keys()].sort((a, b) => a - b);
+  const dv = dm.map((m) => gd.get(m));
+  const n = dv.length, maxima = [];
+  // Décalage circulaire d'au moins maxLag + 12 mois : en deçà, la grille le compenserait.
+  for (let k = maxLag + 12; k < n - 11; k++) {
+    const gk = new Map(dm.map((m, i) => [m, dv[(i + k) % n]]));
+    const r2s = r2ParDecalage(gk, gs, train, maxLag).filter(([, f]) => f).map(([, f]) => f.r2);
+    if (r2s.length) maxima.push(Math.max(...r2s));
+  }
+  maxima.sort((a, b) => a - b);
+  const hasard = maxima.length ? maxima[Math.floor(CONFRONTER.quantileHasard * (maxima.length - 1))] : null;
+  return {lag, a: fit.a, b: fit.b, r2_train: fit.r2, n_train: fit.n, r2_oos: r2Oos, n_test: xs.length,
+          hasard, bout_de_grille: lag === maxLag,
+          profil: profil.map(([l, f]) => ({lag: l, r2: f ? f.r2 : null})),
+          debut_test: test.length ? moisIso(test[0]) : null};
+}
+
+/** Le pont vers la prévision nationale : ce que le lien mesuré implique pour les douze mois
+ *  qui suivent les dernières ventes du visiteur. `driverRows` (cumul 12 mois observé) est
+ *  prolongé par `forecastRows` (la projection du site, même grandeur). Rend null si
+ *  l'indicateur n'est connu ni observé ni projeté au mois requis. */
+export function pontPrevision(fit, driverRows, forecastRows, salesRows) {
+  if (!fit) return null;
+  const dmap = new Map();
+  for (const r of driverRows) if (r.value != null) dmap.set(moisIdx(r.date), Number(r.value));
+  for (const r of forecastRows ?? []) { const k = moisIdx(r.date); if (!dmap.has(k) && r.value != null) dmap.set(k, Number(r.value)); }
+  const cs = cumul12(salesRows);
+  if (!cs.size) return null;
+  const T = Math.max(...cs.keys());
+  const cible = T + 12, src = cible - fit.lag;
+  const gd = glissement(dmap).get(src);
+  if (gd == null) return null;
+  const croissance = fit.a + fit.b * gd;
+  const derniereObs = Math.max(...driverRows.filter((r) => r.value != null).map((r) => moisIdx(r.date)));
+  return {mois_debut: moisIso(T + 1), mois_fin: moisIso(cible), cumul_actuel: cs.get(T),
+          croissance, cumul_prevu: cs.get(T) * (1 + croissance),
+          source: moisIso(src), source_projetee: src > derniereObs};
 }
