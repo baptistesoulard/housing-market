@@ -74,7 +74,7 @@ display(html`<div class="hm-shortcuts">
 ```
 
 ```js
-const essai = view(Inputs.button("Essayer avec une série d'exemple", {value: false,
+const essai = view(Inputs.button("Essayer avec une série d'exemple", {value: true,
   reduce: () => true}));
 ```
 
