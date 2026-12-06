@@ -13,7 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 from commun import (COLOR_BRICK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
-                    jalons_a_venir, ligne_momentum, ligne_niveau, milliers, mois_annee,
+                    jalons_a_venir, veille_a_jour, ligne_momentum, ligne_niveau, milliers, mois_annee,
                     pastille, pct, pt, renvoi, statut_annuel, statut_seq)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
@@ -131,7 +131,8 @@ def faits(con, frames: dict) -> dict:
         rn_last, rn_prev = _last_prev("Reno_Activite_Batiment")
         if rn_last is not None:
             renovation = {"now": rn_last, "delta": _ecart(rn_last, rn_prev)}
-    jalons = jalons_a_venir(actu.items_sorted())
+    # Une veille trop ancienne ne nourrit plus la carte « Prochaine échéance » (commun).
+    jalons = jalons_a_venir(actu.items_sorted()) if veille_a_jour(actu.MAJ) else []
     tx12 = roll_va.set_index("Date")["Transactions_12M"].dropna()
 
     # --- Fraîcheur ----------------------------------------------------------------------

@@ -61,3 +61,44 @@ def test_le_journal_fusionne_le_meme_jour_et_reste_borne():
         j = ch.ajouter(j, [f"x{k}"], f"2027-01-{k:02d}")
     assert len(j["entrees"]) == ch.GARDER
     assert ch.ajouter(j, [], "2028-01-01") == j
+
+
+# --- Revue du 2026-12-06 : le journal se taisait trop peu ------------------------------
+
+def test_le_seul_glissement_du_mois_vise_n_est_pas_une_nouvelle():
+    """Le mois visé avance d'un mois chaque mois, mécaniquement : ce n'est pas une révision."""
+    assert ch.evenements(_synth(), _synth(), _prev(-8.2, "mai 2027"),
+                         _prev(-8.1, "juin 2027")) == []
+
+
+def test_un_arrondi_qui_bascule_n_est_pas_une_nouvelle():
+    """7,4 → 7,6 % s'arrondit de 7 à 8 % : un écart de deux dixièmes ne se publie pas."""
+    assert ch.evenements(_synth(), _synth(), _prev(-7.4), _prev(-7.6)) == []
+
+
+def test_un_changement_de_sens_se_publie_meme_petit():
+    lignes = ch.evenements(_synth(), _synth(), _prev(-0.6, sens="baisse"),
+                           _prev(0.6, sens="hausse"))
+    assert len(lignes) == 1 and lignes[0].startswith("Prévision mise à jour")
+
+
+def _pourquoi(depart, intentions, taux, resorption):
+    return {"depuis": {"valeur": depart}, "resorption": resorption,
+            "entrees": [{"cle": "ki", "label": "intentions d'achat", "effet": intentions},
+                        {"cle": "kr", "label": "taux de crédit", "effet": taux}]}
+
+
+def test_une_revision_dit_ce_qui_la_porte():
+    avant, apres = _prev(-6.0), _prev(-8.0)
+    avant["verdict"]["pourquoi"] = _pourquoi(956_000, -8_000, -18_000, -40_000)
+    apres["verdict"]["pourquoi"] = _pourquoi(956_000, -13_200, -18_300, -40_500)
+    (ligne,) = ch.evenements(_synth(), _synth(), avant, apres)
+    assert ligne.endswith("; principal moteur, intentions d'achat : −5 000 ventes à l'horizon.")
+
+
+def test_un_moteur_trop_petit_n_est_pas_cite():
+    avant, apres = _prev(-6.0), _prev(-8.0)
+    avant["verdict"]["pourquoi"] = _pourquoi(956_000, -8_000, -18_000, -40_000)
+    apres["verdict"]["pourquoi"] = _pourquoi(956_000, -9_000, -18_500, -40_400)
+    (ligne,) = ch.evenements(_synth(), _synth(), avant, apres)
+    assert "moteur" not in ligne

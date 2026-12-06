@@ -101,3 +101,31 @@ def test_il_reste_une_echeance_a_venir():
     assert a_venir, (
         "plus aucun jalon dans le futur : la carte « Prochaine échéance aides » ne "
         "s'affichera plus. Ajouter les échéances connues des dispositifs suivis.")
+
+
+# --- La Synthèse ne reprend pas une veille trop ancienne -------------------------------
+# Revue du 2026-12-06 : la carte « Prochaine échéance aides » de la Synthèse présentait
+# comme un fait une échéance relue deux mois plus tôt. Au-delà de 45 jours, elle tombe.
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "web" / "export"))
+import commun  # noqa: E402
+import reperes  # noqa: E402
+
+
+def test_une_veille_ancienne_ne_nourrit_plus_la_synthese():
+    assert commun.veille_a_jour("2026-10-04", aujourdhui="2026-11-10")
+    assert not commun.veille_a_jour("2026-10-04", aujourdhui="2026-12-06")
+
+
+#: Les repères extérieurs (FNAIM, BPCE, Crédit Logement) se relèvent deux à quatre fois par
+#: an. Au-delà de six mois, le chiffre affiché à côté du nôtre n'est plus un repère.
+REPERE_MAX_JOURS = 180
+
+
+@pytest.mark.parametrize("nom", ["BENCHMARK_FNAIM", "BENCHMARK_BPCE", "BENCHMARK_TAUX"])
+def test_les_reperes_exterieurs_sont_releves_depuis_moins_de_six_mois(nom):
+    releve = getattr(reperes, nom)["releve_le"]
+    age = (pd.Timestamp.today().normalize() - pd.Timestamp(releve)).days
+    assert age <= REPERE_MAX_JOURS, (
+        f"{nom} relevé le {releve}, il y a {age} jours : revérifier la source et remonter "
+        f"`releve_le` (web/export/reperes.py).")

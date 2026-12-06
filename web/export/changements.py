@@ -6,7 +6,8 @@ compare les payloads qui viennent d'être calculés à ceux qui sont sur le disq
 publication précédente, telle que commitée) et en tire des lignes datées :
 
 * une source publie un nouveau mois ;
-* la projection des ventes change d'horizon, de sens ou d'ampleur (au point près) ;
+* la projection des ventes change de sens ou d'au moins un point (jamais pour le seul
+  glissement du mois visé), avec ce qui porte la révision ;
 * une pastille de la Synthèse change de couleur.
 
 Le journal (`changements.json`) est lu par l'accueil (section « Ce qui a changé récemment », ancre `#revenir`) et par
@@ -21,6 +22,8 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timezone
+
+from commun import milliers
 
 #: Nombre d'entrées datées conservées (une par publication qui a changé quelque chose).
 GARDER = 30
@@ -44,10 +47,55 @@ def _mouvement(v: dict) -> str:
             "stable": "à peu près stables"}.get(v.get("direction"), "sans direction nette")
 
 
-def _cle_verdict(v: dict | None):
-    if not v:
+#: Écart minimal, en points de pourcentage, pour qu'une révision de la projection soit
+#: publiée. Revue du 2026-12-06 : le journal publiait des mouvements de quelques dixièmes
+#: (7 → 8 % par simple arrondi) et même un glissement du seul mois visé, qui avance
+#: mécaniquement d'un mois chaque mois. Pour une équipe qui suit le flux, c'était du bruit.
+SEUIL_POINTS = 1.0
+
+#: Sous ce nombre de ventes, une composante de la révision n'est pas citée comme moteur.
+SEUIL_MOTEUR = 2_000
+
+
+def _revision_publiable(avant: dict | None, apres: dict | None) -> bool:
+    """Changement de sens, ou d'au moins SEUIL_POINTS — jamais le seul mois visé."""
+    if not apres:
+        return False
+    if not avant:
+        return True
+    if avant.get("direction") != apres.get("direction"):
+        return True
+    return abs((apres.get("change_pct") or 0) - (avant.get("change_pct") or 0)) >= SEUIL_POINTS
+
+
+def _moteur(avant: dict | None, apres: dict | None) -> str | None:
+    """Ce qui porte la révision, en ventes, lu dans la décomposition (`verdict.pourquoi`).
+
+    Trois candidats : chaque indicateur (variation de son effet), le point de départ (un
+    nouveau mois de ventes publié) et le rapprochement du marché vers ce qu'expliquent les
+    indicateurs (`resorption`). On cite le plus gros, s'il dépasse SEUIL_MOTEUR."""
+    pa, pb = (avant or {}).get("pourquoi"), (apres or {}).get("pourquoi")
+    if not pa or not pb:
         return None
-    return (v.get("target_month"), v.get("direction"), round(v.get("change_pct") or 0))
+    candidats = []
+    effets_avant = {e["cle"]: e for e in pa.get("entrees") or []}
+    for e in pb.get("entrees") or []:
+        if e["cle"] in effets_avant:
+            candidats.append((e["label"], (e.get("effet") or 0)
+                              - (effets_avant[e["cle"]].get("effet") or 0)))
+    depart_a = (pa.get("depuis") or {}).get("valeur")
+    depart_b = (pb.get("depuis") or {}).get("valeur")
+    if depart_a is not None and depart_b is not None:
+        candidats.append(("le dernier mois de ventes publié", depart_b - depart_a))
+    if pa.get("resorption") is not None and pb.get("resorption") is not None:
+        candidats.append(("le rapprochement vers ce qu'expliquent les indicateurs",
+                          pb["resorption"] - pa["resorption"]))
+    if not candidats:
+        return None
+    label, delta = max(candidats, key=lambda c: abs(c[1]))
+    if abs(delta) < SEUIL_MOTEUR:
+        return None
+    return f"{label} : {'+' if delta > 0 else '−'}{milliers(round(abs(delta), -3))} ventes à l'horizon"
 
 
 def _phrase_verdict(v: dict) -> str:
@@ -77,10 +125,13 @@ def evenements(avant_synth: dict | None, apres_synth: dict,
             lignes.append(f"Nouvelles données — {libelle} : {valeur}.")
 
     v_avant = (avant_prev or {}).get("verdict")
-    if v_apres and _cle_verdict(v_apres) != _cle_verdict(v_avant):
+    if _revision_publiable(v_avant, v_apres):
         phrase = f"Prévision mise à jour : {_phrase_verdict(v_apres)}"
         if v_avant:
             phrase += f" (contre {_mouvement(v_avant)} d'ici {v_avant['target_month']} jusqu'ici)"
+        moteur = _moteur(v_avant, v_apres)
+        if moteur:
+            phrase += f" ; principal moteur, {moteur}"
         lignes.append(phrase + ".")
 
     avant_p = {p["key"]: p for p in (avant_synth.get("pillars") or [])}

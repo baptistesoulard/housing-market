@@ -365,8 +365,9 @@ dernier mois sur la Synthèse</a>.</div>
   <div>
     <h3>Des sources publiques, et rien d'autre</h3>
     <p>INSEE, SDES (<abbr title="Fichier du SDES qui recense les permis de construire et mises en chantier — voir le vocabulaire sur la page À propos">SIT@DEL</abbr>, <abbr title="Enquête trimestrielle du SDES sur la commercialisation des logements neufs">ECLN</abbr>), <abbr title="Inspection Générale de l'Environnement et du Développement Durable, suivi mensuel des ventes de logements anciens">IGEDD</abbr>, <abbr title="Direction générale des Finances publiques, qui publie les Demandes de valeurs foncières (DVF) : les ventes enregistrées chez le notaire">DGFiP</abbr>, Banque de France et BCE. Chaque série est
-    identifiée par sa référence d'origine et récupérée par un script versionné : aucun
-    chiffre n'est saisi à la main, aucune donnée n'est achetée. La <a href="/a-propos">méthode</a>,
+    identifiée par sa référence d'origine et récupérée par un script versionné ; les rares
+    repères extérieurs (prévisions de la FNAIM ou de BPCE, veille des aides) sont relevés à
+    la main, sourcés et datés. Aucune donnée n'est achetée. La <a href="/a-propos">méthode</a>,
     les sources et le code sont ouverts.</p>
   </div>
   <div>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:43:27+00:00",
+  "generated_at": "2026-12-06T22:56:07+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -161,13 +161,6 @@
           "title": "Activité rénovation (second œuvre)",
           "value": "-14",
           "sub": "solde d'opinion INSEE — activité en baisse",
-          "level": ""
-        },
-        {
-          "emoji": "🗓️",
-          "title": "Prochaine échéance aides",
-          "value": "décembre 2026",
-          "sub": "Loi Relance logement — Adoption définitive visée avant la fin de l'année",
           "level": ""
         }
       ],
