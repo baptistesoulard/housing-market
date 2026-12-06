@@ -22,12 +22,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   (page Non résidentiel, carte, 101 pages départementales) : décision d'auteur, à prendre
   avant de toucher `page_locaux.REF_LOCAUX`.
 
-- **Activer le compteur de visites (GoatCounter)** — 2026-12-06. Le code est en place mais
-  éteint (`COMPTEUR = ""`, `site.config.js`). Pour l'allumer : créer un site sur
-  goatcounter.com, renseigner `https://<code>.goatcounter.com/count`, et réécrire dans les
-  mentions légales « aucune mesure d'audience » en une phrase qui nomme GoatCounter (le test
-  `test_web_compteur.py` refuse l'un sans l'autre). Revient sur une promesse publique
-  (« aucun tiers ») : décision d'auteur. Même mécanisme que champimeteo (image, sans cookie).
 - **Durcir la détection de liens cassés dans `tests.yml`** — 2026-12-06. Aujourd'hui une
   annotation, jamais mesurée sur un build propre : après un premier passage vert, remplacer
   par `exit 1`.

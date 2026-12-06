@@ -29,14 +29,15 @@ export const MARK_SVG =
 export const MARK = "data:image/svg+xml," + encodeURIComponent(MARK_SVG);
 
 // --- Le compteur de visites ------------------------------------------------------------
-// VIDE = aucune mesure, aucune requête (état actuel, et celui que décrivent les mentions
-// légales). Pour l'activer : créer un site sur goatcounter.com (sans cookie, sans donnée
+// Actif depuis le 2026-12-06 (décision de Baptiste ; décrit dans les mentions légales). VIDE =
+// aucune mesure, aucune requête, mais alors les mentions légales doivent redire « aucune mesure
+// d'audience ». Pour le (ré)activer : créer un site sur goatcounter.com (sans cookie, sans donnée
 // personnelle), mettre ici l'adresse de comptage, « https://<code>.goatcounter.com/count »,
 // ET réécrire la section « Ce que le site ne fait pas » de src/mentions-legales.md pour
 // nommer cet hébergeur. tests/test_web_compteur.py refuse l'un sans l'autre : la promesse
 // publique et le code ne peuvent pas diverger. Pas le script de GoatCounter : l'adresse de
 // la page vue part dans une image, rien d'autre (voir COMPTEUR_HEAD dans observablehq.config.js).
-export const COMPTEUR = "";
+export const COMPTEUR = "https://barometredulogement.goatcounter.com/count";
 
 // Identité publique du site — source unique, lue par TROIS cibles :
 //   1. observablehq.config.js  — <head> (title, description, Open Graph, canonique) et

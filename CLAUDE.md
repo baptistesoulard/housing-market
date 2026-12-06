@@ -250,13 +250,13 @@ Détail et mesures : journal 06.
   « Ce qui a changé récemment » (journal des changements, flux RSS, contact ; ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages :
   la barre latérale et le pied de page le portent déjà.
-- **Compteur de visites : désactivé** (`COMPTEUR` vide dans `site.config.js`). L'activer exige de
-  réécrire la section « Ce que le site ne fait pas » des mentions légales (test
-  `test_web_compteur.py`) : c'est une décision d'auteur, voir `docs/idees.md`.
-- **Aucune requête vers un tiers.** La police (Source Sans 3) est servie par le site :
+- **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
+  2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Les mentions
+  légales le déclarent, et `test_web_compteur.py` interdit de les faire diverger du code.
+- **Aucune requête vers un tiers, sauf le compteur.** La police (Source Sans 3) est servie par le site :
   `assets/fonts/`, copiée à `/fonts/` par `postbuild.mjs` (la préversion `dev` ne la sert
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script
-  tiers : c'est la promesse des mentions légales.
+  tiers : c'est la promesse des mentions légales. Seule exception, l'image du compteur.
 - **Ce que le site garde dans le navigateur est déclaré dans les mentions légales** : le
   dernier département consulté (`hm-departement`) et, seulement si la case est cochée, le
   fichier de « Confronter vos ventes » (`hmCompanySales`). Toute nouvelle clé

@@ -41,12 +41,22 @@ Le site est un ensemble de fichiers statiques servis par **Cloudflare Pages**.
 
 ### Ce que le site ne fait pas
 
-**Aucun cookie, aucune mesure d'audience, aucun traceur.** Le site ne charge ni Google
-Analytics, ni pixel publicitaire, ni script tiers d'aucune sorte — c'est vérifiable dans
-son [code source](https://github.com/baptistesoulard/housing-market). La police de
-caractères elle-même est servie par le site, et non par Google Fonts : aucune visite ne
-transmet votre adresse IP à un tiers. C'est aussi pourquoi vous ne voyez aucun bandeau de
-consentement : il n'y a rien à consentir.
+**Aucun cookie, aucun traceur publicitaire.** Le site ne charge ni Google Analytics, ni
+pixel publicitaire, ni script tiers : c'est vérifiable dans son
+[code source](https://github.com/baptistesoulard/housing-market). La police de caractères
+est servie par le site, et non par Google Fonts. C'est aussi pourquoi vous ne voyez aucun
+bandeau de consentement.
+
+### La mesure de fréquentation
+
+Le site compte ses visites avec [GoatCounter](https://www.goatcounter.com), un service
+sans cookie et sans identifiant, qui ne suit pas les visiteurs d'une page à l'autre. À
+chaque page vue, votre navigateur envoie à `barometredulogement.goatcounter.com` l'adresse
+de la page, son titre, le site d'où vous venez et la largeur de votre écran, rien d'autre
+(pas de script de GoatCounter chargé : une simple image). GoatCounter reçoit donc votre
+adresse IP, comme tout serveur contacté, mais n'en conserve pas de trace exploitable pour
+vous identifier. Ces statistiques servent à savoir quelles pages sont lues. Les
+navigateurs automatisés ne sont pas comptés.
 
 ### Ce que le site garde dans votre navigateur
 
