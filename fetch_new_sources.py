@@ -35,6 +35,7 @@ Every source is fetchable here; nothing in data_manual_input/ is compiled by han
 import os
 import re
 import io
+import zipfile
 import csv
 import ssl
 import json
@@ -755,6 +756,87 @@ def _dvf_publication(annees, deps):
     return max(dates).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+#: Le jeu BRUT de la DGFiP sur data.gouv.fr. geo-dvf (ci-dessus) en est un derive, publie
+#: avec retard : constate le 2026-12-06, la DGFiP avait publie le premier semestre 2026 le
+#: 2026-10-12 alors que geo-dvf s'arretait encore a fin 2025 (millesime du 2026-05-18). Les
+#: pages departementales avaient ainsi un an de retard sans que rien ne le signale.
+DGFIP_DVF_API = "https://www.data.gouv.fr/api/1/datasets/demandes-de-valeurs-foncieres/"
+
+# Colonnes du brut lues par le complement : sur un fichier national, tout charger serait
+# du gaspillage. Memes noms que dvf_backfill.COLS_BRUT.
+DGFIP_COLS = ["No disposition", "Date mutation", "Nature mutation", "Valeur fonciere",
+              "Code departement", "Code commune", "Type local", "Surface reelle bati"]
+
+
+def _dgfip_complements(apres_annee, ressources=None):
+    """Les fichiers bruts DGFiP qui couvrent une annee POSTERIEURE a la derniere de geo-dvf.
+
+    Lus dans l'API data.gouv (titres « Valeurs foncieres 2026 - Premier semestre », fichiers
+    `valeursfoncieres-2026-s1.txt.zip`). On repere l'annee dans le NOM DU FICHIER, pas
+    dans le titre libre. Rend une liste triee de dicts {annee, url, maj}. `ressources`
+    permet de tester sans reseau."""
+    if ressources is None:
+        meta = json.loads(_read_url(DGFIP_DVF_API, "application/json"))
+        ressources = meta.get("resources", [])
+    out = []
+    for r in ressources:
+        m = re.search(r"valeursfoncieres-(\d{4})(?:-s[12])?\.txt(?:\.zip)?$",
+                      str(r.get("url", "")).lower())
+        if m and int(m.group(1)) > int(apres_annee):
+            out.append({"annee": int(m.group(1)), "url": r["url"],
+                        "maj": r.get("last_modified") or ""})
+    return sorted(out, key=lambda r: (r["annee"], r["url"]))
+
+
+def _dgfip_lire(contenu, deps):
+    """Un fichier brut DGFiP (zip contenant UN .txt separe par « | », ou le .txt nu) ->
+    ventes nettoyees, restreintes aux departements couverts.
+
+    Le nettoyage porte sur le fichier ENTIER, pas par tranches : les bornes de prix se
+    calculent par departement et par annee, comme pour geo-dvf, et une mutation n'est
+    jamais coupee en deux. Un semestre national tient en memoire (~1,5 M lignes, 8
+    colonnes). Les libelles filtres (« Vente », « Maison », « Appartement ») sont en
+    ASCII : un encodage douteux ailleurs dans la ligne ne change rien au resultat."""
+    if contenu[:2] == b"PK":
+        with zipfile.ZipFile(io.BytesIO(contenu)) as z:
+            noms = [n for n in z.namelist() if n.lower().endswith(".txt")]
+            if len(noms) != 1:
+                raise ValueError(f"DVF brut : archive inattendue ({z.namelist()})")
+            contenu = z.read(noms[0])
+    df = pd.read_csv(io.BytesIO(contenu), sep="|", dtype=str, usecols=DGFIP_COLS,
+                     encoding="utf-8", encoding_errors="replace", low_memory=False)
+    canon = dvf_clean.from_raw_dgfip(df)
+    canon = canon[canon["departement"].isin(deps)]
+    return dvf_clean.clean(canon)
+
+
+#: Un trimestre du complement n'est publie que s'il porte au moins cette part des ventes
+#: du MEME trimestre un an plus tot (France entiere, ventes retenues). Un millesime ne
+#: contient pas toujours toute sa periode la plus recente : dvf_backfill a constate des
+#: trimestres a quelques dizaines de ventes au lieu de milliers. Un trimestre aussi creux
+#: serait un prix median fantome sur 97 pages.
+DGFIP_PART_MIN = 0.6
+
+
+def _trimestres_complets(complement, reference):
+    """Ne garde du complement que les trimestres dont l'effectif national atteint
+    DGFIP_PART_MIN de celui du meme trimestre un an plus tot (cherche dans `reference`,
+    puis dans le complement lui-meme). Sans point de comparaison, le trimestre passe."""
+    if complement.empty:
+        return complement
+    tous = pd.concat([reference, complement], ignore_index=True)
+    trim = lambda d: d["date"].dt.to_period("Q")
+    effectifs = tous.groupby(trim(tous)).size()
+    garder = []
+    for q, n in complement.groupby(trim(complement)).size().items():
+        avant = effectifs.get(q - 4)
+        if avant is None or n >= DGFIP_PART_MIN * avant:
+            garder.append(q)
+        else:
+            print(f"dvf brut : {q} ecarte ({n} ventes contre {avant} un an plus tot)")
+    return complement[trim(complement).isin(garder)]
+
+
 def build_dvf(force=False):
     """Agrege DVF en medianes trimestrielles par departement, sur la fenetre officielle.
 
@@ -775,6 +857,17 @@ def build_dvf(force=False):
     # les pages departementales vieillissaient en silence. On interroge la date de
     # publication (5 HEAD) et on ne descend le corpus que si elle a bouge.
     publiee = _dvf_publication(annees, deps)
+    # Le complement DGFiP entre dans l'empreinte : une publication du brut doit relancer la
+    # collecte meme quand geo-dvf n'a pas bouge. Un echec de l'API data.gouv ne bloque pas
+    # geo-dvf : on collecte sans complement, et l'empreinte (sans « dgfip ») le dira.
+    try:
+        complements = _dgfip_complements(max(annees)) if annees else []
+    except Exception as e:
+        print(f"dvf : API DGFiP indisponible ({e}), collecte sans complement")
+        complements, publiee = [], None
+    if publiee and complements:
+        publiee += " " + " ".join(f"dgfip:{c['url'].rsplit('/', 1)[-1]}@{c['maj']}"
+                                  for c in complements)
     connue = None
     if os.path.exists(DVF_STAMP):
         with open(DVF_STAMP, encoding="utf-8") as f:
@@ -812,7 +905,24 @@ def build_dvf(force=False):
 
     if not morceaux:
         raise ValueError("DVF : aucune vente retenue")
-    agg = dvf_clean.aggregate(pd.concat(morceaux, ignore_index=True))
+    ventes = pd.concat(morceaux, ignore_index=True)
+
+    # Le complement : les annees que la DGFiP a deja publiees et que geo-dvf n'a pas encore
+    # reprises. Il ne remplace jamais une annee de geo-dvf (filtre `> max(annees)`) et
+    # disparait de lui-meme quand geo-dvf le rattrape. Cle de mutation reconstruite :
+    # +0,15 % d'ecart de mediane au plus (en-tete de dvf_clean).
+    for c in complements:
+        try:
+            brut = _dgfip_lire(_read_url(c["url"], "application/zip"), deps)
+        except Exception as e:
+            print(f"dvf brut {c['url']} illisible ({e})")
+            publiee = None                    # empreinte incomplete : on reessaiera
+            continue
+        brut = _trimestres_complets(brut, ventes)
+        print(f"dvf brut {c['annee']} : {len(brut)} ventes retenues")
+        ventes = pd.concat([ventes, brut], ignore_index=True)
+
+    agg = dvf_clean.aggregate(ventes)
     agg["Date"] = agg["Date"].dt.strftime("%Y-%m-%d")
     _write_if_changed(sortie, agg.to_csv(index=False), rows=len(agg),
                       last=agg["Date"].iloc[-1], label="dvf")

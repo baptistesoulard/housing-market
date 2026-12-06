@@ -4,6 +4,7 @@ Guards the contract between the acquisition script and data_manager: every macro
 series the script writes must land in the exact file and column data_manager reads.
 A drift here would silently leave a chart NaN, so it is locked by tests.
 """
+import io
 import os
 import sys
 import time
@@ -11,6 +12,7 @@ import tempfile
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+import pandas as pd
 import pytest
 
 import data_manager as dmod
@@ -135,6 +137,7 @@ def _dvf_sans_reseau(monkeypatch, publiee, *, stamp, tmpdir):
     monkeypatch.setattr(fns, "_dvf_annees", lambda: ["2024", "2025"])
     monkeypatch.setattr(fns, "_dvf_departements", lambda: ["01", "02"])
     monkeypatch.setattr(fns, "_last_modified", lambda _url, **_kw: publiee)
+    monkeypatch.setattr(fns, "_dgfip_complements", lambda _a: [])
     monkeypatch.setattr(fns, "OUT_DIR", tmpdir)
     monkeypatch.setattr(fns, "DVF_STAMP", os.path.join(tmpdir, "dvf-recent.lastmod.txt"))
     open(os.path.join(tmpdir, "dvf-recent.csv"), "w").close()   # l'agrégat existe déjà
@@ -183,6 +186,70 @@ def test_les_dates_http_sont_comparees_en_chronologie_pas_en_texte(monkeypatch):
     entetes = iter(["Tue, 02 Jun 2025 10:00:00 GMT", "Mon, 18 May 2026 13:14:11 GMT"])
     monkeypatch.setattr(fns, "_last_modified", lambda _url, **_kw: next(entetes))
     assert fns._dvf_publication(["2024", "2025"], ["01"]) == "2026-05-18T13:14:11Z"
+
+
+# --- Le complément DGFiP : les semestres que geo-dvf n'a pas encore repris -------------
+# Constaté le 2026-12-06 : la DGFiP avait publié 2026-S1 le 12 octobre, geo-dvf s'arrêtait
+# à fin 2025. Sans complément, les 97 pages départementales avaient un an de retard.
+
+def test_le_complement_ne_retient_que_les_annees_posterieures_a_geo_dvf():
+    ressources = [
+        {"url": "https://static.data.gouv.fr/r/x/valeursfoncieres-2026-s1.txt.zip",
+         "last_modified": "2026-10-12T17:16:48"},
+        {"url": "https://static.data.gouv.fr/r/x/valeursfoncieres-2025.txt.zip"},
+        {"url": "https://static.data.gouv.fr/r/x/notice-descriptive.pdf"},
+    ]
+    c = fns._dgfip_complements("2025", ressources)
+    assert [r["annee"] for r in c] == [2026]
+    assert c[0]["maj"] == "2026-10-12T17:16:48"
+    assert fns._dgfip_complements("2026", ressources) == [], \
+        "quand geo-dvf rattrape, le complément disparaît"
+
+
+def _brut_dgfip(n, date="15/02/2026", dep="12"):
+    """Un fichier brut DGFiP fabriqué : n ventes d'une maison, zippé comme sur data.gouv."""
+    import zipfile
+    lignes = ["|".join(["Identifiant de document", *fns.DGFIP_COLS])]
+    for i in range(n):
+        lignes.append("|".join(["", f"{i:06d}", date, "Vente", f"{200000 + i * 100},00",
+                                dep, f"{i:03d}", "Maison", "100"]))
+    tampon = io.BytesIO()
+    with zipfile.ZipFile(tampon, "w") as z:
+        z.writestr("ValeursFoncieres-2026-S1.txt", "\n".join(lignes))
+    return tampon.getvalue()
+
+
+def test_le_brut_dgfip_zippe_se_lit_et_se_nettoie():
+    propre = fns._dgfip_lire(_brut_dgfip(20), deps=["12"])
+    assert len(propre) == 20 and set(propre["departement"]) == {"12"}
+    assert fns._dgfip_lire(_brut_dgfip(40, dep="57"), deps=["12"]).empty, \
+        "un département hors du périmètre ne doit pas entrer"
+
+
+def test_un_trimestre_creux_du_complement_est_ecarte():
+    """Un millésime peut ne porter qu'une poignée de ventes de sa période la plus récente :
+    publier ce trimestre ferait un prix médian fantôme sur toutes les pages."""
+    def ventes(n, jour):
+        return pd.DataFrame({"date": pd.to_datetime([jour] * n)})
+    reference = pd.concat([ventes(1000, "2025-02-01"), ventes(1000, "2025-05-01")])
+    complement = pd.concat([ventes(950, "2026-02-01"), ventes(80, "2026-05-01")])
+    garde = fns._trimestres_complets(complement, reference)
+    assert set(garde["date"].dt.to_period("Q").astype(str)) == {"2026Q1"}
+
+
+def test_une_publication_dgfip_relance_la_collecte(monkeypatch):
+    """geo-dvf inchangé, mais un semestre DGFiP nouveau : la garde doit laisser passer."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _dvf_sans_reseau(monkeypatch, "Mon, 18 May 2026 13:14:11 GMT",
+                         stamp="2026-05-18T13:14:11Z", tmpdir=tmp)
+        monkeypatch.setattr(fns, "_dgfip_complements", lambda _a: [
+            {"annee": 2026, "url": "https://x.test/valeursfoncieres-2026-s1.txt.zip",
+             "maj": "2026-10-12T17:16:48"}])
+        reseau = _Compteur()
+        monkeypatch.setattr(fns, "_read_url", reseau)
+        with pytest.raises(ValueError):
+            fns.build_dvf()
+        assert reseau.appels > 0, "une publication DGFiP doit relancer le téléchargement"
 
 
 # --- La garde de publication des territoires (INSEE, Melodi) -------------------------

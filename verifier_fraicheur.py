@@ -26,6 +26,11 @@ SEUILS = {
     "ventes_ancien.csv": ("Date", 6),
     "sitadel.csv": ("Date", 5),
     "ecln.csv": ("Date", 9),
+    # DVF (trimestres datés de leur premier jour) : la DGFiP publie en avril l'année
+    # précédente complète et en octobre le premier semestre. Juste avant une publication,
+    # le dernier trimestre a donc 11 mois ; 13 laisse deux mois de marge. Ajouté le
+    # 2026-12-06, quand les pages départementales avaient un an de retard sans alerte.
+    "dvf.csv": ("Date", 13),
 }
 
 
