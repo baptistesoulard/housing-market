@@ -260,11 +260,12 @@ dates**, rejet des paramètres inconnus, et une course concurrente sur un vrai s
 ### Vos ventes société ne quittent pas le navigateur
 
 La page Données lit votre CSV **localement** : il n'est jamais téléversé, ni vers l'API ni
-vers Cloudflare. Les régressions qui en dépendent tournent donc en JavaScript
-(`bestLagFit` dans `src/components/api.js`). Comme la même question est répondue en Python
-par `forecast.best_tx_to_monthly`, `tests/test_web_js_parity.py` vérifie que les deux
-implémentations retiennent le même décalage et le même R² — sinon on aurait deux chiffres
-et aucun arbitre.
+vers Cloudflare. Les calculs qui en dépendent tournent donc en JavaScript (`confronter`
+et `pontPrevision` dans `src/components/api.js` : glissements annuels de cumuls 12 mois,
+décalage choisi sur les deux premiers tiers et jugé sur le dernier, R² du hasard). Comme
+la même question est répondue en Python par `forecast.confronter`,
+`tests/test_web_js_parity.py` vérifie que les deux implémentations retiennent le même
+décalage et les mêmes R² — sinon on aurait deux chiffres et aucun arbitre.
 
 ## L'archive des prévisions
 

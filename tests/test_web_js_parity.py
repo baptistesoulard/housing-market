@@ -4,9 +4,10 @@ Deux fonctions du front dupliquent délibérément un calcul Python plutôt que 
 serveur pour huit multiplications, et chacune est un risque de divergence silencieuse :
 
 - Les ventes société importées ne quittent jamais le navigateur (décision produit : voir
-  `web/observable/src/donnees.md`). Leur élasticité est calculée en JavaScript, par
-  `bestLagFit` dans `web/observable/src/components/api.js` — la même question, sur les
-  mêmes données, est répondue en Python par `forecast.best_tx_to_monthly`.
+  `web/observable/src/donnees.md`). Leur lien aux indicateurs est mesuré en JavaScript, par
+  `confronter` dans `web/observable/src/components/api.js` — la même question, sur les
+  mêmes données, est répondue en Python par `forecast.confronter` (refonte du 2026-12-06 :
+  glissements annuels, décalage jugé hors échantillon, R² du hasard).
 - Le panneau de scénarios de `previsions.md` applique en JS, via `computeScenario`, la
   même formule fermée que `forecast.scenario` — sur les coefficients EXPORTÉS
   (previsions.json), pas recalculés : un aller-retour réseau pour huit multiplications
@@ -38,19 +39,7 @@ API_JS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "web",
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js absent")
 
 
-def _run_js(driver_rows, sales_rows):
-    """Appelle `bestLagFit` du front sur les mêmes données, via Node."""
-    script = f"""
-import {{bestLagFit, ols1, shiftMonths}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
-const driver = {json.dumps(driver_rows)};
-const sales = {json.dumps(sales_rows)};
-const fit = bestLagFit(driver, sales);
-process.stdout.write(JSON.stringify({{
-  fit,
-  shiftCheck: shiftMonths([{{date: "2024-11-01", value: 1}}], 3)[0].date,
-  olsCheck: ols1([1,2,3,4,5,6,7,8,9,10], [3,5,7,9,11,13,15,17,19,21])
-}}));
-"""
+def _node(script):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "probe.mjs")
         with open(p, "w", encoding="utf-8") as f:
@@ -63,24 +52,48 @@ process.stdout.write(JSON.stringify({{
     return json.loads(out.stdout)
 
 
-def _synthetic_case(lag_months=7, n=90, seed=3):
-    """Un driver mensuel et des ventes qui en dérivent avec un décalage connu."""
+def _run_js(driver_rows, sales_rows):
+    """Appelle `confronter` du front sur les mêmes données, via Node."""
+    return _node(f"""
+import {{confronter, ols1, shiftMonths}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
+const driver = {json.dumps(driver_rows)};
+const sales = {json.dumps(sales_rows)};
+process.stdout.write(JSON.stringify({{
+  fit: confronter(driver, sales),
+  shiftCheck: shiftMonths([{{date: "2024-11-01", value: 1}}], 3)[0].date,
+  olsCheck: ols1([1,2,3,4,5,6,7,8,9,10], [3,5,7,9,11,13,15,17,19,21])
+}}));
+""")
+
+
+def _synthetic_case(lag_months=7, n=150, seed=3):
+    """Un indicateur (cumul 12 mois d'un flux cyclique) et des ventes mensuelles
+    saisonnières qui en suivent le flux avec un décalage connu."""
     rng = np.random.default_rng(seed)
-    dates = pd.date_range("2016-01-01", periods=n, freq="MS")
-    driver = pd.Series(np.cumsum(rng.normal(0, 1, n)) + 100.0, index=dates)
-    sales_idx = dates[lag_months:]
-    sales_val = driver.values[:n - lag_months] * 2.5 + 40 + rng.normal(0, 0.4, n - lag_months)
-    driver_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
-                   for d, v in driver.items()]
-    sales_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
-                  for d, v in zip(sales_idx, sales_val)]
-    sales_df = pd.DataFrame({"Date": sales_idx, "Sales": sales_val})
-    return driver, driver_rows, sales_df, sales_rows
+    dates = pd.date_range("2010-01-01", periods=n, freq="MS")
+    # Un cycle irrégulier (marche aléatoire lissée), pas une sinusoïde : décalée
+    # circulairement, une sinusoïde se retrouve elle-même et le « hasard » égalerait le lien.
+    cycle = np.exp(pd.Series(np.cumsum(rng.normal(0, 0.03, n))).rolling(6, min_periods=1).mean().values)
+    flux = 70_000 * cycle
+    driver = pd.Series(flux, index=dates).rolling(12).sum().dropna()
+    saison = 1 + 0.2 * np.sin(np.arange(n) * 2 * np.pi / 12)
+    ventes = np.full(n, np.nan)
+    ventes[lag_months:] = flux[:n - lag_months] / 50 * saison[lag_months:] \
+        * (1 + rng.normal(0, 0.01, n - lag_months))
+    sales = pd.Series(ventes, index=dates).dropna()
+    driver_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)} for d, v in driver.items()]
+    sales_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)} for d, v in sales.items()]
+    return driver_rows, sales_rows
+
+
+def _py(driver_rows, sales_rows):
+    return fc.confronter([(r["date"], r["value"]) for r in driver_rows],
+                         [(r["date"], r["value"]) for r in sales_rows])
 
 
 def test_js_helpers_behave_as_specified():
     """Décalage de dates et régression simple : les briques de base, isolément."""
-    _, driver_rows, _, sales_rows = _synthetic_case()
+    driver_rows, sales_rows = _synthetic_case()
     got = _run_js(driver_rows, sales_rows)
     # Novembre + 3 mois = février de l'année SUIVANTE (piège classique du passage d'année).
     assert got["shiftCheck"] == "2025-02-01"
@@ -91,47 +104,82 @@ def test_js_helpers_behave_as_specified():
     assert o["r2"] == pytest.approx(1.0, abs=1e-12)
 
 
-@pytest.mark.parametrize("lag_months", [0, 4, 7, 12])
-def test_best_lag_matches_python(lag_months):
-    """Même décalage retenu et même R² que `forecast.best_tx_to_monthly`."""
-    driver, driver_rows, sales_df, sales_rows = _synthetic_case(lag_months=lag_months)
-    py = fc.best_tx_to_monthly(sales_df, driver, value_col="Sales")
-    js = _run_js(driver_rows, sales_rows)["fit"]
-
+def _assert_meme_resultat(py, js):
     assert py is not None and js is not None
-    assert js["lag"] == py["lag_m"] == lag_months, (
-        f"JS retient {js['lag']} mois, Python {py['lag_m']}, injecté {lag_months}")
-    assert js["r2"] == pytest.approx(py["r2"], abs=1e-9)
-    assert js["n"] == py["n"]
-    assert js["b"] == pytest.approx(py["beta"][1], rel=1e-9)
+    assert js["lag"] == py["lag"]
+    for k in ("r2_train", "a", "b", "r2_oos", "hasard"):
+        assert js[k] == pytest.approx(py[k], abs=1e-9), k
+    assert js["n_train"] == py["n_train"] and js["n_test"] == py["n_test"]
+    assert js["bout_de_grille"] == py["bout_de_grille"]
+    assert js["debut_test"] == py["debut_test"]
+    assert [p["lag"] for p in js["profil"]] == [p["lag"] for p in py["profil"]]
+    for a, b in zip(js["profil"], py["profil"]):
+        assert (a["r2"] is None) == (b["r2"] is None)
+        if a["r2"] is not None:
+            assert a["r2"] == pytest.approx(b["r2"], abs=1e-9)
 
 
-def test_best_lag_matches_python_on_real_transactions():
-    """Même contrôle, mais sur la VRAIE série de transactions (bruit et trous réels)."""
+@pytest.mark.parametrize("lag_months", [0, 4, 7, 12])
+def test_confronter_matches_python(lag_months):
+    """Même décalage, mêmes R² (dans et hors échantillon), même R² du hasard."""
+    driver_rows, sales_rows = _synthetic_case(lag_months=lag_months)
+    py = _py(driver_rows, sales_rows)
+    js = _run_js(driver_rows, sales_rows)["fit"]
+    _assert_meme_resultat(py, js)
+    assert py["lag"] == lag_months, f"décalage injecté {lag_months}, retrouvé {py['lag']}"
+    assert py["r2_oos"] > 0.5 and py["r2_train"] > py["hasard"]
+
+
+def test_une_serie_sans_lien_ne_bat_pas_le_hasard():
+    """Des ventes qui ne doivent rien à l'indicateur : le R² retenu (meilleur de 19 essais)
+    ne doit pas se distinguer de celui du hasard, et le hors-échantillon doit le dire."""
+    driver_rows, _ = _synthetic_case()
+    rng = np.random.default_rng(5)
+    dates = pd.date_range("2010-01-01", periods=150, freq="MS")
+    ventes = 1000 * (1 + 0.2 * np.sin(np.arange(150) * 2 * np.pi / 12)) \
+        * np.exp(np.cumsum(rng.normal(0, 0.03, 150)))
+    sales_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
+                  for d, v in zip(dates, ventes)]
+    py = _py(driver_rows, sales_rows)
+    _assert_meme_resultat(py, _run_js(driver_rows, sales_rows)["fit"])
+    assert py["r2_oos"] is None or py["r2_oos"] < 0.3
+
+
+def test_confronter_matches_python_on_real_transactions():
+    """Même contrôle, sur la VRAIE série de transactions (bruit et trous réels)."""
     q = pytest.importorskip("queries")
     try:
         con = q.open_warehouse()
+        flux = q.monthly(con, "ventes_ancien", ["Transactions"]).set_index("Date")["Transactions"]
         tx12 = q.transactions_run_rate(con).dropna()
     except Exception as e:                                        # pragma: no cover
         pytest.skip(f"entrepôt indisponible : {e}")
-    if tx12.empty:
-        pytest.skip("série de transactions vide")
+    lag = 5
+    sales = (flux.shift(lag).dropna() * 0.004)
+    driver_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)} for d, v in tx12.items()]
+    sales_rows = [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
+                  for d, v in sales.items() if d >= pd.Timestamp("2015-01-01")]
+    py = _py(driver_rows, sales_rows)
+    _assert_meme_resultat(py, _run_js(driver_rows, sales_rows)["fit"])
+    assert py["lag"] == lag
 
-    rng = np.random.default_rng(11)
-    lag = 6
-    shifted = tx12.iloc[:-lag] if lag else tx12
-    sales_idx = tx12.index[lag:]
-    sales_val = shifted.values * 0.004 * (1 + rng.normal(0, 0.03, len(shifted)))
 
-    sales_df = pd.DataFrame({"Date": sales_idx, "Sales": sales_val})
-    py = fc.best_tx_to_monthly(sales_df, tx12, value_col="Sales")
-    js = _run_js(
-        [{"date": d.strftime("%Y-%m-%d"), "value": float(v)} for d, v in tx12.items()],
-        [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
-         for d, v in zip(sales_idx, sales_val)])["fit"]
-
-    assert js["lag"] == py["lag_m"]
-    assert js["r2"] == pytest.approx(py["r2"], abs=1e-9)
+def test_le_pont_vers_la_prevision():
+    """Le pont applique le lien mesuré à l'indicateur projeté : croissance = a + b·g."""
+    got = _node(f"""
+import {{pontPrevision}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
+const mois = (i) => `${{2020 + Math.floor(i / 12)}}-${{String(i % 12 + 1).padStart(2, "0")}}-01`;
+const driver = Array.from({{length: 36}}, (_, i) => ({{date: mois(i), value: 1000}}));
+const prev = Array.from({{length: 18}}, (_, i) => ({{date: mois(36 + i), value: 900}}));
+const ventes = Array.from({{length: 36}}, (_, i) => ({{date: mois(i), value: 10}}));
+process.stdout.write(JSON.stringify(pontPrevision({{lag: 6, a: 0.01, b: 1}}, driver, prev, ventes)));
+""")
+    # Dernières ventes : décembre 2022 ; cible : décembre 2023 ; source : juin 2023, projetée
+    # (900 contre 1000 un an plus tôt, soit −10 %) ; croissance = 0,01 + 1 × (−0,10).
+    assert got["mois_fin"] == "2023-12-01" and got["source"] == "2023-06-01"
+    assert got["source_projetee"] is True
+    assert got["croissance"] == pytest.approx(-0.09)
+    assert got["cumul_prevu"] == pytest.approx(120 * 0.91)
 
 
 def _run_js_scenario(rate_coef, tx_coef, base, scen):

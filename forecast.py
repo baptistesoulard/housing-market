@@ -518,28 +518,128 @@ def scenario(rate_beta, tx_beta, base, scen):
     return {"rate": rate_scen, "d_rate": d_rate, "tx": base["tx_now"] + d_tx, "d_tx": d_tx}
 
 
-def fit_tx_to_monthly(df_series, tx12, value_col="Sales", lag_m=0):
-    """Elasticity of a MONTHLY company series (e.g. user-imported sales) to the 12-month
-    transactions run-rate, at `lag_m` months. `tx12` is a Date-indexed Series (queries.transactions_run_rate).
-    The driver is shifted forward by `lag_m` so transactions at t explain sales at t+lag_m.
-    Returns {beta, r2, lag_m, n} or None if too few overlapping months."""
-    s = (df_series[["Date", value_col]].dropna()
-         .assign(Date=lambda d: pd.to_datetime(d["Date"]))
-         .groupby("Date")[value_col].sum().sort_index())
-    drv = tx12.copy()
-    drv.index = pd.to_datetime(drv.index) + pd.DateOffset(months=lag_m)
-    d = pd.DataFrame({"y": s}).join(drv.rename("x")).dropna()
-    if len(d) < 8:
+# ------------------------------------------------ « Confronter vos ventes » (refonte)
+# Revue du 2026-12-06 : l'outil retenait, parmi 19 décalages, celui qui maximisait le R²
+# d'une régression en NIVEAU entre des ventes mensuelles brutes et un cumul sur 12 mois.
+# Deux séries qui montent ensemble donnent un R² élevé quel que soit le lien, prendre le
+# meilleur de 19 essais le gonfle encore, et comparer une série saisonnière à un cumul
+# lissé mélange deux natures de séries. La page Méthode dit pourtant qu'un indicateur ne
+# se juge « jamais sur le R² ». La refonte :
+#   * compare des GLISSEMENTS ANNUELS de cumuls sur 12 mois (ni tendance, ni saison) ;
+#   * choisit le décalage sur les deux premiers tiers et le JUGE sur le dernier ;
+#   * publie le profil complet, signale un décalage en bout de grille ;
+#   * dit quel R² le hasard donnerait (décalages circulaires de l'indicateur, qui gardent
+#     son autocorrélation : une permutation par blocs, déterministe).
+# Port JS : `confronter` dans web/observable/src/components/api.js, vérifié par
+# tests/test_web_js_parity.py.
+
+CONFRONTER_MAX_LAG = 18
+CONFRONTER_PART_TRAIN = 2 / 3
+CONFRONTER_MIN_TRAIN = 12
+CONFRONTER_MIN_TEST = 6
+CONFRONTER_QUANTILE_HASARD = 0.95
+
+
+def _mois(date) -> int:
+    d = pd.Timestamp(date)
+    return d.year * 12 + d.month - 1
+
+
+def ols1(xs, ys):
+    """y = a + b·x, formule fermée. Même calcul que `ols1` du front (n ≥ 8)."""
+    n = len(xs)
+    if n < 8:
         return None
-    beta, r2, _, _ = ols(d["x"].values.reshape(-1, 1), d["y"].values)
-    return {"beta": beta, "r2": r2, "lag_m": lag_m, "n": len(d)}
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    if sxx == 0 or syy == 0:
+        return None
+    b = sxy / sxx
+    return {"a": my - b * mx, "b": b, "r2": sxy * sxy / (sxx * syy), "n": n}
 
 
-def best_tx_to_monthly(df_series, tx12, value_col="Sales", lags=range(0, 19)):
-    """Pick the transactions→monthly-series month lag with the highest R² (0..18 months)."""
+def cumul12(points):
+    """{mois: cumul des 12 mois finissant à ce mois}, seulement si les 12 sont présents."""
+    v = {_mois(d): float(x) for d, x in points if x is not None and not pd.isna(x)}
+    out = {}
+    for m in v:
+        if all((m - k) in v for k in range(12)):
+            out[m] = sum(v[m - k] for k in range(12))
+    return out
+
+
+def glissement(cumuls):
+    """{mois: cumul(t) / cumul(t−12) − 1}."""
+    return {m: c / cumuls[m - 12] - 1 for m, c in cumuls.items()
+            if (m - 12) in cumuls and cumuls[m - 12] > 0}
+
+
+def _r2_par_decalage(gd, gs, mois_train, max_lag):
+    profil = []
+    for lag in range(max_lag + 1):
+        xs, ys = [], []
+        for m in mois_train:
+            if (m - lag) in gd:
+                xs.append(gd[m - lag])
+                ys.append(gs[m])
+        fit = ols1(xs, ys) if len(xs) >= CONFRONTER_MIN_TRAIN else None
+        profil.append((lag, fit))
+    return profil
+
+
+def confronter(driver_cumul, ventes_mensuelles, max_lag=CONFRONTER_MAX_LAG):
+    """Quel décalage relie l'indicateur (cumul 12 mois) aux ventes d'un visiteur, et ce
+    lien tient-il hors de l'échantillon où il a été choisi ?
+
+    `driver_cumul`, `ventes_mensuelles` : itérables de (date, valeur). Renvoie None si
+    l'historique commun ne permet pas l'exercice."""
+    gd = glissement({_mois(d): float(x) for d, x in driver_cumul
+                     if x is not None and not pd.isna(x)})
+    gs = glissement(cumul12(ventes_mensuelles))
+    mois = sorted(gs)
+    n_train = int(len(mois) * CONFRONTER_PART_TRAIN)
+    train, test = mois[:n_train], mois[n_train:]
+    profil = _r2_par_decalage(gd, gs, train, max_lag)
     best = None
-    for lg in lags:
-        fit = fit_tx_to_monthly(df_series, tx12, value_col, lag_m=lg)
-        if fit and (best is None or fit["r2"] > best["r2"]):
-            best = fit
-    return best
+    for lag, fit in profil:
+        if fit and (best is None or fit["r2"] > best[1]["r2"]):
+            best = (lag, fit)
+    if best is None:
+        return None
+    lag, fit = best
+    xs, ys = [], []
+    for m in test:
+        if (m - lag) in gd:
+            xs.append(gd[m - lag])
+            ys.append(gs[m])
+    r2_oos = None
+    if len(xs) >= CONFRONTER_MIN_TEST:
+        my = sum(ys) / len(ys)
+        sst = sum((y - my) ** 2 for y in ys)
+        sse = sum((y - (fit["a"] + fit["b"] * x)) ** 2 for x, y in zip(xs, ys))
+        r2_oos = 1 - sse / sst if sst > 0 else None
+
+    # Le hasard : la même recherche, sur l'indicateur décalé circulairement. Il garde sa
+    # forme et son autocorrélation, perd son calendrier. Le décalage circulaire part de
+    # max_lag + 12 mois : en deçà, la grille des décalages le compenserait exactement (un
+    # indicateur avancé de k ≤ 18 mois se recale au décalage k) et le « hasard » égalerait
+    # le vrai lien.
+    dm = sorted(gd)
+    dv = [gd[m] for m in dm]
+    n = len(dv)
+    maxima = []
+    for k in range(max_lag + 12, n - 11):
+        gk = {dm[i]: dv[(i + k) % n] for i in range(n)}
+        r2s = [f["r2"] for _, f in _r2_par_decalage(gk, gs, train, max_lag) if f]
+        if r2s:
+            maxima.append(max(r2s))
+    maxima.sort()
+    hasard = (maxima[int(CONFRONTER_QUANTILE_HASARD * (len(maxima) - 1))]
+              if maxima else None)
+    return {"lag": lag, "a": fit["a"], "b": fit["b"], "r2_train": fit["r2"],
+            "n_train": fit["n"], "r2_oos": r2_oos, "n_test": len(xs),
+            "hasard": hasard, "bout_de_grille": lag == max_lag,
+            "profil": [{"lag": l, "r2": (f["r2"] if f else None)} for l, f in profil],
+            "debut_test": (f"{test[0] // 12:04d}-{test[0] % 12 + 1:02d}-01" if test else None)}
