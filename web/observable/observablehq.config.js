@@ -8,7 +8,7 @@
 //
 // L'IDENTITÉ du site (adresse publique, descriptions de pages, navigation, logo) vit
 // dans site.config.js — ce fichier-ci ne porte que le rendu.
-import {SITE, NAV, MARK, THEME as T, AUTHOR, pageMeta, DEP_PATHS, navSections} from "./site.config.js";
+import {SITE, NAV, MARK, THEME as T, AUTHOR, COMPTEUR, pageMeta, DEP_PATHS, navSections} from "./site.config.js";
 
 // {--hm-xxx: valeur} à plat, à partir des groupes du thème.
 const VARS = Object.entries({
@@ -957,6 +957,21 @@ const RELOAD_GUARD = `
 })();
 </script>`;
 
+// --- Compteur de visites ---------------------------------------------------------------
+// Rien tant que COMPTEUR (site.config.js) est vide. Sinon : une image vers l'adresse de
+// comptage, avec la page, son titre, le site d'origine et la largeur d'écran — ni cookie ni
+// identifiant. Ne compte que sur le domaine du site (ni la préversion ni un poste local),
+// ni les navigateurs automatisés, et une page préchargée seulement une fois vue. Pas
+// d'accent grave dans ce littéral, ni de ${...} : il est interpolé tel quel dans le <head>.
+const COMPTEUR_HEAD = COMPTEUR
+  ? "<script>(function(){var H=" + JSON.stringify(new URL(SITE.url).hostname) + ",U=" + JSON.stringify(COMPTEUR) + ";" +
+    "function vu(){if(location.hostname!==H||navigator.webdriver)return;" +
+    "var r=document.referrer&&document.referrer.indexOf(location.origin)!==0?document.referrer:'';" +
+    "var q=new URLSearchParams({p:location.pathname,t:document.title,r:r,s:String(screen.width),rnd:Math.random().toString(36).slice(2)});" +
+    "try{new Image().src=U+'?'+q}catch(e){}}" +
+    "if(document.prerendering){document.addEventListener('prerenderingchange',vu,{once:true})}else{vu()}})();</script>"
+  : "";
+
 // --- Pied de page --------------------------------------------------------------------
 // Rendu au build sur toutes les pages (donc indexable, contrairement à ce que les pages
 // construisent en JavaScript). Les liens relatifs sont réécrits par le framework.
@@ -996,7 +1011,7 @@ export default {
   home: SITE.name,
   root: "src",
   theme: ["air", "wide"],
-  head: (page) => META(page) + STYLE + RELOAD_GUARD,
+  head: (page) => META(page) + STYLE + RELOAD_GUARD + COMPTEUR_HEAD,
   // Vide, et c'est voulu : le défaut du framework charge Source Serif 4 depuis Google
   // Fonts (jamais rendue ici, --serif est réécrit sur la pile de theme.json). Source
   // Sans 3, la police du texte, est servie par le site (FONT_FACES, plus haut) : aucune

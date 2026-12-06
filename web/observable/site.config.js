@@ -28,6 +28,16 @@ export const MARK_SVG =
 /** Le même logo en data URI, pour être posé directement dans du CSS (aucune requête). */
 export const MARK = "data:image/svg+xml," + encodeURIComponent(MARK_SVG);
 
+// --- Le compteur de visites ------------------------------------------------------------
+// VIDE = aucune mesure, aucune requête (état actuel, et celui que décrivent les mentions
+// légales). Pour l'activer : créer un site sur goatcounter.com (sans cookie, sans donnée
+// personnelle), mettre ici l'adresse de comptage, « https://<code>.goatcounter.com/count »,
+// ET réécrire la section « Ce que le site ne fait pas » de src/mentions-legales.md pour
+// nommer cet hébergeur. tests/test_web_compteur.py refuse l'un sans l'autre : la promesse
+// publique et le code ne peuvent pas diverger. Pas le script de GoatCounter : l'adresse de
+// la page vue part dans une image, rien d'autre (voir COMPTEUR_HEAD dans observablehq.config.js).
+export const COMPTEUR = "";
+
 // Identité publique du site — source unique, lue par TROIS cibles :
 //   1. observablehq.config.js  — <head> (title, description, Open Graph, canonique) et
 //      barre latérale (NAV) ;
