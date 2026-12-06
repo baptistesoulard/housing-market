@@ -331,8 +331,8 @@ def fit_tx_model(df_macro, tx12, kr, ki, kc, split="2021-12-01"):
 FADE_MONTHS = 9
 
 
-def anchor_of(model, tx12, max_gap=6):
-    """Erreur de NIVEAU du modèle à son point ajusté le plus récent.
+def anchor_of(model, tx12, max_gap=6, *, macro=None, lags=None):
+    """Erreur de NIVEAU du modèle au dernier mois de VENTES publié.
 
     C'est la correction d'ordonnée à l'origine du prévisionniste : le modèle est une
     régression de niveau, il reconstruit la série depuis la macro sans jamais regarder où
@@ -341,22 +341,24 @@ def anchor_of(model, tx12, max_gap=6):
     que 1,2 %. Mesurer cet écart et l'ajouter à la trajectoire rend au modèle l'ancrage
     qui lui manque.
 
-    L'écart est pris sur la DERNIÈRE ligne du frame ajusté, pas sur le dernier mois de
-    `tx12`, et les deux ne coïncident pas : le frame s'arrête au dernier mois où *tous* les
-    prédicteurs décalés sont observés, or le chômage est trimestriel et n'est plus
-    extrapolé (voir `_macro_indexed`) — il manque donc jusqu'à deux mois par rapport aux
-    transactions. Exiger la coïncidence renverrait 0.0 en pratique toujours, ce qui
-    désactiverait le recalage sans le dire.
+    OÙ l'écart est mesuré. Jusqu'au 2026-12-06, sur la DERNIÈRE ligne du frame ajusté,
+    c'est-à-dire au dernier mois où les trois prédicteurs décalés sont observés — or le
+    chômage est trimestriel et paraît après les ventes, donc ce mois précède le dernier
+    chiffre de ventes de un à trois mois. Le marché avait pu bouger entre-temps et la
+    courbe projetée démarrait par une marche (956 000 publiées en septembre 2026, 933 000
+    projetées en octobre). Avec `macro` et `lags`, l'écart est mesuré au dernier mois de
+    VENTES, les prédicteurs pas encore publiés étant reportés à plat comme dans la
+    projection (`inputs_at`) : la marche disparaît. Mesuré sur 212 millésimes : +15,7 %
+    d'erreur évitée à 1-3 mois, +7,8 % à 4-6, +1,4 % à 7-12, 0 à 13-18, et un bon sens
+    meilleur ou égal sur les quatre plages. Refusé le 2026-10-20 par la porte des
+    prédicteurs (2 plages sur 4), adopté le 2026-12-06 par la règle des corrections sans
+    paramètre (CLAUDE.md, journal 06). Sans `macro`, l'ancienne mesure (dernière ligne du
+    frame) reste disponible pour les tests et les comparaisons.
 
-    Mesurer l'écart au dernier mois de VENTES (entrées manquantes reportées à plat, comme
-    dans la projection) supprime la marche que ce décalage crée au premier mois projeté.
-    Mesuré le 2026-10-20 sur 211 millésimes : +15,8 % d'erreur évitée à 1-3 mois, +7,9 % à
-    4-6, +1,4 % à 7-12, 0 à 13-18 — deux plages sur quatre, et rien là où le modèle est lu.
-    Refusé (voir `reperes.REFUTATIONS` et le journal 06).
-
-    `max_gap` borne cette tolérance : au-delà, l'écart décrit un état du marché qui n'est
-    plus le présent, et mieux vaut ne pas recaler du tout. Renvoie alors 0.0, comme quand
-    le modèle n'a pas de frame — la projection est celle d'avant, sans recalage.
+    `max_gap` borne l'écart entre la dernière ligne ajustée et le dernier mois de ventes :
+    au-delà, des prédicteurs reportés trop longtemps décriraient un état du marché qui
+    n'est plus le présent, et mieux vaut ne pas recaler du tout. Renvoie alors 0.0, comme
+    quand le modèle n'a pas de frame.
     """
     frame = model.get("frame") if isinstance(model, dict) else None
     if frame is None or frame.empty:
@@ -369,7 +371,18 @@ def anchor_of(model, tx12, max_gap=6):
     gap = (obs.index.max().year - last_fit.year) * 12 + (obs.index.max().month - last_fit.month)
     if gap > max_gap or gap < 0:
         return 0.0
-    return float(fitted["obs"].iloc[-1] - fitted["fit"].iloc[-1])
+    if macro is None or lags is None or "beta" not in model:
+        return float(fitted["obs"].iloc[-1] - fitted["fit"].iloc[-1])
+    m = _macro_indexed(macro)
+    last_vals = {}
+    for col in TX_PREDICTORS:
+        serie = m[col].dropna() if col in m else pd.Series(dtype=float)
+        if serie.empty:
+            return 0.0
+        last_vals[col] = float(serie.iloc[-1])
+    vals, _ = inputs_at(m, obs.index.max(), lags, last_vals)
+    beta = model["beta"]
+    return float(obs.iloc[-1] - (beta[0] + sum(b * v for b, v in zip(beta[1:], vals))))
 
 
 def _fade(h, fade_months):

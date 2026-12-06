@@ -10,6 +10,10 @@ Variantes, toutes jugées contre le modèle publié sur les mêmes millésimes :
   étage 1 réajusté au millésime) remplace le report à plat dans l'étage 2 ;
 * `recalage+etage1`.
 
+`publie` désigne le modèle tel qu'il était publié le jour de la mesure : recalage au
+dernier mois AJUSTÉ (`anchor_of` sans `macro`). Le recalage au dernier mois de ventes a été
+adopté le soir même ; rejouer ce script compare donc l'ancienne mesure à la nouvelle.
+
 Deux lectures : tous les millésimes, puis ceux où l'OAT a bougé de plus de 75 points de
 base en six mois (les seuls où le report à plat du taux peut coûter cher).
 

@@ -693,9 +693,10 @@ if (P && P.available && P.anchor != null) display(html`<div class="hm-formula">
   + ${nf0.format(Math.round(P.anchor))} × poids(<i>t</i>)
   <div class="hm-caption" style="margin-top:0.5rem">
     L'équation reconstruit un niveau à partir de la macro, sans regarder où la série se
-    trouve vraiment. L'écart est mesuré au dernier mois où les trois indicateurs sont
-    publiés (${T && T.fit ? moisIso(T.fit.end) : "le dernier mois ajusté"}) : l'équation y
-    ${P.anchor >= 0 ? "sous-estimait" : "surestimait"} le marché de <b>${nf0.format(Math.abs(Math.round(P.anchor)))}</b> ventes.
+    trouve vraiment. L'écart est mesuré au dernier mois de ventes publié
+    (${moisIso(dernierMois)}), avec la même règle que la projection pour les indicateurs
+    pas encore publiés : l'équation y ${P.anchor >= 0 ? "sous-estimait" : "surestimait"} le
+    marché de <b>${nf0.format(Math.abs(Math.round(P.anchor)))}</b> ventes.
     Cet écart est ajouté à l'équation au premier mois projeté, puis s'éteint linéairement
     pour s'annuler au <b>${P.fade_months + 1}<sup>e</sup></b>. Gain mesuré sur l'archive :
     11 % d'erreur en moins au total, 42 % sur les trois premiers mois. La durée n'est pas un
@@ -703,15 +704,13 @@ if (P && P.available && P.anchor != null) display(html`<div class="hm-formula">
     0,1 point près.
   </div>
   <div class="hm-caption" style="margin-top:0.5rem">
-    <b>Pourquoi la courbe ne part pas exactement du dernier chiffre publié.</b> Le chômage
-    est publié avec plusieurs mois de retard sur les ventes : l'écart est donc mesuré
-    quelques mois avant le dernier chiffre de ventes (${moisIso(dernierMois)}), et le marché
-    a pu s'en éloigner depuis. Ici, la projection commence à
-    ${nf0.format(Math.round(P.series[0].predicted / 1000) * 1000)} ventes en
-    ${moisIso(P.series[0].date)}, contre ${nf0.format(P.last_observed)} publiées en
-    ${moisIso(dernierMois)}. Mesurer l'écart au dernier mois de ventes supprime cette marche,
-    mais n'améliore la prévision qu'aux horizons où le site recommande déjà le dernier
-    chiffre connu : l'idée est publiée en fin de page, parmi celles qui ont été écartées.
+    <b>Pourquoi le dernier mois de ventes, et pas le dernier mois où tout est publié.</b>
+    Le chômage paraît plusieurs mois après les ventes. Mesuré au dernier mois où les trois
+    indicateurs sont publiés, l'écart décrivait un marché de quelques mois plus tôt, et la
+    courbe projetée démarrait par une marche. Mesuré au dernier mois de ventes, il part du
+    marché tel qu'il est publié. La correction n'ajoute aucun paramètre : elle a été jugée
+    par la règle propre à ces corrections (ne dégrader aucune plage d'horizon, ni en erreur
+    ni en sens annoncé, et gagner nettement sur au moins une), et adoptée.
   </div>
   <div class="hm-caption" style="margin-top:0.5rem">
     <b>Une précision sans laquelle le calcul ne se refait pas :</b> dans l'équation, un

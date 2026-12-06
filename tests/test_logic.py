@@ -603,3 +603,25 @@ def test_rate_path_n_utilise_que_des_taux_deja_publies():
     assert abs(path["taux"].iloc[0] - taux.dropna().iloc[-1]) < 1.0
     # lag nul -> aucune avance, donc aucune ligne
     assert fc.rate_path(macro, beta, lag=0).empty
+
+
+def test_anchor_of_au_dernier_mois_de_ventes_supprime_la_marche():
+    """Adopté le 2026-12-06 : avec la macro, l'écart se mesure au DERNIER MOIS DE VENTES,
+    indicateurs manquants reportés à plat. Le premier mois projeté repart alors du dernier
+    chiffre publié, à l'évolution de l'équation près — plus de marche."""
+    idx = pd.date_range("2021-01-01", periods=8, freq="MS")
+    tx12 = pd.Series([900_000.0] * 7 + [950_000.0], index=idx, name="tx12")
+    macro = pd.DataFrame({"Date": idx,
+                          "Credit_Logement_Taux_Interet": 3.0,
+                          "Intentions_Achat_Logement": -20.0,
+                          "Taux_Chomage_BIT": [7.5] * 6 + [np.nan, np.nan]})
+    beta = np.array([1_000_000.0, -10_000.0, 1_000.0, -5_000.0])
+    eq = 1_000_000.0 - 30_000.0 - 20_000.0 - 37_500.0          # 912 500
+    model = {"beta": beta,
+             "frame": pd.DataFrame({"Date": idx[:6], "obs": tx12.values[:6],
+                                    "fit": np.full(6, eq)})}
+    lags = {"kr": 0, "ki": 0, "kc": 0}
+    # Ancienne mesure : au dernier mois ajusté (900 000 − 912 500).
+    assert abs(fc.anchor_of(model, tx12) - (-12_500.0)) < 1e-6
+    # Nouvelle : au dernier mois de ventes, chômage reporté à plat (950 000 − 912 500).
+    assert abs(fc.anchor_of(model, tx12, macro=macro, lags=lags) - 37_500.0) < 1e-6

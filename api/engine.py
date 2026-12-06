@@ -222,7 +222,7 @@ def transactions_model() -> dict:
 def _anchor(s) -> float:
     """Le recalage de la projection — un seul point de calcul pour la projection publiée et
     sa décomposition, sinon les deux pourraient ne plus s'additionner."""
-    return fc.anchor_of(s["tx"], s["tx12"])
+    return fc.anchor_of(s["tx"], s["tx12"], macro=s["macro"], lags=s["lags"])
 
 
 def projection(horizon: int = 18) -> dict:

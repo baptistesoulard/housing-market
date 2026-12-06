@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:56:07+00:00",
+  "generated_at": "2026-12-06T23:24:03+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -152,8 +152,8 @@
         {
           "emoji": "🔴",
           "title": "Ventes anciennes sur 12 mois, prévues pour juin 2027",
-          "value": "877 k",
-          "sub": "-8,2 % vs les 12 derniers mois · fourchette 795 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
+          "value": "879 k",
+          "sub": "-8,1 % vs les 12 derniers mois · fourchette 798 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {
@@ -6312,65 +6312,65 @@
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -8.2,
+    "change_pct": -8.1,
     "from_value": 956000,
-    "predicted": 877436,
-    "lo": 795083,
-    "hi": 961380,
+    "predicted": 878640,
+    "lo": 797868,
+    "hi": 961445,
     "trajet": [
       {
         "date": "2026-10-01",
-        "predicted": 933153,
-        "lo": 882037,
-        "hi": 968792
+        "predicted": 943992,
+        "lo": 902226,
+        "hi": 976008
       },
       {
         "date": "2026-11-01",
-        "predicted": 936023,
-        "lo": 874093,
-        "hi": 980904
+        "predicted": 945657,
+        "lo": 895847,
+        "hi": 985245
       },
       {
         "date": "2026-12-01",
-        "predicted": 913961,
-        "lo": 848359,
-        "hi": 964203
+        "predicted": 922391,
+        "lo": 864990,
+        "hi": 972786
       },
       {
         "date": "2027-01-01",
-        "predicted": 909399,
-        "lo": 840820,
-        "hi": 960670
+        "predicted": 916625,
+        "lo": 853095,
+        "hi": 965987
       },
       {
         "date": "2027-02-01",
-        "predicted": 903922,
-        "lo": 825378,
-        "hi": 959261
+        "predicted": 909943,
+        "lo": 838445,
+        "hi": 966192
       },
       {
         "date": "2027-03-01",
-        "predicted": 900275,
-        "lo": 815759,
-        "hi": 962954
+        "predicted": 905092,
+        "lo": 823445,
+        "hi": 959102
       },
       {
         "date": "2027-04-01",
-        "predicted": 890221,
-        "lo": 804084,
-        "hi": 960328
+        "predicted": 893834,
+        "lo": 810445,
+        "hi": 960045
       },
       {
         "date": "2027-05-01",
-        "predicted": 883828,
-        "lo": 800594,
-        "hi": 960889
+        "predicted": 886237,
+        "lo": 805891,
+        "hi": 962131
       },
       {
         "date": "2027-06-01",
-        "predicted": 877436,
-        "lo": 795083,
-        "hi": 961380
+        "predicted": 878640,
+        "lo": 797868,
+        "hi": 961445
       }
     ]
   },

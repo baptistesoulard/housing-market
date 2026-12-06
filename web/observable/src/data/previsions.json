@@ -4308,7 +4308,7 @@
     "horizon_months": 18,
     "informative_months": 10,
     "assured_months": 0,
-    "anchor": 41059.5299,
+    "anchor": 51898.2735,
     "fade_months": 9,
     "predictors": [
       {
@@ -4340,128 +4340,128 @@
     "series": [
       {
         "date": "2026-10-01",
-        "predicted": 933152.977,
-        "lo": 882036.977,
-        "hi": 968792.177,
+        "predicted": 943991.721,
+        "lo": 902225.521,
+        "hi": 976007.721,
         "assured": false
       },
       {
         "date": "2026-11-01",
-        "predicted": 936022.926,
-        "lo": 874093.426,
-        "hi": 980903.926,
+        "predicted": 945657.365,
+        "lo": 895847.365,
+        "hi": 985245.365,
         "assured": false
       },
       {
         "date": "2026-12-01",
-        "predicted": 913961.084,
-        "lo": 848359.484,
-        "hi": 964203.084,
+        "predicted": 922391.218,
+        "lo": 864989.518,
+        "hi": 972786.218,
         "assured": false
       },
       {
         "date": "2027-01-01",
-        "predicted": 909398.914,
-        "lo": 840820.414,
-        "hi": 960669.914,
+        "predicted": 916624.743,
+        "lo": 853094.743,
+        "hi": 965987.143,
         "assured": false
       },
       {
         "date": "2027-02-01",
-        "predicted": 903921.512,
-        "lo": 825377.512,
-        "hi": 959261.312,
+        "predicted": 909943.037,
+        "lo": 838445.137,
+        "hi": 966191.537,
         "assured": false
       },
       {
         "date": "2027-03-01",
-        "predicted": 900274.574,
-        "lo": 815759.274,
-        "hi": 962954.474,
+        "predicted": 905091.794,
+        "lo": 823444.594,
+        "hi": 959102.394,
         "assured": false
       },
       {
         "date": "2027-04-01",
-        "predicted": 890221.012,
-        "lo": 804084.412,
-        "hi": 960328.212,
+        "predicted": 893833.927,
+        "lo": 810444.927,
+        "hi": 960045.427,
         "assured": false
       },
       {
         "date": "2027-05-01",
-        "predicted": 883828.378,
-        "lo": 800594.478,
-        "hi": 960888.878,
+        "predicted": 886236.988,
+        "lo": 805890.988,
+        "hi": 962131.388,
         "assured": false
       },
       {
         "date": "2027-06-01",
-        "predicted": 877435.744,
-        "lo": 795082.744,
-        "hi": 961379.744,
+        "predicted": 878640.049,
+        "lo": 797868.349,
+        "hi": 961444.849,
         "assured": false
       },
       {
         "date": "2027-07-01",
         "predicted": 873788.806,
-        "lo": 789076.706,
-        "hi": 957610.706,
+        "lo": 789437.006,
+        "hi": 957223.606,
         "assured": false
       },
       {
         "date": "2027-08-01",
         "predicted": 873788.806,
-        "lo": 784797.206,
-        "hi": 950449.406,
+        "lo": 785245.806,
+        "hi": 952587.006,
         "assured": false
       },
       {
         "date": "2027-09-01",
         "predicted": 873788.806,
-        "lo": 785508.506,
-        "hi": 951029.406,
+        "lo": 786189.806,
+        "hi": 952444.806,
         "assured": false
       },
       {
         "date": "2027-10-01",
         "predicted": 873788.806,
-        "lo": 778029.406,
-        "hi": 955636.006,
+        "lo": 778185.706,
+        "hi": 957914.806,
         "assured": false
       },
       {
         "date": "2027-11-01",
         "predicted": 873788.806,
-        "lo": 772109.306,
-        "hi": 965868.306,
+        "lo": 772182.206,
+        "hi": 966806.806,
         "assured": false
       },
       {
         "date": "2027-12-01",
         "predicted": 873788.806,
-        "lo": 767537.806,
-        "hi": 971919.206,
+        "lo": 767950.306,
+        "hi": 971171.006,
         "assured": false
       },
       {
         "date": "2028-01-01",
         "predicted": 873788.806,
-        "lo": 763201.806,
-        "hi": 972367.206,
+        "lo": 765150.606,
+        "hi": 970692.006,
         "assured": false
       },
       {
         "date": "2028-02-01",
         "predicted": 873788.806,
-        "lo": 761550.006,
-        "hi": 975028.806,
+        "lo": 762561.806,
+        "hi": 974834.806,
         "assured": false
       },
       {
         "date": "2028-03-01",
         "predicted": 873788.806,
-        "lo": 755865.606,
-        "hi": 983725.306,
+        "lo": 757815.606,
+        "hi": 982751.806,
         "assured": false
       }
     ]
@@ -10773,16 +10773,16 @@
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -8.2,
+    "change_pct": -8.1,
     "from_value": 956000,
-    "predicted": 877436,
-    "lo": 795083,
-    "hi": 961380,
-    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 956 000 à 877 000 ventes sur douze mois.",
+    "predicted": 878640,
+    "lo": 797868,
+    "hi": 961445,
+    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 956 000 à 879 000 ventes sur douze mois.",
     "reliability": {
       "horizon": 9,
-      "direction": 0.74,
-      "mape": 6.28,
+      "direction": 0.745,
+      "mape": 6.2,
       "naive_mape": 8.21,
       "n": 204
     },
@@ -10794,7 +10794,7 @@
       },
       "cible": {
         "mois": "2027-06-01",
-        "valeur": 877435.744
+        "valeur": 878640.049
       },
       "entrees": [
         {
@@ -10844,63 +10844,63 @@
         }
       ],
       "ecart_actuel": 51898.2735,
-      "ecart_restant": 4562.16998,
-      "resorption": -47336.1035
+      "ecart_restant": 5766.47483,
+      "resorption": -46131.7986
     },
     "trajet": [
       {
         "date": "2026-10-01",
-        "predicted": 933153,
-        "lo": 882037,
-        "hi": 968792
+        "predicted": 943992,
+        "lo": 902226,
+        "hi": 976008
       },
       {
         "date": "2026-11-01",
-        "predicted": 936023,
-        "lo": 874093,
-        "hi": 980904
+        "predicted": 945657,
+        "lo": 895847,
+        "hi": 985245
       },
       {
         "date": "2026-12-01",
-        "predicted": 913961,
-        "lo": 848359,
-        "hi": 964203
+        "predicted": 922391,
+        "lo": 864990,
+        "hi": 972786
       },
       {
         "date": "2027-01-01",
-        "predicted": 909399,
-        "lo": 840820,
-        "hi": 960670
+        "predicted": 916625,
+        "lo": 853095,
+        "hi": 965987
       },
       {
         "date": "2027-02-01",
-        "predicted": 903922,
-        "lo": 825378,
-        "hi": 959261
+        "predicted": 909943,
+        "lo": 838445,
+        "hi": 966192
       },
       {
         "date": "2027-03-01",
-        "predicted": 900275,
-        "lo": 815759,
-        "hi": 962954
+        "predicted": 905092,
+        "lo": 823445,
+        "hi": 959102
       },
       {
         "date": "2027-04-01",
-        "predicted": 890221,
-        "lo": 804084,
-        "hi": 960328
+        "predicted": 893834,
+        "lo": 810445,
+        "hi": 960045
       },
       {
         "date": "2027-05-01",
-        "predicted": 883828,
-        "lo": 800594,
-        "hi": 960889
+        "predicted": 886237,
+        "lo": 805891,
+        "hi": 962131
       },
       {
         "date": "2027-06-01",
-        "predicted": 877436,
-        "lo": 795083,
-        "hi": 961380
+        "predicted": 878640,
+        "lo": 797868,
+        "hi": 961445
       }
     ]
   },
@@ -10913,9 +10913,9 @@
     "releve_le": "2026-11-11",
     "note": "Prévision annuelle publiée par la FNAIM en juin 2026, dont son président a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier semestre « très mauvais ». Son chiffre est un TOTAL d'année ; le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février 2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en voit 952 000 en mars.",
     "date": "2026-12-01",
-    "notre_prevision": 913961,
-    "dans_la_fourchette": true,
-    "ecart_au_milieu_pct": 0.4
+    "notre_prevision": 922391,
+    "dans_la_fourchette": false,
+    "ecart_au_milieu_pct": 1.4
   },
   "benchmark_bpce": {
     "source": "BPCE L'Observatoire",
@@ -10934,21 +10934,21 @@
   "horizon_blocks": [
     {
       "bloc": "1-3",
-      "mape": 3.92,
-      "naive_mape": 2.23,
-      "skill_pct": -76.3
+      "mape": 3.33,
+      "naive_mape": 2.22,
+      "skill_pct": -50.1
     },
     {
       "bloc": "4-6",
-      "mape": 5.31,
+      "mape": 4.92,
       "naive_mape": 5.0,
-      "skill_pct": -6.2
+      "skill_pct": 1.7
     },
     {
       "bloc": "7-12",
-      "mape": 6.21,
+      "mape": 6.13,
       "naive_mape": 8.51,
-      "skill_pct": 27.1
+      "skill_pct": 28.0
     },
     {
       "bloc": "13-18",
@@ -10957,24 +10957,24 @@
       "skill_pct": 40.2
     }
   ],
-  "crossover_horizon": 6,
+  "crossover_horizon": 5,
   "regime": {
     "oat_mouvement_pt": 1.45,
     "oat_percentile": 93,
     "kind": "inter",
     "label": "taux en mouvement modéré",
     "mouvement_pt": 0.2,
-    "percentile": 36,
+    "percentile": 37,
     "fenetre_mois": 12,
-    "n": 1214,
-    "mape": 5.47,
-    "naive_mape": 6.36,
-    "skill_pct": 13.9,
-    "direction": 0.686,
-    "direction_horizon": 0.71,
+    "n": 1217,
+    "mape": 5.31,
+    "naive_mape": 6.34,
+    "skill_pct": 16.3,
+    "direction": 0.704,
+    "direction_horizon": 0.725,
     "horizon": 9,
-    "skill_pct_tous": 24.8,
-    "direction_horizon_tous": 0.74
+    "skill_pct_tous": 27.2,
+    "direction_horizon_tous": 0.745
   },
   "refutations": [
     {
@@ -11024,17 +11024,10 @@
       "mesure_le": "2026-09-20"
     },
     {
-      "titre": "Mesurer le recalage au dernier mois de ventes publié",
-      "idee": "La projection ajoute à l'équation l'écart qu'elle avait avec le marché. Cet écart est mesuré au dernier mois où les trois indicateurs sont publiés, quelques mois avant le dernier chiffre de ventes, car le chômage paraît plus tard. Le marché a pu bouger entre-temps, et la courbe projetée démarre alors par une marche. Le mesurer au dernier mois de ventes, en reportant à plat les indicateurs manquants comme le fait la projection, supprime cette marche.",
-      "mesure": "+15,8 % et +7,9 % d'erreur évitée à 1-3 et 4-6 mois, +1,4 % et 0 au-delà — 2 plages d'horizon sur 4",
-      "lecon": "Le gain est réel, mais il se concentre là où le site recommande déjà de s'en tenir au dernier chiffre connu : à 1-3 mois, le modèle ainsi corrigé reste battu par la prévision naïve (3,3 % d'erreur contre 2,2 %). Au-delà de six mois, là où l'on consulte vraiment le modèle, il ne change presque rien. La marche du premier mois reste donc sur la courbe, et elle est dite : la page Prévision la compte dans l'écart qui se résorbe.",
-      "mesure_le": "2026-10-20"
-    },
-    {
       "titre": "Lisser les intentions d'achat sur trois mois",
       "idee": "Les intentions d'achat viennent d'une enquête mensuelle, dont le solde bouge d'un mois sur l'autre au gré de l'échantillon. Appliqué tel quel à un cumul de ventes sur douze mois, ce bruit fait osciller la projection. Une moyenne des trois derniers mois devrait garder le signal et retirer le bruit.",
       "mesure": "+18,0 % et +7,8 % d'erreur évitée à 1-3 et 4-6 mois, +2,0 % et +0,3 % au-delà — 2 plages d'horizon sur 4",
-      "lecon": "La trajectoire devient bien plus lisse et l'erreur baisse aux horizons courts. Mais le sens du marché annoncé se dégrade précisément là où le modèle sert : 73 % au lieu de 76 % à 7-12 mois, 79 % au lieu de 82 % à 13-18 mois. Combinée à la mesure précédente, elle ne franchit toujours que deux plages sur quatre. Le bruit des intentions d'achat coûte moins cher que le retard qu'introduit le lissage.",
+      "lecon": "La trajectoire devient bien plus lisse et l'erreur baisse aux horizons courts. Mais le sens du marché annoncé se dégrade précisément là où le modèle sert : 73 % au lieu de 76 % à 7-12 mois, 79 % au lieu de 82 % à 13-18 mois. Elle n'ajoute aucun paramètre, et passe donc par la règle propre à ces corrections (ne dégrader aucune plage, ni en erreur ni en sens annoncé) : elle y échoue, sur le sens. Le bruit des intentions d'achat coûte moins cher que le retard qu'introduit le lissage. Le recalage au dernier mois de ventes, mesuré le même jour, a passé cette règle et a été adopté le 2026-12-06.",
       "mesure_le": "2026-10-20"
     }
   ],
