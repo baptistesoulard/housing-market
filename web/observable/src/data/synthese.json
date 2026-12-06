@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:49:07+00:00",
+  "generated_at": "2026-12-06T22:43:27+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -8,7 +8,7 @@
       "label": "Neuf",
       "status": "flat",
       "dot": "🟠",
-      "word": "chantiers en hausse"
+      "word": "chantiers en hausse, permis stables"
     },
     {
       "key": "ancien",
@@ -27,9 +27,9 @@
   ],
   "takeaways": [
     "🟠 **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
-    "🟠 **Le carnet** — permis +2,0 % et chantiers +11,8 % sur 3 mois ; tendance 12 mois +24,6 %. Et seulement 85 % des permis deviennent des chantiers, contre 85 % dans les années 2010. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
+    "🟠 **Les autorisations** — permis +2,0 % et chantiers +11,8 % sur 3 mois (chantiers +24,6 % sur 12 mois). Les chantiers des 12 derniers mois valent 85,5 % des permis de la même période, contre 85,0 % en moyenne sur 2010-19. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
     "🔴 **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
-    "🎯 **Ce que ça implique** — signal neuf neutre à 12-18 mois : les permis ne bougent pas ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027."
+    "🎯 **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027."
   ],
   "freshness": [
     "permis et mises en chantier : octobre 2026",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "title": "Le carnet — ce qui est déjà autorisé, pour les 12 à 18 prochains mois",
+      "title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
       "cards": [
         {
           "emoji": "🟠",
@@ -90,9 +90,9 @@
         },
         {
           "emoji": "🟠",
-          "title": "Taux de transformation permis → chantiers",
+          "title": "Chantiers rapportés aux permis, sur 12 mois",
           "value": "85,5 %",
-          "sub": "part des logements autorisés effectivement ouverts en chantier · contre 85,0 % en moyenne sur 2010-19",
+          "sub": "rapport de deux flux de 12 mois, pas un suivi des permis · contre 85,0 % en moyenne sur 2010-19",
           "level": "au taux des années 2010, les permis des 12 derniers mois auraient donné 318 k chantiers au lieu de 320 k — environ 2 000 de plus"
         },
         {

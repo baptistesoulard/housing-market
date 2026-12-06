@@ -549,7 +549,11 @@ def _transformation(con) -> dict:
         "rows": [{"date": iso_mois(d), "taux": round(float(v) * 100, 2)}
                  for d, v in taux.items()],
         "actuel": round(float(taux.iloc[-1]) * 100, 1),
-        "moyenne": round(float(taux.mean()) * 100, 1),
+        # Même fenêtre que la Synthèse (ana.LEVEL_REF_YEARS) : la page publiait la moyenne de
+        # tout l'historique (84,4 %) à deux clics d'un « 85,0 % en moyenne sur 2010-19 ».
+        "moyenne": round(float(taux.loc[ana.LEVEL_REF_YEARS[0]:ana.LEVEL_REF_YEARS[1]].mean())
+                         * 100, 1),
+        "ref_label": f"{ana.LEVEL_REF_YEARS[0]}-{ana.LEVEL_REF_YEARS[1][-2:]}",
         "min": {"valeur": round(float(taux.min()) * 100, 1), "date": iso_mois(taux.idxmin())},
         "max": {"valeur": round(float(taux.max()) * 100, 1), "date": iso_mois(taux.idxmax())},
         "dernier_permis": int(round(float(p12.dropna().iloc[-1]))),

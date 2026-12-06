@@ -5,7 +5,7 @@ toc: true
 
 ```js
 import {kpiCard, cardGrid, marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
-        cadreGraphique, enParagraphes, MONTHS_FULL, nf0, nf1, fmtMonthFR, TIP} from "./components/hm.js";
+        cadreGraphique, enParagraphes, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
@@ -104,7 +104,7 @@ const px = anc.prix;
 
 ${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
 
-${px.available ? html`<div class="hm-meta">Dernier point : ${px.last_date} · base 100 = moyenne 2015 · variation sur un an.</div>` : ""}
+${px.available ? html`<div class="hm-meta">Dernier point : ${periodeFR(px.last_date + (String(px.last_date).length === 7 ? "-01" : ""), "trimestre")} · base 100 = moyenne 2015 · variation sur un an.</div>` : ""}
 
 ```js
 const term = px.available ? view(Inputs.radio(new Map([["25 ans", "25"], ["20 ans", "20"]]),

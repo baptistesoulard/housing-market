@@ -87,7 +87,7 @@ def _tout_le_texte(texte):
     return "\n".join(morceaux)
 
 
-_TR = "Taux de transformation permis → chantiers"
+_TR = "Chantiers rapportés aux permis, sur 12 mois"
 
 
 def test_un_manque_se_dit_comme_un_manque():

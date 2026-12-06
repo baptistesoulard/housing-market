@@ -285,9 +285,13 @@ année.
 ```js
 // Cette ventilation est le pendant du graphique par horizon : l'un dit "à quelle distance
 // le modèle sert", l'autre "dans quelles conditions". C'est le second qui explique le
-// premier — les trois épisodes perdants (crise financière, creux 2012-15, Covid) ont en
-// commun que le moteur du marché n'y était PAS le coût du crédit.
+// premier. Les épisodes perdants ne sont JAMAIS nommés en texte statique : ils changent
+// avec les données (le texte figé citait 2008, 2012-15 et le Covid, alors que 2009 gagnait,
+// que 2012-15 était à égalité et que 2025-26, l'épisode en cours, perdait). La phrase qui
+// les nomme est construite ci-dessous depuis le tableau.
 const EP = A.episodes ?? [];
+const EP_PERDANTS = EP.filter((e) => e.skill != null && e.skill <= -0.01);
+const EP_EN_COURS = EP.length ? EP[EP.length - 1] : null;
 ```
 
 ```js
@@ -327,11 +331,22 @@ Bon sens : ${nf0.format(e.direction * 100)} %`,
 <div class="hm-caption">
 Point rouge = notre erreur, point bleu = celle d'une prévision naïve. À droite, la part
 d'erreur évitée — « perd » quand le modèle fait moins bien, « égalité » quand les deux se
-valent. Les trois épisodes perdants
-ont un point commun : le moteur du marché n'y était pas le coût du crédit. En 2008 c'était
-le rationnement bancaire, en 2012-2015 la confiance dans un contexte de taux déjà bas, en
-2020 la fermeture administrative des études notariales.
+valent. Là où le modèle perd, le marché a bougé pour une autre raison que le coût du
+crédit : rationnement bancaire, confiance, fermeture des études notariales, ou un rebond
+plus fort que ce que les taux expliquent.
 </div>
+
+```js
+if (EP.length) display(html`<p class="hm-caption">${
+  EP_PERDANTS.length
+    ? `Épisodes où le modèle fait moins bien que la prévision naïve : ${EP_PERDANTS.map((e) => e.label).join(" ; ")}.`
+    : "Le modèle fait au moins aussi bien que la prévision naïve dans chaque épisode."
+}${
+  EP_EN_COURS && EP_PERDANTS.includes(EP_EN_COURS)
+    ? ` L'épisode en cours en fait partie : le modèle y annonce le bon sens ${nf0.format(EP_EN_COURS.direction * 100)} % du temps, sur ${EP_EN_COURS.vintages} millésimes seulement.`
+    : ""
+}</p>`);
+```
 
 ```js
 if (EP.length) display(html`<details class="hm-howto">

@@ -284,7 +284,8 @@ def pillar_neuf(mom_permis, mom_mises, tol=SEQ_TOL, lang="FR"):
     (`(permis + chantiers) / 2`). Deux objections, et c'est la seconde qui compte :
     la moyenne de deux pourcentages portant sur des séries d'ampleurs différentes n'a pas
     de sens arithmétique ; surtout, elle DÉTRUIT l'information utile. Les permis sont
-    l'amont (ce qui alimentera les chantiers de 12 à 18 mois plus tard) et les mises en
+    l'amont (les autorisations, dont le site a mesuré qu'elles n'annoncent pas les
+    chantiers des mois suivants) et les mises en
     chantier l'aval (ce qui consomme des matériaux aujourd'hui) : quand les deux
     divergent, c'est précisément le fait qu'un industriel doit voir. En juin 2026 la
     moyenne rendait « +9,7 % → en reprise » là où les permis reculaient de 9,8 % et les
@@ -307,9 +308,13 @@ def pillar_neuf(mom_permis, mom_mises, tol=SEQ_TOL, lang="FR"):
     elif amont == "up":
         kind, word, status = "amont_reprise", ("permis en reprise", "permits recovering"), "flat"
     elif aval == "up":
-        kind, word, status = "aval_hausse", ("chantiers en hausse", "starts rising"), "flat"
+        # Le mot nomme les DEUX étages : « chantiers en hausse » seul, sous une pastille
+        # orange, se lisait comme une contradiction (revue du 2026-12-06).
+        kind, word, status = "aval_hausse", ("chantiers en hausse, permis stables",
+                                             "starts rising, permits flat"), "flat"
     else:
-        kind, word, status = "aval_repli", ("chantiers en repli", "starts declining"), "flat"
+        kind, word, status = "aval_repli", ("chantiers en repli, permis stables",
+                                            "starts declining, permits flat"), "flat"
     return {"status": status, "kind": kind, "amont": amont, "aval": aval,
             "word": word[0] if lang == "FR" else word[1]}
 

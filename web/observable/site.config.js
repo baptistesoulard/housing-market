@@ -430,7 +430,9 @@ export function depChapeau(dep) {
   }
   const n = dep.national_dernier;
   if (n?.prix_m2 != null && n.date === e.date) {
-    texte += ` France entière au même trimestre : ${_fr(n.prix_m2)} €/m².`;
+    // Le département MÉDIAN, pas la France : `queries.dvf_national_median` le précise (« le
+    // libellé affiché doit le dire »), et le chapeau écrivait « France entière » sur 97 pages.
+    texte += ` Département médian au même trimestre : ${_fr(n.prix_m2)} €/m².`;
   }
   return texte + _logementsPhrase(dep) + _profilPhrase(dep);
 }

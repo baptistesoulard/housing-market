@@ -34,8 +34,8 @@ commercialisation des logements neufs (<abbr title="Enquête trimestrielle du SD
 Un permis n'est pas encore un chantier : une partie des projets autorisés n'est jamais
 commencée, et le délai entre les deux varie. Mesuré sur cette série, le rythme des permis
 n'annonce d'ailleurs pas de façon fiable celui des chantiers des mois suivants. La page
-publie donc la part des logements autorisés qui sont réellement mis en chantier, plutôt
-qu'une prévision du neuf.
+rapporte donc les chantiers aux permis de la même période, plutôt que de publier une
+prévision du neuf.
 
 
 <details class="hm-howto">
@@ -362,8 +362,8 @@ const TR = neuf.transformation ?? null;
 
 ```js
 if (TR) display(cardGrid([
-  {label: "Taux de transformation", value: nf1.format(TR.actuel) + " %",
-   subs: [`moyenne de long terme : ${nf1.format(TR.moyenne)} %`]},
+  {label: "Chantiers rapportés aux permis", value: nf1.format(TR.actuel) + " %",
+   subs: [`moyenne ${TR.ref_label} : ${nf1.format(TR.moyenne)} %`]},
   {label: "Logements autorisés", value: nf0.format(TR.dernier_permis),
    subs: ["sur les 12 derniers mois"]},
   {label: "Logements mis en chantier", value: nf0.format(TR.dernier_chantier),
@@ -372,24 +372,24 @@ if (TR) display(cardGrid([
 ```
 
 <div class="hm-formula">
-  <b>Taux de transformation</b> =
+  <b>Chantiers rapportés aux permis</b> =
   mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois
 </div>
 
 ```js
 if (TR) display(cadreGraphique({
-  titre: "Part des logements autorisés effectivement mis en chantier",
+  titre: "Chantiers rapportés aux permis, sur douze mois",
   sousTitre: "Mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois, en % · France",
   dernier: dernierPoint(TR.rows, {value: "taux"}), source: "SIT@DEL (SDES) ; calcul du site",
   children: withCsvExport(Plot.plot({
   width, height: 300, marginLeft: 52, marginBottom: 34,
   x: {type: "utc", label: null},
-  y: {label: "Taux de transformation (%)", grid: true, zero: false,
+  y: {label: "Chantiers ÷ permis (%)", grid: true, zero: false,
       tickFormat: (v) => nf0.format(v) + " %"},
   marks: [
     Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
     Plot.text([{x: new Date(TR.rows[0].date), y: TR.moyenne}],
-              {x: "x", y: "y", text: () => `moyenne ${nf1.format(TR.moyenne)} %`,
+              {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
                dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 11}),
     Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
                          stroke: series.violet, strokeWidth: 2.2}),
@@ -399,20 +399,21 @@ if (TR) display(cadreGraphique({
     Plot.crosshairX(TR.rows, {x: (d) => new Date(d.date), y: "taux", color: ui.subtle}),
     Plot.tip(TR.rows, Plot.pointerX({
       x: (d) => new Date(d.date), y: "taux", ...TIP,
-      title: (d) => `${fmtMonthFR(new Date(d.date))}\n${nf1.format(d.taux)} % des logements autorisés ouverts en chantier`,
+      title: (d) => `${fmtMonthFR(new Date(d.date))}\nchantiers = ${nf1.format(d.taux)} % des permis (cumuls 12 mois)`,
     })),
   ],
 }), TR.rows, "neuf-taux-transformation")}));
 ```
 
 ```js
-if (TR) display(html`<div class="hm-caption">Aujourd'hui
-  <b>${nf1.format(TR.actuel)} %</b> des logements autorisés sont effectivement ouverts en
-  chantier, contre ${nf1.format(TR.moyenne)} % en moyenne de long terme. Le creux de
+if (TR) display(html`<div class="hm-caption">Sur les douze derniers mois, les chantiers
+  valent <b>${nf1.format(TR.actuel)} %</b> des permis de la même période, contre
+  ${nf1.format(TR.moyenne)} % en moyenne sur ${TR.ref_label}. Le creux de
   ${nf1.format(TR.min.valeur)} % date de ${fmtMonthFR(new Date(TR.min.date))}, le pic de
-  ${nf1.format(TR.max.valeur)} % de ${fmtMonthFR(new Date(TR.max.date))}. Un taux qui
-  s'enfonce signale des projets autorisés puis différés — un carnet de commandes qui ne se
-  matérialise pas.</div>`);
+  ${nf1.format(TR.max.valeur)} % de ${fmtMonthFR(new Date(TR.max.date))}. C'est un rapport
+  de deux flux, pas la part des permis menés à terme : il monte quand les chantiers
+  rattrapent des permis plus anciens, et baisse quand des projets autorisés sont
+  différés.</div>`);
 ```
 
 ### Pourquoi cette page ne publie pas de prévision du neuf

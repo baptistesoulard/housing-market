@@ -511,10 +511,14 @@ const envie = envieInput ? view(envieInput) : null;
 // choisi. Le résultat est l'EFFET du scénario ; il s'ajoute à la prévision centrale de fin
 // de projection. Il s'ajoutait au niveau d'aujourd'hui : le scénario « conditions actuelles
 // prolongées » affichait alors 951 000 ventes sous une courbe qui en annonçait 893 000.
+// Les curseurs partent de valeurs ARRONDIES à leur pas (3,19 % s'affiche 3,20 %) : l'écart
+// se mesure donc depuis ce point de départ arrondi, sans quoi « Sans changement » affichait
+// −1 000 ventes (0,01 pt × 91 523), revue du 2026-12-06.
 const sc = base && P && P.available ? (() => {
-  const oat = base.oat + (taux - base.rate_now) / R.coefficients.oat;
+  const oat = base.oat + (taux - r05(base.rate_now)) / R.coefficients.oat;
+  const chomEff = base.unemployment + (chom - r1(base.unemployment));
   const r = computeScenario(R.coefficients, T.coefficients, base,
-                            {oat, chom, intentZ: base.intentions_z + envie});
+                            {oat, chom: chomEff, intentZ: base.intentions_z + envie});
   return {...r, centrale: P.end_value, scenario: P.end_value + r.transactions_change};
 })() : null;
 ```

@@ -76,9 +76,9 @@ function card(c) {
 # 🧭 Synthèse — vue d'ensemble du marché
 
 Où en est le marché immobilier français, du présent vers l'avenir : ce qui se construit et
-se vend aujourd'hui, ce qui est déjà autorisé pour les douze à dix-huit prochains mois, les
-conditions de crédit qui pilotent la suite, et où le modèle du site voit le marché à six
-mois.
+se vend aujourd'hui, ce qui est déjà autorisé — sans lui prêter d'avance sur les chantiers,
+que le site a mesurée et n'a pas trouvée —, les conditions de crédit qui pilotent la suite,
+et où le modèle du site voit le marché à six mois.
 
 Chaque chiffre porte son rythme récent **et** son niveau, parce qu'une pente ne dit rien de
 l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.

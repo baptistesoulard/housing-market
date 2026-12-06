@@ -96,7 +96,13 @@ def decomposition_surface(par_type, compte, surface, ref=("2010", "2019"), fenet
 
 
 def taux_transformation(flux):
-    """Part des logements autorisés effectivement ouverts en chantier, en cumuls 12 mois.
+    """Rapport chantiers / permis, en cumuls 12 mois.
+
+    Un rapport de deux FLUX de la même période, pas la part des permis menés à terme (rien
+    ne suit les cohortes) : il monte quand les chantiers rattrapent des permis plus anciens
+    et baisse quand ils tardent — de 68,8 % à 85,5 % en un an entre octobre 2025 et
+    octobre 2026, ce qu'aucune part réelle de projets abandonnés ne fait. Libellé en
+    conséquence partout (revue du 2026-12-06).
 
     UNE seule implémentation, appelée par la Synthèse et par la page « Marché du neuf » :
     c'est le chiffre qui fait le pont entre les deux cartes « permis » et « chantiers »,

@@ -266,8 +266,9 @@ rédaction, ni comité, ni commanditaire derrière ces pages.
 Passionné de **supply chain et de tech**, il applique ici des méthodes venues de la
 planification industrielle : prévoir une demande, mesurer l'écart de la prévision
 précédente, recommencer. Le marché du logement s'y prête mieux qu'il n'y paraît — c'est
-une chaîne longue, où les permis déposés cette année sont les chantiers de la suivante et
-les livraisons d'après, et où chaque maillon se mesure.
+une chaîne longue, du crédit aux ventes et du permis au chantier, où chaque maillon se
+mesure, y compris quand la mesure dément l'intuition : sur ce site, les permis n'annoncent
+pas les chantiers des mois suivants.
 
 Le parti pris tient en une phrase : **tout est vérifiable, et c'est la seule garantie
 offerte.** Les données viennent d'institutions publiques et sont citées une par une avec

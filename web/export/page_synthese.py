@@ -363,8 +363,11 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
         corps = (f"les permis reculent ({p3} sur 3 mois) tandis que les chantiers "
                  f"marquent le pas{apres} ({m3} sur 3 mois, {m12} sur 12 mois)")
     elif pn["kind"] == "amont_reprise":
+        # Pas « l'effet se verra dans 12 à 18 mois » : le site a mesuré que les permis
+        # n'annoncent pas les chantiers (page Neuf, REFUTATIONS). On rapporte l'ordre des
+        # mouvements, sans lui prêter d'avance.
         corps = (f"les permis repartent ({p3} sur 3 mois) avant les chantiers "
-                 f"({m3} sur 3 mois, {m12} sur 12 mois) — l'effet se verra dans 12 à 18 mois")
+                 f"({m3} sur 3 mois, {m12} sur 12 mois)")
     elif pn["kind"] == "reprise":
         corps = (f"les deux étages accélèrent — permis {p3} et chantiers {m3} sur 3 mois "
                  f"({m12} sur 12 mois)")
@@ -372,8 +375,8 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
         corps = (f"les deux étages reculent — permis {p3} et chantiers {m3} sur 3 mois "
                  f"({m12} sur 12 mois)")
     else:
-        corps = f"permis {p3} et chantiers {m3} sur 3 mois ; tendance 12 mois {m12}"
-    l2 = f"{pastille(pn['amont'])} **Le carnet** — {corps}"
+        corps = f"permis {p3} et chantiers {m3} sur 3 mois (chantiers {m12} sur 12 mois)"
+    l2 = f"{pastille(pn['amont'])} **Les autorisations** — {corps}"
     if tr:
         # La puce porte les DEUX TAUX et rien d'autre. Le volume contrefactuel qui s'y
         # trouvait (« 25 794 manquent à l'appel ») avait trois défauts à ce niveau de
@@ -382,9 +385,14 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
         # chiffres significatifs sur une grandeur connue à un près ; et sa valeur dépend
         # de la fenêtre de référence (25,8 k / 27,7 k / 30,0 k selon le choix), ce qui
         # ne se voit pas. La paire de taux se suffit — c'est la RUPTURE qui parle.
-        l2 += (". Et seulement " + f"{tr['now']:.0f} %"
-               + " des permis deviennent des chantiers, contre "
-               + f"{tr['moy']:.0f} % dans les années 2010")
+        # Formulation NEUTRE, juste quel que soit le sens : « Et seulement 85 % … contre
+        # 85 % » s'est publié le 2026-12-06, l'adverbe datant de l'époque où le rapport
+        # était à 69 %. Une décimale, sans quoi deux valeurs voisines s'écrivent pareil.
+        l2 += (". Les chantiers des 12 derniers mois valent "
+               + f"{tr['now']:.1f} %".replace(".", ",")
+               + " des permis de la même période, contre "
+               + f"{tr['moy']:.1f} %".replace(".", ",")
+               + f" en moyenne sur {tr['ref_label']}")
     ip = f["individuel_pur"]
     if ip["seq"] is not None:
         l2 += (f". La maison individuelle pure reste le segment porteur "
@@ -414,9 +422,13 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
     # Aucune famille de produits nommée (2026-10-04) : « (fermetures & menuiseries) »,
     # « (sécurité & domotique) » étaient des restes des familles de l'ancien jeu de ventes
     # synthétique, et le site parle à toute la filière, pas à un catalogue.
-    impl_neuf = {"up": "signal favorable à 12-18 mois côté neuf : les permis repartent",
-                 "flat": "signal neuf neutre à 12-18 mois : les permis ne bougent pas",
-                 "down": "vent contraire à 12-18 mois côté neuf : les permis reculent"}[pn["amont"]]
+    # Aucun horizon prêté aux permis (revue du 2026-12-06) : « signal à 12-18 mois »
+    # contredisait la mesure publiée sur la page Neuf — le R² permis → chantiers est
+    # maximal à décalage nul. On dit ce que font les permis, et ce qu'ils ne disent pas.
+    impl_neuf = {"up": "côté neuf, les permis repartent",
+                 "flat": "côté neuf, les permis ne bougent pas",
+                 "down": "côté neuf, les permis reculent"}[pn["amont"]]
+    impl_neuf += " (des autorisations, pas une prévision des chantiers)"
     # Le second membre porte la PROJECTION quand elle existe : c'est le seul chiffre
     # prospectif du site, il n'avait aucune raison de rester cantonné aux cartes. Repli
     # sur l'état des transactions quand le modèle n'est pas calibrable.
@@ -506,9 +518,9 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         tr_status = ("down" if tr["now"] < tr["moy"] - 2
                      else ("up" if tr["now"] > tr["moy"] + 2 else "flat"))
         cards_carnet.append({
-            "emoji": pastille(tr_status), "title": "Taux de transformation permis → chantiers",
+            "emoji": pastille(tr_status), "title": "Chantiers rapportés aux permis, sur 12 mois",
             "value": f"{tr['now']:.1f} %".replace(".", ","),
-            "sub": ("part des logements autorisés effectivement ouverts en chantier · "
+            "sub": ("rapport de deux flux de 12 mois, pas un suivi des permis · "
                     + f"contre {tr['moy']:.1f} %".replace(".", ",")
                     + f" en moyenne sur {tr['ref_label']}"),
             "level": phrase_contrefactuel(tr, k["mises"]["current_12m"])})
@@ -580,7 +592,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         {"title": "Aujourd'hui — ce qui se construit et se vend", "cards": cards_act,
          "links": [renvoi("🏗️", "Logement neuf", "/neuf"),
                    renvoi("🏠", "Logement ancien", "/ancien")]},
-        {"title": "Le carnet — ce qui est déjà autorisé, pour les 12 à 18 prochains mois",
+        {"title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
          "cards": cards_carnet,
          "links": [renvoi("🏗️", "Logement neuf", "/neuf")]},
         {"title": "Ce qui pilote la suite — conditions de financement", "cards": cards_fin,
