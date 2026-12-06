@@ -1001,3 +1001,47 @@ de prévision ne faisaient pas un dixième de la largeur et la baisse ne se voya
 - Grille réponse/courbe par requête de CONTENEUR, pas de fenêtre : avec la barre latérale,
   le bandeau d'une fenêtre de 1 100 px est plus étroit qu'un téléphone en largeur.
 - Une sixième carte-tâche (« Suivre les aides publiques ») : cinq laissaient une case vide.
+
+## 2026-12-06 — Revue critique du site, et ses dix chantiers appliqués
+
+Revue complète du site en ligne, des JSON publiés et du modèle relancé (rapport : Claude Doc
+« Baromètre du Logement — analyse critique du site »), puis feu vert de Baptiste : « applique
+toutes tes recos et pousse sur main ». Ce qui relève du site public :
+
+- **Contradictions corrigées.** La Synthèse annonçait un « signal neuf à 12-18 mois » et la
+  bio d'À propos des permis « qui deviennent les chantiers de l'an prochain », alors que le
+  site a mesuré que les permis ne précèdent pas les chantiers. « Le carnet » devient « Les
+  autorisations » ; le taux de transformation, rapport de deux flux de 12 mois et non suivi
+  de cohorte, s'appelle « chantiers rapportés aux permis » avec une seule référence (2010-19 ;
+  la page neuf affichait 84,4 % sur toute la série, la Synthèse 85,0 % sur 2010-19).
+- **Le chiffre de tête dit ce qui le porte.** Sur −79 000 ventes, 31 000 viennent des
+  indicateurs et 47 000 d'un écart qu'on suppose se résorber : l'accueil dit maintenant
+  « les indicateurs en expliquent −3 % ; le reste suppose que le marché s'en rapproche »
+  (`accueil.part_expliquee`), et signale un épisode en cours perdant à côté de la moyenne
+  (`episode_perdant`). La bande se dit « taillée pour contenir le réel 8 fois sur 10 » : sa
+  couverture rétro vaut 0,79-0,80 à chaque horizon, par construction.
+- **Repères manuels.** « Aucun chiffre n'est saisi à la main » était faux (FNAIM, BPCE,
+  veille, comparaison des modèles) : reformulé. La veille relue il y a plus de 45 jours ne
+  nourrit plus la carte d'échéance de la Synthèse ; elle datait du 4 octobre, la carte est
+  tombée le jour même. **À faire par Baptiste : relire la veille (loi Relance logement, PLF
+  2027) et remonter `actualites.MAJ`.**
+- **Journal des changements.** L'entrée du 6 décembre ne disait que le glissement du mois
+  visé (mai → juin 2027) ; celles du 16 et du 30 novembre bougeaient d'un point par
+  arrondi. Seuil d'un point ou changement de sens, moteur cité depuis la décomposition.
+- **Confronter vos ventes, refondu.** L'outil retenait le meilleur R² en niveau sur 19
+  décalages (8 mois communs suffisaient), et sa série d'exemple fabriquée retrouvait
+  5 mois et 97 %. Il compare désormais des glissements annuels de cumuls 12 mois, choisit
+  le décalage sur deux tiers de l'historique et le juge sur le dernier, publie le profil et
+  le R² du hasard (décalages circulaires d'au moins 30 mois). Exemple réel : production de
+  crédits hors renégociations (Banque de France, depuis 2019-09) contre les ventes
+  anciennes : 1 mois, 92 % de ressemblance sur 2021-24… 96 % pour le hasard, et un R² hors
+  échantillon de −1,05 sur 2025-26 (le crédit a rebondi de 35 %, les ventes de 12 %). C'est
+  exactement la leçon que l'exemple doit donner. Pont vers la prévision nationale ajouté,
+  affiché seulement si le lien tient.
+- **Accessibilité « à mensualité inchangée ».** La mensualité de référence est en euros
+  courants depuis 2015 : sans indexation sur les revenus, la perte est surestimée. Dit sur
+  la Synthèse, l'ancien et les 101 fiches ; l'indexation attend une série de revenu INSEE
+  (`docs/idees.md`).
+
+Rendu vérifié par `apercu-rendu.yml` (bureau et téléphone, 0 cellule en échec) sur /,
+/previsions, /previsions-passees, /donnees, /methode-prevision, /synthese.

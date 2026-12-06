@@ -1094,3 +1094,56 @@ derniers mois (le marché est calme), pas en moyenne : 0,95 % de variation mensu
 les trajectoires rétro-simulées, contre 1,22 % pour la série réelle depuis 2009. La marche
 du premier mois, elle, est réelle (3,1 % en moyenne) : elle vient de l'écart mesuré au
 dernier mois où le chômage est publié, et la page Méthode l'explique.
+
+## 2026-12-06 — Revue critique : trois mesures, une règle, une archive en direct
+
+Scripts : `bench/mesure_corrections.py` (7 min) et `bench/mesure_flux.py` (4 s), sur les
+212 millésimes rétro-simulés depuis 2009. Erreur moyenne par plage 1-3 / 4-6 / 7-12 / 13-18
+et part d'erreur évitée contre le modèle publié le matin même (recalage au dernier mois
+ajusté : 3,95 / 5,33 / 6,21 / 7,08 ; sens 57 / 67 / 75 / 81 %).
+
+**Une règle pour les corrections sans paramètre.** La porte des prédicteurs (≥ 5 % sur 3
+plages sur 4) a été conçue contre le surapprentissage d'une variable de plus. Une correction
+qui n'ajoute ni variable ni coefficient entre désormais si elle ne dégrade AUCUNE plage, ni
+en erreur ni en sens annoncé, et évite au moins 5 % d'erreur sur l'une d'elles.
+
+| Variante | 1-3 | 4-6 | 7-12 | 13-18 | Sens | Décision |
+|---|---|---|---|---|---|---|
+| Recalage au dernier mois de ventes | +15,7 % | +7,8 % | +1,4 % | 0 | 64 / 71 / 76 / 81 % | adoptée |
+| Intentions lissées sur 3 mois (mesure du 2026-10-20) | +18,0 % | +7,8 % | +2,0 % | +0,3 % | 58 / 66 / 73 / 79 % | refusée (sens) |
+| Étage 1 dans l'étage 2 (taux prolongé par l'OAT publiée) | 0 | 0 | −3,2 % | −1,0 % | 57 / 67 / 74 / 79 % | refusée |
+| Idem, 33 millésimes après un mouvement d'OAT > 0,75 pt en 6 mois | 0 | 0 | −8,2 % | +3,6 % | 66 / 70 / 72 / 83 % | refusée |
+
+La revue (même jour) recommandait d'adopter le lissage : elle n'avait regardé que l'erreur ;
+le sens annoncé se dégrade à 7-12 et 13-18 mois. Et l'étage 1 paraissait imparable (le
+modèle fournit lui-même le taux, « sans hypothèse ») : il fait reculer le marché trop tôt,
+même après les chocs. Le scénario « Remontée des taux (+0,7 pt) » devient « Ce que l'OAT
+publiée implique déjà ».
+
+**Le recalage adopté.** Rétro-simulation rejouée et bande recalibrée (deux passes). La
+marche du premier mois disparaît (projection d'octobre 2026 : 944 000 au lieu de 933 000,
+pour 956 000 publiées en septembre) ; l'épisode 2025-26 passe de −5,5 % à +3,0 % d'erreur
+évitée, la bascule contre la naïve de 5 à 4 mois. Le verdict de juin 2027 ne bouge
+presque pas (877 000 → 879 000) : le recalage s'éteint en 9 mois.
+
+**Le régime reste lu sur le crédit.** La revue proposait l'OAT (« dans un système à délai,
+lire le moteur en amont »). Mesuré : corrélation de rang entre erreur évitée et mouvement
+sur 12 mois +0,52 pour le crédit, +0,19 pour l'OAT ; bon sens à 6 mois par tercile 54 / 61 /
+97 % (crédit) contre 71 / 69 / 73 % (OAT). L'OAT (1,45 pt sur 12 mois, 93e centile) est
+publiée à côté.
+
+**Un modèle en flux mensuels.** Évolution sur un an de chaque mois de ventes, mêmes
+indicateurs et décalages, puis cumul : +44,6 / +18,0 / −7,0 / −31,9 %. Il bat la naïve à
+1-3 mois (1,84 % contre 2,21 %), ce que le modèle publié ne fait pas, mais l'erreur
+s'accumule au-delà. Refusé ; piste d'un usage aux premiers mois dans `docs/idees.md`.
+
+**Archive en direct de Holt-Winters**, ouverte le jour même (`data/archive_holt_winters.csv`,
+spécification du banc vérifiée identique au millésime 2024-06). Chaque lundi sans
+enregistrement était une preuve perdue, et l'argument qui refuse la combinaison (« une
+rétro-simulation montre que la méthode aurait tenu, pas qu'elle tiendra ») vaut aussi pour
+le modèle publié, rétro à 99 %. La combinaison avec Timestral demanderait torch chaque
+lundi : pas ouverte.
+
+**L'archive en direct se juge sur la première passe.** Le graphique et le score gardaient
+la dernière passe de chaque millésime (la mieux informée : 935 815 contre 925 797 pour
+juillet 2026) et comptaient plusieurs fois le même mois jugé (17 points au lieu de 6).

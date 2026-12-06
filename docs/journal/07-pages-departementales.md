@@ -418,3 +418,23 @@ part de l'individuel), mêmes fonctions que la page (`mesures.logements_indicate
 juillet, sur le millésime précédent — les deux se rapprocheront quand le job aura collecté
 le national du même mois), 36,5 % de maisons. Le plus gros fichier départemental passe de
 6,0 à 6,8 Ko (budget 10).
+
+## Le complément DGFiP, 2026-12-06
+
+Les fiches affichaient le 4e trimestre 2025 alors que la DGFiP avait publié « Valeurs
+foncières 2026 – Premier semestre » le 2026-10-12 (data.gouv, 30 Mo zippé) : geo-dvf
+(millésime du 2026-05-18) s'arrêtait à 2025, et rien ne le signalait. `build_dvf` lit
+désormais l'API data.gouv du jeu brut et ajoute les années postérieures à la dernière de
+geo-dvf, nettoyées par `from_raw_dgfip` sur le fichier entier (bornes par département et
+par année, comme geo-dvf). Clé de mutation reconstruite : +0,15 % d'écart de médiane au
+plus (mesure de `dvf_backfill`). Garde-fou : un trimestre du complément sous 60 % des
+ventes du même trimestre un an plus tôt est écarté — `dvf_backfill` avait vu des millésimes
+ne porter que quelques dizaines de ventes de leur dernier semestre. La publication DGFiP
+entre dans l'empreinte (`dvf-recent.lastmod.txt`), et `verifier_fraicheur.py` surveille
+`dvf.csv` (seuil 13 mois : 11 juste avant une publication, plus deux de marge). Le jour
+même il signalait 14 mois — l'alerte qu'il fallait.
+
+Testé sur fichiers fabriqués seulement : data.gouv est injoignable depuis les sessions
+cloud. Le premier vrai passage est le job du lundi 2026-12-07 ; s'il échoue, l'issue
+« Alerte » le dira (seuil DVF). Après lui, avancer la date du test
+`test_le_depot_courant_est_frais_aujourd_hui_de_cette_session`.

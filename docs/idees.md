@@ -40,10 +40,26 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Pistes d'analyse (à faire passer par la porte d'entrée avant toute publication)
 
-- **Le biais croissant du modèle de prévision reste inexpliqué** — 2026-08-24.
-  Ce n'est pas le report à plat des taux (mesuré : les forwards font moins bien). Piste :
-  le modèle est une régression de niveau sur des séries à supports disjoints selon le
-  régime (« les cycles ne sont pas comparables »). Journal 06.
+- **Le biais du modèle dans l'épisode en cours** — 2026-08-24, revu le 2026-12-06.
+  L'entrée « biais croissant » est périmée : depuis le recalage, le biais rétro moyen reste
+  faible à tous les horizons. Le sujet est devenu le biais NÉGATIF des millésimes 2025-26
+  (le réel dépasse la prévision) : une régression de niveau dont les résidus persistent des
+  années de suite (négatifs 2015-20, positifs 2021-23, positifs depuis 2025). À suivre sur
+  l'archive en direct, qui juge maintenant la première passe. Journal 06.
+- **Le modèle en flux mensuels aux premiers mois** — 2026-12-06. Mesuré et refusé comme
+  remplaçant (2 plages sur 4) mais il bat la naïve à 1-3 mois, où le site renvoie
+  aujourd'hui au dernier chiffre connu. Un raccord court terme (flux) / long terme (niveau)
+  serait un nouveau modèle : il passerait la porte des prédicteurs, mesuré sur les mêmes
+  millésimes (`bench/mesure_flux.py`). Journal 06.
+- **La bande « 8 fois sur 10 » calibrée sans regarder l'avenir** — 2026-12-06. Elle est
+  taillée sur les erreurs de tous les millésimes, donc sa couverture rétro vaut 80 % par
+  construction (la page le dit désormais). La calibrer, millésime par millésime, sur les
+  seules erreurs antérieures donnerait une couverture qui veut dire quelque chose.
+- **Timestral a pu voir les ventes IGEDD à l'entraînement** — 2026-12-06. Modèle de
+  fondation pré-entraîné sur des séries publiques récentes : sa rétro-simulation 2009-2024
+  n'est pas un vrai test hors échantillon. À dire sur la page de comparaison (et, plus
+  légèrement, pour le modèle publié : prédicteurs choisis en connaissant tout l'historique,
+  données révisées).
 - **Locaux non résidentiels : autorisations → chantiers par destination**.
   Corrélations suggestives (entrepôts, agricole) jamais passées par la porte d'entrée.
   Les séries CVS-CJO régionales du SDES ne sont pas utilisées (le site ne lit le local
@@ -53,6 +69,22 @@ de proposer un chantier, et la met à jour en fin de séance.
   `python mesure_territoires.py`, relancé avec une fenêtre de plus, passe les seuils
   inchangés du plan (`docs/plan-territoires.md` §3.4). Journal 07.
 
+## Données à collecter
+
+- **Accessibilité indexée sur les revenus** — 2026-12-06. La mensualité de référence est
+  en euros courants depuis 2015 ; les pages disent « à mensualité inchangée ». L'indexer
+  sur un revenu publié par l'INSEE (salaire moyen par tête, ou revenu disponible brut par
+  ménage) demande d'ajouter la série à `build_macro_core` et de la valider contre la
+  source : impossible depuis une session cloud (INSEE injoignable).
+- **Une série d'exemple « métier » pour Confronter vos ventes** — 2026-12-06. L'exemple
+  est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
+  production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait
+  au cœur de cible et offrirait un historique plus long.
+- **Le premier passage du complément DGFiP de DVF** — 2026-12-06. Testé sur fichiers
+  fabriqués seulement ; vérifier le job du lundi 2026-12-07 (trimestres 2026 dans
+  `data/dvf.csv`, issue « Alerte » sinon), puis avancer la date du test de fraîcheur du
+  dépôt. Journal 07.
+
 ## Vérifications jamais faites
 
 - **Rendu des pages départementales de la Moselle (57) et de Mayotte (976)** — 2026-09-20.
@@ -60,6 +92,11 @@ de proposer un chantier, et la met à jour en fin de séance.
   En cloud : branche `site/**` et captures d'`apercu-rendu.yml`.
 
 ## Diffusion
+
+- **Un téléchargement « toutes les séries » et des adresses JSON documentées** —
+  2026-12-06. Un analyste veut brancher, pas recopier graphique par graphique.
+- **Une fiche mensuelle d'une page pour un comité de direction** — 2026-12-06. Chiffres
+  clés, prévision et fourchette, ce qui a changé ; imprimable.
 
 - **Publication LinkedIn** — préparée le 2026-09-03.
   Angle du premier post : les VOLUMES contre les prix dont tout le monde parle, et surtout

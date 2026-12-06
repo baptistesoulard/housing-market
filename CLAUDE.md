@@ -39,7 +39,8 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
 - **Site** (`web/observable/`, Node) : lit les JSON, se construit en HTML statique. Le
   seul code serveur est le formulaire de contact (`functions/api/contact.js`).
 - **Job hebdomadaire** (`.github/workflows/refresh-data.yml`, lundi) : `fetch_new_sources.py`
-  → `forecast_archive.py --record` → `web_export.py` → commit de `data_manual_input`, `data`,
+  → `forecast_archive.py --record` (le modèle ET Holt-Winters, voir l'archive) → `web_export.py`
+  → commit de `data_manual_input`, `data`,
   `web/observable/src/data`, `a-propos.md`, `index.md`. Le commit déclenche Cloudflare.
   Puis `verifier_fraicheur.py` (échoue si une source a un retard anormal) ; tout échec ouvre une
   issue « Alerte » (un commentaire par nouvel échec), refermée au run suivant réussi. Reprise
@@ -74,10 +75,10 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `commun.py` | mise en forme FR (`pct`, `pt`, `milliers`, `abrege`, `mois_annee`), palette, chemins |
 | `mesures.py` | faits calculés une fois (stock neuf, taux de transformation, décomposition volume/mix/taille des m²) |
 | `verdict.py` | verdict du modèle et sa fiabilité, partagés par Synthèse, Prévision et accueil |
-| `reperes.py` | **tout ce que rien ne régénère** : repères saisis à la main et mesures datées |
+| `reperes.py` | **tout ce que rien ne régénère** : repères saisis à la main et mesures datées (relevés depuis moins de six mois, testé) |
 | `ecriture.py` | point d'écriture unique : arrondi à 9 chiffres significatifs, garde de contenu |
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
-| `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs` |
+| `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 
 Règles :
@@ -97,6 +98,10 @@ Règles :
 - **Le signe arithmétique et le signe ressenti pointent dans le même sens** : un manque
   se dit « manquent à l'appel », pas « de plus » (test + contre-épreuve). Et ne pas
   retourner une formulation juste pour frapper plus fort : c'est un choix d'auteur.
+- **Un repère saisi à la main vieillit sous garde** : la veille des aides relue depuis plus
+  de `commun.VEILLE_MAX_JOURS` ne nourrit plus la carte d'échéance de la Synthèse (la page
+  Aides, qui affiche sa date, la garde) ; les repères de `reperes.py` relevés depuis plus de
+  six mois font échouer un test. L'accueil dit que ces repères sont relevés à la main.
 - **Les champs `title`/`caption` des JSON ne sont plus lus par le site** (les chapeaux sont
   statiques). Les retirer se fait dans une régénération délibérée, pas au détour d'autre
   chose.
@@ -128,6 +133,12 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   NOMME le mois (« avant février 2027 ») plutôt qu'un horizon (« en deçà de 6 mois »).
 
 ## Données et calcul
+
+- **DVF : geo-dvf d'abord, le brut DGFiP en complément** (`build_dvf`, 2026-12-06,
+  journal 07). Les années que la DGFiP a publiées et que geo-dvf n'a pas encore reprises
+  sont lues dans le jeu brut (`from_raw_dgfip`) ; un trimestre de ce complément sous 60 %
+  des ventes du même trimestre un an plus tôt est écarté (millésime incomplet). La
+  publication DGFiP entre dans l'empreinte. `verifier_fraicheur.py` surveille `dvf.csv`.
 
 - **Le Parquet est le chemin de lecture, le CSV la copie versionnée et le repli.**
   `warehouse.resolve()` ne retient un Parquet que s'il est au moins aussi récent que son
@@ -180,15 +191,19 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
 - **Pas de m² dans l'ancien** : la surface moyenne d'une vente ne bouge pas (des m²
   vendus recopieraient les ventes) et m² vendus ≠ m² rénovés (journal 05).
 - **Ce qui reste en pandas y reste exprès** : `forecast.build_target` (référence),
-  `tx12.resample("QS")` (transformation du modèle), les `groupby("Date").sum()` défensifs
-  de `fit_tx_to_monthly`.
+  `tx12.resample("QS")` (transformation du modèle).
 - **`api/engine.py` n'importe jamais Flask** (c'est ce qui permet à l'export de l'appeler
   en Python). Aucune logique métier dans `routes.py`. Dates `YYYY-MM-DD`, jamais de `NaN`
   dans une réponse.
-- **Calculs en double Python/JS, à garder alignés** : `forecast.best_tx_to_monthly` ↔
-  `bestLagFit`, `forecast.scenario` ↔ `computeScenario` (`src/components/api.js`),
+- **Calculs en double Python/JS, à garder alignés** : `forecast.confronter` ↔
+  `confronter`, `forecast.scenario` ↔ `computeScenario` (`src/components/api.js`),
   vérifiés par `tests/test_web_js_parity.py`. Le CSV de ventes d'un visiteur ne quitte
   jamais son navigateur.
+- **« Confronter vos ventes » applique la doctrine du modèle** (refonte du 2026-12-06,
+  journal 05) : évolutions sur un an de cumuls 12 mois, jamais des niveaux ; décalage choisi
+  sur les deux premiers tiers, jugé sur le dernier, et c'est CE chiffre qui désigne
+  l'indicateur ; R² du hasard publié à côté. Le pont vers la prévision ne s'affiche que si
+  le lien tient, et seulement pour l'ancien (seul indicateur prévu).
 
 ## Le modèle de prévision et l'archive
 
@@ -203,8 +218,12 @@ Détail et mesures : journal 06.
   horizons courts ; la page le montre, c'est le propos.
 - **Fenêtre de rétro-simulation : depuis 2009** (`BACKFILL_START`), pas 2022 — la fenêtre
   courte ne couvre que l'épisode que le modèle réussit le mieux.
-- **Recalage sur le dernier point observé** (`anchor_of`, `FADE_MONTHS = 9`) : 9 est le
-  milieu d'un plateau mesuré, ne pas « l'optimiser ».
+- **Recalage sur le dernier mois de VENTES** (`anchor_of(..., macro=, lags=)`,
+  `FADE_MONTHS = 9`) : l'écart est mesuré au dernier chiffre de ventes, indicateurs pas
+  encore publiés reportés à plat comme dans la projection (adopté le 2026-12-06 ; avant, au
+  dernier mois ajusté, d'où une marche au premier mois). 9 est le milieu d'un plateau
+  mesuré, ne pas « l'optimiser ». Le moteur et la rétro-simulation passent `macro` et
+  `lags` ; sans eux, `anchor_of` rend l'ancienne mesure (tests, comparaisons).
 - **La bande est calibrée sur l'archive** (quantiles 10/90 de l'erreur SIGNÉE par
   horizon, `data/forecast_band.csv`). `--calibrate` fait deux passes dans cet ordre ; un
   horizon vu moins de 20 fois retombe sur la bande constante.
@@ -218,6 +237,15 @@ Détail et mesures : journal 06.
   Les idées refusées sont publiées dans `reperes.REFUTATIONS` : ne pas les re-tester sans
   raison nouvelle. `forecast.py` garde ses trois colonnes en dur tant qu'aucun quatrième
   prédicteur ne passe.
+- **Porte d'une correction SANS paramètre** (ni variable, ni coefficient de plus : où se
+  mesure le recalage, comment se lit une entrée existante) : elle n'a pas à franchir la
+  porte des prédicteurs, conçue contre le surapprentissage. Elle entre si elle ne dégrade
+  AUCUNE des 4 plages, ni en erreur ni en sens annoncé, et évite ≥ 5 % d'erreur sur au
+  moins une. Règle posée le 2026-12-06 (journal 06) : le recalage au dernier mois de ventes
+  l'a passée, le lissage des intentions y a échoué (sens), l'étage 1 dans l'étage 2 aussi.
+- **Le régime se lit sur le CRÉDIT, pas sur l'OAT** (mesuré le 2026-12-06, journal 06 :
+  l'OAT distingue bien moins les périodes où le modèle réussit) ; le mouvement de l'OAT est
+  publié À CÔTÉ, comme ce que le crédit va faire.
 - **Le verdict vise un mois à six mois du LECTEUR** (`verdict.MOIS_DEVANT`), borné par
   `HORIZON_MIN` (en deçà, la naïve fait mieux) et par `informative_months` (au-delà, la
   trajectoire se répète). Allonger l'horizon flatte la fiabilité : ce n'est jamais un motif.
@@ -225,6 +253,13 @@ Détail et mesures : journal 06.
   publiés sont une borne basse, pas la mesure de l'incertitude.
 - **Les permis ne précèdent pas les mises en chantier** dans cette série (mesuré puis
   réfuté) : le site publie un taux de transformation, pas une prévision du neuf.
+- **Holt-Winters a son archive EN DIRECT** depuis le 2026-12-06
+  (`data/archive_holt_winters.csv`, `forecast_archive.holt_winters_rows`, même
+  spécification que le banc d'essai) : une prévision par millésime de données, la
+  première, jamais réécrite, jugée contre la première passe du modèle (phrase générée de
+  « Le modèle face au réel »). La combinaison avec Timestral n'y est pas (torch).
+- **L'archive en direct se juge sur la PREMIÈRE passe de chaque millésime**
+  (`page_archive._premiere_passe`), jamais la dernière, mieux informée.
 - **La comparaison des modèles est un INSTANTANÉ DATÉ** (`data/comparaison_modeles.csv`,
   colonne `mesure_le`) : Holt-Winters et Timestral, produits par `bench/tsfm_benchmark.py`
   (torch + poids Hugging Face, lancé par `tsfm-benchmark.yml` sur les branches `bench/**`),
@@ -306,7 +341,8 @@ Détail et mesures : journal 06.
   `tests/test_decomposition.py`), « jusqu'où s'y fier » en mois nommés et scénarios en
   unités parlantes d'un côté ; schéma, étages 1 et 2, recalage, bandes d'indicateurs,
   régime, comparaison des modèles et idées écartées de l'autre. Sur /previsions : chiffres
-  arrondis, UNE seule mesure de fiabilité, aucun terme de statisticien. Une explication
+  arrondis, UNE seule mesure de fiabilité (plus, quand le modèle y perd, l'avertissement
+  généré sur l'épisode en cours), aucun terme de statisticien. Une explication
   nouvelle va sur la page Méthode. L'indicateur de tête vise le mois du VERDICT, et les
   scénarios s'ajoutent à la prévision centrale, jamais au niveau d'aujourd'hui.
 - **Rien ne teste le RENDU.** Vérifier sur le site construit (`dist/`). Le panneau
