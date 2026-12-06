@@ -163,6 +163,24 @@ def test_une_region_qui_ne_boucle_plus_arrete_la_collecte():
         fns.reduire_locaux_departements(dep, reg)
 
 
+def test_une_region_absente_vaut_zero_seulement_face_a_des_zeros():
+    """Millésime de novembre 2026 : il remonte à 2002, et le fichier régional n'a pas de
+    ligne Mayotte avant 2011 quand le départemental y porte des zéros. Ce n'est pas un
+    écart (sinon la collecte s'arrête chaque semaine et le fichier se fige) ; la même
+    absence face à des m² non nuls en reste un."""
+    import fetch_new_sources as fns
+    dep = _brut_dep([(2010, 12, "976", {}), (2010, 12, "44", {_E: (1000, 500)})])
+    reg = _brut_reg(dep)
+    reg = reg[reg["REGION"] != "Mayotte"]
+    out = fns.reduire_locaux_departements(dep, reg)
+    assert set(out["Department"]) == {"44", "976"}
+
+    dep = _brut_dep([(2010, 12, "976", {_E: (10, 0)}), (2010, 12, "44", {_E: (1000, 500)})])
+    reg = _brut_reg(dep)
+    with pytest.raises(ValueError, match="région publiée"):
+        fns.reduire_locaux_departements(dep, reg[reg["REGION"] != "Mayotte"])
+
+
 def test_un_departement_inconnu_arrete_la_collecte():
     import fetch_new_sources as fns
     dep = _brut_dep([(2026, 7, "99", {})])

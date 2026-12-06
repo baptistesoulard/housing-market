@@ -122,7 +122,7 @@ def test_sur_les_vrais_fichiers_les_departements_redonnent_le_national():
     d = dep.assign(Date=pd.to_datetime(dep["Date"])).groupby("Date").sum(numeric_only=True)
     n = nat.set_index("Date").sort_index()
     commun = d.index.intersection(n.index)
-    assert len(commun) > 300
+    assert len(commun) > 250       # depuis 2002 au millésime de novembre 2026 (2000 avant)
     com = d.loc[commun, "Chantiers_Individuel"] + d.loc[commun, "Chantiers_Collectif"]
     aut = d.loc[commun, "Permis_Individuel"] + d.loc[commun, "Permis_Collectif"]
     assert (com == n.loc[commun, "LOG_COM"]).all()

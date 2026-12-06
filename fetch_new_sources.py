@@ -301,6 +301,13 @@ def reduire_locaux_departements(dep, reg):
     publie = reg.groupby(["Date", "REGION", "DESTINATION"])[["SDP_AUT", "SDP_COM"]].sum()
     publie.index.names = somme.index.names
     j = somme.join(publie, rsuffix="_reg", how="outer")
+    # Une cellule regionale ABSENTE vaut zero quand les departements y valent zero : le
+    # millesime de novembre 2026 remonte a 2002, et le fichier regional n'a pas de ligne
+    # Mayotte avant 2011 (departementalisation) ou le departemental porte des zeros. Une
+    # region absente face a des departements NON nuls reste un ecart.
+    absente_nulle = j[["SDP_AUT_reg", "SDP_COM_reg"]].isna().all(axis=1) \
+        & (j["SDP_AUT"] == 0) & (j["SDP_COM"] == 0)
+    j = j[~absente_nulle]
     ecart = j.isna().any(axis=1) | (j["SDP_AUT"] != j["SDP_AUT_reg"]) \
         | (j["SDP_COM"] != j["SDP_COM_reg"])
     if ecart.any():
