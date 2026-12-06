@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:16:39+00:00",
+  "generated_at": "2026-12-06T22:46:24+00:00",
   "title": "🎯 Prévisions passées — ce que nous annoncions",
   "caption": "Toutes les prévisions de transactions produites par le modèle, face à ce qui s'est réellement passé. Une prévision publiée sans son historique n'est qu'une opinion : cette page est là pour qu'on puisse nous prendre en défaut.",
   "how_to_read": "Deux natures de prévisions cohabitent ici et ne se valent pas.\n\nLes prévisions PUBLIÉES ont été enregistrées le jour même, avant que la suite ne soit connue — personne ne peut les retoucher.\n\nLes prévisions RÉTRO-SIMULÉES ont été recalculées après coup en tronquant les données au mois visé : elles montrent que la méthode tenait, pas que nous l'avions annoncé. Elles sont là parce qu'il aurait fallu attendre un an avant d'avoir quoi que ce soit à montrer, et elles restent séparées partout. Leur limite : les chiffres de ventes sont révisés, donc une rétro-simulation voit des données un peu meilleures que celles de l'époque.",
@@ -105,34 +105,34 @@
     "archive": {
       "n_rows": 180,
       "n_vintages": 4,
-      "n_evaluated": 17,
+      "n_evaluated": 6,
       "first_vintage": "2026-06-01",
       "last_vintage": "2026-09-01",
       "horizons": [
         {
           "horizon": 1,
-          "n": 7,
-          "mape": 2.75,
-          "naive_mape": 0.37,
-          "skill": -6.378,
+          "n": 3,
+          "mape": 2.98,
+          "naive_mape": 0.35,
+          "skill": -7.558,
           "direction": 0.0,
           "coverage": 1.0
         },
         {
           "horizon": 2,
-          "n": 6,
-          "mape": 3.55,
-          "naive_mape": 0.14,
-          "skill": -24.472,
+          "n": 2,
+          "mape": 4.14,
+          "naive_mape": 0.1,
+          "skill": -38.535,
           "direction": 0.0,
           "coverage": 1.0
         },
         {
           "horizon": 3,
-          "n": 4,
-          "mape": 4.37,
+          "n": 1,
+          "mape": 4.62,
           "naive_mape": 0.21,
-          "skill": -19.873,
+          "skill": -21.063,
           "direction": 0.0,
           "coverage": 1.0
         }
@@ -143,75 +143,75 @@
           "points": [
             [
               "2026-07-01",
-              935815
+              925797
             ],
             [
               "2026-08-01",
-              933192
+              912790
             ],
             [
               "2026-09-01",
-              916633
+              911874
             ],
             [
               "2026-10-01",
-              901908
+              912790
             ],
             [
               "2026-11-01",
-              893785
+              907293
             ],
             [
               "2026-12-01",
-              886579
+              902712
             ],
             [
               "2027-01-01",
-              883955
+              902712
             ],
             [
               "2027-02-01",
-              880415
+              901796
             ],
             [
               "2027-03-01",
-              878708
+              902712
             ],
             [
               "2027-04-01",
-              870585
+              897215
             ],
             [
               "2027-05-01",
-              868752
+              897215
             ],
             [
               "2027-06-01",
-              868752
+              897215
             ],
             [
               "2027-07-01",
-              868752
+              897215
             ],
             [
               "2027-08-01",
-              868752
+              897215
             ],
             [
               "2027-09-01",
-              868752
+              897215
             ],
             [
               "2027-10-01",
-              868752
+              897215
             ],
             [
               "2027-11-01",
-              868752
+              897215
             ],
             [
               "2027-12-01",
-              868752
+              897215
             ]
           ]
         },
@@ -220,75 +220,75 @@
           "points": [
             [
               "2026-08-01",
-              936795
+              936811
             ],
             [
               "2026-09-01",
-              920118
+              920140
             ],
             [
               "2026-10-01",
-              905274
+              905302
             ],
             [
               "2026-11-01",
-              923130
+              897070
             ],
             [
               "2026-12-01",
-              915826
+              889754
             ],
             [
               "2027-01-01",
-              913104
+              887021
             ],
             [
               "2027-02-01",
-              909465
+              883372
             ],
             [
               "2027-03-01",
-              907659
+              881555
             ],
             [
               "2027-04-01",
-              899439
+              873323
             ],
             [
               "2027-05-01",
-              894884
+              868757
             ],
             [
               "2027-06-01",
-              894884
+              868757
             ],
             [
               "2027-07-01",
-              894884
+              868757
             ],
             [
               "2027-08-01",
-              894884
+              868757
             ],
             [
               "2027-09-01",
-              894884
+              868757
             ],
             [
               "2027-10-01",
-              894884
+              868757
             ],
             [
               "2027-11-01",
-              894884
+              868757
             ],
             [
               "2027-12-01",
-              894884
+              868757
             ],
             [
               "2028-01-01",
-              894884
+              868757
             ]
           ]
         },
@@ -374,75 +374,75 @@
           "points": [
             [
               "2026-10-01",
-              933153
+              910674
             ],
             [
               "2026-11-01",
-              936023
+              915502
             ],
             [
               "2026-12-01",
-              913961
+              895141
             ],
             [
               "2027-01-01",
-              909399
+              892414
             ],
             [
               "2027-02-01",
-              903922
+              888770
             ],
             [
               "2027-03-01",
-              900275
+              886959
             ],
             [
               "2027-04-01",
-              890221
+              878735
             ],
             [
               "2027-05-01",
-              883828
+              874175
             ],
             [
               "2027-06-01",
-              877436
+              869616
             ],
             [
               "2027-07-01",
-              873789
+              867805
             ],
             [
               "2027-08-01",
-              873789
+              867805
             ],
             [
               "2027-09-01",
-              873789
+              867805
             ],
             [
               "2027-10-01",
-              873789
+              867805
             ],
             [
               "2027-11-01",
-              873789
+              867805
             ],
             [
               "2027-12-01",
-              873789
+              867805
             ],
             [
               "2028-01-01",
-              873789
+              867805
             ],
             [
               "2028-02-01",
-              873789
+              867805
             ],
             [
               "2028-03-01",
-              873789
+              867805
             ]
           ]
         }

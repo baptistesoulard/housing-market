@@ -137,14 +137,20 @@ def _comparaison_modeles(archive: pd.DataFrame, realized: pd.Series,
     }
 
 
-def _derniere_passe(rows):
+def _premiere_passe(rows):
     """Une seule trajectoire par millésime : le job tourne plusieurs fois par mois, et les
-    lignes `archive` d'un même millésime portent donc plusieurs `run_date`. On garde la
-    dernière passe, sans quoi un trait se replie sur lui-même."""
+    lignes `archive` d'un même millésime portent donc plusieurs `run_date`.
+
+    On garde la PREMIÈRE passe publiée, pas la dernière (revue du 2026-12-06). La dernière
+    est la mieux informée — les indicateurs macro ont paru entre-temps — et la juger,
+    c'est noter la copie rendue après avoir vu une partie du corrigé : pour juillet 2026,
+    la première passe annonçait 925 797 ventes, la dernière 935 815. La première est celle
+    qu'un lecteur a vue en premier. Elle sert aussi au score : évaluer toutes les passes
+    comptait plusieurs fois le même mois jugé."""
     if not len(rows):
         return rows
-    dernier = rows.groupby("data_vintage")["run_date"].transform("max")
-    return rows[rows["run_date"] == dernier]
+    premier = rows.groupby("data_vintage")["run_date"].transform("min")
+    return rows[rows["run_date"] == premier]
 
 
 def build_archive(con, frames: dict) -> dict:
@@ -162,7 +168,9 @@ def build_archive(con, frames: dict) -> dict:
 
     def per_kind(kind: str) -> dict:
         rows = archive[archive["kind"] == kind]
-        evaluated = fa.evaluate(rows, realized)
+        # Les lignes `retro` n'ont qu'une passe par millésime ; les `archive` en ont
+        # plusieurs, et seule la première est jugée (voir `_premiere_passe`).
+        evaluated = fa.evaluate(_premiere_passe(rows), realized)
         horizons = fa.by_horizon(evaluated)
         return {
             "n_rows": int(len(rows)),
@@ -193,7 +201,7 @@ def build_archive(con, frames: dict) -> dict:
                 {"vintage": iso_mois(vintage),
                  "points": [[iso_mois(t), int(p)] for t, p in
                             zip(g["target_month"], g["predicted"])]}
-                for vintage, g in _derniere_passe(rows).sort_values("target_month")
+                for vintage, g in _premiere_passe(rows).sort_values("target_month")
                 .groupby("data_vintage")
             ],
         }

@@ -61,7 +61,19 @@ def _pct(v: float) -> str:
     return f"{v:.1f} %".replace(".", ",")
 
 
-def bandeau_erreur(verdict: dict | None, depuis: str | None) -> str | None:
+def episode_perdant(episodes: list | None) -> dict | None:
+    """L'épisode en cours (le dernier du tableau), s'il est de ceux où le modèle perd
+    contre la naïve. La moyenne depuis 2009 ne doit pas être le seul score montré quand le
+    régime actuel est un régime perdant (revue du 2026-12-06)."""
+    if not episodes:
+        return None
+    e = episodes[-1]
+    skill = e.get("skill")
+    return e if skill is not None and skill <= -0.01 else None
+
+
+def bandeau_erreur(verdict: dict | None, depuis: str | None,
+                   episodes: list | None = None) -> str | None:
     """L'item du bandeau : l'erreur à l'horizon du VERDICT, pas à un rang de millésime.
 
     C'est le même horizon que la prévision publiée sur la Synthèse et sur « Prévision &
@@ -87,8 +99,16 @@ def bandeau_erreur(verdict: dict | None, depuis: str | None) -> str | None:
         f'    <span class="d">d\'erreur moyenne pour une échéance comme '
         f'{verdict["target_month"]} (<abbr title="recalculées après coup en tronquant les '
         f'données au mois visé">prévisions rétro-simulées</abbr>{periode}) ; '
-        f"{_pct(rel['naive_mape'])} pour une prévision naïve</span>\n"
+        f"{_pct(rel['naive_mape'])} pour une prévision naïve{_suite_episode(episodes)}</span>\n"
         "  </li>")
+
+
+def _suite_episode(episodes: list | None) -> str:
+    e = episode_perdant(episodes)
+    if not e:
+        return ""
+    libelle = e["label"].split(" · ")[0]
+    return f" ; mais dans l'épisode en cours ({libelle}), il fait moins bien qu'elle"
 
 
 def phrase_bascule(crossover: int | None) -> str:
@@ -142,7 +162,39 @@ def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
     # Deux lignes à l'écran : la tête en gras sous le chiffre, la suite en dessous — qui
     # continue la phrase, d'où sa minuscule.
     return chiffre, (f'<strong>{tete}</strong> <span class="s">{dans}{trajet}, selon le '
-                     "modèle du site.</span>")
+                     f"modèle du site.{part_expliquee(verdict)}</span>")
+
+
+def part_expliquee(verdict: dict | None) -> str:
+    """Ce que les indicateurs expliquent du mouvement annoncé, et ce qui relève d'une
+    hypothèse — dit SOUS le chiffre, là où il est lu (revue du 2026-12-06).
+
+    La page Prévision décompose déjà le mouvement (`engine.decomposition`) : en décembre
+    2026, sur −79 000 ventes, 31 000 venaient du taux et des intentions d'achat, 47 000 de
+    l'écart au modèle supposé se résorber. L'accueil affichait « −8 % » sans rien de tout
+    ça. La phrase n'est écrite que si la résorption pèse au moins 40 % du mouvement et va
+    dans le même sens : en deçà, le chiffre se lit tel quel.
+    """
+    d = (verdict or {}).get("pourquoi") or {}
+    try:
+        depart, cible = float(d["depuis"]["valeur"]), float(d["cible"]["valeur"])
+        resorption = float(d["resorption"])
+        effets = sum(float(e["effet"]) for e in d.get("entrees", []))
+    except (KeyError, TypeError, ValueError):
+        return ""
+    total = cible - depart
+    if not depart or not total or resorption * total <= 0 or abs(resorption) < 0.4 * abs(total):
+        return ""
+    part = effets / depart * 100
+    if abs(part) < 0.5:
+        expl = "Les indicateurs n'en expliquent presque rien"
+    else:
+        signe = "−" if part < 0 else "+"
+        expl = f"Les indicateurs en expliquent {signe}{abs(part):.0f} %".replace(".", ",")
+    return (f" {expl} ; le reste suppose que le marché, aujourd'hui au-dessus de ce "
+            "qu'ils expliquent, s'en rapproche." if total < 0 else
+            f" {expl} ; le reste suppose que le marché, aujourd'hui en dessous de ce "
+            "qu'ils expliquent, s'en rapproche.")
 
 
 def bloc_reponse(previsions: dict, synthese: dict) -> str | None:
@@ -175,7 +227,8 @@ def rendu(previsions: dict, archive: dict, synthese: dict | None = None) -> dict
     premier = retro.get("first_vintage")
     return {
         "erreur": bandeau_erreur((previsions or {}).get("verdict"),
-                                 premier[:4] if premier else None),
+                                 premier[:4] if premier else None,
+                                 (archive or {}).get("episodes")),
         "bascule": phrase_bascule((archive or {}).get("crossover_horizon")),
         "reponse": bloc_reponse(previsions, synthese or {}),
     }

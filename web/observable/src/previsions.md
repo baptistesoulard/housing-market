@@ -41,6 +41,12 @@ const REALISE = (() => {
     .map((r) => ({date: new Date(r.date), v: r.observed}));
   return avant.concat(archive);
 })();
+// L'épisode en cours, s'il est de ceux où le modèle perd contre la naïve : la moyenne
+// depuis 2009 ne doit pas être le seul score montré quand le régime actuel est perdant.
+const EP_PERD = (() => {
+  const e = (ARCHIVE.episodes ?? []).at(-1);
+  return e && e.skill != null && e.skill <= -0.01 ? e : null;
+})();
 ```
 
 ```js
@@ -137,13 +143,17 @@ if (V) display(html`<div class="hm-takeaways">
   <strong>Ce que dit le modèle aujourd'hui</strong>
   <ul>
     <li><strong>${V.sentence}</strong></li>
-    <li><strong>Fourchette probable :</strong> de ${k10(V.lo)} à ${k10(V.hi)} ventes. Lors
-      des prévisions passées, le réel est tombé dans une fourchette de ce type 8 fois sur 10.</li>
+    <li><strong>Fourchette probable :</strong> de ${k10(V.lo)} à ${k10(V.hi)} ventes. Elle est
+      taillée sur les erreurs des prévisions passées pour contenir le réel 8 fois sur 10.</li>
     ${V.reliability ? html`<li><strong>Fiabilité :</strong> pour une échéance comme
       ${V.target_month}, le modèle a annoncé le bon sens du marché, hausse ou baisse,
       <strong>${frequence(V.reliability.direction)}</strong> sur
-      ${nf0.format(V.reliability.n)} prévisions passées déjà vérifiées
-      (<a href="/previsions-passees">le détail, y compris ses erreurs</a>).</li>` : ""}
+      ${nf0.format(V.reliability.n)} prévisions rétro-simulées depuis 2009
+      (<a href="/previsions-passees">le détail, y compris ses erreurs</a>).${EP_PERD
+        ? html` Mais dans l'épisode en cours (${EP_PERD.label.split(" · ")[0]}), il fait moins
+          bien qu'une prévision naïve et n'annonce le bon sens que
+          <strong>${nf0.format(EP_PERD.direction * 100)} %</strong> du temps, sur
+          ${EP_PERD.vintages} millésimes.` : ""}</li>` : ""}
   </ul>
 </div>`);
 ```
@@ -242,9 +252,10 @@ if (P && P.available) {
       ].filter(Boolean),
     }), P.series, "previsions-projection"),
   }));
-  display(html`<div class="hm-caption">La zone colorée est la fourchette probable : lors des
-    prévisions passées faites à la même distance, les ventes réelles y sont tombées 8 fois
-    sur 10. Elle s'élargit avec le temps, et descend plus bas qu'elle ne monte parce que le
+  display(html`<div class="hm-caption">La zone colorée est la fourchette probable : elle est
+    taillée sur les erreurs des prévisions passées faites à la même distance pour que les
+    ventes réelles y tombent 8 fois sur 10 — une construction, donc, pas une mesure
+    indépendante. Elle s'élargit avec le temps, et descend plus bas qu'elle ne monte parce que le
     modèle a eu tendance à surestimer.</div>`);
 }
 ```

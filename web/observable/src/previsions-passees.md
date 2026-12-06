@@ -393,6 +393,25 @@ display(cardGrid([
 ], kpiCard));
 ```
 
+```js
+// LE BILAN EN DIRECT, dès le premier mois jugé (revue du 2026-12-06) : la page comptait
+// les mois échus sans dire comment le modèle s'en était tiré. Moyenne pondérée par le
+// nombre de mois jugés à chaque horizon, première passe de chaque millésime seulement.
+const LIVE_BILAN = (() => {
+  const h = (LIVE.horizons ?? []).filter((x) => x.n > 0);
+  const n = h.reduce((a, x) => a + x.n, 0);
+  if (!n) return null;
+  const moy = (k) => h.reduce((a, x) => a + x[k] * x.n, 0) / n;
+  return {n, mape: moy("mape"), naive: moy("naive_mape"), hMax: Math.max(...h.map((x) => x.horizon))};
+})();
+if (LIVE_BILAN) display(html`<p class="hm-caption"><strong>Bilan en direct à ce jour.</strong>
+  Sur les ${nf0.format(LIVE_BILAN.n)} mois déjà jugés (horizons de 1 à ${LIVE_BILAN.hMax} mois),
+  le modèle s'est trompé de ${nf1.format(LIVE_BILAN.mape)} % en moyenne, la prévision naïve de
+  ${nf1.format(LIVE_BILAN.naive)} %. ${LIVE_BILAN.mape > LIVE_BILAN.naive
+    ? "À ces horizons courts, la naïve fait mieux, comme l'annoncent les rétro-simulations ; le verdict se jugera à partir de six mois."
+    : "Le modèle fait mieux que la naïve sur ces premiers mois."}</p>`);
+```
+
 <div class="hm-note">
   <p><strong>Pourquoi si peu de prévisions « publiées » pour l'instant.</strong> L'archive
   ne peut enregistrer que l'avenir : elle a commencé le jour de sa mise en service, et

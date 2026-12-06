@@ -375,3 +375,32 @@ def test_la_projection_de_l_accueil_dit_son_sens_et_son_horizon_lecteur():
     assert accueil.chiffre_projection({**v, "direction": "hausse", "change_pct": 3.2})[0] == "+3 %"
     assert accueil.chiffre_projection({**v, "direction": "stable"})[0] == "Stable"
     assert accueil.chiffre_projection(None) is None
+
+
+def _pourquoi(effets, resorption, depart=956_000):
+    total = sum(effets) + resorption
+    return {"depuis": {"valeur": depart}, "cible": {"valeur": depart + total},
+            "entrees": [{"effet": e} for e in effets], "resorption": resorption}
+
+
+def test_le_chiffre_de_tete_dit_ce_que_les_indicateurs_expliquent():
+    """Revue du 2026-12-06 : 60 % du −8 % venait de l'écart au modèle supposé se résorber,
+    et l'accueil n'en disait rien. La part expliquée s'écrit quand la résorption pèse au
+    moins 40 % du mouvement et va dans le même sens ; sinon le chiffre se lit seul."""
+    phrase = accueil.part_expliquee({"pourquoi": _pourquoi([-18_000, -13_000], -47_000)})
+    assert "Les indicateurs en expliquent −3 %" in phrase and "au-dessus" in phrase
+    # Contre-épreuve : un mouvement porté par les indicateurs n'appelle aucune réserve.
+    assert accueil.part_expliquee({"pourquoi": _pourquoi([-60_000, -10_000], -5_000)}) == ""
+    # Une résorption de sens contraire au mouvement n'est pas « le reste ».
+    assert accueil.part_expliquee({"pourquoi": _pourquoi([-90_000], +40_000)}) == ""
+    assert accueil.part_expliquee(None) == ""
+
+
+def test_l_episode_en_cours_perdant_est_signale_a_cote_de_la_moyenne():
+    """La moyenne depuis 2009 ne doit pas être le seul score quand le régime actuel perd."""
+    v = {"target_month": "juin 2027", "reliability": {"mape": 6.3, "naive_mape": 8.2}}
+    perd = [{"label": "2022-24 · choc de taux", "skill": 0.56},
+            {"label": "2025-26 · reprise", "skill": -0.05, "direction": 0.51}]
+    assert "épisode en cours (2025-26)" in accueil.bandeau_erreur(v, "2009", perd)
+    gagne = perd[:1] + [{"label": "2025-26 · reprise", "skill": 0.10, "direction": 0.7}]
+    assert "épisode en cours" not in accueil.bandeau_erreur(v, "2009", gagne)
