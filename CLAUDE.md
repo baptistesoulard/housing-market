@@ -307,7 +307,7 @@ Détail et mesures : journal 06.
   capture les pages (`scripts/apercu.mjs`, bureau et téléphone, erreurs de cellules) et
   pousse les PNG sur `apercu/<branche>`, à supprimer après la revue.
 
-## Pièges du poste de travail (Windows)
+## Pièges du poste de travail (Windows), si l'on retravaille un jour en local
 
 - **Un `cd` en tête de commande persiste** pour les suivantes : chemins absolus, ou
   sous-shell `( cd … && … )`.
@@ -318,33 +318,40 @@ Détail et mesures : journal 06.
 - **La console est en cp1252** : `PYTHONIOENCODING=utf-8` pour imprimer des émojis.
 - `core.autocrlf=true` : les fichiers écrits en CRLF sont normalisés au commit.
 
-## Dette connue, par ordre d'intérêt
+## Idées et dette connue
 
-- **Le délai anti-spam du formulaire est déclaré par le client** (`_t`) : un script qui
-  poste directement le contourne, et il n'y a pas de limite de débit. Une règle de
-  limitation de débit Cloudflare sur `/api/contact` suffit, sans code.
-- **`DataManager.data_signature()` n'a plus de consommateur à l'exécution** (il servait
-  de clé de cache à Streamlit) ; il reste testé.
-- **Chapeaux et `how_to_read`** (chaînes littérales de l'export) n'ont aucune garde contre
-  la dérive, hors le seuil de mots.
-- **Locaux non résidentiels** : le lien autorisations → chantiers par destination
-  (entrepôts, agricole) est une piste jamais passée par la porte d'entrée ; les séries
-  CVS-CJO régionales du SDES ne sont pas utilisées (le site ne lit le local qu'en cumul
-  12 mois brut). Journal 05.
+Une seule liste : [`docs/idees.md`](docs/idees.md) (dette technique, pistes d'analyse,
+vérifications jamais faites, diffusion). La lire avant de proposer un chantier ; y ajouter
+ce qu'une séance laisse en suspens ; en sortir ce qui est fait (→ journal) ou écarté sur
+mesure (→ journal et, pour un prédicteur, `reperes.REFUTATIONS`).
 
-## Branches
+## Mode de travail
+
+Projet solo de Baptiste. Il demande volontiers un **retour critique d'abord** (fondé sur
+des faits vérifiés : site en ligne, JSON publiés, mesures — pas des impressions), puis
+donne un **feu vert large en une phrase** (« corrige 1 à 5, mets à jour CLAUDE.md,
+commit et pousse »). Exécuter alors en **commits thématiques vérifiés un par un** (export
+`0/9` pour un refactor pur, tests, build quand c'est possible), poussés **directement sur
+`main`** : pas de PR dans ce dépôt.
+
+## Branches et sessions
 
 Une seule branche, `main`. Pour savoir s'il reste quelque chose à fusionner, se fier à
 `git branch -r` et `git rev-list --left-right --count`, jamais à une liste écrite ici.
 
-**Synchro PC ↔ GitHub, à chaque séance** (GitHub est la référence : le robot y commite
-chaque lundi, Cloudflare n'y lit que `main`) :
+**Le travail se fait en sessions Claude Code dans le cloud** depuis le 2026-12-06 : plus
+de copie locale du dépôt. GitHub est la seule référence (le robot y commite chaque lundi,
+Cloudflare n'y lit que `main`). Conséquences :
 
-- **En début de séance**, avant toute modification : `git fetch` puis
-  `git rev-list --left-right --count main...origin/main`. Si le PC est en retard,
-  `git pull --rebase` d'abord ; s'il est en avance, signaler les commits non poussés.
-- **En fin de séance** : proposer de pousser. Un travail terminé ne reste jamais sur le
-  seul PC — il n'est ni en ligne, ni sauvegardé.
+- **Avant de pousser** : `git fetch` puis `git rev-list --left-right --count main...origin/main`.
+  Si le robot a commité entre-temps, `git pull --rebase` d'abord.
+- **En fin de séance** : pousser. Un travail resté dans la machine cloud disparaît avec
+  elle.
+- **Le rendu ne se vérifie pas dans la session** (pas de navigateur, build souvent
+  impossible) : passer par une branche `site/**` et `apercu-rendu.yml` (section « Le
+  front »).
+- **Aucune mémoire hors du dépôt** : ce qu'une session doit savoir pour la suivante va
+  dans ce fichier (règles), le journal (pourquoi, mesures) ou `docs/idees.md` (à faire).
 
 ## Le journal (`docs/journal/`)
 
