@@ -30,7 +30,10 @@ ménage peut acheter à mensualité constante.
 Cette dernière lecture est celle qui décrit le mieux le pouvoir d'achat immobilier, parce
 qu'elle réunit les deux forces qui s'opposent — le prix au m² et le taux du crédit. Un prix
 stable dans un marché où les taux montent est en réalité une perte d'accessibilité, et c'est
-exactement ce qu'un indice de prix seul ne montre pas.
+exactement ce qu'un indice de prix seul ne montre pas. Une limite à garder en tête : la
+mensualité est la même qu'en 2015, en euros courants. Les revenus, eux, ont progressé
+depuis ; la perte affichée par rapport à 2015 est donc plus forte que celle d'un ménage
+dont le revenu a suivi.
 
 
 <details class="hm-howto">
@@ -100,7 +103,7 @@ const px = anc.prix;
 
 ## 🏷️ Prix des logements & accessibilité
 
-<div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage à mensualité constante, et l'indice d'accessibilité, qui rapporte cette capacité aux prix.</div>
+<div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage à mensualité constante, et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La mensualité ne suit pas les revenus : l'indice dit ce qu'achète la même somme qu'en 2015, pas ce qu'achète un revenu d'aujourd'hui.</div>
 
 ${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
 
@@ -148,8 +151,8 @@ function accessChart() {
       Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.brick, fontWeight: 700, textAnchor: "start"}),
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "value", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.value)}`})),
     ]});
-  return cadreGraphique({titre: "Indice d'accessibilité du logement ancien",
-    sousTitre: `Capacité d'emprunt ÷ prix, base 100 = 2015 ; sous 100, moins accessible qu'en 2015 · prêt sur ${term} ans`,
+  return cadreGraphique({titre: "Indice d'accessibilité du logement ancien, à mensualité inchangée",
+    sousTitre: `Capacité d'emprunt ÷ prix, base 100 = 2015 ; sous 100, moins accessible qu'en 2015 pour la même mensualité, revenus non pris en compte · prêt sur ${term} ans`,
     dernier: rows, source: "Notaires-INSEE, Banque de France (taux du crédit habitat) ; calcul du site",
     children: withCsvExport(plot, rows.map(({_x, ...r}) => r), "ancien-indice-accessibilite")});
 }

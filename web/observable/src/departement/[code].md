@@ -123,7 +123,9 @@ if (couvert && dep.capacite) display(html`<div class="hm-capacite">
 <div class="hm-caption">
 Cette mensualité est une <b>unité de mesure</b>, pas une simulation de prêt : elle sert à
 comparer les départements entre eux à conditions égales. Votre capacité réelle dépend de
-votre apport, de votre taux et de votre assurance.
+votre apport, de votre taux et de votre assurance. Elle est aussi la même qu'en 2015, en
+euros courants : les revenus ayant progressé depuis, l'écart avec 2015 exagère la perte
+d'un ménage dont le revenu a suivi.
 </div>
 
 ## Le prix au m², trimestre par trimestre
