@@ -142,7 +142,14 @@ export function legend(meta, active, onToggle) {
 // partagée ne l'est pas, et rien ne les confronte. L'accueil emploie celui-ci désormais.
 export function legendStatic(meta) {
   return html`<div class="hm-legend hm-legend--static">${meta.map((m) => {
-    const sw = m.dash
+    // `shape` : le trait par défaut ne dit rien d'un repère. « diamond » = un point,
+    // « bar » = une fourchette verticale, comme sur le graphique.
+    const sw = m.shape === "diamond"
+      ? {background: m.color, width: "9px", height: "9px", borderRadius: "1px",
+         transform: "rotate(45deg)", margin: "0 3px"}
+      : m.shape === "bar"
+      ? {background: m.color, width: "6px", height: "14px", opacity: "0.6", borderRadius: "2px", margin: "0 5px"}
+      : m.dash
       ? {borderBottom: `2px dashed ${m.color}`, background: "transparent", height: "0", marginBottom: "3px"}
       : {background: m.color};
     return html`<span class="hm-legend-item"><span class="hm-swatch" style=${sw}></span>${m.name}</span>`;

@@ -186,8 +186,8 @@ const LEGENDE_PROJ = P && P.available ? legendStatic([
   {name: "Ventes réellement observées", color: series.brick},
   {name: "Projection du modèle", color: series.blue, dash: true},
   {name: "Fourchette probable (8 cas sur 10)", color: "rgba(230, 74, 25, 0.25)"},
-  ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: series.violet}] : []),
-  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: series.violet}] : []),
+  ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: series.violet, shape: "bar"}] : []),
+  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: series.gold, shape: "diamond"}] : []),
 ]) : null;
 ```
 
@@ -231,7 +231,12 @@ if (P && P.available) {
                              stroke: series.violet, strokeWidth: 6, strokeOpacity: 0.45}) : null,
         // Le scénario BPCE : un POINT (chiffre unique, sans fourchette), sur décembre.
         BB ? Plot.dot([BB], {x: (d) => new Date(d.date), y: "lo", r: 5, symbol: "diamond",
-                             fill: series.violet, stroke: "white", strokeWidth: 1.5}) : null,
+                             fill: series.gold, stroke: "white", strokeWidth: 1.5}) : null,
+        // Au survol : sans ces vignettes, les repères ne disaient rien de ce qu'ils sont.
+        B ? Plot.tip([B], Plot.pointer({x: (d) => new Date(d.date), y: (d) => (d.lo + d.hi) / 2, maxRadius: 60, ...TIP,
+          title: (d) => `Prévision ${d.source} ${d.annee}\n${k1(d.lo)} à ${k1(d.hi)} ventes sur l'année`})) : null,
+        BB ? Plot.tip([BB], Plot.pointer({x: (d) => new Date(d.date), y: "lo", maxRadius: 60, ...TIP,
+          title: (d) => `Scénario ${d.source} ${d.annee}\n≈ ${k1(d.lo)} ventes sur l'année`})) : null,
         Plot.tip(observe.concat(projete.slice(1)), Plot.pointerX({x: "date", y: "v", ...TIP,
           title: (d) => `${fmtMonthFR(d.date)}\n${d.date > projete[0].date ? "projeté" : "observé"} : ≈ ${k1(d.v)} ventes`})),
       ].filter(Boolean),
