@@ -311,3 +311,33 @@ def test_la_bande_fait_un_aller_retour_par_le_disque(tmp_path):
     relue = fa.read_band(chemin)
     assert relue["horizon"].tolist() == [1, 2]            # triée, pour un diff lisible
     assert relue["lo_off"].tolist() == [-10_000.0, -40_000.0]
+
+
+# --- Holt-Winters en direct (ouvert le 2026-12-06) ---------------------------------------
+
+def test_holt_winters_en_direct_ne_garde_que_la_premiere_passe():
+    pytest.importorskip("statsmodels")
+    import numpy as np
+    idx = pd.date_range("2015-01-01", "2024-06-01", freq="MS")
+    saison = 10_000 * np.sin(2 * np.pi * idx.month / 12)
+    flux = pd.Series(70_000 + saison + np.arange(len(idx)) * 50.0, index=idx)
+    rows = fa.holt_winters_rows(flux, "2026-12-07")
+    assert list(rows["horizon"]) == list(range(1, 19))
+    assert rows["data_vintage"].iloc[0] == "2024-06-01"
+    assert rows["target_month"].iloc[0] == "2024-07-01"
+    # Un cumul de 12 mois d'une série de ~70 000 par mois.
+    assert 700_000 < rows["predicted"].iloc[0] < 1_000_000
+    hw, ajoute = fa.append_hw(pd.DataFrame(columns=fa.HW_COLUMNS), rows)
+    assert ajoute and len(hw) == 18
+    autre = rows.assign(run_date="2026-12-14", predicted=rows["predicted"] + 1)
+    hw2, ajoute2 = fa.append_hw(hw, autre)
+    assert not ajoute2 and hw2.equals(hw), "un millésime déjà publié ne se réécrit pas"
+
+
+def test_flux_vers_tx12_identique_au_banc_d_essai():
+    import numpy as np
+    obs = np.arange(1, 25, dtype=float)
+    prev = np.full(18, 100.0)
+    out = fa.flux_vers_tx12(obs, prev)
+    assert out[0] == obs[-11:].sum() + 100
+    assert out[17] == 1200

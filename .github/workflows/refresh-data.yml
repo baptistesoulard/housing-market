@@ -44,7 +44,7 @@ jobs:
       # cas SYMÉTRIQUE, côté poste de travail : après un `git pull` qui apporte des CSV
       # rafraîchis, le Parquet local est plus ancien et serait servi à sa place.
       - name: Installer les dépendances (acquisition + couche SQL)
-        run: pip install pandas numpy xlrd pandera pyarrow duckdb
+        run: pip install pandas numpy xlrd pandera pyarrow duckdb statsmodels
 
       - name: Rafraîchir toutes les sources
         run: python fetch_new_sources.py

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:46:24+00:00",
+  "generated_at": "2026-12-06T23:02:28+00:00",
   "title": "🎯 Prévisions passées — ce que nous annoncions",
   "caption": "Toutes les prévisions de transactions produites par le modèle, face à ce qui s'est réellement passé. Une prévision publiée sans son historique n'est qu'une opinion : cette page est là pour qu'on puisse nous prendre en défaut.",
   "how_to_read": "Deux natures de prévisions cohabitent ici et ne se valent pas.\n\nLes prévisions PUBLIÉES ont été enregistrées le jour même, avant que la suite ne soit connue — personne ne peut les retoucher.\n\nLes prévisions RÉTRO-SIMULÉES ont été recalculées après coup en tronquant les données au mois visé : elles montrent que la méthode tenait, pas que nous l'avions annoncé. Elles sont là parce qu'il aurait fallu attendre un an avant d'avoir quoi que ce soit à montrer, et elles restent séparées partout. Leur limite : les chiffres de ventes sont révisés, donc une rétro-simulation voit des données un peu meilleures que celles de l'époque.",
@@ -18982,6 +18982,12 @@
         "timestral": "959413,962246,963409,959953,954485,949962,947280,942605,940318,935025,931972,929840,925070,922646,921494,919876,915455,914008"
       }
     ]
+  },
+  "holt_winters_direct": {
+    "ouvert_le": "2026-12-06",
+    "n_millesimes": 1,
+    "n_evalues": 0,
+    "phrase": "Depuis le 6 décembre 2026, Holt-Winters est aussi enregistré en direct, à chaque nouveau mois de ventes, à côté du modèle publié (1 millésime archivé). Son premier mois sera jugé quand les ventes d'octobre 2026 seront publiées."
   },
   "period": {
     "min": 2001,

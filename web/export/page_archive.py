@@ -6,7 +6,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from commun import REPO_ROOT, horodatage, iso_mois, mois_annee
+from commun import REPO_ROOT, horodatage, iso_mois, jour_mois_annee, mois_annee
 
 import forecast_archive as fa                   # noqa: E402
 import queries as q                             # noqa: E402
@@ -135,6 +135,51 @@ def _comparaison_modeles(archive: pd.DataFrame, realized: pd.Series,
         "methodes": methodes,
         "trajectoires": trajectoires,
     }
+
+
+def _holt_winters_direct(archive: pd.DataFrame, realized: pd.Series,
+                         hw: pd.DataFrame | None = None) -> dict | None:
+    """L'archive EN DIRECT de Holt-Winters (ouverte le 2026-12-06), jugée sur les mêmes
+    mois que la première passe publiée du modèle. Aucune ligne `retro` ici : c'est le
+    pendant en direct de la comparaison rétro, et il ne se mélange pas avec elle.
+
+    La phrase est générée : elle dit combien de mois sont jugés, et ne compare les erreurs
+    qu'une fois qu'il y en a."""
+    hw = fa.read_hw() if hw is None else hw
+    if hw is None or hw.empty:
+        return None
+    ouvert = str(hw["run_date"].min())
+    n_mill = int(hw["data_vintage"].nunique())
+    obs = realized.dropna()
+    obs.index = pd.to_datetime(obs.index)
+    cle = ["data_vintage", "target_month"]
+    modele = _premiere_passe(archive[archive["kind"] == "archive"])
+    j = hw.rename(columns={"predicted": "hw"}).merge(
+        modele[cle + ["predicted", "naive"]], on=cle, how="inner")
+    j["realise"] = pd.to_datetime(j["target_month"]).map(obs)
+    j = j[j["realise"].notna()]
+    n = int(len(j))
+    debut = (f"Depuis le {jour_mois_annee(ouvert)}, Holt-Winters est aussi enregistré en "
+             f"direct, à chaque nouveau mois de ventes, à côté du modèle publié ({n_mill} millésime"
+             f"{'s' if n_mill > 1 else ''} archivé{'s' if n_mill > 1 else ''}).")
+    out = {"ouvert_le": ouvert, "n_millesimes": n_mill, "n_evalues": n}
+    if n == 0:
+        premier = pd.Timestamp(hw["target_month"].min())
+        mois = mois_annee(premier)
+        de = "d'" if mois[0] in "aeiouéè" else "de "
+        out["phrase"] = (debut + f" Son premier mois sera jugé quand les ventes {de}"
+                         f"{mois} seront publiées.")
+        return out
+    err = lambda col: float(((j[col] - j["realise"]).abs() / j["realise"]).mean() * 100)
+    e_hw, e_mod, e_nv = err("hw"), err("predicted"), err("naive")
+    f = lambda v: f"{v:.1f} %".replace(".", ",")
+    out.update({"mape_hw": round(e_hw, 2), "mape_modele": round(e_mod, 2),
+                "mape_naive": round(e_nv, 2)})
+    out["phrase"] = (debut + f" Sur les {n} mois déjà jugés, son erreur moyenne est de "
+                     f"{f(e_hw)}, contre {f(e_mod)} pour le modèle publié et {f(e_nv)} pour "
+                     f"la prévision naïve, sur les mêmes mois. C'est encore trop peu pour "
+                     f"conclure : ce compteur ne sert qu'à ce que la preuve s'accumule.")
+    return out
 
 
 def _premiere_passe(rows):
@@ -290,6 +335,7 @@ def build_archive(con, frames: dict) -> dict:
         "realized": series,
         "naive_label": "Prévision naïve (le marché reste où il est)",
         "comparaison": _comparaison_modeles(archive, realized),
+        "holt_winters_direct": _holt_winters_direct(archive, realized),
     }
 
 

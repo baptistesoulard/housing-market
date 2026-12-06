@@ -12,6 +12,7 @@
 pandas>=2.0.0         # manipulation des données (CSV/Excel, séries temporelles)
 numpy>=1.20.0         # régressions de prévision, capacité d'emprunt
 xlrd>=2.0.1           # lecture du .xls IGEDD (ventes anciennes) via pandas.read_excel
+statsmodels>=0.14     # Holt-Winters de l'archive en direct (forecast_archive.holt_winters_rows)
 
 # --- Couche données (housing_data/) + couche de calcul (queries.py) : contrats typés,
 # entrepôt Parquet, et DuckDB comme MOTEUR D'AGRÉGATION. Obligatoires pour l'export du site

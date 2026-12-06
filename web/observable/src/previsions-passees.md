@@ -445,6 +445,8 @@ pas des prévisions publiées à leur date.
 // deux graphiques. Un lecteur qui s'arrêtait au tableau repartait sans savoir ce qui est
 // publié, ni pourquoi.
 if (A.comparaison) display(html`<p class="hm-enbref">${A.comparaison.statut}</p>`);
+// L'archive EN DIRECT de Holt-Winters (ouverte le 2026-12-06) : sa phrase est générée.
+if (A.holt_winters_direct) display(html`<p class="hm-caption">${A.holt_winters_direct.phrase}</p>`);
 ```
 
 ```js

@@ -101,6 +101,69 @@ _UNIT_COLS = ("predicted", "lo", "hi", "naive", "sigma")
 _RATIO_COLS = ("r2", "backtest_mape")
 
 
+#: Archive EN DIRECT de Holt-Winters, ouverte le 2026-12-06. La comparaison des modèles de
+#: « Le modèle face au réel » ne repose que sur des rétro-simulations (instantané du banc
+#: d'essai) : la revue du 6 décembre a relevé que l'argument qui refuse d'adopter un autre
+#: modèle (« une rétro-simulation montre que la méthode aurait tenu, pas qu'elle tiendra »)
+#: vaut aussi pour le modèle publié. Chaque lundi sans enregistrement est une preuve
+#: perdue. Holt-Winters tourne en quelques secondes avec statsmodels ; la combinaison avec
+#: Timestral demanderait torch et les poids du modèle à chaque lundi : elle n'y est pas.
+HW_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "data", "archive_holt_winters.csv")
+HW_COLUMNS = ["run_date", "data_vintage", "target_month", "horizon", "predicted"]
+
+
+def flux_vers_tx12(flux_obs, flux_prev) -> np.ndarray:
+    """Cumul 12 mois à chaque horizon : les 11 derniers mois observés + les mois prévus.
+    Même calcul que `bench/tsfm_benchmark.flux_vers_tx12` (testé dans tests/test_bench.py)."""
+    serie = np.concatenate([np.asarray(flux_obs)[-11:], np.asarray(flux_prev)])
+    return np.array([serie[h - 1: h + 11].sum() for h in range(1, len(flux_prev) + 1)])
+
+
+def holt_winters_rows(flux: pd.Series, run_date, horizon: int = 18) -> pd.DataFrame:
+    """La prévision Holt-Winters du jour, sur les ventes MENSUELLES, cumulée sur 12 mois.
+
+    Spécification identique à `bench/tsfm_benchmark.hw_flux` (tendance additive amortie,
+    saisonnalité additive de 12 mois), pour que l'archive en direct prolonge l'instantané
+    rétro sans changer de modèle en route."""
+    import warnings
+    from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
+    y = pd.Series(flux).dropna().sort_index()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = ExponentialSmoothing(y.values, trend="add", damped_trend=True,
+                                   seasonal="add", seasonal_periods=12).fit()
+    point = flux_vers_tx12(y.values, fit.forecast(horizon))
+    vintage = pd.Timestamp(y.index.max())
+    return pd.DataFrame({
+        "run_date": pd.Timestamp(run_date).strftime("%Y-%m-%d"),
+        "data_vintage": vintage.strftime("%Y-%m-%d"),
+        "target_month": [(vintage + pd.DateOffset(months=h)).strftime("%Y-%m-%d")
+                         for h in range(1, horizon + 1)],
+        "horizon": range(1, horizon + 1),
+        "predicted": np.round(point).astype(int),
+    }, columns=HW_COLUMNS)
+
+
+def read_hw(path: str = HW_PATH) -> pd.DataFrame:
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=HW_COLUMNS)
+    return pd.read_csv(path, dtype={"run_date": str, "data_vintage": str, "target_month": str})
+
+
+def append_hw(archive: pd.DataFrame, rows: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
+    """Une seule prévision par millésime de données : la PREMIÈRE, jamais réécrite.
+
+    Holt-Winters ne voit que les ventes : tant qu'aucun mois nouveau n'est publié, il n'a
+    rien de neuf à dire. Une révision de la source le même mois ne remplace pas la ligne
+    déjà publiée — c'est la règle de l'archive du modèle (`page_archive._premiere_passe`)."""
+    if rows.empty or rows["data_vintage"].iloc[0] in set(archive["data_vintage"]):
+        return archive, False
+    out = pd.concat([archive, rows], ignore_index=True) if len(archive) else rows.copy()
+    return out.sort_values(["data_vintage", "horizon"]).reset_index(drop=True), True
+
+
 # --------------------------------------------------------------------- construction
 def snapshot_rows(projection: dict, model: dict, *, run_date, data_vintage,
                   kind: str = "archive") -> pd.DataFrame:
@@ -439,6 +502,24 @@ def main(argv=None) -> int:
                   f"({len(rows)} points, millésime {rows['data_vintage'].iloc[0]})")
         else:
             print("[archive] prévision inchangée depuis le dernier enregistrement — rien à ajouter.")
+
+    if args.record:
+        # Holt-Winters en direct, à côté (voir HW_PATH). Même philosophie d'échec que la
+        # ligne du modèle : une ligne perdue, jamais une publication bloquée.
+        try:
+            import queries as q
+
+            flux = q.monthly(q.open_warehouse(), "ventes_ancien", ["Transactions"]) \
+                .set_index("Date")["Transactions"]
+            hw, ajoute = append_hw(read_hw(), holt_winters_rows(
+                flux, pd.Timestamp.now("UTC").normalize()))
+            if ajoute:
+                hw.to_csv(HW_PATH, index=False)
+                print(f"[archive] Holt-Winters enregistré (millésime {hw['data_vintage'].max()})")
+            else:
+                print("[archive] Holt-Winters : millésime déjà enregistré — rien à ajouter.")
+        except Exception as error:                      # noqa: BLE001
+            print(f"[archive] Holt-Winters non enregistré — {type(error).__name__}: {error}")
 
     if args.record or args.backfill:
         write(archive, args.path)

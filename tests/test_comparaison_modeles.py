@@ -92,3 +92,39 @@ def test_le_statut_suit_le_seuil_d_entree(tmp_path, timestral, passe):
     c = pa._comparaison_modeles(_archive(), _realise(), _instantane(tmp_path, timestral))
     assert c["statut"].startswith("La prévision publiée reste celle du modèle")
     assert ("fait mieux en rétro-simulation" in c["statut"]) is passe
+
+
+# --- Holt-Winters en direct ------------------------------------------------------------
+
+def _hw_et_archive():
+    import pandas as pd
+    hw = pd.DataFrame({"run_date": "2026-12-06", "data_vintage": "2026-09-01",
+                       "target_month": ["2026-10-01", "2026-11-01"], "horizon": [1, 2],
+                       "predicted": [950_000, 945_000]})
+    arch = pd.DataFrame({"kind": "archive", "run_date": ["2026-12-06"] * 2 + ["2026-12-13"] * 2,
+                         "data_vintage": "2026-09-01",
+                         "target_month": ["2026-10-01", "2026-11-01"] * 2,
+                         "predicted": [930_000, 920_000, 990_000, 990_000],
+                         "naive": 956_000})
+    return hw, arch
+
+
+def test_holt_winters_en_direct_attend_son_premier_mois_juge():
+    import pandas as pd
+    hw, arch = _hw_et_archive()
+    reel = pd.Series([956_000.0], index=pd.to_datetime(["2026-09-01"]))
+    out = pa._holt_winters_direct(arch, reel, hw)
+    assert out["n_evalues"] == 0
+    assert "quand les ventes d'octobre 2026 seront publiées" in out["phrase"]
+
+
+def test_holt_winters_en_direct_se_juge_contre_la_premiere_passe_du_modele():
+    import pandas as pd
+    hw, arch = _hw_et_archive()
+    reel = pd.Series([960_000.0, 940_000.0], index=pd.to_datetime(["2026-10-01", "2026-11-01"]))
+    out = pa._holt_winters_direct(arch, reel, hw)
+    assert out["n_evalues"] == 2
+    # Première passe (930 000 / 920 000), pas la seconde (990 000).
+    attendu = (30_000 / 960_000 + 20_000 / 940_000) / 2 * 100
+    assert abs(out["mape_modele"] - round(attendu, 2)) < 0.01
+    assert "Sur les 2 mois déjà jugés" in out["phrase"]
