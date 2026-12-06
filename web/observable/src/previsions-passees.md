@@ -100,15 +100,26 @@ millésime.
 // Un millésime peut être mis en avant : « que disions-nous en juin 2024 ? » est la
 // question que se pose un lecteur devant un faisceau, et elle n'a pas de réponse tant
 // qu'on ne peut pas isoler une trajectoire.
-const millesimes = ["Aucun"].concat(RETRO.fans.map((f) => f.vintage));
-const spot = view(Inputs.select(millesimes, {
+// Les millésimes publiés en direct (`archive`) y figurent aussi : sans eux, la liste
+// s'arrêtait au dernier millésime rétro-simulé. Un même mois peut exister dans les deux
+// natures, d'où une clé qui porte la nature.
+const choix = [
+  ...RETRO.fans.map((f) => ({key: `retro:${f.vintage}`, vintage: f.vintage, kind: "retro", points: f.points})),
+  ...LIVE.fans.map((f) => ({key: `archive:${f.vintage}`, vintage: f.vintage, kind: "archive", points: f.points})),
+];
+const spot = view(Inputs.select(["Aucun"].concat(choix.map((c) => c.key)), {
   label: "Mettre en avant un millésime",
-  format: (v) => (v === "Aucun" ? "Aucun — tout le faisceau" : moisFR(v)),
+  format: (k) => {
+    if (k === "Aucun") return "Aucun — tout le faisceau";
+    const c = choix.find((x) => x.key === k);
+    return moisFR(c.vintage) + (c.kind === "archive" ? " (publiée en direct)" : "");
+  },
 }));
 ```
 
 ```js
-const spotRows = spot === "Aucun" ? [] : faisceaux.filter((r) => r.vintage === spot);
+const spotChoix = choix.find((c) => c.key === spot);
+const spotRows = spotChoix ? spotChoix.points.map(([date, value]) => ({date: d(date), value})) : [];
 const dernierReel = reel[reel.length - 1];
 
 const legende = [
@@ -116,7 +127,7 @@ const legende = [
   {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
   {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
    color: series.green, dash: true},
-].concat(spot === "Aucun" ? [] : [{name: `Millésime ${moisFR(spot)}`, color: series.blue}]);
+].concat(!spotChoix ? [] : [{name: `Millésime ${moisFR(spotChoix.vintage)}`, color: series.blue}]);
 ```
 
 ```js

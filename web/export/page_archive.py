@@ -137,6 +137,16 @@ def _comparaison_modeles(archive: pd.DataFrame, realized: pd.Series,
     }
 
 
+def _derniere_passe(rows):
+    """Une seule trajectoire par millésime : le job tourne plusieurs fois par mois, et les
+    lignes `archive` d'un même millésime portent donc plusieurs `run_date`. On garde la
+    dernière passe, sans quoi un trait se replie sur lui-même."""
+    if not len(rows):
+        return rows
+    dernier = rows.groupby("data_vintage")["run_date"].transform("max")
+    return rows[rows["run_date"] == dernier]
+
+
 def build_archive(con, frames: dict) -> dict:
     """Page « Prévisions passées » — la seule qui juge le modèle au lieu de l'exposer.
 
@@ -183,7 +193,8 @@ def build_archive(con, frames: dict) -> dict:
                 {"vintage": iso_mois(vintage),
                  "points": [[iso_mois(t), int(p)] for t, p in
                             zip(g["target_month"], g["predicted"])]}
-                for vintage, g in rows.sort_values("target_month").groupby("data_vintage")
+                for vintage, g in _derniere_passe(rows).sort_values("target_month")
+                .groupby("data_vintage")
             ],
         }
 
