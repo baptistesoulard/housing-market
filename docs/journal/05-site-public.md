@@ -1163,7 +1163,7 @@ https://claude.ai/artifact/QyrwbK1CCZEaLv8VMC2c3J).
   restent du texte dans le classeur (« 01 »). Sous chaque graphique, « Toutes les séries »
   rejoint le bouton CSV.
 - **/fiche.** Une page A4 imprimable : quatre chiffres clés, la prévision avec ses deux
-  lectures et sa fiabilité, la courbe, ce qui a changé depuis 35 jours, le résumé de la
+  lectures et sa fiabilité, la courbe, ce qui a changé depuis quatre semaines, le résumé de la
   Synthèse. Tout est relu dans `synthese.json` (qui gagne `deux_lectures` et
   `reliability` dans sa trajectoire) et `changements.json` ; feuille de style d'impression
   propre à la page.

@@ -26,8 +26,8 @@ const TUILES = [
 const publie = new Date(S.generated_at);
 const jourFr = (d) => d.toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris"});
 const moisFr = (d) => d.toLocaleDateString("fr-FR", {month: "long", year: "numeric", timeZone: "Europe/Paris"});
-// Ce qui a changé : les entrées du journal des 35 derniers jours (un mois de lundis).
-const depuis = new Date(publie.getTime() - 35 * 864e5).toISOString().slice(0, 10);
+// Ce qui a changé : les entrées du journal des quatre dernières semaines.
+const depuis = new Date(publie.getTime() - 28 * 864e5).toISOString().slice(0, 10);
 const recents = J.entrees.filter((e) => e.date >= depuis).flatMap((e) => e.items);
 const k = (v) => nf0.format(Math.round(v / 1000) * 1000);
 ```
@@ -55,7 +55,7 @@ pages du site, qui en donnent le détail et la méthode.
 const jauge = (t) => html`<div class="hm-fiche-tuile">
   <div class="l">${t.libelle}</div>
   <div class="v">${t.c.value}</div>
-  <div class="s">${pastilleEtat(t.c.pastille)} ${t.c.sub.split(" · ")[0]}</div>
+  <div class="s">${pastilleEtat(t.c.pastille)} ${t.c.sub.split(" · ").find((x) => /\d/.test(x)) ?? t.c.sub.split(" · ")[0]}</div>
 </div>`;
 function courbe(w) {
   const reel = S.chart.rows.filter((r) => r.key === "transactions" && r.level_k != null && r.date >= "2023-01-01")
@@ -119,6 +119,7 @@ display(html`<article class="hm-fiche">
 ```
 
 <style>
+.hm-fiche-ecran button.hm-btn { font: inherit; font-weight: 700; cursor: pointer; }
 .hm-fiche { max-width: 794px; box-sizing: border-box; border: 1px solid var(--hm-border); border-radius: 4px;
   padding: 40px 44px 32px; display: flex; flex-direction: column; gap: 20px; background: #fff; color: var(--hm-ink); }
 .hm-fiche h2 { margin: 0; font-size: 1.9rem; line-height: 1.15; }
