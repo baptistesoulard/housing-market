@@ -332,22 +332,57 @@ def capacity_2015_base(con, years: int, rate_col: str = "Credit_Logement_Taux_In
     """)
 
 
+#: Revenu qui indexe la mensualité des mesures d'accessibilité : revenu disponible brut
+#: des ménages par habitant (INSEE, trimestriel). Une mensualité qui suit le revenu, et
+#: non la même somme en euros courants qu'en 2015 (revue du 2026-12-06, journal 05).
+REVENU_COL = "Revenu_Par_Habitant"
+
+
+def _revenu_2015(con, revenu_col: str) -> float:
+    """Revenu moyen de 2015, base de l'indexation. Pas de repli : une accessibilité dite
+    « indexée sur le revenu » qui ne le serait pas mentirait, mieux vaut échouer."""
+    r15 = scalar(con, f"""
+        SELECT AVG("{revenu_col}") FROM "macro"
+        WHERE "{revenu_col}" IS NOT NULL AND year(Date) = 2015
+    """)
+    if not r15:
+        raise ValueError(f"{revenu_col} : aucune observation en 2015, indexation impossible")
+    return r15
+
+
 def capacity_accessibility(con, years: int, price_col: str = "Prix_Ancien_Ensemble",
-                            rate_col: str = "Credit_Logement_Taux_Interet") -> pd.DataFrame:
-    """DataFrame [Date, capidx, prix, access] : capacité d'emprunt indexée (base 100 =
-    moyenne 2015) et indice d'accessibilité (capacité ÷ prix), pour une durée de prêt
-    donnée. Traduit `_borrow_capacity_factor` (numpy vectorisé sur tout l'historique) +
-    la moyenne-filtre 2015 en SQL : l'AVG() et le calcul par ligne sont faits par DuckDB.
+                            rate_col: str = "Credit_Logement_Taux_Interet",
+                            revenu_col: str | None = REVENU_COL) -> pd.DataFrame:
+    """DataFrame [Date, capidx, prix, access, revidx] : capacité d'emprunt indexée (base
+    100 = moyenne 2015) et indice d'accessibilité (capacité ÷ prix), pour une durée de
+    prêt donnée.
+
+    Avec `revenu_col` (défaut), la mensualité SUIT LE REVENU : capidx = facteur de
+    capacité (taux, durée) × revenu, chacun rapporté à sa moyenne 2015 ; revidx est
+    l'indice du revenu seul. Le revenu, trimestriel et publié avec retard, est reporté à
+    plat jusqu'au mois lu (comme les prédicteurs du modèle). Avec revenu_col=None, la
+    mensualité est constante en euros courants (revidx = 100) : c'est la transcription
+    de `_borrow_capacity_factor` que vérifie la parité avec pandas.
     """
     cap15 = capacity_2015_base(con, years, rate_col)
     if not cap15:
-        return pd.DataFrame(columns=["Date", "capidx", "prix", "access"])
-    capidx = f"{capacity_expr(rate_col, years)} / {cap15} * 100"
+        return pd.DataFrame(columns=["Date", "capidx", "prix", "access", "revidx"])
+    if revenu_col is None:
+        revidx = "100.0"
+        rev = "NULL"
+    else:
+        r15 = _revenu_2015(con, revenu_col)
+        rev = (f'LAST_VALUE("{revenu_col}" IGNORE NULLS) OVER (ORDER BY Date '
+               f'ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)')
+        revidx = f"rev / {r15} * 100"
+    capidx = f"{capacity_expr(rate_col, years)} / {cap15} * ({revidx})"
     return frame(con, f"""
+        WITH m AS (SELECT *, {rev} AS rev FROM "macro")
         SELECT Date, ({capidx}) AS capidx, "{price_col}" AS prix,
-               ({capidx}) / "{price_col}" * 100 AS access
-        FROM "macro"
+               ({capidx}) / "{price_col}" * 100 AS access, ({revidx}) AS revidx
+        FROM m
         WHERE "{rate_col}" IS NOT NULL AND "{price_col}" IS NOT NULL
+          AND ({revidx}) IS NOT NULL
         ORDER BY Date
     """)
 
@@ -492,8 +527,14 @@ def dvf_national_median(con) -> list[dict]:
 
 
 def dvf_surface_accessible(con, departement: str, mensualite: float, annees: int,
-                           rate_col: str = "Credit_Logement_Taux_Interet") -> dict | None:
+                           rate_col: str = "Credit_Logement_Taux_Interet",
+                           revenu_col: str = REVENU_COL) -> dict | None:
     """Combien de m2 une mensualite achete dans ce departement, aujourd'hui et en 2015.
+
+    La mensualite est celle d'AUJOURD'HUI ; celle de 2015 (`mensualite_2015`) est la meme
+    part du revenu, ramenee au revenu national par habitant de 2015 (`revenu_col`) : on
+    compare deux menages au meme effort, pas la meme somme en euros courants. Pas de
+    revenu par departement : l'indexation est nationale, la page le dit.
 
     LE chiffre personnel de la page. Il croise deux choses deja calculees ailleurs :
     la capacite d'emprunt nationale (`capacity_expr` / `capacity_2015_base`, transcription
@@ -526,7 +567,13 @@ def dvf_surface_accessible(con, departement: str, mensualite: float, annees: int
     # 2015 n'existe que si l'historique long est present : sans lui, on affiche le chiffre
     # du jour seul plutot qu'une comparaison muette.
     if prix_2015:
-        out["m2_2015"] = round(mensualite * cap_2015 / prix_2015, 1)
+        rev_now = scalar(con, f"""
+            SELECT "{revenu_col}" FROM "macro"
+            WHERE "{revenu_col}" IS NOT NULL ORDER BY Date DESC LIMIT 1
+        """)
+        mens_2015 = mensualite * _revenu_2015(con, revenu_col) / rev_now
+        out["mensualite_2015"] = round(mens_2015)
+        out["m2_2015"] = round(mens_2015 * cap_2015 / prix_2015, 1)
         out["prix_m2_2015"] = round(prix_2015)
     return out
 

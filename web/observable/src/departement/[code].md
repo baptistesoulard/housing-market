@@ -114,7 +114,8 @@ if (couvert && dep.capacite) display(html`<div class="hm-capacite">
     pour <b>${nf0.format(annuaire.mensualite_ref)} € par mois</b> sur
     ${annuaire.duree_ref_ans} ans, au taux de crédit actuel
     ${dep.capacite.m2_2015 != null ? html`<br>
-      contre <b>${nf1.format(dep.capacite.m2_2015)} m²</b> pour la même mensualité en 2015,
+      contre <b>${nf1.format(dep.capacite.m2_2015)} m²</b> en 2015${dep.capacite.mensualite_2015 != null ? html` pour
+      ${nf0.format(dep.capacite.mensualite_2015)} € par mois, la même part du revenu` : ""},
       soit ${pct((dep.capacite.m2_aujourdhui / dep.capacite.m2_2015 - 1) * 100)}` : ""}
   </div>
 </div>`);
@@ -123,9 +124,10 @@ if (couvert && dep.capacite) display(html`<div class="hm-capacite">
 <div class="hm-caption">
 Cette mensualité est une <b>unité de mesure</b>, pas une simulation de prêt : elle sert à
 comparer les départements entre eux à conditions égales. Votre capacité réelle dépend de
-votre apport, de votre taux et de votre assurance. Elle est aussi la même qu'en 2015, en
-euros courants : les revenus ayant progressé depuis, l'écart avec 2015 exagère la perte
-d'un ménage dont le revenu a suivi.
+votre apport, de votre taux et de votre assurance. La mensualité de 2015 est la même part
+du revenu qu'aujourd'hui : elle suit le revenu disponible des ménages par habitant, une
+moyenne nationale publiée par l'INSEE, faute de série de revenus par département publiée
+chaque trimestre.
 </div>
 
 ## Le prix au m², trimestre par trimestre

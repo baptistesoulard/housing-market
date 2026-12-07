@@ -568,11 +568,11 @@ def _blocs(f: dict, pill_ancien: str) -> list:
             a_txt = f"logement ≈ {-gap15:.0f} % plus accessible qu'en 2015"
         else:
             a_txt = "accessibilité au niveau de 2015"
-        # « À mensualité inchangée » (revue du 2026-12-06) : la mensualité de référence est
-        # en euros courants, sans indexation sur les revenus, qui ont progressé depuis 2015.
-        a_sub = (a_txt + " pour la même mensualité, revenus non pris en compte · sur un an : "
+        # La mensualité de référence suit le revenu disponible par habitant (2026-12-07) :
+        # l'indice compare deux ménages au même effort, pas la même somme qu'en 2015.
+        a_sub = (a_txt + " pour la même part du revenu · sur un an : "
                  + (pt(da) if da is not None else "—"))
-        cards_fin.append({"emoji": pastille(a_status), "title": "Accessibilité à mensualité inchangée",
+        cards_fin.append({"emoji": pastille(a_status), "title": "Accessibilité du logement ancien",
                           "value": f"{acc['now']:.0f}", "sub": a_sub})
 
     # ---------------------- Bloc 4 : où va le marché ------------------------------

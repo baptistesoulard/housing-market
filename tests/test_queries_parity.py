@@ -226,7 +226,8 @@ def test_macro_zscore_matches_pandas(con):
 
 @pytest.mark.parametrize("years", [25, 20])
 def test_capacity_accessibility_matches_pandas(con, years):
-    sql = q.capacity_accessibility(con, years).sort_values("Date").reset_index(drop=True)
+    sql = (q.capacity_accessibility(con, years, revenu_col=None)
+           .sort_values("Date").reset_index(drop=True))
     m = pd.read_parquet(os.path.join(_DATA, "macro.parquet"))
     full = m.dropna(subset=["Credit_Logement_Taux_Interet"]).copy()
     cap15 = _borrow_capacity_factor(
@@ -237,6 +238,39 @@ def test_capacity_accessibility_matches_pandas(con, years):
     acc = acc.sort_values("Date").reset_index(drop=True)
     _same(sql["capidx"], acc["capidx"], tol=1e-6, name="capidx")
     _same(sql["access"], acc["access"], tol=1e-6, name="access")
+
+
+@pytest.mark.parametrize("years", [25, 20])
+def test_capacity_accessibility_indexee_sur_le_revenu(con, years):
+    """Avec le revenu (défaut du site), l'indice vaut l'indice à mensualité constante
+    multiplié par l'indice du revenu par habitant (base 100 = moyenne 2015), le revenu
+    trimestriel étant reporté à plat jusqu'au mois lu — recalculé ici en pandas."""
+    col = q.REVENU_COL
+    avec = q.capacity_accessibility(con, years).sort_values("Date").reset_index(drop=True)
+    sans = (q.capacity_accessibility(con, years, revenu_col=None)
+            .sort_values("Date").reset_index(drop=True))
+    m = pd.read_parquet(os.path.join(_DATA, "macro.parquet")).sort_values("Date")
+    r15 = m.loc[m["Date"].dt.year == 2015, col].dropna().mean()
+    rev = m.set_index("Date")[col].ffill() / r15 * 100
+    sans = sans[sans["Date"].isin(avec["Date"])].reset_index(drop=True)
+    assert len(avec) == len(sans) > 0
+    attendu = rev.reindex(avec["Date"]).to_numpy()
+    _same(avec["revidx"], attendu, tol=1e-6, name="revidx")
+    _same(avec["access"], sans["access"] * attendu / 100, tol=1e-6, name="access")
+    assert abs(avec.loc[avec["Date"].dt.year == 2015, "revidx"].mean() - 100) < 1
+
+
+def test_surface_accessible_mensualite_2015_meme_part_du_revenu(con):
+    """La mensualité de 2015 d'une fiche départementale est 1 000 € ramenés au revenu par
+    habitant de 2015 : même part du revenu, pas même somme."""
+    col = q.REVENU_COL
+    cap = q.dvf_surface_accessible(con, "33", 1000, 20)
+    if not cap or "m2_2015" not in cap:
+        pytest.skip("pas d'historique DVF 2015 dans l'entrepôt")
+    m = pd.read_parquet(os.path.join(_DATA, "macro.parquet")).sort_values("Date")
+    s = m.dropna(subset=[col])
+    attendu = 1000 * s.loc[s["Date"].dt.year == 2015, col].mean() / s[col].iloc[-1]
+    assert cap["mensualite_2015"] == round(attendu)
 
 
 # ------------------------------------------------------------------ territoires (percentiles)

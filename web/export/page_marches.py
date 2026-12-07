@@ -440,7 +440,8 @@ def build_ancien(con, frames: dict) -> dict:
 
         # Capacité d'emprunt & accessibilité, pour 25 et 20 ans (base 100 = 2015).
         cap = {str(term): lignes(q.capacity_accessibility(con, term),
-                                     {"capidx": "capidx", "prix": "prix", "access": "access"})
+                                     {"capidx": "capidx", "prix": "prix", "access": "access",
+                                      "revidx": "revidx"})
                for term in (25, 20)}
 
         new_vs_old = {"available": False}
@@ -464,9 +465,11 @@ def build_ancien(con, frames: dict) -> dict:
             "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; "
             "les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais "
             "plus heurtées.\n\n"
-            "La capacité d'emprunt est calculée à mensualité constante : elle baisse quand les "
+            "La capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible "
+            "des ménages par habitant (INSEE) : elle monte avec les revenus et baisse quand les "
             "taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette "
-            "capacité aux prix : sous 100, un ménage type achète moins de surface qu'en 2015."),
+            "capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au "
+            "crédit achète moins de surface qu'en 2015."),
         # L'IGEDD est reconstruite en différenciant un cumul 12 mois : ses flux mensuels
         # sont trop bruités pour un momentum séquentiel (10 pt de saut par mois, mesuré).
         # Régime 12 mois, donc, complété par le plateau — la seule chose qu'un taux

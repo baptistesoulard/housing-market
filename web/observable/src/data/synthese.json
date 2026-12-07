@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:27:28+00:00",
+  "generated_at": "2026-12-07T09:44:54+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -127,10 +127,10 @@
           "sub": "attendue en baisse par les banques · enquête BLS, 3 prochains mois"
         },
         {
-          "emoji": "🟠",
-          "title": "Accessibilité à mensualité inchangée",
-          "value": "72",
-          "sub": "logement ≈ 28 % moins accessible qu'en 2015 pour la même mensualité, revenus non pris en compte · sur un an : -0,5 pt"
+          "emoji": "🟢",
+          "title": "Accessibilité du logement ancien",
+          "value": "101",
+          "sub": "logement ≈ 1 % plus accessible qu'en 2015 pour la même part du revenu · sur un an : +1,5 pt"
         }
       ],
       "links": [

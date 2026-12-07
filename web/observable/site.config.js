@@ -193,7 +193,7 @@ export const NAV = [
   {icon: "🏠", name: "Logement ancien", path: "/ancien", section: "france",
    seoTitle: "Marché du logement ancien en France",
    description: "Ventes de logements anciens (IGEDD), prix Notaires-INSEE, capacité " +
-     "d'emprunt à mensualité constante et indice d'accessibilité, neuf contre ancien."},
+     "d'emprunt et indice d'accessibilité rapportés au revenu, neuf contre ancien."},
   // L'autre moitié de la construction neuve, en m² : ce que le logement ne dit pas à qui
   // fabrique des matériaux. Après les pages logement, avant le financement.
   {icon: "🏭", name: "Construction non résidentielle", path: "/non-residentiel", section: "france",
