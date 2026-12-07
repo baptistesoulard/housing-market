@@ -35,6 +35,7 @@ import pandas as pd
 
 import accueil                                  # chiffres de l'accueil (index.md)
 import changements                              # journal « ce qui a changé » + flux RSS
+import telechargements                          # catalogue de /telecharger et /donnees/
 from commun import DATA_DIR
 from ecriture import ecrire_si_change
 import page_archive                             # noqa: E402
@@ -146,6 +147,11 @@ def main():
         print(f"[web_export] changements.json : {len(lignes)} ligne(s) ajoutée(s)")
     else:
         print("[web_export] changements.json : rien de neuf")
+    # Le catalogue des téléchargements, hors compteur : un inventaire, pas un calcul.
+    if telechargements.ecrire():
+        print("[web_export] telechargements.json : catalogue mis à jour")
+    else:
+        print("[web_export] telechargements.json : inchangé")
 
 
 if __name__ == "__main__":

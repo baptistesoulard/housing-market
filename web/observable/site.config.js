@@ -239,6 +239,17 @@ export const NAV = [
    seoTitle: "Confronter vos ventes au marché du logement",
    description: "Importez vos ventes mensuelles et trouvez l'indicateur du marché du " +
      "logement qui les explique le mieux ; le fichier ne quitte pas votre navigateur."},
+  // Maquette validée le 2026-12-07 : les séries à adresses stables (/donnees/…), pour
+  // qui veut brancher un tableur ou un programme plutôt que recopier des graphiques.
+  {name: "Télécharger les données", path: "/telecharger", section: "outils",
+   seoTitle: "Télécharger les données du marché du logement (CSV, Excel, JSON)",
+   description: "Toutes les séries du baromètre du logement en CSV, JSON et classeur " +
+     "Excel, à des adresses stables mises à jour chaque semaine : neuf, ancien, crédit."},
+  // La fiche d'une page pour un comité de direction, à imprimer (même maquette).
+  {name: "Fiche du mois", path: "/fiche", section: "outils",
+   seoTitle: "Fiche mensuelle du marché du logement, à imprimer",
+   description: "Le marché du logement en une page imprimable : chiffres clés, prévision " +
+     "des ventes et sa fourchette, ce qui a changé ce mois-ci."},
   {name: "À propos & sources", path: "/a-propos", section: "outils",
    seoTitle: "À propos — Baptiste Soulard",
    description: "Baptiste Soulard publie ce baromètre du marché du logement : " +

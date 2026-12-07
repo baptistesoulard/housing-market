@@ -161,6 +161,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-takeaways ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .hm-takeaways li { margin: 0.35rem 0; line-height: 1.5; }
 .hm-meta { color: var(--hm-muted); font-size: 0.875rem; margin: 0.4rem 0 0.2rem; }
+.hm-meta-inline { color: var(--hm-muted); font-size: 0.875rem; }
 /* Tableau de données simple, partagé — declaré ici et non dans un <style> de page depuis
    que DEUX pages l'emploient (Actualités, Prévision). Une classe partagée qui vit dans une
    seule page se casse silencieusement le jour où la seconde l'utilise : elle s'affiche
@@ -349,14 +350,15 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    sur le graphique : un site de lecture n'a pas à afficher des commandes en permanence.
    :focus-within couvre le clavier, qui n'a pas de survol. */
 .hm-chart-card { position: relative; }
-.hm-chart-export { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2;
-  display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.78rem;
+.hm-chart-exports { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2; display: flex; gap: 0.4rem; }
+.hm-chart-export { display: inline-flex; text-decoration: none; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.78rem;
   font-weight: 600; line-height: 1; padding: 0.32rem 0.6rem; border-radius: 6px;
   border: 1px solid var(--hm-border); background: var(--hm-bg); color: var(--hm-ink);
   cursor: pointer; opacity: 0; transition: opacity 0.15s ease; }
 .hm-chart-card:hover .hm-chart-export,
 .hm-chart-card:focus-within .hm-chart-export { opacity: 1; }
 .hm-chart-export:hover, .hm-chart-export:focus-visible { border-color: var(--hm-accent); color: var(--hm-accent-text); }
+.hm-chart-export[href], .hm-chart-export[href]:visited { color: var(--hm-ink); }
 details.hm-howto { margin: 0.2rem 0 0.8rem; }
 details.hm-howto summary { cursor: pointer; color: var(--hm-ink); }
 details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }

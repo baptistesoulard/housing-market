@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:34:43+00:00",
+  "generated_at": "2026-12-07T15:48:49+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -6362,7 +6362,15 @@
         "lo": 797868,
         "hi": 961445
       }
-    ]
+    ],
+    "deux_lectures": "Les indicateurs seuls donnent −3 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.",
+    "reliability": {
+      "horizon": 9,
+      "direction": 0.745,
+      "mape": 6.2,
+      "naive_mape": 8.21,
+      "n": 204
+    }
   },
   "period": {
     "min": 2001,
