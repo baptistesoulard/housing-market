@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from commun import (COLOR_BLUE, COLOR_BRICK, COLOR_GREEN, COLOR_SUNFLOWER, COLOR_TEXT,
+from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_SUNFLOWER, COLOR_TEXT,
                     derniere_date, horodatage, iso_mois, ligne_niveau, mois_annee, pct, pt,
                     surface)
 from mesures import locaux_indicateurs
@@ -59,12 +59,12 @@ MESURES = {"SurfaceChantiers": "commencées", "SurfacePermis": "autorisées"}
 COULEURS = {
     "Industrie, entrepôts et bureaux": COLOR_BLUE,
     "Exploitation agricole ou forestière": COLOR_GREEN,
-    "Commerce et services": COLOR_BRICK,
+    "Commerce et services": COLOR_INK,
     "Équipements publics": COLOR_TEXT,
     "Entrepôts": COLOR_BLUE,
     "Industrie": COLOR_SUNFLOWER,
     "Bureaux": COLOR_TEXT,
-    "Hôtels": COLOR_BRICK,
+    "Hôtels": COLOR_INK,
 }
 #: La destination qui contient chaque sous-destination (pour le dire, pas pour sommer).
 PARENT = {"Hôtels": "Commerce et services", "Industrie": "Industrie, entrepôts et bureaux",

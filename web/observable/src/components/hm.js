@@ -625,7 +625,7 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
       medianes ? Plot.ruleY([d3.median(points, (d) => d.y)],
                             {stroke: ui.greyLine, strokeDasharray: "4,3"}) : null,
       zeroY ? Plot.ruleY([0], {stroke: ui.rule}) : null,
-      tendance ? Plot.linearRegressionY(points, {x: "x", y: "y", stroke: series.brick,
+      tendance ? Plot.linearRegressionY(points, {x: "x", y: "y", stroke: series.ink,
                                                  strokeWidth: 2, ci: 0}) : null,
       Plot.dot(points, {x: "x", y: "y", r: 4, fill: series.blue, fillOpacity: 0.8,
                         stroke: "#FFFFFF", strokeWidth: 1, href: (d) => href(d.code),

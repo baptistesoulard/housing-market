@@ -136,7 +136,7 @@ function accessRows() { return filterYears(px.capacity[term], rangeA).map((d) =>
 </div>
 
 <div class="hm-panels">
-  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.green}, {name: "Revenu par habitant", color: series.blue}, {name: "Prix (Ensemble)", color: series.brick}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
+  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.green}, {name: "Revenu par habitant", color: series.blue}, {name: "Prix (Ensemble)", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
     titre: "Capacité d'emprunt et prix des logements anciens", sousTitre: `Base 100 = 2015 · mensualité qui suit le revenu, prêt sur ${term} ans`, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site"}) : ""}
   ${px.available ? accessChart() : ""}
 </div>
@@ -146,11 +146,11 @@ function accessChart() {
   const rows = accessRows().map((d) => ({...d, _x: new Date(d.date)}));
   const plot = Plot.plot({height: 360, marginLeft: 54, marginRight: 60, x: {label: null}, y: {label: "Indice (base 100)", grid: true},
     marks: [
-      Plot.areaY(rows, {x: "_x", y: "value", fill: series.brick, fillOpacity: 0.1}),
-      Plot.lineY(rows, {x: "_x", y: "value", stroke: series.brick, strokeWidth: 2.2}),
+      Plot.areaY(rows, {x: "_x", y: "value", fill: series.ink, fillOpacity: 0.1}),
+      Plot.lineY(rows, {x: "_x", y: "value", stroke: series.ink, strokeWidth: 2.2}),
       Plot.ruleY([100], {stroke: "grey", strokeDasharray: "4,4"}),
       Plot.text([{x: rows.at(-1)._x, y: 100}], {x: "x", y: "y", text: () => "niveau 2015", dy: -8, fill: "grey"}),
-      Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.brick, fontWeight: 700, textAnchor: "start"}),
+      Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.ink, fontWeight: 700, textAnchor: "start"}),
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "value", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.value)}`})),
     ]});
   return cadreGraphique({titre: "Indice d'accessibilité du logement ancien",

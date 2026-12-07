@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:44:54+00:00",
+  "generated_at": "2026-12-07T09:56:11+00:00",
   "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
   "caption": "Le marché des logements anciens au niveau national : volumes de transactions (IGEDD), puis prix Notaires-INSEE et lecture de l'accessibilité.",
   "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible des ménages par habitant (INSEE) : elle monte avec les revenus et baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au crédit achète moins de surface qu'en 2015.",
@@ -4054,7 +4054,7 @@
     "kpis": [
       {
         "label": "Ensemble",
-        "color": "#E64A19",
+        "color": "#1F2A3C",
         "value": "125,4",
         "yoy": "-1,1 %"
       },
@@ -11475,7 +11475,7 @@
         {
           "key": "ancien",
           "name": "Ancien",
-          "color": "#E64A19"
+          "color": "#1F2A3C"
         }
       ]
     },
@@ -11483,7 +11483,7 @@
       {
         "key": "ensemble",
         "name": "Ensemble",
-        "color": "#E64A19"
+        "color": "#1F2A3C"
       },
       {
         "key": "appartements",

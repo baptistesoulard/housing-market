@@ -48,7 +48,7 @@ toc: false
 ```js
 import {multiLine, cardGrid, kpiCard, withCsvExport, legendStatic, formatMesure, cadreGraphique,
         periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP} from "../components/hm.js";
-import {series, ui} from "../components/theme.js";
+import {series, donnees, ui} from "../components/theme.js";
 ```
 
 ```js
@@ -139,8 +139,8 @@ if (couvert) display(multiLine({
     ...annuaire.national.dates.map((d, i) => ({date: d, value: annuaire.national.prix_m2[i],
                                                series: "Département médian (France)"}))
   ],
-  meta: [{name: dep.nom, color: series.brick},
-         {name: "Département médian (France)", color: series.blue, dash: true}],
+  meta: [{name: dep.nom, color: donnees.realise},
+         {name: "Département médian (France)", color: donnees.comparaison, dash: true}],
   yLabel: "Prix médian au m² (€)", valueFmt: (v) => euro(v), width,
   filename: "departement-" + dep.code + "-prix-m2",
   titre: `Prix médian au m² des logements anciens : ${dep.nom} et département médian`,
@@ -172,7 +172,7 @@ if (parType.length) display(html`<h2>Maisons et appartements</h2>`);
 ```js
 if (parType.length) display(multiLine({
   rows: parType,
-  meta: [{name: "Maisons", color: series.green}, {name: "Appartements", color: series.brick}],
+  meta: [{name: "Maisons", color: series.green}, {name: "Appartements", color: series.ink}],
   yLabel: "Prix médian au m² (€)", valueFmt: (v) => euro(v), width,
   filename: "departement-" + dep.code + "-prix-m2-par-type",
   titre: `Prix médian au m² des maisons et des appartements : ${dep.nom}`,
@@ -216,8 +216,8 @@ if (couvert) display(ventesNat.length
     sousTitre: "Ventes par trimestre ; deux axes, seules les formes se comparent",
     dernier: ventesDep,
     legende: legendStatic([
-      {name: `${dep.nom} — ventes par trimestre (axe de gauche)`, color: series.blue},
-      {name: "France entière — même méthode (axe de droite)", color: series.violet, dash: true}]),
+      {name: `${dep.nom} — ventes par trimestre (axe de gauche)`, color: donnees.realise},
+      {name: "France entière — même méthode (axe de droite)", color: donnees.comparaison, dash: true}]),
     source: "DVF (DGFiP) ; calcul du site",
     children: withCsvExport(Plot.plot({
       width, height: 340, marginLeft: 62, marginRight: 78, marginBottom: 34,
@@ -227,11 +227,11 @@ if (couvert) display(ventesNat.length
       marks: [
         Plot.axisY({anchor: "right", label: "France entière", labelAnchor: "top",
                     tickFormat: (v) => nf0.format(Math.round(v / kNat / 1000)) + " k",
-                    stroke: series.violet, color: series.violet}),
-        Plot.lineY(ventesNat, {x: "date", y: (d) => d.value * kNat, stroke: series.violet,
+                    stroke: donnees.comparaison, color: ui.subtle}),
+        Plot.lineY(ventesNat, {x: "date", y: (d) => d.value * kNat, stroke: donnees.comparaison,
                                strokeWidth: 2, strokeDasharray: "5 3"}),
-        Plot.lineY(ventesDep, {x: "date", y: "value", stroke: series.blue, strokeWidth: 2.4}),
-        Plot.dot(ventesDep.slice(-1), {x: "date", y: "value", fill: series.blue, r: 4,
+        Plot.lineY(ventesDep, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.4}),
+        Plot.dot(ventesDep.slice(-1), {x: "date", y: "value", fill: donnees.realise, r: 4,
                                        stroke: "white", strokeWidth: 2}),
         Plot.crosshairX(ventesDep, {x: "date", y: "value", color: ui.subtle}),
         Plot.tip(ventesDep, Plot.pointerX({
@@ -417,7 +417,7 @@ if (LO) display(cardGrid([
 // total), les m² autorisés en pointillé : l'écart entre les deux se lit sur la durée.
 function locauxAnnees() {
   const A = LO.annuel, cles = Object.keys(LF.destinations), noms = Object.values(LF.destinations);
-  const couleurs = [series.green, series.brick, series.violet, series.blue];
+  const couleurs = [series.green, series.ink, series.violet, series.blue];
   const rows = A.annees.flatMap((a, i) => cles.map((k, j) => ({annee: String(a), type: noms[j], value: (A.dest[j][i] ?? 0) / 1000})));
   const aut = A.annees.map((a, i) => ({annee: String(a), value: A.aut[i] / 1000}));
   const plot = Plot.plot({

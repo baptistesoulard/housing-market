@@ -5,7 +5,7 @@ toc: true
 
 ```js
 import {multiLine, cardGrid, kpiCard, legendStatic, withCsvExport, filterYears, cadreGraphique, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP} from "./components/hm.js";
-import {series, ui, delta} from "./components/theme.js";
+import {series, donnees, ui, delta} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
 ```
@@ -234,12 +234,12 @@ déjà publiés déterminent alors le taux de crédit des mois à venir.
 // légendes de « Marché du neuf » : à trois séries dont une projection, masquer l'une ne
 // sert à rien — la comparaison EST le propos de ce graphique.
 const legendeTaux = R ? [
-  {name: "Taux réellement pratiqué", color: series.brick},
+  {name: "Taux réellement pratiqué", color: donnees.realise},
   {name: `Sortie brute du modèle (OAT décalée de ${R.lag} mois)`,
    color: series.blue, dash: true},
   ...(R.projected.length
       ? [{name: "Ce que nous publions : brut recalé sur le dernier taux connu",
-          color: series.green, dash: true}]
+          color: donnees.prevision, dash: true}]
       : []),
   ...(B2 ? [{name: `Anticipation ${B2.source} (${B2.horizon})`, color: series.violet}] : []),
 ] : [];
@@ -272,16 +272,16 @@ const tauxPlot = () => {
     marks: [
       Plot.lineY(rows, {x: (d) => new Date(d.date), y: "modelled", stroke: series.blue,
                         strokeWidth: 2.2, strokeDasharray: "6 4"}),
-      Plot.lineY(rows, {x: (d) => new Date(d.date), y: "observed", stroke: series.brick,
+      Plot.lineY(rows, {x: (d) => new Date(d.date), y: "observed", stroke: donnees.realise,
                         strokeWidth: 2.4}),
       proj.length ? Plot.lineY(proj, {x: (d) => new Date(d.date), y: "value",
-                                      stroke: series.green, strokeWidth: 2.4,
+                                      stroke: donnees.prevision, strokeWidth: 2.4,
                                       strokeDasharray: "3 3"}) : null,
       proj.length ? Plot.dot(proj.slice(-1), {x: (d) => new Date(d.date), y: "value",
-                                              fill: series.green, r: 4.5, stroke: "white",
+                                              fill: donnees.prevision, r: 4.5, stroke: "white",
                                               strokeWidth: 2}) : null,
       proj.length ? Plot.text(proj.slice(-1), {x: (d) => new Date(d.date), y: "value",
-                    text: (d) => " " + nf1.format(d.value) + " %", fill: series.green,
+                    text: (d) => " " + nf1.format(d.value) + " %", fill: donnees.prevision,
                     textAnchor: "start", dx: 6, dy: -10, fontWeight: 700}) : null,
       // LE REPÈRE ANALYSTE, posé à sa date. Un point isolé et non un prolongement de
       // courbe : son horizon (fin 2027) est bien au-delà du dernier mois que nos taux de
@@ -298,7 +298,7 @@ const tauxPlot = () => {
       // dernière ligne : depuis que la courbe brute se prolonge, les derniers points ont
       // un `observed` nul et l'étiquette se serait affichée « NaN % » dans le vide.
       Plot.text(histo(R.series).slice(-1), {x: (d) => new Date(d.date), y: "observed",
-                text: (d) => " " + nf1.format(d.observed) + " %", fill: series.brick,
+                text: (d) => " " + nf1.format(d.observed) + " %", fill: donnees.realise,
                 textAnchor: "start", dx: 6, dy: 12, fontWeight: 700}),
       Plot.crosshairX(rows, {x: (d) => new Date(d.date), y: "modelled", color: ui.subtle}),
       Plot.tip(rows, Plot.pointerX({
@@ -376,14 +376,14 @@ if (R) display(html`<div class="hm-panels">
 if (R && R.projected.length) display(html`<div class="hm-note">
   <p><strong>Comment lire ces trois courbes.</strong></p>
   <ul>
-    <li><b style="color:${series.brick}">Le taux réellement pratiqué</b> — le taux moyen
+    <li><b style="color:${donnees.realise}">Le taux réellement pratiqué</b> — le taux moyen
     des nouveaux crédits à l'habitat en France, publié par la BCE. Il s'arrête à
     ${fmtMonthFR(new Date(R.series[R.series.length - 1].date))}, dernier mois publié.</li>
     <li><b style="color:${series.blue}">La sortie brute du modèle</b> — ce que la formule
     donne à partir des taux de marché d'il y a ${R.lag} mois. Elle continue au-delà du
     réel, puisque ces taux de marché-là sont déjà connus. Elle est plus nerveuse que le
     réel : les marchés bougent chaque jour, les barèmes bancaires par paliers.</li>
-    <li><b style="color:${series.green}">Ce que nous publions</b> — la même sortie brute,
+    <li><b style="color:${donnees.prevision}">Ce que nous publions</b> — la même sortie brute,
     recalée sur le dernier taux réellement pratiqué.</li>
   </ul>
   <p>L'écart entre la courbe bleue et la verte, aujourd'hui
@@ -594,7 +594,7 @@ if (T && T.fit && T.fit.residuals && T.fit.residuals.length) {
     sousTitre: "Observé moins ajusté, en ventes sur 12 mois ; un modèle sain donnerait un nuage sans forme autour de zéro",
     source: "IGEDD ; ajustement du modèle du site",
     rows: T.fit.residuals.map((d) => ({date: d.date, value: d.resid, series: "Résidu"})),
-    meta: [{name: "Résidu", color: series.brick}],
+    meta: [{name: "Résidu", color: series.ink}],
     yLabel: "Écart (ventes sur 12 mois)", baseline: 0, lastLabels: false,
     valueFmt: (v) => nf0.format(v), height: 200, width,
     filename: "previsions-residus-etage-2"
@@ -631,9 +631,9 @@ if (T && T.fit && RATIOS_SE.length) display(html`<p>Conséquence sur l'incertitu
 // que rien ne dise pourquoi : impossible de voir que tout ce qui est à DROITE du trait a
 // été produit sans avoir vu la suite. C'est aussi ce qui faisait chercher le futur ici —
 // un graphique qui ne montre pas sa frontière ressemble à une prévision inachevée.
-const META_BT = [{name: "Ventes réellement observées (IGEDD)", color: series.brick},
+const META_BT = [{name: "Ventes réellement observées (IGEDD)", color: donnees.realise},
                  {name: "Ce que le modèle annonçait, sans avoir vu la suite",
-                  color: series.blue, dash: true}];
+                  color: donnees.prevision, dash: true}];
 if (T) {
   display(multiLine({
     rows: [
@@ -1053,9 +1053,9 @@ if (sens) display(html`<div class="hm-panels">
       marks: [
         Plot.lineY(sens.curve, {x: "lag", y: "r2", stroke: series.blue, strokeWidth: 2}),
         Plot.dot(sens.curve.filter((p) => p.lag === sens.retained_lag),
-                 {x: "lag", y: "r2", fill: series.brick, r: 5}),
+                 {x: "lag", y: "r2", fill: series.ink, r: 5}),
         Plot.dot(sens.curve.filter((p) => p.lag === lagN),
-                 {x: "lag", y: "r2", stroke: series.brick, r: 8, strokeWidth: 2})
+                 {x: "lag", y: "r2", stroke: series.ink, r: 8, strokeWidth: 2})
       ]
     }), sens.curve, "previsions-sensibilite-decalage-" + predictor)})}
     <div class="hm-caption">Point plein = décalage retenu · cercle = votre choix.</div>
@@ -1089,7 +1089,7 @@ if (sens) display(multiLine({
               series: `${predictorLabels[predictor]} décalé +${lagN} m`};
     }))
   ],
-  meta: [{name: "Ventes (cumul 12 mois)", color: series.brick},
+  meta: [{name: "Ventes (cumul 12 mois)", color: series.ink},
          {name: `${predictorLabels[predictor]} décalé +${lagN} m`, color: series.blue, dash: true}],
   yLabel: "Écarts-types (séries centrées-réduites)", height: 320,
   yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " σ", width,

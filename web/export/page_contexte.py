@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from commun import (COLOR_BLUE, COLOR_BRICK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
+from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
                     jour_mois_annee, mois_annee)
 
 import actualites as actu                       # noqa: E402
@@ -71,10 +71,10 @@ def build_macro(con, frames: dict) -> dict:
                     rows.append({"date": r["date"], "series": name, "value": r["value"]})
         bls = {"rows": rows,
                "meta": [{"name": "Réalisé (3 derniers mois)", "color": "#9AA5B1"},
-                        {"name": "Perspectives (3 prochains mois)", "color": COLOR_BRICK, "dash": None}]}
+                        {"name": "Perspectives (3 prochains mois)", "color": COLOR_INK, "dash": None}]}
 
     # Rénovation, conditionnel.
-    reno_defs = [("Reno_Activite_Batiment", "Activité passée — second œuvre", COLOR_BRICK),
+    reno_defs = [("Reno_Activite_Batiment", "Activité passée — second œuvre", COLOR_INK),
                  ("Reno_Activite_Prevue", "Activité prévue — second œuvre", COLOR_GREEN)]
     reno = [{"title": name, "color": color, "rows": series(col)}
             for col, name, color in reno_defs if col in macro_cols]

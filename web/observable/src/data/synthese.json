@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:44:54+00:00",
+  "generated_at": "2026-12-07T09:56:10+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -184,7 +184,7 @@
       {
         "key": "permis",
         "name": "Permis de construire",
-        "color": "#E64A19",
+        "color": "#1F2A3C",
         "dash": null
       },
       {

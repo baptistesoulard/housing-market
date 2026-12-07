@@ -5,7 +5,7 @@ toc: true
 
 ```js
 import {cardGrid, kpiCard, legendStatic, withCsvExport, cadreGraphique, filterYears, nf0, nf1, fmtMonthFR, Plot, TIP, d3} from "./components/hm.js";
-import {series, ui} from "./components/theme.js";
+import {series, donnees, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
 ```
@@ -193,11 +193,11 @@ const XDOM = P && P.available && T ? (() => {
 
 ```js
 const LEGENDE_PROJ = P && P.available ? legendStatic([
-  {name: "Ventes réellement observées", color: series.brick},
-  {name: "Projection du modèle", color: series.blue, dash: true},
+  {name: "Ventes réellement observées", color: donnees.realise},
+  {name: "Projection du modèle", color: donnees.prevision, dash: true},
   {name: "Fourchette probable (8 cas sur 10)", color: "rgba(230, 74, 25, 0.25)"},
-  ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: series.violet, shape: "bar"}] : []),
-  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: series.gold, shape: "diamond"}] : []),
+  ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: donnees.comparaison, shape: "bar"}] : []),
+  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: donnees.comparaison, shape: "diamond"}] : []),
 ]) : null;
 ```
 
@@ -220,9 +220,9 @@ if (P && P.available) {
       x: {type: "utc", label: null, domain: XDOM},
       y: {label: "Ventes sur 12 mois", grid: true, zero: false, tickFormat: (v) => nf0.format(v)},
       marks: [
-        Plot.areaY(bande, {x: "date", y1: "lo", y2: "hi", fill: series.brick, fillOpacity: 0.12}),
-        Plot.lineY(observe, {x: "date", y: "v", stroke: series.brick, strokeWidth: 2.4}),
-        Plot.lineY(projete, {x: "date", y: "v", stroke: series.blue, strokeWidth: 2.4, strokeDasharray: "5 3"}),
+        Plot.areaY(bande, {x: "date", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}),
+        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
+        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "5 3"}),
         // Le dernier chiffre publié, nommé : c'est la frontière entre ce qu'on sait et ce
         // que le modèle annonce.
         Plot.ruleX([projete[0]], {x: "date", stroke: ui.subtle, strokeDasharray: "2 3"}),
@@ -230,18 +230,18 @@ if (P && P.available) {
                                  fill: ui.subtle, fontSize: 11, textAnchor: "middle"}),
         // L'échéance du verdict, posée sur la courbe : le chiffre de la phrase de tête se
         // retrouve ainsi à sa place.
-        Plot.dot(cible, {x: "date", y: "v", r: 4.5, fill: series.blue, stroke: "white", strokeWidth: 2}),
+        Plot.dot(cible, {x: "date", y: "v", r: 4.5, fill: donnees.prevision, stroke: "white", strokeWidth: 2}),
         // Ancrée à GAUCHE du point : à droite, elle sortait du cadre sur téléphone.
-        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 700, fill: series.blue, fontSize: 12,
+        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 700, fill: donnees.prevision, fontSize: 12,
                           stroke: "white", strokeWidth: 4, paintOrder: "stroke",
                           text: (d) => `${V.target_month} : ≈ ${k1(d.v)}`}),
         // Le repère FNAIM : un segment sur décembre, jamais une courbe — leur chiffre est un
         // total d'année, comparable au nôtre à ce mois-là seulement.
         B ? Plot.ruleX([B], {x: (d) => new Date(d.date), y1: "lo", y2: "hi",
-                             stroke: series.violet, strokeWidth: 6, strokeOpacity: 0.45}) : null,
+                             stroke: donnees.comparaison, strokeWidth: 6, strokeOpacity: 0.45}) : null,
         // Le scénario BPCE : un POINT (chiffre unique, sans fourchette), sur décembre.
         BB ? Plot.dot([BB], {x: (d) => new Date(d.date), y: "lo", r: 5, symbol: "diamond",
-                             fill: series.gold, stroke: "white", strokeWidth: 1.5}) : null,
+                             fill: donnees.comparaison, stroke: "white", strokeWidth: 1.5}) : null,
         // Au survol : sans ces vignettes, les repères ne disaient rien de ce qu'ils sont.
         B ? Plot.tip([B], Plot.pointer({x: (d) => new Date(d.date), y: (d) => (d.lo + d.hi) / 2, maxRadius: 60, ...TIP,
           title: (d) => `Prévision ${d.source} ${d.annee}\n${k1(d.lo)} à ${k1(d.hi)} ventes sur l'année`})) : null,
@@ -566,8 +566,8 @@ if (sc) {
     sousTitre: "Ventes de logements anciens sur douze mois · le scénario se lit en fin de projection",
     dernier: `${moisObserve} (observé)`,
     legende: legendStatic([
-      {name: "Ventes observées", color: series.brick},
-      {name: "Prévision centrale", color: series.blue, dash: true},
+      {name: "Ventes observées", color: donnees.realise},
+      {name: "Prévision centrale", color: donnees.prevision, dash: true},
       {name: "Niveau atteint dans le scénario", color: series.gold}]),
     source: "IGEDD ; scénario calculé avec le modèle du site",
     children: Plot.plot({
@@ -577,8 +577,8 @@ if (sc) {
           domain: [Math.min(...observe.map((d) => d.v), ...projete.map((d) => d.v), sc.scenario) * 0.97,
                    Math.max(...observe.map((d) => d.v), ...projete.map((d) => d.v), sc.scenario) * 1.03]},
       marks: [
-        Plot.lineY(observe, {x: "date", y: "v", stroke: series.brick, strokeWidth: 2.4}),
-        Plot.lineY(projete, {x: "date", y: "v", stroke: series.blue, strokeWidth: 2.4, strokeDasharray: "5 3"}),
+        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
+        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "5 3"}),
         ecart ? Plot.ruleX([{date: fin}], {x: "date", y1: sc.centrale, y2: sc.scenario, stroke: series.gold, strokeWidth: 2}) : null,
         Plot.dot([{date: fin, v: sc.scenario}], {x: "date", y: "v", r: 6, fill: series.gold, stroke: "white", strokeWidth: 2}),
         Plot.text([{date: fin, v: sc.scenario}], {x: "date", y: "v", dx: 10, textAnchor: "start", fontWeight: 700,
