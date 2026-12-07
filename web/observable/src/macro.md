@@ -56,7 +56,7 @@ function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(n
 <div class="hm-caption">Les quatre indicateurs qui décrivent la capacité et l'envie d'acheter : moral des ménages, coût de l'argent, intentions déclarées et marché du travail.</div>
 
 <div class="hm-panels">
-  ${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.brick}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "macro-confiance-menages",
+  ${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "macro-confiance-menages",
     titre: "Confiance des ménages", sousTitre: "Indicateur synthétique CVS, base 100 = moyenne de longue période · France", source: "INSEE, enquête de conjoncture auprès des ménages"})}
   ${multiLine({rows: filterYears(macro.rates.rows, rangeM), meta: macro.rates.meta, active: visR, yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-taux-interet",
     titre: "Taux du crédit habitat et taux de marché", sousTitre: "Crédit habitat toutes durées, Euribor 3 mois, OAT 10 ans, en %", legende: legend(macro.rates.meta, visR, toggleR),
@@ -66,7 +66,7 @@ function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(n
 <div class="hm-panels">
   ${multiLine({rows: filterYears(macro.intentions, rangeM).map((d) => ({...d, series: "Intentions d'achat"})), meta: [{name: "Intentions d'achat", color: series.blue}], yLabel: "Écarts-types", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v), filename: "macro-intentions-achat",
     titre: "Intentions d'achat de logement dans l'année", sousTitre: "Solde CVS centré-réduit, en écarts-types (0 = moyenne de long terme) · France", source: "INSEE, enquête de conjoncture auprès des ménages"})}
-  ${multiLine({rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.brick}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
+  ${multiLine({rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.ink}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
     titre: "Taux de chômage au sens du BIT", sousTitre: "En % de la population active · France hors Mayotte", source: "INSEE"})}
 </div>
 
@@ -98,7 +98,7 @@ function creditCum() {
   const meta = [{name: "Total (y.c. renégo.)", color: series.green}];
   if (cr.has_split) {
     rows.push(...filterYears(cr.cum, rangeM).filter((d) => d.pure != null).map((d) => ({date: d.date, series: "Hors renégociations", value: d.pure})));
-    meta.push({name: "Hors renégociations", color: series.brick, dash: true});
+    meta.push({name: "Hors renégociations", color: series.ink, dash: true});
   }
   return multiLine({rows, meta, yLabel: "Md€", valueFmt: (v) => nf0.format(v), filename: "macro-credits-production-cumulee",
     titre: "Production de crédits à l'habitat sur 12 mois", sousTitre: "Cumul sur 12 mois glissants, en milliards d'euros", source: SOURCE_CREDITS});

@@ -11,7 +11,7 @@ import itertools
 
 import pandas as pd
 
-from commun import (COLOR_BLUE, COLOR_BRICK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_TEXT,
+from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_TEXT,
                     derniere_date, horodatage, iso_mois, ligne_niveau, lignes, milliers,
                     mois_annee, pct, pt, surface, trimestre_annee)
 from mesures import decomposition_surface, taux_transformation
@@ -81,7 +81,7 @@ def build_neuf(con, frames: dict) -> dict:
     # --- Série principale SIT@DEL (national, tous types) : brut + 12M + 6M + 3M (SQL) --
     roll = q.monthly(con, "sitadel", ["Permis", "MisesEnChantier"], (12, 6, 3))
     series_meta = [
-        {"key": "permis", "name": "Permis de construire", "color": COLOR_BRICK, "dash": None,
+        {"key": "permis", "name": "Permis de construire", "color": COLOR_INK, "dash": None,
          "raw": "Permis", "r12": "Permis_12M", "r6": "Permis_6M", "r3": "Permis_3M"},
         {"key": "mises", "name": "Mises en chantier", "color": COLOR_TEXT, "dash": "dash",
          "raw": "MisesEnChantier", "r12": "MisesEnChantier_12M", "r6": "MisesEnChantier_6M",
@@ -175,7 +175,7 @@ def build_neuf(con, frames: dict) -> dict:
 
     # --- Individuel vs collectif -------------------------------------------------------
     iv_groups = [
-        ("Maison individuelle pure", ana.SITADEL_INDIVIDUEL_PUR, COLOR_BRICK),
+        ("Maison individuelle pure", ana.SITADEL_INDIVIDUEL_PUR, COLOR_INK),
         ("Individuel total (pur + groupé)", ana.SITADEL_INDIVIDUEL, COLOR_TERRACOTTA),
         ("Collectif", ana.SITADEL_COLLECTIF, COLOR_BLUE),
     ]
@@ -381,9 +381,9 @@ def _surfaces(con) -> dict:
             "permis": _points(decomp["permis"], "surface autorisée")},
         "indices": indices,
         "meta": {"chantiers": [{"name": "Logements commencés", "color": COLOR_TEXT},
-                               {"name": "Surface commencée (m²)", "color": COLOR_BRICK}],
+                               {"name": "Surface commencée (m²)", "color": COLOR_INK}],
                  "permis": [{"name": "Logements autorisés", "color": COLOR_TEXT},
-                            {"name": "Surface autorisée (m²)", "color": COLOR_BRICK}]},
+                            {"name": "Surface autorisée (m²)", "color": COLOR_INK}]},
     }
 
 
@@ -411,7 +411,7 @@ def build_ancien(con, frames: dict) -> dict:
     if "Prix_Ancien_Ensemble" in macro_cols:
         labels = {"Prix_Ancien_Ensemble": "Ensemble", "Prix_Ancien_Appartements": "Appartements",
                   "Prix_Ancien_Maisons": "Maisons"}
-        colors = {"Prix_Ancien_Ensemble": COLOR_BRICK, "Prix_Ancien_Appartements": COLOR_BLUE,
+        colors = {"Prix_Ancien_Ensemble": COLOR_INK, "Prix_Ancien_Appartements": COLOR_BLUE,
                   "Prix_Ancien_Maisons": COLOR_GREEN}
         cols = [c for c in labels if c in macro_cols]
 
@@ -457,7 +457,7 @@ def build_ancien(con, frames: dict) -> dict:
             _nmap = {"neuf": ("Prix_Neuf", "Neuf"), "ancien": ("Prix_Ancien_Ensemble", "Ancien")}
             new_vs_old = {"available": True, "levels": _long(_nmap), "yoy": _long(_nmap, yoy=True),
                           "series_meta": [{"key": "neuf", "name": "Neuf", "color": COLOR_BLUE},
-                                          {"key": "ancien", "name": "Ancien", "color": COLOR_BRICK}]}
+                                          {"key": "ancien", "name": "Ancien", "color": COLOR_INK}]}
 
         prix = {"available": True, "kpis": p_kpis,
                 "last_date": last_date,

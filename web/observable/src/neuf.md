@@ -229,7 +229,7 @@ function sfDecomposition() {
     x: {label: `Écart à la moyenne ${DC.ref_label}, en points de %`, grid: true, domain: bornes},
     y: {label: null, domain: effets.map((d) => d.effet)},
     marks: [
-      Plot.barX(effets, {y: "effet", x: "v", fill: (d) => d.effet.startsWith("Total") ? series.brick : series.violet, fillOpacity: 0.85}),
+      Plot.barX(effets, {y: "effet", x: "v", fill: (d) => d.effet.startsWith("Total") ? series.ink : series.violet, fillOpacity: 0.85}),
       Plot.ruleX([0]),
       // Deux marques : l'ancrage et le décalage de Plot.text sont des constantes.
       Plot.text(effets.filter((d) => d.v < 0), {y: "effet", x: "v", text: "txt", fontWeight: 700, textAnchor: "end", dx: -6}),
@@ -301,8 +301,8 @@ function eclnDelai() {
   const rows = filterYears(e.delai_rows, rangeN).map((d) => ({...d, _x: new Date(d.date)}));
   const plot = Plot.plot({height: 340, marginLeft: 48, marginRight: 60, y: {label: "Mois", grid: true, zero: true}, x: {label: null},
     marks: [
-      Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.brick, fillOpacity: 0.12}),
-      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.brick, strokeWidth: 2.4}),
+      Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.ink, fillOpacity: 0.12}),
+      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.ink, strokeWidth: 2.4}),
       Plot.ruleY([24], {stroke: "grey", strokeDasharray: "4,4"}),
       Plot.text([{x: rows.at(-1)._x, y: 24}], {x: "x", y: "y", text: () => "≈ 2 ans", dy: -8, fill: "grey"}),
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "delai_mois", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.delai_mois)} mois`})),
@@ -318,7 +318,7 @@ function eclnCat() {
   for (const d of filterYears(e.cat_rows, rangeN)) for (const k of Object.keys(map)) rows.push({date: d.date, cat: map[k], value: d[k]});
   const plotRows = rows.map((r) => ({...r, date: new Date(r.date)}));
   const plot = Plot.plot({height: 340, marginLeft: 54, x: {label: null}, y: {label: "Réservations", grid: true},
-    color: {domain: ["Particuliers", "Bailleurs sociaux", "Investisseurs institutionnels"], range: [series.brick, series.blue, series.gold], legend: true},
+    color: {domain: ["Particuliers", "Bailleurs sociaux", "Investisseurs institutionnels"], range: [series.ink, series.blue, series.gold], legend: true},
     marks: [Plot.rectY(plotRows, {x: "date", y: "value", fill: "cat", interval: "3 months", tip: {...TIP}}), Plot.ruleY([0])]});
   return cadreGraphique({titre: "Réservations de logements neufs par type d'acquéreur",
     sousTitre: "Logements réservés par trimestre · France", dernier: rows, source: "SDES, ECLN (CVS-CJO)",
@@ -442,10 +442,10 @@ if (TR && TR.lag_profile.length) display(cadreGraphique({
   // libellé de l'axe Y, rendu par Plot juste au-dessus du cadre au même endroit.
   y: {label: "R² du lien permis → chantiers", grid: true, zero: true, domain: [0, TR.lag_profile[0].r2 * 1.2]},
   marks: [
-    Plot.lineY(TR.lag_profile, {x: "lag", y: "r2", stroke: series.brick, strokeWidth: 2.2}),
-    Plot.dot(TR.lag_profile.slice(0, 1), {x: "lag", y: "r2", fill: series.brick, r: 5.5}),
+    Plot.lineY(TR.lag_profile, {x: "lag", y: "r2", stroke: series.ink, strokeWidth: 2.2}),
+    Plot.dot(TR.lag_profile.slice(0, 1), {x: "lag", y: "r2", fill: series.ink, r: 5.5}),
     Plot.text(TR.lag_profile.slice(0, 1), {x: "lag", y: "r2", dy: -14, dx: 6,
-              text: () => "maximum à 0 mois", fill: series.brick, fontWeight: 600,
+              text: () => "maximum à 0 mois", fill: series.ink, fontWeight: 600,
               textAnchor: "start"}),
     Plot.tip(TR.lag_profile, Plot.pointerX({
       x: "lag", y: "r2", ...TIP,

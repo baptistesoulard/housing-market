@@ -338,7 +338,7 @@ if (bestDriver) {
   display(multiLine({
     rows: [...[...gs.entries()].map(([k, v]) => ({date: moisIso(k), value: v * 100, series: "Vos ventes"})),
            ...gdShift.filter((r) => debut == null || r.date >= moisIso(debut)).map((r) => ({...r, series: nomInd}))],
-    meta: [{name: "Vos ventes", color: series.brick}, {name: nomInd, color: series.blue, dash: true}],
+    meta: [{name: "Vos ventes", color: series.ink}, {name: nomInd, color: series.blue, dash: true}],
     yLabel: "Évolution sur un an (%)", height: 340, yPct: true, lastLabels: false,
     valueFmt: (v) => `${v > 0 ? "+" : ""}${nf1.format(v)} %`, width,
     splitAt: bestDriver.fit.debut_test ? {date: bestDriver.fit.debut_test, label: "jugé ici, sans l'avoir vu →"} : null,

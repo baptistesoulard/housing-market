@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from commun import (COLOR_BRICK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
+from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
                     jalons_a_venir, veille_a_jour, ligne_momentum, ligne_niveau, milliers, mois_annee,
                     pastille, pct, pt, renvoi, statut_annuel, statut_seq)
 from mesures import stock_neuf, taux_transformation
@@ -198,7 +198,7 @@ def graphique(roll_sit, roll_va) -> dict:
     base = ana.base_100(merged, idx_cols)
 
     series_defs = [
-        ("Permis_12M", "permis", "Permis de construire", COLOR_BRICK, None),
+        ("Permis_12M", "permis", "Permis de construire", COLOR_INK, None),
         ("MisesEnChantier_12M", "mises", "Mises en chantier", COLOR_TEXT, "dash"),
         ("Transactions_12M", "transactions", "Ventes anciennes", COLOR_GREEN, None),
     ]

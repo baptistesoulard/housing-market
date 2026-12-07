@@ -5,7 +5,7 @@ toc: true
 
 ```js
 import {cardGrid, kpiCard, multiLine, withCsvExport, cadreGraphique, enParagraphes, legendStatic, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP} from "./components/hm.js";
-import {series, ui} from "./components/theme.js";
+import {series, donnees, delta, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 const A = await FileAttachment("./data/archive.json").json();
 // Pour dire jusqu'où la projection BOUGE encore (`informative_months`) : cette page juge
@@ -132,10 +132,10 @@ const spotChoix = spot.slice(0, COULEURS_SPOT.length).map((k, i) => {
 const dernierReel = reel[reel.length - 1];
 
 const legende = [
-  {name: "Ventes réelles (cumul 12 mois)", color: series.brick},
+  {name: "Ventes réelles (cumul 12 mois)", color: donnees.realise},
   {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
   {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
-   color: series.green, dash: true},
+   color: donnees.prevision, dash: true},
 ].concat(spotChoix.map((c) => ({
   name: `Millésime ${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`,
   color: c.color})));
@@ -169,8 +169,8 @@ display(cadreGraphique({
     // La bande de la prévision en cours, sous les traits : c'est elle que les millésimes
     // à venir viendront juger.
     encours.length ? Plot.areaY(encours, {x: "date", y1: "lo", y2: "hi",
-                                          fill: series.green, fillOpacity: 0.1}) : null,
-    encours.length ? Plot.line(encours, {x: "date", y: "predicted", stroke: series.green,
+                                          fill: donnees.fourchette, fillOpacity: 0.1}) : null,
+    encours.length ? Plot.line(encours, {x: "date", y: "predicted", stroke: donnees.prevision,
                                          strokeWidth: 2, strokeDasharray: "5 3"}) : null,
     ...spotChoix.flatMap((c) => [
       Plot.line(c.rows, {x: "date", y: "value", stroke: c.color, strokeWidth: 2.5}),
@@ -178,8 +178,8 @@ display(cadreGraphique({
                              stroke: "white", strokeWidth: 2}),
     ]),
     // Le réalisé passe DERNIER : il doit rester lisible par-dessus le nuage.
-    Plot.line(reel, {x: "date", y: "value", stroke: series.brick, strokeWidth: 2.5}),
-    Plot.dot([dernierReel], {x: "date", y: "value", r: 4.5, fill: series.brick,
+    Plot.line(reel, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.5}),
+    Plot.dot([dernierReel], {x: "date", y: "value", r: 4.5, fill: donnees.realise,
                              stroke: "white", strokeWidth: 2}),
     Plot.crosshairX(reel, {x: "date", y: "value", color: ui.subtle}),
     Plot.tip(reel, Plot.pointerX({
@@ -215,13 +215,13 @@ const finLignes = ["Notre modèle", A.naive_label].map((s) => {
 display(cadreGraphique({
   titre: "Erreur moyenne des prévisions selon leur horizon",
   sousTitre: "Écart au réalisé, en %, sur tous les millésimes rétro-simulés depuis 2009 · ventes de logements anciens",
-  legende: legendStatic([{name: "Notre modèle", color: series.brick}, {name: A.naive_label, color: series.blue}]),
+  legende: legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}]),
   source: SOURCE_ARCHIVE,
   children: withCsvExport(Plot.plot({
   width, height: 360, marginLeft: 52, marginRight: 118, marginBottom: 42,
   x: {label: "Horizon de la prévision (mois)", ticks: [1, 3, 6, 9, 12, 15, 18], grid: false},
   y: {label: "Erreur moyenne (%)", grid: true, domain: [0, yMaxErr]},
-  color: {domain: ["Notre modèle", A.naive_label], range: [series.brick, series.blue]},
+  color: {domain: ["Notre modèle", A.naive_label], range: [donnees.prevision, donnees.comparaison]},
   marks: [
     // La zone où le modèle PERD. La montrer est le propos de ce graphique : la masquer
     // derrière un score moyen unique reviendrait à vendre le modèle au-delà de son domaine.
@@ -303,11 +303,11 @@ if (EP.length) display(cadreGraphique({
   width, height: 42 + EP.length * 38, marginLeft: 220, marginRight: 60, marginTop: 26,
   x: {label: "Erreur moyenne (%)", grid: true, domain: [0, Math.max(...EP.map((e) => e.naive_mape)) * 1.1]},
   y: {label: null, domain: EP.map((e) => e.label)},
-  color: {domain: ["Notre modèle", A.naive_label], range: [series.brick, series.blue], legend: true},
+  color: {domain: ["Notre modèle", A.naive_label], range: [donnees.prevision, donnees.comparaison], legend: true},
   marks: [
     Plot.ruleY(EP, {y: "label", x1: "mape", x2: "naive_mape", stroke: ui.border, strokeWidth: 2}),
-    Plot.dot(EP, {y: "label", x: "naive_mape", fill: series.blue, r: 5.5}),
-    Plot.dot(EP, {y: "label", x: "mape", fill: series.brick, r: 5.5}),
+    Plot.dot(EP, {y: "label", x: "naive_mape", fill: donnees.comparaison, r: 5.5}),
+    Plot.dot(EP, {y: "label", x: "mape", fill: donnees.prevision, r: 5.5}),
     Plot.text(EP, {y: "label", x: "naive_mape", dx: 14, textAnchor: "start",
                    // Même convention que partout ailleurs : l'erreur ÉVITÉE est positive
                    // quand le modèle fait mieux (« +42 % »). Elle s'écrivait « −42 % » ici, et
@@ -315,7 +315,7 @@ if (EP.length) display(cadreGraphique({
                    text: (e) => (Math.abs(e.skill) < 0.01 ? "égalité"
                      : e.skill > 0 ? `+${nf0.format(e.skill * 100)} %` : "perd"),
                    fill: (e) => (Math.abs(e.skill) < 0.01 ? ui.subtle
-                     : e.skill > 0 ? series.green : series.brick), fontWeight: 600}),
+                     : e.skill > 0 ? delta.positive : delta.negative), fontWeight: 600}),
     Plot.tip(EP, Plot.pointer({
       y: "label", x: "mape", ...TIP,
       title: (e) => `${e.label}
@@ -457,7 +457,7 @@ if (A.holt_winters_direct) display(html`<p class="hm-caption">${A.holt_winters_d
 const CMP = A.comparaison ?? null;
 // Une décimale TOUJOURS : « 5 % » à côté de « 5,3 % » se lit comme un chiffre moins précis.
 const pct1 = (v) => v.toLocaleString("fr-FR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + " %";
-const CMP_COULEURS = {naive: ui.greyLine, modele: series.blue, holt_winters: series.gold,
+const CMP_COULEURS = {naive: ui.greyLine, modele: donnees.prevision, holt_winters: series.gold,
                       timestral: series.violet, combinaison: series.green};
 
 // Les dix-huit mois de chaque méthode, millésime par millésime. L'export n'envoie que ce
@@ -548,7 +548,7 @@ if (CMP_TRAJ.length) {
     sousTitre: "Dix-huit mois de prévision à partir des seules données connues à cette date, face aux ventes réelles (cumul 12 mois)",
     dernier: reelFenetre, source: "IGEDD (ventes réalisées) ; méthodes rétro-simulées par le site",
     legende: legendStatic([
-      {name: "Ventes réelles (cumul 12 mois)", color: series.brick},
+      {name: "Ventes réelles (cumul 12 mois)", color: donnees.realise},
       ...actives.map((m) => ({name: m.label, color: CMP_COULEURS[m.cle], dash: true}))]),
     children: withCsvExport(Plot.plot({
     width, height: 360, marginLeft: 62, marginRight: 16,
@@ -562,7 +562,7 @@ if (CMP_TRAJ.length) {
       Plot.line(lignes, {x: "date", y: "value", z: "serie",
                          stroke: (r) => CMP_COULEURS[r.cle], strokeWidth: 2,
                          strokeDasharray: "5 3"}),
-      Plot.line(reelFenetre, {x: "date", y: "value", stroke: series.brick, strokeWidth: 2.5}),
+      Plot.line(reelFenetre, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.5}),
       Plot.tip(lignes, Plot.pointer({x: "date", y: "value", ...TIP,
         title: (r) => `${moisFR(r.date.toISOString().slice(0, 10))}\n${r.serie} : ${nf0.format(r.value)}`})),
     ],
@@ -577,7 +577,7 @@ if (CMP_TRAJ.length) {
 if (CMP_TRAJ.length) {
   const h = CMP.horizon_courbe - 1;
   const REEL_CMP = "Ventes réelles (cumul 12 mois)";
-  const meta = [{name: REEL_CMP, color: series.brick}].concat(
+  const meta = [{name: REEL_CMP, color: donnees.realise}].concat(
     CMP.methodes.map((m) => ({name: m.label, color: CMP_COULEURS[m.cle], dash: m.cle === "naive"})));
   display(multiLine({
     rows: CMP_TRAJ.flatMap((t) => {

@@ -3,60 +3,68 @@
 export const THEME = {
   "brand": {
     "bg": "#FFFFFF",
-    "surface": "#F5F5F5",
-    "ink": "#2D3748",
-    "brick": "#E64A19",
-    "terracotta": "#D0A37D",
-    "sunflower": "#FBC02D",
-    "blue": "#64B5F6",
+    "surface": "#F6F7F9",
+    "ink": "#1F2A3C",
+    "accent": "#C2410C",
+    "blue": "#1F78B4",
     "green": "#388E3C"
   },
   "series": {
-    "brick": "#E64A19",
+    "ink": "#1F2A3C",
     "blue": "#1F78B4",
     "green": "#388E3C",
     "violet": "#6A4C93",
     "gold": "#B07D10"
   },
+  "donnees": {
+    "realise": "#1F2A3C",
+    "prevision": "#C2410C",
+    "fourchette": "#C2410C",
+    "comparaison": "#8A94A6"
+  },
   "status": {
     "up": {
-      "fg": "#2E7D32",
-      "bg": "rgba(56,142,60,0.12)"
+      "fg": "#155A8A",
+      "bg": "#E8F1F9",
+      "dot": "#1F78B4"
     },
     "flat": {
-      "fg": "#7A5D00",
-      "bg": "rgba(251,192,45,0.20)"
+      "fg": "#3D4757",
+      "bg": "#EEF0F3",
+      "dot": "#5B6576"
     },
     "down": {
-      "fg": "#B23A12",
-      "bg": "rgba(230,74,25,0.12)"
+      "fg": "#A3360F",
+      "bg": "#FBECE6",
+      "dot": "#B23A12"
     },
     "unknown": {
-      "fg": "#555555",
-      "bg": "#ECECEC"
+      "fg": "#4A5568",
+      "bg": "#F1F2F4",
+      "dot": "#8A94A6"
     }
   },
   "delta": {
-    "positive": "#2E7D32",
-    "negative": "#C0392B",
-    "neutral": "#7A7A7A"
+    "positive": "#155A8A",
+    "negative": "#A3360F",
+    "neutral": "#3D4757"
   },
   "ui": {
-    "link": "#1565C0",
-    "subtle": "#6c757d",
+    "link": "#1557A8",
+    "subtle": "#4A5568",
     "muted": "#4A5568",
-    "rule": "#B0B7C3",
-    "greyLine": "#9AA5B1",
-    "border": "#E7E9ED",
+    "rule": "#B7BFCB",
+    "greyLine": "#8A94A6",
+    "border": "#E3E6EB",
     "borderLight": "#EDEFF2"
   },
   "font": {
     "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif"
   },
   "bandeau": {
-    "realise": "#EEF1F5",
-    "prevision": "#FF8A65",
-    "fourchette": "#FF8A65",
+    "realise": "#F1F3F6",
+    "prevision": "#F08A5D",
+    "fourchette": "#F08A5D",
     "grille": "rgba(255,255,255,0.14)",
     "texte": "rgba(255,255,255,0.80)"
   },
@@ -85,7 +93,7 @@ export const THEME = {
   }
 };
 
-export const {brand, series, status, delta, ui, carte, bandeau} = THEME;
+export const {brand, series, donnees, status, delta, ui, carte, bandeau} = THEME;
 
 // Rampe catégorielle dans son ordre d'assignation (jamais cyclée).
-export const SERIES_ORDER = [series.brick, series.blue, series.green, series.violet, series.gold];
+export const SERIES_ORDER = [series.ink, series.blue, series.green, series.violet, series.gold];

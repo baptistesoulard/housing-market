@@ -21,8 +21,8 @@ export const THEME = JSON.parse(readFileSync(join(_dir, "..", "theme.json"), "ut
 export const MARK_SVG =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
   `<path d="M17 21V28H4V17L12 9L17 14Q22 19 25.6 9.4" fill="none" ` +
-  `stroke="${THEME.brand.brick}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-  `<circle cx="26.6" cy="6.4" r="2.9" fill="${THEME.brand.brick}"/>` +
+  `stroke="${THEME.brand.accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<circle cx="26.6" cy="6.4" r="2.9" fill="${THEME.brand.accent}"/>` +
   `</svg>`;
 
 /** Le même logo en data URI, pour être posé directement dans du CSS (aucune requête). */

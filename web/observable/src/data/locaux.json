@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:51:20+00:00",
+  "generated_at": "2026-12-07T09:56:11+00:00",
   "available": true,
   "regions": {
     "date": "2026-10-01",
@@ -11,7 +11,7 @@
       },
       {
         "type": "Commerce et services",
-        "color": "#E64A19"
+        "color": "#1F2A3C"
       },
       {
         "type": "Équipements publics",
@@ -16344,7 +16344,7 @@
       "type": "Commerce et services",
       "niveau": "Destination",
       "parent": null,
-      "color": "#E64A19",
+      "color": "#1F2A3C",
       "SurfaceChantiers": {
         "val12": 3737574.0,
         "val12_txt": "3,7 M m²",
@@ -16422,7 +16422,7 @@
       "type": "Hôtels",
       "niveau": "Sous-destination",
       "parent": "Commerce et services",
-      "color": "#E64A19",
+      "color": "#1F2A3C",
       "SurfaceChantiers": {
         "val12": 531690.0,
         "val12_txt": "532 000 m²",

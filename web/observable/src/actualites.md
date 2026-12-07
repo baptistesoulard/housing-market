@@ -96,7 +96,7 @@ function timeline(items) {
   const plot = Plot.plot({
     width, height: Math.max(240, 54 + 30 * order.length), marginLeft: 170, marginTop: 30,
     x: {label: null}, y: {domain: order, label: null},
-    color: {domain: ["FR", "EU"], range: [series.brick, series.blue], legend: true, label: "Périmètre"},
+    color: {domain: ["FR", "EU"], range: [series.ink, series.blue], legend: true, label: "Périmètre"},
     symbol: {domain: ["effet", "jalon", "echeance"], range: ["circle", "diamond", "times"],
              legend: true, label: "Type", tickFormat: (t) => A.jalon_types[t].label},
     marks: [

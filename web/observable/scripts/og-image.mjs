@@ -56,7 +56,7 @@ const html = `<!doctype html><meta charset="utf-8">
      sur la police idéale déborderait ailleurs. */
   h1 { font-size: 50px; line-height: 1.1; font-weight: 700; letter-spacing: -1.2px;
        max-width: 20ch; }
-  .rule { width: 104px; height: 7px; border-radius: 4px; background: ${T.brand.brick};
+  .rule { width: 104px; height: 7px; border-radius: 4px; background: ${T.brand.accent};
           margin: 22px 0 20px; }
   .sub { font-size: 26px; line-height: 1.35; color: ${T.ui.muted}; max-width: 34ch; }
   /* L'adresse du site n'est PAS gravée dans l'image : elle vit dans HM_SITE_URL et peut

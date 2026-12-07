@@ -16,12 +16,11 @@ const VARS = Object.entries({
   bg: T.brand.bg,
   surface: T.brand.surface,
   ink: T.brand.ink,
-  brick: T.brand.brick,
-  // `brick` plafonne à 3,92:1 sur blanc — sous les 4,5:1 qu'exige du texte. Bon pour un
-  // fond ou une bordure (>= 3:1), pas pour ce que ces mêmes règles écrivent en `color`.
-  // Réutilise `status.down.fg`, déjà calé sur ce seuil (5,99:1) : pas de nouvelle teinte
-  // à valider, juste un second rôle pour une couleur qui a déjà la bonne luminosité.
-  "brick-text": T.status.down.fg,
+  // L'accent de la charte du 2026-12-07 : brique assombrie, 5,2:1 sur blanc, donc bon en
+  // texte comme en fond sous du blanc. `accent-text`, plus sombre (6,8:1), sert au petit
+  // texte coloré (libellés, survols) et aux aplats sous un libellé blanc de petite taille.
+  accent: T.brand.accent,
+  "accent-text": T.status.down.fg,
   blue: T.brand.blue,
   green: T.brand.green,
   // Assombri depuis #1E88E5 (3,68:1 sur blanc, sous les 4,5:1 requis pour du texte) : les
@@ -116,7 +115,7 @@ ${VARS}
 body { font-family: var(--sans-serif); font-size: 16px; line-height: 1.6;
   color: var(--hm-ink); background: var(--hm-bg); }
 h1, h2, h3, h4 { font-family: var(--sans-serif); color: var(--hm-ink); }
-h1 { font-size: 2.25rem; font-weight: 600; border-bottom: 2px solid var(--hm-brick);
+h1 { font-size: 2.25rem; font-weight: 600; border-bottom: 2px solid var(--hm-accent);
   padding-bottom: 8px; margin-bottom: 0.15rem; }
 
 /* --- UNE seule largeur de colonne -------------------------------------------------
@@ -226,8 +225,8 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-shortcut[href] { display: inline-flex; align-items: center; gap: 0.3rem;
   padding: 0.15rem 0.65rem; border: 1px solid var(--hm-border); border-radius: 9999px;
   background: var(--hm-surface); color: var(--hm-ink); text-decoration: none; }
-.hm-shortcut:hover, .hm-shortcut:focus-visible { border-color: var(--hm-brick);
-  color: var(--hm-brick-text); background: var(--hm-bg); }
+.hm-shortcut:hover, .hm-shortcut:focus-visible { border-color: var(--hm-accent);
+  color: var(--hm-accent-text); background: var(--hm-bg); }
 /* Renvoi entre sections JUMELLES (neuf <-> ancien). Les deux pages partagent trois
    sections de même nom, dans le même ordre et avec la même ancre ; ce renvoi est ce qui
    le fait savoir à quelqu'un qui n'a ouvert qu'une des deux. Il est posé sous le chapô de
@@ -280,7 +279,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-schema-boite { border: 1px solid var(--hm-border); border-radius: 8px; padding: 0.4rem 0.7rem;
   background: var(--hm-surface); color: var(--hm-ink); font-size: 0.9rem; min-width: 12rem; }
 .hm-schema-boite--pivot { border-color: var(--hm-blue); }
-.hm-schema-boite--cible { border: 2px solid var(--hm-brick); font-weight: 600; }
+.hm-schema-boite--cible { border: 2px solid var(--hm-accent); font-weight: 600; }
 .hm-schema-boite small { font-weight: 400; color: var(--hm-subtle); }
 .hm-schema-fleche { font-size: 0.82rem; font-weight: 600; color: var(--hm-subtle); white-space: nowrap; min-width: 5.5rem; }
 .hm-schema-note { font-size: 0.9rem; color: var(--hm-ink); }
@@ -308,7 +307,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-scenario { display: flex; flex-direction: column; gap: 0.2rem; text-align: left; font: inherit;
   padding: 0.6rem 0.8rem; border: 1px solid var(--hm-border); border-radius: 8px;
   background: var(--hm-bg); color: var(--hm-ink); cursor: pointer; min-height: 44px; }
-.hm-scenario:hover, .hm-scenario:focus-visible { border-color: var(--hm-brick); }
+.hm-scenario:hover, .hm-scenario:focus-visible { border-color: var(--hm-accent); }
 .hm-scenario-nom { font-weight: 700; font-size: 0.95rem; }
 .hm-scenario-aide { font-size: 0.82rem; color: var(--hm-muted); line-height: 1.4; }
 .hm-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin: 0.6rem 0 0.1rem; }
@@ -349,7 +348,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   cursor: pointer; opacity: 0; transition: opacity 0.15s ease; }
 .hm-chart-card:hover .hm-chart-export,
 .hm-chart-card:focus-within .hm-chart-export { opacity: 1; }
-.hm-chart-export:hover, .hm-chart-export:focus-visible { border-color: var(--hm-brick); color: var(--hm-brick-text); }
+.hm-chart-export:hover, .hm-chart-export:focus-visible { border-color: var(--hm-accent); color: var(--hm-accent-text); }
 details.hm-howto { margin: 0.2rem 0 0.8rem; }
 details.hm-howto summary { cursor: pointer; color: var(--hm-ink); }
 details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
@@ -361,25 +360,25 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-period-label { font-size: 0.82rem; font-weight: 600; color: var(--hm-ink); margin-bottom: 0.15rem; }
 .hm-period-values { position: relative; height: 1.05rem; }
 .hm-period-val { position: absolute; transform: translateX(-50%); white-space: nowrap;
-  font-size: 0.78rem; font-weight: 700; color: var(--hm-brick-text); }
+  font-size: 0.78rem; font-weight: 700; color: var(--hm-accent-text); }
 .hm-period-track { position: relative; height: 20px; }
 .hm-period-rail { position: absolute; top: 8px; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--hm-border); }
-.hm-period-fill { position: absolute; top: 8px; height: 4px; border-radius: 2px; background: var(--hm-brick); }
+.hm-period-fill { position: absolute; top: 8px; height: 4px; border-radius: 2px; background: var(--hm-accent); }
 .hm-period-track input[type="range"] { position: absolute; top: 0; left: 0; width: 100%; height: 20px;
   margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
 .hm-period-track input[type="range"]:focus { outline: none; }
 .hm-period-track input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto;
-  width: 14px; height: 14px; border-radius: 50%; background: var(--hm-brick); border: 2px solid var(--hm-surface);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--hm-accent); border: 2px solid var(--hm-surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); cursor: grab; }
 .hm-period-track input[type="range"]::-moz-range-thumb { pointer-events: auto; box-sizing: border-box;
-  width: 14px; height: 14px; border-radius: 50%; background: var(--hm-brick); border: 2px solid var(--hm-surface);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--hm-accent); border: 2px solid var(--hm-surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); cursor: grab; }
 .hm-period-track input[type="range"]::-moz-range-track { background: transparent; height: 4px; }
 .hm-period-track input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--hm-blue); outline-offset: 1px; }
 .hm-period-track input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--hm-blue); outline-offset: 1px; }
 .hm-period-bounds { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--theme-foreground-muted); }
 .hm-dep-head h1 { margin-bottom: 0.2rem; }
-.hm-absence { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-brick);
+.hm-absence { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
   border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; background: var(--hm-surface); }
 .hm-absence-titre { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
 .hm-absence p { margin: 0.35rem 0; font-size: 0.9rem; }
@@ -399,11 +398,11 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    une fois visité. .hm-cta[href] passe à 0,2,0 et l'emporte ; :visited est répété par
    dessus pour l'état visité, comme le fait déjà .hm-btn--primary[href].
 
-   Le FOND est --hm-brick-text, pas --hm-brick : mesuré dans le navigateur, blanc sur
+   Le FOND est --hm-accent-text, pas --hm-accent : mesuré dans le navigateur, blanc sur
    brick plafonne à 3,92:1, sous les 4,5:1 qu'exige ce libellé (16 px / 600, trop petit
    pour le seuil « grand texte »). Le même jeton assombri sert déjà de fond à .hm-skip,
    pour cette raison exacte, et donne 5,99:1. C'est aussi ce que dit le commentaire de
-   --hm-brick en tête de fichier : bon pour un fond derrière rien, pas derrière du
+   --hm-accent en tête de fichier : bon pour un fond derrière rien, pas derrière du
    texte.
 
    RAYON en pilule (9999px) et PADDING de .hm-btn, dont ce bouton voisine les exemplaires
@@ -412,10 +411,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    ramener à une valeur en pixels. */
 .hm-cta[href], .hm-cta[href]:visited { display: inline-block; margin: 0.5rem 0 1rem;
   padding: 0.5rem 1.1rem;
-  border-radius: 9999px; background: var(--hm-brick-text); color: var(--hm-bg);
+  border-radius: 9999px; background: var(--hm-accent-text); color: var(--hm-bg);
   font-weight: 600; text-decoration: none; }
 .hm-cta:hover { filter: brightness(1.08); }
-.hm-api-offline { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-brick);
+.hm-api-offline { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
   border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; background: var(--hm-surface); }
 .hm-api-offline-title { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
 .hm-api-offline p { margin: 0.35rem 0; font-size: 0.875rem; }
@@ -444,7 +443,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   padding: 0.1rem 2rem 0.1rem 1.5rem;
   color: var(--hm-ink); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.2px;
   background: none; }
-#observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-brick-text); }
+#observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-accent-text); }
 #observablehq-sidebar > ol:first-child > li > a::before {
   content: ""; flex: none; width: 26px; height: 26px;
   background: url("${MARK}") center / contain no-repeat; }
@@ -460,7 +459,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 ${NAV_ICONS}
 /* L'onglet courant : liseré à la couleur de marque (il était au bleu de focus du thème,
    la seule teinte de l'écran qui ne vienne pas de theme.json) et libellé à l'encre. */
-#observablehq-sidebar > section li.observablehq-link-active::before { background: var(--hm-brick); }
+#observablehq-sidebar > section li.observablehq-link-active::before { background: var(--hm-accent); }
 #observablehq-sidebar > section li.observablehq-link-active > a { color: var(--hm-ink); font-weight: 600; }
 /* Titre de section : une étiquette, pas un onglet — petites capitales discrètes, au ras
    des onglets. Le framework le rend en gras à la taille des liens, ce qui le faisait
@@ -509,7 +508,7 @@ ${NAV_ICONS}
    ferait glisser la page latéralement. Le fond plein suffit à produire la rupture ; le
    dépassement n'y ajouterait rien qu'un risque.
 
-   La couleur est DÉRIVÉE des jetons du thème (color-mix sur --hm-ink et --hm-brick) :
+   La couleur est DÉRIVÉE des jetons du thème (color-mix sur --hm-ink et --hm-accent) :
    aucune valeur hexadécimale n'entre ici, conformément à la règle du fichier. Le brick
    n'est qu'une pointe dans le dégradé — theme.json le décrit comme une couleur d'accent,
    à employer avec parcimonie ; un aplat orange plein écraserait la page. */
@@ -525,7 +524,7 @@ ${NAV_ICONS}
   padding: 2.4rem 2.2rem 0; overflow: hidden;
   background: linear-gradient(135deg,
     color-mix(in srgb, var(--hm-ink) 94%, black) 0%,
-    color-mix(in srgb, var(--hm-ink) 74%, var(--hm-brick)) 100%); }
+    color-mix(in srgb, var(--hm-ink) 74%, var(--hm-accent)) 100%); }
 .hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
 .hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
 .hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: 0.74rem;
@@ -594,7 +593,7 @@ ${NAV_ICONS}
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */
 .hm-lead, .hm-lead p { font-size: 1.18rem; line-height: 1.55; color: var(--hm-ink); }
 .hm-lead { margin: 0 0 1.4rem; }
-.hm-rule { width: 88px; height: 4px; border-radius: 2px; background: var(--hm-brick); margin: 0 0 1.3rem; }
+.hm-rule { width: 88px; height: 4px; border-radius: 2px; background: var(--hm-accent); margin: 0 0 1.3rem; }
 .hm-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 0.4rem; }
 /* .hm-btn décore aussi le bouton <button> du formulaire de contact, sans href : le
    qualifier ici casserait ce cas. Le correctif de couleur pour le cas <a> est plus haut
@@ -602,12 +601,12 @@ ${NAV_ICONS}
 .hm-btn { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none;
   padding: 0.5rem 1.1rem; border-radius: 9999px; font-weight: 600; font-size: 0.95rem;
   border: 1px solid var(--hm-border); background: var(--hm-surface); color: var(--hm-ink); }
-/* Fond --hm-brick-text et non --hm-brick, même raison qu'à .hm-cta plus haut : blanc sur
+/* Fond --hm-accent-text et non --hm-accent, même raison qu'à .hm-cta plus haut : blanc sur
    brick mesure 3,92:1, sous les 4,5:1 requis pour ce libellé (15,2 px / 600). Le jeton
    assombri donne 5,99:1. Les deux boutons pleins du site restent ainsi identiques. */
-.hm-btn--primary, .hm-btn--primary:visited { background: var(--hm-brick-text); border-color: var(--hm-brick-text);
+.hm-btn--primary, .hm-btn--primary:visited { background: var(--hm-accent-text); border-color: var(--hm-accent-text);
   color: var(--hm-bg); }
-.hm-btn:hover, .hm-btn:focus-visible { border-color: var(--hm-brick); color: var(--hm-brick-text); background: var(--hm-bg); }
+.hm-btn:hover, .hm-btn:focus-visible { border-color: var(--hm-accent); color: var(--hm-accent-text); background: var(--hm-bg); }
 .hm-btn--primary:hover, .hm-btn--primary:focus-visible { background: var(--hm-ink); border-color: var(--hm-ink);
   color: var(--hm-bg); }
 /* --- Le formulaire de contact (page À propos) -------------------------------------
@@ -631,14 +630,14 @@ ${NAV_ICONS}
   border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; }
 .hm-form textarea { resize: vertical; min-height: 7rem; line-height: 1.55; }
 .hm-form input:focus-visible, .hm-form select:focus-visible, .hm-form textarea:focus-visible {
-  border-color: var(--hm-brick); outline: 2px solid var(--hm-blue); outline-offset: 1px; }
+  border-color: var(--hm-accent); outline: 2px solid var(--hm-blue); outline-offset: 1px; }
 .hm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .hm-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
 .hm-form button[type="submit"] { cursor: pointer; }
 .hm-form button[disabled] { opacity: 0.6; cursor: progress; }
 .hm-form-status { margin: 0; font-size: 0.9rem; color: var(--hm-ink); }
 .hm-form-status--ok { color: var(--hm-green); font-weight: 600; }
-.hm-form-status--ko { color: var(--hm-brick-text); font-weight: 600; }
+.hm-form-status--ko { color: var(--hm-accent-text); font-weight: 600; }
 .hm-form-legal { font-size: 0.82rem; line-height: 1.5; color: var(--hm-ink);
   margin: 0.2rem 0 0; }
 /* Le sommaire des pages : de vrais liens décrits, pas une liste de titres. Ils donnent
@@ -649,9 +648,9 @@ ${NAV_ICONS}
 .hm-page-card[href] { display: block; text-decoration: none; color: var(--hm-ink);
   border: 1px solid var(--hm-border); border-radius: 10px; padding: 0.85rem 1rem 0.95rem;
   background: var(--hm-surface); }
-.hm-page-card:hover, .hm-page-card:focus-visible { border-color: var(--hm-brick); background: var(--hm-bg); }
+.hm-page-card:hover, .hm-page-card:focus-visible { border-color: var(--hm-accent); background: var(--hm-bg); }
 .hm-page-card .t { font-weight: 600; display: flex; align-items: baseline; gap: 0.45rem; }
-.hm-page-card:hover .t, .hm-page-card:focus-visible .t { color: var(--hm-brick-text); }
+.hm-page-card:hover .t, .hm-page-card:focus-visible .t { color: var(--hm-accent-text); }
 .hm-page-card .d { font-size: 0.875rem; line-height: 1.5; margin-top: 0.3rem; color: var(--hm-muted); }
 /* Les cartes-tâches de l'accueil : à qui la tâche parle, en pied de carte. */
 .hm-page-card .p { display: block; font-size: 0.8rem; line-height: 1.45; margin-top: 0.55rem;
@@ -733,13 +732,13 @@ ${NAV_ICONS}
    brique et non en vert, l'issue etant un refus. La bordure gauche reprend le motif des
    encarts .hm-note pour que la parente visuelle se voie. */
 .hm-refutations { display: grid; gap: 0.6rem; margin: 0.8rem 0 1.4rem; }
-.hm-refutation { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-brick);
+.hm-refutation { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
   border-radius: 6px; padding: 0.7rem 1.1rem; background: var(--hm-surface); }
 .hm-refutation summary { cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
 .hm-refutation[open] summary { margin-bottom: 0.4rem; }
 .hm-refutation__titre { font-weight: 700; font-size: 1rem; color: var(--hm-ink); }
 .hm-refutation p { margin: 0.4rem 0; font-size: 0.92rem; }
-.hm-refutation__mesure { font-weight: 600; font-size: 0.88rem; color: var(--hm-brick-text); }
+.hm-refutation__mesure { font-weight: 600; font-size: 0.88rem; color: var(--hm-accent-text); }
 .hm-refutation .hm-caption { margin-top: 0.6rem; }
 /* Tableau des sources (page À propos) : lisible sans être un tableau de données.
    Quatre colonnes ne tiennent plus sur un téléphone : le tableau défile DANS son
@@ -791,7 +790,7 @@ ${NAV_ICONS}
 button.hm-legend-item { font: inherit; color: inherit; background: none; border: none;
   padding: 0; margin: 0; text-align: left; }
 .hm-legend-item:focus-visible, .hm-page-card:focus-visible, .hm-btn:focus-visible,
-.hm-shortcut:focus-visible, .hm-skip:focus { outline: 2px solid var(--hm-brick); outline-offset: 2px; }
+.hm-shortcut:focus-visible, .hm-skip:focus { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
 /* Lien d'évitement, injecté au build (scripts/postbuild.mjs) : sans lui, atteindre le
    contenu au clavier suppose de traverser toute la barre latérale, sur chaque page. */
 /* Blanc sur brick retombe dans le même défaut que brick en couleur de texte (voir VARS) :
@@ -800,7 +799,7 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
    public qui doit pouvoir le lire. [href] dans le sélecteur : toujours un anchor
    (postbuild.mjs), même défaut de spécificité qu'à .hm-shortcut plus haut. */
 .hm-skip[href] { position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: var(--hm-brick-text); color: var(--hm-bg); padding: 0.55rem 1rem;
+  background: var(--hm-accent-text); color: var(--hm-bg); padding: 0.55rem 1rem;
   border-radius: 0 0 6px 0; text-decoration: none; font-weight: 600; }
 .hm-skip:focus { left: 0; }
 </style>`;
