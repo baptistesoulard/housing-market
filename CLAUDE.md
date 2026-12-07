@@ -303,6 +303,17 @@ Détail et mesures : journal 06.
   dernier département consulté (`hm-departement`) et, seulement si la case est cochée, le
   fichier de « Confronter vos ventes » (`hmCompanySales`). Toute nouvelle clé
   `localStorage` s'y ajoute, et chaque accès reste dans un `try`.
+- **La charte graphique (maquette validée le 2026-12-07, journal 05)** : une encre, un accent,
+  des neutres, tout dans `web/theme.json`. Le CODE DES DONNÉES est `donnees`, le même partout :
+  réalisé = encre en trait plein, prévision = accent (brique) en pointillé, fourchette =
+  accent pâle, comparaison (naïve, médiane, autres prévisionnistes) = gris. Jamais la brique
+  sur un réalisé ni le bleu sur une prévision. Aucun emoji dans l'interface (test de la
+  navigation). Pastille d'état = rond + signe « + = − » (`hm.js`, `pastilleEtat`) ; variation
+  = flèche pour le SENS, couleur pour l'EFFET (`etiquetteVariation`, `effet` volume / inverse
+  / neutre : un prix est neutre, un taux qui monte est ▲ en brique) ; bleu et brique, jamais
+  vert et rouge. Prose ≤ 42 rem, figures et grilles 64 rem. Étiquettes à coins de 4 px,
+  pilules réservées aux actions ; trois encadrés (à retenir, note, attention), sans liseré.
+  **Tout changement visuel passe d'abord par une maquette** (Claude Design) que Baptiste valide.
 - **Les pages n'importent jamais `npm:`** : tout passe par `src/components/hm.js`, qui pose
   aussi la **locale française de d3** (graduations « 1 000 », mois « janv. »). Vignettes :
   `{...TIP}` en option de marque, jamais en CSS. `multiLine` pose sa légende dès deux
