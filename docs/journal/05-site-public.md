@@ -1147,3 +1147,23 @@ charte » : accueil, page Prévision, planche de charte).
   ΔE 10,6 du bleu en vision normale (plancher 15) ; #3D4757 (déjà la couleur de son texte)
   passerait à 18,2. Le signe « + = − » compense, mais la correction est un changement
   visuel : proposée à Baptiste, pas appliquée.
+
+## 2026-12-07 (soir, suite) — Télécharger les données, et la fiche du mois
+
+Maquette validée par Baptiste (points 8 et 9 du second audit,
+https://claude.ai/artifact/QyrwbK1CCZEaLv8VMC2c3J).
+
+- **/telecharger.** Par page, les CSV versionnés de l'entrepôt et les JSON du front, avec
+  ce qu'ils contiennent, leurs producteurs, leur dernière date et leur taille ; un
+  classeur Excel (un onglet par CSV national) et un ZIP de tous les CSV. Le catalogue est
+  écrit par `telechargements.py` ; les fichiers sont copiés au build à `/donnees/<nom>`,
+  avec `/donnees/index.json`. ZIP et XLSX sont écrits à la main dans
+  `scripts/telechargements.mjs` (un XLSX est un ZIP de XML ; Cloudflare ne construit que du
+  Node sans dépendance) : rien de binaire n'entre dans le dépôt. Les codes de département
+  restent du texte dans le classeur (« 01 »). Sous chaque graphique, « Toutes les séries »
+  rejoint le bouton CSV.
+- **/fiche.** Une page A4 imprimable : quatre chiffres clés, la prévision avec ses deux
+  lectures et sa fiabilité, la courbe, ce qui a changé depuis 35 jours, le résumé de la
+  Synthèse. Tout est relu dans `synthese.json` (qui gagne `deux_lectures` et
+  `reliability` dans sa trajectoire) et `changements.json` ; feuille de style d'impression
+  propre à la page.

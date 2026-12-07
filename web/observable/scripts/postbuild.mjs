@@ -41,6 +41,8 @@
 //      et son annonce <link rel="alternate"> dans le <head> de chaque page.
 //   9. La police, copiée de assets/fonts/ à l'adresse stable /fonts/ (le site ne charge
 //      plus rien chez Google Fonts).
+//  10. Les téléchargements à adresses stables /donnees/… (catalogue, CSV, JSON, ZIP,
+//      classeur Excel), voir scripts/telechargements.mjs.
 //
 // Réécrire du HTML après coup n'est pas élégant ; c'est la seule prise disponible pour
 // les points 1, 2 et 7 tant que le framework n'expose pas ces réglages. Le traitement
@@ -49,6 +51,7 @@ import {copyFile, mkdir, readdir, readFile, writeFile} from "node:fs/promises";
 import {existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname, join, resolve} from "node:path";
+import {ecrireTelechargements} from "./telechargements.mjs";
 import {SITE, INDEXABLE, MARK_SVG, depMeta, depChapeau, carteTableau} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -228,6 +231,10 @@ if (existsSync(carteJson) && existsSync(cartePage)) {
     console.warn("postbuild: carte.html — marqueurs hm:tableau-departements introuvables, tableau non posé");
   }
 }
+
+const nTele = await ecrireTelechargements({root: ROOT, repo: join(ROOT, "..", ".."), dist: DIST, siteUrl: SITE.url});
+if (nTele === null) console.warn("postbuild: src/data/telechargements.json absent — /donnees/ non écrit");
+else console.log(`postbuild: /donnees/ — ${nTele} fichier(s), index.json, ZIP et classeur`);
 
 // Le sitemap ne liste QUE les pages voulues (site.config.js), jamais le contenu de
 // dist/ : celui-ci contient aussi la 404 et les modules internes du framework, qui n'ont

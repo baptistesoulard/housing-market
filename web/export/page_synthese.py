@@ -53,8 +53,11 @@ def build_synthese(con, frames: dict) -> dict:
 def _trajectoire(verdict: dict | None) -> dict | None:
     if not verdict or not verdict.get("trajet"):
         return None
-    return {k: verdict[k] for k in ("target_month", "target_date", "direction", "change_pct",
-                                    "from_value", "predicted", "lo", "hi", "trajet")}
+    # `deux_lectures` et `reliability` servent aussi la fiche du mois (/fiche), qui ne
+    # charge que synthese.json.
+    return {k: verdict.get(k) for k in ("target_month", "target_date", "direction",
+                                        "change_pct", "from_value", "predicted", "lo", "hi",
+                                        "trajet", "deux_lectures", "reliability")}
 
 
 # =================================== FAITS ===========================================

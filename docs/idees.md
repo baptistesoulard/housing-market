@@ -102,11 +102,6 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Diffusion
 
-- **Un téléchargement « toutes les séries » et des adresses JSON documentées** —
-  2026-12-06. Un analyste veut brancher, pas recopier graphique par graphique.
-- **Une fiche mensuelle d'une page pour un comité de direction** — 2026-12-06. Chiffres
-  clés, prévision et fourchette, ce qui a changé ; imprimable.
-
 - **Publication LinkedIn** — préparée le 2026-09-03.
   Angle du premier post : les VOLUMES contre les prix dont tout le monde parle, et surtout
   l'archive qui publie l'erreur du modèle, y compris là où il perd contre la naïve.

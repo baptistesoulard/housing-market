@@ -79,6 +79,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `ecriture.py` | point d'écriture unique : arrondi à 9 chiffres significatifs, garde de contenu |
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
+| `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 
 Règles :
@@ -351,6 +352,11 @@ Détail et mesures : journal 06.
   (`tests/test_carte.py`). `components/theme.js` est GÉNÉRÉ : un nom ajouté au thème sans
   régénération casse toutes les pages dans le navigateur, sans erreur de build
   (`test_theme_js_est_a_jour_de_theme_json`).
+- **Les adresses `/donnees/<nom>` ne changent jamais** (page /telecharger, maquette validée
+  le 2026-12-07) : le nom servi est dans `telechargements.CATALOGUE`, découplé du fichier
+  source. Un champ peut s'ajouter, aucun ne disparaît sans ligne au journal des changements.
+  ZIP et XLSX sont fabriqués au build, rien de binaire n'est commité. La fiche du mois
+  (/fiche) ne lit que `synthese.json` et `changements.json`, et n'écrit aucune phrase à elle.
 - **Le formulaire de contact** : l'adresse de destination n'entre JAMAIS dans le dépôt
   (`CONTACT_TO`, `RESEND_API_KEY` côté Cloudflare) ; sans elles la route répond 503.
 - **/previsions est GRAND PUBLIC, /methode-prevision porte le reste** (scission du

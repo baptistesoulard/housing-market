@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-12-07T15:49:07+00:00",
+  "pages": [
+    {
+      "page": "Logement neuf",
+      "chemin": "/neuf",
+      "fichiers": [
+        {
+          "nom": "sitadel.csv",
+          "source": "data/sitadel.csv",
+          "titre": "Permis et mises en chantier de logements",
+          "contenu": "Mensuel, France, par type de logement : nombre de logements autorisés et commencés, surfaces, en données corrigées des variations saisonnières.",
+          "producteurs": "SDES (SIT@DEL)",
+          "format": "csv",
+          "octets": 88693,
+          "colonnes": [
+            "Date",
+            "Region",
+            "Department",
+            "Type",
+            "Permis",
+            "MisesEnChantier",
+            "SurfacePermis",
+            "SurfaceChantiers"
+          ],
+          "lignes": 1192,
+          "dernier": "2026-10-01"
+        },
+        {
+          "nom": "ecln.csv",
+          "source": "data/ecln.csv",
+          "titre": "Commercialisation des logements neufs",
+          "contenu": "Trimestriel, France : réservations, mises en vente, encours, délai d'écoulement (en trimestres), prix au m² du collectif.",
+          "producteurs": "SDES (ECLN)",
+          "format": "csv",
+          "octets": 2737,
+          "colonnes": [
+            "Date",
+            "Reservations",
+            "MisesEnVente",
+            "Annulations",
+            "Encours",
+            "DelaiEcoulement",
+            "PrixM2_Collectif",
+            "Resa_Sociaux",
+            "Resa_Institutionnels"
+          ],
+          "lignes": 39,
+          "dernier": "2026-07-01"
+        },
+        {
+          "nom": "neuf.json",
+          "source": "web/observable/src/data/neuf.json",
+          "titre": "La page Logement neuf",
+          "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
+          "producteurs": "SDES",
+          "format": "json",
+          "octets": 575141
+        }
+      ]
+    },
+    {
+      "page": "Logement ancien",
+      "chemin": "/ancien",
+      "fichiers": [
+        {
+          "nom": "ventes_ancien.csv",
+          "source": "data/ventes_ancien.csv",
+          "titre": "Ventes de logements anciens",
+          "contenu": "Mensuel, France : nombre de ventes, reconstitué du cumul sur douze mois publié.",
+          "producteurs": "IGEDD",
+          "format": "csv",
+          "octets": 11805,
+          "colonnes": [
+            "Date",
+            "Region",
+            "Department",
+            "Type",
+            "Transactions"
+          ],
+          "lignes": 309,
+          "dernier": "2026-09-01"
+        },
+        {
+          "nom": "ancien.json",
+          "source": "web/observable/src/data/ancien.json",
+          "titre": "La page Logement ancien",
+          "contenu": "Ventes, prix, capacité d'emprunt, accessibilité et repère prix/revenu de l'OCDE, tels que la page les lit.",
+          "producteurs": "IGEDD, INSEE, Banque de France, OCDE",
+          "format": "json",
+          "octets": 261365
+        }
+      ]
+    },
+    {
+      "page": "Construction non résidentielle",
+      "chemin": "/non-residentiel",
+      "fichiers": [
+        {
+          "nom": "locaux.csv",
+          "source": "data/locaux.csv",
+          "titre": "Surfaces de locaux autorisées et commencées",
+          "contenu": "Mensuel, France, en m², par destination et sous-destination (colonne Niveau) : un total se lit sur les seules destinations.",
+          "producteurs": "SDES (SIT@DEL)",
+          "format": "csv",
+          "octets": 139115,
+          "colonnes": [
+            "Date",
+            "Type",
+            "Niveau",
+            "SurfacePermis",
+            "SurfaceChantiers"
+          ],
+          "lignes": 2384,
+          "dernier": "2026-10-01"
+        },
+        {
+          "nom": "locaux.json",
+          "source": "web/observable/src/data/locaux.json",
+          "titre": "La page Construction non résidentielle",
+          "contenu": "Toutes les séries tracées par la page.",
+          "producteurs": "SDES",
+          "format": "json",
+          "octets": 363148
+        }
+      ]
+    },
+    {
+      "page": "Crédit & conjoncture",
+      "chemin": "/macro",
+      "fichiers": [
+        {
+          "nom": "macro.csv",
+          "source": "data/macro.csv",
+          "titre": "Indicateurs de conjoncture",
+          "contenu": "Mensuel : taux du crédit immobilier, Euribor, OAT 10 ans, confiance des ménages, intentions d'achat, chômage, prix des logements, revenu par ménage, repère prix/revenu de l'OCDE.",
+          "producteurs": "INSEE, Banque de France, BCE, OCDE",
+          "format": "csv",
+          "octets": 29084,
+          "colonnes": [
+            "Date",
+            "Insee_Confiance_Menages",
+            "Credit_Logement_Taux_Interet",
+            "Euribor_3M",
+            "OAT_10ans",
+            "Intentions_Achat_Logement",
+            "Taux_Chomage_BIT",
+            "Prix_Ancien_Ensemble",
+            "Prix_Ancien_Appartements",
+            "Prix_Ancien_Maisons",
+            "Prix_Neuf",
+            "Revenu_Menage_Indice",
+            "OCDE_Prix_Revenu",
+            "Production_Credits_Habitat",
+            "Production_Credits_Pure",
+            "Production_Credits_Renego",
+            "Demande_Credit_Realisee",
+            "Demande_Credit_Perspectives",
+            "Reno_Activite_Batiment",
+            "Reno_Activite_Prevue"
+          ],
+          "lignes": 311,
+          "dernier": "2026-11-01"
+        },
+        {
+          "nom": "macro.json",
+          "source": "web/observable/src/data/macro.json",
+          "titre": "La page Crédit & conjoncture",
+          "contenu": "Toutes les séries tracées par la page.",
+          "producteurs": "INSEE, Banque de France, BCE",
+          "format": "json",
+          "octets": 253466
+        }
+      ]
+    },
+    {
+      "page": "Prévision",
+      "chemin": "/previsions",
+      "fichiers": [
+        {
+          "nom": "previsions.json",
+          "source": "web/observable/src/data/previsions.json",
+          "titre": "La prévision publiée",
+          "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
+          "producteurs": "modèle du site",
+          "format": "json",
+          "octets": 236655
+        },
+        {
+          "nom": "synthese.json",
+          "source": "web/observable/src/data/synthese.json",
+          "titre": "La Synthèse",
+          "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
+          "producteurs": "toutes les sources",
+          "format": "json",
+          "octets": 157045
+        }
+      ]
+    },
+    {
+      "page": "Le modèle face au réel",
+      "chemin": "/previsions-passees",
+      "fichiers": [
+        {
+          "nom": "archive_previsions.csv",
+          "source": "data/forecast_archive.csv",
+          "titre": "Archive des prévisions",
+          "contenu": "Chaque prévision, horizon par horizon : publiée le jour même (kind = archive, jamais réécrite) ou rétro-simulée (retro), avec la prévision naïve à côté. Le réalisé n'y est pas : il se lit dans ventes_ancien.csv.",
+          "producteurs": "modèle du site",
+          "format": "csv",
+          "octets": 447440,
+          "colonnes": [
+            "run_date",
+            "kind",
+            "data_vintage",
+            "target_month",
+            "horizon",
+            "predicted",
+            "lo",
+            "hi",
+            "assured",
+            "naive",
+            "sigma",
+            "r2",
+            "backtest_mape",
+            "lag_rate",
+            "lag_intentions",
+            "lag_unemployment"
+          ],
+          "lignes": 4014,
+          "dernier": "2026-11-30"
+        },
+        {
+          "nom": "archive_holt_winters.csv",
+          "source": "data/archive_holt_winters.csv",
+          "titre": "Archive de la méthode de Holt-Winters",
+          "contenu": "La première prévision de chaque millésime de données, jamais réécrite.",
+          "producteurs": "calcul du site",
+          "format": "csv",
+          "octets": 818,
+          "colonnes": [
+            "run_date",
+            "data_vintage",
+            "target_month",
+            "horizon",
+            "predicted"
+          ],
+          "lignes": 18,
+          "dernier": "2026-12-06"
+        },
+        {
+          "nom": "comparaison_modeles.csv",
+          "source": "data/comparaison_modeles.csv",
+          "titre": "Comparaison des modèles",
+          "contenu": "Instantané daté (colonne mesure_le) des prévisions rétro-simulées d'autres méthodes.",
+          "producteurs": "calcul du site",
+          "format": "csv",
+          "octets": 425229,
+          "colonnes": [
+            "methode",
+            "data_vintage",
+            "target_month",
+            "horizon",
+            "predicted",
+            "mesure_le"
+          ],
+          "lignes": 7560,
+          "dernier": "2026-06-01"
+        },
+        {
+          "nom": "archive.json",
+          "source": "web/observable/src/data/archive.json",
+          "titre": "La page Le modèle face au réel",
+          "contenu": "Erreurs par horizon et par épisode.",
+          "producteurs": "modèle du site",
+          "format": "json",
+          "octets": 429097
+        }
+      ]
+    },
+    {
+      "page": "Départements",
+      "chemin": "/carte",
+      "fichiers": [
+        {
+          "nom": "dvf.csv",
+          "source": "data/dvf.csv",
+          "titre": "Ventes et prix des logements par département",
+          "contenu": "Semestriel puis trimestriel : nombre de ventes, prix médian et prix médian au m², par type de logement. Absents : Moselle, Bas-Rhin, Haut-Rhin, Mayotte.",
+          "producteurs": "DGFiP (DVF)",
+          "format": "csv",
+          "octets": 593344,
+          "colonnes": [
+            "Date",
+            "Department",
+            "Type",
+            "PrixM2Median",
+            "PrixMedian",
+            "NbVentes"
+          ],
+          "lignes": 13670,
+          "dernier": "2025-10-01"
+        },
+        {
+          "nom": "logements_departements.csv",
+          "source": "data/logements_departements.csv",
+          "titre": "Logements autorisés et commencés par département",
+          "contenu": "Mensuel, données brutes, individuel et collectif, en logements et en m².",
+          "producteurs": "SDES (SIT@DEL)",
+          "format": "csv",
+          "octets": 1463078,
+          "colonnes": [
+            "Date",
+            "Department",
+            "Permis_Individuel",
+            "Permis_Collectif",
+            "Chantiers_Individuel",
+            "Chantiers_Collectif",
+            "SurfacePermis_Individuel",
+            "SurfacePermis_Collectif",
+            "SurfaceChantiers_Individuel",
+            "SurfaceChantiers_Collectif"
+          ],
+          "lignes": 29800,
+          "dernier": "2026-10-01"
+        },
+        {
+          "nom": "locaux_departements.csv",
+          "source": "data/locaux_departements.csv",
+          "titre": "Locaux autorisés et commencés par département",
+          "contenu": "Mensuel, données brutes, en m², par destination ; une valeur peut être négative (annulations).",
+          "producteurs": "SDES (SIT@DEL)",
+          "format": "csv",
+          "octets": 2878857,
+          "colonnes": [
+            "Date",
+            "Department",
+            "Permis_Ensemble",
+            "Chantiers_Ensemble",
+            "Permis_Agricole",
+            "Chantiers_Agricole",
+            "Permis_Commerce",
+            "Chantiers_Commerce",
+            "Permis_Public",
+            "Chantiers_Public",
+            "Permis_Activites",
+            "Chantiers_Activites",
+            "Permis_Hotels",
+            "Chantiers_Hotels",
+            "Permis_Industrie",
+            "Chantiers_Industrie",
+            "Permis_Entrepots",
+            "Chantiers_Entrepots",
+            "Permis_Bureaux",
+            "Chantiers_Bureaux"
+          ],
+          "lignes": 30098,
+          "dernier": "2026-10-01"
+        },
+        {
+          "nom": "territoires.csv",
+          "source": "data/territoires.csv",
+          "titre": "Profil des départements",
+          "contenu": "Population, âge, résidences principales, propriétaires, vacance, emploi : recensement, par millésime.",
+          "producteurs": "INSEE",
+          "format": "csv",
+          "octets": 45547,
+          "colonnes": [
+            "Department",
+            "Millesime",
+            "Population",
+            "Pop65Plus",
+            "ResidencesPrincipales",
+            "RPProprietaires",
+            "RPMaisons",
+            "Logements",
+            "LogementsVacants",
+            "PopUnAnPlus",
+            "ArriveesHorsDep",
+            "Actifs1564",
+            "Chomeurs1564",
+            "RPProprietaires65Plus",
+            "RPTotalAge",
+            "NiveauVieMedian",
+            "TauxPauvrete",
+            "PartProprietaires",
+            "PartMaisons",
+            "TauxVacance",
+            "Part65Plus",
+            "TauxArrivee",
+            "TauxChomage",
+            "PartRP65Plus",
+            "SoldeMigratoire"
+          ],
+          "lignes": 300,
+          "dernier": "2023"
+        },
+        {
+          "nom": "carte.json",
+          "source": "web/observable/src/data/carte.json",
+          "titre": "La carte des départements",
+          "contenu": "Les indicateurs comparés par la carte.",
+          "producteurs": "DGFiP, SDES, INSEE",
+          "format": "json",
+          "octets": 96207
+        }
+      ]
+    }
+  ]
+}

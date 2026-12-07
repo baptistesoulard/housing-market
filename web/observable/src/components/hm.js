@@ -77,7 +77,8 @@ export function withCsvExport(node, rows, filename) {
     document.body.append(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
   });
-  return html`<div class="hm-chart-card">${node}${btn}</div>`;
+  // À côté du CSV de la vue, le renvoi vers toutes les séries (maquette du 2026-12-07).
+  return html`<div class="hm-chart-card">${node}<div class="hm-chart-exports">${btn}<a class="hm-chart-export" href="/telecharger" title="Toutes les séries du site, en CSV, JSON et Excel">Toutes les séries</a></div></div>`;
 }
 
 // --- Carte KPI (miroir st.metric) --------------------------------------------------
