@@ -78,7 +78,7 @@ sans être annoncé dans le journal des changements de l'accueil. L'index liste 
 fichiers avec leur adresse, leurs colonnes, leur nombre de lignes et leur dernière date.
 
 ```js
-display(html`<ul>
+display(html`<ul class="hm-adresses">
   <li><code>${origine}/donnees/index.json</code> — l'index</li>
   <li><code>${origine}/donnees/macro.csv</code> — un fichier, par son nom</li>
   <li><code>${origine}/data/departements/75.json</code> — un département (code INSEE)</li>
@@ -97,3 +97,7 @@ ligne : c'est elle qui permet de juger le modèle sur ce qu'il disait sur le mom
 
 Au survol de chaque graphique, le bouton « CSV » télécharge exactement les données
 affichées, et « Toutes les séries » ramène ici.
+
+<style>
+.hm-adresses code { overflow-wrap: anywhere; }
+</style>
