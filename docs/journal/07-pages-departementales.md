@@ -438,3 +438,9 @@ Testé sur fichiers fabriqués seulement : data.gouv est injoignable depuis les 
 cloud. Le premier vrai passage est le job du lundi 2026-12-07 ; s'il échoue, l'issue
 « Alerte » le dira (seuil DVF). Après lui, avancer la date du test
 `test_le_depot_courant_est_frais_aujourd_hui_de_cette_session`.
+
+## 2026-12-07 — Premier passage du complément DGFiP
+
+Le job du lundi (18 h 15 UTC) a lu le jeu brut de la DGFiP pour 2026 : `data/dvf.csv` va
+désormais jusqu'au 2e trimestre 2026 (582 lignes de plus), sans issue « Alerte ». Le test
+de fraîcheur du dépôt prend le 7 décembre pour date de référence.

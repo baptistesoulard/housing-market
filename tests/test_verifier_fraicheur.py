@@ -35,7 +35,7 @@ def test_le_depot_courant_est_frais_aujourd_hui_de_cette_session():
     racine = os.path.join(os.path.dirname(__file__), "..", "data")
     # Un test qui échouerait par le seul passage du temps est à éviter : on fixe la date de
     # référence sur un jour où les données sont connues pour être fraîches.
-    # Fixée au 2026-11-30 et non plus au 6 décembre : ce jour-là, le seuil DVF tout juste
-    # ajouté signalait à raison un an de retard (geo-dvf arrêté à fin 2025). Le complément
-    # DGFiP de `build_dvf` le résorbe au premier job du lundi ; avancer alors cette date.
-    assert vf.verifier(racine, dt.date(2026, 11, 30)) == []
+    # Le 2026-12-07, jour du premier passage du complément DGFiP de `build_dvf` (DVF
+    # jusqu'au 2e trimestre 2026 ; le 30 novembre servait de date avant, quand geo-dvf
+    # s'arrêtait à fin 2025 et que le seuil DVF signalait à raison un an de retard).
+    assert vf.verifier(racine, dt.date(2026, 12, 7)) == []

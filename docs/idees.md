@@ -91,10 +91,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
   production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait
   au cœur de cible et offrirait un historique plus long.
-- **Le premier passage du complément DGFiP de DVF** — 2026-12-06. Testé sur fichiers
-  fabriqués seulement ; vérifier le job du lundi 2026-12-07 (trimestres 2026 dans
-  `data/dvf.csv`, issue « Alerte » sinon), puis avancer la date du test de fraîcheur du
-  dépôt. Journal 07.
 
 ## Vérifications jamais faites
 
