@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:34:43+00:00",
+  "generated_at": "2026-12-07T18:18:50+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -12,8 +12,8 @@
     {
       "key": "ancien",
       "label": "Ancien",
-      "status": "flat",
-      "word": "au plateau depuis 9 mois"
+      "status": "up",
+      "word": "en reprise"
     },
     {
       "key": "fin",
@@ -23,17 +23,17 @@
     }
   ],
   "takeaways": [
-    "= **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
+    "+ **Aujourd'hui** — **Ancien** : 947 k ventes sur 12 mois, 16 % au-dessus de la normale 2010-19. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
     "= **Les autorisations** — permis +2,0 % et chantiers +11,8 % sur 3 mois (chantiers +24,6 % sur 12 mois). Les chantiers des 12 derniers mois valent 85,5 % des permis de la même période, contre 85,0 % en moyenne sur 2010-19. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
-    "− **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
-    "· **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027 (−3 % par les seuls indicateurs)."
+    "− **Financement** — taux de crédit à 3,23 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
+    "· **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 6 % d'ici juin 2027 (−2 % par les seuls indicateurs)."
   ],
   "freshness": [
     "permis et mises en chantier : octobre 2026",
-    "ventes de logements anciens : septembre 2026",
+    "ventes de logements anciens : octobre 2026",
     "commercialisation du neuf : 3e trimestre 2026"
   ],
-  "resume": "Aujourd'hui, les ventes de logements anciens plafonnent depuis 9 mois, les mises en chantier progressent et le crédit renchérit (3,19 %, +0,2 pt sur un an).",
+  "resume": "Aujourd'hui, les ventes de logements anciens progressent, les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an).",
   "dernier_mois": "octobre 2026",
   "how_to_read": "+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire. Pour les taux et l'accessibilité, + signifie des conditions qui s'améliorent (taux en baisse), pas une valeur qui monte. Sur les variations, la flèche dit le sens du chiffre et la couleur son effet : un taux qui monte s'affiche ▲ en brique.\n\nLes blocs vont du présent vers l'avenir : ce qui se construit et se vend aujourd'hui, puis ce qui est déjà autorisé, puis les conditions de crédit, qui pilotent la prévision, et enfin la prévision elle-même.\n\nChaque carte porte deux lignes. La première dit si le rythme tourne : sur les 3 derniers mois comparés aux 3 précédents pour les permis et les mises en chantier, publiés corrigés des variations saisonnières ; sur douze mois pour les ventes anciennes, trop heurtées d'un mois sur l'autre, avec la date depuis laquelle leur niveau ne bouge plus. La seconde situe le NIVEAU : l'écart à la moyenne 2010-2019, une décennie de marché ordinaire, sans la bulle de crédit de 2004-2007 ni l'après-2020. Une pente ne dit rien de l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.\n\nLe pilier « Neuf » ne fait pas la moyenne des permis et des chantiers : quand les deux divergent, la pastille le dit.\n\nLe bloc « Où va le marché » publie la prévision du site à six mois, avec sa fourchette et la part de fois où le sens annoncé s'est avéré juste ; ses erreurs passées sont sur « Le modèle face au réel ». Chiffres nationaux.",
   "blocks": [
@@ -48,11 +48,11 @@
           "level": "16 % sous la normale 2010-19 · plus bas que 88 % des mois depuis 2002"
         },
         {
-          "pastille": "=",
+          "pastille": "+",
           "title": "Ventes de logements anciens, sur 12 mois",
-          "value": "956 k",
-          "sub": "+3,2 % sur 12 mois vs les 12 précédents · au plateau depuis décembre 2025 · total exact : 956 000",
-          "level": "17 % au-dessus de la normale 2010-19 · plus haut que 73 % des mois depuis 2001"
+          "value": "947 k",
+          "sub": "+1,3 % sur 12 mois vs les 12 précédents · total exact : 947 000",
+          "level": "16 % au-dessus de la normale 2010-19 · plus haut que 71 % des mois depuis 2001"
         },
         {
           "pastille": "−",
@@ -111,7 +111,7 @@
         {
           "pastille": "−",
           "title": "Taux de crédit habitat",
-          "value": "3,19 %",
+          "value": "3,23 %",
           "sub": "toutes durées confondues · sur un an : +0,2 pt"
         },
         {
@@ -139,13 +139,13 @@
       ]
     },
     {
-      "title": "Où va le marché — ventes anciennes en recul d'environ 8 % d'ici juin 2027",
+      "title": "Où va le marché — ventes anciennes en recul d'environ 6 % d'ici juin 2027",
       "cards": [
         {
           "pastille": "−",
           "title": "Ventes anciennes sur 12 mois, prévues pour juin 2027",
-          "value": "879 k",
-          "sub": "-8,1 % vs les 12 derniers mois · −3 % par les seuls indicateurs · fourchette 798 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
+          "value": "885 k",
+          "sub": "-6,5 % vs les 12 derniers mois · −2 % par les seuls indicateurs · fourchette 805 k – 961 k · sens juste 75 % du temps à cet horizon (sur 206 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {
@@ -6294,6 +6294,13 @@
         "key": "transactions",
         "level_k": 956.0,
         "index_100": 130.57
+      },
+      {
+        "date": "2026-10-01",
+        "series": "Ventes anciennes",
+        "key": "transactions",
+        "level_k": 947.0,
+        "index_100": 129.34
       }
     ],
     "source": "Source : SIT@DEL (SDES) · IGEDD (CGEDD) — cumul 12 mois glissant"
@@ -6302,65 +6309,59 @@
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -8.1,
-    "from_value": 956000,
-    "predicted": 878640,
-    "lo": 797868,
-    "hi": 961445,
+    "change_pct": -6.5,
+    "from_value": 947000,
+    "predicted": 885075,
+    "lo": 804729,
+    "hi": 960969,
     "trajet": [
       {
-        "date": "2026-10-01",
-        "predicted": 943992,
-        "lo": 902226,
-        "hi": 976008
-      },
-      {
         "date": "2026-11-01",
-        "predicted": 945657,
-        "lo": 895847,
-        "hi": 985245
+        "predicted": 954432,
+        "lo": 912666,
+        "hi": 986448
       },
       {
         "date": "2026-12-01",
-        "predicted": 922391,
-        "lo": 864990,
-        "hi": 972786
+        "predicted": 930832,
+        "lo": 881022,
+        "hi": 970420
       },
       {
         "date": "2027-01-01",
-        "predicted": 916625,
-        "lo": 853095,
-        "hi": 965987
+        "predicted": 924731,
+        "lo": 867329,
+        "hi": 975126
       },
       {
         "date": "2027-02-01",
-        "predicted": 909943,
-        "lo": 838445,
-        "hi": 966192
+        "predicted": 917715,
+        "lo": 854185,
+        "hi": 967077
       },
       {
         "date": "2027-03-01",
-        "predicted": 905092,
-        "lo": 823445,
-        "hi": 959102
+        "predicted": 912530,
+        "lo": 841032,
+        "hi": 968778
       },
       {
         "date": "2027-04-01",
-        "predicted": 893834,
-        "lo": 810445,
-        "hi": 960045
+        "predicted": 900937,
+        "lo": 819290,
+        "hi": 954948
       },
       {
         "date": "2027-05-01",
-        "predicted": 886237,
-        "lo": 805891,
-        "hi": 962131
+        "predicted": 893006,
+        "lo": 809617,
+        "hi": 959218
       },
       {
         "date": "2027-06-01",
-        "predicted": 878640,
-        "lo": 797868,
-        "hi": 961445
+        "predicted": 885075,
+        "lo": 804729,
+        "hi": 960969
       }
     ]
   },

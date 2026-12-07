@@ -40,1489 +40,1494 @@
         "parquet"
       ]
     ],
-    "transactions_last_month": "2026-09-01",
+    "transactions_last_month": "2026-10-01",
     "model_last_fitted_month": "2026-07-01",
     "macro_last_month": "2026-11-01",
     "forecast_split": "2021-12-01"
   },
   "rate": {
-    "r2": 0.925281218,
-    "rmse": 0.319954768,
+    "r2": 0.924124937,
+    "rmse": 0.321876306,
     "lag": 7,
     "coefficients": {
-      "intercept": 1.21698487,
-      "oat": 0.738887655,
-      "marche": 0.738887655
+      "intercept": 1.2176144,
+      "oat": 0.737656847,
+      "marche": 0.737656847
     },
     "projected": [
       {
-        "date": "2026-10-01",
-        "rate": 3.36733304,
-        "modelled": 3.90653593,
-        "source": "2026-03-01"
-      },
-      {
         "date": "2026-11-01",
-        "rate": 3.43383293,
-        "modelled": 3.97303582,
+        "rate": 3.29638912,
+        "modelled": 3.96907444,
         "source": "2026-04-01"
       },
       {
         "date": "2026-12-01",
-        "rate": 3.4412218,
-        "modelled": 3.9804247,
+        "rate": 3.30376568,
+        "modelled": 3.976451,
         "source": "2026-05-01"
       },
       {
         "date": "2027-01-01",
-        "rate": 3.39688854,
-        "modelled": 3.93609144,
+        "rate": 3.25950627,
+        "modelled": 3.93219159,
         "source": "2026-06-01"
       },
       {
         "date": "2027-02-01",
-        "rate": 3.52249944,
-        "modelled": 4.06170234,
+        "rate": 3.38490794,
+        "modelled": 4.05759326,
         "source": "2026-07-01"
       },
       {
         "date": "2027-03-01",
-        "rate": 3.63333259,
-        "modelled": 4.17253549,
+        "rate": 3.49555646,
+        "modelled": 4.16824178,
         "source": "2026-08-01"
       },
       {
         "date": "2027-04-01",
-        "rate": 3.95844316,
-        "modelled": 4.49764606,
+        "rate": 3.82012548,
+        "modelled": 4.4928108,
         "source": "2026-09-01"
+      },
+      {
+        "date": "2027-05-01",
+        "rate": 4.15207106,
+        "modelled": 4.82475638,
+        "source": "2026-10-01"
       }
     ],
     "series": [
       {
         "date": "2003-01-01",
         "observed": 4.8,
-        "modelled": 4.99270079
+        "modelled": 4.98704088
       },
       {
         "date": "2003-02-01",
         "observed": 4.85,
-        "modelled": 4.88186764
+        "modelled": 4.87639236
       },
       {
         "date": "2003-03-01",
         "observed": 4.71,
-        "modelled": 4.66759022
+        "modelled": 4.66247187
       },
       {
         "date": "2003-04-01",
         "observed": 4.59,
-        "modelled": 4.51242381
+        "modelled": 4.50756393
       },
       {
         "date": "2003-05-01",
         "observed": 4.48,
-        "modelled": 4.5789237
+        "modelled": 4.57395305
       },
       {
         "date": "2003-06-01",
         "observed": 4.43,
-        "modelled": 4.56414595
+        "modelled": 4.55919991
       },
       {
         "date": "2003-07-01",
         "observed": 4.24,
-        "modelled": 4.4533128
+        "modelled": 4.44855139
       },
       {
         "date": "2003-08-01",
         "observed": 4.16,
-        "modelled": 4.33509077
+        "modelled": 4.33052629
       },
       {
         "date": "2003-09-01",
         "observed": 4.17,
-        "modelled": 4.17992437
+        "modelled": 4.17561835
       },
       {
         "date": "2003-10-01",
         "observed": 4.21,
-        "modelled": 4.24642425
+        "modelled": 4.24200747
       },
       {
         "date": "2003-11-01",
         "observed": 4.24,
-        "modelled": 4.33509077
+        "modelled": 4.33052629
       },
       {
         "date": "2003-12-01",
         "observed": 4.24,
-        "modelled": 4.09125785
+        "modelled": 4.08709953
       },
       {
         "date": "2004-01-01",
         "observed": 4.26,
-        "modelled": 3.94348032
+        "modelled": 3.93956816
       },
       {
         "date": "2004-02-01",
         "observed": 4.28,
-        "modelled": 4.17992437
+        "modelled": 4.17561835
       },
       {
         "date": "2004-03-01",
         "observed": 4.23,
-        "modelled": 4.29075751
+        "modelled": 4.28626688
       },
       {
         "date": "2004-04-01",
         "observed": 4.21,
-        "modelled": 4.34247965
+        "modelled": 4.33790286
       },
       {
         "date": "2004-05-01",
         "observed": 4.06,
-        "modelled": 4.37942403
+        "modelled": 4.3747857
       },
       {
         "date": "2004-06-01",
         "observed": 4.06,
-        "modelled": 4.47547943
+        "modelled": 4.47068109
       },
       {
         "date": "2004-07-01",
         "observed": 4.07,
-        "modelled": 4.42375729
+        "modelled": 4.41904511
       },
       {
         "date": "2004-08-01",
         "observed": 4.05,
-        "modelled": 4.32031302
+        "modelled": 4.31577315
       },
       {
         "date": "2004-09-01",
         "observed": 4.08,
-        "modelled": 4.27597976
+        "modelled": 4.27151374
       },
       {
         "date": "2004-10-01",
         "observed": 4.06,
-        "modelled": 4.15775774
+        "modelled": 4.15348865
       },
       {
         "date": "2004-11-01",
         "observed": 4.04,
-        "modelled": 4.30553527
+        "modelled": 4.30102002
       },
       {
         "date": "2004-12-01",
         "observed": 3.91,
-        "modelled": 4.42375729
+        "modelled": 4.41904511
       },
       {
         "date": "2005-01-01",
         "observed": 3.92,
-        "modelled": 4.46070167
+        "modelled": 4.45592795
       },
       {
         "date": "2005-02-01",
         "observed": 3.9,
-        "modelled": 4.37203516
+        "modelled": 4.36740913
       },
       {
         "date": "2005-03-01",
         "observed": 3.79,
-        "modelled": 4.25381313
+        "modelled": 4.24938404
       },
       {
         "date": "2005-04-01",
         "observed": 3.77,
-        "modelled": 4.23903538
+        "modelled": 4.2346309
       },
       {
         "date": "2005-05-01",
         "observed": 3.76,
-        "modelled": 4.15775774
+        "modelled": 4.15348865
       },
       {
         "date": "2005-06-01",
         "observed": 3.7,
-        "modelled": 4.06909122
+        "modelled": 4.06496983
       },
       {
         "date": "2005-07-01",
         "observed": 3.65,
-        "modelled": 3.90653593
+        "modelled": 3.90268532
       },
       {
         "date": "2005-08-01",
         "observed": 3.6,
-        "modelled": 3.86220267
+        "modelled": 3.85842591
       },
       {
         "date": "2005-09-01",
         "observed": 3.57,
-        "modelled": 3.87698043
+        "modelled": 3.87317905
       },
       {
         "date": "2005-10-01",
         "observed": 3.51,
-        "modelled": 3.98781357
+        "modelled": 3.98382757
       },
       {
         "date": "2005-11-01",
         "observed": 3.48,
-        "modelled": 3.83264717
+        "modelled": 3.82891963
       },
       {
         "date": "2005-12-01",
         "observed": 3.51,
-        "modelled": 3.71442514
+        "modelled": 3.71089454
       },
       {
         "date": "2006-01-01",
         "observed": 3.52,
-        "modelled": 3.58142536
+        "modelled": 3.57811631
       },
       {
         "date": "2006-02-01",
         "observed": 3.63,
-        "modelled": 3.6331475
+        "modelled": 3.62975229
       },
       {
         "date": "2006-03-01",
         "observed": 3.64,
-        "modelled": 3.65531413
+        "modelled": 3.65188199
       },
       {
         "date": "2006-04-01",
         "observed": 3.65,
-        "modelled": 3.52970323
+        "modelled": 3.52648033
       },
       {
         "date": "2006-05-01",
         "observed": 3.69,
-        "modelled": 3.64792525
+        "modelled": 3.64450542
       },
       {
         "date": "2006-06-01",
         "observed": 3.77,
-        "modelled": 3.80309166
+        "modelled": 3.79941336
       },
       {
         "date": "2006-07-01",
         "observed": 3.82,
-        "modelled": 3.71442514
+        "modelled": 3.71089454
       },
       {
         "date": "2006-08-01",
         "observed": 3.89,
-        "modelled": 3.68486964
+        "modelled": 3.68138827
       },
       {
         "date": "2006-09-01",
         "observed": 3.96,
-        "modelled": 3.81048054
+        "modelled": 3.80678993
       },
       {
         "date": "2006-10-01",
         "observed": 4.01,
-        "modelled": 3.94348032
+        "modelled": 3.93956816
       },
       {
         "date": "2006-11-01",
         "observed": 4.07,
-        "modelled": 4.13559111
+        "modelled": 4.13135894
       },
       {
         "date": "2006-12-01",
         "observed": 4.12,
-        "modelled": 4.17253549
+        "modelled": 4.16824178
       },
       {
         "date": "2007-01-01",
         "observed": 4.11,
-        "modelled": 4.17992437
+        "modelled": 4.17561835
       },
       {
         "date": "2007-02-01",
         "observed": 4.17,
-        "modelled": 4.19470212
+        "modelled": 4.19037149
       },
       {
         "date": "2007-03-01",
         "observed": 4.19,
-        "modelled": 4.09864672
+        "modelled": 4.0944761
       },
       {
         "date": "2007-04-01",
         "observed": 4.2,
-        "modelled": 4.00259133
+        "modelled": 3.99858071
       },
       {
         "date": "2007-05-01",
         "observed": 4.23,
-        "modelled": 4.03214683
+        "modelled": 4.02808698
       },
       {
         "date": "2007-06-01",
         "observed": 4.26,
-        "modelled": 3.9804247
+        "modelled": 3.976451
       },
       {
         "date": "2007-07-01",
         "observed": 4.37,
-        "modelled": 4.03214683
+        "modelled": 4.02808698
       },
       {
         "date": "2007-08-01",
         "observed": 4.51,
-        "modelled": 4.22425762
+        "modelled": 4.21987776
       },
       {
         "date": "2007-09-01",
         "observed": 4.61,
-        "modelled": 4.24642425
+        "modelled": 4.24200747
       },
       {
         "date": "2007-10-01",
         "observed": 4.73,
-        "modelled": 4.17253549
+        "modelled": 4.16824178
       },
       {
         "date": "2007-11-01",
         "observed": 4.81,
-        "modelled": 4.3277019
+        "modelled": 4.32314972
       },
       {
         "date": "2007-12-01",
         "observed": 4.85,
-        "modelled": 4.42375729
+        "modelled": 4.41904511
       },
       {
         "date": "2008-01-01",
         "observed": 4.86,
-        "modelled": 4.63064583
+        "modelled": 4.62558903
       },
       {
         "date": "2008-02-01",
         "observed": 4.9,
-        "modelled": 4.60109033
+        "modelled": 4.59608276
       },
       {
         "date": "2008-03-01",
         "observed": 4.89,
-        "modelled": 4.46070167
+        "modelled": 4.45592795
       },
       {
         "date": "2008-04-01",
         "observed": 4.87,
-        "modelled": 4.43853504
+        "modelled": 4.43379825
       },
       {
         "date": "2008-05-01",
         "observed": 4.86,
-        "modelled": 4.46809055
+        "modelled": 4.46330452
       },
       {
         "date": "2008-06-01",
         "observed": 4.88,
-        "modelled": 4.34247965
+        "modelled": 4.33790286
       },
       {
         "date": "2008-07-01",
         "observed": 4.98,
-        "modelled": 4.43114617
+        "modelled": 4.42642168
       },
       {
         "date": "2008-08-01",
         "observed": 5.05,
-        "modelled": 4.28336864
+        "modelled": 4.27889031
       },
       {
         "date": "2008-09-01",
         "observed": 5.18,
-        "modelled": 4.2316465
+        "modelled": 4.22725433
       },
       {
         "date": "2008-10-01",
         "observed": 5.21,
-        "modelled": 4.18731324
+        "modelled": 4.18299492
       },
       {
         "date": "2008-11-01",
         "observed": 5.27,
-        "modelled": 4.37203516
+        "modelled": 4.36740913
       },
       {
         "date": "2008-12-01",
         "observed": 5.34,
-        "modelled": 4.47547943
+        "modelled": 4.47068109
       },
       {
         "date": "2009-01-01",
         "observed": 5.2,
-        "modelled": 4.71192348
+        "modelled": 4.70673128
       },
       {
         "date": "2009-02-01",
         "observed": 4.97,
-        "modelled": 4.68236797
+        "modelled": 4.67722501
       },
       {
         "date": "2009-03-01",
         "observed": 4.78,
-        "modelled": 4.46809055
+        "modelled": 4.46330452
       },
       {
         "date": "2009-04-01",
         "observed": 4.59,
-        "modelled": 4.43853504
+        "modelled": 4.43379825
       },
       {
         "date": "2009-05-01",
         "observed": 4.4,
-        "modelled": 4.30553527
+        "modelled": 4.30102002
       },
       {
         "date": "2009-06-01",
         "observed": 4.3,
-        "modelled": 4.15775774
+        "modelled": 4.15348865
       },
       {
         "date": "2009-07-01",
         "observed": 4.19,
-        "modelled": 3.83264717
+        "modelled": 3.82891963
       },
       {
         "date": "2009-08-01",
         "observed": 4.15,
-        "modelled": 3.87698043
+        "modelled": 3.87317905
       },
       {
         "date": "2009-09-01",
         "observed": 4.13,
-        "modelled": 3.93609144
+        "modelled": 3.93219159
       },
       {
         "date": "2009-10-01",
         "observed": 4.07,
-        "modelled": 3.91392481
+        "modelled": 3.91006189
       },
       {
         "date": "2009-11-01",
         "observed": 3.99,
-        "modelled": 3.92131369
+        "modelled": 3.91743846
       },
       {
         "date": "2009-12-01",
         "observed": 3.91,
-        "modelled": 4.02475796
+        "modelled": 4.02071041
       },
       {
         "date": "2010-01-01",
         "observed": 3.89,
-        "modelled": 4.09864672
+        "modelled": 4.0944761
       },
       {
         "date": "2010-02-01",
         "observed": 3.87,
-        "modelled": 3.97303582
+        "modelled": 3.96907444
       },
       {
         "date": "2010-03-01",
         "observed": 3.82,
-        "modelled": 3.86959155
+        "modelled": 3.86580248
       },
       {
         "date": "2010-04-01",
         "observed": 3.74,
-        "modelled": 3.86959155
+        "modelled": 3.86580248
       },
       {
         "date": "2010-05-01",
         "observed": 3.7,
-        "modelled": 3.84742492
+        "modelled": 3.84367277
       },
       {
         "date": "2010-06-01",
         "observed": 3.66,
-        "modelled": 3.84742492
+        "modelled": 3.84367277
       },
       {
         "date": "2010-07-01",
         "observed": 3.62,
-        "modelled": 3.78831391
+        "modelled": 3.78466022
       },
       {
         "date": "2010-08-01",
         "observed": 3.55,
-        "modelled": 3.81786941
+        "modelled": 3.8141665
       },
       {
         "date": "2010-09-01",
         "observed": 3.53,
-        "modelled": 3.80309166
+        "modelled": 3.79941336
       },
       {
         "date": "2010-10-01",
         "observed": 3.46,
-        "modelled": 3.7587584
+        "modelled": 3.75515395
       },
       {
         "date": "2010-11-01",
         "observed": 3.44,
-        "modelled": 3.7292029
+        "modelled": 3.72564768
       },
       {
         "date": "2010-12-01",
         "observed": 3.42,
-        "modelled": 3.49275885
+        "modelled": 3.48959749
       },
       {
         "date": "2011-01-01",
         "observed": 3.46,
-        "modelled": 3.48536997
+        "modelled": 3.48222092
       },
       {
         "date": "2011-02-01",
         "observed": 3.54,
-        "modelled": 3.42625896
+        "modelled": 3.42320837
       },
       {
         "date": "2011-03-01",
         "observed": 3.64,
-        "modelled": 3.19720378
+        "modelled": 3.19453475
       },
       {
         "date": "2011-04-01",
         "observed": 3.7,
-        "modelled": 3.19720378
+        "modelled": 3.19453475
       },
       {
         "date": "2011-05-01",
         "observed": 3.8,
-        "modelled": 3.22675929
+        "modelled": 3.22404102
       },
       {
         "date": "2011-06-01",
         "observed": 3.86,
-        "modelled": 3.43364783
+        "modelled": 3.43058494
       },
       {
         "date": "2011-07-01",
         "observed": 3.89,
-        "modelled": 3.68486964
+        "modelled": 3.68138827
       },
       {
         "date": "2011-08-01",
         "observed": 3.95,
-        "modelled": 3.7587584
+        "modelled": 3.75515395
       },
       {
         "date": "2011-09-01",
         "observed": 3.93,
-        "modelled": 3.87698043
+        "modelled": 3.87317905
       },
       {
         "date": "2011-10-01",
         "observed": 3.93,
-        "modelled": 3.8843693
+        "modelled": 3.88055561
       },
       {
         "date": "2011-11-01",
         "observed": 3.95,
-        "modelled": 3.94348032
+        "modelled": 3.93956816
       },
       {
         "date": "2011-12-01",
         "observed": 3.94,
-        "modelled": 3.79570278
+        "modelled": 3.79203679
       },
       {
         "date": "2012-01-01",
         "observed": 3.98,
-        "modelled": 3.75136953
+        "modelled": 3.74777738
       },
       {
         "date": "2012-02-01",
         "observed": 4.02,
-        "modelled": 3.7292029
+        "modelled": 3.72564768
       },
       {
         "date": "2012-03-01",
         "observed": 4.03,
-        "modelled": 3.41887008
+        "modelled": 3.4158318
       },
       {
         "date": "2012-04-01",
         "observed": 3.95,
-        "modelled": 3.16764828
+        "modelled": 3.16502847
       },
       {
         "date": "2012-05-01",
         "observed": 3.91,
-        "modelled": 3.42625896
+        "modelled": 3.42320837
       },
       {
         "date": "2012-06-01",
         "observed": 3.83,
-        "modelled": 3.73659177
+        "modelled": 3.73302424
       },
       {
         "date": "2012-07-01",
         "observed": 3.74,
-        "modelled": 3.55186986
+        "modelled": 3.54861003
       },
       {
         "date": "2012-08-01",
         "observed": 3.67,
-        "modelled": 3.56664761
+        "modelled": 3.56336317
       },
       {
         "date": "2012-09-01",
         "observed": 3.63,
-        "modelled": 3.44842559
+        "modelled": 3.44533807
       },
       {
         "date": "2012-10-01",
         "observed": 3.54,
-        "modelled": 3.39670345
+        "modelled": 3.39370209
       },
       {
         "date": "2012-11-01",
         "observed": 3.46,
-        "modelled": 3.42625896
+        "modelled": 3.42320837
       },
       {
         "date": "2012-12-01",
         "observed": 3.4,
-        "modelled": 3.24892592
+        "modelled": 3.24617073
       },
       {
         "date": "2013-01-01",
         "observed": 3.33,
-        "modelled": 3.11592614
+        "modelled": 3.11339249
       },
       {
         "date": "2013-02-01",
         "observed": 3.32,
-        "modelled": 2.90164872
+        "modelled": 2.89947201
       },
       {
         "date": "2013-03-01",
         "observed": 3.27,
-        "modelled": 2.7834267
+        "modelled": 2.78144691
       },
       {
         "date": "2013-04-01",
         "observed": 3.23,
-        "modelled": 2.87209322
+        "modelled": 2.86996573
       },
       {
         "date": "2013-05-01",
         "observed": 3.19,
-        "modelled": 2.83514883
+        "modelled": 2.83308289
       },
       {
         "date": "2013-06-01",
         "observed": 3.12,
-        "modelled": 2.79820445
+        "modelled": 2.79620005
       },
       {
         "date": "2013-07-01",
         "observed": 3.09,
-        "modelled": 2.70214906
+        "modelled": 2.70030466
       },
       {
         "date": "2013-08-01",
         "observed": 3.08,
-        "modelled": 2.82037108
+        "modelled": 2.81832975
       },
       {
         "date": "2013-09-01",
         "observed": 3.11,
-        "modelled": 2.87209322
+        "modelled": 2.86996573
       },
       {
         "date": "2013-10-01",
         "observed": 3.1,
-        "modelled": 2.74648231
+        "modelled": 2.74456407
       },
       {
         "date": "2013-11-01",
         "observed": 3.17,
-        "modelled": 2.54698265
+        "modelled": 2.54539672
       },
       {
         "date": "2013-12-01",
         "observed": 3.17,
-        "modelled": 2.59870478
+        "modelled": 2.5970327
       },
       {
         "date": "2014-01-01",
         "observed": 3.2,
-        "modelled": 2.84992659
+        "modelled": 2.84783603
       },
       {
         "date": "2014-02-01",
         "observed": 3.19,
-        "modelled": 2.87948209
+        "modelled": 2.8773423
       },
       {
         "date": "2014-03-01",
         "observed": 3.17,
-        "modelled": 2.96075973
+        "modelled": 2.95848456
       },
       {
         "date": "2014-04-01",
         "observed": 3.14,
-        "modelled": 3.05681513
+        "modelled": 3.05437995
       },
       {
         "date": "2014-05-01",
         "observed": 3.08,
-        "modelled": 2.98292636
+        "modelled": 2.98061426
       },
       {
         "date": "2014-06-01",
         "observed": 3.02,
-        "modelled": 2.89425985
+        "modelled": 2.89209544
       },
       {
         "date": "2014-07-01",
         "observed": 2.94,
-        "modelled": 2.9385931
+        "modelled": 2.93635485
       },
       {
         "date": "2014-08-01",
         "observed": 2.87,
-        "modelled": 2.97553749
+        "modelled": 2.97323769
       },
       {
         "date": "2014-09-01",
         "observed": 2.82,
-        "modelled": 2.87948209
+        "modelled": 2.8773423
       },
       {
         "date": "2014-10-01",
         "observed": 2.74,
-        "modelled": 2.80559333
+        "modelled": 2.80357662
       },
       {
         "date": "2014-11-01",
         "observed": 2.67,
-        "modelled": 2.71692681
+        "modelled": 2.7150578
       },
       {
         "date": "2014-12-01",
         "observed": 2.6,
-        "modelled": 2.57653815
+        "modelled": 2.57490299
       },
       {
         "date": "2015-01-01",
         "observed": 2.55,
-        "modelled": 2.48048276
+        "modelled": 2.4790076
       },
       {
         "date": "2015-02-01",
         "observed": 2.51,
-        "modelled": 2.36964961
+        "modelled": 2.36835908
       },
       {
         "date": "2015-03-01",
         "observed": 2.42,
-        "modelled": 2.25881646
+        "modelled": 2.25771055
       },
       {
         "date": "2015-04-01",
         "observed": 2.31,
-        "modelled": 2.2144832
+        "modelled": 2.21345114
       },
       {
         "date": "2015-05-01",
         "observed": 2.25,
-        "modelled": 2.14798331
+        "modelled": 2.14706202
       },
       {
         "date": "2015-06-01",
         "observed": 2.17,
-        "modelled": 2.0593168
+        "modelled": 2.0585432
       },
       {
         "date": "2015-07-01",
         "observed": 2.15,
-        "modelled": 1.89676151
+        "modelled": 1.8962587
       },
       {
         "date": "2015-08-01",
         "observed": 2.18,
-        "modelled": 1.7120396
+        "modelled": 1.71184448
       },
       {
         "date": "2015-09-01",
         "observed": 2.21,
-        "modelled": 1.66031746
+        "modelled": 1.6602085
       },
       {
         "date": "2015-10-01",
         "observed": 2.25,
-        "modelled": 1.59381757
+        "modelled": 1.59381939
       },
       {
         "date": "2015-11-01",
         "observed": 2.35,
-        "modelled": 1.54209544
+        "modelled": 1.54218341
       },
       {
         "date": "2015-12-01",
         "observed": 2.32,
-        "modelled": 1.87459488
+        "modelled": 1.87412899
       },
       {
         "date": "2016-01-01",
         "observed": 2.31,
-        "modelled": 2.10365005
+        "modelled": 2.10280261
       },
       {
         "date": "2016-02-01",
         "observed": 2.26,
-        "modelled": 2.03715017
+        "modelled": 2.0364135
       },
       {
         "date": "2016-03-01",
         "observed": 2.18,
-        "modelled": 1.9632614
+        "modelled": 1.96264781
       },
       {
         "date": "2016-04-01",
         "observed": 2.09,
-        "modelled": 1.95587252
+        "modelled": 1.95527124
       },
       {
         "date": "2016-05-01",
         "observed": 1.97,
-        "modelled": 1.85981713
+        "modelled": 1.85937585
       },
       {
         "date": "2016-06-01",
         "observed": 1.85,
-        "modelled": 1.86720601
+        "modelled": 1.86675242
       },
       {
         "date": "2016-07-01",
         "observed": 1.77,
-        "modelled": 1.90415039
+        "modelled": 1.90363526
       },
       {
         "date": "2016-08-01",
         "observed": 1.72,
-        "modelled": 1.8376505
+        "modelled": 1.83724615
       },
       {
         "date": "2016-09-01",
         "observed": 1.68,
-        "modelled": 1.65292859
+        "modelled": 1.65283194
       },
       {
         "date": "2016-10-01",
         "observed": 1.6,
-        "modelled": 1.59381757
+        "modelled": 1.59381939
       },
       {
         "date": "2016-11-01",
         "observed": 1.56,
-        "modelled": 1.59381757
+        "modelled": 1.59381939
       },
       {
         "date": "2016-12-01",
         "observed": 1.5,
-        "modelled": 1.59381757
+        "modelled": 1.59381939
       },
       {
         "date": "2017-01-01",
         "observed": 1.5,
-        "modelled": 1.50515105
+        "modelled": 1.50530057
       },
       {
         "date": "2017-02-01",
         "observed": 1.54,
-        "modelled": 1.34259577
+        "modelled": 1.34301606
       },
       {
         "date": "2017-03-01",
         "observed": 1.54,
-        "modelled": 1.32781802
+        "modelled": 1.32826292
       },
       {
         "date": "2017-04-01",
         "observed": 1.57,
-        "modelled": 1.34998465
+        "modelled": 1.35039263
       },
       {
         "date": "2017-05-01",
         "observed": 1.59,
-        "modelled": 1.46081779
+        "modelled": 1.46104116
       },
       {
         "date": "2017-06-01",
         "observed": 1.61,
-        "modelled": 1.7120396
+        "modelled": 1.71184448
       },
       {
         "date": "2017-07-01",
         "observed": 1.62,
-        "modelled": 1.77115061
+        "modelled": 1.77085703
       },
       {
         "date": "2017-08-01",
         "observed": 1.65,
-        "modelled": 1.85242825
+        "modelled": 1.85199928
       },
       {
         "date": "2017-09-01",
         "observed": 1.65,
-        "modelled": 1.97803915
+        "modelled": 1.97740095
       },
       {
         "date": "2017-10-01",
         "observed": 1.66,
-        "modelled": 1.97065028
+        "modelled": 1.97002438
       },
       {
         "date": "2017-11-01",
         "observed": 1.64,
-        "modelled": 1.86720601
+        "modelled": 1.86675242
       },
       {
         "date": "2017-12-01",
         "observed": 1.6,
-        "modelled": 1.81548387
+        "modelled": 1.81511644
       },
       {
         "date": "2018-01-01",
         "observed": 1.61,
-        "modelled": 1.70465072
+        "modelled": 1.70446792
       },
       {
         "date": "2018-02-01",
         "observed": 1.61,
-        "modelled": 1.8376505
+        "modelled": 1.83724615
       },
       {
         "date": "2018-03-01",
         "observed": 1.58,
-        "modelled": 1.7415951
+        "modelled": 1.74135076
       },
       {
         "date": "2018-04-01",
         "observed": 1.57,
-        "modelled": 1.73420623
+        "modelled": 1.73397419
       },
       {
         "date": "2018-05-01",
         "observed": 1.57,
-        "modelled": 1.81548387
+        "modelled": 1.81511644
       },
       {
         "date": "2018-06-01",
         "observed": 1.55,
-        "modelled": 1.74898398
+        "modelled": 1.74872733
       },
       {
         "date": "2018-07-01",
         "observed": 1.54,
-        "modelled": 1.7120396
+        "modelled": 1.71184448
       },
       {
         "date": "2018-08-01",
         "observed": 1.53,
-        "modelled": 1.84503938
+        "modelled": 1.84462272
       },
       {
         "date": "2018-09-01",
         "observed": 1.51,
-        "modelled": 1.94109477
+        "modelled": 1.94051811
       },
       {
         "date": "2018-10-01",
         "observed": 1.51,
-        "modelled": 1.83026162
+        "modelled": 1.82986958
       },
       {
         "date": "2018-11-01",
         "observed": 1.5,
-        "modelled": 1.79331724
+        "modelled": 1.79298674
       },
       {
         "date": "2018-12-01",
         "observed": 1.48,
-        "modelled": 1.80070612
+        "modelled": 1.80036331
       },
       {
         "date": "2019-01-01",
         "observed": 1.5,
-        "modelled": 1.77115061
+        "modelled": 1.77085703
       },
       {
         "date": "2019-02-01",
         "observed": 1.51,
-        "modelled": 1.7120396
+        "modelled": 1.71184448
       },
       {
         "date": "2019-03-01",
         "observed": 1.5,
-        "modelled": 1.73420623
+        "modelled": 1.73397419
       },
       {
         "date": "2019-04-01",
         "observed": 1.49,
-        "modelled": 1.78592836
+        "modelled": 1.78561017
       },
       {
         "date": "2019-05-01",
         "observed": 1.44,
-        "modelled": 1.82287275
+        "modelled": 1.82249301
       },
       {
         "date": "2019-06-01",
         "observed": 1.39,
-        "modelled": 1.77853949
+        "modelled": 1.7782336
       },
       {
         "date": "2019-07-01",
         "observed": 1.34,
-        "modelled": 1.73420623
+        "modelled": 1.73397419
       },
       {
         "date": "2019-08-01",
         "observed": 1.31,
-        "modelled": 1.69726184
+        "modelled": 1.69709135
       },
       {
         "date": "2019-09-01",
         "observed": 1.27,
-        "modelled": 1.62337308
+        "modelled": 1.62332566
       },
       {
         "date": "2019-10-01",
         "observed": 1.23,
-        "modelled": 1.54209544
+        "modelled": 1.54218341
       },
       {
         "date": "2019-11-01",
         "observed": 1.2,
-        "modelled": 1.4903733
+        "modelled": 1.49054743
       },
       {
         "date": "2019-12-01",
         "observed": 1.17,
-        "modelled": 1.43865117
+        "modelled": 1.43891145
       },
       {
         "date": "2020-01-01",
         "observed": 1.17,
-        "modelled": 1.27609588
+        "modelled": 1.27662694
       },
       {
         "date": "2020-02-01",
         "observed": 1.19,
-        "modelled": 1.16526273
+        "modelled": 1.16597842
       },
       {
         "date": "2020-03-01",
         "observed": 1.19,
-        "modelled": 0.965763066
+        "modelled": 0.966811068
       },
       {
         "date": "2020-04-01",
         "observed": 1.36,
-        "modelled": 1.0174852
+        "modelled": 1.01844705
       },
       {
         "date": "2020-05-01",
         "observed": 1.26,
-        "modelled": 1.09876284
+        "modelled": 1.0995893
       },
       {
         "date": "2020-06-01",
         "observed": 1.26,
-        "modelled": 1.20220712
+        "modelled": 1.20286126
       },
       {
         "date": "2020-07-01",
         "observed": 1.29,
-        "modelled": 1.24654037
+        "modelled": 1.24712067
       },
       {
         "date": "2020-08-01",
         "observed": 1.31,
-        "modelled": 1.20959599
+        "modelled": 1.21023783
       },
       {
         "date": "2020-09-01",
         "observed": 1.3,
-        "modelled": 1.08398509
+        "modelled": 1.08483616
       },
       {
         "date": "2020-10-01",
         "observed": 1.28,
-        "modelled": 1.18004049
+        "modelled": 1.18073155
       },
       {
         "date": "2020-11-01",
         "observed": 1.27,
-        "modelled": 1.26131813
+        "modelled": 1.26187381
       },
       {
         "date": "2020-12-01",
         "observed": 1.24,
-        "modelled": 1.19481824
+        "modelled": 1.19548469
       },
       {
         "date": "2021-01-01",
         "observed": 1.24,
-        "modelled": 1.18742936
+        "modelled": 1.18810812
       },
       {
         "date": "2021-02-01",
         "observed": 1.21,
-        "modelled": 1.10615172
+        "modelled": 1.10696587
       },
       {
         "date": "2021-03-01",
         "observed": 1.18,
-        "modelled": 1.09137397
+        "modelled": 1.09221273
       },
       {
         "date": "2021-04-01",
         "observed": 1.15,
-        "modelled": 1.06181846
+        "modelled": 1.06270646
       },
       {
         "date": "2021-05-01",
         "observed": 1.14,
-        "modelled": 0.995318572
+        "modelled": 0.996317342
       },
       {
         "date": "2021-06-01",
         "observed": 1.12,
-        "modelled": 0.980540819
+        "modelled": 0.981564205
       },
       {
         "date": "2021-07-01",
         "observed": 1.12,
-        "modelled": 0.965763066
+        "modelled": 0.966811068
       },
       {
         "date": "2021-08-01",
         "observed": 1.12,
-        "modelled": 0.987929696
+        "modelled": 0.988940774
       },
       {
         "date": "2021-09-01",
         "observed": 1.13,
-        "modelled": 1.10615172
+        "modelled": 1.10696587
       },
       {
         "date": "2021-10-01",
         "observed": 1.13,
-        "modelled": 1.16526273
+        "modelled": 1.16597842
       },
       {
         "date": "2021-11-01",
         "observed": 1.12,
-        "modelled": 1.20959599
+        "modelled": 1.21023783
       },
       {
         "date": "2021-12-01",
         "observed": 1.1,
-        "modelled": 1.37215128
+        "modelled": 1.37252233
       },
       {
         "date": "2022-01-01",
         "observed": 1.12,
-        "modelled": 1.32781802
+        "modelled": 1.32826292
       },
       {
         "date": "2022-02-01",
         "observed": 1.13,
-        "modelled": 1.20959599
+        "modelled": 1.21023783
       },
       {
         "date": "2022-03-01",
         "observed": 1.14,
-        "modelled": 1.12831835
+        "modelled": 1.12909557
       },
       {
         "date": "2022-04-01",
         "observed": 1.19,
-        "modelled": 1.24654037
+        "modelled": 1.24712067
       },
       {
         "date": "2022-05-01",
         "observed": 1.26,
-        "modelled": 1.3647624
+        "modelled": 1.36514577
       },
       {
         "date": "2022-06-01",
         "observed": 1.35,
-        "modelled": 1.29087363
+        "modelled": 1.29138008
       },
       {
         "date": "2022-07-01",
         "observed": 1.45,
-        "modelled": 1.25392925
+        "modelled": 1.25449724
       },
       {
         "date": "2022-08-01",
         "observed": 1.58,
-        "modelled": 1.44604004
+        "modelled": 1.44628802
       },
       {
         "date": "2022-09-01",
         "observed": 1.68,
-        "modelled": 1.71942847
+        "modelled": 1.71922105
       },
       {
         "date": "2022-10-01",
         "observed": 1.77,
-        "modelled": 1.79331724
+        "modelled": 1.79298674
       },
       {
         "date": "2022-11-01",
         "observed": 1.91,
-        "modelled": 2.16276107
+        "modelled": 2.16181516
       },
       {
         "date": "2022-12-01",
         "observed": 2.05,
-        "modelled": 2.3400941
+        "modelled": 2.3388528
       },
       {
         "date": "2023-01-01",
         "observed": 2.2,
-        "modelled": 2.73909344
+        "modelled": 2.7371875
       },
       {
         "date": "2023-02-01",
         "observed": 2.35,
-        "modelled": 2.48048276
+        "modelled": 2.4790076
       },
       {
         "date": "2023-03-01",
         "observed": 2.54,
-        "modelled": 2.46570501
+        "modelled": 2.46425447
       },
       {
         "date": "2023-04-01",
         "observed": 2.71,
-        "modelled": 2.99770412
+        "modelled": 2.9953674
       },
       {
         "date": "2023-05-01",
         "observed": 2.88,
-        "modelled": 3.26370367
+        "modelled": 3.26092386
       },
       {
         "date": "2023-06-01",
         "observed": 3.04,
-        "modelled": 3.12331502
+        "modelled": 3.12076906
       },
       {
         "date": "2023-07-01",
         "observed": 3.16,
-        "modelled": 3.15287052
+        "modelled": 3.15027534
       },
       {
         "date": "2023-08-01",
         "observed": 3.31,
-        "modelled": 3.20459266
+        "modelled": 3.20191131
       },
       {
         "date": "2023-09-01",
         "observed": 3.36,
-        "modelled": 3.33759244
+        "modelled": 3.33468955
       },
       {
         "date": "2023-10-01",
         "observed": 3.43,
-        "modelled": 3.37453682
+        "modelled": 3.37157239
       },
       {
         "date": "2023-11-01",
         "observed": 3.52,
-        "modelled": 3.35975907
+        "modelled": 3.35681925
       },
       {
         "date": "2023-12-01",
         "observed": 3.6,
-        "modelled": 3.38931457
+        "modelled": 3.38632553
       },
       {
         "date": "2024-01-01",
         "observed": 3.59,
-        "modelled": 3.3819257
+        "modelled": 3.37894896
       },
       {
         "date": "2024-02-01",
         "observed": 3.51,
-        "modelled": 3.46320334
+        "modelled": 3.46009121
       },
       {
         "date": "2024-03-01",
         "observed": 3.5,
-        "modelled": 3.51492548
+        "modelled": 3.51172719
       },
       {
         "date": "2024-04-01",
         "observed": 3.49,
-        "modelled": 3.61098087
+        "modelled": 3.60762258
       },
       {
         "date": "2024-05-01",
         "observed": 3.48,
-        "modelled": 3.76614728
+        "modelled": 3.76253052
       },
       {
         "date": "2024-06-01",
         "observed": 3.43,
-        "modelled": 3.57403649
+        "modelled": 3.57073974
       },
       {
         "date": "2024-07-01",
         "observed": 3.4,
-        "modelled": 3.17503715
+        "modelled": 3.17240504
       },
       {
         "date": "2024-08-01",
         "observed": 3.37,
-        "modelled": 3.24153704
+        "modelled": 3.23879416
       },
       {
         "date": "2024-09-01",
         "observed": 3.33,
-        "modelled": 3.32281469
+        "modelled": 3.31993641
       },
       {
         "date": "2024-10-01",
         "observed": 3.27,
-        "modelled": 3.30064806
+        "modelled": 3.2978067
       },
       {
         "date": "2024-11-01",
         "observed": 3.17,
-        "modelled": 3.4114812
+        "modelled": 3.40845523
       },
       {
         "date": "2024-12-01",
         "observed": 3.14,
-        "modelled": 3.45581446
+        "modelled": 3.45271464
       },
       {
         "date": "2025-01-01",
         "observed": 3.11,
-        "modelled": 3.54448098
+        "modelled": 3.54123346
       },
       {
         "date": "2025-02-01",
         "observed": 3.01,
-        "modelled": 3.53709211
+        "modelled": 3.5338569
       },
       {
         "date": "2025-03-01",
         "observed": 3.05,
-        "modelled": 3.38931457
+        "modelled": 3.38632553
       },
       {
         "date": "2025-04-01",
         "observed": 3.03,
-        "modelled": 3.35975907
+        "modelled": 3.35681925
       },
       {
         "date": "2025-05-01",
         "observed": 3.02,
-        "modelled": 3.42625896
+        "modelled": 3.42320837
       },
       {
         "date": "2025-06-01",
         "observed": 3.01,
-        "modelled": 3.50014772
+        "modelled": 3.49697405
       },
       {
         "date": "2025-07-01",
         "observed": 3.01,
-        "modelled": 3.44103671
+        "modelled": 3.43796151
       },
       {
         "date": "2025-08-01",
         "observed": 3.01,
-        "modelled": 3.67009188
+        "modelled": 3.66663513
       },
       {
         "date": "2025-09-01",
         "observed": 2.99,
-        "modelled": 3.54448098
+        "modelled": 3.54123346
       },
       {
         "date": "2025-10-01",
         "observed": 2.99,
-        "modelled": 3.75136953
+        "modelled": 3.74777738
       },
       {
         "date": "2025-11-01",
         "observed": 3.0,
-        "modelled": 3.62575862
+        "modelled": 3.62237572
       },
       {
         "date": "2025-12-01",
         "observed": 2.99,
-        "modelled": 3.62575862
+        "modelled": 3.62237572
       },
       {
         "date": "2026-01-01",
         "observed": 3.05,
-        "modelled": 3.61098087
+        "modelled": 3.60762258
       },
       {
         "date": "2026-02-01",
         "observed": 3.1,
-        "modelled": 3.69964739
+        "modelled": 3.6961414
       },
       {
         "date": "2026-03-01",
         "observed": 3.1,
-        "modelled": 3.74398065
+        "modelled": 3.74040081
       },
       {
         "date": "2026-04-01",
         "observed": 3.11,
-        "modelled": 3.81048054
+        "modelled": 3.80678993
       },
       {
         "date": "2026-05-01",
         "observed": 3.1,
-        "modelled": 3.7587584
+        "modelled": 3.75515395
       },
       {
         "date": "2026-06-01",
         "observed": 3.16,
-        "modelled": 3.7587584
+        "modelled": 3.75515395
       },
       {
         "date": "2026-07-01",
         "observed": 3.18,
-        "modelled": 3.84742492
+        "modelled": 3.84367277
       },
       {
         "date": "2026-08-01",
         "observed": 3.2,
-        "modelled": 3.82525829
+        "modelled": 3.82154307
       },
       {
         "date": "2026-09-01",
         "observed": 3.19,
-        "modelled": 3.7292029
+        "modelled": 3.72564768
+      },
+      {
+        "date": "2026-10-01",
+        "observed": 3.23,
+        "modelled": 3.90268532
       }
     ]
   },
@@ -4308,21 +4313,21 @@
     "horizon_months": 18,
     "informative_months": 10,
     "assured_months": 0,
-    "anchor": 51898.2735,
+    "anchor": 54906.5529,
     "fade_months": 9,
     "predictors": [
       {
         "label": "taux de crédit",
         "lag": 10,
-        "last_observed": "2026-09-01",
+        "last_observed": "2026-10-01",
         "observed_months": 10,
-        "held_value": 3.19
+        "held_value": 3.23
       },
       {
         "label": "intentions d'achat",
         "lag": 2,
         "last_observed": "2026-11-01",
-        "observed_months": 4,
+        "observed_months": 3,
         "held_value": -84.0
       },
       {
@@ -4334,134 +4339,134 @@
       }
     ],
     "sigma": 56065.8737,
-    "last_observed": 956000.0,
-    "end_value": 873788.806,
-    "end_change_pct": -8.59949729,
+    "last_observed": 947000.0,
+    "end_value": 870127.878,
+    "end_change_pct": -8.11743636,
     "series": [
       {
-        "date": "2026-10-01",
-        "predicted": 943991.721,
-        "lo": 902225.521,
-        "hi": 976007.721,
-        "assured": false
-      },
-      {
         "date": "2026-11-01",
-        "predicted": 945657.365,
-        "lo": 895847.365,
-        "hi": 985245.365,
+        "predicted": 954432.119,
+        "lo": 912665.919,
+        "hi": 986448.119,
         "assured": false
       },
       {
         "date": "2026-12-01",
-        "predicted": 922391.218,
-        "lo": 864989.518,
-        "hi": 972786.218,
+        "predicted": 930831.719,
+        "lo": 881021.719,
+        "hi": 970419.719,
         "assured": false
       },
       {
         "date": "2027-01-01",
-        "predicted": 916624.743,
-        "lo": 853094.743,
-        "hi": 965987.143,
+        "predicted": 924730.991,
+        "lo": 867329.291,
+        "hi": 975125.991,
         "assured": false
       },
       {
         "date": "2027-02-01",
-        "predicted": 909943.037,
-        "lo": 838445.137,
-        "hi": 966191.537,
+        "predicted": 917715.031,
+        "lo": 854185.031,
+        "hi": 967077.431,
         "assured": false
       },
       {
         "date": "2027-03-01",
-        "predicted": 905091.794,
-        "lo": 823444.594,
-        "hi": 959102.394,
+        "predicted": 912529.535,
+        "lo": 841031.635,
+        "hi": 968778.035,
         "assured": false
       },
       {
         "date": "2027-04-01",
-        "predicted": 893833.927,
-        "lo": 810444.927,
-        "hi": 960045.427,
+        "predicted": 900937.414,
+        "lo": 819290.214,
+        "hi": 954948.014,
         "assured": false
       },
       {
         "date": "2027-05-01",
-        "predicted": 886236.988,
-        "lo": 805890.988,
-        "hi": 962131.388,
+        "predicted": 893006.222,
+        "lo": 809617.222,
+        "hi": 959217.722,
         "assured": false
       },
       {
         "date": "2027-06-01",
-        "predicted": 878640.049,
-        "lo": 797868.349,
-        "hi": 961444.849,
+        "predicted": 885075.03,
+        "lo": 804729.03,
+        "hi": 960969.43,
         "assured": false
       },
       {
         "date": "2027-07-01",
-        "predicted": 873788.806,
-        "lo": 789437.006,
-        "hi": 957223.606,
+        "predicted": 879889.534,
+        "lo": 799117.834,
+        "hi": 962694.334,
         "assured": false
       },
       {
         "date": "2027-08-01",
-        "predicted": 873788.806,
-        "lo": 785245.806,
-        "hi": 952587.006,
+        "predicted": 870127.878,
+        "lo": 785776.078,
+        "hi": 953562.678,
         "assured": false
       },
       {
         "date": "2027-09-01",
-        "predicted": 873788.806,
-        "lo": 786189.806,
-        "hi": 952444.806,
+        "predicted": 870127.878,
+        "lo": 781584.878,
+        "hi": 948926.078,
         "assured": false
       },
       {
         "date": "2027-10-01",
-        "predicted": 873788.806,
-        "lo": 778185.706,
-        "hi": 957914.806,
+        "predicted": 870127.878,
+        "lo": 782528.878,
+        "hi": 948783.878,
         "assured": false
       },
       {
         "date": "2027-11-01",
-        "predicted": 873788.806,
-        "lo": 772182.206,
-        "hi": 966806.806,
+        "predicted": 870127.878,
+        "lo": 774524.778,
+        "hi": 954253.878,
         "assured": false
       },
       {
         "date": "2027-12-01",
-        "predicted": 873788.806,
-        "lo": 767950.306,
-        "hi": 971171.006,
+        "predicted": 870127.878,
+        "lo": 768521.278,
+        "hi": 963145.878,
         "assured": false
       },
       {
         "date": "2028-01-01",
-        "predicted": 873788.806,
-        "lo": 765150.606,
-        "hi": 970692.006,
+        "predicted": 870127.878,
+        "lo": 764289.378,
+        "hi": 967510.078,
         "assured": false
       },
       {
         "date": "2028-02-01",
-        "predicted": 873788.806,
-        "lo": 762561.806,
-        "hi": 974834.806,
+        "predicted": 870127.878,
+        "lo": 761489.678,
+        "hi": 967031.078,
         "assured": false
       },
       {
         "date": "2028-03-01",
-        "predicted": 873788.806,
-        "lo": 757815.606,
-        "hi": 982751.806,
+        "predicted": 870127.878,
+        "lo": 758900.878,
+        "hi": 971173.878,
+        "assured": false
+      },
+      {
+        "date": "2028-04-01",
+        "predicted": 870127.878,
+        "lo": 754154.678,
+        "hi": 979090.878,
         "assured": false
       }
     ]
@@ -5666,6 +5671,10 @@
         {
           "date": "2026-09-01",
           "value": 3.19
+        },
+        {
+          "date": "2026-10-01",
+          "value": 3.23
         }
       ],
       "transactions_series": [
@@ -9207,43 +9216,43 @@
         },
         {
           "lag": 3,
-          "r2": 0.910266019
+          "r2": 0.909874813
         },
         {
           "lag": 4,
-          "r2": 0.90789121
+          "r2": 0.907463247
         },
         {
           "lag": 5,
-          "r2": 0.905630642
+          "r2": 0.905165659
         },
         {
           "lag": 6,
-          "r2": 0.90401809
+          "r2": 0.903515268
         },
         {
           "lag": 7,
-          "r2": 0.902717848
+          "r2": 0.90225854
         },
         {
           "lag": 8,
-          "r2": 0.901293864
+          "r2": 0.900874903
         },
         {
           "lag": 9,
-          "r2": 0.899395905
+          "r2": 0.899015116
         },
         {
           "lag": 10,
-          "r2": 0.897045591
+          "r2": 0.896701344
         },
         {
           "lag": 11,
-          "r2": 0.894923694
+          "r2": 0.894614091
         },
         {
           "lag": 12,
-          "r2": 0.893242991
+          "r2": 0.892967104
         }
       ],
       "predictor_series": [
@@ -10758,43 +10767,43 @@
   },
   "scenario_baseline": {
     "oat": 4.89,
-    "euribor": 2.6346818,
-    "rate_now": 3.19,
+    "euribor": 2.7874762,
+    "rate_now": 3.23,
     "intentions": -84.0,
     "intentions_mean": -83.1511254,
     "intentions_std": 2.62364995,
     "intentions_z": -0.323547201,
     "unemployment": 8.2,
-    "tx_now": 956000.0
+    "tx_now": 947000.0
   },
   "verdict": {
-    "horizon": 9,
+    "horizon": 8,
     "months_ahead": 6,
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -8.1,
-    "from_value": 956000,
-    "predicted": 878640,
-    "lo": 797868,
-    "hi": 961445,
-    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 956 000 à 879 000 ventes sur douze mois.",
+    "change_pct": -6.5,
+    "from_value": 947000,
+    "predicted": 885075,
+    "lo": 804729,
+    "hi": 960969,
+    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 7 %, en passant de 947 000 à 885 000 ventes sur douze mois.",
     "reliability": {
-      "horizon": 9,
-      "direction": 0.745,
-      "mape": 6.2,
-      "naive_mape": 8.21,
-      "n": 204
+      "horizon": 8,
+      "direction": 0.752,
+      "mape": 5.94,
+      "naive_mape": 7.44,
+      "n": 206
     },
     "pourquoi": {
-      "horizon": 9,
+      "horizon": 8,
       "depuis": {
-        "mois": "2026-09-01",
-        "valeur": 956000.0
+        "mois": "2026-10-01",
+        "valeur": 947000.0
       },
       "cible": {
         "mois": "2027-06-01",
-        "valeur": 878640.049
+        "valeur": 885075.03
       },
       "entrees": [
         {
@@ -10802,30 +10811,30 @@
           "label": "taux de crédit",
           "lag": 10,
           "de": {
-            "mois": "2025-11-01",
-            "valeur": 3.0
+            "mois": "2025-12-01",
+            "valeur": 2.99
           },
           "a": {
             "mois": "2026-08-01",
             "valeur": 3.2,
             "reporte": false
           },
-          "effet": -18304.6412
+          "effet": -19219.8732
         },
         {
           "cle": "ki",
           "label": "intentions d'achat",
           "lag": 2,
           "de": {
-            "mois": "2026-07-01",
-            "valeur": -83.0
+            "mois": "2026-08-01",
+            "valeur": -84.0
           },
           "a": {
             "mois": "2026-11-01",
             "valeur": -84.0,
             "reporte": true
           },
-          "effet": -12923.5115
+          "effet": 0.0
         },
         {
           "cle": "kc",
@@ -10843,68 +10852,62 @@
           "effet": -0.0
         }
       ],
-      "ecart_actuel": 51898.2735,
-      "ecart_restant": 5766.47483,
-      "resorption": -46131.7986,
+      "ecart_actuel": 54906.5529,
+      "ecart_restant": 12201.4562,
+      "resorption": -42705.0967,
       "ecart_depuis": "2025-06-01"
     },
     "trajet": [
       {
-        "date": "2026-10-01",
-        "predicted": 943992,
-        "lo": 902226,
-        "hi": 976008
-      },
-      {
         "date": "2026-11-01",
-        "predicted": 945657,
-        "lo": 895847,
-        "hi": 985245
+        "predicted": 954432,
+        "lo": 912666,
+        "hi": 986448
       },
       {
         "date": "2026-12-01",
-        "predicted": 922391,
-        "lo": 864990,
-        "hi": 972786
+        "predicted": 930832,
+        "lo": 881022,
+        "hi": 970420
       },
       {
         "date": "2027-01-01",
-        "predicted": 916625,
-        "lo": 853095,
-        "hi": 965987
+        "predicted": 924731,
+        "lo": 867329,
+        "hi": 975126
       },
       {
         "date": "2027-02-01",
-        "predicted": 909943,
-        "lo": 838445,
-        "hi": 966192
+        "predicted": 917715,
+        "lo": 854185,
+        "hi": 967077
       },
       {
         "date": "2027-03-01",
-        "predicted": 905092,
-        "lo": 823445,
-        "hi": 959102
+        "predicted": 912530,
+        "lo": 841032,
+        "hi": 968778
       },
       {
         "date": "2027-04-01",
-        "predicted": 893834,
-        "lo": 810445,
-        "hi": 960045
+        "predicted": 900937,
+        "lo": 819290,
+        "hi": 954948
       },
       {
         "date": "2027-05-01",
-        "predicted": 886237,
-        "lo": 805891,
-        "hi": 962131
+        "predicted": 893006,
+        "lo": 809617,
+        "hi": 959218
       },
       {
         "date": "2027-06-01",
-        "predicted": 878640,
-        "lo": 797868,
-        "hi": 961445
+        "predicted": 885075,
+        "lo": 804729,
+        "hi": 960969
       }
     ],
-    "deux_lectures": "Les indicateurs seuls donnent −3 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé."
+    "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −7 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé."
   },
   "benchmark": {
     "source": "FNAIM",
@@ -10915,9 +10918,9 @@
     "releve_le": "2026-11-11",
     "note": "Prévision annuelle publiée par la FNAIM en juin 2026, dont son président a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier semestre « très mauvais ». Son chiffre est un TOTAL d'année ; le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février 2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en voit 952 000 en mars.",
     "date": "2026-12-01",
-    "notre_prevision": 922391,
+    "notre_prevision": 930832,
     "dans_la_fourchette": false,
-    "ecart_au_milieu_pct": 1.4
+    "ecart_au_milieu_pct": 2.3
   },
   "benchmark_bpce": {
     "source": "BPCE L'Observatoire",
@@ -10929,34 +10932,34 @@
     "scenario": "deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % au T3 2027",
     "note": "Scénario publié le 1er décembre 2026, un chiffre unique sans fourchette. Il ne précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois : notre valeur de décembre 2027 est la dernière projetée, reportée à plat.",
     "date": "2027-12-01",
-    "notre_prevision": 873789,
+    "notre_prevision": 870128,
     "dans_la_fourchette": false,
-    "ecart_au_milieu_pct": 4.0
+    "ecart_au_milieu_pct": 3.6
   },
   "horizon_blocks": [
     {
       "bloc": "1-3",
-      "mape": 3.33,
-      "naive_mape": 2.22,
-      "skill_pct": -50.1
+      "mape": 3.32,
+      "naive_mape": 2.21,
+      "skill_pct": -50.0
     },
     {
       "bloc": "4-6",
-      "mape": 4.92,
-      "naive_mape": 5.0,
-      "skill_pct": 1.7
+      "mape": 4.91,
+      "naive_mape": 4.98,
+      "skill_pct": 1.5
     },
     {
       "bloc": "7-12",
-      "mape": 6.13,
-      "naive_mape": 8.51,
-      "skill_pct": 28.0
+      "mape": 6.11,
+      "naive_mape": 8.47,
+      "skill_pct": 27.8
     },
     {
       "bloc": "13-18",
-      "mape": 7.08,
-      "naive_mape": 11.84,
-      "skill_pct": 40.2
+      "mape": 7.07,
+      "naive_mape": 11.8,
+      "skill_pct": 40.1
     }
   ],
   "crossover_horizon": 5,
@@ -10965,18 +10968,18 @@
     "oat_percentile": 93,
     "kind": "inter",
     "label": "taux en mouvement modéré",
-    "mouvement_pt": 0.2,
-    "percentile": 37,
+    "mouvement_pt": 0.24,
+    "percentile": 42,
     "fenetre_mois": 12,
-    "n": 1217,
-    "mape": 5.31,
-    "naive_mape": 6.34,
-    "skill_pct": 16.3,
-    "direction": 0.704,
-    "direction_horizon": 0.725,
-    "horizon": 9,
-    "skill_pct_tous": 27.2,
-    "direction_horizon_tous": 0.745
+    "n": 1227,
+    "mape": 5.29,
+    "naive_mape": 6.32,
+    "skill_pct": 16.2,
+    "direction": 0.703,
+    "direction_horizon": 0.681,
+    "horizon": 8,
+    "skill_pct_tous": 27.1,
+    "direction_horizon_tous": 0.752
   },
   "refutations": [
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:24:04+00:00",
+  "generated_at": "2026-12-07T18:18:51+00:00",
   "title": "🎯 Prévisions passées — ce que nous annoncions",
   "caption": "Toutes les prévisions de transactions produites par le modèle, face à ce qui s'est réellement passé. Une prévision publiée sans son historique n'est qu'une opinion : cette page est là pour qu'on puisse nous prendre en défaut.",
   "how_to_read": "Deux natures de prévisions cohabitent ici et ne se valent pas.\n\nLes prévisions PUBLIÉES ont été enregistrées le jour même, avant que la suite ne soit connue — personne ne peut les retoucher.\n\nLes prévisions RÉTRO-SIMULÉES ont été recalculées après coup en tronquant les données au mois visé : elles montrent que la méthode tenait, pas que nous l'avions annoncé. Elles sont là parce qu'il aurait fallu attendre un an avant d'avoir quoi que ce soit à montrer, et elles restent séparées partout. Leur limite : les chiffres de ventes sont révisés, donc une rétro-simulation voit des données un peu meilleures que celles de l'époque.",
@@ -13,7 +13,7 @@
     },
     {
       "label": "Prévisions publiées en direct",
-      "value": "4",
+      "value": "5",
       "subs": [
         "l'archive commence à sa première publication"
       ]
@@ -30,7 +30,7 @@
       "label": "Erreur moyenne à 12 mois",
       "value": "6,3 %",
       "subs": [
-        "une prévision naïve se trompe de 10,2 %",
+        "une prévision naïve se trompe de 10,1 %",
         "horizon compté depuis le dernier mois de données publié"
       ]
     }
@@ -93,47 +93,56 @@
     },
     {
       "label": "2025-26 · reprise",
-      "n": 207,
-      "vintages": 20,
-      "mape": 3.68,
-      "naive_mape": 3.79,
-      "skill": 0.03,
-      "direction": 0.56
+      "n": 225,
+      "vintages": 21,
+      "mape": 3.62,
+      "naive_mape": 3.64,
+      "skill": 0.004,
+      "direction": 0.564
     }
   ],
   "kinds": {
     "archive": {
-      "n_rows": 180,
-      "n_vintages": 4,
-      "n_evaluated": 6,
+      "n_rows": 198,
+      "n_vintages": 5,
+      "n_evaluated": 10,
       "first_vintage": "2026-06-01",
-      "last_vintage": "2026-09-01",
+      "last_vintage": "2026-10-01",
       "horizons": [
         {
           "horizon": 1,
-          "n": 3,
-          "mape": 2.98,
-          "naive_mape": 0.35,
-          "skill": -7.558,
-          "direction": 0.0,
-          "coverage": 1.0
+          "n": 4,
+          "mape": 3.19,
+          "naive_mape": 0.37,
+          "skill": -7.709,
+          "direction": 0.25,
+          "coverage": 0.75
         },
         {
           "horizon": 2,
-          "n": 2,
-          "mape": 4.14,
-          "naive_mape": 0.1,
-          "skill": -38.535,
-          "direction": 0.0,
+          "n": 3,
+          "mape": 4.13,
+          "naive_mape": 0.21,
+          "skill": -18.616,
+          "direction": 0.333,
           "coverage": 1.0
         },
         {
           "horizon": 3,
+          "n": 2,
+          "mape": 4.51,
+          "naive_mape": 0.58,
+          "skill": -6.778,
+          "direction": 0.5,
+          "coverage": 1.0
+        },
+        {
+          "horizon": 4,
           "n": 1,
-          "mape": 4.62,
-          "naive_mape": 0.21,
-          "skill": -21.063,
-          "direction": 0.0,
+          "mape": 3.61,
+          "naive_mape": 0.74,
+          "skill": -3.887,
+          "direction": 1.0,
           "coverage": 1.0
         }
       ],
@@ -445,177 +454,254 @@
               867805
             ]
           ]
+        },
+        {
+          "vintage": "2026-10-01",
+          "points": [
+            [
+              "2026-11-01",
+              954432
+            ],
+            [
+              "2026-12-01",
+              930832
+            ],
+            [
+              "2027-01-01",
+              924731
+            ],
+            [
+              "2027-02-01",
+              917715
+            ],
+            [
+              "2027-03-01",
+              912530
+            ],
+            [
+              "2027-04-01",
+              900937
+            ],
+            [
+              "2027-05-01",
+              893006
+            ],
+            [
+              "2027-06-01",
+              885075
+            ],
+            [
+              "2027-07-01",
+              879890
+            ],
+            [
+              "2027-08-01",
+              870128
+            ],
+            [
+              "2027-09-01",
+              870128
+            ],
+            [
+              "2027-10-01",
+              870128
+            ],
+            [
+              "2027-11-01",
+              870128
+            ],
+            [
+              "2027-12-01",
+              870128
+            ],
+            [
+              "2028-01-01",
+              870128
+            ],
+            [
+              "2028-02-01",
+              870128
+            ],
+            [
+              "2028-03-01",
+              870128
+            ],
+            [
+              "2028-04-01",
+              870128
+            ]
+          ]
         }
       ]
     },
     "retro": {
       "n_rows": 3834,
       "n_vintages": 213,
-      "n_evaluated": 3663,
+      "n_evaluated": 3681,
       "first_vintage": "2009-01-01",
       "last_vintage": "2026-09-01",
       "horizons": [
         {
           "horizon": 1,
-          "n": 212,
-          "mape": 2.5,
+          "n": 213,
+          "mape": 2.49,
           "naive_mape": 1.2,
-          "skill": -1.078,
-          "direction": 0.599,
-          "coverage": 0.792
+          "skill": -1.072,
+          "direction": 0.601,
+          "coverage": 0.793
         },
         {
           "horizon": 2,
-          "n": 211,
-          "mape": 3.37,
+          "n": 212,
+          "mape": 3.36,
           "naive_mape": 2.23,
-          "skill": -0.509,
+          "skill": -0.51,
+          "direction": 0.651,
+          "coverage": 0.802
+        },
+        {
+          "horizon": 3,
+          "n": 211,
+          "mape": 4.1,
+          "naive_mape": 3.21,
+          "skill": -0.278,
           "direction": 0.649,
           "coverage": 0.801
         },
         {
-          "horizon": 3,
+          "horizon": 4,
           "n": 210,
-          "mape": 4.11,
-          "naive_mape": 3.22,
-          "skill": -0.279,
-          "direction": 0.648,
+          "mape": 4.56,
+          "naive_mape": 4.13,
+          "skill": -0.104,
+          "direction": 0.69,
           "coverage": 0.8
         },
         {
-          "horizon": 4,
+          "horizon": 5,
           "n": 209,
-          "mape": 4.57,
-          "naive_mape": 4.14,
-          "skill": -0.103,
-          "direction": 0.694,
+          "mape": 4.9,
+          "naive_mape": 4.99,
+          "skill": 0.02,
+          "direction": 0.689,
           "coverage": 0.799
         },
         {
-          "horizon": 5,
-          "n": 208,
-          "mape": 4.92,
-          "naive_mape": 5.01,
-          "skill": 0.02,
-          "direction": 0.688,
-          "coverage": 0.798
-        },
-        {
           "horizon": 6,
-          "n": 207,
-          "mape": 5.26,
-          "naive_mape": 5.85,
-          "skill": 0.1,
-          "direction": 0.734,
-          "coverage": 0.797
+          "n": 208,
+          "mape": 5.27,
+          "naive_mape": 5.82,
+          "skill": 0.095,
+          "direction": 0.736,
+          "coverage": 0.793
         },
         {
           "horizon": 7,
-          "n": 206,
-          "mape": 5.65,
-          "naive_mape": 6.69,
-          "skill": 0.156,
-          "direction": 0.743,
-          "coverage": 0.796
+          "n": 207,
+          "mape": 5.64,
+          "naive_mape": 6.66,
+          "skill": 0.154,
+          "direction": 0.744,
+          "coverage": 0.797
         },
         {
           "horizon": 8,
-          "n": 205,
-          "mape": 5.96,
-          "naive_mape": 7.47,
-          "skill": 0.201,
-          "direction": 0.751,
-          "coverage": 0.795
+          "n": 206,
+          "mape": 5.94,
+          "naive_mape": 7.44,
+          "skill": 0.202,
+          "direction": 0.752,
+          "coverage": 0.796
         },
         {
           "horizon": 9,
-          "n": 204,
-          "mape": 6.2,
-          "naive_mape": 8.21,
+          "n": 205,
+          "mape": 6.17,
+          "naive_mape": 8.17,
           "skill": 0.245,
-          "direction": 0.745,
-          "coverage": 0.794
+          "direction": 0.741,
+          "coverage": 0.795
         },
         {
           "horizon": 10,
+          "n": 204,
+          "mape": 6.31,
+          "naive_mape": 8.89,
+          "skill": 0.29,
+          "direction": 0.76,
+          "coverage": 0.794
+        },
+        {
+          "horizon": 11,
           "n": 203,
-          "mape": 6.33,
-          "naive_mape": 8.93,
-          "skill": 0.291,
+          "mape": 6.3,
+          "naive_mape": 9.53,
+          "skill": 0.339,
           "direction": 0.759,
           "coverage": 0.793
         },
         {
-          "horizon": 11,
-          "n": 202,
-          "mape": 6.29,
-          "naive_mape": 9.58,
-          "skill": 0.343,
-          "direction": 0.762,
-          "coverage": 0.792
-        },
-        {
           "horizon": 12,
-          "n": 201,
-          "mape": 6.33,
-          "naive_mape": 10.17,
-          "skill": 0.377,
-          "direction": 0.791,
-          "coverage": 0.801
+          "n": 202,
+          "mape": 6.32,
+          "naive_mape": 10.13,
+          "skill": 0.376,
+          "direction": 0.787,
+          "coverage": 0.802
         },
         {
           "horizon": 13,
+          "n": 201,
+          "mape": 6.43,
+          "naive_mape": 10.68,
+          "skill": 0.398,
+          "direction": 0.806,
+          "coverage": 0.801
+        },
+        {
+          "horizon": 14,
           "n": 200,
-          "mape": 6.46,
-          "naive_mape": 10.72,
-          "skill": 0.397,
+          "mape": 6.64,
+          "naive_mape": 11.15,
+          "skill": 0.405,
           "direction": 0.805,
           "coverage": 0.8
         },
         {
-          "horizon": 14,
+          "horizon": 15,
           "n": 199,
-          "mape": 6.66,
-          "naive_mape": 11.19,
-          "skill": 0.404,
-          "direction": 0.804,
+          "mape": 6.92,
+          "naive_mape": 11.6,
+          "skill": 0.403,
+          "direction": 0.809,
           "coverage": 0.799
         },
         {
-          "horizon": 15,
+          "horizon": 16,
           "n": 198,
-          "mape": 6.94,
-          "naive_mape": 11.64,
-          "skill": 0.404,
-          "direction": 0.813,
+          "mape": 7.21,
+          "naive_mape": 12.02,
+          "skill": 0.4,
+          "direction": 0.793,
           "coverage": 0.798
         },
         {
-          "horizon": 16,
+          "horizon": 17,
           "n": 197,
-          "mape": 7.22,
-          "naive_mape": 12.06,
-          "skill": 0.401,
-          "direction": 0.797,
+          "mape": 7.48,
+          "naive_mape": 12.45,
+          "skill": 0.399,
+          "direction": 0.817,
           "coverage": 0.797
         },
         {
-          "horizon": 17,
-          "n": 196,
-          "mape": 7.48,
-          "naive_mape": 12.48,
-          "skill": 0.401,
-          "direction": 0.821,
-          "coverage": 0.796
-        },
-        {
           "horizon": 18,
-          "n": 195,
-          "mape": 7.74,
-          "naive_mape": 12.92,
+          "n": 196,
+          "mape": 7.72,
+          "naive_mape": 12.88,
           "skill": 0.401,
-          "direction": 0.846,
-          "coverage": 0.795
+          "direction": 0.847,
+          "coverage": 0.796
         }
       ],
       "fans": [
@@ -17024,135 +17110,135 @@
     }
   },
   "current": {
-    "vintage": "2026-09-01",
-    "vintage_label": "septembre 2026",
-    "run_date": "2026-11-30",
+    "vintage": "2026-10-01",
+    "vintage_label": "octobre 2026",
+    "run_date": "2026-12-07",
     "r2": 0.913,
     "points": [
       {
-        "date": "2026-10-01",
-        "predicted": 933153,
-        "lo": 882037,
-        "hi": 968792,
-        "assured": false
-      },
-      {
         "date": "2026-11-01",
-        "predicted": 936023,
-        "lo": 874093,
-        "hi": 980904,
+        "predicted": 954432,
+        "lo": 912666,
+        "hi": 986448,
         "assured": false
       },
       {
         "date": "2026-12-01",
-        "predicted": 913961,
-        "lo": 848359,
-        "hi": 964203,
+        "predicted": 930832,
+        "lo": 881022,
+        "hi": 970420,
         "assured": false
       },
       {
         "date": "2027-01-01",
-        "predicted": 909399,
-        "lo": 840820,
-        "hi": 960670,
+        "predicted": 924731,
+        "lo": 867329,
+        "hi": 975126,
         "assured": false
       },
       {
         "date": "2027-02-01",
-        "predicted": 903922,
-        "lo": 825378,
-        "hi": 959261,
+        "predicted": 917715,
+        "lo": 854185,
+        "hi": 967077,
         "assured": false
       },
       {
         "date": "2027-03-01",
-        "predicted": 900275,
-        "lo": 815759,
-        "hi": 962954,
+        "predicted": 912530,
+        "lo": 841032,
+        "hi": 968778,
         "assured": false
       },
       {
         "date": "2027-04-01",
-        "predicted": 890221,
-        "lo": 804084,
-        "hi": 960328,
+        "predicted": 900937,
+        "lo": 819290,
+        "hi": 954948,
         "assured": false
       },
       {
         "date": "2027-05-01",
-        "predicted": 883828,
-        "lo": 800594,
-        "hi": 960889,
+        "predicted": 893006,
+        "lo": 809617,
+        "hi": 959218,
         "assured": false
       },
       {
         "date": "2027-06-01",
-        "predicted": 877436,
-        "lo": 795083,
-        "hi": 961380,
+        "predicted": 885075,
+        "lo": 804729,
+        "hi": 960969,
         "assured": false
       },
       {
         "date": "2027-07-01",
-        "predicted": 873789,
-        "lo": 789077,
-        "hi": 957611,
+        "predicted": 879890,
+        "lo": 799118,
+        "hi": 962694,
         "assured": false
       },
       {
         "date": "2027-08-01",
-        "predicted": 873789,
-        "lo": 784797,
-        "hi": 950449,
+        "predicted": 870128,
+        "lo": 785776,
+        "hi": 953563,
         "assured": false
       },
       {
         "date": "2027-09-01",
-        "predicted": 873789,
-        "lo": 785509,
-        "hi": 951029,
+        "predicted": 870128,
+        "lo": 781585,
+        "hi": 948926,
         "assured": false
       },
       {
         "date": "2027-10-01",
-        "predicted": 873789,
-        "lo": 778029,
-        "hi": 955636,
+        "predicted": 870128,
+        "lo": 782529,
+        "hi": 948784,
         "assured": false
       },
       {
         "date": "2027-11-01",
-        "predicted": 873789,
-        "lo": 772109,
-        "hi": 965868,
+        "predicted": 870128,
+        "lo": 774525,
+        "hi": 954254,
         "assured": false
       },
       {
         "date": "2027-12-01",
-        "predicted": 873789,
-        "lo": 767538,
-        "hi": 971919,
+        "predicted": 870128,
+        "lo": 768521,
+        "hi": 963146,
         "assured": false
       },
       {
         "date": "2028-01-01",
-        "predicted": 873789,
-        "lo": 763202,
-        "hi": 972367,
+        "predicted": 870128,
+        "lo": 764289,
+        "hi": 967510,
         "assured": false
       },
       {
         "date": "2028-02-01",
-        "predicted": 873789,
-        "lo": 761550,
-        "hi": 975029,
+        "predicted": 870128,
+        "lo": 761490,
+        "hi": 967031,
         "assured": false
       },
       {
         "date": "2028-03-01",
-        "predicted": 873789,
-        "lo": 755866,
-        "hi": 983725,
+        "predicted": 870128,
+        "lo": 758901,
+        "hi": 971174,
+        "assured": false
+      },
+      {
+        "date": "2028-04-01",
+        "predicted": 870128,
+        "lo": 754155,
+        "hi": 979091,
         "assured": false
       }
     ]
@@ -18009,6 +18095,10 @@
     {
       "date": "2026-09-01",
       "value": 956000
+    },
+    {
+      "date": "2026-10-01",
+      "value": 947000
     }
   ],
   "naive_label": "Prévision naïve (le marché reste où il est)",
@@ -18032,17 +18122,17 @@
           },
           {
             "bloc": "4-6",
-            "mape": 5.0,
+            "mape": 4.98,
             "skill_pct": 0.0
           },
           {
             "bloc": "7-12",
-            "mape": 8.51,
+            "mape": 8.47,
             "skill_pct": 0.0
           },
           {
             "bloc": "13-18",
-            "mape": 11.84,
+            "mape": 11.8,
             "skill_pct": 0.0
           }
         ],
@@ -18060,21 +18150,21 @@
           },
           {
             "bloc": "4-6",
-            "mape": 4.92,
-            "skill_pct": 1.7
+            "mape": 4.91,
+            "skill_pct": 1.5
           },
           {
             "bloc": "7-12",
-            "mape": 6.13,
-            "skill_pct": 28.0
+            "mape": 6.11,
+            "skill_pct": 27.8
           },
           {
             "bloc": "13-18",
-            "mape": 7.08,
-            "skill_pct": 40.2
+            "mape": 7.07,
+            "skill_pct": 40.1
           }
         ],
-        "direction": 0.746
+        "direction": 0.745
       },
       {
         "cle": "holt_winters",
@@ -18089,20 +18179,20 @@
           {
             "bloc": "4-6",
             "mape": 3.34,
-            "skill_pct": 33.2
+            "skill_pct": 33.0
           },
           {
             "bloc": "7-12",
-            "mape": 7.02,
+            "mape": 7.0,
             "skill_pct": 17.4
           },
           {
             "bloc": "13-18",
-            "mape": 11.43,
-            "skill_pct": 3.4
+            "mape": 11.39,
+            "skill_pct": 3.5
           }
         ],
-        "direction": 0.705
+        "direction": 0.703
       },
       {
         "cle": "timestral",
@@ -18116,21 +18206,21 @@
           },
           {
             "bloc": "4-6",
-            "mape": 2.57,
-            "skill_pct": 48.6
+            "mape": 2.56,
+            "skill_pct": 48.5
           },
           {
             "bloc": "7-12",
-            "mape": 5.14,
+            "mape": 5.12,
             "skill_pct": 39.5
           },
           {
             "bloc": "13-18",
-            "mape": 8.13,
+            "mape": 8.1,
             "skill_pct": 31.4
           }
         ],
-        "direction": 0.801
+        "direction": 0.799
       },
       {
         "cle": "combinaison",
@@ -18144,17 +18234,17 @@
           },
           {
             "bloc": "4-6",
-            "mape": 2.87,
-            "skill_pct": 42.7
+            "mape": 2.86,
+            "skill_pct": 42.5
           },
           {
             "bloc": "7-12",
-            "mape": 4.39,
-            "skill_pct": 48.4
+            "mape": 4.38,
+            "skill_pct": 48.3
           },
           {
             "bloc": "13-18",
-            "mape": 6.83,
+            "mape": 6.81,
             "skill_pct": 42.3
           }
         ],
@@ -19216,9 +19306,12 @@
   },
   "holt_winters_direct": {
     "ouvert_le": "2026-12-06",
-    "n_millesimes": 1,
-    "n_evalues": 0,
-    "phrase": "Depuis le 6 décembre 2026, Holt-Winters est aussi enregistré en direct, à chaque nouveau mois de ventes, à côté du modèle publié (1 millésime archivé). Son premier mois sera jugé quand les ventes d'octobre 2026 seront publiées."
+    "n_millesimes": 2,
+    "n_evalues": 1,
+    "mape_hw": 0.8,
+    "mape_modele": 3.84,
+    "mape_naive": 0.42,
+    "phrase": "Depuis le 6 décembre 2026, Holt-Winters est aussi enregistré en direct, à chaque nouveau mois de ventes, à côté du modèle publié (2 millésimes archivés). Sur les 1 mois déjà jugés, son erreur moyenne est de 0,8 %, contre 3,8 % pour le modèle publié et 0,4 % pour la prévision naïve, sur les mêmes mois. C'est encore trop peu pour conclure : ce compteur ne sert qu'à ce que la preuve s'accumule."
   },
   "period": {
     "min": 2001,

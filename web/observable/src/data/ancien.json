@@ -1,16 +1,15 @@
 {
-  "generated_at": "2026-12-07T10:12:12+00:00",
+  "generated_at": "2026-12-07T18:18:50+00:00",
   "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
   "caption": "Le marché des logements anciens au niveau national : volumes de transactions (IGEDD), puis prix Notaires-INSEE et lecture de l'accessibilité.",
   "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible par ménage (INSEE) : elle monte avec les revenus et baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au crédit achète moins de surface qu'en 2015.",
   "kpi": {
     "label": "Ventes de logements anciens, sur 12 mois",
-    "value": "956 000",
-    "delta": "+3,2 % sur un an",
+    "value": "947 000",
+    "delta": "+1,3 % sur un an",
     "subs": [
-      "au plateau depuis décembre 2025 (9 mois)",
-      "17 % au-dessus de la normale 2010-19 · plus haut que 73 % des mois depuis 2001",
-      "Dernier mois (septembre 2026) : 63 500"
+      "16 % au-dessus de la normale 2010-19 · plus haut que 71 % des mois depuis 2001",
+      "Dernier mois (octobre 2026) : 75 500"
     ]
   },
   "main_series": {
@@ -2803,9 +2802,18 @@
         "roll12": 956000.0,
         "roll6": 453000.0,
         "roll3": 207500.0
+      },
+      {
+        "date": "2026-10-01",
+        "series": "Transactions Ancien",
+        "key": "tx",
+        "raw": 75500.0,
+        "roll12": 947000.0,
+        "roll6": 448000.0,
+        "roll3": 201500.0
       }
     ],
-    "last_month": "septembre 2026",
+    "last_month": "octobre 2026",
     "source": "Source : IGEDD"
   },
   "monthly": {
@@ -4045,9 +4053,13 @@
       {
         "date": "2026-09-01",
         "tx": 63500.0
+      },
+      {
+        "date": "2026-10-01",
+        "tx": 75500.0
       }
     ],
-    "last_month_num": 9
+    "last_month_num": 10
   },
   "prix": {
     "available": true,
