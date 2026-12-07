@@ -17,7 +17,7 @@ const L = await FileAttachment("./data/locaux.json").json();
   vivent dans locaux.json (web/export/page_locaux.py).
 -->
 
-# 🏭 Construction non résidentielle — bureaux, entrepôts, commerces
+# Construction non résidentielle — bureaux, entrepôts, commerces
 
 Les logements ne sont qu'une partie de la construction neuve. L'autre, ce sont les locaux :
 entrepôts logistiques, bâtiments industriels et agricoles, commerces et hôtels, bureaux,
@@ -33,7 +33,7 @@ un local — un « nombre de locaux » additionnerait un kiosque et une platefor
 et c'est aussi l'unité dans laquelle un fabricant de matériaux mesure son marché.
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(L.available ? L.how_to_read : "Données indisponibles.")}</div>
 </details>
 
@@ -87,7 +87,7 @@ function tableau(lignes, avecPart) {
 }
 ```
 
-## 🔑 Chiffres clés
+## Chiffres clés
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée. La tendance compare les douze derniers mois aux douze précédents ; le niveau se lit par rapport à la moyenne de la période de référence, nommée sur chaque carte.</div>
 
@@ -95,11 +95,11 @@ function tableau(lignes, avecPart) {
 if (L.available) display(cardGrid(L.kpis, kpiCard));
 ```
 
-## 📐 Toute la construction neuve en m²
+## Toute la construction neuve en m²
 
 <div class="hm-caption">Logements et locaux sur la même échelle : la surface de plancher, cumulée sur douze mois. Les deux séries ne sont pas datées de la même façon — les logements à la date réelle estimée de l'événement, les locaux à la date où l'administration enregistre la déclaration, ce qui retarde la courbe des locaux. En cumul sur un an ce décalage pèse peu ; il interdit en revanche de comparer deux mois isolés.</div>
 
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./neuf#en-m-ce-que-voient-les-materiaux">🏗️ les m² de logements, et pourquoi ils reculent plus que les logements</a></div>
+<div class="hm-shortcuts"><a class="hm-shortcut" href="./neuf#en-m-ce-que-voient-les-materiaux">les m² de logements, et pourquoi ils reculent plus que les logements</a></div>
 
 ```js
 const mesureC = view(Inputs.radio(MESURES, {value: "SurfaceChantiers", label: "Mesure"}));
@@ -115,13 +115,13 @@ if (L.available) display(multiLine({
   source: "SIT@DEL (SDES), séries CVS-CJO ; locaux en date de prise en compte"}));
 ```
 
-## 🏢 Par destination
+## Par destination
 
 <div class="hm-caption">Le code de l'urbanisme range chaque local dans une destination : exploitation agricole ou forestière ; commerce et activités de service, hôtels compris ; équipements d'intérêt collectif et services publics — écoles, hôpitaux, équipements sportifs ou culturels ; et les autres activités des secteurs primaire, secondaire et tertiaire, c'est-à-dire l'industrie, les entrepôts et les bureaux. Les quatre s'additionnent exactement au total ; la part de chacune est dans le tableau sous le graphique.</div>
 
 <div class="hm-caption">Le SDES publie chaque mois un détail plus fin pour les hôtels, l'industrie, les entrepôts et les bureaux, mais pas pour les équipements publics : écoles, hôpitaux, équipements sportifs ou culturels y restent ensemble.</div>
 
-<div class="hm-shortcuts"><a class="hm-shortcut" href="#entrepots-industrie-bureaux-hotels">🔍 le détail : entrepôts, industrie, bureaux, hôtels</a></div>
+<div class="hm-shortcuts"><a class="hm-shortcut" href="#entrepots-industrie-bureaux-hotels">le détail : entrepôts, industrie, bureaux, hôtels</a></div>
 
 ```js
 const mesureD = view(Inputs.radio(MESURES, {value: "SurfaceChantiers", label: "Mesure"}));
@@ -147,7 +147,7 @@ if (L.available) display(tableau([...DEST, ...L.tableau.filter((t) => t.niveau =
 
 <div class="hm-caption">La tendance compare les douze derniers mois aux douze précédents ; la dernière colonne de chaque bloc situe le niveau par rapport à la moyenne de la période de référence. Un écart durable entre les deux blocs — des autorisations au-dessus de leur normale, des chantiers en dessous — peut signaler des projets qui tardent à démarrer ; mais les chantiers de locaux remontent avec retard, et une partie des déclarations d'ouverture ne remonte jamais : l'écart se lit dans la durée, pas sur un trimestre.</div>
 
-## 🔍 Entrepôts, industrie, bureaux, hôtels
+## Entrepôts, industrie, bureaux, hôtels
 
 <div class="hm-caption">Quatre sous-destinations sont publiées à part : les hôtels, au sein du commerce, puis l'industrie, les entrepôts et les bureaux, qui forment ensemble la dernière destination. Ce sont des marchés de nature différente — la logistique, la production, le tertiaire de bureau — qu'un total confond. Chacune est corrigée des variations saisonnières pour elle-même : elles servent à comparer, pas à reconstituer un total.</div>
 
@@ -169,11 +169,11 @@ if (L.available) display(multiLine({
 if (L.available) display(tableau(SOUS, false));
 ```
 
-## 🗺️ Par région
+## Par région
 
 <div class="hm-caption">Les mêmes surfaces, région par région. Le SDES ne publie le détail géographique qu'en données brutes, non corrigées des variations saisonnières : sur douze mois cumulés, la différence avec les séries corrigées utilisées plus haut reste marginale, mais elle existe, et les totaux ne se recoupent donc pas au dixième près. Chaque région est exactement la somme de ses départements. Rapportée au nombre d'habitants, la surface dit l'intensité de la construction de locaux, que le seul volume confondrait avec la taille de la région.</div>
 
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./carte">🗺️ les 101 départements sur la carte — mesures « Construction non résidentielle »</a></div>
+<div class="hm-shortcuts"><a class="hm-shortcut" href="./carte">les 101 départements sur la carte — mesures « Construction non résidentielle »</a></div>
 
 ```js
 // Barres empilées par destination, régions triées par volume : l'empilement est exact
@@ -230,7 +230,7 @@ if (R) display(html`<div class="hm-caption">Données brutes par région, cumul d
   qui se lit le mieux.</div>`);
 ```
 
-## ⚠️ Ce que ces chiffres ne disent pas
+## Ce que ces chiffres ne disent pas
 
 <div class="hm-caption">
 <p><b>Le moment exact des chantiers.</b> Les surfaces de locaux sont datées du jour où l'administration enregistre l'événement, pas du jour où il a lieu. Une autorisation remonte vite ; une déclaration d'ouverture de chantier, qui dépend du maître d'ouvrage, remonte en général dans les dix-huit mois. Les m² commencés d'un mois sont donc des chantiers ouverts au fil de l'année écoulée : un signal en retard, que les m² autorisés précèdent. En contrepartie, la série n'est pas révisée — ce qui est publié reste.</p>

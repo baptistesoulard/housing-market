@@ -130,15 +130,6 @@ def test_l_accueil_n_est_pas_un_onglet(heads):
     assert "/" in heads["indexable"], "l'accueil doit rester dans le sitemap"
 
 
-# L'emoji de chaque onglet est posé en CSS, adressé par le href du lien. Le framework rend
-# ce href RELATIF à la page courante : « ./neuf » à la racine, « ../neuf » sous
-# /departement/. Jusqu'au 2026-09-24, le sélecteur visait « ./neuf » à l'égalité stricte :
-# les 101 pages départementales affichaient une barre latérale sans une icône, sans que le
-# build ni aucun test ne le signale. Hors du propos du module (une icône se VOIT), mais
-# c'est ici que le <head> est rendu.
-_OPERATEURS = {"": str.__eq__, "$": str.endswith, "^": str.startswith, "*": str.__contains__}
-
-
 def test_la_barre_laterale_est_groupee_par_echelle(heads):
     """Onze onglets en liste plate obligeaient à tout lire pour deviner que le site a deux
     échelles (France, département), un modèle et des outils. Chaque onglet appartient à
@@ -164,18 +155,18 @@ def test_le_pied_de_page_porte_tous_les_onglets(heads):
     assert 'href="/donnees">Sources' not in pied, "« Sources » menait à l'import des ventes"
 
 
-def test_chaque_onglet_a_son_icone_a_toute_profondeur(heads):
-    regles = re.findall(r'a\[href([$^*]?)="([^"]+)"\]::before\s*\{\s*content:\s*"([^"]+)"',
-                        heads["head"]["/synthese"])
-    assert regles, "plus aucune règle d'icône dans le <head> — le motif du test a-t-il dérivé ?"
-    icones = {p["path"]: p["icon"] for p in heads["nav"]}
-    for page in heads["pages"]:
-        for prefixe in ("./", "../"):
-            href = prefixe + page["path"].lstrip("/")
-            trouvees = [icone for op, valeur, icone in regles if _OPERATEURS[op](href, valeur)]
-            assert trouvees == [icones[page["path"]]], (
-                f"le lien {href} reçoit {trouvees or 'aucune icône'}, "
-                f"attendu {icones[page['path']]}")
+def test_la_navigation_ne_porte_plus_d_emoji(heads):
+    """Charte du 2026-12-07 : plus d'emoji dans l'interface. Ni règle d'icône en ::before
+    dans le <head>, ni champ « icon » dans NAV, ni pictogramme dans un libellé."""
+    head = heads["head"]["/synthese"]
+    assert not re.search(r'a\[href[$^*]?="[^"]+"\]::before\s*\{\s*content:\s*"[^"]', head), (
+        "une règle d'icône devant les onglets est revenue dans le <head>")
+    for page in heads["nav"]:
+        assert "icon" not in page, f"{page['path']} porte encore un champ icon"
+        assert not _EMOJI.search(page["name"]), f"emoji dans le libellé de {page['path']}"
+
+
+_EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2139]")
 
 
 def _ld(head):

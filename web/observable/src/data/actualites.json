@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-23T17:13:29+00:00",
+  "generated_at": "2026-12-07T10:02:31+00:00",
   "title": "📰 Actualités — aides & plans de relance logement",
   "caption": "Veille sur les grands dispositifs publics français et européens qui soutiennent (ou freinent) le marché du logement, avec pour chaque mesure : statut, jalons, montants et impact potentiel sur les trois piliers du modèle (neuf, ancien, rénovation).",
-  "how_to_read": "Chaque mesure est notée de ⬇⬇ (frein fort) à ⬆⬆ (soutien fort) sur le neuf, l'ancien et la rénovation, selon le sens et l'intensité de l'effet attendu : c'est une appréciation d'auteur, révisable, pas un résultat calculé.\n\nLe statut distingue ce qui est en vigueur de ce qui est seulement adopté ou en discussion : seules les mesures en vigueur agissent déjà sur les chiffres des autres pages.",
+  "how_to_read": "Chaque mesure est notée de ▼▼ (frein fort) à ▲▲ (soutien fort) sur le neuf, l'ancien et la rénovation, selon le sens et l'intensité de l'effet attendu : c'est une appréciation d'auteur, révisable, pas un résultat calculé.\n\nLe statut distingue ce qui est en vigueur de ce qui est seulement adopté ou en discussion : seules les mesures en vigueur agissent déjà sur les chiffres des autres pages.",
   "maj": "2026-10-04",
   "maj_fr": "4 octobre 2026",
   "kpis": [
@@ -485,25 +485,25 @@
     }
   ],
   "impact_labels": {
-    "2": "⬆⬆ Soutien fort",
-    "1": "⬆ Soutien",
-    "0": "➖ Neutre / mitigé",
-    "-1": "⬇ Frein",
-    "-2": "⬇⬇ Frein fort"
+    "2": "▲▲ Soutien fort",
+    "1": "▲ Soutien",
+    "0": "= Neutre / mitigé",
+    "-1": "▼ Frein",
+    "-2": "▼▼ Frein fort"
   },
   "pilier_labels": {
-    "neuf": "🏗️ Neuf (permis & ventes)",
-    "ancien": "🏠 Ancien (transactions)",
-    "renovation": "🛠️ Rénovation (second œuvre)"
+    "neuf": "Neuf (permis & ventes)",
+    "ancien": "Ancien (transactions)",
+    "renovation": "Rénovation (second œuvre)"
   },
   "statut_labels": {
-    "vigueur": "✅ En vigueur",
-    "adopte": "🗳️ Adopté / en déploiement",
-    "discussion": "🔄 En discussion / annoncé"
+    "vigueur": "En vigueur",
+    "adopte": "Adopté / en déploiement",
+    "discussion": "En discussion / annoncé"
   },
   "category_labels": {
-    "FR": "🇫🇷 France",
-    "EU": "🇪🇺 Union européenne"
+    "FR": "France",
+    "EU": "Union européenne"
   },
   "jalon_types": {
     "effet": {

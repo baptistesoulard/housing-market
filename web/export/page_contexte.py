@@ -146,7 +146,7 @@ def build_actualites(con, frames: dict) -> dict:
                     "freinent) le marché du logement, avec pour chaque mesure : statut, jalons, montants et "
                     "impact potentiel sur les trois piliers du modèle (neuf, ancien, rénovation)."),
         "how_to_read": (
-            "Chaque mesure est notée de ⬇⬇ (frein fort) à ⬆⬆ (soutien fort) sur le neuf, "
+            "Chaque mesure est notée de ▼▼ (frein fort) à ▲▲ (soutien fort) sur le neuf, "
             "l'ancien et la rénovation, selon le sens et l'intensité de l'effet attendu : c'est "
             "une appréciation d'auteur, révisable, pas un résultat calculé.\n\n"
             "Le statut distingue ce qui est en vigueur de ce qui est seulement adopté ou en "

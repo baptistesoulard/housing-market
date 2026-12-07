@@ -27,7 +27,7 @@ const periodeActus = periodFilter({min: A.period.min, max: A.period.max,
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 📰 Aides & dispositifs — logement et rénovation
+# Aides & dispositifs — logement et rénovation
 
 Les dispositifs publics pèsent sur le marché immobilier autant que les taux : MaPrimeRénov',
 le prêt à taux zéro, le diagnostic de performance énergétique ou les certificats d'économies
@@ -41,14 +41,14 @@ appréciation d'auteur, révisable, et signalée comme telle.
 
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(A.how_to_read)}</div>
 </details>
-<div class="hm-meta">📝 Veille tenue à la main — dernière relecture le ${A.maj_fr ?? A.maj}.</div>
+<div class="hm-meta">Veille tenue à la main — dernière relecture le ${A.maj_fr ?? A.maj}.</div>
 
 ${cardGrid(A.kpis, kpiCard)}
 
-## 🔎 Filtres
+## Filtres
 
 ```js
 const catSel = view(Inputs.checkbox(Object.keys(A.category_labels), {value: Object.keys(A.category_labels), format: (k) => A.category_labels[k], label: "Périmètre"}));
@@ -62,9 +62,9 @@ const items = A.items.filter((it) =>
   (pilSel.length === 0 || pilSel.some((p) => it.impacts[p] !== 0) || Object.values(it.impacts).every((v) => v === 0)));
 ```
 
-## 🎯 Matrice d'impact par pilier
+## Matrice d'impact par pilier
 
-<div class="hm-caption">Lecture qualitative de la direction attendue : ⬆⬆ soutien fort · ⬆ soutien · ➖ neutre/mitigé · ⬇ frein.</div>
+<div class="hm-caption">Lecture qualitative de la direction attendue : ▲▲ soutien fort · ▲ soutien · = neutre ou mitigé · ▼ frein.</div>
 
 ```js
 function impactColor(v) { return v > 0 ? delta.positive : v < 0 ? delta.negative : delta.neutral; }
@@ -73,7 +73,7 @@ function impactMatrix(items) {
   return html`<table class="hm-table">
     <thead><tr><th>Dispositif</th>${pil.map((p) => html`<th>${A.pilier_labels[p]}</th>`)}</tr></thead>
     <tbody>${items.map((it) => html`<tr>
-      <td>${A.category_labels[it.categorie].split(" ")[0]} ${it.court}</td>
+      <td><span class="hm-tag" title=${A.category_labels[it.categorie]}>${it.categorie === "EU" ? "UE" : "FR"}</span> ${it.court}</td>
       ${pil.map((p) => html`<td style=${{color: impactColor(it.impacts[p]), fontWeight: 600, whiteSpace: "nowrap"}}>${A.impact_labels[it.impacts[p]]}</td>`)}
     </tr>`)}</tbody></table>`;
 }
@@ -83,7 +83,7 @@ function impactMatrix(items) {
 display(items.length ? impactMatrix(items) : html`<div class="hm-caption">Aucune mesure ne correspond aux filtres.</div>`);
 ```
 
-## 🗓️ Échéancier des mesures
+## Échéancier des mesures
 
 ```js
 function timeline(items) {
@@ -113,22 +113,22 @@ function timeline(items) {
 display(timeline(items));
 ```
 
-## 🗞️ Le détail des mesures
+## Le détail des mesures
 
 ```js
 function measureCard(it) {
   const pil = ["neuf", "ancien", "renovation"];
   return html`<details class="hm-measure">
-    <summary>${A.category_labels[it.categorie].split(" ")[0]} <b>${it.titre}</b> — ${A.statut_labels[it.statut]}</summary>
+    <summary><span class="hm-tag" title=${A.category_labels[it.categorie]}>${it.categorie === "EU" ? "UE" : "FR"}</span> <b>${it.titre}</b> — ${A.statut_labels[it.statut]}</summary>
     <div class="hm-measure-body">
       <div style="white-space:pre-line;margin-bottom:0.6rem">${it.resume}</div>
       <div class="hm-meta">
-        ${it.montant ? html`<span><b>💶 Chiffre clé :</b> ${it.montant} &nbsp;·&nbsp; </span>` : ""}
-        <span><b>⏳ Horizon :</b> ${it.horizon}</span>
-        ${it.echeance ? html`<span> &nbsp;·&nbsp; <b>📅 Échéance :</b> ${it.echeance.date} — ${it.echeance.label}</span>` : ""}
+        ${it.montant ? html`<span><b>Chiffre clé :</b> ${it.montant} &nbsp;·&nbsp; </span>` : ""}
+        <span><b>Horizon :</b> ${it.horizon}</span>
+        ${it.echeance ? html`<span> &nbsp;·&nbsp; <b>Échéance :</b> ${it.echeance.date} — ${it.echeance.label}</span>` : ""}
       </div>
       <div class="hm-impacts">${pil.map((p) => html`<div><div class="hm-card-sub">${A.pilier_labels[p]}</div><div style=${{color: impactColor(it.impacts[p]), fontWeight: 700}}>${A.impact_labels[it.impacts[p]]}</div></div>`)}</div>
-      <div style="margin-top:0.5rem"><b>🎯 Impact potentiel</b> — ${it.impact_detail}</div>
+      <div style="margin-top:0.5rem"><b>Impact potentiel</b> — ${it.impact_detail}</div>
       <div class="hm-meta" style="margin-top:0.4rem">Sources : ${it.sources.map((s, i) => html`${i ? " · " : ""}<a href=${s.url} target="_blank" rel="noopener">${s.label}</a>`)}</div>
     </div>
   </details>`;

@@ -86,7 +86,7 @@ const depuis = (rows, field = "date") => {
 };
 ```
 
-# 🧮 Méthode de la prévision
+# Méthode de la prévision
 
 <!--
   CHAPEAU STATIQUE, rendu au build — voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
@@ -139,7 +139,7 @@ if (R && T) display(html`<figure class="hm-schema" role="img" aria-label=${`Sch�
 ```
 
 <details class="hm-howto">
-  <summary>📖 Les mots de cette page</summary>
+  <summary>Les mots de cette page</summary>
   <div class="hm-caption">
 
 **Horizon.** Le nombre de mois qui séparent le dernier chiffre publié du mois prévu. Les
@@ -170,7 +170,7 @@ prévisions passées faites à la même distance.
 </details>
 
 <details class="hm-howto">
-  <summary>ℹ️ Le report à plat des indicateurs, et pourquoi ni le neuf ni la rénovation</summary>
+  <summary>Le report à plat des indicateurs, et pourquoi ni le neuf ni la rénovation</summary>
   <div class="hm-caption">
 
 **Le report à plat des indicateurs.** Chacun n'est publié que jusqu'à un certain mois ;
@@ -198,7 +198,7 @@ if (data.available) display(html`<div class="hm-caption">Dernier chiffre publié
     ${moisIso(dernierMois)} · l'illustration hors échantillon de la section 2 est entraînée
     jusqu'en ${moisIso(data.health.forecast_split)}.</div>`);
 else display(html`<div class="hm-api-offline">
-  <div class="hm-api-offline-title">⚙️ Modèle non calibré à la dernière publication</div>
+  <div class="hm-api-offline-title">Modèle non calibré à la dernière publication</div>
   <p>${data.reason}</p>
   <p>En attendant, <a href="/synthese">la synthèse du marché</a> et les pages de détail
   restent complètes.</p>
@@ -942,7 +942,7 @@ if (V && P && P.available && data.crossover_horizon) display(html`<div class="hm
   <p><strong>Comment lire cette prévision, selon l'horizon.</strong> Le modèle n'est pas
   utile partout de la même façon, et les deux bornes ci-dessous sont mesurées, pas
   choisies.</p>
-  <p>⚠️ Ces horizons se comptent à partir du <strong>dernier mois publié</strong>
+  <p>Ces horizons se comptent à partir du <strong>dernier mois publié</strong>
   (${fmtMonthFR(new Date(data.health.transactions_last_month + "T00:00:00Z"))}), et non
   d'aujourd'hui : les ventes de logements anciens paraissent avec quelques mois de
   décalage. C'est pourquoi le verdict de la page Prévision, qui vise
@@ -984,7 +984,7 @@ if (CMP) display(html`<div class="hm-note"><p><strong>Et les autres modèles ?</
   la comparaison des modèles</a> sur la page « Le modèle face au réel ».</p></div>`);
 ```
 
-## 🔬 Vérifier les décalages que le modèle a retenus
+## Vérifier les décalages que le modèle a retenus
 
 <div class="hm-caption">
 Choisissez un indicateur et déplacez son décalage : le modèle est réestimé avec ce délai,
@@ -1102,7 +1102,7 @@ if (sens) display(multiLine({
 }));
 ```
 
-## 🧪 Ce qu'on a essayé, et qui ne marche pas
+## Ce qu'on a essayé, et qui ne marche pas
 
 Un site qui ne montre que ce qui a marché laisse croire que tout ce qu'on essaie marche.
 Les idées ci-dessous paraissaient bonnes — plusieurs figuraient au plan de ce site, une a
@@ -1174,6 +1174,6 @@ chiffre connu ; pour un classement, garder le même sens d'un cycle au suivant.
 
 <div class="hm-shortcuts" style="margin-top:1.6rem">
   <span class="lead">Voir aussi :</span>
-  <a class="hm-shortcut" href="/previsions">📡 La prévision en cours</a>
-  <a class="hm-shortcut" href="/previsions-passees">🎯 Nos prévisions passées, face au réel</a>
+  <a class="hm-shortcut" href="/previsions">La prévision en cours</a>
+  <a class="hm-shortcut" href="/previsions-passees">Nos prévisions passées, face au réel</a>
 </div>

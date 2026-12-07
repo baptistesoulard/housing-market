@@ -6,7 +6,7 @@ rédaction : c'est ce qui permet à un lecteur d'apprendre la page une fois et d
 de l'autre côté, et c'est ce que le sommaire de page et les renvois entre sections
 jumelles donnent à voir.
 
-Rien dans le build ne protège cette symétrie. Renommer « 📊 Courbes d'évolution du
+Rien dans le build ne protège cette symétrie. Renommer « Courbes d'évolution du
 marché » d'un seul côté casserait à la fois l'ancre visée par le renvoi d'en face et le
 parallèle des deux sommaires — et le site se construirait quand même : la validation de
 liens d'Observable Framework signale un fragment mort (#ancre) par un simple
@@ -40,8 +40,8 @@ _WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 # que la source a déjà retirée. La section reste donc sur « ancien » seulement, et son
 # chapeau dit pourquoi. Le socle garantit la symétrie de FORME, pas celle du sens : quand
 # les deux divergent, c'est le sens qui gagne.
-SOCLE = ["🔑 Chiffres clés",
-         "📊 Courbes d'évolution du marché"]
+SOCLE = ["Chiffres clés",
+         "Courbes d'évolution du marché"]
 
 JUMELLES = {"neuf": "ancien", "ancien": "neuf"}
 

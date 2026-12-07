@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:58:57+00:00",
+  "generated_at": "2026-12-07T10:02:30+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -64,12 +64,10 @@
       ],
       "links": [
         {
-          "icon": "🏗️",
           "label": "Logement neuf",
           "path": "/neuf"
         },
         {
-          "icon": "🏠",
           "label": "Logement ancien",
           "path": "/ancien"
         }
@@ -102,7 +100,6 @@
       ],
       "links": [
         {
-          "icon": "🏗️",
           "label": "Logement neuf",
           "path": "/neuf"
         }
@@ -132,12 +129,10 @@
       ],
       "links": [
         {
-          "icon": "🏦",
           "label": "Crédit & conjoncture",
           "path": "/macro"
         },
         {
-          "icon": "🏠",
           "label": "Logement ancien",
           "path": "/ancien"
         }
@@ -163,12 +158,10 @@
       ],
       "links": [
         {
-          "icon": "📡",
           "label": "Prévision & Scénarios",
           "path": "/previsions"
         },
         {
-          "icon": "📰",
           "label": "Aides & dispositifs",
           "path": "/actualites"
         }

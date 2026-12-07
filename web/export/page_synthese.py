@@ -591,18 +591,18 @@ def _blocs(f: dict, pill_ancien: str) -> list:
 
     return [
         {"title": "Aujourd'hui — ce qui se construit et se vend", "cards": cards_act,
-         "links": [renvoi("🏗️", "Logement neuf", "/neuf"),
-                   renvoi("🏠", "Logement ancien", "/ancien")]},
+         "links": [renvoi("Logement neuf", "/neuf"),
+                   renvoi("Logement ancien", "/ancien")]},
         {"title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
          "cards": cards_carnet,
-         "links": [renvoi("🏗️", "Logement neuf", "/neuf")]},
+         "links": [renvoi("Logement neuf", "/neuf")]},
         {"title": "Ce qui pilote la suite — conditions de financement", "cards": cards_fin,
-         "links": [renvoi("🏦", "Crédit & conjoncture", "/macro"),
-                   renvoi("🏠", "Logement ancien", "/ancien")]},
+         "links": [renvoi("Crédit & conjoncture", "/macro"),
+                   renvoi("Logement ancien", "/ancien")]},
         {"title": "Où va le marché" + (f" — {persp_verdict}" if persp_verdict else ""),
          "cards": cards_persp,
-         "links": [renvoi("📡", "Prévision & Scénarios", "/previsions"),
-                   renvoi("📰", "Aides & dispositifs", "/actualites")]},
+         "links": [renvoi("Prévision & Scénarios", "/previsions"),
+                   renvoi("Aides & dispositifs", "/actualites")]},
     ]
 
 

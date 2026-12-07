@@ -19,7 +19,7 @@ const macro = await FileAttachment("./data/macro.json").json();
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 🏦 Crédit & conjoncture — taux, confiance, emploi
+# Crédit & conjoncture — taux, confiance, emploi
 
 Le marché du logement ne se comprend pas sans ce qui le finance et ce qui décide les
 ménages. Cette page rassemble les indicateurs qui expliquent le marché plus qu'ils ne le
@@ -35,7 +35,7 @@ chômage. Les autres décrivent le contexte, sans entrer dans le modèle.
 
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(macro.how_to_read)}</div>
 </details>
 
@@ -51,7 +51,7 @@ const visR = Mutable(new Set(macro.rates.meta.map((m) => m.name)));
 function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(name) : s.add(name); visR.value = s; }
 ```
 
-## 📉 Confiance, taux et emploi
+## Confiance, taux et emploi
 
 <div class="hm-caption">Les quatre indicateurs qui décrivent la capacité et l'envie d'acheter : moral des ménages, coût de l'argent, intentions déclarées et marché du travail.</div>
 
@@ -110,13 +110,13 @@ const indisponible = (quoi) => html`<div class="hm-caption">${quoi} : série abs
   export. La page « À propos » liste les séries publiées et leur dernier point.</div>`;
 ```
 
-## 💶 Volume de crédits à l'habitat
+## Volume de crédits à l'habitat
 
 ```js
 display(cr ? html`<div class="hm-panels">${creditMonthly()}${creditCum()}</div>` : indisponible("Production de crédits à l'habitat"));
 ```
 
-## 🏦 Demande de crédits à l'habitat (enquête BLS)
+## Demande de crédits à l'habitat (enquête BLS)
 
 ```js
 if (!bls) display(indisponible("Demande de crédits (BLS)"));
@@ -125,7 +125,7 @@ if (bls) display(multiLine({rows: filterYears(bls.rows, rangeM), meta: bls.meta,
   source: "BCE, Banque de France, enquête sur la distribution du crédit (Bank Lending Survey)"}));
 ```
 
-## 🔨 Rénovation & second œuvre
+## Rénovation & second œuvre
 
 ```js
 if (!reno.length) display(indisponible("Activité du second œuvre"));

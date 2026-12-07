@@ -22,7 +22,7 @@ const macroData = await FileAttachment("./data/macro.json").json();
 const prevData = await FileAttachment("./data/previsions.json").json();
 ```
 
-# 📤 Confronter vos ventes au marché du logement
+# Confronter vos ventes au marché du logement
 
 <!--
   CHAPEAU STATIQUE, rendu au build — voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
@@ -42,7 +42,7 @@ date de leur dernier point figure dans le
 [tableau des sources](/a-propos#d-ou-viennent-les-donnees).
 
 <div class="hm-privacy">
-🔒 <b>Votre fichier ne quitte pas ce navigateur.</b> Il est lu localement, et toutes les
+<b>Votre fichier ne quitte pas ce navigateur.</b> Il est lu localement, et toutes les
 régressions qui en dépendent sont calculées ici, en JavaScript : rien n'est téléversé
 nulle part. Il n'est <b>conservé sur cet appareil que si vous le demandez</b> (case
 « Garder mon fichier »), pour le retrouver à votre prochaine visite face aux indicateurs
@@ -69,7 +69,7 @@ const MODELE = ["Date,Ventes,Serie", "2024-01-01,1250,Gamme A", "2024-02-01,1310
   "2024-03-01,1480,Gamme A"].join("\n") + "\n";
 display(html`<div class="hm-shortcuts">
   <a class="hm-shortcut" download="modele-ventes.csv"
-     href=${"data:text/csv;charset=utf-8," + encodeURIComponent(MODELE)}>⬇️ Modèle de fichier</a>
+     href=${"data:text/csv;charset=utf-8," + encodeURIComponent(MODELE)}>Télécharger le modèle de fichier</a>
 </div>`);
 ```
 
@@ -151,7 +151,7 @@ try {
 display(!parsed ? html`<div class="hm-caption">Aucun fichier chargé pour l'instant.</div>`
   : parsed.error ? html`<div class="hm-api-offline"><b>Import impossible.</b>
       <p>${parsed.error}</p></div>`
-  : html`<div class="hm-caption">✅ ${parsed.rows.length} mois lus depuis
+  : html`<div class="hm-caption">${parsed.rows.length} mois lus depuis
       <b>${parsed.source}</b> — de ${parsed.rows[0].date} à
       ${parsed.rows[parsed.rows.length - 1].date}.</div>`);
 ```
@@ -389,7 +389,7 @@ display(!mySales ? html`<div class="hm-caption">Chargez un fichier pour voir ce 
 
 ```js
 if (mySales) display(html`<div style="margin-top:1.2rem">
-  ${Inputs.button("🗑️ Oublier mes ventes (efface le stockage local)", {reduce: () => {
+  ${Inputs.button("Oublier mes ventes (efface le stockage local)", {reduce: () => {
     try { localStorage.removeItem(CLE_VENTES); } catch { /* privé */ }
     location.reload();
   }})}

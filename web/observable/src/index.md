@@ -256,14 +256,14 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
 
 <div class="hm-pages hm-taches">
   <a class="hm-page-card" href="/previsions">
-    <span class="t">📡 Anticiper votre activité</span>
+    <span class="t">Anticiper votre activité</span>
     <span class="d">La prévision des ventes de logements anciens à 12-18 mois, un panneau
     de scénarios à trois leviers, et le bilan de toutes les prévisions déjà publiées.</span>
     <span class="p">Par exemple : industriels des matériaux et des équipements, négoces,
     directions commerciales, planification, promoteurs.</span>
   </a>
   <a class="hm-page-card" href="/donnees">
-    <span class="t">📤 Tester vos ventes contre le marché</span>
+    <span class="t">Tester vos ventes contre le marché</span>
     <span class="d">Chargez vos ventes mensuelles : le site cherche quel indicateur du
     logement les précède, et de combien de mois. Votre fichier ne quitte pas votre
     navigateur.</span>
@@ -271,21 +271,21 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
     planification de la demande.</span>
   </a>
   <a class="hm-page-card" href="/non-residentiel">
-    <span class="t">📐 Compter en m²</span>
+    <span class="t">Compter en m²</span>
     <span class="d">La construction neuve en surfaces autorisées et commencées : entrepôts,
     industrie, bureaux, commerces, bâtiments agricoles et publics — et les logements.</span>
     <span class="p">Par exemple : fabricants de matériaux, de structures et d'équipements
     du bâtiment.</span>
   </a>
   <a class="hm-page-card" href="/carte">
-    <span class="t">🗺️ Lire un marché local</span>
+    <span class="t">Lire un marché local</span>
     <span class="d">Prix au m², ventes, logements et locaux mis en chantier, habitants :
     chaque département a sa fiche, et la carte les compare.</span>
     <span class="p">Par exemple : agents immobiliers, notaires, courtiers, collectivités —
     et particuliers.</span>
   </a>
   <a class="hm-page-card" href="/actualites">
-    <span class="t">📰 Suivre les aides publiques</span>
+    <span class="t">Suivre les aides publiques</span>
     <span class="d">Prêt à taux zéro, MaPrimeRénov', diagnostic de performance énergétique :
     où en est chaque mesure, ses prochaines échéances et son effet attendu sur le neuf,
     l'ancien et la rénovation.</span>
@@ -293,7 +293,7 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
     conseillers en financement.</span>
   </a>
   <a class="hm-page-card" href="/synthese">
-    <span class="t">🧭 Citer un chiffre sourcé</span>
+    <span class="t">Citer un chiffre sourcé</span>
     <span class="d">Chaque série est datée et rattachée à sa source officielle, chaque
     graphique s'exporte en CSV, la méthode et ses limites sont publiques.</span>
     <span class="p">Par exemple : journalistes, analystes, enseignants.</span>
@@ -419,7 +419,7 @@ const prochainLundi = (() => {
 
 <div class="hm-shortcuts">
   <span class="lead">Suivre :</span>
-  ${html`<a class="hm-shortcut" href="/flux.xml">📶 Flux RSS</a>`}
-  <a class="hm-shortcut" href="https://www.linkedin.com/in/baptistesoulard1994">💼 L'auteur sur LinkedIn</a>
-  <a class="hm-shortcut" href="/a-propos#me-contacter">✉️ Me contacter</a>
+  ${html`<a class="hm-shortcut" href="/flux.xml">Flux RSS</a>`}
+  <a class="hm-shortcut" href="https://www.linkedin.com/in/baptistesoulard1994">L'auteur sur LinkedIn</a>
+  <a class="hm-shortcut" href="/a-propos#me-contacter">Me contacter</a>
 </div>
