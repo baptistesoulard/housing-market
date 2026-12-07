@@ -1,0 +1,30 @@
+[
+ {
+  "page": "/telecharger",
+  "format": "bureau",
+  "capture": "telecharger-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/telecharger",
+  "format": "mobile",
+  "capture": "telecharger-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/fiche",
+  "format": "bureau",
+  "capture": "fiche-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/fiche",
+  "format": "mobile",
+  "capture": "fiche-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
