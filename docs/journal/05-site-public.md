@@ -1075,3 +1075,32 @@ la veille). Il est désormais indexé.
   9 % à la capacité). La courbe indexée culmine à 111 fin 2019 et touche 91 mi-2023. Gironde :
   −32 % de m² contre 2015 à mensualité constante, −6 % à effort égal. Le graphique de
   l'ancien trace le revenu à côté de la capacité et des prix.
+
+## 2026-12-07 — Nouvelle charte graphique
+
+Audit du design (Claude Doc « Charte graphique — audit et plan ») puis maquette validée par
+Baptiste avant toute implémentation (canvas Claude Design « maquette de la nouvelle
+charte » : accueil, page Prévision, planche de charte).
+
+- **Constats mesurés sur le site en ligne.** La brique faisait trois métiers (marque, signal
+  « baisse », première série) : le réalisé était blanc sur l'accueil et brique sur
+  /previsions, la prévision orange puis bleue. 33 emoji sur la seule Synthèse, dont les
+  pastilles 🟢 🟠 🔴 (dessin et teinte propres à chaque système, vert-rouge). 151 caractères
+  par ligne sur /carte. 12 tailles de texte sur la Synthèse, presque tout à la même encre ;
+  graduations Plot à 10 px. Champs de formulaire de 21 px. Sept encadrés à liseré coloré
+  sans sens stable. Bandeau en dégradé encre-brique, d'un brun sourd.
+- **Ce qui a été fait.** Palette ramenée à l'encre #1F2A3C et à un accent #C2410C (5,2:1,
+  utilisable en texte) ; groupe `donnees` (réalisé, prévision, fourchette, comparaison)
+  appliqué aux graphiques de prévision, d'archive, de méthode et aux fiches
+  départementales ; rampe `series` ouverte par l'encre. Pastilles « + = − » en rond plein,
+  variations flèche + couleur selon l'effet sur l'activité (bleu porte, brique freine, gris
+  neutre ; les prix sont neutres). Emoji retirés de la navigation, des titres, des renvois,
+  de la page Aides (flèches ▲ ▼ =). Prose à 42 rem, titres 700 sans filet, texte secondaire
+  en #4A5568, trois encadrés sans liseré, bandeau en aplat d'encre, boutons à 44 px,
+  champs à 40 px, graduations à 12 px.
+- **Choix d'auteur validé.** La flèche dit le sens du chiffre, la couleur son effet : un taux
+  qui monte s'affiche ▲ en brique. Le pour qui (« vent favorable à l'activité ») est celui
+  du cœur de cible, les professionnels dont l'activité suit les volumes.
+- **Laissé de côté.** Les champs `title` des JSON (non lus par le site) gardent leurs emoji :
+  à retirer dans une régénération délibérée. La vignette de partage (`og-image.png`) et les
+  favicons, commitées, n'ont pas été régénérées (voir `docs/idees.md`).

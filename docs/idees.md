@@ -22,6 +22,13 @@ de proposer un chantier, et la met à jour en fin de séance.
   (page Non résidentiel, carte, 101 pages départementales) : décision d'auteur, à prendre
   avant de toucher `page_locaux.REF_LOCAUX`.
 
+- **Charte du 2026-12-07 : finir le tour** — 2026-12-07. Régénérer `og-image.png` et les
+  favicons (`scripts/og-image.mjs`, couleur d'accent nouvelle) ; passer la nouvelle palette
+  (encre, accent, bleu et brique des pastilles, gris de comparaison) au validateur de
+  palettes, comme la carte l'avait été ; retirer les emoji des champs `title` des JSON lors
+  d'une régénération délibérée ; vérifier que les graduations à 12 px ne rognent aucun axe
+  sur les graphiques étroits.
+
 - **Durcir la détection de liens cassés dans `tests.yml`** — 2026-12-06. Aujourd'hui une
   annotation, jamais mesurée sur un build propre : après un premier passage vert, remplacer
   par `exit 1`.
