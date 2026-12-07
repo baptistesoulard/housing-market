@@ -110,11 +110,14 @@ const choix = [
   ...RETRO.fans.map((f) => ({key: `retro:${f.vintage}`, vintage: f.vintage, kind: "retro", points: f.points})),
   ...LIVE.fans.map((f) => ({key: `archive:${f.vintage}`, vintage: f.vintage, kind: "archive", points: f.points})),
 ];
-// Plusieurs millésimes à la fois (trois au plus : une couleur chacun, au-delà elles ne se
-// distinguent plus). Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
+// Plusieurs millésimes à la fois, sans limite. La charte plafonne à trois séries
+// distinguées par la couleur (`series`, ordre fixe) : les trois premiers choisis prennent
+// bleu, violet, or ; les suivants partagent un trait unique (`ui.subtle`), plus sombre que
+// le nuage, et se lisent au survol (vignette au nom du millésime).
+// Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
 const COULEURS_SPOT = [series.blue, series.violet, series.gold];
 const spot = view(Inputs.select(choix.map((c) => c.key), {
-  label: "Mettre en avant jusqu'à 3 millésimes (Ctrl/Cmd + clic)",
+  label: "Mettre en avant des millésimes (Ctrl/Cmd + clic)",
   multiple: true, size: 8,
   format: (k) => {
     const c = choix.find((x) => x.key === k);
@@ -124,11 +127,15 @@ const spot = view(Inputs.select(choix.map((c) => c.key), {
 ```
 
 ```js
-const spotChoix = spot.slice(0, COULEURS_SPOT.length).map((k, i) => {
+const libelleSpot = (c) => `${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`;
+const spotChoix = spot.map((k, i) => {
   const c = choix.find((x) => x.key === k);
-  return {...c, color: COULEURS_SPOT[i],
-          rows: c.points.map(([date, value]) => ({date: d(date), value})).filter(apresDebut)};
+  return {...c, color: COULEURS_SPOT[i] ?? ui.subtle, nom: libelleSpot(c),
+          rows: c.points.map(([date, value]) => ({date: d(date), value, nom: libelleSpot(c)}))
+                        .filter(apresDebut)};
 }).filter((c) => c.rows.length);
+const spotColores = spotChoix.filter((c) => c.color !== ui.subtle);
+const spotAutres = spotChoix.filter((c) => c.color === ui.subtle);
 const dernierReel = reel[reel.length - 1];
 
 const legende = [
@@ -136,9 +143,10 @@ const legende = [
   {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
   {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
    color: donnees.prevision, dash: true},
-].concat(spotChoix.map((c) => ({
-  name: `Millésime ${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`,
-  color: c.color})));
+].concat(spotColores.map((c) => ({name: `Millésime ${c.nom}`, color: c.color})))
+ .concat(spotAutres.length
+   ? [{name: `${spotAutres.length} autre${spotAutres.length > 1 ? "s" : ""} millésime${spotAutres.length > 1 ? "s" : ""} (au survol)`, color: ui.subtle}]
+   : []);
 ```
 
 ```js
@@ -177,6 +185,9 @@ display(cadreGraphique({
       Plot.dot([c.rows[0]], {x: "date", y: "value", r: 4, fill: c.color,
                              stroke: "white", strokeWidth: 2}),
     ]),
+    spotChoix.length ? Plot.tip(spotChoix.flatMap((c) => c.rows), Plot.pointer({
+      x: "date", y: "value", ...TIP, title: (r) => `Millésime ${r.nom}\n${fmtMonthFR(r.date)} : ${nf0.format(r.value)}`,
+    })) : null,
     // Le réalisé passe DERNIER : il doit rester lisible par-dessus le nuage.
     Plot.line(reel, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.5}),
     Plot.dot([dernierReel], {x: "date", y: "value", r: 4.5, fill: donnees.realise,
