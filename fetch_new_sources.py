@@ -532,6 +532,27 @@ def build_neuf_price():
                       last=df["Date"].iloc[-1], label="neuf")
 
 
+def _interpole(points, dates):
+    """Valeurs d'une série à pas irrégulier (`points`, index de dates) aux `dates` :
+    interpolation linéaire entre deux points, report à plat après le dernier, rien (NaN)
+    avant le premier — jamais d'invention en amont de la source."""
+    pts = points.dropna().sort_index()
+    out = {}
+    for d in dates:
+        avant = pts[pts.index <= d]
+        if avant.empty:
+            out[d] = float("nan")
+            continue
+        d0, v0 = avant.index[-1], avant.iloc[-1]
+        apres = pts[pts.index > d]
+        if apres.empty:
+            out[d] = float(v0)
+        else:
+            d1, v1 = apres.index[0], apres.iloc[0]
+            out[d] = float(v0 + (v1 - v0) * (d - d0).days / (d1 - d0).days)
+    return pd.Series(out, dtype="float64")
+
+
 def _revenu_par_habitant(rdb, population):
     """Revenu disponible brut des ménages PAR HABITANT, en euros par an, un point par
     trimestre (1er mois du trimestre, comme les autres séries trimestrielles).
@@ -542,44 +563,149 @@ def _revenu_par_habitant(rdb, population):
     entre deux 1er janvier ; au-delà du dernier 1er janvier publié, reportée à plat
     (révisé chaque janvier). Pas de population, pas de point : jamais d'invention.
     Rend [Population (celle du milieu du trimestre, arrondie), Revenu_Par_Habitant]."""
-    pop = population.dropna().sort_index()
-    pts, pops = {}, {}
-    for d, v in rdb.dropna().sort_index().items():
-        milieu = d + pd.DateOffset(days=45)
-        avant = pop[pop.index <= milieu]
-        if avant.empty:
-            continue
-        d0, p0 = avant.index[-1], avant.iloc[-1]
-        apres = pop[pop.index > milieu]
-        if apres.empty:
-            p = p0
-        else:
-            d1, p1 = apres.index[0], apres.iloc[0]
-            p = p0 + (p1 - p0) * (milieu - d0).days / (d1 - d0).days
-        pops[d] = round(p)
-        pts[d] = round(v * 4 * 1e6 / p)
-    return pd.DataFrame({"Population": pd.Series(pops, dtype="Int64"),
-                         "Revenu_Par_Habitant": pd.Series(pts, dtype="Int64")}).sort_index()
+    rdb = rdb.dropna().sort_index()
+    milieux = [d + pd.DateOffset(days=45) for d in rdb.index]
+    pop = pd.Series(_interpole(population, milieux).to_numpy(), index=rdb.index)
+    ok = pop.notna()
+    return pd.DataFrame({
+        "Population": pop[ok].round().astype("Int64"),
+        "Revenu_Par_Habitant": (rdb[ok] * 4e6 / pop[ok]).round().astype("Int64"),
+    })
+
+
+def _lire_xlsx(raw):
+    """Lignes de toutes les feuilles d'un .xlsx (liste de listes de chaînes), avec la
+    seule bibliothèque standard : un classeur INSEE de quelques Ko ne justifie pas une
+    dépendance de plus dans le job du lundi. Cellules vides comprises jusqu'à la dernière
+    remplie de la ligne ; les références de colonne (A, B, …, AA) sont respectées."""
+    import xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    chaines = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+            chaines.append("".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t")))
+
+    def _col(ref):
+        n = 0
+        for ch in re.match(r"[A-Z]+", ref).group(0):
+            n = n * 26 + ord(ch) - 64
+        return n - 1
+
+    lignes = []
+    for nom in sorted(n for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n)):
+        for row in ET.fromstring(z.read(nom)).iter(f"{{{ns['m']}}}row"):
+            cells = {}
+            for c in row.findall("m:c", ns):
+                v = c.find("m:v", ns)
+                if v is None:
+                    is_ = c.find("m:is", ns)
+                    txt = "".join(t.text or "" for t in is_.iter(f"{{{ns['m']}}}t")) if is_ is not None else ""
+                else:
+                    txt = chaines[int(v.text)] if c.get("t") == "s" else v.text
+                cells[_col(c.get("r"))] = txt
+            if cells:
+                lignes.append([cells.get(i, "") for i in range(max(cells) + 1)])
+    return lignes
+
+
+def _menages_par_habitant(lignes):
+    """Nombre de ménages par habitant, indice annuel (base 100 = 2015), daté du 1er
+    juillet (moyenne de l'année), chaîné depuis les évolutions annuelles du NOMBRE DE
+    MÉNAGES et de la POPULATION MOYENNE des comptes nationaux annuels (INSEE, tableau
+    « Revenu disponible brut et pouvoir d'achat », feuille des évolutions en %). Lu par
+    libellé, pas par position : une ligne ajoutée au tableau ne décale rien."""
+    entete = next(l for l in lignes if l and l[0].strip() == "Indicateur")
+    annees = [int(re.match(r"\s*(\d{4})", a).group(1)) if re.match(r"\s*\d{4}", a or "") else None
+              for a in entete[1:]]
+
+    def _ligne(prefixe):
+        l = next(l for l in lignes if l and l[0].strip().startswith(prefixe))
+        return {a: float(v) for a, v in zip(annees, l[1:]) if a and v not in ("", None)}
+
+    men, pop = _ligne("Nombre de ménages"), _ligne("Population moyenne")
+    communes = sorted(set(men) & set(pop))
+    if len(communes) < 10:
+        raise ValueError("évolutions des ménages ou de la population introuvables")
+    r, ratio = 1.0, {}
+    for a in communes:
+        if ratio:                    # la première année sert d'origine (évolution ignorée)
+            r *= (1 + men[a] / 100) / (1 + pop[a] / 100)
+        ratio[pd.Timestamp(a, 7, 1)] = r
+    s = pd.Series(ratio)
+    base = s[s.index.year == 2015]
+    if base.empty:
+        raise ValueError("pas d'année 2015 dans les évolutions des ménages")
+    return s / base.iloc[0] * 100
+
+
+#: Tableau annuel de l'INSEE « Revenu disponible brut et pouvoir d'achat » (chiffres-clés,
+#: comptes nationaux annuels) : seule source publiée de l'évolution du NOMBRE DE MÉNAGES.
+INSEE_RDB_ANNUEL_XLSX = ("https://www.insee.fr/fr/statistiques/fichier/2830244/"
+                         "econ-gen-revenu-dispo-pouv-achat-2.xlsx")
+
+
+def _revenu_par_menage(rdb, population, menages_hab):
+    """Table complète du revenu : RDB, population, revenu par habitant (€/an), ménages
+    par habitant (indice interpolé au milieu du trimestre, à plat après la dernière
+    année publiée) et REVENU PAR MÉNAGE en indice, base 100 = moyenne 2015 — celui qui
+    indexe l'accessibilité (queries.REVENU_COL)."""
+    df = _revenu_par_habitant(rdb, population)
+    milieux = [d + pd.DateOffset(days=45) for d in df.index]
+    mh = pd.Series(_interpole(menages_hab, milieux).to_numpy(), index=df.index)
+    df = df[mh.notna()].copy()
+    mh = mh[mh.notna()]
+    par_menage = df["Revenu_Par_Habitant"].astype("float64") / mh
+    base = par_menage[par_menage.index.year == 2015]
+    if len(base) != 4:
+        raise ValueError("revenu par ménage : 2015 incomplet, pas de base 100")
+    df.insert(0, "RDB_Menages_MEUR", rdb.reindex(df.index).round().astype("Int64"))
+    df["Menages_Par_Habitant"] = mh.round(4)
+    df["Revenu_Menage_Indice"] = (par_menage / base.mean() * 100).round(3)
+    return df
 
 
 def build_revenu():
-    """Revenu disponible brut des ménages par habitant (INSEE, comptes trimestriels base
-    2020, idbank 011794746, CVS-CJO, M€ ; population au 1er janvier, idbank 001641586).
-    Il indexe la mensualité de l'indice d'accessibilité : une mensualité qui suit le
-    revenu, et non la même somme qu'en 2015. Le fichier garde les deux séries brutes à
-    côté du ratio, pour qu'on puisse le refaire à la main."""
+    """Revenu disponible brut des ménages par MÉNAGE, en indice (INSEE) : RDB trimestriel
+    (comptes trimestriels base 2020, idbank 011794746, CVS-CJO, M€) ÷ population au 1er
+    janvier (001641586) ÷ ménages par habitant (comptes annuels, évolutions du nombre de
+    ménages et de la population moyenne). Il indexe la mensualité de l'indice
+    d'accessibilité : une mensualité qui suit le revenu d'un ménage, et non la même somme
+    qu'en 2015. Le fichier garde chaque étage du calcul, pour qu'on puisse le refaire."""
     rdb = _fetch_bdm("011794746")
     population = _fetch_bdm("001641586")
-    df = _revenu_par_habitant(rdb, population)
-    df.insert(0, "RDB_Menages_MEUR", rdb.reindex(df.index).round().astype("Int64"))
+    menages_hab = _menages_par_habitant(_lire_xlsx(_read_url(
+        INSEE_RDB_ANNUEL_XLSX, "application/octet-stream")))
+    df = _revenu_par_menage(rdb, population, menages_hab)
     df.index.name = "Date"
     df = df.reset_index()
     df["Date"] = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d")
     if df.empty:
-        raise ValueError("revenu par habitant vide")
+        raise ValueError("revenu par ménage vide")
     path = os.path.join(OUT_DIR, "revenu-disponible-menages-insee.csv")
     _write_if_changed(path, df.to_csv(index=False), rows=len(df),
                       last=df["Date"].iloc[-1], label="revenu")
+
+
+def build_ocde_prix_revenu():
+    """Rapport des prix des logements aux revenus, France, trimestriel, indice base 100 =
+    2015 (OCDE, indicateurs analytiques des prix des logements, mesure HPI_YDH : prix
+    nominal ÷ revenu disponible nominal par habitant). Publié À CÔTÉ de l'indice
+    d'accessibilité du site comme repère officiel : l'INSEE ne publie pas d'indice
+    d'accessibilité. Stocké tel que publié ; l'export en prend l'inverse (revenu ÷ prix)
+    pour qu'il se lise dans le même sens que l'indice du site."""
+    url = ("https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@"
+           "DF_HOUSE_PRICES,1.0/FRA.Q.HPI_YDH.?format=csvfile")
+    raw = _read_url(url, "text/csv").decode("utf-8-sig", "replace")
+    out = {}
+    for r in csv.DictReader(io.StringIO(raw)):
+        if r.get("MEASURE", "HPI_YDH") != "HPI_YDH" or not r.get("OBS_VALUE"):
+            continue
+        out[_period_to_date(r["TIME_PERIOD"])] = round(float(r["OBS_VALUE"]), 4)
+    s = pd.Series(out).sort_index()
+    if s.empty:
+        raise ValueError("rapport prix/revenu OCDE vide")
+    _write_single_series(s, "OCDE_Prix_Revenu", "ocde-prix-revenu.csv", "ocde")
 
 
 def build_credit_volume():
@@ -1159,7 +1285,8 @@ BUILDERS = [
     build_macro_core,       # confiance, taux crédit, Euribor, OAT, intentions, chômage
     build_prices,           # indices Notaires-INSEE (ancien)
     build_neuf_price,       # indice prix logements neufs
-    build_revenu,           # revenu disponible des ménages par habitant (accessibilité)
+    build_revenu,           # revenu disponible par ménage (indexe l'accessibilité)
+    build_ocde_prix_revenu,  # rapport prix/revenu de l'OCDE (repère de l'accessibilité)
     build_credit_volume,    # production de crédits à l'habitat (MIR)
     build_credit_demand_bls,  # demande de crédits (BLS)
     build_ecln,             # commercialisation des logements neufs

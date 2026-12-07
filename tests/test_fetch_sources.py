@@ -126,6 +126,77 @@ def test_revenu_par_habitant_interpole_la_population_au_milieu_du_trimestre():
     assert out.loc["2016-04-01", "Revenu_Par_Habitant"] == round(1100 * 4e6 / 61e6)
 
 
+def _xlsx_minimal(lignes):
+    """Un .xlsx de deux feuilles écrit à la main (chaînes partagées, cellules numériques,
+    une cellule vide au milieu) : de quoi éprouver `_lire_xlsx` sans openpyxl."""
+    import zipfile as zf, io as _io
+    chaines, xml_lignes = [], []
+    for i, ligne in enumerate(lignes, 1):
+        cells = []
+        for j, v in enumerate(ligne):
+            ref = (chr(65 + j) if j < 26 else "A" + chr(65 + j - 26)) + str(i)
+            if v is None:
+                continue
+            if isinstance(v, str):
+                chaines.append(v)
+                cells.append(f'<c r="{ref}" t="s"><v>{len(chaines) - 1}</v></c>')
+            else:
+                cells.append(f'<c r="{ref}"><v>{v}</v></c>')
+        xml_lignes.append(f'<row r="{i}">{"".join(cells)}</row>')
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    buf = _io.BytesIO()
+    with zf.ZipFile(buf, "w") as z:
+        z.writestr("xl/sharedStrings.xml", f'<sst {ns}>' + "".join(
+            f"<si><t>{c}</t></si>" for c in chaines) + "</sst>")
+        z.writestr("xl/worksheets/sheet1.xml",
+                   f'<worksheet {ns}><sheetData>{"".join(xml_lignes)}</sheetData></worksheet>')
+        z.writestr("xl/worksheets/sheet2.xml",
+                   f'<worksheet {ns}><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row>'
+                   '</sheetData></worksheet>')
+    return buf.getvalue()
+
+
+def test_lire_xlsx_respecte_les_colonnes_et_les_cellules_vides():
+    raw = _xlsx_minimal([["Indicateur", "2014", "2015"], ["Nombre de ménages", None, 1.5]])
+    lignes = fns._lire_xlsx(raw)
+    assert lignes[0] == ["Indicateur", "2014", "2015"]
+    assert lignes[1] == ["Nombre de ménages", "", "1.5"]
+
+
+def test_menages_par_habitant_chaine_les_evolutions_et_se_base_en_2015():
+    """Ménages +1 %/an, population +0,5 %/an : le ratio ménages/habitant croît de
+    1,01/1,005 par an, vaut 100 en 2015 (1er juillet), et se lit par libellé."""
+    s = fns._menages_par_habitant(_tableau_menages())
+    pd = fns.pd
+    assert s.loc[pd.Timestamp(2015, 7, 1)] == pytest.approx(100)
+    assert s.loc[pd.Timestamp(2016, 7, 1)] == pytest.approx(100 * 1.01 / 1.005)
+    assert s.loc[pd.Timestamp(2014, 7, 1)] == pytest.approx(100 * 1.005 / 1.01)
+
+
+def _tableau_menages():
+    """Tableau des évolutions sur 12 années (2007-2018, la dernière provisoire) : la
+    lecture exige au moins dix ans ; une ligne étrangère s'intercale."""
+    annees = [str(a) for a in range(2007, 2018)] + ["2018 (p)"]
+    return [["Indicateur"] + annees,
+            ["Population moyenne"] + ["0.5"] * 12,
+            ["Autre ligne"] + ["9"] * 12,
+            ["Nombre de ménages"] + ["1"] * 12]
+
+
+def test_revenu_par_menage_divise_par_les_menages_et_se_base_en_2015():
+    pd = fns.pd
+    trimestres = pd.date_range("2015-01-01", "2016-10-01", freq="QS")
+    rdb = pd.Series(1000.0, index=trimestres)
+    pop = pd.Series({pd.Timestamp("2015-01-01"): 60e6, pd.Timestamp("2016-01-01"): 60e6,
+                     pd.Timestamp("2017-01-01"): 60e6})
+    mh = pd.Series({pd.Timestamp(2014, 7, 1): 100.0, pd.Timestamp(2016, 1, 1): 100.0,
+                    pd.Timestamp(2016, 7, 1): 110.0})
+    df = fns._revenu_par_menage(rdb, pop, mh)
+    assert df.loc["2015-01-01":"2015-10-01", "Revenu_Menage_Indice"].mean() == pytest.approx(100, abs=0.01)
+    # Au-delà du dernier point (1er juillet 2016), ménages à plat à 110 : revenu ÷ 1,1.
+    assert df.loc["2016-10-01", "Revenu_Menage_Indice"] == pytest.approx(100 / 1.1, abs=0.01)
+
+
 def test_builders_registry_covers_every_source():
     """The parallel runner iterates BUILDERS — it must list all ten acquisition builders.
 
@@ -138,7 +209,8 @@ def test_builders_registry_covers_every_source():
         "build_sitadel", "build_locaux", "build_locaux_territoires",
         "build_logements_territoires", "build_dvf", "build_igedd", "build_macro_core",
         "build_prices",
-        "build_neuf_price", "build_revenu", "build_credit_volume", "build_credit_demand_bls",
+        "build_neuf_price", "build_revenu", "build_ocde_prix_revenu",
+        "build_credit_volume", "build_credit_demand_bls",
         "build_ecln", "build_renovation", "build_territoires",
     }
 
