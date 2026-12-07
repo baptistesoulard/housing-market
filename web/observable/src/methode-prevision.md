@@ -732,7 +732,7 @@ if (P && P.available && P.predictors && P.predictors.length) display(html`<div>
   <div class="hm-chart-title">Jusqu'où chaque entrée est-elle encore une valeur observée ?
     <span class="sub">au-delà, elle est maintenue à sa dernière valeur connue — c'est
     l'hypothèse la plus simple, et la seule qui n'invente rien</span></div>
-  <table class="hm-table">
+  <div class="hm-scroller"><table class="hm-table">
     <thead><tr><th>Entrée du modèle</th><th>Décalage</th><th>Dernier mois publié</th>
       <th>Observée jusqu'au…</th><th>Puis figée à</th></tr></thead>
     <tbody>${P.predictors.map((x) => html`<tr>
@@ -748,7 +748,7 @@ if (P && P.available && P.predictors && P.predictors.length) display(html`<div>
            gabarit, un backtick le refermerait et la cellule serait retirée du build. -->
       <td>${x.held_value.toLocaleString("fr-FR", {maximumFractionDigits: 2})}</td>
     </tr>`)}</tbody>
-  </table>
+  </table></div>
 </div>`);
 ```
 

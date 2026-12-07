@@ -173,9 +173,11 @@ _MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "aoû
 
 def _signe_pct(v: float) -> str:
     """« −3 % », « +2 % » : vrai signe moins, sans décimale, jamais de zéro signé."""
+    # Espace insécable : sur téléphone, « −3 » finissait une ligne et « % » ouvrait la
+    # suivante (aperçu du 2026-12-07).
     if round(v) == 0:
-        return "0 %"
-    return f"{'−' if v < 0 else '+'}{abs(v):.0f} %"
+        return "0\u00a0%"
+    return f"{'−' if v < 0 else '+'}{abs(v):.0f}\u00a0%"
 
 
 def _deux_parts(verdict: dict | None) -> tuple[float, float] | None:
