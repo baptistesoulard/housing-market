@@ -90,8 +90,8 @@ ventes à 12-18 mois — archivée le jour même, puis confrontée au réel.</p>
   </li>
   <!-- hm:erreur:fin -->
   <li>
-    <span class="n">6 institutions</span>
-    <span class="d">INSEE, SDES, IGEDD, DGFiP, Banque de France, BCE — aucune donnée achetée</span>
+    <span class="n">7 institutions</span>
+    <span class="d">INSEE, SDES, IGEDD, DGFiP, Banque de France, BCE, OCDE — aucune donnée achetée</span>
   </li>
   <li>
     <span class="n">26 ans</span>
@@ -361,7 +361,7 @@ dernier mois sur la Synthèse</a>.</div>
 <div class="hm-proof">
   <div>
     <h3>Des sources publiques, et rien d'autre</h3>
-    <p>INSEE, SDES (<abbr title="Fichier du SDES qui recense les permis de construire et mises en chantier — voir le vocabulaire sur la page À propos">SIT@DEL</abbr>, <abbr title="Enquête trimestrielle du SDES sur la commercialisation des logements neufs">ECLN</abbr>), <abbr title="Inspection Générale de l'Environnement et du Développement Durable, suivi mensuel des ventes de logements anciens">IGEDD</abbr>, <abbr title="Direction générale des Finances publiques, qui publie les Demandes de valeurs foncières (DVF) : les ventes enregistrées chez le notaire">DGFiP</abbr>, Banque de France et BCE. Chaque série est
+    <p>INSEE, SDES (<abbr title="Fichier du SDES qui recense les permis de construire et mises en chantier — voir le vocabulaire sur la page À propos">SIT@DEL</abbr>, <abbr title="Enquête trimestrielle du SDES sur la commercialisation des logements neufs">ECLN</abbr>), <abbr title="Inspection Générale de l'Environnement et du Développement Durable, suivi mensuel des ventes de logements anciens">IGEDD</abbr>, <abbr title="Direction générale des Finances publiques, qui publie les Demandes de valeurs foncières (DVF) : les ventes enregistrées chez le notaire">DGFiP</abbr>, Banque de France, BCE et OCDE. Chaque série est
     identifiée par sa référence d'origine et récupérée par un script versionné ; les rares
     repères extérieurs (prévisions de la FNAIM ou de BPCE, veille des aides) sont relevés à
     la main, sourcés et datés. Aucune donnée n'est achetée. La <a href="/a-propos">méthode</a>,
@@ -400,9 +400,15 @@ un lecteur de flux ou à brancher sur un canal d'équipe.
 const journal = await FileAttachment("./data/changements.json").json();
 const dateFr = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR",
   {day: "numeric", month: "long", year: "numeric"});
-// Le prochain passage du job hebdomadaire : le lundi qui suit (aujourd'hui exclu).
+// Le prochain passage du job hebdomadaire. Le lundi, le job tourne en cours de journée :
+// tant que la Synthèse n'a pas été réécrite aujourd'hui, le passage est encore à venir
+// (« aujourd'hui ») ; une fois fait, c'est le lundi suivant. Les autres jours, le lundi qui
+// vient. La Synthèse ne se réécrit que si son contenu change, ce qu'apporte chaque lundi.
 const prochainLundi = (() => {
   const d = new Date();
+  const jour = (x) => x.toLocaleDateString("fr-CA", {timeZone: "Europe/Paris"});
+  const fait = data.generated_at && jour(new Date(data.generated_at)) === jour(d);
+  if (d.getDay() === 1 && !fait) return "aujourd'hui, en cours de journée";
   d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
   return d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
 })();
