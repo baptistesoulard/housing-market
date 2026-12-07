@@ -333,9 +333,9 @@ def capacity_2015_base(con, years: int, rate_col: str = "Credit_Logement_Taux_In
 
 
 #: Revenu qui indexe la mensualité des mesures d'accessibilité : revenu disponible brut
-#: des ménages par habitant (INSEE, trimestriel). Une mensualité qui suit le revenu, et
-#: non la même somme en euros courants qu'en 2015 (revue du 2026-12-06, journal 05).
-REVENU_COL = "Revenu_Par_Habitant"
+#: PAR MÉNAGE (INSEE, trimestriel, en indice). Une mensualité qui suit le revenu d'un
+#: ménage, et non la même somme en euros courants qu'en 2015 (journal 05, 2026-12-07).
+REVENU_COL = "Revenu_Menage_Indice"
 
 
 def _revenu_2015(con, revenu_col: str) -> float:
@@ -532,7 +532,7 @@ def dvf_surface_accessible(con, departement: str, mensualite: float, annees: int
     """Combien de m2 une mensualite achete dans ce departement, aujourd'hui et en 2015.
 
     La mensualite est celle d'AUJOURD'HUI ; celle de 2015 (`mensualite_2015`) est la meme
-    part du revenu, ramenee au revenu national par habitant de 2015 (`revenu_col`) : on
+    part du revenu, ramenee au revenu national par menage de 2015 (`revenu_col`) : on
     compare deux menages au meme effort, pas la meme somme en euros courants. Pas de
     revenu par departement : l'indexation est nationale, la page le dit.
 

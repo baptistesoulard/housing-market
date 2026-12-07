@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T09:44:54+00:00",
+  "generated_at": "2026-12-07T09:59:03+00:00",
   "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
   "caption": "Le marché des logements anciens au niveau national : volumes de transactions (IGEDD), puis prix Notaires-INSEE et lecture de l'accessibilité.",
-  "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible des ménages par habitant (INSEE) : elle monte avec les revenus et baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au crédit achète moins de surface qu'en 2015.",
+  "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible par ménage (INSEE) : elle monte avec les revenus et baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au crédit achète moins de surface qu'en 2015.",
   "kpi": {
     "label": "Ventes de logements anciens, sur 12 mois",
     "value": "956 000",
@@ -7716,1335 +7716,1335 @@
       "25": [
         {
           "date": "2003-01-01",
-          "capidx": 60.5788371,
+          "capidx": 64.0998812,
           "prix": 61.5,
-          "access": 98.5021741,
-          "revidx": 79.0985296
+          "access": 104.227449,
+          "revidx": 83.696
         },
         {
           "date": "2003-04-01",
-          "capidx": 62.2391227,
+          "capidx": 65.7507037,
           "prix": 63.4,
-          "access": 98.1689633,
-          "revidx": 79.5582595
+          "access": 103.707735,
+          "revidx": 84.047
         },
         {
           "date": "2003-07-01",
-          "capidx": 65.1860161,
+          "capidx": 68.757381,
           "prix": 65.2,
-          "access": 99.9785523,
-          "revidx": 80.3877722
+          "access": 105.456106,
+          "revidx": 84.792
         },
         {
           "date": "2003-10-01",
-          "capidx": 65.8358151,
+          "capidx": 69.3404592,
           "prix": 67.5,
-          "access": 97.5345409,
-          "revidx": 80.9374492
+          "access": 102.726606,
+          "revidx": 85.246
         },
         {
           "date": "2004-01-01",
-          "capidx": 66.0057244,
+          "capidx": 69.4173324,
           "prix": 70.2,
-          "access": 94.0252485,
-          "revidx": 81.5670793
+          "access": 98.8850889,
+          "revidx": 85.783
         },
         {
           "date": "2004-04-01",
-          "capidx": 67.2300045,
+          "capidx": 70.6020674,
           "prix": 72.6,
-          "access": 92.6033119,
-          "revidx": 82.6514423
+          "access": 97.2480267,
+          "revidx": 86.797
         },
         {
           "date": "2004-07-01",
-          "capidx": 68.7347986,
+          "capidx": 72.083949,
           "prix": 75.3,
-          "access": 91.281273,
-          "revidx": 83.2810724
+          "access": 95.7290159,
+          "revidx": 87.339
         },
         {
           "date": "2004-10-01",
-          "capidx": 69.1244124,
+          "capidx": 72.3987553,
           "prix": 78.2,
-          "access": 88.3943893,
-          "revidx": 83.6658463
+          "access": 92.5815286,
+          "revidx": 87.629
         },
         {
           "date": "2005-01-01",
-          "capidx": 70.0567013,
+          "capidx": 73.2812297,
           "prix": 81.1,
-          "access": 86.3831089,
-          "revidx": 83.560908
+          "access": 90.3590995,
+          "revidx": 87.407
         },
         {
           "date": "2005-04-01",
-          "capidx": 71.9944019,
+          "capidx": 75.2128719,
           "prix": 84.1,
-          "access": 85.6057098,
-          "revidx": 84.5253414
+          "access": 89.4326657,
+          "revidx": 88.304
         },
         {
           "date": "2005-07-01",
-          "capidx": 73.7615089,
+          "capidx": 76.957002,
           "prix": 87.1,
-          "access": 84.6860033,
-          "revidx": 85.504766
+          "access": 88.354767,
+          "revidx": 89.209
         },
         {
           "date": "2005-10-01",
-          "capidx": 75.6857499,
+          "capidx": 78.8562704,
           "prix": 89.8,
-          "access": 84.2825723,
-          "revidx": 86.4342199
+          "access": 87.8132187,
+          "revidx": 90.055
         },
         {
           "date": "2006-01-01",
-          "capidx": 75.8233181,
+          "capidx": 78.8899831,
           "prix": 92.6,
-          "access": 81.882633,
-          "revidx": 86.6840731
+          "access": 85.1943662,
+          "revidx": 90.19
         },
         {
           "date": "2006-04-01",
-          "capidx": 76.0505254,
+          "capidx": 79.0196212,
           "prix": 95.0,
-          "access": 80.0531846,
-          "revidx": 88.1582071
+          "access": 83.1785486,
+          "revidx": 91.6
         },
         {
           "date": "2006-07-01",
-          "capidx": 76.2046052,
+          "capidx": 79.0733008,
           "prix": 97.0,
-          "access": 78.5614487,
-          "revidx": 89.942159
+          "access": 81.5188668,
+          "revidx": 93.328
         },
         {
           "date": "2006-10-01",
-          "capidx": 75.6451475,
+          "capidx": 78.3854622,
           "prix": 98.7,
-          "access": 76.6414868,
-          "revidx": 91.0814896
+          "access": 79.4178949,
+          "revidx": 94.381
         },
         {
           "date": "2007-01-01",
-          "capidx": 75.2298594,
+          "capidx": 77.8499033,
           "prix": 100.2,
-          "access": 75.0797,
-          "revidx": 91.5312254
+          "access": 77.6945143,
+          "revidx": 94.719
         },
         {
           "date": "2007-04-01",
-          "capidx": 75.4578322,
+          "capidx": 77.9823965,
           "prix": 101.4,
-          "access": 74.4160081,
-          "revidx": 92.670556
+          "access": 76.9057165,
+          "revidx": 95.771
         },
         {
           "date": "2007-07-01",
-          "capidx": 74.6375194,
+          "capidx": 77.0392647,
           "prix": 102.6,
-          "access": 72.7461202,
-          "revidx": 93.2851949
+          "access": 75.0870027,
+          "revidx": 96.287
         },
         {
           "date": "2007-10-01",
-          "capidx": 72.871019,
+          "capidx": 75.1297448,
           "prix": 104.1,
-          "access": 70.0009789,
-          "revidx": 94.4794933
+          "access": 72.1707443,
+          "revidx": 97.408
         },
         {
           "date": "2008-01-01",
-          "capidx": 72.7985398,
+          "capidx": 74.9690349,
           "prix": 104.6,
-          "access": 69.5970744,
-          "revidx": 95.6288181
+          "access": 71.6721175,
+          "revidx": 98.48
         },
         {
           "date": "2008-04-01",
-          "capidx": 72.8699527,
+          "capidx": 74.9577434,
           "prix": 104.2,
-          "access": 69.9327761,
-          "revidx": 95.8187065
+          "access": 71.936414,
+          "revidx": 98.564
         },
         {
           "date": "2008-07-01",
-          "capidx": 71.6515684,
+          "capidx": 73.6222432,
           "prix": 103.1,
-          "access": 69.4971566,
-          "revidx": 95.2590353
+          "access": 71.4085773,
+          "revidx": 97.879
         },
         {
           "date": "2008-10-01",
-          "capidx": 69.9984963,
+          "capidx": 71.8430864,
           "prix": 100.2,
-          "access": 69.8587787,
-          "revidx": 95.2090647
+          "access": 71.699687,
+          "revidx": 97.718
         },
         {
           "date": "2009-01-01",
-          "capidx": 69.7954615,
+          "capidx": 71.5556084,
           "prix": 96.9,
-          "access": 72.02834,
-          "revidx": 94.8392819
+          "access": 73.8447971,
+          "revidx": 97.231
         },
         {
           "date": "2009-04-01",
-          "capidx": 74.3656071,
+          "capidx": 76.157757,
           "prix": 94.8,
-          "access": 78.4447333,
-          "revidx": 95.0591527
+          "access": 80.3351867,
+          "revidx": 97.35
         },
         {
           "date": "2009-07-01",
-          "capidx": 77.6988997,
+          "capidx": 79.4839781,
           "prix": 95.0,
-          "access": 81.7883155,
-          "revidx": 95.3239972
+          "access": 83.6673454,
+          "revidx": 97.514
         },
         {
           "date": "2009-10-01",
-          "capidx": 78.9010819,
+          "capidx": 80.6245174,
           "prix": 96.1,
-          "access": 82.103103,
-          "revidx": 95.5988357
+          "access": 83.8964801,
+          "revidx": 97.687
         },
         {
           "date": "2010-01-01",
-          "capidx": 81.0452763,
+          "capidx": 82.7236632,
           "prix": 98.0,
-          "access": 82.6992616,
-          "revidx": 96.3633865
+          "access": 84.4119013,
+          "revidx": 98.359
         },
         {
           "date": "2010-04-01",
-          "capidx": 82.8551165,
+          "capidx": 84.4794145,
           "prix": 99.7,
-          "access": 83.1044298,
-          "revidx": 96.9680313
+          "access": 84.7336154,
+          "revidx": 98.869
         },
         {
           "date": "2010-07-01",
-          "capidx": 84.570965,
+          "capidx": 86.1394605,
           "prix": 101.2,
-          "access": 83.5681472,
-          "revidx": 97.722588
+          "access": 85.1180439,
+          "revidx": 99.535
         },
         {
           "date": "2010-10-01",
-          "capidx": 86.2898236,
+          "capidx": 87.8036638,
           "prix": 103.4,
-          "access": 83.4524406,
-          "revidx": 98.0174148
+          "access": 84.9165028,
+          "revidx": 99.737
         },
         {
           "date": "2011-01-01",
-          "capidx": 86.7385395,
+          "capidx": 88.1725313,
           "prix": 104.9,
-          "access": 82.6868823,
-          "revidx": 98.5271153
+          "access": 84.0538907,
+          "revidx": 100.156
         },
         {
           "date": "2011-04-01",
-          "capidx": 84.8023287,
+          "capidx": 86.121264,
           "prix": 106.7,
-          "access": 79.4773465,
-          "revidx": 98.8269392
+          "access": 80.7134621,
+          "revidx": 100.364
         },
         {
           "date": "2011-07-01",
-          "capidx": 83.281124,
+          "capidx": 84.4965715,
           "prix": 107.4,
-          "access": 77.542946,
-          "revidx": 99.0218247
+          "access": 78.6746476,
+          "revidx": 100.467
         },
         {
           "date": "2011-10-01",
-          "capidx": 83.0951009,
+          "capidx": 84.2284962,
           "prix": 107.2,
-          "access": 77.5140867,
-          "revidx": 99.2167102
+          "access": 78.5713584,
+          "revidx": 100.57
         },
         {
           "date": "2012-01-01",
-          "capidx": 82.9562746,
+          "capidx": 84.0097694,
           "prix": 106.8,
-          "access": 77.6744144,
-          "revidx": 99.5715017
+          "access": 78.6608328,
+          "revidx": 100.836
         },
         {
           "date": "2012-04-01",
-          "capidx": 83.4680355,
+          "capidx": 84.4497764,
           "prix": 106.3,
-          "access": 78.5211999,
-          "revidx": 99.8713256
+          "access": 79.4447567,
+          "revidx": 101.046
         },
         {
           "date": "2012-07-01",
-          "capidx": 85.1906871,
+          "capidx": 86.1122839,
           "prix": 105.7,
-          "access": 80.5966766,
-          "revidx": 99.7014254
+          "access": 81.4685751,
+          "revidx": 100.78
         },
         {
           "date": "2012-10-01",
-          "capidx": 86.1509942,
+          "capidx": 86.9985101,
           "prix": 105.1,
-          "access": 81.9704987,
-          "revidx": 98.7020126
+          "access": 82.7768888,
+          "revidx": 99.673
         },
         {
           "date": "2013-01-01",
-          "capidx": 88.0235391,
+          "capidx": 88.8037453,
           "prix": 104.7,
-          "access": 84.0721482,
-          "revidx": 98.5970742
+          "access": 84.8173307,
+          "revidx": 99.471
         },
         {
           "date": "2013-04-01",
-          "capidx": 88.9770483,
+          "capidx": 89.6809105,
           "prix": 104.0,
-          "access": 85.5548542,
-          "revidx": 98.5920772
+          "access": 86.2316447,
+          "revidx": 99.372
         },
         {
           "date": "2013-07-01",
-          "capidx": 90.0870769,
+          "capidx": 90.7154623,
           "prix": 103.3,
-          "access": 87.2091742,
-          "revidx": 98.3122416
+          "access": 87.8174853,
+          "revidx": 98.998
         },
         {
           "date": "2013-10-01",
-          "capidx": 89.8561149,
+          "capidx": 90.4013563,
           "prix": 103.2,
-          "access": 87.0698788,
-          "revidx": 98.1673267
+          "access": 87.5982135,
+          "revidx": 98.763
         },
         {
           "date": "2014-01-01",
-          "capidx": 89.5388227,
+          "capidx": 90.0015826,
           "prix": 102.7,
-          "access": 87.1848322,
-          "revidx": 98.891901
+          "access": 87.6354261,
+          "revidx": 99.403
         },
         {
           "date": "2014-04-01",
-          "capidx": 90.2664769,
+          "capidx": 90.6530632,
           "prix": 102.6,
-          "access": 87.9790223,
-          "revidx": 99.04681
+          "access": 88.3558121,
+          "revidx": 99.471
         },
         {
           "date": "2014-07-01",
-          "capidx": 92.6603442,
+          "capidx": 92.9718833,
           "prix": 101.8,
-          "access": 91.0219491,
-          "revidx": 99.4715605
+          "access": 91.3279797,
+          "revidx": 99.806
         },
         {
           "date": "2014-10-01",
-          "capidx": 94.6263066,
+          "capidx": 94.8552259,
           "prix": 100.6,
-          "access": 94.0619349,
-          "revidx": 99.361625
+          "access": 94.2894889,
+          "revidx": 99.602
         },
         {
           "date": "2015-01-01",
-          "capidx": 96.8372324,
+          "capidx": 96.979725,
           "prix": 100.2,
-          "access": 96.6439445,
-          "revidx": 99.5515135
+          "access": 96.7861527,
+          "revidx": 99.698
         },
         {
           "date": "2015-04-01",
-          "capidx": 99.7500661,
+          "capidx": 99.8046718,
           "prix": 99.8,
-          "access": 99.9499661,
-          "revidx": 99.8113608
+          "access": 100.004681,
+          "revidx": 99.866
         },
         {
           "date": "2015-07-01",
-          "capidx": 101.921437,
+          "capidx": 101.874455,
           "prix": 99.9,
-          "access": 102.023461,
-          "revidx": 100.146164
+          "access": 101.976431,
+          "revidx": 100.1
         },
         {
           "date": "2015-10-01",
-          "capidx": 101.114908,
+          "capidx": 100.958984,
           "prix": 100.1,
-          "access": 101.013894,
-          "revidx": 100.490962
+          "access": 100.858126,
+          "revidx": 100.336
         },
         {
           "date": "2016-01-01",
-          "capidx": 100.843751,
+          "capidx": 100.579196,
           "prix": 100.4,
-          "access": 100.441983,
-          "revidx": 100.905718
+          "access": 100.178482,
+          "revidx": 100.641
         },
         {
           "date": "2016-04-01",
-          "capidx": 103.43147,
+          "capidx": 103.049555,
           "prix": 100.5,
-          "access": 102.916886,
-          "revidx": 100.9357
+          "access": 102.53687,
+          "revidx": 100.563
         },
         {
           "date": "2016-07-01",
-          "capidx": 108.224944,
+          "capidx": 107.702694,
           "prix": 101.2,
-          "access": 106.941644,
-          "revidx": 101.790198
+          "access": 106.425587,
+          "revidx": 101.299
         },
         {
           "date": "2016-10-01",
-          "capidx": 110.655419,
+          "capidx": 109.988402,
           "prix": 101.6,
-          "access": 108.912814,
-          "revidx": 102.035054
+          "access": 108.256301,
+          "revidx": 101.42
         },
         {
           "date": "2017-01-01",
-          "capidx": 112.94161,
+          "capidx": 112.125757,
           "prix": 102.9,
-          "access": 109.75861,
-          "revidx": 102.929529
+          "access": 108.96575,
+          "revidx": 102.186
         },
         {
           "date": "2017-04-01",
-          "capidx": 112.621721,
+          "capidx": 111.675769,
           "prix": 103.6,
-          "access": 108.708225,
-          "revidx": 103.484203
+          "access": 107.795143,
+          "revidx": 102.615
         },
         {
           "date": "2017-07-01",
-          "capidx": 112.316339,
+          "capidx": 111.24303,
           "prix": 104.5,
-          "access": 107.479751,
-          "revidx": 103.809012
+          "access": 106.45266,
+          "revidx": 102.817
         },
         {
           "date": "2017-10-01",
-          "capidx": 112.498029,
+          "capidx": 111.294444,
           "prix": 104.9,
-          "access": 107.243116,
-          "revidx": 104.463628
+          "access": 106.095752,
+          "revidx": 103.346
         },
         {
           "date": "2018-01-01",
-          "capidx": 113.595223,
+          "capidx": 112.251612,
           "prix": 105.9,
-          "access": 107.2665,
-          "revidx": 104.86839
+          "access": 105.997745,
+          "revidx": 103.628
         },
         {
           "date": "2018-04-01",
-          "capidx": 115.068955,
+          "capidx": 113.580291,
           "prix": 106.6,
-          "access": 107.944611,
-          "revidx": 105.732882
+          "access": 106.548116,
+          "revidx": 104.365
         },
         {
           "date": "2018-07-01",
-          "capidx": 116.303753,
+          "capidx": 114.659619,
           "prix": 107.7,
-          "access": 107.988629,
-          "revidx": 106.492436
+          "access": 106.462042,
+          "revidx": 104.987
         },
         {
           "date": "2018-10-01",
-          "capidx": 118.252871,
+          "capidx": 116.428486,
           "prix": 108.3,
-          "access": 109.190093,
-          "revidx": 107.896611
+          "access": 107.505527,
+          "revidx": 106.232
         },
         {
           "date": "2019-01-01",
-          "capidx": 119.329462,
+          "capidx": 117.335601,
           "prix": 109.0,
-          "access": 109.47657,
-          "revidx": 108.751109
+          "access": 107.64734,
+          "revidx": 106.934
         },
         {
           "date": "2019-04-01",
-          "capidx": 119.985785,
+          "capidx": 117.830591,
           "prix": 110.0,
-          "access": 109.077986,
-          "revidx": 109.220833
+          "access": 107.118719,
+          "revidx": 107.259
         },
         {
           "date": "2019-07-01",
-          "capidx": 122.350616,
+          "capidx": 120.013965,
           "prix": 111.2,
-          "access": 110.027532,
-          "revidx": 109.420715
+          "access": 107.926228,
+          "revidx": 107.331
         },
         {
           "date": "2019-10-01",
-          "capidx": 125.338691,
+          "capidx": 122.816965,
           "prix": 112.5,
-          "access": 111.41217,
-          "revidx": 110.639999
+          "access": 109.170636,
+          "revidx": 108.414
         },
         {
           "date": "2020-01-01",
-          "capidx": 124.874605,
+          "capidx": 122.234735,
           "prix": 114.5,
-          "access": 109.060791,
-          "revidx": 109.445701
+          "access": 106.755227,
+          "revidx": 107.132
         },
         {
           "date": "2020-04-01",
-          "capidx": 119.887554,
+          "capidx": 117.23276,
           "prix": 116.3,
-          "access": 103.084741,
-          "revidx": 107.47186
+          "access": 100.802029,
+          "revidx": 105.092
         },
         {
           "date": "2020-07-01",
-          "capidx": 124.297113,
+          "capidx": 121.395018,
           "prix": 116.8,
-          "access": 106.418761,
-          "revidx": 110.505078
+          "access": 103.934091,
+          "revidx": 107.925
         },
         {
           "date": "2020-10-01",
-          "capidx": 127.719787,
+          "capidx": 124.558284,
           "prix": 119.6,
-          "access": 106.78912,
-          "revidx": 113.41337
+          "access": 104.145723,
+          "revidx": 110.606
         },
         {
           "date": "2021-01-01",
-          "capidx": 127.604129,
+          "capidx": 124.265344,
           "prix": 121.3,
-          "access": 105.197138,
-          "revidx": 112.773745
+          "access": 102.444636,
+          "revidx": 109.823
         },
         {
           "date": "2021-04-01",
-          "capidx": 130.213587,
+          "capidx": 126.627966,
           "prix": 123.5,
-          "access": 105.436103,
-          "revidx": 113.853111
+          "access": 102.532766,
+          "revidx": 110.718
         },
         {
           "date": "2021-07-01",
-          "capidx": 132.332725,
+          "capidx": 128.517125,
           "prix": 125.5,
-          "access": 105.444402,
-          "revidx": 115.292266
+          "access": 102.404084,
+          "revidx": 111.968
         },
         {
           "date": "2021-10-01",
-          "capidx": 135.440153,
+          "capidx": 131.367347,
           "prix": 128.0,
-          "access": 105.812619,
-          "revidx": 118.140592
+          "access": 102.63074,
+          "revidx": 114.588
         },
         {
           "date": "2022-01-01",
-          "capidx": 134.78758,
+          "capidx": 130.569396,
           "prix": 130.2,
-          "access": 103.523487,
-          "revidx": 117.431009
+          "access": 100.283714,
+          "revidx": 113.756
         },
         {
           "date": "2022-04-01",
-          "capidx": 134.440239,
+          "capidx": 130.072052,
           "prix": 131.9,
-          "access": 101.925882,
-          "revidx": 118.11061
+          "access": 98.6141412,
+          "revidx": 114.273
         },
         {
           "date": "2022-07-01",
-          "capidx": 133.943283,
+          "capidx": 129.425989,
           "prix": 133.6,
-          "access": 100.256948,
-          "revidx": 121.353705
+          "access": 96.8757404,
+          "revidx": 117.261
         },
         {
           "date": "2022-10-01",
-          "capidx": 133.211782,
+          "capidx": 128.549165,
           "prix": 134.0,
-          "access": 99.411778,
-          "revidx": 125.291391
+          "access": 95.9322129,
+          "revidx": 120.906
         },
         {
           "date": "2023-01-01",
-          "capidx": 128.552795,
+          "capidx": 123.890393,
           "prix": 133.6,
-          "access": 96.2221518,
-          "revidx": 127.035367
+          "access": 92.7323304,
+          "revidx": 122.428
         },
         {
           "date": "2023-04-01",
-          "capidx": 123.094458,
+          "capidx": 118.477075,
           "prix": 132.7,
-          "access": 92.7614605,
-          "revidx": 128.824316
+          "access": 89.2818949,
+          "revidx": 123.992
         },
         {
           "date": "2023-07-01",
-          "capidx": 118.830143,
+          "capidx": 114.231257,
           "prix": 131.1,
-          "access": 90.6408415,
-          "revidx": 130.673229
+          "access": 87.1329192,
+          "revidx": 125.616
         },
         {
           "date": "2023-10-01",
-          "capidx": 117.241265,
+          "capidx": 112.569163,
           "prix": 128.8,
-          "access": 91.0258272,
-          "revidx": 132.747011
+          "access": 87.3984187,
+          "revidx": 127.457
         },
         {
           "date": "2024-01-01",
-          "capidx": 117.019798,
+          "capidx": 112.223206,
           "prix": 126.7,
-          "access": 92.359746,
-          "revidx": 134.785813
+          "access": 88.5739592,
+          "revidx": 129.261
         },
         {
           "date": "2024-04-01",
-          "capidx": 118.668031,
+          "capidx": 113.670048,
           "prix": 126.1,
-          "access": 94.1062893,
-          "revidx": 135.230552
+          "access": 90.1427821,
+          "revidx": 129.535
         },
         {
           "date": "2024-07-01",
-          "capidx": 121.184443,
+          "capidx": 115.969477,
           "prix": 126.0,
-          "access": 96.1781291,
-          "revidx": 136.769648
+          "access": 92.0392678,
+          "revidx": 130.884
         },
         {
           "date": "2024-10-01",
-          "capidx": 122.551619,
+          "capidx": 117.191751,
           "prix": 126.1,
-          "access": 97.1860582,
-          "revidx": 136.384874
+          "access": 92.9355679,
+          "revidx": 130.42
         },
         {
           "date": "2025-01-01",
-          "capidx": 124.139857,
+          "capidx": 118.622528,
           "prix": 127.0,
-          "access": 97.7479189,
-          "revidx": 135.770235
+          "access": 93.4035653,
+          "revidx": 129.736
         },
         {
           "date": "2025-04-01",
-          "capidx": 125.48843,
+          "capidx": 119.825017,
           "prix": 126.8,
-          "access": 98.9656389,
-          "revidx": 136.050071
+          "access": 94.4992244,
+          "revidx": 129.91
         },
         {
           "date": "2025-07-01",
-          "capidx": 125.685221,
+          "capidx": 119.968663,
           "prix": 126.8,
-          "access": 99.120837,
-          "revidx": 135.96512
+          "access": 94.6125102,
+          "revidx": 129.781
         },
         {
           "date": "2025-10-01",
-          "capidx": 126.234364,
+          "capidx": 120.493369,
           "prix": 127.3,
-          "access": 99.1628941,
-          "revidx": 136.259947
+          "access": 94.6530786,
+          "revidx": 130.063
         },
         {
           "date": "2026-01-01",
-          "capidx": 125.968217,
+          "capidx": 120.239403,
           "prix": 127.0,
-          "access": 99.1875724,
-          "revidx": 136.869589
+          "access": 94.6766954,
+          "revidx": 130.645
         },
         {
           "date": "2026-04-01",
-          "capidx": 125.894355,
+          "capidx": 120.168673,
           "prix": 125.7,
-          "access": 100.154618,
-          "revidx": 137.689108
+          "access": 95.5995808,
+          "revidx": 131.427
         },
         {
           "date": "2026-07-01",
-          "capidx": 126.203045,
+          "capidx": 120.463529,
           "prix": 125.4,
-          "access": 100.640386,
-          "revidx": 139.083289
+          "access": 96.0634204,
+          "revidx": 132.758
         }
       ],
       "20": [
         {
           "date": "2003-01-01",
-          "capidx": 63.4347935,
+          "capidx": 67.1218353,
           "prix": 61.5,
-          "access": 103.146006,
-          "revidx": 79.0985296
+          "access": 109.141196,
+          "revidx": 83.696
         },
         {
           "date": "2003-04-01",
-          "capidx": 64.948376,
+          "capidx": 68.6128152,
           "prix": 63.4,
-          "access": 102.442233,
-          "revidx": 79.5582595
+          "access": 108.222106,
+          "revidx": 84.047
         },
         {
           "date": "2003-07-01",
-          "capidx": 67.6214354,
+          "capidx": 71.3262303,
           "prix": 65.2,
-          "access": 103.713858,
-          "revidx": 80.3877722
+          "access": 109.396059,
+          "revidx": 84.792
         },
         {
           "date": "2003-10-01",
-          "capidx": 68.2601495,
+          "capidx": 71.8938483,
           "prix": 67.5,
-          "access": 101.126147,
-          "revidx": 80.9374492
+          "access": 106.509405,
+          "revidx": 85.246
         },
         {
           "date": "2004-01-01",
-          "capidx": 68.495356,
+          "capidx": 72.0356444,
           "prix": 70.2,
-          "access": 97.5717322,
-          "revidx": 81.5670793
+          "access": 102.614878,
+          "revidx": 85.783
         },
         {
           "date": "2004-04-01",
-          "capidx": 69.7056783,
+          "capidx": 73.2019139,
           "prix": 72.6,
-          "access": 96.013331,
-          "revidx": 82.6514423
+          "access": 100.829083,
+          "revidx": 86.797
         },
         {
           "date": "2004-07-01",
-          "capidx": 71.092393,
+          "capidx": 74.5564188,
           "prix": 75.3,
-          "access": 94.4122085,
-          "revidx": 83.2810724
+          "access": 99.0125084,
+          "revidx": 87.339
         },
         {
           "date": "2004-10-01",
-          "capidx": 71.4828319,
+          "capidx": 74.8688903,
           "prix": 78.2,
-          "access": 91.4102709,
-          "revidx": 83.6658463
+          "access": 95.740269,
+          "revidx": 87.629
         },
         {
           "date": "2005-01-01",
-          "capidx": 72.2679402,
+          "capidx": 75.5942462,
           "prix": 81.1,
-          "access": 89.1096673,
-          "revidx": 83.560908
+          "access": 93.2111544,
+          "revidx": 87.407
         },
         {
           "date": "2005-04-01",
-          "capidx": 74.0674276,
+          "capidx": 77.378571,
           "prix": 84.1,
-          "access": 88.070663,
-          "revidx": 84.5253414
+          "access": 92.0078133,
+          "revidx": 88.304
         },
         {
           "date": "2005-07-01",
-          "capidx": 75.7202536,
+          "capidx": 79.0006034,
           "prix": 87.1,
-          "access": 86.9348491,
-          "revidx": 85.504766
+          "access": 90.7010372,
+          "revidx": 89.209
         },
         {
           "date": "2005-10-01",
-          "capidx": 77.4958629,
+          "capidx": 80.74221,
           "prix": 89.8,
-          "access": 86.2982883,
-          "revidx": 86.4342199
+          "access": 89.9133742,
+          "revidx": 90.055
         },
         {
           "date": "2006-01-01",
-          "capidx": 77.6510855,
+          "capidx": 80.7916743,
           "prix": 92.6,
-          "access": 83.8564638,
-          "revidx": 86.6840731
+          "access": 87.2480284,
+          "revidx": 90.19
         },
         {
           "date": "2006-04-01",
-          "capidx": 78.0700552,
+          "capidx": 81.1179956,
           "prix": 95.0,
-          "access": 82.1790054,
-          "revidx": 88.1582071
+          "access": 85.3873638,
+          "revidx": 91.6
         },
         {
           "date": "2006-07-01",
-          "capidx": 78.4694841,
+          "capidx": 81.4234403,
           "prix": 97.0,
-          "access": 80.8963754,
-          "revidx": 89.942159
+          "access": 83.941691,
+          "revidx": 93.328
         },
         {
           "date": "2006-10-01",
-          "capidx": 78.1572704,
+          "capidx": 80.9885891,
           "prix": 98.7,
-          "access": 79.1866974,
-          "revidx": 91.0814896
+          "access": 82.0553081,
+          "revidx": 94.381
         },
         {
           "date": "2007-01-01",
-          "capidx": 77.8647077,
+          "capidx": 80.576516,
           "prix": 100.2,
-          "access": 77.7092891,
-          "revidx": 91.5312254
+          "access": 80.4156846,
+          "revidx": 94.719
         },
         {
           "date": "2007-04-01",
-          "capidx": 78.2229548,
+          "capidx": 80.8400308,
           "prix": 101.4,
-          "access": 77.1429535,
-          "revidx": 92.670556
+          "access": 79.7238963,
+          "revidx": 95.771
         },
         {
           "date": "2007-07-01",
-          "capidx": 77.5986381,
+          "capidx": 80.0956686,
           "prix": 102.6,
-          "access": 75.6322008,
-          "revidx": 93.2851949
+          "access": 78.0659538,
+          "revidx": 96.287
         },
         {
           "date": "2007-10-01",
-          "capidx": 76.2192064,
+          "capidx": 78.5817133,
           "prix": 104.1,
-          "access": 73.2172972,
-          "revidx": 94.4794933
+          "access": 75.4867563,
+          "revidx": 97.408
         },
         {
           "date": "2008-01-01",
-          "capidx": 76.3049047,
+          "capidx": 78.5799424,
           "prix": 104.6,
-          "access": 72.9492397,
-          "revidx": 95.6288181
+          "access": 75.1242279,
+          "revidx": 98.48
         },
         {
           "date": "2008-04-01",
-          "capidx": 76.3921181,
+          "capidx": 78.5808221,
           "prix": 104.2,
-          "access": 73.3129732,
-          "revidx": 95.8187065
+          "access": 75.4134569,
+          "revidx": 98.564
         },
         {
           "date": "2008-07-01",
-          "capidx": 75.2478445,
+          "capidx": 77.3174298,
           "prix": 103.1,
-          "access": 72.9853002,
-          "revidx": 95.2590353
+          "access": 74.9926574,
+          "revidx": 97.879
         },
         {
           "date": "2008-10-01",
-          "capidx": 73.7794613,
+          "capidx": 75.7236868,
           "prix": 100.2,
-          "access": 73.6321969,
-          "revidx": 95.2090647
+          "access": 75.5725417,
+          "revidx": 97.718
         },
         {
           "date": "2009-01-01",
-          "capidx": 73.5539686,
+          "capidx": 75.4089,
           "prix": 96.9,
-          "access": 75.9070884,
-          "revidx": 94.8392819
+          "access": 77.8213622,
+          "revidx": 97.231
         },
         {
           "date": "2009-04-01",
-          "capidx": 77.6027233,
+          "capidx": 79.4728849,
           "prix": 94.8,
-          "access": 81.8594127,
-          "revidx": 95.0591527
+          "access": 83.8321571,
+          "revidx": 97.35
         },
         {
           "date": "2009-07-01",
-          "capidx": 80.5321997,
+          "capidx": 82.3823713,
           "prix": 95.0,
-          "access": 84.7707366,
-          "revidx": 95.3239972
+          "access": 86.7182856,
+          "revidx": 97.514
         },
         {
           "date": "2009-10-01",
-          "capidx": 81.6073785,
+          "capidx": 83.3899276,
           "prix": 96.1,
-          "access": 84.9192284,
-          "revidx": 95.5988357
+          "access": 86.7741182,
+          "revidx": 97.687
         },
         {
           "date": "2010-01-01",
-          "capidx": 83.5586799,
+          "capidx": 85.2891175,
           "prix": 98.0,
-          "access": 85.2639591,
-          "revidx": 96.3633865
+          "access": 87.0297117,
+          "revidx": 98.359
         },
         {
           "date": "2010-04-01",
-          "capidx": 85.1946506,
+          "capidx": 86.8648131,
           "prix": 99.7,
-          "access": 85.4510036,
-          "revidx": 96.9680313
+          "access": 87.1261916,
+          "revidx": 98.869
         },
         {
           "date": "2010-07-01",
-          "capidx": 86.7691359,
+          "capidx": 88.3783997,
           "prix": 101.2,
-          "access": 85.7402529,
-          "revidx": 97.722588
+          "access": 87.3304345,
+          "revidx": 99.535
         },
         {
           "date": "2010-10-01",
-          "capidx": 88.2716212,
+          "capidx": 89.8202294,
           "prix": 103.4,
-          "access": 85.3690727,
-          "revidx": 98.0174148
+          "access": 86.8667596,
+          "revidx": 99.737
         },
         {
           "date": "2011-01-01",
-          "capidx": 88.7306426,
+          "capidx": 90.1975686,
           "prix": 104.9,
-          "access": 84.585932,
-          "revidx": 98.5271153
+          "access": 85.9843361,
+          "revidx": 100.156
         },
         {
           "date": "2011-04-01",
-          "capidx": 87.1335996,
+          "capidx": 88.4887933,
           "prix": 106.7,
-          "access": 81.6622302,
-          "revidx": 98.8269392
+          "access": 82.9323274,
+          "revidx": 100.364
         },
         {
           "date": "2011-07-01",
-          "capidx": 85.8638664,
+          "capidx": 87.1170078,
           "prix": 107.4,
-          "access": 79.9477341,
-          "revidx": 99.0218247
+          "access": 81.1145324,
+          "revidx": 100.467
         },
         {
           "date": "2011-10-01",
-          "capidx": 85.7331217,
+          "capidx": 86.902499,
           "prix": 107.2,
-          "access": 79.974927,
-          "revidx": 99.2167102
+          "access": 81.065764,
+          "revidx": 100.57
         },
         {
           "date": "2012-01-01",
-          "capidx": 85.6657961,
+          "capidx": 86.7537003,
           "prix": 106.8,
-          "access": 80.2114196,
-          "revidx": 99.5715017
+          "access": 81.2300565,
+          "revidx": 100.836
         },
         {
           "date": "2012-04-01",
-          "capidx": 86.1484831,
+          "capidx": 87.1617511,
           "prix": 106.3,
-          "access": 81.0427875,
-          "revidx": 99.8713256
+          "access": 81.9960029,
+          "revidx": 101.046
         },
         {
           "date": "2012-07-01",
-          "capidx": 87.5961695,
+          "capidx": 88.5437889,
           "prix": 105.7,
-          "access": 82.8724404,
-          "revidx": 99.7014254
+          "access": 83.7689582,
+          "revidx": 100.78
         },
         {
           "date": "2012-10-01",
-          "capidx": 88.2603204,
+          "capidx": 89.128587,
           "prix": 105.1,
-          "access": 83.9774694,
-          "revidx": 98.7020126
+          "access": 84.8036032,
+          "revidx": 99.673
         },
         {
           "date": "2013-01-01",
-          "capidx": 89.8263728,
+          "capidx": 90.6225585,
           "prix": 104.7,
-          "access": 85.7940523,
-          "revidx": 98.5970742
+          "access": 86.5544971,
+          "revidx": 99.471
         },
         {
           "date": "2013-04-01",
-          "capidx": 90.6278075,
+          "capidx": 91.3447282,
           "prix": 104.0,
-          "access": 87.1421226,
-          "revidx": 98.5920772
+          "access": 87.8314694,
+          "revidx": 99.372
         },
         {
           "date": "2013-07-01",
-          "capidx": 91.5129947,
+          "capidx": 92.1513263,
           "prix": 103.3,
-          "access": 88.5895399,
-          "revidx": 98.3122416
+          "access": 89.2074795,
+          "revidx": 98.998
         },
         {
           "date": "2013-10-01",
-          "capidx": 91.2959477,
+          "capidx": 91.8499259,
           "prix": 103.2,
-          "access": 88.4650656,
-          "revidx": 98.1673267
+          "access": 89.0018661,
+          "revidx": 98.763
         },
         {
           "date": "2014-01-01",
-          "capidx": 91.1479449,
+          "capidx": 91.6190211,
           "prix": 102.7,
-          "access": 88.7516504,
-          "revidx": 98.891901
+          "access": 89.2103419,
+          "revidx": 99.403
         },
         {
           "date": "2014-04-01",
-          "capidx": 91.7833582,
+          "capidx": 92.1764408,
           "prix": 102.6,
-          "access": 89.4574641,
-          "revidx": 99.04681
+          "access": 89.8405856,
+          "revidx": 99.471
         },
         {
           "date": "2014-07-01",
-          "capidx": 93.8536032,
+          "capidx": 94.1691543,
           "prix": 101.8,
-          "access": 92.1941092,
-          "revidx": 99.4715605
+          "access": 92.5040808,
+          "revidx": 99.806
         },
         {
           "date": "2014-10-01",
-          "capidx": 95.4678675,
+          "capidx": 95.6988227,
           "prix": 100.6,
-          "access": 94.8984766,
-          "revidx": 99.361625
+          "access": 95.1280544,
+          "revidx": 99.602
         },
         {
           "date": "2015-01-01",
-          "capidx": 97.3267922,
+          "capidx": 97.4700051,
           "prix": 100.2,
-          "access": 97.1325271,
-          "revidx": 99.5515135
+          "access": 97.2754542,
+          "revidx": 99.698
         },
         {
           "date": "2015-04-01",
-          "capidx": 99.7634518,
+          "capidx": 99.8180647,
           "prix": 99.8,
-          "access": 99.9633785,
-          "revidx": 99.8113608
+          "access": 100.018101,
+          "revidx": 99.866
         },
         {
           "date": "2015-07-01",
-          "capidx": 101.596128,
+          "capidx": 101.549295,
           "prix": 99.9,
-          "access": 101.697826,
-          "revidx": 100.146164
+          "access": 101.650946,
+          "revidx": 100.1
         },
         {
           "date": "2015-10-01",
-          "capidx": 101.002788,
+          "capidx": 100.847037,
           "prix": 100.1,
-          "access": 100.901886,
-          "revidx": 100.490962
+          "access": 100.746291,
+          "revidx": 100.336
         },
         {
           "date": "2016-01-01",
-          "capidx": 100.857284,
+          "capidx": 100.592693,
           "prix": 100.4,
-          "access": 100.455462,
-          "revidx": 100.905718
+          "access": 100.191925,
+          "revidx": 100.641
         },
         {
           "date": "2016-04-01",
-          "capidx": 102.971382,
+          "capidx": 102.591165,
           "prix": 100.5,
-          "access": 102.459087,
-          "revidx": 100.9357
+          "access": 102.080762,
+          "revidx": 100.563
         },
         {
           "date": "2016-07-01",
-          "capidx": 107.009158,
+          "capidx": 106.492775,
           "prix": 101.2,
-          "access": 105.740275,
-          "revidx": 101.790198
+          "access": 105.230015,
+          "revidx": 101.299
         },
         {
           "date": "2016-10-01",
-          "capidx": 109.007089,
+          "capidx": 108.350008,
           "prix": 101.6,
-          "access": 107.290442,
-          "revidx": 102.035054
+          "access": 106.643709,
+          "revidx": 101.42
         },
         {
           "date": "2017-01-01",
-          "capidx": 111.013847,
+          "capidx": 110.21192,
           "prix": 102.9,
-          "access": 107.885177,
-          "revidx": 102.929529
+          "access": 107.10585,
+          "revidx": 102.186
         },
         {
           "date": "2017-04-01",
-          "capidx": 110.870857,
+          "capidx": 109.939611,
           "prix": 103.6,
-          "access": 107.018202,
-          "revidx": 103.484203
+          "access": 106.119315,
+          "revidx": 102.615
         },
         {
           "date": "2017-07-01",
-          "capidx": 110.69189,
+          "capidx": 109.634104,
           "prix": 104.5,
-          "access": 105.925253,
-          "revidx": 103.809012
+          "access": 104.913018,
+          "revidx": 102.817
         },
         {
           "date": "2017-10-01",
-          "capidx": 110.968167,
+          "capidx": 109.780949,
           "prix": 104.9,
-          "access": 105.784716,
-          "revidx": 104.463628
+          "access": 104.652954,
+          "revidx": 103.346
         },
         {
           "date": "2018-01-01",
-          "capidx": 111.927697,
+          "capidx": 110.60381,
           "prix": 105.9,
-          "access": 105.691877,
-          "revidx": 104.86839
+          "access": 104.441747,
+          "revidx": 103.628
         },
         {
           "date": "2018-04-01",
-          "capidx": 113.280046,
+          "capidx": 111.814525,
           "prix": 106.6,
-          "access": 106.266459,
-          "revidx": 105.732882
+          "access": 104.891674,
+          "revidx": 104.365
         },
         {
           "date": "2018-07-01",
-          "capidx": 114.419865,
+          "capidx": 112.802363,
           "prix": 107.7,
-          "access": 106.239429,
-          "revidx": 106.492436
+          "access": 104.73757,
+          "revidx": 104.987
         },
         {
           "date": "2018-10-01",
-          "capidx": 116.260216,
+          "capidx": 114.466573,
           "prix": 108.3,
-          "access": 107.350153,
-          "revidx": 107.896611
+          "access": 105.693973,
+          "revidx": 106.232
         },
         {
           "date": "2019-01-01",
-          "capidx": 117.292667,
+          "capidx": 115.332838,
           "prix": 109.0,
-          "access": 107.607951,
-          "revidx": 108.751109
+          "access": 105.809944,
+          "revidx": 106.934
         },
         {
           "date": "2019-04-01",
-          "capidx": 117.91163,
+          "capidx": 115.793693,
           "prix": 110.0,
-          "access": 107.192391,
-          "revidx": 109.220833
+          "access": 105.266993,
+          "revidx": 107.259
         },
         {
           "date": "2019-07-01",
-          "capidx": 119.833504,
+          "capidx": 117.544926,
           "prix": 111.2,
-          "access": 107.763943,
-          "revidx": 109.420715
+          "access": 105.705869,
+          "revidx": 107.331
         },
         {
           "date": "2019-10-01",
-          "capidx": 122.455647,
+          "capidx": 119.991926,
           "prix": 112.5,
-          "access": 108.849464,
-          "revidx": 110.639999
+          "access": 106.65949,
+          "revidx": 108.414
         },
         {
           "date": "2020-01-01",
-          "capidx": 121.835934,
+          "capidx": 119.260302,
           "prix": 114.5,
-          "access": 106.40693,
-          "revidx": 109.445701
+          "access": 104.157469,
+          "revidx": 107.132
         },
         {
           "date": "2020-04-01",
-          "capidx": 117.473855,
+          "capidx": 114.87251,
           "prix": 116.3,
-          "access": 101.009334,
-          "revidx": 107.47186
+          "access": 98.7725799,
+          "revidx": 105.092
         },
         {
           "date": "2020-07-01",
-          "capidx": 121.602965,
+          "capidx": 118.763773,
           "prix": 116.8,
-          "access": 104.112128,
-          "revidx": 110.505078
+          "access": 101.681312,
+          "revidx": 107.925
         },
         {
           "date": "2020-10-01",
-          "capidx": 124.923248,
+          "capidx": 121.83097,
           "prix": 119.6,
-          "access": 104.450876,
-          "revidx": 113.41337
+          "access": 101.865359,
+          "revidx": 110.606
         },
         {
           "date": "2021-01-01",
-          "capidx": 124.697239,
+          "capidx": 121.434513,
           "prix": 121.3,
-          "access": 102.800691,
-          "revidx": 112.773745
+          "access": 100.110893,
+          "revidx": 109.823
         },
         {
           "date": "2021-04-01",
-          "capidx": 126.987056,
+          "capidx": 123.490283,
           "prix": 123.5,
-          "access": 102.823527,
-          "revidx": 113.853111
+          "access": 99.9921316,
+          "revidx": 110.718
         },
         {
           "date": "2021-07-01",
-          "capidx": 128.965226,
+          "capidx": 125.246722,
           "prix": 125.5,
-          "access": 102.761136,
-          "revidx": 115.292266
+          "access": 99.7981851,
+          "revidx": 111.968
         },
         {
           "date": "2021-10-01",
-          "capidx": 132.023775,
+          "capidx": 128.053703,
           "prix": 128.0,
-          "access": 103.143574,
-          "revidx": 118.140592
+          "access": 100.041955,
+          "revidx": 114.588
         },
         {
           "date": "2022-01-01",
-          "capidx": 131.357611,
+          "capidx": 127.246768,
           "prix": 130.2,
-          "access": 100.889102,
-          "revidx": 117.431009
+          "access": 97.7317728,
+          "revidx": 113.756
         },
         {
           "date": "2022-04-01",
-          "capidx": 131.228552,
+          "capidx": 126.964718,
           "prix": 131.9,
-          "access": 99.4909414,
-          "revidx": 118.11061
+          "access": 96.2583154,
+          "revidx": 114.273
         },
         {
           "date": "2022-07-01",
-          "capidx": 131.510866,
+          "capidx": 127.075607,
           "prix": 133.6,
-          "access": 98.4362772,
-          "revidx": 121.353705
+          "access": 95.1164724,
+          "revidx": 117.261
         },
         {
           "date": "2022-10-01",
-          "capidx": 131.715298,
+          "capidx": 127.10506,
           "prix": 134.0,
-          "access": 98.2949985,
-          "revidx": 125.291391
+          "access": 94.8545224,
+          "revidx": 120.906
         },
         {
           "date": "2023-01-01",
-          "capidx": 128.276593,
+          "capidx": 123.624209,
           "prix": 133.6,
-          "access": 96.0154139,
-          "revidx": 127.035367
+          "access": 92.5330905,
+          "revidx": 122.428
         },
         {
           "date": "2023-04-01",
-          "capidx": 124.115027,
+          "capidx": 119.459361,
           "prix": 132.7,
-          "access": 93.5305402,
-          "revidx": 128.824316
+          "access": 90.0221257,
+          "revidx": 123.992
         },
         {
           "date": "2023-07-01",
-          "capidx": 120.873306,
+          "capidx": 116.195346,
           "prix": 131.1,
-          "access": 92.1993178,
-          "revidx": 130.673229
+          "access": 88.6310804,
+          "revidx": 125.616
         },
         {
           "date": "2023-10-01",
-          "capidx": 119.866927,
+          "capidx": 115.090191,
           "prix": 128.8,
-          "access": 93.064384,
-          "revidx": 132.747011
+          "access": 89.3557383,
+          "revidx": 127.457
         },
         {
           "date": "2024-01-01",
-          "capidx": 119.995335,
+          "capidx": 115.076777,
           "prix": 126.7,
-          "access": 94.7082359,
-          "revidx": 134.785813
+          "access": 90.8261855,
+          "revidx": 129.261
         },
         {
           "date": "2024-04-01",
-          "capidx": 121.461101,
+          "capidx": 116.345482,
           "prix": 126.1,
-          "access": 96.321254,
-          "revidx": 135.230552
+          "access": 92.2644584,
+          "revidx": 129.535
         },
         {
           "date": "2024-07-01",
-          "capidx": 123.82901,
+          "capidx": 118.50024,
           "prix": 126.0,
-          "access": 98.2769921,
-          "revidx": 136.769648
+          "access": 94.0478099,
+          "revidx": 130.884
         },
         {
           "date": "2024-10-01",
-          "capidx": 124.920031,
+          "capidx": 119.456579,
           "prix": 126.1,
-          "access": 99.0642596,
-          "revidx": 136.384874
+          "access": 94.7316251,
+          "revidx": 130.42
         },
         {
           "date": "2025-01-01",
-          "capidx": 126.153301,
+          "capidx": 120.546485,
           "prix": 127.0,
-          "access": 99.3333077,
-          "revidx": 135.770235
+          "access": 94.9184923,
+          "revidx": 129.736
         },
         {
           "date": "2025-04-01",
-          "capidx": 127.327078,
+          "capidx": 121.580685,
           "prix": 126.8,
-          "access": 100.415677,
-          "revidx": 136.050071
+          "access": 95.8838208,
+          "revidx": 129.91
         },
         {
           "date": "2025-07-01",
-          "capidx": 127.477327,
+          "capidx": 121.679258,
           "prix": 126.8,
-          "access": 100.53417,
-          "revidx": 135.96512
+          "access": 95.9615601,
+          "revidx": 129.781
         },
         {
           "date": "2025-10-01",
-          "capidx": 127.984586,
+          "capidx": 122.163993,
           "prix": 127.3,
-          "access": 100.537774,
-          "revidx": 136.259947
+          "access": 95.9654302,
+          "revidx": 130.063
         },
         {
           "date": "2026-01-01",
-          "capidx": 127.863359,
+          "capidx": 122.048358,
           "prix": 127.0,
-          "access": 100.67981,
-          "revidx": 136.869589
+          "access": 96.1010689,
+          "revidx": 130.645
         },
         {
           "date": "2026-04-01",
-          "capidx": 127.936255,
+          "capidx": 122.117708,
           "prix": 125.7,
-          "access": 101.779041,
-          "revidx": 137.689108
+          "access": 97.1501254,
+          "revidx": 131.427
         },
         {
           "date": "2026-07-01",
-          "capidx": 128.422059,
+          "capidx": 122.581626,
           "prix": 125.4,
-          "access": 102.409935,
-          "revidx": 139.083289
+          "access": 97.7524928,
+          "revidx": 132.758
         }
       ]
     },
@@ -11479,6 +11479,420 @@
         }
       ]
     },
+    "ocde_revenu_prix": [
+      {
+        "date": "2001-01-01",
+        "value": 145.29
+      },
+      {
+        "date": "2001-04-01",
+        "value": 143.063
+      },
+      {
+        "date": "2001-07-01",
+        "value": 143.493
+      },
+      {
+        "date": "2001-10-01",
+        "value": 141.953
+      },
+      {
+        "date": "2002-01-01",
+        "value": 140.238
+      },
+      {
+        "date": "2002-04-01",
+        "value": 137.95
+      },
+      {
+        "date": "2002-07-01",
+        "value": 134.869
+      },
+      {
+        "date": "2002-10-01",
+        "value": 134.07
+      },
+      {
+        "date": "2003-01-01",
+        "value": 128.88
+      },
+      {
+        "date": "2003-04-01",
+        "value": 125.641
+      },
+      {
+        "date": "2003-07-01",
+        "value": 123.451
+      },
+      {
+        "date": "2003-10-01",
+        "value": 120.092
+      },
+      {
+        "date": "2004-01-01",
+        "value": 116.251
+      },
+      {
+        "date": "2004-04-01",
+        "value": 113.887
+      },
+      {
+        "date": "2004-07-01",
+        "value": 110.586
+      },
+      {
+        "date": "2004-10-01",
+        "value": 106.916
+      },
+      {
+        "date": "2005-01-01",
+        "value": 102.855
+      },
+      {
+        "date": "2005-04-01",
+        "value": 100.267
+      },
+      {
+        "date": "2005-07-01",
+        "value": 97.908
+      },
+      {
+        "date": "2005-10-01",
+        "value": 95.992
+      },
+      {
+        "date": "2006-01-01",
+        "value": 93.297
+      },
+      {
+        "date": "2006-04-01",
+        "value": 92.481
+      },
+      {
+        "date": "2006-07-01",
+        "value": 92.444
+      },
+      {
+        "date": "2006-10-01",
+        "value": 92.025
+      },
+      {
+        "date": "2007-01-01",
+        "value": 91.026
+      },
+      {
+        "date": "2007-04-01",
+        "value": 91.052
+      },
+      {
+        "date": "2007-07-01",
+        "value": 90.547
+      },
+      {
+        "date": "2007-10-01",
+        "value": 90.355
+      },
+      {
+        "date": "2008-01-01",
+        "value": 90.932
+      },
+      {
+        "date": "2008-04-01",
+        "value": 91.422
+      },
+      {
+        "date": "2008-07-01",
+        "value": 91.859
+      },
+      {
+        "date": "2008-10-01",
+        "value": 94.551
+      },
+      {
+        "date": "2009-01-01",
+        "value": 97.426
+      },
+      {
+        "date": "2009-04-01",
+        "value": 99.868
+      },
+      {
+        "date": "2009-07-01",
+        "value": 99.964
+      },
+      {
+        "date": "2009-10-01",
+        "value": 99.123
+      },
+      {
+        "date": "2010-01-01",
+        "value": 97.992
+      },
+      {
+        "date": "2010-04-01",
+        "value": 96.939
+      },
+      {
+        "date": "2010-07-01",
+        "value": 96.244
+      },
+      {
+        "date": "2010-10-01",
+        "value": 94.473
+      },
+      {
+        "date": "2011-01-01",
+        "value": 93.578
+      },
+      {
+        "date": "2011-04-01",
+        "value": 92.256
+      },
+      {
+        "date": "2011-07-01",
+        "value": 91.836
+      },
+      {
+        "date": "2011-10-01",
+        "value": 92.224
+      },
+      {
+        "date": "2012-01-01",
+        "value": 92.871
+      },
+      {
+        "date": "2012-04-01",
+        "value": 93.648
+      },
+      {
+        "date": "2012-07-01",
+        "value": 94.05
+      },
+      {
+        "date": "2012-10-01",
+        "value": 93.652
+      },
+      {
+        "date": "2013-01-01",
+        "value": 93.987
+      },
+      {
+        "date": "2013-04-01",
+        "value": 94.714
+      },
+      {
+        "date": "2013-07-01",
+        "value": 95.159
+      },
+      {
+        "date": "2013-10-01",
+        "value": 95.204
+      },
+      {
+        "date": "2014-01-01",
+        "value": 96.346
+      },
+      {
+        "date": "2014-04-01",
+        "value": 96.591
+      },
+      {
+        "date": "2014-07-01",
+        "value": 97.747
+      },
+      {
+        "date": "2014-10-01",
+        "value": 98.828
+      },
+      {
+        "date": "2015-01-01",
+        "value": 99.385
+      },
+      {
+        "date": "2015-04-01",
+        "value": 100.031
+      },
+      {
+        "date": "2015-07-01",
+        "value": 100.228
+      },
+      {
+        "date": "2015-10-01",
+        "value": 100.362
+      },
+      {
+        "date": "2016-01-01",
+        "value": 100.466
+      },
+      {
+        "date": "2016-04-01",
+        "value": 100.363
+      },
+      {
+        "date": "2016-07-01",
+        "value": 100.478
+      },
+      {
+        "date": "2016-10-01",
+        "value": 100.288
+      },
+      {
+        "date": "2017-01-01",
+        "value": 99.863
+      },
+      {
+        "date": "2017-04-01",
+        "value": 99.675
+      },
+      {
+        "date": "2017-07-01",
+        "value": 99.04
+      },
+      {
+        "date": "2017-10-01",
+        "value": 99.226
+      },
+      {
+        "date": "2018-01-01",
+        "value": 98.576
+      },
+      {
+        "date": "2018-04-01",
+        "value": 98.704
+      },
+      {
+        "date": "2018-07-01",
+        "value": 98.357
+      },
+      {
+        "date": "2018-10-01",
+        "value": 99.084
+      },
+      {
+        "date": "2019-01-01",
+        "value": 99.195
+      },
+      {
+        "date": "2019-04-01",
+        "value": 98.611
+      },
+      {
+        "date": "2019-07-01",
+        "value": 97.593
+      },
+      {
+        "date": "2019-10-01",
+        "value": 97.473
+      },
+      {
+        "date": "2020-01-01",
+        "value": 94.599
+      },
+      {
+        "date": "2020-04-01",
+        "value": 91.444
+      },
+      {
+        "date": "2020-07-01",
+        "value": 93.608
+      },
+      {
+        "date": "2020-10-01",
+        "value": 93.853
+      },
+      {
+        "date": "2021-01-01",
+        "value": 92.013
+      },
+      {
+        "date": "2021-04-01",
+        "value": 91.201
+      },
+      {
+        "date": "2021-07-01",
+        "value": 90.856
+      },
+      {
+        "date": "2021-10-01",
+        "value": 91.296
+      },
+      {
+        "date": "2022-01-01",
+        "value": 89.211
+      },
+      {
+        "date": "2022-04-01",
+        "value": 88.374
+      },
+      {
+        "date": "2022-07-01",
+        "value": 89.707
+      },
+      {
+        "date": "2022-10-01",
+        "value": 92.504
+      },
+      {
+        "date": "2023-01-01",
+        "value": 94.151
+      },
+      {
+        "date": "2023-04-01",
+        "value": 96.29
+      },
+      {
+        "date": "2023-07-01",
+        "value": 98.943
+      },
+      {
+        "date": "2023-10-01",
+        "value": 102.388
+      },
+      {
+        "date": "2024-01-01",
+        "value": 105.675
+      },
+      {
+        "date": "2024-04-01",
+        "value": 106.511
+      },
+      {
+        "date": "2024-07-01",
+        "value": 107.801
+      },
+      {
+        "date": "2024-10-01",
+        "value": 107.412
+      },
+      {
+        "date": "2025-01-01",
+        "value": 106.148
+      },
+      {
+        "date": "2025-04-01",
+        "value": 106.489
+      },
+      {
+        "date": "2025-07-01",
+        "value": 106.384
+      },
+      {
+        "date": "2025-10-01",
+        "value": 106.189
+      },
+      {
+        "date": "2026-01-01",
+        "value": 106.848
+      },
+      {
+        "date": "2026-04-01",
+        "value": 108.484
+      },
+      {
+        "date": "2026-07-01",
+        "value": 109.759
+      }
+    ],
     "series_meta": [
       {
         "key": "ensemble",

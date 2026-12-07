@@ -94,7 +94,8 @@ l'autre, donc ces dates ne s'alignent pas, et c'est normal.
     <tr><td><a href="https://www.igedd.developpement-durable.gouv.fr/prix-immobilier-evolution-a-long-terme-a1048.html">Ventes de logements anciens</a></td><td>IGEDD</td><td>Classeur publié</td><td class="hm-when">septembre 2026</td></tr>
     <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/010567059">Prix des logements anciens</a></td><td>Notaires-INSEE</td><td>API SDMX (BDM)</td><td class="hm-when">T3 2026</td></tr>
     <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/010751595">Prix des logements neufs</a></td><td>INSEE</td><td>API SDMX (BDM)</td><td class="hm-when">T2 2026</td></tr>
-    <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/011794746">Revenu disponible des ménages, par habitant (indexe l'accessibilité)</a></td><td>INSEE — comptes trimestriels</td><td>API SDMX (BDM)</td><td class="hm-when">T3 2026</td></tr>
+    <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/011794746">Revenu disponible par ménage (indexe l'accessibilité)</a></td><td>INSEE — comptes trimestriels et annuels</td><td>API SDMX (BDM) et tableau annuel</td><td class="hm-when">T3 2026</td></tr>
+    <tr><td><a href="https://data-explorer.oecd.org/">Rapport des prix des logements aux revenus (repère de l'accessibilité)</a></td><td>OCDE</td><td>API SDMX</td><td class="hm-when">T3 2026</td></tr>
     <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/001587668">Confiance des ménages</a></td><td>INSEE</td><td>API SDMX (BDM)</td><td class="hm-when">novembre 2026</td></tr>
     <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/001616794">Intentions d'achat de logement</a></td><td>INSEE</td><td>API SDMX (BDM)</td><td class="hm-when">novembre 2026</td></tr>
     <tr><td><a href="https://www.insee.fr/fr/statistiques/serie/001688527">Taux de chômage au sens du BIT</a></td><td>INSEE</td><td>API SDMX (BDM)</td><td class="hm-when">T3 2026</td></tr>

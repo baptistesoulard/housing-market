@@ -444,6 +444,14 @@ def build_ancien(con, frames: dict) -> dict:
                                       "revidx": "revidx"})
                for term in (25, 20)}
 
+        # Repère officiel de l'accessibilité : le rapport prix/revenu de l'OCDE (base 100 =
+        # 2015), INVERSÉ en revenu ÷ prix pour se lire dans le sens de l'indice du site.
+        # L'écart entre les deux courbes est l'effet des taux de crédit (et de la mesure du
+        # revenu : par habitant et net pour l'OCDE, par ménage et brut ici).
+        ocde = ([{"date": p["date"], "value": round(10000 / p["value"], 3)}
+                 for p in q.macro_series(con, "OCDE_Prix_Revenu") if p["value"]]
+                if "OCDE_Prix_Revenu" in macro_cols else [])
+
         new_vs_old = {"available": False}
         if "Prix_Neuf" in macro_cols:
             _nmap = {"neuf": ("Prix_Neuf", "Neuf"), "ancien": ("Prix_Ancien_Ensemble", "Ancien")}
@@ -454,6 +462,7 @@ def build_ancien(con, frames: dict) -> dict:
         prix = {"available": True, "kpis": p_kpis,
                 "last_date": last_date,
                 "price_levels": levels, "price_yoy": yoy, "capacity": cap, "new_vs_old": new_vs_old,
+                "ocde_revenu_prix": ocde,
                 "series_meta": [{"key": labels[c].lower(), "name": labels[c], "color": colors[c]} for c in cols]}
 
     return {
@@ -466,7 +475,7 @@ def build_ancien(con, frames: dict) -> dict:
             "les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais "
             "plus heurtées.\n\n"
             "La capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible "
-            "des ménages par habitant (INSEE) : elle monte avec les revenus et baisse quand les "
+            "par ménage (INSEE) : elle monte avec les revenus et baisse quand les "
             "taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette "
             "capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au "
             "crédit achète moins de surface qu'en 2015."),

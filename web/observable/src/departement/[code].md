@@ -125,8 +125,8 @@ if (couvert && dep.capacite) display(html`<div class="hm-capacite">
 Cette mensualité est une <b>unité de mesure</b>, pas une simulation de prêt : elle sert à
 comparer les départements entre eux à conditions égales. Votre capacité réelle dépend de
 votre apport, de votre taux et de votre assurance. La mensualité de 2015 est la même part
-du revenu qu'aujourd'hui : elle suit le revenu disponible des ménages par habitant, une
-moyenne nationale publiée par l'INSEE, faute de série de revenus par département publiée
+du revenu qu'aujourd'hui : elle suit le revenu disponible par ménage, une moyenne
+nationale tirée des comptes de l'INSEE, faute de série de revenus par département publiée
 chaque trimestre.
 </div>
 

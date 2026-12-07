@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:44:54+00:00",
+  "generated_at": "2026-12-07T09:59:03+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -129,8 +129,8 @@
         {
           "emoji": "🟢",
           "title": "Accessibilité du logement ancien",
-          "value": "101",
-          "sub": "logement ≈ 1 % plus accessible qu'en 2015 pour la même part du revenu · sur un an : +1,5 pt"
+          "value": "96",
+          "sub": "logement ≈ 4 % moins accessible qu'en 2015 pour la même part du revenu · sur un an : +1,5 pt"
         }
       ],
       "links": [

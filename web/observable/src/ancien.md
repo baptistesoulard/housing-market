@@ -5,7 +5,7 @@ toc: true
 
 ```js
 import {kpiCard, cardGrid, marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
-        cadreGraphique, enParagraphes, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
+        cadreGraphique, legendStatic, enParagraphes, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
@@ -31,10 +31,12 @@ Cette dernière lecture est celle qui décrit le mieux le pouvoir d'achat immobi
 qu'elle réunit les deux forces qui s'opposent — le prix au m² et le taux du crédit. Un prix
 stable dans un marché où les taux montent est en réalité une perte d'accessibilité, et c'est
 exactement ce qu'un indice de prix seul ne montre pas. La troisième force est le revenu :
-la mensualité de référence suit le revenu disponible des ménages par habitant publié par
-l'INSEE, si bien que l'indice compare deux ménages qui consacrent la même part de leur
-revenu au crédit, à des dates différentes. C'est une moyenne nationale : elle ne dit rien
-d'un ménage dont le revenu a progressé moins vite que la moyenne.
+la mensualité de référence suit le revenu disponible par ménage, calculé à partir des
+comptes de l'INSEE, si bien que l'indice compare deux ménages qui consacrent la même part
+de leur revenu au crédit, à des dates différentes. C'est une moyenne nationale : elle ne
+dit rien d'un ménage dont le revenu a progressé moins vite que la moyenne. L'INSEE ne
+publie pas d'indice d'accessibilité ; le repère officiel tracé à côté est celui de l'OCDE,
+qui rapporte les revenus aux prix sans tenir compte du crédit.
 
 
 <details class="hm-howto">
@@ -104,7 +106,7 @@ const px = anc.prix;
 
 ## 🏷️ Prix des logements & accessibilité
 
-<div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par habitant (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu.</div>
+<div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par ménage (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu. L'indice est tracé avec le repère de l'OCDE (revenu ÷ prix, sans le crédit) : l'écart entre les deux courbes est, pour l'essentiel, l'effet des taux.</div>
 
 ${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
 
@@ -121,11 +123,15 @@ function capacityRows() {
   const rows = filterYears(px.capacity[term], rangeA);
   return [
     ...rows.map((d) => ({date: d.date, series: "Capacité d'emprunt", value: d.capidx})),
-    ...rows.filter((d) => d.revidx != null).map((d) => ({date: d.date, series: "Revenu par habitant", value: d.revidx})),
+    ...rows.filter((d) => d.revidx != null).map((d) => ({date: d.date, series: "Revenu par ménage", value: d.revidx})),
     ...rows.map((d) => ({date: d.date, series: "Prix (Ensemble)", value: d.prix})),
   ];
 }
 function accessRows() { return filterYears(px.capacity[term], rangeA).map((d) => ({date: d.date, value: d.access})); }
+function ocdeRows() {
+  const debut = accessRows()[0]?.date;
+  return filterYears(px.ocde_revenu_prix ?? [], rangeA).filter((d) => !debut || d.date >= debut);
+}
 ```
 
 <div class="hm-panels">
@@ -136,7 +142,7 @@ function accessRows() { return filterYears(px.capacity[term], rangeA).map((d) =>
 </div>
 
 <div class="hm-panels">
-  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.green}, {name: "Revenu par habitant", color: series.blue}, {name: "Prix (Ensemble)", color: series.brick}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
+  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.green}, {name: "Revenu par ménage", color: series.blue}, {name: "Prix (Ensemble)", color: series.brick}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
     titre: "Capacité d'emprunt et prix des logements anciens", sousTitre: `Base 100 = 2015 · mensualité qui suit le revenu, prêt sur ${term} ans`, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site"}) : ""}
   ${px.available ? accessChart() : ""}
 </div>
@@ -144,19 +150,26 @@ function accessRows() { return filterYears(px.capacity[term], rangeA).map((d) =>
 ```js
 function accessChart() {
   const rows = accessRows().map((d) => ({...d, _x: new Date(d.date)}));
+  const ocde = ocdeRows().map((d) => ({...d, _x: new Date(d.date)}));
   const plot = Plot.plot({height: 360, marginLeft: 54, marginRight: 60, x: {label: null}, y: {label: "Indice (base 100)", grid: true},
     marks: [
       Plot.areaY(rows, {x: "_x", y: "value", fill: series.brick, fillOpacity: 0.1}),
+      Plot.lineY(ocde, {x: "_x", y: "value", stroke: series.blue, strokeWidth: 1.6, strokeDasharray: "5,3"}),
       Plot.lineY(rows, {x: "_x", y: "value", stroke: series.brick, strokeWidth: 2.2}),
       Plot.ruleY([100], {stroke: "grey", strokeDasharray: "4,4"}),
       Plot.text([{x: rows.at(-1)._x, y: 100}], {x: "x", y: "y", text: () => "niveau 2015", dy: -8, fill: "grey"}),
       Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.brick, fontWeight: 700, textAnchor: "start"}),
-      Plot.tip(rows, Plot.pointerX({x: "_x", y: "value", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.value)}`})),
+      ocde.length ? Plot.text([ocde.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.blue, textAnchor: "start"}) : null,
+      Plot.tip(rows, Plot.pointerX({x: "_x", y: "value", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\nIndice du site : ${nf0.format(d.value)}`})),
     ]});
+  const legende = legendStatic([{name: "Indice du site : capacité d'emprunt ÷ prix", color: series.brick},
+    ...(ocde.length ? [{name: "Repère OCDE : revenu ÷ prix, sans le crédit", color: series.blue, dash: "5,3"}] : [])]);
+  const csv = rows.map((d) => ({date: d.date, indice_site: d.value,
+    repere_ocde: ocde.find((o) => o.date === d.date)?.value ?? null}));
   return cadreGraphique({titre: "Indice d'accessibilité du logement ancien",
-    sousTitre: `Capacité d'emprunt ÷ prix, base 100 = 2015 ; sous 100, moins accessible qu'en 2015 pour la même part du revenu · prêt sur ${term} ans`,
-    dernier: rows, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site",
-    children: withCsvExport(plot, rows.map(({_x, ...r}) => r), "ancien-indice-accessibilite")});
+    sousTitre: `Base 100 = 2015 ; sous 100, moins accessible qu'en 2015 pour la même part du revenu · prêt sur ${term} ans`,
+    dernier: rows, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages), OCDE (rapport prix/revenu, inversé) ; calcul du site",
+    legende, children: withCsvExport(plot, csv, "ancien-indice-accessibilite")});
 }
 ```
 
