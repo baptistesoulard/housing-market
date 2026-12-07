@@ -71,10 +71,10 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Données à collecter
 
-- **Accessibilité par ménage plutôt que par habitant** — 2026-12-07. L'indice suit le
-  revenu disponible par habitant (journal 05) ; par ménage, il serait un peu moins
-  flatteur. Demande un nombre de ménages trimestriel (ou l'annuel INSEE interpolé) et la
-  même validation contre la source.
+- **Le tableau annuel des ménages de l'INSEE peut changer d'adresse** — 2026-12-07.
+  `build_revenu` lit `INSEE_RDB_ANNUEL_XLSX` (chiffres-clés 2830244), mis à jour chaque
+  fin mai. Si l'INSEE renomme le fichier, le revenu par ménage cesse d'avancer (échec de
+  source au manifeste) : vérifier le job du lundi début juin 2027.
 - **Une série d'exemple « métier » pour Confronter vos ventes** — 2026-12-06. L'exemple
   est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
   production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait

@@ -1075,3 +1075,27 @@ la veille). Il est désormais indexé.
   9 % à la capacité). La courbe indexée culmine à 111 fin 2019 et touche 91 mi-2023. Gironde :
   −32 % de m² contre 2015 à mensualité constante, −6 % à effort égal. Le graphique de
   l'ancien trace le revenu à côté de la capacité et des prix.
+
+## 2026-12-07 (suite) — Par ménage, et le repère de l'OCDE à côté
+
+Baptiste a demandé le revenu par ménage plutôt que par habitant, et un indicateur
+officiel sur le même graphique.
+
+- **Par ménage.** Les comptes nationaux annuels publient l'évolution du nombre de ménages
+  et de la population moyenne (INSEE, chiffres-clés 2830244, classeur xlsx, 1960-2025).
+  Le ratio ménages/habitant en est chaîné (base 100 = 2015, daté du 1er juillet),
+  interpolé au milieu du trimestre et reporté à plat après la dernière année publiée ;
+  le revenu par habitant trimestriel est divisé par ce ratio (`_revenu_par_menage`).
+  Le classeur est lu en bibliothèque standard (`_lire_xlsx`) : pas d'openpyxl dans le job
+  du lundi. Relevé par le navigateur, évolutions 1982-2025 recopiées.
+- **L'indicateur officiel.** L'INSEE ne publie pas d'indice d'accessibilité ; la courbe de
+  Friggit (IGEDD) n'existe qu'en PDF. Le seul repère publié en données est le rapport
+  prix/revenu de l'OCDE pour la France (`HPI_YDH`, trimestriel, base 100 = 2015 : prix
+  ÷ revenu disponible net par habitant), collecté par `build_ocde_prix_revenu` (195
+  trimestres, somme de contrôle identique à la source) et tracé INVERSÉ (revenu ÷ prix)
+  sur le graphique de l'accessibilité de l'ancien.
+- **Chiffres, prêt 25 ans, T3 2026.** Indice du site 96 (101 par habitant, 72 à
+  mensualité constante) ; plus haut 109 fin 2019, plus bas 87 mi-2023. Repère OCDE 110 :
+  l'écart tient aux taux (−9 % de capacité depuis 2015, que l'OCDE ignore) et à la mesure
+  du revenu (par habitant chez l'OCDE). Fiches : 753 € par mois en 2015 pour 1 000 €
+  aujourd'hui ; Gironde −10 % de m², Paris stable.

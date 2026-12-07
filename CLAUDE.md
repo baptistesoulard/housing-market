@@ -160,11 +160,13 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   symptôme est un DataFrame bien formé et FAUX (`tests/test_queries_concurrency.py`).
 - **Base 100 = moyenne annuelle 2015**, via `analysis.base_100()`, qui refuse une année
   incomplète.
-- **L'accessibilité suit le revenu** (2026-12-07, journal 05) : la mensualité de
-  référence est indexée sur le revenu disponible des ménages par habitant
-  (`queries.REVENU_COL`), aussi sur les fiches départementales (`mensualite_2015`).
-  `revenu_col=None` rend la mesure à mensualité constante : référence de parité, jamais
-  publiée. Sans revenu 2015, la requête échoue plutôt que de retomber sans le dire.
+- **L'accessibilité suit le revenu PAR MÉNAGE** (2026-12-07, journal 05) : la mensualité
+  de référence est indexée sur `queries.REVENU_COL` (RDB trimestriel ÷ population ÷
+  ménages par habitant des comptes annuels), aussi sur les fiches départementales
+  (`mensualite_2015`). `revenu_col=None` rend la mesure à mensualité constante : référence
+  de parité, jamais publiée. Sans revenu 2015, la requête échoue plutôt que de retomber
+  sans le dire. Le repère officiel tracé à côté est le rapport prix/revenu de l'OCDE,
+  inversé ; l'INSEE ne publie pas d'indice d'accessibilité.
 - **Régime de lecture selon la série** (`analysis.headline_momentum`) : SIT@DEL et ECLN
   sont CVS-CJO → momentum séquentiel (3 mois vs 3 précédents), jamais comparés à n-1 ;
   l'IGEDD (reconstruite d'un cumul) → 12 mois + `plateau_months`. Chaque carte porte le
