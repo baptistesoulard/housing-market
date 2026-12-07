@@ -107,7 +107,9 @@ Les données publiques françaises — SDES (SIT@DEL, ECLN), IGEDD, DGFiP (DVF) 
 réutilisées au titre de la
 [Licence ouverte / Etalab](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Les
 séries de la **Banque centrale européenne** relèvent, elles, des
-[conditions de réutilisation propres à la BCE](https://data.ecb.europa.eu/help/disclaimer-copyright).
+[conditions de réutilisation propres à la BCE](https://data.ecb.europa.eu/help/disclaimer-copyright). Le
+repère prix/revenu de l'**OCDE** (page Logement ancien) est publié sous licence
+[CC BY 4.0](https://www.oecd.org/en/about/terms-conditions.html).
 
 Les producteurs cités ne sont ni auteurs ni relecteurs de ce site. Les erreurs
 d'assemblage, d'interprétation ou de calcul n'engagent que lui.

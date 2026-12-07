@@ -1007,9 +1007,9 @@ const FOOTER = `<nav class="hm-footer-plan" aria-label="Toutes les pages">
   <a href="/mentions-legales">Mentions légales</a>
   <a href="${SITE.repo}">Code source</a>
 </nav>
-<p>Données publiques : INSEE, SDES (SIT@DEL, ECLN), IGEDD, DGFiP, Banque de France, BCE —
-les séries françaises sous Licence ouverte / Etalab, celles de la BCE sous ses propres
-conditions. ${esc(SITE.name)} est un travail d'analyse indépendant, sans lien avec ces
+<p>Données publiques : INSEE, SDES (SIT@DEL, ECLN), IGEDD, DGFiP, Banque de France, BCE,
+OCDE — les séries françaises sous Licence ouverte / Etalab, celles de la BCE sous ses
+propres conditions, celles de l'OCDE sous licence CC BY 4.0. ${esc(SITE.name)} est un travail d'analyse indépendant, sans lien avec ces
 organismes.</p>
 <p>Les chiffres publiés ici sont des estimations et des projections : ils ne constituent
 pas un conseil en investissement.</p>`;

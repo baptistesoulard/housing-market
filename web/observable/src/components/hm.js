@@ -243,7 +243,10 @@ export function dernierPoint(rows, {field = "date", value = "value"} = {}) {
  *  `legende` : un nœud (légende cliquable de l'appelant, ou statique), facultatif. */
 export function cadreGraphique({titre, sousTitre = null, dernier = null, legende = null, source, children}) {
   const fin = Array.isArray(dernier) ? dernierPoint(dernier) : dernier;
-  const sub = [sousTitre, fin ? html`<span class="hm-nowrap">dernier point : ${fin}</span>` : null].filter(Boolean);
+  // Insécable seulement s'il est court : « dernier point » de trois séries (« permis
+  // octobre 2026, mises en chantier… ») débordait de l'écran du téléphone (aperçu du
+  // 2026-12-07, page Synthèse à 722 px de large pour 390).
+  const sub = [sousTitre, fin ? html`<span class=${String(fin).length <= 32 ? "hm-nowrap" : ""}>dernier point : ${fin}</span>` : null].filter(Boolean);
   return html`<figure class="hm-figure">
     <div class="hm-chart-title">${titre}${sub.length
       ? html`<span class="sub">${sub.flatMap((s, i) => (i ? [" · ", s] : [s]))}</span>` : ""}</div>

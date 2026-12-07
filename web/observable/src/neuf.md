@@ -242,10 +242,11 @@ function sfDecomposition() {
     children: withCsvExport(plot, effets.map(({effet, v}) => ({effet, points: v})), "neuf-decomposition-m2-" + sfMetric)});
 }
 function sfTypes() {
-  return html`<table class="hm-table">
+  // Dans un défileur : à cinq colonnes, le tableau débordait de l'écran du téléphone.
+  return html`<div class="hm-scroller"><table class="hm-table">
     <thead><tr><th>Type de logement</th><th>Part des logements, ${DC.ref_label}</th><th>Part, 12 derniers mois</th><th>m² par logement, ${DC.ref_label}</th><th>m² par logement, 12 derniers mois</th></tr></thead>
     <tbody>${DC.types.map((t) => html`<tr><td>${t.label ?? t.type}</td><td>${nf1.format(t.part_ref)} %</td><td>${nf1.format(t.part_recent)} %</td><td>${nf0.format(t.m2_ref)} m²</td><td>${nf0.format(t.m2_recent)} m²</td></tr>`)}</tbody>
-  </table>`;
+  </table></div>`;
 }
 ```
 
