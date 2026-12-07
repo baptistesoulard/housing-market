@@ -91,39 +91,35 @@ ${VARS}
   --serif: var(--hm-font-sans);
   /* Largeur de la colonne de contenu — cadre commun à l'en-tête et à « main ». */
   --hm-measure: 64rem;
+  /* Largeur de la prose : ~70 caractères par ligne. */
+  --hm-prose: 42rem;
 }
-/* --- Échelle typographique, relevée dans l'app Streamlit ---------------------------
-   Valeurs calculées mesurées dans le navigateur sur l'onglet Synthèse, et reproduites
-   ici. Deux surprises qui expliquent l'écart de netteté ressenti :
-   1. Streamlit n'emploie AUCUN gris pour le texte — chapô, libellés de cartes,
-      sous-titres, ligne de fraîcheur : tout est à son encre pleine. Le front dégradait
-      ce texte secondaire sur deux niveaux de gris, ce qui le faisait paraître délavé.
-   2. Les titres de l'app rendent en Source Sans, pas en Segoe UI : sa règle
-      « h2, h3 {font-family: 'Segoe UI'} » perd en spécificité (voir theme.json).
-   Corps 16px/1.6, titre de section 36px/600, sous-titre 14px/1.6 — tous en encre pleine.
-   Les cartes de la Synthèse suivaient ici le markdown d'app.py (libellé 16px/600, valeur
-   28px/600) ; elles sont passées à l'échelle st.metric ci-dessous, comme celles des
-   autres pages — trois blocs de quatre cartes à 28px écrasaient le reste de la page. */
+/* --- Échelle typographique (charte du 2026-12-07) ---------------------------------
+   Six crans : 36 / 26 / 20 / 16 / 14 / 12 px. Le texte courant est à l'encre ; le texte
+   SECONDAIRE (sources, métadonnées, sous-lignes de cartes, « par exemple ») passe en
+   --hm-muted (#4A5568, 7,5:1), pour que la phrase principale se lise d'abord. Les titres
+   sont en 700, sans filet : la hiérarchie tient à la taille et à l'espace. */
 body { font-family: var(--sans-serif); font-size: 16px; line-height: 1.6;
   color: var(--hm-ink); background: var(--hm-bg); }
 h1, h2, h3, h4 { font-family: var(--sans-serif); color: var(--hm-ink); }
-h1 { font-size: 2.25rem; font-weight: 600; border-bottom: 2px solid var(--hm-accent);
-  padding-bottom: 8px; margin-bottom: 0.15rem; }
+h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.4px;
+  margin-bottom: 0.6rem; }
 
-/* --- UNE seule largeur de colonne -------------------------------------------------
-   Trois plafonds de largeur se superposaient ici, et la page avait donc trois bords
-   droits différents : le thème « air » plafonne p/h1-h6 à 640 px et ul/ol à 600 px, les
-   blocs .hm-* portaient chacun leur propre max-width de 64 rem, et .hm-grid/.hm-meta
-   n'avaient aucun plafond. Mesuré à 930 px de large : le filet du h1 s'arrêtait à 672 px,
-   le texte de « À retenir » à 671 px, mais sa boîte allait jusqu'à 883 px.
-   On neutralise donc les plafonds par élément du thème et on cadre la colonne UNE fois,
-   sur « main » — tout partage alors le même bord gauche et le même bord droit. Corollaire :
-   ne pas remettre de max-width sur un bloc .hm-*, ça recréerait un second bord. */
+/* --- Deux largeurs, un seul bord gauche (charte du 2026-12-07) ----------------------
+   La colonne fait 64 rem (--hm-measure) : graphiques, grilles de cartes, tableaux et
+   bandeau l'occupent toute. La PROSE, elle, s'arrête à 42 rem (--hm-prose), soit ~70
+   caractères par ligne : mesuré avant, un paragraphe de /carte tenait 151 caractères par
+   ligne, et l'œil perdait la ligne suivante au retour. Les deux partagent le bord gauche ;
+   le bord droit de la prose est plus court, et c'est voulu. Seuls les enfants DIRECTS de
+   « main » sont plafonnés : un paragraphe dans une carte ou une grille garde sa boîte. */
 #observablehq-main { max-width: var(--hm-measure); }
 #observablehq-main :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6,
                        table, figure, figcaption, .note, .tip, .warning, .caution) { max-width: none; }
-main h2 { font-size: 1.55rem; font-weight: 600; margin-top: 2.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--hm-border); }
-main h3 { font-size: 1.3rem; font-weight: 600; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--hm-border-light); }
+#observablehq-main > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta, .hm-enbref,
+                         .hm-takeaways, .hm-note, .hm-privacy, .hm-api-offline, .hm-absence,
+                         .hm-legende-etat, .hm-lead) { max-width: var(--hm-prose); }
+main h2 { font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-top: 2.8rem; margin-bottom: 0.5rem; }
+main h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
 /* Sélecteur [href], pas juste l'élément : le thème Observable pose déjà une règle sur ce
    même motif pour donner sa couleur de lien par défaut, à spécificité égale à un simple
    élément seul augmenté d'un attribut. Un simple élément seul, sans l'attribut, se fait
@@ -154,12 +150,17 @@ a[href]:not([class]), a[href]:visited:not([class]) { color: var(--hm-link); }
    « Texte statique »), le glossaire complet vit dans le repli d'À propos. */
 abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm-subtle);
   text-underline-offset: 2px; cursor: help; }
-.hm-caption { color: var(--hm-ink); font-size: 0.875rem; margin: 0.2rem 0 1rem; }
-.hm-takeaways { background: color-mix(in srgb, var(--hm-blue) 12%, transparent); border-left: 4px solid var(--hm-blue);
-  border-radius: 8px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 1rem; }
+.hm-caption { color: var(--hm-muted); font-size: 0.875rem; margin: 0.2rem 0 1rem; }
+/* Trois encadrés, pas sept (charte du 2026-12-07) : « À retenir » sur fond bleu pâle,
+   « Note » sur la surface grise, « Attention » sur fond brique pâle. Plus de liseré
+   coloré à gauche : la couleur du fond suffit, et elle porte un sens stable. */
+.hm-takeaways > strong:first-child { display: block; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--hm-etat-up-fg); }
+.hm-takeaways { background: var(--hm-etat-up-bg);
+  border-radius: 10px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 1rem; }
 .hm-takeaways ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .hm-takeaways li { margin: 0.35rem 0; line-height: 1.5; }
-.hm-meta { color: var(--hm-ink); font-size: 0.875rem; margin: 0.4rem 0 0.2rem; }
+.hm-meta { color: var(--hm-muted); font-size: 0.875rem; margin: 0.4rem 0 0.2rem; }
 /* Tableau de données simple, partagé — declaré ici et non dans un <style> de page depuis
    que DEUX pages l'emploient (Actualités, Prévision). Une classe partagée qui vit dans une
    seule page se casse silencieusement le jour où la seconde l'utilise : elle s'affiche
@@ -172,9 +173,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-grid { display: grid; gap: 1.8rem 1.6rem; margin: 0.8rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .hm-card { padding: 0.15rem 0; background: transparent; border: none; }
-.hm-card-title { font-weight: 600; font-size: 1rem; color: var(--hm-ink); letter-spacing: 0.2px; }
+.hm-card-title { font-weight: 600; font-size: 1rem; color: var(--hm-muted); }
 .hm-card-value { font-size: 1.75rem; font-weight: 600; color: var(--hm-ink); margin: 0.5rem 0 0.4rem; line-height: 1.2; }
-.hm-card-sub { font-size: 0.875rem; color: var(--hm-ink); line-height: 1.6; }
+.hm-card-sub { font-size: 0.875rem; color: var(--hm-muted); line-height: 1.6; }
 /* Cartes à sous-lignes multiples (Synthèse : momentum + niveau) — une <li> par ligne
    logique, pas une <div> nue, sinon deux paragraphes qui wrappent tous deux deviennent
    indiscernables. Puce discrète (::marker en couleur atténuée) : elle marque la
@@ -265,7 +266,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 }
 .hm-panels { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
 .hm-panel-title { font-weight: 600; font-size: 0.98rem; color: var(--hm-ink); margin: 0.4rem 0 0.1rem; }
-.hm-panel-sub { color: var(--hm-ink); font-size: 0.875rem; margin-bottom: 0.2rem; }
+.hm-panel-sub { color: var(--hm-muted); font-size: 0.875rem; margin-bottom: 0.2rem; }
 /* Graphique autonome (Synthèse) : titre, légende, courbe et source dans un même bloc,
    pour qu'une capture ou une copie emporte tout ce qu'il faut pour le lire. */
 .hm-figure { margin: 0; min-width: 0; }
@@ -273,7 +274,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-figure .hm-legend { margin: 0.45rem 0 0.2rem; gap: 0.3rem 0.9rem; }
 .hm-figure .hm-legend-item { font-size: 0.82rem; gap: 0.35rem; }
 .hm-nowrap { white-space: nowrap; }
-.hm-figure-source { color: var(--hm-subtle); font-size: 0.8rem; margin-top: 0.15rem; }
+.hm-figure-source { color: var(--hm-muted); font-size: 0.875rem; margin-top: 0.15rem; }
 /* Schéma du modèle (page Méthode) : des boîtes et des flèches en HTML, pas en SVG, pour
    qu'il se réorganise seul sur téléphone (les lignes passent à la ligne). */
 .hm-schema { margin: 0.8rem 0 1.1rem; padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--hm-border);
@@ -385,15 +386,14 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-period-track input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--hm-blue); outline-offset: 1px; }
 .hm-period-bounds { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--theme-foreground-muted); }
 .hm-dep-head h1 { margin-bottom: 0.2rem; }
-.hm-absence { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
-  border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; background: var(--hm-surface); }
+.hm-absence { border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0;
+  background: var(--hm-etat-down-bg); }
 .hm-absence-titre { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
 .hm-absence p { margin: 0.35rem 0; font-size: 0.9rem; }
 /* Le chiffre personnel de la page départementale : il doit se lire d'un coup d'oeil et
    se retenir, c'est lui qu'on partage. */
 .hm-capacite { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-green);
-  border-radius: 6px; padding: 1rem 1.2rem; margin: 0.6rem 0 0.4rem;
+  border-radius: 10px; padding: 1rem 1.2rem; margin: 0.6rem 0 0.4rem;
   background: var(--hm-surface); }
 .hm-capacite-chiffre { font-size: 2.6rem; font-weight: 700; color: var(--hm-ink);
   line-height: 1.1; }
@@ -416,17 +416,17 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    sur l'accueil : il était le seul du site à garder un rayon de 6px, et 0.9rem de
    padding horizontal le rendait plus étroit que ses voisins une fois arrondi. Ne pas le
    ramener à une valeur en pixels. */
-.hm-cta[href], .hm-cta[href]:visited { display: inline-block; margin: 0.5rem 0 1rem;
+.hm-cta[href], .hm-cta[href]:visited { display: inline-flex; align-items: center; min-height: 44px;
+  box-sizing: border-box; margin: 0.5rem 0 1rem;
   padding: 0.5rem 1.1rem;
   border-radius: 9999px; background: var(--hm-accent-text); color: var(--hm-bg);
   font-weight: 600; text-decoration: none; }
 .hm-cta:hover { filter: brightness(1.08); }
-.hm-api-offline { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
-  border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; background: var(--hm-surface); }
+.hm-api-offline { border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0;
+  background: var(--hm-etat-down-bg); }
 .hm-api-offline-title { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
 .hm-api-offline p { margin: 0.35rem 0; font-size: 0.875rem; }
-.hm-privacy { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-green);
-  border-radius: 6px; padding: 0.75rem 1.1rem; margin: 1rem 0; font-size: 0.875rem;
+.hm-privacy { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1rem 0; font-size: 0.875rem;
   background: var(--hm-surface); }
 .hm-period-note { font-size: 0.72rem; color: var(--theme-foreground-muted); margin-top: 0.3rem; line-height: 1.35; }
 
@@ -462,7 +462,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* L'onglet courant : liseré à la couleur de marque (il était au bleu de focus du thème,
    la seule teinte de l'écran qui ne vienne pas de theme.json) et libellé à l'encre. */
 #observablehq-sidebar > section li.observablehq-link-active::before { background: var(--hm-accent); }
-#observablehq-sidebar > section li.observablehq-link-active > a { color: var(--hm-ink); font-weight: 600; }
+#observablehq-sidebar > section li.observablehq-link-active > a { color: var(--hm-accent-text); font-weight: 600;
+  background: var(--hm-etat-down-bg); border-radius: 6px; }
 /* Titre de section : une étiquette, pas un onglet — petites capitales discrètes, au ras
    des onglets. Le framework le rend en gras à la taille des liens, ce qui le faisait
    passer pour une douzième entrée cliquable. */
@@ -510,10 +511,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    ferait glisser la page latéralement. Le fond plein suffit à produire la rupture ; le
    dépassement n'y ajouterait rien qu'un risque.
 
-   La couleur est DÉRIVÉE des jetons du thème (color-mix sur --hm-ink et --hm-accent) :
-   aucune valeur hexadécimale n'entre ici, conformément à la règle du fichier. Le brick
-   n'est qu'une pointe dans le dégradé — theme.json le décrit comme une couleur d'accent,
-   à employer avec parcimonie ; un aplat orange plein écraserait la page. */
+   Un APLAT d'encre depuis la charte du 2026-12-07 : le dégradé encre-brique qui l'avait
+   précédé donnait un brun sourd, et l'accent est réservé à la prévision et aux actions. */
 /* .hm-btn[href] / .hm-btn--primary[href] (couleur pour le cas <a>, voir la classe de
    base .hm-btn plus bas — même défaut qu'à .hm-shortcut plus haut) DOIVENT précéder le
    bloc « Boutons sur fond sombre » ci-dessous : les deux sont à spécificité égale (deux
@@ -522,11 +521,9 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    reperdraient leur blanc pour l'encre de .hm-btn[href]. */
 .hm-btn[href] { color: var(--hm-ink); }
 .hm-btn--primary[href], .hm-btn--primary[href]:visited { color: var(--hm-bg); }
-.hm-hero--band { color: var(--hm-bg); border-radius: 16px; margin: 0 0 2rem;
+.hm-hero--band { color: var(--hm-bg); border-radius: 12px; margin: 0 0 2rem;
   padding: 2.4rem 2.2rem 0; overflow: hidden;
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--hm-ink) 94%, black) 0%,
-    color-mix(in srgb, var(--hm-ink) 74%, var(--hm-accent)) 100%); }
+  background: var(--hm-ink); }
 .hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
 .hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
 .hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: 0.74rem;
@@ -588,7 +585,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
    non comme un fond de page. */
 .hm-accroche { border: 1px solid var(--hm-border); border-radius: 12px;
-  padding: 0.9rem 1.1rem 0.4rem; background: var(--hm-surface); margin: 0.6rem 0 0.5rem; }
+  padding: 0.9rem 1.1rem 0.4rem; background: var(--hm-bg); margin: 0.6rem 0 0.5rem; }
 .hm-accroche .hm-panel-title { margin-top: 0; }
 .hm-accroche .hm-legend { margin-top: 0.35rem; }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
@@ -601,6 +598,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    qualifier ici casserait ce cas. Le correctif de couleur pour le cas <a> est plus haut
    (.hm-btn[href], avant le bandeau — voir son commentaire pour la contrainte d'ordre). */
 .hm-btn { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none;
+  min-height: 44px; box-sizing: border-box;
   padding: 0.5rem 1.1rem; border-radius: 9999px; font-weight: 600; font-size: 0.95rem;
   border: 1px solid var(--hm-border); background: var(--hm-surface); color: var(--hm-ink); }
 /* Fond --hm-accent-text et non --hm-accent, même raison qu'à .hm-cta plus haut : blanc sur
@@ -713,8 +711,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .hm-proof h3 { margin: 0 0 0.35rem; font-size: 1.02rem; border-bottom: none; padding-bottom: 0; }
 .hm-proof p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--hm-muted); }
-.hm-note { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-blue);
-  border-radius: 6px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: 0.9rem;
+.hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: 0.9rem;
   background: var(--hm-surface); }
 .hm-note p { margin: 0.3rem 0; }
 /* Formule affichee. Une definition de calcul se lit comme une equation, pas comme une
@@ -734,8 +731,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    brique et non en vert, l'issue etant un refus. La bordure gauche reprend le motif des
    encarts .hm-note pour que la parente visuelle se voie. */
 .hm-refutations { display: grid; gap: 0.6rem; margin: 0.8rem 0 1.4rem; }
-.hm-refutation { border: 1px solid var(--hm-border); border-left: 3px solid var(--hm-accent);
-  border-radius: 6px; padding: 0.7rem 1.1rem; background: var(--hm-surface); }
+.hm-refutation { border: 1px solid var(--hm-border);
+  border-radius: 10px; padding: 0.7rem 1.1rem; background: var(--hm-surface); }
 .hm-refutation summary { cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
 .hm-refutation[open] summary { margin-bottom: 0.4rem; }
 .hm-refutation__titre { font-weight: 700; font-size: 1rem; color: var(--hm-ink); }
@@ -804,6 +801,20 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
   background: var(--hm-accent-text); color: var(--hm-bg); padding: 0.55rem 1rem;
   border-radius: 0 0 6px 0; text-decoration: none; font-weight: 600; }
 .hm-skip:focus { left: 0; }
+
+/* --- Graphiques et contrôles (charte du 2026-12-07) --------------------------------
+   Graduations à 12 px au lieu des 10 px de Plot (un attribut de présentation, que la
+   moindre règle CSS surpasse), dans la police du site. */
+#observablehq-main svg[class^="plot"] { font-family: var(--sans-serif); font-size: 12px; }
+/* Champs de formulaire des Inputs d'Observable : 40 px de haut au lieu de ~21 px, une
+   cible qu'on atteint au doigt. Cases, boutons radio et curseurs gardent leur taille. */
+#observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {
+  min-height: 40px; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--hm-ink);
+  padding: 0 0.6rem; border: 1px solid var(--hm-rule); border-radius: 8px; background: var(--hm-bg); }
+/* Étiquette de périmètre (page Aides : FR, UE). */
+.hm-tag { display: inline-block; padding: 0 6px; margin-right: 0.3rem; border-radius: 4px;
+  background: var(--hm-surface); border: 1px solid var(--hm-border); color: var(--hm-muted);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; vertical-align: 0.1em; }
 </style>`;
 
 
