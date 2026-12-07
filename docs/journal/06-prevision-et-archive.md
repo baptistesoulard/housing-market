@@ -1147,3 +1147,32 @@ lundi : pas ouverte.
 **L'archive en direct se juge sur la première passe.** Le graphique et le score gardaient
 la dernière passe de chaque millésime (la mieux informée : 935 815 contre 925 797 pour
 juillet 2026) et comptaient plusieurs fois le même mois jugé (17 points au lieu de 6).
+
+## 2026-12-07 — Deux chiffres en tête, et la persistance de l'écart mesurée
+
+**Les deux lectures du verdict.** Le −8 % visé pour juin 2027 additionne l'effet des
+indicateurs (−18 300 ventes par le taux, −12 900 par les intentions d'achat, soit −3 %) et
+la résorption supposée de l'écart au modèle (−46 100). Le second audit demandait de dire
+les deux. `accueil.deux_lectures` (pure, lit le `pourquoi` du verdict) l'écrit sous le
+chiffre de l'accueil et en tête de /previsions ; la Synthèse prend l'incise « −3 % par les
+seuls indicateurs ». Même condition que la phrase qu'elle remplace : résorption ≥ 40 % du
+mouvement et dans son sens. `engine.decomposition` publie `ecart_depuis`, le premier mois
+de la série ininterrompue de résidus du signe de l'écart actuel (juin 2025 à cette date) ;
+la durée ne se dit qu'à partir de douze mois.
+
+**Un écart qui dure se résorbe-t-il plus lentement ? Non.** `bench/mesure_persistance.py`,
+212 millésimes depuis 2009, contre le modèle publié (extinction en 9 mois). Erreur moyenne
+1-3 / 4-6 / 7-12 / 13-18 mois, en % évité (négatif = pire) :
+
+| Variante | Tous (212) | Écart ≥ 12 mois (47) |
+|---|---|---|
+| extinction = durée de l'écart, au moins 9 (sans paramètre) | −0,1 / −0,6 / −1,8 / −1,8 | −0,4 / −4,5 / −14,7 / −8,2 |
+| 18 mois si l'écart dure ≥ 12 mois | 0 / −0,5 / −1,8 / −2,6 | 0 / −3,2 / −13,9 / −11,7 |
+| pas d'extinction si l'écart dure ≥ 12 mois | −0,2 / −2,6 / −8,2 / −15,5 | −1,1 / −16,7 / −62,6 / −69,4 |
+
+Sur les millésimes à écart long (2009, 2014-16, 2022-23, 2024-25, 2026), le modèle publié
+annonçait le bon sens 88 / 96 / 98 % du temps à 4-6 / 7-12 / 13-18 mois : ces écarts se
+sont refermés comme supposé. Aucune variante ne passe ni la porte des corrections sans
+paramètre ni celle des prédicteurs. Refus publié (`reperes.REFUTATIONS`) ; la phrase de
+tête dit la durée de l'écart AVEC ce constat (`reperes.ECARTS_LONGS`), pour qu'un fait vrai
+ne se lise pas comme une raison de douter que la mesure ne soutient pas.

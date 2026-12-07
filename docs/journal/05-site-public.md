@@ -1128,3 +1128,22 @@ charte » : accueil, page Prévision, planche de charte).
 - **Laissé de côté.** Les champs `title` des JSON (non lus par le site) gardent leurs emoji :
   à retirer dans une régénération délibérée. La vignette de partage (`og-image.png`) et les
   favicons, commitées, n'ont pas été régénérées (voir `docs/idees.md`).
+
+## 2026-12-07 (soir) — Suites du second audit
+
+- **Accueil.** « 7 institutions » (l'OCDE fournit le repère prix/revenu), aussi dans
+  « Pourquoi s'y fier ». « Prochain passage » dit « aujourd'hui, en cours de journée » le
+  lundi tant que la Synthèse n'a pas été réécrite ce jour-là : le job part à 6 h UTC mais
+  GitHub le lance en pratique entre 12 h et 18 h UTC. Le journal des changements perd ses
+  pastilles émoji (réécrites + = −) et l'entrée du 6 décembre (seul le mois visé glissait).
+- **Charte.** Vignette de partage et favicons régénérées (playwright du conteneur) ; les
+  barres de la vignette passent à encre, bleu, brique (le vert est hors charte), la ligne
+  des sources nomme la DGFiP et l'OCDE.
+- **Palette au validateur** (skill dataviz, `validate_palette.js`, fond blanc). Rampe
+  `series` et code `donnees` : séparations PASS (pire paire vert/bleu ΔE 19,8 en
+  deutéranopie ; gris de comparaison/brique 17,5). L'encre et le gris échouent aux bornes de
+  clarté et de saturation, voulu : ce sont des neutres, pas des teintes de catégorie.
+  Pastilles d'état : le point gris de « stable » (`status.flat.dot`, #5B6576) n'est qu'à
+  ΔE 10,6 du bleu en vision normale (plancher 15) ; #3D4757 (déjà la couleur de son texte)
+  passerait à 18,2. Le signe « + = − » compense, mais la correction est un changement
+  visuel : proposée à Baptiste, pas appliquée.

@@ -22,12 +22,10 @@ de proposer un chantier, et la met à jour en fin de séance.
   (page Non résidentiel, carte, 101 pages départementales) : décision d'auteur, à prendre
   avant de toucher `page_locaux.REF_LOCAUX`.
 
-- **Charte du 2026-12-07 : finir le tour** — 2026-12-07. Régénérer `og-image.png` et les
-  favicons (`scripts/og-image.mjs`, couleur d'accent nouvelle) ; passer la nouvelle palette
-  (encre, accent, bleu et brique des pastilles, gris de comparaison) au validateur de
-  palettes, comme la carte l'avait été ; retirer les emoji des champs `title` des JSON lors
-  d'une régénération délibérée ; vérifier que les graduations à 12 px ne rognent aucun axe
-  sur les graphiques étroits.
+- **Charte : le point gris de « stable » trop proche du bleu** — 2026-12-07. Au validateur,
+  ΔE 10,6 en vision normale (plancher 15) ; `status.flat.dot` → #3D4757 passerait à 18,2.
+  Changement visuel : à valider par Baptiste. Restent aussi les emoji des champs `title`
+  des JSON (régénération délibérée) et les graduations à 12 px sur graphiques étroits.
 
 - **Durcir la détection de liens cassés dans `tests.yml`** — 2026-12-06. Aujourd'hui une
   annotation, jamais mesurée sur un build propre : après un premier passage vert, remplacer
@@ -52,7 +50,9 @@ de proposer un chantier, et la met à jour en fin de séance.
   faible à tous les horizons. Le sujet est devenu le biais NÉGATIF des millésimes 2025-26
   (le réel dépasse la prévision) : une régression de niveau dont les résidus persistent des
   années de suite (négatifs 2015-20, positifs 2021-23, positifs depuis 2025). À suivre sur
-  l'archive en direct, qui juge maintenant la première passe. Journal 06.
+  l'archive en direct, qui juge maintenant la première passe. Le 2026-12-07, une
+  résorption plus lente des écarts longs a été mesurée et refusée (les écarts longs du
+  passé se sont refermés) : ne pas y revenir sans raison nouvelle. Journal 06.
 - **Le modèle en flux mensuels aux premiers mois** — 2026-12-06. Mesuré et refusé comme
   remplaçant (2 plages sur 4) mais il bat la naïve à 1-3 mois, où le site renvoie
   aujourd'hui au dernier chiffre connu. Un raccord court terme (flux) / long terme (niveau)
@@ -93,9 +93,7 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Vérifications jamais faites
 
-- **Rendu des pages départementales de la Moselle (57) et de Mayotte (976)** — 2026-09-20.
-  Branches « profil sans DVF » et « absence de profil » jamais vues dans un navigateur.
-  En cloud : branche `site/**` et captures d'`apercu-rendu.yml`.
+*(rien en attente)*
 
 ## Diffusion
 

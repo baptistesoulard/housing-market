@@ -10904,7 +10904,7 @@
         "hi": 961445
       }
     ],
-    "deux_lectures": "Les indicateurs seuls donnent −3 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche comme il l'a fait par le passé. Or il s'y tient au-dessus sans interruption depuis juin 2025."
+    "deux_lectures": "Les indicateurs seuls donnent −3 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé."
   },
   "benchmark": {
     "source": "FNAIM",
@@ -11038,6 +11038,13 @@
       "mesure": "+18,0 % et +7,8 % d'erreur évitée à 1-3 et 4-6 mois, +2,0 % et +0,3 % au-delà — 2 plages d'horizon sur 4",
       "lecon": "La trajectoire devient bien plus lisse et l'erreur baisse aux horizons courts. Mais le sens du marché annoncé se dégrade précisément là où le modèle sert : 73 % au lieu de 76 % à 7-12 mois, 79 % au lieu de 82 % à 13-18 mois. Elle n'ajoute aucun paramètre, et passe donc par la règle propre à ces corrections (ne dégrader aucune plage, ni en erreur ni en sens annoncé) : elle y échoue, sur le sens. Le bruit des intentions d'achat coûte moins cher que le retard qu'introduit le lissage. Le recalage au dernier mois de ventes, mesuré le même jour, a passé cette règle et a été adopté le 2026-12-06.",
       "mesure_le": "2026-10-20"
+    },
+    {
+      "titre": "Laisser l'écart au modèle se résorber plus lentement quand il dure",
+      "idee": "La prévision suppose que l'écart entre le marché et ce que les indicateurs expliquent se résorbe en neuf mois. En 2025-26, le marché s'est tenu au-dessus plus d'un an d'affilée : un écart qui dure devrait se refermer plus lentement, et la prévision annoncer une baisse moins forte.",
+      "mesure": "−15 % d'erreur à 7-12 mois, précisément quand l'écart dure",
+      "lecon": "Trois variantes ont été rejouées sur 212 millésimes depuis 2009 : une résorption aussi longue que l'écart a duré, une résorption en 18 mois au-delà d'un an d'écart, et pas de résorption du tout. Aucune ne fait mieux sur aucune plage d'horizon, et toutes font PIRE sur les 47 millésimes où l'écart durait depuis un an ou plus — le cas même qu'elles visaient : par le passé (2009, 2014-16, 2022-23, 2024-25), ces écarts longs se sont refermés comme le modèle le supposait, et il y annonçait le bon sens du marché plus de neuf fois sur dix à 7-12 mois. La durée de l'écart reste dite à côté du chiffre de tête, comme un fait, pas comme une raison d'en douter.",
+      "mesure_le": "2026-12-07"
     }
   ],
   "benchmark_taux": {

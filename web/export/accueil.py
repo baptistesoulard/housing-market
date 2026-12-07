@@ -31,6 +31,8 @@ from __future__ import annotations
 
 import os
 
+from reperes import ECARTS_LONGS                # constante datée, sans dépendance
+
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 INDEX = os.path.join(_REPO_ROOT, "web", "observable", "src", "index.md")
 
@@ -221,15 +223,16 @@ def deux_lectures(verdict: dict | None) -> str:
     tete = (f"Les indicateurs seuls donnent {_signe_pct(seuls)}" if abs(seuls) >= 0.5 else
             "Les indicateurs seuls ne font presque pas bouger les ventes")
     phrase = (f"{tete} ; le {_signe_pct(complet)} suppose en plus que le marché, aujourd'hui "
-              f"{cote} de ce qu'ils expliquent, s'en rapproche comme il l'a fait par le passé.")
+              f"{cote} de ce qu'ils expliquent, s'en rapproche.")
     try:
         (a0, m0), (a1, m1) = ((int(x[:4]), int(x[5:7]))
                               for x in (d["ecart_depuis"], d["depuis"]["mois"]))
     except (KeyError, TypeError, ValueError):
         return phrase
     if (a1 - a0) * 12 + m1 - m0 + 1 >= 12:
-        phrase += (f" Or il s'y tient {cote} sans interruption depuis "
-                   f"{_MOIS[m0 - 1]} {a0}.")
+        phrase += (f" Il s'y tient {cote} sans interruption depuis {_MOIS[m0 - 1]} {a0}"
+                   + (" ; par le passé, des écarts aussi longs se sont pourtant refermés "
+                      "comme supposé." if ECARTS_LONGS["refermes"] else "."))
     return phrase
 
 

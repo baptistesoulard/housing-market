@@ -263,7 +263,32 @@ REFUTATIONS = [
                   "règle et a été adopté le 2026-12-06."),
         "mesure_le": "2026-10-20",
     },
+    {
+        "titre": "Laisser l'écart au modèle se résorber plus lentement quand il dure",
+        "idee": ("La prévision suppose que l'écart entre le marché et ce que les indicateurs "
+                 "expliquent se résorbe en neuf mois. En 2025-26, le marché s'est tenu "
+                 "au-dessus plus d'un an d'affilée : un écart qui dure devrait se refermer "
+                 "plus lentement, et la prévision annoncer une baisse moins forte."),
+        "mesure": "−15 % d'erreur à 7-12 mois, précisément quand l'écart dure",
+        "lecon": ("Trois variantes ont été rejouées sur 212 millésimes depuis 2009 : une "
+                  "résorption aussi longue que l'écart a duré, une résorption en 18 mois "
+                  "au-delà d'un an d'écart, et pas de résorption du tout. Aucune ne fait "
+                  "mieux sur aucune plage d'horizon, et toutes font PIRE sur les 47 "
+                  "millésimes où l'écart durait depuis un an ou plus — le cas même qu'elles "
+                  "visaient : par le passé (2009, 2014-16, 2022-23, 2024-25), ces écarts "
+                  "longs se sont refermés comme le modèle le supposait, et il y annonçait "
+                  "le bon sens du marché plus de neuf fois sur dix à 7-12 mois. La durée de "
+                  "l'écart reste dite à côté du chiffre de tête, comme un fait, pas comme "
+                  "une raison d'en douter."),
+        "mesure_le": "2026-12-07",
+    },
 ]
+
+#: Ce que la mesure du 2026-12-07 (dernière entrée de REFUTATIONS) dit des écarts LONGS au
+#: modèle : ils se sont refermés comme supposé. Lu par `accueil.deux_lectures`, qui ne dit
+#: la durée de l'écart en cours qu'accompagnée de ce constat. À remesurer avec
+#: `bench/mesure_persistance.py` ; relevé daté, comme les autres repères de ce module.
+ECARTS_LONGS = {"refermes": True, "mesure_le": "2026-12-07"}
 
 
 #: Repère analyste pour le TAUX DE CRÉDIT. Plus solide que le repère FNAIM des volumes :

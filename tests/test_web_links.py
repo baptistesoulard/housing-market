@@ -402,7 +402,8 @@ def test_les_deux_chiffres_disent_depuis_quand_l_ecart_tient():
     p = _pourquoi([-18_000, -13_000], -47_000)
     long = {**p, "depuis": {**p["depuis"], "mois": "2026-09-01"}, "ecart_depuis": "2025-06-01"}
     assert accueil.deux_lectures({"pourquoi": long}).endswith(
-        "s'y tient au-dessus sans interruption depuis juin 2025.")
+        "s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts "
+        "aussi longs se sont pourtant refermés comme supposé.")
     court = {**long, "ecart_depuis": "2025-11-01"}             # onze mois
     assert "sans interruption" not in accueil.deux_lectures({"pourquoi": court})
     assert accueil.par_les_indicateurs({"pourquoi": long}) == "−3 % par les seuls indicateurs"
