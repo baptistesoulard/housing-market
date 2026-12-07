@@ -4,8 +4,8 @@ toc: false
 ---
 
 ```js
-import {status, bandeau} from "./components/theme.js";
-import {multiLine, nf0, filterYears, fmtMonthFR, periodeFR, Plot, TIP, d3} from "./components/hm.js";
+import {bandeau} from "./components/theme.js";
+import {multiLine, nf0, filterYears, fmtMonthFR, periodeFR, etiquetteEtat, Plot, TIP, d3} from "./components/hm.js";
 const data = await FileAttachment("./data/synthese.json").json();
 ```
 
@@ -311,16 +311,13 @@ sens, et c'est leur écart qui porte l'information.
 // détail (chiffres clés, « à retenir », niveaux réels, filtre de période) est sur la
 // Synthèse — le répliquer ici donnerait deux pages à maintenir pour un seul contenu.
 function chip(p) {
-  const {bg, fg} = status[p.status] || status.unknown;
-  return html`<span style=${{
-    background: bg, color: fg, borderRadius: "16px", padding: "6px 14px",
-    marginRight: "10px", fontWeight: 600, fontSize: "1.02rem",
-    display: "inline-block", marginBottom: "6px",
-  }}>${p.dot} ${p.label} · ${p.word}</span>`;
+  return etiquetteEtat(p);
 }
 ```
 
 <div class="hm-chips">${data.pillars.map(chip)}</div>
+
+<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
 
 ```js
 // --- Courbe d'accroche ---------------------------------------------------------------

@@ -88,23 +88,62 @@ export function withCsvExport(node, rows, filename) {
 // plus compacte). C'est désormais l'échelle de TOUTES les cartes du site : la Synthèse
 // suivait le `**libellé**` + `### valeur` markdown d'app.py, une taille au-dessus, et
 // ses trois blocs de cartes écrasaient le reste de la page.
-export function kpiCard({label, value, delta, yoy, subs}) {
+export function kpiCard({label, value, delta, yoy, subs, effet}) {
   const d = delta ?? yoy;
-  const neg = d && /^-|−/.test(d.replace("−", "-"));
-  // Deux sous-lignes ou plus -> une <ul>, comme les cartes de la Synthèse. Chacune est
-  // une phrase à plusieurs faits (momentum, puis niveau, puis dernier mois) qui prend
-  // souvent deux lignes visuelles à elle seule : empilées en <div> nues, elles devenaient
-  // indiscernables les unes des autres. Une seule sous-ligne reste une <div> — une puce
-  // isolée ne sépare rien et n'ajoute que du bruit.
   const s = (subs || []).filter(Boolean);
   return html`<div class="hm-card hm-card--metric">
     <div class="hm-card-title">${label}</div>
     <div class="hm-card-value">${value}</div>
-    ${d ? html`<div class="hm-card-delta"><span class="hm-delta ${neg ? "neg" : "pos"}">${d}</span></div>` : ""}
+    ${d ? html`<div class="hm-card-delta">${etiquetteVariation(d, effet)}</div>` : ""}
     ${s.length > 1
       ? html`<ul class="hm-card-subs">${s.map((x) => html`<li class="hm-card-sub">${x}</li>`)}</ul>`
       : s.map((x) => html`<div class="hm-card-sub">${x}</div>`)}
   </div>`;
+}
+
+// --- Variation et pastille d'état (charte du 2026-12-07) ----------------------------
+// Une VARIATION porte deux informations distinctes : la FLÈCHE dit le sens du chiffre
+// (▲ ▼, ▶ pour zéro), la COULEUR son effet sur l'activité. `effet` vaut :
+//   "volume" (défaut) — un volume (ventes, permis, m²) : la hausse porte l'activité ;
+//   "inverse"         — un coût (taux) : la hausse la freine, ▲ en brique ;
+//   "neutre"          — pas d'effet établi (un prix, une part, un R²) : gris.
+// Les deux ne coïncident pas toujours, c'est voulu : la couleur seule ne juge jamais.
+export function etiquetteVariation(texte, effet = "volume") {
+  const t = String(texte);
+  // Le signe se lit sur le texte déjà formaté : jamais de zéro signé (CLAUDE.md), donc
+  // « 0,0 % » n'a pas de signe et prend ▶.
+  const signe = /^\s*[-−]/.test(t) ? -1 : /^\s*\+/.test(t) ? 1 : 0;
+  // Sans signe : ▶ pour un chiffre nul, rien pour un texte (« hors échantillon : … »).
+  const fleche = signe > 0 ? "▲" : signe < 0 ? "▼" : /^\s*\d/.test(t) ? "▶" : "";
+  const sens = effet === "neutre" || signe === 0 ? "neutre"
+    : (signe > 0) === (effet !== "inverse") ? "pos" : "neg";
+  return html`<span class="hm-delta ${sens}">${fleche ? html`<span aria-hidden="true">${fleche}</span> ` : ""}${t}</span>`;
+}
+
+// La pastille d'état : un rond plein à la couleur du thème, avec le SIGNE dedans — lisible
+// sans la couleur. Accepte le statut (up/flat/down) ou le signe que l'export écrit
+// (+ = −). « · » (sans statut) ne dessine rien.
+const PASTILLE = {up: "up", flat: "flat", down: "down", "+": "up", "=": "flat", "−": "down", "-": "down"};
+const SIGNE = {up: "+", flat: "=", down: "−"};
+const ETAT = {up: "vent favorable", flat: "stable ou partagé", down: "vent contraire"};
+export function pastilleEtat(statut) {
+  const k = PASTILLE[statut];
+  if (!k) return "";
+  return html`<span class="hm-pastille hm-pastille--${k}" title=${ETAT[k]} aria-label=${ETAT[k]} role="img">${SIGNE[k]}</span>`;
+}
+
+// Une puce « à retenir » qui commence par un signe de pastille (« + **Aujourd'hui** — … ») :
+// le signe devient la pastille, le reste est rendu tel quel. Renvoie [pastille, reste].
+export function pastilleEnTete(texte) {
+  const m = /^([+=−·])\s+/.exec(texte);
+  return m ? [pastilleEtat(m[1]), texte.slice(m[0].length)] : ["", texte];
+}
+
+// L'étiquette d'état d'un pilier (Synthèse, accueil) : pastille + libellé, coins à 4 px —
+// une étiquette se lit, elle ne se clique pas (les pilules sont réservées aux actions).
+export function etiquetteEtat(p) {
+  const k = PASTILLE[p.status] || "unknown";
+  return html`<span class="hm-etat hm-etat--${k}">${pastilleEtat(p.status)}${p.label} · ${p.word}</span>`;
 }
 
 export function cardGrid(cards, render) {

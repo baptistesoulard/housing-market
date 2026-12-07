@@ -28,7 +28,7 @@ from commun import milliers
 #: Nombre d'entrées datées conservées (une par publication qui a changé quelque chose).
 GARDER = 30
 
-_PASTILLE = {"up": "🟢", "flat": "🟠", "down": "🔴"}
+_PASTILLE = {"up": "vent favorable", "flat": "stable", "down": "vent contraire"}
 
 
 def _fraicheur(synth: dict | None) -> dict:
@@ -139,7 +139,7 @@ def evenements(avant_synth: dict | None, apres_synth: dict,
         a = avant_p.get(p["key"])
         if a and a.get("status") != p.get("status"):
             lignes.append(f"{p['label']} : {p['word']} "
-                          f"({_PASTILLE.get(a['status'], '⚪')} → {_PASTILLE.get(p['status'], '⚪')}).")
+                          f"({_PASTILLE.get(a['status'], '?')} → {_PASTILLE.get(p['status'], '?')}).")
     return lignes
 
 

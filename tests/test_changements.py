@@ -44,7 +44,7 @@ def test_une_prevision_qui_bouge_dit_d_ou_elle_vient():
 
 def test_une_pastille_qui_change_de_couleur():
     lignes = ch.evenements(_synth(neuf="flat"), _synth(neuf="down"), _prev(), _prev())
-    assert lignes == ["Neuf : permis en recul (🟠 → 🔴)."]
+    assert lignes == ["Neuf : permis en recul (stable → vent contraire)."]
 
 
 def test_le_premier_passage_pose_un_etat_et_le_dit():

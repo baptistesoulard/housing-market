@@ -4,8 +4,8 @@ toc: true
 ---
 
 ```js
-import {status, ui} from "./components/theme.js";
-import {filterYears, withCsvExport, cadreGraphique, enParagraphes, TIP} from "./components/hm.js";
+import {ui} from "./components/theme.js";
+import {filterYears, withCsvExport, cadreGraphique, enParagraphes, pastilleEtat, pastilleEnTete, etiquetteEtat, TIP} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 const data = await FileAttachment("./data/synthese.json").json();
 ```
@@ -21,12 +21,7 @@ const rangeS = Generators.input(periodFilter({min: data.period.min, max: data.pe
 ```js
 // --- Rendu des pastilles par pilier ------------------------------------------------
 function chip(p) {
-  const {bg, fg} = status[p.status] || status.unknown;
-  return html`<span style=${{
-    background: bg, color: fg, borderRadius: "16px", padding: "6px 14px",
-    marginRight: "10px", fontWeight: 600, fontSize: "1.02rem",
-    display: "inline-block", marginBottom: "6px",
-  }}>${p.dot} ${p.label} · ${p.word}</span>`;
+  return etiquetteEtat(p);
 }
 
 // **gras** markdown minimal → <strong> (les puces « à retenir » en contiennent).
@@ -58,7 +53,7 @@ function card(c) {
   const subs = [c.sub, c.level].filter(Boolean);
   return html`<div class="hm-card hm-card--metric">
     <div class="hm-card-title">${c.title}</div>
-    <div class="hm-card-value"><span class="hm-card-dot">${c.emoji}</span> ${c.value}</div>
+    <div class="hm-card-value">${pastilleEtat(c.pastille)} ${c.value}</div>
     ${subs.length ? html`<ul class="hm-card-subs">${subs.map((s) => html`<li class="hm-card-sub">${s}</li>`)}</ul>` : ""}
   </div>`;
 }
@@ -88,9 +83,11 @@ cette page », et les erreurs passées du modèle sur « Le modèle face au rée
 
 <div class="hm-chips">${data.pillars.map(chip)}</div>
 
+<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
+
 <div class="hm-takeaways">
   <strong>À retenir</strong>
-  <ul>${data.takeaways.map((t) => html`<li>${bold(t)}</li>`)}</ul>
+  <ul>${data.takeaways.map((t) => { const [p, reste] = pastilleEnTete(t); return html`<li>${p}${bold(reste)}</li>`; })}</ul>
 </div>
 
 <div class="hm-shortcuts"><span class="lead">Et chez vous :</span><a class="hm-shortcut" href="./carte">📍 prix, ventes et logements commencés dans votre département</a></div>

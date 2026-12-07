@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:56:11+00:00",
+  "generated_at": "2026-12-07T09:58:57+00:00",
   "available": true,
   "regions": {
     "date": "2026-10-01",
@@ -565,6 +565,7 @@
       "label": "Part des locaux dans la surface neuve commencée",
       "value": "46 %",
       "delta": "+2,2 pt vs 2013-19",
+      "effet": "neutre",
       "subs": [
         "locaux 21,1 M m² · logements 24,2 M m² (cumuls 12 mois)",
         "44 % en moyenne 2013-19"
