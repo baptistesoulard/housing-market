@@ -17,7 +17,7 @@ from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier,
                     pastille, pct, pt, renvoi, statut_annuel, statut_seq)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
-from accueil import par_les_indicateurs
+from accueil import chiffre_projection, par_les_indicateurs
 from verdict import partage
 
 import actualites as actu                       # noqa: E402
@@ -55,9 +55,13 @@ def _trajectoire(verdict: dict | None) -> dict | None:
         return None
     # `deux_lectures` et `reliability` servent aussi la fiche du mois (/fiche), qui ne
     # charge que synthese.json.
-    return {k: verdict.get(k) for k in ("target_month", "target_date", "direction",
+    traj = {k: verdict.get(k) for k in ("target_month", "target_date", "direction",
                                         "change_pct", "from_value", "predicted", "lo", "hi",
                                         "trajet", "deux_lectures", "reliability")}
+    # Le chiffre de tête tel que l'accueil l'écrit : la fiche le reprend au lieu de
+    # l'arrondir en JavaScript (Math.round(6,5) = 7 quand Python écrit 6).
+    traj["chiffre"] = (chiffre_projection(verdict) or [None])[0]
+    return traj
 
 
 # =================================== FAITS ===========================================

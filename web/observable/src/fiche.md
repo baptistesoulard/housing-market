@@ -74,8 +74,8 @@ function courbe(w) {
       Plot.lineY(prev, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5,4"}),
     ]});
 }
-const signe = T ? (T.direction === "stable" ? "Stable"
-  : `${T.change_pct < 0 ? "−" : "+"}${Math.abs(Math.round(T.change_pct))} %`) : null;
+// Le chiffre tel que l'accueil l'écrit (arrondi par l'export, jamais ici).
+const signe = T ? T.chiffre : null;
 display(html`<article class="hm-fiche">
   <header class="hm-fiche-tete">
     <div><div class="sur">Baromètre du Logement · fiche du mois</div>

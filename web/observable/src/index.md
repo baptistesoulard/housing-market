@@ -50,7 +50,7 @@ const data = await FileAttachment("./data/synthese.json").json();
 <div class="hm-hero-grille">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 947 000 à 885 000 ventes sur douze mois, selon le modèle du site. Les indicateurs seuls donnent −2 % ; le −7 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</span></span></p>
+<p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 947 000 à 885 000 ventes sur douze mois, selon le modèle du site. Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</span></span></p>
 <p>Aujourd'hui, les ventes de logements anciens progressent, les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an).</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </div>

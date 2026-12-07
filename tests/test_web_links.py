@@ -397,6 +397,14 @@ def test_le_chiffre_de_tete_dit_ce_que_les_indicateurs_expliquent():
     assert accueil.part_expliquee(None) == ""
 
 
+def test_les_deux_chiffres_reprennent_le_chiffre_de_tete():
+    """−6,5 % s'écrit « −6 % » sous le titre : la phrase des deux chiffres dit le même."""
+    v = {"pourquoi": _pourquoi([-18_000, -13_000], -31_140), "change_pct": -6.5,
+         "direction": "baisse", "target_month": "juin 2027", "months_ahead": 6}
+    assert accueil.chiffre_projection(v)[0] == "−6 %"
+    assert "le −6\u00a0%" in accueil.deux_lectures(v)
+
+
 def test_les_deux_chiffres_disent_depuis_quand_l_ecart_tient():
     """Audit du 2026-12-07 : la durée de l'écart se dit à partir de douze mois, pas avant."""
     p = _pourquoi([-18_000, -13_000], -47_000)

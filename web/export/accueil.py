@@ -220,6 +220,10 @@ def deux_lectures(verdict: dict | None) -> str:
     if parts is None:
         return ""
     seuls, complet = parts
+    # Le chiffre publié se dit comme sous le titre (`change_pct` du verdict, même arrondi) :
+    # recalculé ici depuis la décomposition, −6,5 % donnait « −7 % » à côté d'un « −6 % ».
+    if verdict.get("change_pct") is not None:
+        complet = float(verdict["change_pct"])
     d = verdict["pourquoi"]
     cote = "au-dessus" if complet < 0 else "en dessous"
     tete = (f"Les indicateurs seuls donnent {_signe_pct(seuls)}" if abs(seuls) >= 0.5 else
