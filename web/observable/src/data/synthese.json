@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:59:03+00:00",
+  "generated_at": "2026-12-07T10:12:11+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -7,29 +7,26 @@
       "key": "neuf",
       "label": "Neuf",
       "status": "flat",
-      "dot": "🟠",
       "word": "chantiers en hausse, permis stables"
     },
     {
       "key": "ancien",
       "label": "Ancien",
       "status": "flat",
-      "dot": "🟠",
       "word": "au plateau depuis 9 mois"
     },
     {
       "key": "fin",
       "label": "Crédit",
       "status": "down",
-      "dot": "🔴",
       "word": "plus cher"
     }
   ],
   "takeaways": [
-    "🟠 **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
-    "🟠 **Les autorisations** — permis +2,0 % et chantiers +11,8 % sur 3 mois (chantiers +24,6 % sur 12 mois). Les chantiers des 12 derniers mois valent 85,5 % des permis de la même période, contre 85,0 % en moyenne sur 2010-19. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
-    "🔴 **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
-    "🎯 **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027."
+    "= **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
+    "= **Les autorisations** — permis +2,0 % et chantiers +11,8 % sur 3 mois (chantiers +24,6 % sur 12 mois). Les chantiers des 12 derniers mois valent 85,5 % des permis de la même période, contre 85,0 % en moyenne sur 2010-19. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
+    "− **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
+    "· **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027."
   ],
   "freshness": [
     "permis et mises en chantier : octobre 2026",
@@ -38,27 +35,27 @@
   ],
   "resume": "Aujourd'hui, les ventes de logements anciens plafonnent depuis 9 mois, les mises en chantier progressent et le crédit renchérit (3,19 %, +0,2 pt sur un an).",
   "dernier_mois": "octobre 2026",
-  "how_to_read": "🟢 vent favorable · 🟠 stable ou signaux partagés · 🔴 vent contraire. Pour les taux et l'accessibilité, 🟢 signifie des conditions qui s'améliorent (taux en baisse), pas une valeur qui monte.\n\nLes blocs vont du présent vers l'avenir : ce qui se construit et se vend aujourd'hui, puis ce qui est déjà autorisé, puis les conditions de crédit, qui pilotent la prévision, et enfin la prévision elle-même.\n\nChaque carte porte deux lignes. La première dit si le rythme tourne : sur les 3 derniers mois comparés aux 3 précédents pour les permis et les mises en chantier, publiés corrigés des variations saisonnières ; sur douze mois pour les ventes anciennes, trop heurtées d'un mois sur l'autre, avec la date depuis laquelle leur niveau ne bouge plus. La seconde situe le NIVEAU : l'écart à la moyenne 2010-2019, une décennie de marché ordinaire, sans la bulle de crédit de 2004-2007 ni l'après-2020. Une pente ne dit rien de l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.\n\nLe pilier « Neuf » ne fait pas la moyenne des permis et des chantiers : quand les deux divergent, la pastille le dit.\n\nLe bloc « Où va le marché » publie la prévision du site à six mois, avec sa fourchette et la part de fois où le sens annoncé s'est avéré juste ; ses erreurs passées sont sur « Le modèle face au réel ». Chiffres nationaux.",
+  "how_to_read": "+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire. Pour les taux et l'accessibilité, + signifie des conditions qui s'améliorent (taux en baisse), pas une valeur qui monte. Sur les variations, la flèche dit le sens du chiffre et la couleur son effet : un taux qui monte s'affiche ▲ en brique.\n\nLes blocs vont du présent vers l'avenir : ce qui se construit et se vend aujourd'hui, puis ce qui est déjà autorisé, puis les conditions de crédit, qui pilotent la prévision, et enfin la prévision elle-même.\n\nChaque carte porte deux lignes. La première dit si le rythme tourne : sur les 3 derniers mois comparés aux 3 précédents pour les permis et les mises en chantier, publiés corrigés des variations saisonnières ; sur douze mois pour les ventes anciennes, trop heurtées d'un mois sur l'autre, avec la date depuis laquelle leur niveau ne bouge plus. La seconde situe le NIVEAU : l'écart à la moyenne 2010-2019, une décennie de marché ordinaire, sans la bulle de crédit de 2004-2007 ni l'après-2020. Une pente ne dit rien de l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.\n\nLe pilier « Neuf » ne fait pas la moyenne des permis et des chantiers : quand les deux divergent, la pastille le dit.\n\nLe bloc « Où va le marché » publie la prévision du site à six mois, avec sa fourchette et la part de fois où le sens annoncé s'est avéré juste ; ses erreurs passées sont sur « Le modèle face au réel ». Chiffres nationaux.",
   "blocks": [
     {
       "title": "Aujourd'hui — ce qui se construit et se vend",
       "cards": [
         {
-          "emoji": "🟢",
+          "pastille": "+",
           "title": "Mises en chantier, sur 12 mois",
           "value": "320 k",
           "sub": "+11,8 % sur 3 mois vs les 3 précédents · tendance 12 mois : +24,6 % · total exact : 319 569",
           "level": "16 % sous la normale 2010-19 · plus bas que 88 % des mois depuis 2002"
         },
         {
-          "emoji": "🟠",
+          "pastille": "=",
           "title": "Ventes de logements anciens, sur 12 mois",
           "value": "956 k",
           "sub": "+3,2 % sur 12 mois vs les 12 précédents · au plateau depuis décembre 2025 · total exact : 956 000",
           "level": "17 % au-dessus de la normale 2010-19 · plus haut que 73 % des mois depuis 2001"
         },
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Stock de logements neufs à vendre",
           "value": "126 178",
           "sub": "23 mois pour l'écouler au rythme actuel · +2,1 % vs le trimestre précédent",
@@ -67,12 +64,10 @@
       ],
       "links": [
         {
-          "icon": "🏗️",
           "label": "Logement neuf",
           "path": "/neuf"
         },
         {
-          "icon": "🏠",
           "label": "Logement ancien",
           "path": "/ancien"
         }
@@ -82,21 +77,21 @@
       "title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
       "cards": [
         {
-          "emoji": "🟠",
+          "pastille": "=",
           "title": "Permis de construire, sur 12 mois",
           "value": "374 k",
           "sub": "+2,0 % sur 3 mois vs les 3 précédents · tendance 12 mois : +0,3 % · total exact : 373 979",
           "level": "17 % sous la normale 2010-19 · plus bas que 91 % des mois depuis 2002"
         },
         {
-          "emoji": "🟠",
+          "pastille": "=",
           "title": "Chantiers rapportés aux permis, sur 12 mois",
           "value": "85,5 %",
           "sub": "rapport de deux flux de 12 mois, pas un suivi des permis · contre 85,0 % en moyenne sur 2010-19",
           "level": "au taux des années 2010, les permis des 12 derniers mois auraient donné 318 k chantiers au lieu de 320 k — environ 2 000 de plus"
         },
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Logements neufs réservés par des particuliers, au trimestre",
           "value": "15 823",
           "sub": "-3,5 % vs le trimestre précédent · tendance 4 trimestres : -3,5 %",
@@ -105,7 +100,6 @@
       ],
       "links": [
         {
-          "icon": "🏗️",
           "label": "Logement neuf",
           "path": "/neuf"
         }
@@ -115,19 +109,19 @@
       "title": "Ce qui pilote la suite — conditions de financement",
       "cards": [
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Taux de crédit habitat",
           "value": "3,19 %",
           "sub": "toutes durées confondues · sur un an : +0,2 pt"
         },
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Demande de crédit (banques)",
           "value": "-88",
           "sub": "attendue en baisse par les banques · enquête BLS, 3 prochains mois"
         },
         {
-          "emoji": "🟢",
+          "pastille": "+",
           "title": "Accessibilité du logement ancien",
           "value": "96",
           "sub": "logement ≈ 4 % moins accessible qu'en 2015 pour la même part du revenu · sur un an : +1,5 pt"
@@ -135,12 +129,10 @@
       ],
       "links": [
         {
-          "icon": "🏦",
           "label": "Crédit & conjoncture",
           "path": "/macro"
         },
         {
-          "icon": "🏠",
           "label": "Logement ancien",
           "path": "/ancien"
         }
@@ -150,14 +142,14 @@
       "title": "Où va le marché — ventes anciennes en recul d'environ 8 % d'ici juin 2027",
       "cards": [
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Ventes anciennes sur 12 mois, prévues pour juin 2027",
           "value": "879 k",
           "sub": "-8,1 % vs les 12 derniers mois · fourchette 798 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {
-          "emoji": "🔴",
+          "pastille": "−",
           "title": "Activité rénovation (second œuvre)",
           "value": "-14",
           "sub": "solde d'opinion INSEE — activité en baisse",
@@ -166,12 +158,10 @@
       ],
       "links": [
         {
-          "icon": "📡",
           "label": "Prévision & Scénarios",
           "path": "/previsions"
         },
         {
-          "icon": "📰",
           "label": "Aides & dispositifs",
           "path": "/actualites"
         }
@@ -184,7 +174,7 @@
       {
         "key": "permis",
         "name": "Permis de construire",
-        "color": "#E64A19",
+        "color": "#1F2A3C",
         "dash": null
       },
       {

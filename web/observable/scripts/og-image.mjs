@@ -78,7 +78,7 @@ const html = `<!doctype html><meta charset="utf-8">
   <div class="src">Données publiques : INSEE · SDES · IGEDD · Banque de France · BCE<br>
     Mises à jour chaque semaine, méthode et code ouverts.</div>
   <div class="bars">
-    <i style="height: 38%; background: ${T.series.brick}"></i>
+    <i style="height: 38%; background: ${T.series.ink}"></i>
     <i style="height: 62%; background: ${T.series.blue}"></i>
     <i style="height: 100%; background: ${T.series.green}"></i>
   </div>
