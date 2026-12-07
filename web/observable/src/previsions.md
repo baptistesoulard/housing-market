@@ -143,6 +143,7 @@ if (V) display(html`<div class="hm-takeaways">
   <strong>Ce que dit le modèle aujourd'hui</strong>
   <ul>
     <li><strong>${V.sentence}</strong></li>
+    ${V.deux_lectures ? html`<li>${V.deux_lectures}</li>` : ""}
     <li><strong>Fourchette probable :</strong> de ${k10(V.lo)} à ${k10(V.hi)} ventes. Elle est
       taillée sur les erreurs des prévisions passées pour contenir le réel 8 fois sur 10.</li>
     ${V.reliability ? html`<li><strong>Fiabilité :</strong> pour une échéance comme

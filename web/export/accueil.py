@@ -165,36 +165,82 @@ def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
                      f"modèle du site.{part_expliquee(verdict)}</span>")
 
 
-def part_expliquee(verdict: dict | None) -> str:
-    """Ce que les indicateurs expliquent du mouvement annoncé, et ce qui relève d'une
-    hypothèse — dit SOUS le chiffre, là où il est lu (revue du 2026-12-06).
+_MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+         "septembre", "octobre", "novembre", "décembre")
 
-    La page Prévision décompose déjà le mouvement (`engine.decomposition`) : en décembre
-    2026, sur −79 000 ventes, 31 000 venaient du taux et des intentions d'achat, 47 000 de
-    l'écart au modèle supposé se résorber. L'accueil affichait « −8 % » sans rien de tout
-    ça. La phrase n'est écrite que si la résorption pèse au moins 40 % du mouvement et va
-    dans le même sens : en deçà, le chiffre se lit tel quel.
-    """
+
+def _signe_pct(v: float) -> str:
+    """« −3 % », « +2 % » : vrai signe moins, sans décimale, jamais de zéro signé."""
+    if round(v) == 0:
+        return "0 %"
+    return f"{'−' if v < 0 else '+'}{abs(v):.0f} %"
+
+
+def _deux_parts(verdict: dict | None) -> tuple[float, float] | None:
+    """(variation par les seuls indicateurs, variation publiée), en %, ou None si la
+    résorption de l'écart pèse moins de 40 % du mouvement ou va contre lui."""
     d = (verdict or {}).get("pourquoi") or {}
     try:
         depart, cible = float(d["depuis"]["valeur"]), float(d["cible"]["valeur"])
         resorption = float(d["resorption"])
         effets = sum(float(e["effet"]) for e in d.get("entrees", []))
     except (KeyError, TypeError, ValueError):
-        return ""
+        return None
     total = cible - depart
     if not depart or not total or resorption * total <= 0 or abs(resorption) < 0.4 * abs(total):
+        return None
+    return effets / depart * 100, total / depart * 100
+
+
+def par_les_indicateurs(verdict: dict | None) -> str:
+    """Le second chiffre en incise courte (« −3 % par les seuls indicateurs »), pour la
+    Synthèse ; vide dans les mêmes cas que `deux_lectures`."""
+    parts = _deux_parts(verdict)
+    return "" if parts is None else f"{_signe_pct(parts[0])} par les seuls indicateurs"
+
+
+def deux_lectures(verdict: dict | None) -> str:
+    """Les DEUX chiffres du verdict, en une phrase : ce que disent les indicateurs seuls, et
+    ce qu'ajoute l'hypothèse que l'écart actuel au modèle se résorbe (audit du 2026-12-07).
+
+    Le chiffre publié additionne deux choses de nature différente — l'effet mesuré des
+    indicateurs et la résorption supposée de l'écart entre le marché et l'équation. En
+    décembre 2026, la seconde faisait 60 % du −8 % annoncé, alors que l'écart tenait du
+    même côté depuis plus d'un an. La phrase ne s'écrit que si la résorption pèse au moins
+    40 % du mouvement et va dans le même sens : en deçà, le chiffre se lit tel quel. La
+    durée de l'écart ne se dit qu'à partir de douze mois.
+
+    Fonction pure : elle ne lit que le `pourquoi` du verdict.
+    """
+    parts = _deux_parts(verdict)
+    if parts is None:
         return ""
-    part = effets / depart * 100
-    if abs(part) < 0.5:
-        expl = "Les indicateurs n'en expliquent presque rien"
-    else:
-        signe = "−" if part < 0 else "+"
-        expl = f"Les indicateurs en expliquent {signe}{abs(part):.0f} %".replace(".", ",")
-    return (f" {expl} ; le reste suppose que le marché, aujourd'hui au-dessus de ce "
-            "qu'ils expliquent, s'en rapproche." if total < 0 else
-            f" {expl} ; le reste suppose que le marché, aujourd'hui en dessous de ce "
-            "qu'ils expliquent, s'en rapproche.")
+    seuls, complet = parts
+    d = verdict["pourquoi"]
+    cote = "au-dessus" if complet < 0 else "en dessous"
+    tete = (f"Les indicateurs seuls donnent {_signe_pct(seuls)}" if abs(seuls) >= 0.5 else
+            "Les indicateurs seuls ne font presque pas bouger les ventes")
+    phrase = (f"{tete} ; le {_signe_pct(complet)} suppose en plus que le marché, aujourd'hui "
+              f"{cote} de ce qu'ils expliquent, s'en rapproche comme il l'a fait par le passé.")
+    try:
+        (a0, m0), (a1, m1) = ((int(x[:4]), int(x[5:7]))
+                              for x in (d["ecart_depuis"], d["depuis"]["mois"]))
+    except (KeyError, TypeError, ValueError):
+        return phrase
+    if (a1 - a0) * 12 + m1 - m0 + 1 >= 12:
+        phrase += (f" Or il s'y tient {cote} sans interruption depuis "
+                   f"{_MOIS[m0 - 1]} {a0}.")
+    return phrase
+
+
+def part_expliquee(verdict: dict | None) -> str:
+    """Les deux chiffres du verdict, dits SOUS le chiffre de tête, là où il est lu (revue
+    du 2026-12-06, puis audit du 2026-12-07) : la phrase vient de `verdict.deux_lectures`,
+    la même que sur la Synthèse et la page Prévision. Vide si la résorption de l'écart
+    pèse peu : le chiffre se lit alors tel quel.
+    """
+    phrase = deux_lectures(verdict)
+    return f" {phrase}" if phrase else ""
 
 
 def bloc_reponse(previsions: dict, synthese: dict) -> str | None:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from accueil import deux_lectures                # pure, bibliothèque standard
 from commun import MOIS_FR, arrondi_millier
 
 import forecast as fc                           # noqa: E402
@@ -135,7 +136,7 @@ def _verdict(projection: dict, con) -> dict | None:
                 "dix", "onze", "douze")
     devant_txt = _LETTRES[devant] if devant < len(_LETTRES) else str(devant)
 
-    return {
+    v = {
         "horizon": horizon,
         "months_ahead": devant,
         "target_month": mois_cible,
@@ -159,6 +160,10 @@ def _verdict(projection: dict, con) -> dict | None:
                     "predicted": int(round(s["predicted"])), "lo": int(round(s["lo"])),
                     "hi": int(round(s["hi"]))} for s in series[:horizon]],
     }
+    # Les deux chiffres en une phrase (indicateurs seuls, puis avec la résorption) : lue
+    # telle quelle par la page Prévision, reprise par l'accueil et la Synthèse.
+    v["deux_lectures"] = deux_lectures(v)
+    return v
 
 
 #: Verdict du modèle, calculé UNE fois par exécution et partagé par les deux pages qui en

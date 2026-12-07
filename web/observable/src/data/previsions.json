@@ -10845,7 +10845,8 @@
       ],
       "ecart_actuel": 51898.2735,
       "ecart_restant": 5766.47483,
-      "resorption": -46131.7986
+      "resorption": -46131.7986,
+      "ecart_depuis": "2025-06-01"
     },
     "trajet": [
       {
@@ -10902,7 +10903,8 @@
         "lo": 797868,
         "hi": 961445
       }
-    ]
+    ],
+    "deux_lectures": "Les indicateurs seuls donnent −3 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche comme il l'a fait par le passé. Or il s'y tient au-dessus sans interruption depuis juin 2025."
   },
   "benchmark": {
     "source": "FNAIM",

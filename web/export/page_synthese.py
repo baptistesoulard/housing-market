@@ -17,6 +17,7 @@ from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier,
                     pastille, pct, pt, renvoi, statut_annuel, statut_seq)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
+from accueil import par_les_indicateurs
 from verdict import partage
 
 import actualites as actu                       # noqa: E402
@@ -437,6 +438,10 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
                      "stable": "à peu près stables"}[verdict["direction"]]
         impl_ancien = (f"ventes anciennes projetées {mouvement} d'ici "
                        f"{verdict['target_month']}")
+        # Le second chiffre, quand la résorption de l'écart en porte l'essentiel (audit du
+        # 2026-12-07) : le même que sous le chiffre de tête de l'accueil.
+        if par_les_indicateurs(verdict):
+            impl_ancien += f" ({par_les_indicateurs(verdict)})"
     else:
         impl_ancien = ("transactions au plateau, pas de relais à court terme" if plateau_tx
                        else {"up": "soutien à court terme (~2 mois) via les transactions",
@@ -646,6 +651,8 @@ def _cartes_perspective(f: dict):
         rel = verdict.get("reliability") or {}
         bits = [f"{pct(verdict['change_pct'])} vs les 12 derniers mois",
                 f"fourchette {abrege(verdict['lo'])} – {abrege(verdict['hi'])}"]
+        if par_les_indicateurs(verdict):
+            bits.insert(1, par_les_indicateurs(verdict))
         if rel.get("direction") is not None:
             bits.append(f"sens juste {rel['direction'] * 100:.0f} % du temps à cet horizon "
                         f"(sur {rel['n']} prévisions passées)")

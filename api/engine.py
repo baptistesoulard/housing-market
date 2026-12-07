@@ -341,7 +341,30 @@ def decomposition(horizon: int) -> dict | None:
         "ecart_actuel": _num(ecart_actuel),
         "ecart_restant": _num(ecart_restant),
         "resorption": _num(ecart_restant - ecart_actuel),
+        # Depuis quand le marché se tient du même côté de l'équation : le recalage suppose
+        # que l'écart se résorbe, et le lecteur doit savoir s'il l'a fait récemment.
+        "ecart_depuis": _ecart_depuis(s["tx"], t0, ecart_actuel),
     }
+
+
+def _ecart_depuis(model, t0, ecart_actuel: float) -> str | None:
+    """Premier mois de la série ininterrompue de résidus du même signe que l'écart actuel.
+
+    Les résidus sont ceux de l'ajustement (marché − équation), lus en remontant depuis la
+    fin du frame ; l'écart au dernier mois de ventes (`t0`) ouvre la série. Rend `t0` si le
+    dernier résidu ajusté est déjà de l'autre signe, None sans frame ou sans écart.
+    """
+    frame = model.get("frame") if isinstance(model, dict) else None
+    if frame is None or frame.empty or not ecart_actuel:
+        return None
+    f = frame.assign(Date=pd.to_datetime(frame["Date"])).sort_values("Date")
+    signe = np.sign(ecart_actuel)
+    debut = t0
+    for date, r in zip(f["Date"][::-1], (f["obs"] - f["fit"])[::-1]):
+        if np.sign(r) != signe:
+            break
+        debut = date
+    return _iso(debut)
 
 
 #: Libellés des trois entrées de l'étage 2, dans l'ordre où elles apparaissent dans

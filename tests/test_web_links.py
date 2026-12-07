@@ -388,12 +388,25 @@ def test_le_chiffre_de_tete_dit_ce_que_les_indicateurs_expliquent():
     et l'accueil n'en disait rien. La part expliquée s'écrit quand la résorption pèse au
     moins 40 % du mouvement et va dans le même sens ; sinon le chiffre se lit seul."""
     phrase = accueil.part_expliquee({"pourquoi": _pourquoi([-18_000, -13_000], -47_000)})
-    assert "Les indicateurs en expliquent −3 %" in phrase and "au-dessus" in phrase
+    assert "Les indicateurs seuls donnent −3 %" in phrase and "le −8 %" in phrase
+    assert "au-dessus" in phrase and "sans interruption" not in phrase
     # Contre-épreuve : un mouvement porté par les indicateurs n'appelle aucune réserve.
     assert accueil.part_expliquee({"pourquoi": _pourquoi([-60_000, -10_000], -5_000)}) == ""
     # Une résorption de sens contraire au mouvement n'est pas « le reste ».
     assert accueil.part_expliquee({"pourquoi": _pourquoi([-90_000], +40_000)}) == ""
     assert accueil.part_expliquee(None) == ""
+
+
+def test_les_deux_chiffres_disent_depuis_quand_l_ecart_tient():
+    """Audit du 2026-12-07 : la durée de l'écart se dit à partir de douze mois, pas avant."""
+    p = _pourquoi([-18_000, -13_000], -47_000)
+    long = {**p, "depuis": {**p["depuis"], "mois": "2026-09-01"}, "ecart_depuis": "2025-06-01"}
+    assert accueil.deux_lectures({"pourquoi": long}).endswith(
+        "s'y tient au-dessus sans interruption depuis juin 2025.")
+    court = {**long, "ecart_depuis": "2025-11-01"}             # onze mois
+    assert "sans interruption" not in accueil.deux_lectures({"pourquoi": court})
+    assert accueil.par_les_indicateurs({"pourquoi": long}) == "−3 % par les seuls indicateurs"
+    assert accueil.par_les_indicateurs({"pourquoi": _pourquoi([-60_000], -5_000)}) == ""
 
 
 def test_l_episode_en_cours_perdant_est_signale_a_cote_de_la_moyenne():

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T10:12:11+00:00",
+  "generated_at": "2026-12-07T15:19:26+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -26,7 +26,7 @@
     "= **Aujourd'hui** — **Ancien** : 956 k ventes sur 12 mois, 17 % au-dessus de la normale 2010-19, mais au plateau depuis décembre 2025. **Neuf** : 320 k chantiers, 16 % sous la normale 2010-19, sur un stock de 126 178 invendus qui met 23 mois à s'écouler contre 15 habituellement.",
     "= **Les autorisations** — permis +2,0 % et chantiers +11,8 % sur 3 mois (chantiers +24,6 % sur 12 mois). Les chantiers des 12 derniers mois valent 85,5 % des permis de la même période, contre 85,0 % en moyenne sur 2010-19. La maison individuelle pure reste le segment porteur (+5,5 % sur 3 mois, +25,6 % sur 12 mois).",
     "− **Financement** — taux de crédit à 3,19 % (+0,2 pt sur un an) ; les banques anticipent une demande de crédit en baisse.",
-    "· **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027."
+    "· **Ce que ça implique** — côté neuf, les permis ne bougent pas (des autorisations, pas une prévision des chantiers) ; ventes anciennes projetées en recul d'environ 8 % d'ici juin 2027 (−3 % par les seuls indicateurs)."
   ],
   "freshness": [
     "permis et mises en chantier : octobre 2026",
@@ -145,7 +145,7 @@
           "pastille": "−",
           "title": "Ventes anciennes sur 12 mois, prévues pour juin 2027",
           "value": "879 k",
-          "sub": "-8,1 % vs les 12 derniers mois · fourchette 798 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
+          "sub": "-8,1 % vs les 12 derniers mois · −3 % par les seuls indicateurs · fourchette 798 k – 961 k · sens juste 74 % du temps à cet horizon (sur 204 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {

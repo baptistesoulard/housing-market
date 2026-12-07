@@ -37,3 +37,21 @@ def test_la_decomposition_vise_le_chiffre_du_verdict():
     assert w["depuis"]["valeur"] == pytest.approx(data["projection"]["last_observed"], abs=1.0)
     point = data["projection"]["series"][v["horizon"] - 1]
     assert w["cible"]["mois"] == point["date"]
+
+
+
+def test_l_ecart_dit_depuis_quand_il_tient_du_meme_cote():
+    """`ecart_depuis` ouvre la série ininterrompue de résidus du signe de l'écart actuel
+    (audit du 2026-12-07) ; publié, il précède le dernier mois observé."""
+    import pandas as pd
+    from api import engine
+    frame = pd.DataFrame({"Date": pd.date_range("2025-01-01", periods=6, freq="MS"),
+                          "obs": [10, 10, 12, 12, 12, 12], "fit": [11, 9, 11, 13, 11, 11]})
+    t0 = pd.Timestamp("2025-08-01")
+    # résidus −1, +1, +1, −1, +1, +1 : la série positive commence en mai
+    assert engine._ecart_depuis({"frame": frame}, t0, +3.0) == "2025-05-01"
+    assert engine._ecart_depuis({"frame": frame}, t0, -3.0) == "2025-08-01"
+    assert engine._ecart_depuis({"frame": frame}, t0, 0.0) is None
+    _, v = _verdict()
+    w = v["pourquoi"]
+    assert w["ecart_depuis"] <= w["depuis"]["mois"]
