@@ -68,7 +68,7 @@ function card(c) {
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 🧭 Synthèse — vue d'ensemble du marché
+# Synthèse — vue d'ensemble du marché
 
 Où en est le marché immobilier français, du présent vers l'avenir : ce qui se construit et
 se vend aujourd'hui, ce qui est déjà autorisé — sans lui prêter d'avance sur les chantiers,
@@ -90,16 +90,16 @@ cette page », et les erreurs passées du modèle sur « Le modèle face au rée
   <ul>${data.takeaways.map((t) => { const [p, reste] = pastilleEnTete(t); return html`<li>${p}${bold(reste)}</li>`; })}</ul>
 </div>
 
-<div class="hm-shortcuts"><span class="lead">Et chez vous :</span><a class="hm-shortcut" href="./carte">📍 prix, ventes et logements commencés dans votre département</a></div>
+<div class="hm-shortcuts"><span class="lead">Et chez vous :</span><a class="hm-shortcut" href="./carte">prix, ventes et logements commencés dans votre département</a></div>
 
-<div class="hm-meta">📅 Dernières données — ${data.freshness.join(" · ")}</div>
+<div class="hm-meta">Dernières données — ${data.freshness.join(" · ")}</div>
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(data.how_to_read)}</div>
 </details>
 
-## 📇 Les chiffres, du présent vers l'avenir
+## Les chiffres, du présent vers l'avenir
 
 ```js
 // --- Les trois blocs de cartes (Activité / Financement / Perspective) --------------
@@ -109,13 +109,13 @@ for (const b of data.blocks) {
   // Renvois vers les pages de détail. Le JSON donne le chemin canonique de la barre
   // latérale (« /neuf ») ; l'href est relatif à cette page, qui est la racine du site.
   display(html`<div class="hm-shortcuts"><span class="lead">→ détail :</span>${
-    b.links.map((l) => html`<a class="hm-shortcut" href=".${l.path}">${l.icon} ${l.label}</a>`)}</div>`);
+    b.links.map((l) => html`<a class="hm-shortcut" href=".${l.path}">${l.label}</a>`)}</div>`);
 }
 ```
 
 ---
 
-## 📈 Neuf vs ancien — volumes en cumul 12 mois
+## Neuf vs ancien — volumes en cumul 12 mois
 
 <div class="hm-caption">
 À gauche, les niveaux réels sur une échelle unique : le rapport de masse saute aux yeux

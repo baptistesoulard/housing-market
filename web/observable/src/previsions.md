@@ -100,7 +100,7 @@ const dernierMois = data.available ? data.health.transactions_last_month : null;
 const moisObserve = dernierMois ? moisIso(dernierMois) : "—";
 ```
 
-# 📡 Prévision des ventes & scénarios
+# Prévision des ventes & scénarios
 
 <!--
   CHAPEAU STATIQUE, rendu au build — voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
@@ -127,7 +127,7 @@ if (data.available) {
     ventes paraissent avec ${retard > 1 ? html`environ ${retard} mois` : "un mois"} de décalage :
     la projection part donc de ce mois-là, pas d'aujourd'hui.</div>`);
 } else display(html`<div class="hm-api-offline">
-  <div class="hm-api-offline-title">⚙️ Modèle non calibré à la dernière publication</div>
+  <div class="hm-api-offline-title">Modèle non calibré à la dernière publication</div>
   <p>${data.reason}</p>
   <p>En attendant, <a href="/synthese">la synthèse du marché</a> et les pages de détail
   restent complètes.</p>
@@ -591,10 +591,10 @@ if (sc) {
 
 <div class="hm-shortcuts" style="margin-top:1.6rem">
   <span class="lead">Aller plus loin :</span>
-  <a class="hm-shortcut" href="/previsions-passees">🎯 Nos prévisions passées, face au réel</a>
-  <a class="hm-shortcut" href="/methode-prevision">🧮 Comment la prévision est fabriquée</a>
-  <a class="hm-shortcut" href="/carte">📍 Votre département</a>
-  <a class="hm-shortcut" href="/donnees">📤 Confronter vos propres ventes</a>
+  <a class="hm-shortcut" href="/previsions-passees">Nos prévisions passées, face au réel</a>
+  <a class="hm-shortcut" href="/methode-prevision">Comment la prévision est fabriquée</a>
+  <a class="hm-shortcut" href="/carte">Votre département</a>
+  <a class="hm-shortcut" href="/donnees">Confronter vos propres ventes</a>
 </div>
 
 <div class="hm-caption" style="margin-top:1rem">
@@ -602,5 +602,5 @@ Cette prévision est nationale, et c'est délibéré : les taux, le chômage et 
 se mesurent à l'échelle du pays. Pour votre département, les pages départementales donnent
 les prix, les ventes et les logements mis en chantier réellement observés. Pour croiser
 cette prévision avec <b>vos</b> ventes, voir la page
-<a href="./donnees">📤 Confronter vos ventes</a> — le fichier reste dans votre navigateur.
+<a href="./donnees">Confronter vos ventes</a> — le fichier reste dans votre navigateur.
 </div>

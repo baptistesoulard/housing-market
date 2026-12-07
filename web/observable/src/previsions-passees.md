@@ -50,7 +50,7 @@ const encours = (A.current?.points ?? []).map((p) => ({...p, date: d(p.date)}));
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 🎯 Le modèle face au réel — ce que nous annoncions
+# Le modèle face au réel — ce que nous annoncions
 
 Une prévision qui n'est jamais vérifiée n'est qu'une opinion. Chaque prévision de
 ventes publiée par ce site est enregistrée le jour de sa publication, avant que la
@@ -78,7 +78,7 @@ référence à tous les horizons, et c'est précisément ce que cette page sert 
 </details>
 
 <details class="hm-howto">
-  <summary>📖 Les mots de cette page</summary>
+  <summary>Les mots de cette page</summary>
   <div class="hm-caption">
 
 **Horizon.** Le nombre de mois qui séparent le dernier chiffre publié du mois prévu. Toutes
@@ -607,7 +607,7 @@ if (CMP) display(html`<p class="hm-caption">Le détail du protocole et toutes le
 
 <div class="hm-shortcuts">
   <span class="lead">Voir aussi :</span>
-  <a class="hm-shortcut" href="/previsions">📡 La prévision en cours</a>
-  <a class="hm-shortcut" href="/methode-prevision">🧮 La méthode de la prévision</a>
-  <a class="hm-shortcut" href="/a-propos">ℹ️ Les sources</a>
+  <a class="hm-shortcut" href="/previsions">La prévision en cours</a>
+  <a class="hm-shortcut" href="/methode-prevision">La méthode de la prévision</a>
+  <a class="hm-shortcut" href="/a-propos">Les sources</a>
 </div>

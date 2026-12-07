@@ -70,7 +70,7 @@ function slug(s) {
 export function withCsvExport(node, rows, filename) {
   if (!rows || !rows.length) return node;                    // rien à offrir : pas de bouton
   const name = slug(filename) + ".csv";
-  const btn = html`<button type="button" class="hm-chart-export" title="Télécharger les données affichées (CSV)">⬇ CSV</button>`;
+  const btn = html`<button type="button" class="hm-chart-export" title="Télécharger les données affichées (CSV)">↓ CSV</button>`;
   btn.addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([d3.csvFormat(rows)], {type: "text/csv;charset=utf-8;"}));
     const a = html`<a href=${url} download=${name}></a>`;

@@ -160,8 +160,6 @@ export const SITE = {
 
 // Les pages du site, dans l'ordre de la barre latérale.
 //
-//   icon        emoji de la gouttière (séparé du libellé : les emojis n'ont pas tous la
-//               même chasse, cf. le CSS de la barre latérale) ;
 //   name        libellé de navigation ;
 //   path        chemin servi, sans extension ;
 //   description meta description. UNE phrase, propre
@@ -178,70 +176,70 @@ export const SITE = {
 // ventes » depuis le 2026-10-03, « /previsions-passees » « Le modèle face au réel ». Une
 // adresse renommée casserait les liens partagés et le référencement acquis.
 export const NAV = [
-  {icon: "🏡", name: "Accueil", path: "/", nav: false,
+  {name: "Accueil", path: "/", nav: false,
    description: SITE.description},
-  {icon: "🧭", name: "Synthèse", path: "/synthese", section: "france",
+  {name: "Synthèse", path: "/synthese", section: "france",
    description: "L'état du marché du logement français en un coup d'œil : neuf, ancien " +
      "et financement, avec les chiffres clés du dernier mois publié."},
   // « Logement » neuf / ancien depuis le 2026-10-03 (« Marché du neuf / de l'ancien »
   // avant) : à côté de « Construction non résidentielle », « le neuf » pouvait se lire
   // toute la construction neuve. Le seoTitle garde « marché », le mot que l'on cherche.
-  {icon: "🏗️", name: "Logement neuf", path: "/neuf", section: "france",
+  {name: "Logement neuf", path: "/neuf", section: "france",
    seoTitle: "Marché du logement neuf en France",
    description: "Permis et mises en chantier (SIT@DEL), individuel contre collectif, " +
      "commercialisation ECLN : encours, délai d'écoulement, acquéreurs et prix au m²."},
-  {icon: "🏠", name: "Logement ancien", path: "/ancien", section: "france",
+  {name: "Logement ancien", path: "/ancien", section: "france",
    seoTitle: "Marché du logement ancien en France",
    description: "Ventes de logements anciens (IGEDD), prix Notaires-INSEE, capacité " +
      "d'emprunt et indice d'accessibilité rapportés au revenu, neuf contre ancien."},
   // L'autre moitié de la construction neuve, en m² : ce que le logement ne dit pas à qui
   // fabrique des matériaux. Après les pages logement, avant le financement.
-  {icon: "🏭", name: "Construction non résidentielle", path: "/non-residentiel", section: "france",
+  {name: "Construction non résidentielle", path: "/non-residentiel", section: "france",
    seoTitle: "Construction de bureaux, entrepôts et commerces en France",
    description: "Surfaces de locaux autorisées et mises en chantier (SIT@DEL) : entrepôts, " +
      "industrie, bureaux, commerces, bâtiments agricoles et équipements publics, en m²."},
   // « Environnement & Financement » jusqu'au 2026-10-03 : sur un site de logement,
   // « environnement » se lisait écologie ou DPE.
-  {icon: "🏦", name: "Crédit & conjoncture", path: "/macro", section: "france",
+  {name: "Crédit & conjoncture", path: "/macro", section: "france",
    seoTitle: "Taux de crédit immobilier et conjoncture",
    description: "Taux de crédit, Euribor et OAT, confiance des ménages, intentions " +
      "d'achat, chômage, production de crédits habitat et demande de crédits (enquête BLS)."},
   // « Actualités & Aides » jusqu'au 2026-10-04 : la page est une veille revue À LA MAIN,
   // et « actualités » promettait une fraîcheur qu'un site relu chaque lundi par un
   // automate laisse supposer, mais que cette page-là n'a pas. Le libellé dit ce qu'elle est.
-  {icon: "📰", name: "Aides & dispositifs", path: "/actualites", section: "france",
+  {name: "Aides & dispositifs", path: "/actualites", section: "france",
    seoTitle: "Aides au logement et à la rénovation : MaPrimeRénov', PTZ, DPE",
    description: "Veille des dispositifs d'aide au logement en France et en Europe : " +
      "MaPrimeRénov', PTZ, DPE, CEE — impacts par pilier et échéancier des mesures."},
   // La porte des 101 pages départementales : la carte s'ouvre sur un sélecteur, puis
   // compare les départements. Seule entrée de sa section, et c'est le propos : la
   // section dit au lecteur que le site a un second niveau, local.
-  {icon: "🗺️", name: "Carte des départements", path: "/carte", section: "departements",
+  {name: "Carte des départements", path: "/carte", section: "departements",
    seoTitle: "Carte des prix immobiliers par département",
    description: "Carte des 101 départements : prix au m², ventes, logements mis en " +
      "chantier, locaux et profil des habitants (DVF, SIT@DEL, INSEE), à comparer."},
-  {icon: "📡", name: "Prévision & Scénarios", path: "/previsions", section: "prevision",
+  {name: "Prévision & Scénarios", path: "/previsions", section: "prevision",
    description: "Prévision des transactions de logements à 12-18 mois : le verdict, sa " +
      "fourchette, jusqu'où s'y fier, et des scénarios à trois leviers."},
   // Scindée de /previsions le 2026-10-17 : la page Prévision garde le verdict, la courbe
   // et les scénarios ; celle-ci, la fabrication du chiffre et les idées écartées.
-  {icon: "🧮", name: "Méthode de la prévision", path: "/methode-prevision", section: "prevision",
+  {name: "Méthode de la prévision", path: "/methode-prevision", section: "prevision",
    seoTitle: "Méthode de prévision des transactions immobilières",
    description: "Comment la prévision des ventes est fabriquée : modèle à deux étages, " +
      "décalages vérifiables, mise à l'épreuve et idées testées puis écartées."},
   // Le libellé que l'accueil employait déjà pour cette page (« Prévisions passées » avant).
-  {icon: "🎯", name: "Le modèle face au réel", path: "/previsions-passees", section: "prevision",
+  {name: "Le modèle face au réel", path: "/previsions-passees", section: "prevision",
    seoTitle: "Prévisions passées du marché immobilier, face au réel",
    description: "Toutes les prévisions de transactions produites par le modèle, face au " +
      "réalisé : erreur par horizon et comparaison avec une prévision naïve."},
   // « ⚙️ Données & Sources » jusqu'au 2026-10-03, alors que la page ne sert qu'à importer
   // ses ventes — les sources sont sur À propos. L'outil le plus utile à un professionnel
   // se cachait derrière un libellé de documentation.
-  {icon: "📤", name: "Confronter vos ventes", path: "/donnees", section: "outils",
+  {name: "Confronter vos ventes", path: "/donnees", section: "outils",
    seoTitle: "Confronter vos ventes au marché du logement",
    description: "Importez vos ventes mensuelles et trouvez l'indicateur du marché du " +
      "logement qui les explique le mieux ; le fichier ne quitte pas votre navigateur."},
-  {icon: "ℹ️", name: "À propos & sources", path: "/a-propos", section: "outils",
+  {name: "À propos & sources", path: "/a-propos", section: "outils",
    seoTitle: "À propos — Baptiste Soulard",
    description: "Baptiste Soulard publie ce baromètre du marché du logement : " +
      "sources publiques, méthode, limites et calculs reproductibles."},
@@ -249,7 +247,7 @@ export const NAV = [
   // légales se cherche en pied de page, pas dans une navigation de contenu.
   // Pas de `seoTitle` : le gabarit ajoute déjà « | Baromètre du Logement », et un
   // seoTitle qui répète le nom du site le fait sortir DEUX FOIS dans og:title.
-  {icon: "§", name: "Mentions légales", path: "/mentions-legales", nav: false,
+  {name: "Mentions légales", path: "/mentions-legales", nav: false,
    description: "Éditeur, hébergeur, traitement des données du formulaire de contact, " +
      "licences des sources publiques et limites d'usage de ce baromètre."},
 ];

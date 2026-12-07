@@ -55,18 +55,6 @@ const PAGES = navSections().map(({name, pages}) => ({
   name, pages: pages.map(({name, path}) => ({name, path}))}));
 const ONGLETS = PAGES.flatMap((s) => s.pages);
 
-// Une règle par onglet : l'emoji en ::before, adressé par la FIN du href que rend le
-// framework. Ce href est relatif à la page courante : « ./neuf » à la racine, mais
-// « ../neuf » sous /departement/ — un sélecteur à égalité stricte perdait toutes les
-// icônes sur les 101 pages départementales. D'où « $= » : « /neuf » à toute profondeur,
-// « ./ » pour la racine (« ./ » comme « ../ »). Ces règles sont concaténées dans STYLE.
-// Portée : les <section> de la barre, jamais le premier <ol> (le bloc de marque).
-const NAV_ICONS = ONGLETS.map(({path}) => ({icon: NAV.find((n) => n.path === path).icon, path}))
-  .map(({icon, path}) =>
-  `#observablehq-sidebar > section a[href$="${path === "/" ? "./" : path}"]::before` +
-  ` { content: "${icon}"; }
-`).join("");
-
 // Source Sans 3, servie par le site lui-même (2026-10-04) : chargée depuis Google Fonts,
 // chaque visite transmettait l'adresse IP du visiteur à Google, ce que la promesse des
 // mentions légales (« aucun tiers ») ne disait pas. Mêmes fichiers que Google servait
@@ -442,7 +430,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   background: var(--hm-surface); }
 .hm-period-note { font-size: 0.72rem; color: var(--theme-foreground-muted); margin-top: 0.3rem; line-height: 1.35; }
 
-/* --- Barre latérale : bloc de marque + gouttière d'icônes --------------------------
+/* --- Barre latérale : bloc de marque et onglets -----------------------------------
    Deux défauts du rendu par défaut d'Observable Framework, tous deux visibles d'un coup
    d'œil sur la page Synthèse :
 
@@ -451,9 +439,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
       l'onglet courant. L'écran montrait ainsi DEUX éléments actifs, dont un qui ne l'est
       pas, et le nom du produit se lisait comme un huitième onglet. On lui redonne le
       statut d'en-tête : logo, encre pleine, pas de liseré, une accroche en dessous.
-   2. Les libellés d'onglets sont en drapeau : l'emoji fait partie du texte du lien et les
-      emojis n'ont pas la même chasse (🏠 est plus large que 📡). D'où la gouttière de
-      largeur fixe ci-dessous, alimentée par le champ « icon » de NAV. */
+   2. Plus d'icône devant les onglets (charte du 2026-12-07) : des libellés seuls, l'onglet
+      courant marqué par un fond teinté d'accent. */
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.75rem; }
 /* Le liseré « actif » du titre — c'est le ::before du <li>, pas celui du <a>. */
 #observablehq-sidebar > ol:first-child > li::before { display: none; }
@@ -472,10 +459,6 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   content: "${SITE.tagline}";
   display: block; padding: 0.1rem 1rem 0 calc(1.5rem + 26px + 0.55rem);
   font-size: 0.72rem; font-weight: 500; line-height: 1.25; color: var(--hm-subtle); }
-#observablehq-sidebar > section .observablehq-link a { gap: 0; }
-#observablehq-sidebar > section .observablehq-link a::before {
-  flex: none; display: inline-block; width: 1.5em; font-size: 0.95rem; line-height: 1; }
-${NAV_ICONS}
 /* L'onglet courant : liseré à la couleur de marque (il était au bleu de focus du thème,
    la seule teinte de l'écran qui ne vienne pas de theme.json) et libellé à l'encre. */
 #observablehq-sidebar > section li.observablehq-link-active::before { background: var(--hm-accent); }

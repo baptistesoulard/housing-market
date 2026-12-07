@@ -25,33 +25,33 @@ MAJ = "2026-10-04"
 CHIFFRE_CLE = {"label": "Dotation de l'État à l'Anah 2027 (PLF)", "value": "1,2 Md€",
                "sub": "contre 1,4 Md€ en 2026"}
 
-# Échelle qualitative d'impact par pilier (emoji + libellé, rendus tels quels dans l'UI).
+# Échelle qualitative d'impact par pilier (flèches + libellé, rendus tels quels dans l'UI).
 IMPACT_LABELS = {
-    "FR": {2: "⬆⬆ Soutien fort", 1: "⬆ Soutien", 0: "➖ Neutre / mitigé",
-           -1: "⬇ Frein", -2: "⬇⬇ Frein fort"},
-    "EN": {2: "⬆⬆ Strong support", 1: "⬆ Support", 0: "➖ Neutral / mixed",
-           -1: "⬇ Headwind", -2: "⬇⬇ Strong headwind"},
+    "FR": {2: "▲▲ Soutien fort", 1: "▲ Soutien", 0: "= Neutre / mitigé",
+           -1: "▼ Frein", -2: "▼▼ Frein fort"},
+    "EN": {2: "▲▲ Strong support", 1: "▲ Support", 0: "= Neutral / mixed",
+           -1: "▼ Headwind", -2: "▼▼ Strong headwind"},
 }
 
 PILIERS = {
-    "FR": {"neuf": "🏗️ Neuf (permis & ventes)",
-           "ancien": "🏠 Ancien (transactions)",
-           "renovation": "🛠️ Rénovation (second œuvre)"},
-    "EN": {"neuf": "🏗️ New-build (permits & sales)",
-           "ancien": "🏠 Existing homes (transactions)",
-           "renovation": "🛠️ Renovation (secondary works)"},
+    "FR": {"neuf": "Neuf (permis & ventes)",
+           "ancien": "Ancien (transactions)",
+           "renovation": "Rénovation (second œuvre)"},
+    "EN": {"neuf": "New-build (permits & sales)",
+           "ancien": "Existing homes (transactions)",
+           "renovation": "Renovation (secondary works)"},
 }
 
 STATUTS = {
-    "FR": {"vigueur": "✅ En vigueur", "adopte": "🗳️ Adopté / en déploiement",
-           "discussion": "🔄 En discussion / annoncé"},
-    "EN": {"vigueur": "✅ In force", "adopte": "🗳️ Adopted / rolling out",
-           "discussion": "🔄 Under discussion / announced"},
+    "FR": {"vigueur": "En vigueur", "adopte": "Adopté / en déploiement",
+           "discussion": "En discussion / annoncé"},
+    "EN": {"vigueur": "In force", "adopte": "Adopted / rolling out",
+           "discussion": "Under discussion / announced"},
 }
 
 CATEGORIES = {
-    "FR": {"FR": "🇫🇷 France", "EU": "🇪🇺 Union européenne"},
-    "EN": {"FR": "🇫🇷 France", "EU": "🇪🇺 European Union"},
+    "FR": {"FR": "France", "EU": "Union européenne"},
+    "EN": {"FR": "France", "EU": "European Union"},
 }
 
 # Types de jalons pour l'échéancier (symbole + libellé de légende).

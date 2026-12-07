@@ -17,7 +17,7 @@ const data = await FileAttachment("./data/carte.json").json();
   aucun chiffre, aucun état »).
 -->
 
-# 🗺️ Carte des départements
+# Carte des départements
 
 Les départements côte à côte : ce que coûte un mètre carré, comment les prix ont bougé,
 combien de logements se vendent et se construisent pour mille habitants, qui y habite, et ce

@@ -20,7 +20,7 @@ const anc = await FileAttachment("./data/ancien.json").json();
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 🏠 Logement ancien — transactions, prix & accessibilité
+# Logement ancien — transactions, prix & accessibilité
 
 L'essentiel des transactions immobilières en France porte sur des logements anciens. Cette
 page en suit le volume, mesuré par l'<abbr title="Inspection Générale de l'Environnement et du Développement Durable, qui publie le suivi mensuel des ventes de logements anciens">IGEDD</abbr> en cumul sur douze mois glissants, puis les prix
@@ -40,7 +40,7 @@ qui rapporte les revenus aux prix sans tenir compte du crédit.
 
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(anc.how_to_read)}</div>
 </details>
 
@@ -50,18 +50,18 @@ qui rapporte les revenus aux prix sans tenir compte du crédit.
 const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max}));
 ```
 
-## 🔑 Chiffres clés
+## Chiffres clés
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée.</div>
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#chiffres-cles">🏗️ la même vue pour le neuf</a><a class="hm-shortcut" href="./carte">📍 prix et ventes dans votre département</a></div>
+<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#chiffres-cles">la même vue pour le neuf</a><a class="hm-shortcut" href="./carte">prix et ventes dans votre département</a></div>
 
 ${cardGrid([anc.kpi], kpiCard)}
 
-## 📊 Courbes d'évolution du marché
+## Courbes d'évolution du marché
 
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#courbes-d-evolution-du-marche">🏗️ la même vue pour le neuf</a></div>
+<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#courbes-d-evolution-du-marche">la même vue pour le neuf</a></div>
 
 ```js
 const viewA = view(Inputs.radio(
@@ -78,7 +78,7 @@ const VUE_LIBELLE = {roll12: "Cumul sur 12 mois glissants", roll6: "Cumul sur 6 
 ${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: anc.main_series.meta, view: viewA, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien",
   titre: "Ventes de logements anciens en France", sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes`, source: anc.main_series.source})}
 
-## 📅 Le même mois, d'une année à l'autre
+## Le même mois, d'une année à l'autre
 
 <div class="hm-caption">Cochez un ou plusieurs mois : chacun est comparé à lui-même, année après année. Par
 défaut, les trois derniers mois publiés. Les ventes de l'ancien sont publiées brutes et très saisonnières —
@@ -104,7 +104,7 @@ display(monthNumsA.length
 const px = anc.prix;
 ```
 
-## 🏷️ Prix des logements & accessibilité
+## Prix des logements & accessibilité
 
 <div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par ménage (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu. L'indice est tracé avec le repère de l'OCDE (revenu ÷ prix, sans le crédit) : l'écart entre les deux courbes est, pour l'essentiel, l'effet des taux.</div>
 

@@ -10,7 +10,7 @@ toc: true
   aperçu de partage n'exécute de JavaScript, et une page qui engage l'éditeur ne doit pas
   dépendre d'un runtime pour exister. Aucun bloc ```js ici, délibérément.
 
-  ⚠️ LES COORDONNÉES DE L'HÉBERGEUR SONT À VÉRIFIER sur la page de Cloudflare avant toute
+  LES COORDONNÉES DE L'HÉBERGEUR SONT À VÉRIFIER sur la page de Cloudflare avant toute
   publication, et à corriger ici si elles ont changé : c'est la seule information de cette
   page que le dépôt ne peut pas vérifier tout seul.
 -->

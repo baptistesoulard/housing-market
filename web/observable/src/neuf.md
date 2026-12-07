@@ -21,7 +21,7 @@ const neuf = await FileAttachment("./data/neuf.json").json();
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# 🏗️ Logement neuf — de l'autorisation à la vente
+# Logement neuf — de l'autorisation à la vente
 
 Un logement neuf passe par trois étapes, que cette page suit à l'échelle nationale :
 l'autorisation (le permis de construire), l'ouverture du chantier, et, pour les programmes
@@ -39,7 +39,7 @@ prévision du neuf.
 
 
 <details class="hm-howto">
-  <summary>ℹ️ Comment lire cette page</summary>
+  <summary>Comment lire cette page</summary>
   <div class="hm-caption">${enParagraphes(neuf.how_to_read)}</div>
 </details>
 
@@ -71,18 +71,18 @@ const segLabelN = allTypesN ? "tous types" :
   neuf.by_type.types.filter((t) => codesN.includes(t.code)).map((t) => (t.label ?? t.name).toLowerCase()).join(" + ");
 ```
 
-## 🔑 Chiffres clés
+## Chiffres clés
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée ; ils portent sur les types de logement cochés en haut de page (${segLabelN}).</div>
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#chiffres-cles">🏠 la même vue pour l'ancien</a><a class="hm-shortcut" href="./carte">📍 logements commencés dans votre département</a></div>
+<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#chiffres-cles">la même vue pour l'ancien</a><a class="hm-shortcut" href="./carte">logements commencés dans votre département</a></div>
 
 ${cardGrid(kpisN, kpiCard)}
 
-## 📊 Courbes d'évolution du marché
+## Courbes d'évolution du marché
 
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#courbes-d-evolution-du-marche">🏠 la même vue pour l'ancien</a></div>
+<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#courbes-d-evolution-du-marche">la même vue pour l'ancien</a></div>
 
 ```js
 const viewN = view(Inputs.radio(
@@ -108,7 +108,7 @@ ${marketChart({rows: filterYears(seriesRowsN, rangeN), meta: neuf.main_series.me
   titre: "Logements autorisés et commencés en France", sousTitre: `${VUE_LIBELLE[viewN]}, en milliers · ${segLabelN}`,
   legende: legend(neuf.main_series.meta, visN, toggleN), source: neuf.main_series.source + ", séries CVS-CJO"})}
 
-## 🏠 Maisons individuelles et logements collectifs
+## Maisons individuelles et logements collectifs
 
 <div class="hm-caption">Une maison individuelle — surtout « pure », c'est-à-dire construite seule, hors
 lotissement — demande bien plus de travaux de second œuvre par logement qu'un appartement : pour un fabricant
@@ -164,7 +164,7 @@ function ivSection() {
 
 ${ivMetrics.length ? ivSection() : html`<div class="hm-caption">Sélectionnez au moins un indicateur.</div>`}
 
-## 📐 En m² : ce que voient les matériaux
+## En m² : ce que voient les matériaux
 
 <!--
   Le compte de logements est l'unité du promoteur ; un fabricant de matériaux vend au m².
@@ -174,7 +174,7 @@ ${ivMetrics.length ? ivSection() : html`<div class="hm-caption">Sélectionnez au
 
 <div class="hm-caption">Un fabricant de matériaux vend au mètre carré — de dalle, de toiture, de façade, de cloison — et non au logement. Les deux unités ne bougent pas ensemble : quand la construction glisse de la maison individuelle vers l'immeuble collectif et les résidences gérées, le nombre de logements résiste mieux que la surface bâtie. Cette section mesure l'écart et dit d'où il vient. Elle porte sur tous les types de logement, quelle que soit la sélection plus haut, puisque c'est justement leur mélange qu'elle mesure.</div>
 
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./non-residentiel">🏭 les m² de bureaux, d'entrepôts et de commerces</a></div>
+<div class="hm-shortcuts"><a class="hm-shortcut" href="./non-residentiel">les m² de bureaux, d'entrepôts et de commerces</a></div>
 
 ```js
 const SF = neuf.surfaces ?? null;
@@ -277,7 +277,7 @@ if (DC) display(sfTypes());
 const e = neuf.ecln;
 ```
 
-## 🏗️ Commercialisation des logements neufs (ECLN)
+## Commercialisation des logements neufs (ECLN)
 
 <div class="hm-caption">Ce que les promoteurs mettent en vente, ce que les acquéreurs réservent et ce qui reste à vendre, chaque trimestre et pour la France entière (enquête ECLN du SDES, corrigée des variations saisonnières). Le délai d'écoulement est le temps qu'il faudrait pour vendre ce stock au rythme actuel des réservations : il monte quand le stock ne part plus — et un stock qui ne part plus retarde le lancement des programmes suivants.</div>
 
@@ -341,7 +341,7 @@ function eclnPrix() {
   ${e ? eclnPrix() : ""}
 </div>
 
-## 🔄 Du permis au chantier : ce que les autorisations disent vraiment
+## Du permis au chantier : ce que les autorisations disent vraiment
 
 <!--
   Cette section publie un RÉSULTAT NÉGATIF autant qu'un indicateur, et c'est délibéré. Le

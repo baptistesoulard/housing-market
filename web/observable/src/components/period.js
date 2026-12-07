@@ -1,6 +1,6 @@
 // Filtre de période GLOBAL — la frise à deux poignées de la barre latérale.
 //
-// Miroir du curseur « 📅 Période (années) » de la barre latérale Streamlit : un seul
+// Miroir du curseur « Période (années) » de la barre latérale Streamlit : un seul
 // contrôle pour toutes les pages, au lieu des deux listes déroulantes qui vivaient
 // auparavant dans chaque page.
 //
@@ -52,7 +52,7 @@ function writeStored(value) {
 // Deux `<input type="range">` superposés (poignée basse / poignée haute) au-dessus d'un
 // rail commun. Seules les poignées reçoivent les clics (`pointer-events` dans le CSS),
 // si bien que les deux curseurs cohabitent sans se voler les événements.
-export function periodInput({min, max, value = [min, max], label = "📅 Période (années)",
+export function periodInput({min, max, value = [min, max], label = "Période (années)",
                              note = null} = {}) {
   const lo = html`<input type="range" min=${min} max=${max} step="1" value=${value[0]}
                          aria-label="Première année">`;

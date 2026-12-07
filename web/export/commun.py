@@ -176,9 +176,10 @@ def pastille(status: str | None) -> str:
     return {"up": "+", "flat": "=", "down": "−"}.get(status, "·")
 
 
-def renvoi(icon: str, label: str, path: str) -> dict:
-    """Un renvoi vers une page du site, tel que le front l'attend (voir `blocks`)."""
-    return {"icon": icon, "label": label, "path": path}
+def renvoi(label: str, path: str) -> dict:
+    """Un renvoi vers une page du site, tel que le front l'attend (voir `blocks`). Sans
+    icône depuis la charte du 2026-12-07 : plus d'emoji dans l'interface."""
+    return {"label": label, "path": path}
 
 
 def statut_annuel(v, hi: float = 1.0, lo: float = -1.0) -> str:
