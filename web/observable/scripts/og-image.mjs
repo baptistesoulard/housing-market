@@ -75,12 +75,12 @@ const html = `<!doctype html><meta charset="utf-8">
   <div class="sub">Neuf, ancien, prix, financement — et la prévision des transactions à 12-18 mois.</div>
 </div>
 <div class="foot">
-  <div class="src">Données publiques : INSEE · SDES · IGEDD · Banque de France · BCE<br>
+  <div class="src">Données publiques : INSEE · SDES · IGEDD · DGFiP · Banque de France · BCE · OCDE<br>
     Mises à jour chaque semaine, méthode et code ouverts.</div>
   <div class="bars">
     <i style="height: 38%; background: ${T.series.ink}"></i>
     <i style="height: 62%; background: ${T.series.blue}"></i>
-    <i style="height: 100%; background: ${T.series.green}"></i>
+    <i style="height: 100%; background: ${T.brand.accent}"></i>
   </div>
 </div>`;
 
