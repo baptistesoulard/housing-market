@@ -107,6 +107,11 @@ PRIX_ANCIEN_CSV = os.path.join("data_manual_input",
 # 010751595) — same base as the ancien indices, for a neuf/ancien comparison.
 PRIX_NEUF_CSV = os.path.join("data_manual_input",
                              "prix-logements-neufs-insee.csv")
+# Household disposable income PER HEAD (€/year, QUARTERLY) — INSEE quarterly accounts
+# (RDB des ménages, idbank 011794746, CVS-CJO) over the 1 January population (idbank
+# 001641586) interpolated to mid-quarter; computed by fetch_new_sources.build_revenu. It
+# indexes the monthly payment of the accessibility index (queries.capacity_accessibility).
+REVENU_CSV = os.path.join("data_manual_input", "revenu-disponible-menages-insee.csv")
 # Housing-loan production (€bn, MONTHLY) — ECB MIR, house purchase, France. Three columns:
 #   Production_Credits_Habitat = new business total (...EUR.N, 2003+);
 #   Production_Credits_Pure     = pure new loans, i.e. HORS renégociations (...EUR.P, 2019+);
@@ -159,6 +164,8 @@ _MACRO_OPTIONAL = [
     (PRIX_ANCIEN_CSV, "Prix_Ancien_Appartements"),
     (PRIX_ANCIEN_CSV, "Prix_Ancien_Maisons"),
     (PRIX_NEUF_CSV, "Prix_Neuf"),
+    # Disposable income per head (quarterly), indexes the accessibility index's payment.
+    (REVENU_CSV, "Revenu_Par_Habitant"),
     # Housing-loan production (€bn), monthly. Total ("new business", 2003+) plus the
     # BPCE-style decomposition pure-new-loans / renegotiations (2019+ only, NaN before).
     (CREDIT_VOLUME_CSV, "Production_Credits_Habitat"),

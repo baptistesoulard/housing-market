@@ -51,6 +51,9 @@ MACRO_VALUE_COLUMNS = [
     "Prix_Ancien_Appartements",
     "Prix_Ancien_Maisons",
     "Prix_Neuf",
+    # Revenu disponible brut des ménages par habitant, €/an, trimestriel (INSEE) : indexe
+    # la mensualité de l'indice d'accessibilité.
+    "Revenu_Par_Habitant",
     "Production_Credits_Habitat",
     "Production_Credits_Pure",
     "Production_Credits_Renego",

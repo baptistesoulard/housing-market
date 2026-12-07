@@ -532,6 +532,56 @@ def build_neuf_price():
                       last=df["Date"].iloc[-1], label="neuf")
 
 
+def _revenu_par_habitant(rdb, population):
+    """Revenu disponible brut des ménages PAR HABITANT, en euros par an, un point par
+    trimestre (1er mois du trimestre, comme les autres séries trimestrielles).
+
+    `rdb` : RDB trimestriel en millions d'euros (CVS-CJO) ; `population` : population au
+    1er janvier, annuelle. La population d'un trimestre est interpolée au MILIEU du
+    trimestre (un flux trimestriel se rapporte à la population moyenne de la période),
+    entre deux 1er janvier ; au-delà du dernier 1er janvier publié, reportée à plat
+    (révisé chaque janvier). Pas de population, pas de point : jamais d'invention.
+    Rend [Population (celle du milieu du trimestre, arrondie), Revenu_Par_Habitant]."""
+    pop = population.dropna().sort_index()
+    pts, pops = {}, {}
+    for d, v in rdb.dropna().sort_index().items():
+        milieu = d + pd.DateOffset(days=45)
+        avant = pop[pop.index <= milieu]
+        if avant.empty:
+            continue
+        d0, p0 = avant.index[-1], avant.iloc[-1]
+        apres = pop[pop.index > milieu]
+        if apres.empty:
+            p = p0
+        else:
+            d1, p1 = apres.index[0], apres.iloc[0]
+            p = p0 + (p1 - p0) * (milieu - d0).days / (d1 - d0).days
+        pops[d] = round(p)
+        pts[d] = round(v * 4 * 1e6 / p)
+    return pd.DataFrame({"Population": pd.Series(pops, dtype="Int64"),
+                         "Revenu_Par_Habitant": pd.Series(pts, dtype="Int64")}).sort_index()
+
+
+def build_revenu():
+    """Revenu disponible brut des ménages par habitant (INSEE, comptes trimestriels base
+    2020, idbank 011794746, CVS-CJO, M€ ; population au 1er janvier, idbank 001641586).
+    Il indexe la mensualité de l'indice d'accessibilité : une mensualité qui suit le
+    revenu, et non la même somme qu'en 2015. Le fichier garde les deux séries brutes à
+    côté du ratio, pour qu'on puisse le refaire à la main."""
+    rdb = _fetch_bdm("011794746")
+    population = _fetch_bdm("001641586")
+    df = _revenu_par_habitant(rdb, population)
+    df.insert(0, "RDB_Menages_MEUR", rdb.reindex(df.index).round().astype("Int64"))
+    df.index.name = "Date"
+    df = df.reset_index()
+    df["Date"] = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d")
+    if df.empty:
+        raise ValueError("revenu par habitant vide")
+    path = os.path.join(OUT_DIR, "revenu-disponible-menages-insee.csv")
+    _write_if_changed(path, df.to_csv(index=False), rows=len(df),
+                      last=df["Date"].iloc[-1], label="revenu")
+
+
 def build_credit_volume():
     """Production de crédits à l'habitat aux ménages (en Md€), mensuel, DÉCOMPOSÉE comme
     BPCE p.24 — ECB MIR (MFI Interest Rate statistics), achat de logement, France :
@@ -1109,6 +1159,7 @@ BUILDERS = [
     build_macro_core,       # confiance, taux crédit, Euribor, OAT, intentions, chômage
     build_prices,           # indices Notaires-INSEE (ancien)
     build_neuf_price,       # indice prix logements neufs
+    build_revenu,           # revenu disponible des ménages par habitant (accessibilité)
     build_credit_volume,    # production de crédits à l'habitat (MIR)
     build_credit_demand_bls,  # demande de crédits (BLS)
     build_ecln,             # commercialisation des logements neufs

@@ -110,6 +110,22 @@ def test_read_url_retries_then_succeeds(monkeypatch):
     assert calls["n"] == 3
 
 
+def test_revenu_par_habitant_interpole_la_population_au_milieu_du_trimestre():
+    """RDB trimestriel (M€) ÷ population au 1er janvier interpolée au milieu du trimestre,
+    reportée à plat après le dernier 1er janvier ; rien avant le premier."""
+    pd = fns.pd
+    rdb = pd.Series({pd.Timestamp("2014-10-01"): 1.0, pd.Timestamp("2015-01-01"): 1000.0,
+                     pd.Timestamp("2016-04-01"): 1100.0})
+    pop = pd.Series({pd.Timestamp("2015-01-01"): 60e6, pd.Timestamp("2016-01-01"): 61e6})
+    out = fns._revenu_par_habitant(rdb, pop)
+    assert list(out.index) == [pd.Timestamp("2015-01-01"), pd.Timestamp("2016-04-01")]
+    p1 = 60e6 + 1e6 * 45 / 365                      # 15 février 2015
+    assert out.loc["2015-01-01", "Population"] == round(p1)
+    assert out.loc["2015-01-01", "Revenu_Par_Habitant"] == round(1000 * 4e6 / p1)
+    assert out.loc["2016-04-01", "Population"] == 61_000_000      # à plat
+    assert out.loc["2016-04-01", "Revenu_Par_Habitant"] == round(1100 * 4e6 / 61e6)
+
+
 def test_builders_registry_covers_every_source():
     """The parallel runner iterates BUILDERS — it must list all ten acquisition builders.
 
@@ -122,7 +138,7 @@ def test_builders_registry_covers_every_source():
         "build_sitadel", "build_locaux", "build_locaux_territoires",
         "build_logements_territoires", "build_dvf", "build_igedd", "build_macro_core",
         "build_prices",
-        "build_neuf_price", "build_credit_volume", "build_credit_demand_bls",
+        "build_neuf_price", "build_revenu", "build_credit_volume", "build_credit_demand_bls",
         "build_ecln", "build_renovation", "build_territoires",
     }
 
