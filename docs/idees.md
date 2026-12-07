@@ -27,6 +27,11 @@ de proposer un chantier, et la met à jour en fin de séance.
   Changement visuel : à valider par Baptiste. Restent aussi les emoji des champs `title`
   des JSON (régénération délibérée) et les graduations à 12 px sur graphiques étroits.
 
+- **Espace insécable avant « % » et « pt » partout** — 2026-12-07. Sur téléphone, « 85,0 »
+  finit une ligne et « % » ouvre la suivante (aperçu de la Synthèse). Seule la phrase des
+  deux chiffres l'a (`accueil._signe_pct`). Le faire dans `commun._variation` et au point
+  d'écriture touche tous les JSON et des dizaines de tests : régénération délibérée.
+
 - **Durcir la détection de liens cassés dans `tests.yml`** — 2026-12-06. Aujourd'hui une
   annotation, jamais mesurée sur un build propre : après un premier passage vert, remplacer
   par `exit 1`.
