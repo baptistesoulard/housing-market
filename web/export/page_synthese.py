@@ -225,7 +225,7 @@ def graphique(roll_sit, roll_va) -> dict:
 
 # ================================= RÉDACTION =========================================
 def _statut_taux(delta_pt) -> str:
-    """Pour un taux, 🟢 veut dire des conditions qui s'améliorent, donc un taux qui BAISSE."""
+    """Pour un taux, « + » (vent favorable) veut dire des conditions qui s'améliorent, donc un taux qui BAISSE."""
     if delta_pt is None:
         return "flat"
     return "down" if delta_pt > 0.1 else ("up" if delta_pt < -0.1 else "flat")
@@ -254,12 +254,9 @@ def rediger(f: dict) -> dict:
     w_fin = {"up": "moins cher", "flat": "stable", "down": "plus cher"}
     w_ancien = f"au plateau depuis {plateau_tx['months']} mois" if plateau_tx else w_market[pill_ancien]
     pillars = [
-        {"key": "neuf", "label": "Neuf", "status": pill_neuf,
-         "dot": pastille(pill_neuf), "word": pn["word"]},
-        {"key": "ancien", "label": "Ancien", "status": pill_ancien,
-         "dot": pastille(pill_ancien), "word": w_ancien},
-        {"key": "fin", "label": "Crédit", "status": pill_fin,
-         "dot": pastille(pill_fin), "word": w_fin[pill_fin]},
+        {"key": "neuf", "label": "Neuf", "status": pill_neuf, "word": pn["word"]},
+        {"key": "ancien", "label": "Ancien", "status": pill_ancien, "word": w_ancien},
+        {"key": "fin", "label": "Crédit", "status": pill_fin, "word": w_fin[pill_fin]},
     ]
 
     return {
@@ -446,7 +443,7 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
                              "flat": "transactions neutres à court terme",
                              "down": "prudence à court terme (~2 mois) sur l'activité liée "
                                      "aux déménagements"}[pill_ancien])
-    takeaways.append(f"🎯 **Ce que ça implique** — {impl_neuf} ; {impl_ancien}.")
+    takeaways.append(f"{pastille(None)} **Ce que ça implique** — {impl_neuf} ; {impl_ancien}.")
     return takeaways
 
 
@@ -479,12 +476,12 @@ def _blocs(f: dict, pill_ancien: str) -> list:
 
     # ---------------------- Bloc 1 : aujourd'hui ----------------------------------
     cards_act = [
-        {"emoji": pastille(statut_seq(head["mises"]["value"])), "title": "Mises en chantier, sur 12 mois",
+        {"pastille": pastille(statut_seq(head["mises"]["value"])), "title": "Mises en chantier, sur 12 mois",
          "value": abrege(k["mises"]["current_12m"]),
          "sub": ligne_momentum(head["mises"], trend_12m=k["mises"]["yoy_12m_pct"],
                                exact=k["mises"]["current_12m"]),
          "level": ligne_niveau(niv["mises"])},
-        {"emoji": pastille(pill_ancien), "title": "Ventes de logements anciens, sur 12 mois",
+        {"pastille": pastille(pill_ancien), "title": "Ventes de logements anciens, sur 12 mois",
          "value": abrege(k["tx"]["current_12m"]),
          "sub": ligne_momentum(head["tx"], plateau=f["plateau_tx"], exact=k["tx"]["current_12m"]),
          "level": ligne_niveau(niv["tx"])},
@@ -496,7 +493,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     # le délai d'écoulement comparé à sa moyenne longue, et non par la variation du stock.
     if stock:
         cards_act.append({
-            "emoji": pastille(stock["status"]), "title": "Stock de logements neufs à vendre",
+            "pastille": pastille(stock["status"]), "title": "Stock de logements neufs à vendre",
             "value": milliers(stock["encours"]),
             "sub": (f"{stock['mois']:.0f} mois pour l'écouler au rythme actuel · "
                     f"{pct(stock['seq'])} vs le trimestre précédent"),
@@ -506,7 +503,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
 
     # ------------ Bloc 2 : le carnet — ce qui est déjà autorisé (12-18 mois) ----------
     cards_carnet = [
-        {"emoji": pastille(statut_seq(head["permis"]["value"])), "title": "Permis de construire, sur 12 mois",
+        {"pastille": pastille(statut_seq(head["permis"]["value"])), "title": "Permis de construire, sur 12 mois",
          "value": abrege(k["permis"]["current_12m"]),
          "sub": ligne_momentum(head["permis"], trend_12m=k["permis"]["yoy_12m_pct"],
                                exact=k["permis"]["current_12m"]),
@@ -519,7 +516,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         tr_status = ("down" if tr["now"] < tr["moy"] - 2
                      else ("up" if tr["now"] > tr["moy"] + 2 else "flat"))
         cards_carnet.append({
-            "emoji": pastille(tr_status), "title": "Chantiers rapportés aux permis, sur 12 mois",
+            "pastille": pastille(tr_status), "title": "Chantiers rapportés aux permis, sur 12 mois",
             "value": f"{tr['now']:.1f} %".replace(".", ","),
             "sub": ("rapport de deux flux de 12 mois, pas un suivi des permis · "
                     + f"contre {tr['moy']:.1f} %".replace(".", ",")
@@ -531,7 +528,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     e = f["ecln"]
     if e:
         cards_carnet.append({
-            "emoji": pastille(statut_seq(e["seq"])),
+            "pastille": pastille(statut_seq(e["seq"])),
             "title": "Logements neufs réservés par des particuliers, au trimestre",
             "value": milliers(e["dernier"]),
             "sub": (pct(e["seq"]) + " vs le trimestre précédent · tendance 4 trimestres : "
@@ -542,19 +539,19 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     cards_fin = []
     taux = f["taux"]
     if taux is None:
-        cards_fin.append({"emoji": "⚪", "title": "Taux de crédit habitat (toutes durées)", "value": "—", "sub": ""})
+        cards_fin.append({"pastille": pastille(None), "title": "Taux de crédit habitat (toutes durées)", "value": "—", "sub": ""})
     else:
         dr = taux["sur_un_an"]
         r_sub = "toutes durées confondues · sur un an : " + (pt(dr) if dr is not None else "—")
-        cards_fin.append({"emoji": pastille(_statut_taux(dr)), "title": "Taux de crédit habitat",
+        cards_fin.append({"pastille": pastille(_statut_taux(dr)), "title": "Taux de crédit habitat",
                           "value": f"{taux['now']:.2f} %".replace(".", ","), "sub": r_sub})
     bls = f["bls"]
     if bls is None:
-        cards_fin.append({"emoji": "⚪", "title": "Demande de crédit (banques)", "value": "—", "sub": ""})
+        cards_fin.append({"pastille": pastille(None), "title": "Demande de crédit (banques)", "value": "—", "sub": ""})
     else:
         bls_word = ("attendue en hausse" if bls > 0
                     else ("attendue en baisse" if bls < -10 else "attendue stable"))
-        cards_fin.append({"emoji": pastille(_statut_bls(bls)), "title": "Demande de crédit (banques)",
+        cards_fin.append({"pastille": pastille(_statut_bls(bls)), "title": "Demande de crédit (banques)",
                           "value": f"{bls:+.0f}",
                           "sub": bls_word + " par les banques · enquête BLS, 3 prochains mois"})
     acc = f["accessibilite"]
@@ -572,7 +569,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         # l'indice compare deux ménages au même effort, pas la même somme qu'en 2015.
         a_sub = (a_txt + " pour la même part du revenu · sur un an : "
                  + (pt(da) if da is not None else "—"))
-        cards_fin.append({"emoji": pastille(a_status), "title": "Accessibilité du logement ancien",
+        cards_fin.append({"pastille": pastille(a_status), "title": "Accessibilité du logement ancien",
                           "value": f"{acc['now']:.0f}", "sub": a_sub})
 
     # ---------------------- Bloc 4 : où va le marché ------------------------------
@@ -583,12 +580,12 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         rn_status = "flat" if rn_d is None else ("up" if rn_d > 0 else ("down" if rn_d < 0 else "flat"))
         rn_word = ("activité en baisse" if rn_last < 0
                    else ("activité en hausse" if rn_last > 0 else "activité stable"))
-        cards_persp.append({"emoji": pastille(rn_status), "title": "Activité rénovation (second œuvre)",
+        cards_persp.append({"pastille": pastille(rn_status), "title": "Activité rénovation (second œuvre)",
                             "value": f"{rn_last:+.0f}", "sub": f"solde d'opinion INSEE — {rn_word}",
                             "level": ""})
     if f["prochain_jalon"]:
         j = f["prochain_jalon"]
-        cards_persp.append({"emoji": "🗓️", "title": "Prochaine échéance aides",
+        cards_persp.append({"pastille": pastille(None), "title": "Prochaine échéance aides",
                             "value": mois_annee(j["date"]),
                             "sub": j["libelle"], "level": ""})
 
@@ -665,7 +662,7 @@ def _cartes_perspective(f: dict):
             "stable": f"ventes anciennes à peu près stables d'ici {verdict['target_month']}",
         }[verdict["direction"]]
         cards.append({
-            "emoji": pastille(v_status),
+            "pastille": pastille(v_status),
             "title": f"Ventes anciennes sur 12 mois, prévues pour {verdict['target_month']}",
             "value": abrege(verdict["predicted"]),
             "sub": " · ".join(bits),
@@ -677,14 +674,14 @@ def _cartes_perspective(f: dict):
     gap = (None if last_tx is None
            else (last_tx - BPCE_TX_ANCIEN_2026) / BPCE_TX_ANCIEN_2026 * 100.0)
     if gap is None:
-        cards.append({"emoji": "⚪", "title": "Ventes anciennes sur 12 mois, face à la cible BPCE 2026",
+        cards.append({"pastille": pastille(None), "title": "Ventes anciennes sur 12 mois, face à la cible BPCE 2026",
                       "value": "—", "sub": "", "level": ""})
         return cards, ""
     persp_verdict = ("marché au-dessus de la cible BPCE 2026" if gap > 3
                      else ("marché aligné sur la cible BPCE 2026" if gap >= -3
                            else "marché sous la cible BPCE 2026"))
     cards.append({
-        "emoji": pastille("up" if gap > 3 else ("flat" if gap > -3 else "down")),
+        "pastille": pastille("up" if gap > 3 else ("flat" if gap > -3 else "down")),
         "title": "Ventes anciennes sur 12 mois, face à la cible BPCE 2026", "value": abrege(last_tx),
         "sub": pct(gap) + (" au-dessus de la cible BPCE 2026 (890 k)" if gap >= 0
                            else " sous la cible BPCE 2026 (890 k)"),
@@ -693,9 +690,10 @@ def _cartes_perspective(f: dict):
 
 
 COMMENT_LIRE = (
-    "🟢 vent favorable · 🟠 stable ou signaux partagés · 🔴 vent contraire. Pour les taux "
-    "et l'accessibilité, 🟢 signifie des conditions qui s'améliorent (taux en baisse), pas "
-    "une valeur qui monte.\n\n"
+    "+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire. Pour "
+    "les taux et l'accessibilité, + signifie des conditions qui s'améliorent (taux en "
+    "baisse), pas une valeur qui monte. Sur les variations, la flèche dit le sens du "
+    "chiffre et la couleur son effet : un taux qui monte s'affiche ▲ en brique.\n\n"
     "Les blocs vont du présent vers l'avenir : ce qui se construit et se vend aujourd'hui, "
     "puis ce qui est déjà autorisé, puis les conditions de crédit, qui pilotent la "
     "prévision, et enfin la prévision elle-même.\n\n"

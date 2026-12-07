@@ -108,7 +108,7 @@ const px = anc.prix;
 
 <div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par ménage (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu. L'indice est tracé avec le repère de l'OCDE (revenu ÷ prix, sans le crédit) : l'écart entre les deux courbes est, pour l'essentiel, l'effet des taux.</div>
 
-${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
+${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy, effet: "neutre"})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
 
 ${px.available ? html`<div class="hm-meta">Dernier point : ${periodeFR(px.last_date + (String(px.last_date).length === 7 ? "-01" : ""), "trimestre")} · base 100 = moyenne 2015 · variation sur un an.</div>` : ""}
 

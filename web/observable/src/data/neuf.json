@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:56:11+00:00",
+  "generated_at": "2026-12-07T09:58:57+00:00",
   "title": "🏗️ Marché du neuf — de l'autorisation à la vente",
   "caption": "Le tunnel du logement neuf au niveau national : permis de construire et mises en chantier (SIT@DEL), dynamique individuel vs collectif, puis commercialisation des logements neufs (ECLN).",
   "how_to_read": "Les permis et les mises en chantier (SIT@DEL) sont publiés corrigés des variations saisonnières : leur rythme récent se lit donc sur les 3 derniers mois comparés aux 3 précédents, jamais aux mêmes mois d'un an plus tôt.\n\nLe cumul sur 12 mois donne le niveau annuel courant ; la vue mensuelle montre le mois réel, beaucoup plus heurté.\n\nLa maison individuelle pure demande nettement plus de travaux de second œuvre par logement que l'immeuble collectif : sa dynamique est isolée plus bas.\n\nCôté commercialisation (ECLN), le délai d'écoulement est le meilleur signal de tension : il monte quand le stock ne part plus.",
@@ -24671,6 +24671,7 @@
         "label": "Surface moyenne d'un logement commencé",
         "value": "76 m²",
         "delta": "-11,7 % vs 2010-19",
+        "effet": "neutre",
         "subs": [
           "86 m² en moyenne 2010-19",
           "sur les 12 derniers mois — surtout parce que le mélange des types a basculé vers les petits logements"

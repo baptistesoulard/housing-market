@@ -1028,7 +1028,7 @@ if (sens) display(html`<div class="hm-panels">
   <div>
     ${kpiCard({label: "R² au décalage choisi",
                value: atLag.r2.toFixed(3).replace(".", ","),
-               delta: `${dTxt} vs retenu`})}
+               delta: `${dTxt} vs retenu`, effet: "neutre"})}
     <div class="hm-caption" style="margin-top:0.6rem">
       ${lagN === sens.retained_lag
         ? `Décalage retenu par le modèle : ${sens.retained_lag} mois.`

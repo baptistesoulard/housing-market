@@ -341,6 +341,7 @@ def _surfaces(con) -> dict:
             "label": "Surface moyenne d'un logement commencé",
             "value": f"{sm['recent']:.0f} m²",
             "delta": pct((sm["recent"] / sm["ref"] - 1) * 100) + f" vs {dc['ref_label']}",
+            "effet": "neutre",   # une surface moyenne ne porte ni ne freine l'activité
             "subs": [f"{sm['ref']:.0f} m² en moyenne {dc['ref_label']}",
                      f"sur les 12 derniers mois — {cause}"]})
 

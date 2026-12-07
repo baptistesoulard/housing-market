@@ -92,7 +92,7 @@ if (!couvert) display(html`<div class="hm-absence">
 if (couvert) display(cardGrid([
   {label: `Prix médian au m² · ${trimestre(dep.dernier.Ensemble.date)}`,
    value: euro(dep.dernier.Ensemble.prix_m2),
-   delta: pct(dep.evolution.un_an) + " sur un an",
+   delta: pct(dep.evolution.un_an) + " sur un an", effet: "neutre",
    subs: [`${nf0.format(dep.dernier.Ensemble.ventes)} ventes ce trimestre`]},
   {label: "Prix médian d'un logement", value: euro(dep.dernier.Ensemble.prix),
    subs: ["toutes surfaces confondues"]},

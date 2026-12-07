@@ -169,8 +169,11 @@ def pt(v) -> str:
     return _variation(v, "pt")
 
 
-def pastille(status: str) -> str:
-    return {"up": "🟢", "flat": "🟠", "down": "🔴"}.get(status, "⚪")
+def pastille(status: str | None) -> str:
+    """Le SIGNE d'une pastille d'état : « + » vent favorable, « = » stable ou partagé,
+    « − » vent contraire, « · » sans statut. Plus d'emoji (charte du 2026-12-07) : le front
+    dessine le rond à la couleur du thème (`hm.js`, `pastille`), le flux RSS garde le signe."""
+    return {"up": "+", "flat": "=", "down": "−"}.get(status, "·")
 
 
 def renvoi(icon: str, label: str, path: str) -> dict:

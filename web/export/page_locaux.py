@@ -189,6 +189,7 @@ def build_locaux(con, frames: dict) -> dict:
             "label": "Part des locaux dans la surface neuve commencée",
             "value": f"{pc['part']:.0f} %",
             "delta": f"{pc['ecart_txt']} vs {REF_LOCAUX[0]}-{REF_LOCAUX[1][-2:]}",
+            "effet": "neutre",   # une part, pas un volume
             "subs": [f"locaux {pc['locaux']} · logements {pc['logements']} (cumuls 12 mois)",
                      f"{pc['part_ref']:.0f} % en moyenne {REF_LOCAUX[0]}-{REF_LOCAUX[1][-2:]}"
                      .replace(".", ",")]})

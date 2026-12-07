@@ -34,6 +34,10 @@ const VARS = Object.entries({
   "border-light": T.ui.borderLight,
   "delta-pos": T.delta.positive,
   "delta-neg": T.delta.negative,
+  "delta-neutre": T.delta.neutral,
+  // Pastilles et étiquettes d'état : fond teinté, texte foncé, rond plein (status.*).
+  ...Object.fromEntries(["up", "flat", "down"].flatMap((k) => [
+    [`etat-${k}-bg`, T.status[k].bg], [`etat-${k}-fg`, T.status[k].fg], [`etat-${k}-dot`, T.status[k].dot]])),
   // La courbe tracée sur le bandeau de l'accueil, et la légende qui l'accompagne.
   "bandeau-realise": T.bandeau.realise,
   "bandeau-prevision": T.bandeau.prevision,
@@ -163,7 +167,6 @@ a[href]:not([class]), a[href]:visited:not([class]) { color: var(--hm-link); }
 abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm-subtle);
   text-underline-offset: 2px; cursor: help; }
 .hm-caption { color: var(--hm-ink); font-size: 0.875rem; margin: 0.2rem 0 1rem; }
-.hm-chips { margin: 0.4rem 0 1.2rem; }
 .hm-takeaways { background: color-mix(in srgb, var(--hm-blue) 12%, transparent); border-left: 4px solid var(--hm-blue);
   border-radius: 8px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 1rem; }
 .hm-takeaways ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
@@ -198,16 +201,32 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-card--metric .hm-card-title { font-size: 0.875rem; font-weight: 400; }
 .hm-card--metric .hm-card-value { font-size: 1.5rem; font-weight: 700; margin: 0.1rem 0 0.25rem; }
 .hm-card-delta { margin: 0 0 0.4rem; }
-/* La pastille de statut de la Synthèse : sous la taille du chiffre, pour que le regard
-   tombe sur le nombre. À taille égale (le rendu de Streamlit, où l'emoji est dans le
-   « ### »), le rond coloré prend le pas sur la valeur qu'il ne fait que qualifier. */
-.hm-card-dot { font-size: 0.8em; }
-.hm-delta { display: inline-flex; align-items: center; font-size: 0.875rem; font-weight: 400;
-  border-radius: 9999px; padding: 2px 9px; line-height: 1.5; }
-.hm-delta.pos { color: var(--hm-delta-pos);
-  background: color-mix(in srgb, var(--hm-delta-pos) 12%, transparent); }
-.hm-delta.neg { color: var(--hm-delta-neg);
-  background: color-mix(in srgb, var(--hm-delta-neg) 12%, transparent); }
+/* Variation (charte du 2026-12-07) : la FLÈCHE dit le sens du chiffre, la COULEUR son
+   effet sur l'activité (hm.js, fonction etiquetteVariation). Étiquette à coins de 4 px : elle se lit, elle
+   ne se clique pas — les pilules sont réservées aux actions. */
+.hm-delta { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem;
+  font-weight: 600; border-radius: 4px; padding: 1px 8px; line-height: 1.5; }
+.hm-delta.pos { color: var(--hm-delta-pos); background: var(--hm-etat-up-bg); }
+.hm-delta.neg { color: var(--hm-delta-neg); background: var(--hm-etat-down-bg); }
+.hm-delta.neutre { color: var(--hm-delta-neutre); background: var(--hm-etat-flat-bg); }
+/* Pastille d'état : un rond plein, le SIGNE en blanc dedans (+ = −) — lisible sans la
+   couleur. Remplace les emoji 🟢 🟠 🔴, dont le dessin changeait d'un système à l'autre. */
+.hm-pastille { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.15em; height: 1.15em; border-radius: 50%; color: var(--hm-bg); font-size: 0.85em;
+  font-weight: 700; line-height: 1; vertical-align: 0.05em; margin-right: 0.4em; }
+.hm-pastille--up { background: var(--hm-etat-up-dot); }
+.hm-pastille--flat { background: var(--hm-etat-flat-dot); }
+.hm-pastille--down { background: var(--hm-etat-down-dot); }
+.hm-card-value .hm-pastille { font-size: 0.6em; vertical-align: 0.3em; }
+/* Étiquette d'état d'un pilier (Synthèse, accueil). */
+.hm-etat { display: inline-flex; align-items: center; padding: 4px 10px; margin: 0 8px 6px 0;
+  border-radius: 4px; font-weight: 600; font-size: 0.98rem; }
+.hm-etat--up { background: var(--hm-etat-up-bg); color: var(--hm-etat-up-fg); }
+.hm-etat--flat { background: var(--hm-etat-flat-bg); color: var(--hm-etat-flat-fg); }
+.hm-etat--down { background: var(--hm-etat-down-bg); color: var(--hm-etat-down-fg); }
+.hm-etat--unknown { background: var(--hm-surface); color: var(--hm-muted); }
+.hm-legende-etat { font-size: 0.875rem; color: var(--hm-muted); margin: 0 0 1.2rem; }
+.hm-chips { margin: 0.4rem 0 0.3rem; }
 /* Renvois de bas de bloc (page Synthèse) : de vrais liens vers les pages de détail,
    présentés en pastilles pour qu'ils se voient comme cliquables — le texte simple
    qu'ils remplacent nommait les onglets sans y mener. */
