@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:49:07+00:00",
+  "generated_at": "2026-12-07T19:25:31+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -70,7 +70,7 @@
           "contenu": "Mensuel, France : nombre de ventes, reconstitué du cumul sur douze mois publié.",
           "producteurs": "IGEDD",
           "format": "csv",
-          "octets": 11805,
+          "octets": 11843,
           "colonnes": [
             "Date",
             "Region",
@@ -78,8 +78,8 @@
             "Type",
             "Transactions"
           ],
-          "lignes": 309,
-          "dernier": "2026-09-01"
+          "lignes": 310,
+          "dernier": "2026-10-01"
         },
         {
           "nom": "ancien.json",
@@ -88,7 +88,7 @@
           "contenu": "Ventes, prix, capacité d'emprunt, accessibilité et repère prix/revenu de l'OCDE, tels que la page les lit.",
           "producteurs": "IGEDD, INSEE, Banque de France, OCDE",
           "format": "json",
-          "octets": 261365
+          "octets": 261594
         }
       ]
     },
@@ -136,7 +136,7 @@
           "contenu": "Mensuel : taux du crédit immobilier, Euribor, OAT 10 ans, confiance des ménages, intentions d'achat, chômage, prix des logements, revenu par ménage, repère prix/revenu de l'OCDE.",
           "producteurs": "INSEE, Banque de France, BCE, OCDE",
           "format": "csv",
-          "octets": 29084,
+          "octets": 29114,
           "colonnes": [
             "Date",
             "Insee_Confiance_Menages",
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 253466
+          "octets": 253893
         }
       ]
     },
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 236655
+          "octets": 236713
         },
         {
           "nom": "synthese.json",
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 157045
+          "octets": 156991
         }
       ]
     },
@@ -208,7 +208,7 @@
           "contenu": "Chaque prévision, horizon par horizon : publiée le jour même (kind = archive, jamais réécrite) ou rétro-simulée (retro), avec la prévision naïve à côté. Le réalisé n'y est pas : il se lit dans ventes_ancien.csv.",
           "producteurs": "modèle du site",
           "format": "csv",
-          "octets": 447440,
+          "octets": 449555,
           "colonnes": [
             "run_date",
             "kind",
@@ -227,8 +227,8 @@
             "lag_intentions",
             "lag_unemployment"
           ],
-          "lignes": 4014,
-          "dernier": "2026-11-30"
+          "lignes": 4032,
+          "dernier": "2026-12-07"
         },
         {
           "nom": "archive_holt_winters.csv",
@@ -237,7 +237,7 @@
           "contenu": "La première prévision de chaque millésime de données, jamais réécrite.",
           "producteurs": "calcul du site",
           "format": "csv",
-          "octets": 818,
+          "octets": 1583,
           "colonnes": [
             "run_date",
             "data_vintage",
@@ -245,8 +245,8 @@
             "horizon",
             "predicted"
           ],
-          "lignes": 18,
-          "dernier": "2026-12-06"
+          "lignes": 36,
+          "dernier": "2026-12-07"
         },
         {
           "nom": "comparaison_modeles.csv",
@@ -274,7 +274,7 @@
           "contenu": "Erreurs par horizon et par épisode.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 429097
+          "octets": 431091
         }
       ]
     },
@@ -289,7 +289,7 @@
           "contenu": "Semestriel puis trimestriel : nombre de ventes, prix médian et prix médian au m², par type de logement. Absents : Moselle, Bas-Rhin, Haut-Rhin, Mayotte.",
           "producteurs": "DGFiP (DVF)",
           "format": "csv",
-          "octets": 593344,
+          "octets": 618649,
           "colonnes": [
             "Date",
             "Department",
@@ -298,8 +298,8 @@
             "PrixMedian",
             "NbVentes"
           ],
-          "lignes": 13670,
-          "dernier": "2025-10-01"
+          "lignes": 14252,
+          "dernier": "2026-04-01"
         },
         {
           "nom": "logements_departements.csv",
@@ -402,7 +402,7 @@
           "contenu": "Les indicateurs comparés par la carte.",
           "producteurs": "DGFiP, SDES, INSEE",
           "format": "json",
-          "octets": 96207
+          "octets": 96186
         }
       ]
     }
