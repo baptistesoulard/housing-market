@@ -43,12 +43,14 @@ viennent d'organismes publics et se réutilisent sous leurs licences, détaillé
 [mentions légales](/mentions-legales) ; la liste complète des sources, avec leurs
 références d'origine, est sur la page [À propos](/a-propos).
 
-<div class="hm-actions">
+```js
+// Les liens vers /donnees/ sont posés en JavaScript, pas en HTML statique : le framework
+// vérifie les liens locaux du Markdown et ne connaît pas ces fichiers, écrits après lui
+// par postbuild.mjs (même raison que pour /flux.xml sur l'accueil).
+display(html`<div class="hm-actions">
   <a class="hm-btn hm-btn--primary" href="/donnees/barometre-logement.xlsx" download>Tout télécharger (classeur Excel)</a>
   <a class="hm-btn" href="/donnees/toutes-les-series.zip" download>Archive ZIP des CSV</a>
-</div>
-
-```js
+</div>`);
 display(html`<div class="hm-meta">Dernière mise à jour du catalogue : ${publie}. Le
   classeur a un onglet par série nationale ; les deux séries mensuelles par département,
   trop longues pour un onglet, sont dans l'archive ZIP.</div>`);
