@@ -1045,3 +1045,33 @@ toutes tes recos et pousse sur main ». Ce qui relève du site public :
 
 Rendu vérifié par `apercu-rendu.yml` (bureau et téléphone, 0 cellule en échec) sur /,
 /previsions, /previsions-passees, /donnees, /methode-prevision, /synthese.
+
+## 2026-12-07 — L'accessibilité indexée sur le revenu
+
+Baptiste pensait l'indice déjà indexé sur les revenus ; il ne l'était pas (mensualité
+constante en euros courants depuis 2015, d'où l'étiquette « à mensualité inchangée » posée
+la veille). Il est désormais indexé.
+
+- **La série.** Revenu disponible brut des ménages, comptes trimestriels base 2020
+  (idbank 011794746, CVS-CJO, M€), divisé par la population au 1er janvier (001641586)
+  interpolée au milieu du trimestre, reportée à plat après le dernier 1er janvier
+  (`fetch_new_sources.build_revenu`). Le fichier garde RDB et population à côté du ratio.
+  Collectée depuis la session cloud par le navigateur (INSEE injoignable du conteneur),
+  somme de contrôle des 311 trimestres identique à la source.
+- **Écartées.** L'indice du salaire mensuel de base (base T2 2017, ne couvre pas 2015 sans
+  raccord) ; le salaire moyen par tête (pas de masse salariale brute dans les comptes
+  trimestriels de la BDM, et la rémunération y inclut les cotisations employeur, cassées
+  par la bascule du CICE en 2019) ; le RDB par ménage (pas de nombre de ménages
+  trimestriel). Limite connue : par habitant, le revenu croît un peu plus vite que par
+  ménage (les ménages se multiplient plus vite que la population), d'où un indice
+  légèrement flatté, de l'ordre de quelques points sur dix ans.
+- **Le calcul.** capidx = facteur de capacité (taux, durée) × revenu, chacun en base 100 =
+  moyenne 2015 (`queries.capacity_accessibility`, `REVENU_COL`) ; `revenu_col=None` rend
+  l'ancienne mesure, référence de la parité pandas. Fiches départementales : 1 000 € par
+  mois aujourd'hui, et en 2015 la même part du revenu national par habitant
+  (`mensualite_2015`, 719 € au T3 2026).
+- **Ce que ça change.** Prêt 25 ans, T3 2026 : 72 à mensualité constante, 101 indexé (le
+  revenu par habitant a pris 39 % depuis 2015, les prix 25 %, la hausse des taux a ôté
+  9 % à la capacité). La courbe indexée culmine à 111 fin 2019 et touche 91 mi-2023. Gironde :
+  −32 % de m² contre 2015 à mensualité constante, −6 % à effort égal. Le graphique de
+  l'ancien trace le revenu à côté de la capacité et des prix.

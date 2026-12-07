@@ -71,11 +71,10 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Données à collecter
 
-- **Accessibilité indexée sur les revenus** — 2026-12-06. La mensualité de référence est
-  en euros courants depuis 2015 ; les pages disent « à mensualité inchangée ». L'indexer
-  sur un revenu publié par l'INSEE (salaire moyen par tête, ou revenu disponible brut par
-  ménage) demande d'ajouter la série à `build_macro_core` et de la valider contre la
-  source : impossible depuis une session cloud (INSEE injoignable).
+- **Accessibilité par ménage plutôt que par habitant** — 2026-12-07. L'indice suit le
+  revenu disponible par habitant (journal 05) ; par ménage, il serait un peu moins
+  flatteur. Demande un nombre de ménages trimestriel (ou l'annuel INSEE interpolé) et la
+  même validation contre la source.
 - **Une série d'exemple « métier » pour Confronter vos ventes** — 2026-12-06. L'exemple
   est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
   production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait
