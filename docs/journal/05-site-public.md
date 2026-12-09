@@ -1167,3 +1167,18 @@ https://claude.ai/artifact/QyrwbK1CCZEaLv8VMC2c3J).
   Synthèse. Tout est relu dans `synthese.json` (qui gagne `deux_lectures` et
   `reliability` dans sa trajectoire) et `changements.json` ; feuille de style d'impression
   propre à la page.
+
+## 2026-12-09 — « Ancien : en reprise » alors que le cumul 12 mois plafonne
+
+Constat (Baptiste) : la Synthèse disait « en reprise » et l'accueil « les ventes anciennes
+progressent » à côté de −6 %. Cause : `plateau_months` mesurait la bande de ±1 % autour du
+DERNIER point ; en octobre 2026 le cumul (947 k) venait de passer sous son plateau
+(956-959 k), il ne restait que 2 mois dans la bande, donc `None`, et la pastille retombait
+sur le +1,3 % sur un an — un effet de base (la hausse date d'octobre-décembre 2025 ; −0,1 %
+sur six mois). Corrections : (1) le plateau se mesure sur l'amplitude de toute la plage
+parcourue (2 × `tol_pct`) et publie `haut`, `haut_date`, `recul_pct` ; un recul d'au moins
+1 % sous le haut se dit (« en léger recul depuis juillet 2026 ») ; (2) un taux annuel ne
+fait « reprise » ou « repli » que si `ana.evolution_cumul` (cumul sur 6 mois) le confirme à
+0,5 % ; (3) quand le verdict va à l'inverse de la pastille, la phrase de l'accueil le dit
+(« Le modèle prévoit pourtant un repli d'ici … »). Le −6 % n'a pas changé : c'est la
+projection du modèle, pas l'état des ventes.

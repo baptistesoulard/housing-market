@@ -64,6 +64,8 @@ def _yoy_kpi(kpis, mom, label, month_label, regime=ana.ADJUSTED_SEQUENTIAL,
     if plateau:
         subs.append(f"au plateau depuis {mois_annee(plateau['since'])} "
                     f"({plateau['months']} mois)")
+        if plateau.get("recul_pct", 0) <= -1.0:
+            subs.append(f"en léger recul depuis {mois_annee(plateau['haut_date'])}")
     if level:
         subs.append(ligne_niveau(level))
     subs.append(f"Dernier mois ({month_label}) : {fmt(kpis['current_val'])}")

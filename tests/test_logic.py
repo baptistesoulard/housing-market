@@ -5,6 +5,7 @@ Pure-Python, runnable standalone (`python tests/test_logic.py`) and pytest-compa
 Covers the highest-value invariants the app relies on: the IGEDD monthly reconstruction,
 the momentum / KPI helpers, the OLS + scenario arithmetic and the forward forecast path.
 """
+import pytest
 import os
 import sys
 
@@ -625,3 +626,23 @@ def test_anchor_of_au_dernier_mois_de_ventes_supprime_la_marche():
     assert abs(fc.anchor_of(model, tx12) - (-12_500.0)) < 1e-6
     # Nouvelle : au dernier mois de ventes, chômage reporté à plat (950 000 − 912 500).
     assert abs(fc.anchor_of(model, tx12, macro=macro, lags=lags) - 37_500.0) < 1e-6
+
+
+def test_plateau_months_survit_a_un_dernier_point_sous_le_plateau():
+    """Octobre 2026 : le cumul 12 mois des ventes anciennes (947 k) vient de passer sous son
+    plateau (956-959 k). Mesuré depuis le dernier point, la bande de ±1 % ne tenait que
+    2 mois et le plateau disparaissait, laissant le +1,3 % sur un an dire « reprise »."""
+    cumul = [935, 943, 952, 955, 958, 953, 948, 953, 959, 959, 956, 956, 947]
+    flux = [cumul[0] / 12] * 12            # douze mois à plat : le cumul vaut cumul[0]
+    for i in range(1, len(cumul)):         # flux_t = cumul_t - cumul_{t-1} + flux_{t-12}
+        flux.append(cumul[i] - cumul[i - 1] + flux[-12])
+    pl = ana.plateau_months(_monthly(flux), "V")
+    assert pl is not None and pl["months"] >= 8
+    assert pl["haut"] == pytest.approx(959) and pl["recul_pct"] < -1.0
+
+
+def test_evolution_cumul_dit_si_la_hausse_annuelle_est_un_effet_de_base():
+    vals = [1000] * 12 + [1100] * 12 + [1100] * 8
+    assert ana.evolution_cumul(_monthly(vals), "V") == 0.0
+    montee = [1000 + 20 * i for i in range(40)]
+    assert ana.evolution_cumul(_monthly(montee), "V") > 0.5

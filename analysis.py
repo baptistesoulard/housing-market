@@ -186,15 +186,21 @@ def headline_momentum(mom, regime):
 
 
 def plateau_months(df, value_col, date_col="Date", tol_pct=1.0, window=12):
-    """Depuis combien de mois le cumul `window` mois ne bouge plus.
+    """Depuis combien de mois le cumul `window` mois reste dans une bande étroite.
 
-    Remonte la série tant que le cumul reste dans ±`tol_pct` % de sa valeur actuelle.
-    Répond à la question qu'un taux de croissance annuel ne peut pas poser : « +5,2 %
-    sur douze mois » décrit une croissance qui peut très bien s'être arrêtée il y a six
-    mois, la base étant basse. Le plateau, lui, se voit tout de suite.
+    Remonte la série tant que l'amplitude du cumul (plus haut moins plus bas, rapportée au
+    niveau actuel) ne dépasse pas 2 × `tol_pct` %. Répond à la question qu'un taux de
+    croissance annuel ne peut pas poser : « +5,2 % sur douze mois » décrit une croissance
+    qui peut très bien s'être arrêtée il y a six mois, la base étant basse.
 
-    Renvoie {"months": int, "since": Timestamp, "level": float} ou None si la série est
-    trop courte, ou si elle bouge encore (moins de trois mois dans la tolérance).
+    La bande se mesure sur TOUTE la plage parcourue, pas autour du dernier point : un
+    dernier point qui vient de glisser sous le plateau (cas des ventes anciennes en
+    octobre 2026, 947 k sous 956-959 k) ne le fait plus disparaître, et le recul est dit.
+
+    Renvoie {"months", "since", "level", "haut", "haut_date", "recul_pct"} ou None si la
+    série est trop courte, ou si elle bouge encore (moins de trois mois dans la bande).
+    `haut` est le plus haut du plateau (dernière occurrence), `recul_pct` l'écart du
+    dernier point à ce haut (≤ 0).
     """
     s = df.dropna(subset=[value_col]).sort_values(date_col)
     if len(s) < window + 3:
@@ -209,13 +215,31 @@ def plateau_months(df, value_col, date_col="Date", tol_pct=1.0, window=12):
     level = float(vals[last_i])
     if level <= 0:
         return None
-    i = last_i
-    while i - 1 >= 0 and valid[i - 1] and abs(vals[i - 1] / level - 1.0) * 100.0 <= tol_pct:
-        i -= 1
+    i, lo, hi = last_i, level, level
+    while i - 1 >= 0 and valid[i - 1]:
+        nlo, nhi = min(lo, vals[i - 1]), max(hi, vals[i - 1])
+        if (nhi - nlo) / level * 100.0 > 2.0 * tol_pct:
+            break
+        lo, hi, i = nlo, nhi, i - 1
     months = last_i - i
     if months < 3:
         return None
-    return {"months": months, "since": pd.Timestamp(dates[i]), "level": level}
+    j = max(k for k in range(i, last_i + 1) if vals[k] == hi)
+    return {"months": months, "since": pd.Timestamp(dates[i]), "level": level,
+            "haut": float(hi), "haut_date": pd.Timestamp(dates[j]),
+            "recul_pct": (level / float(hi) - 1.0) * 100.0}
+
+
+def evolution_cumul(df, value_col, date_col="Date", window=12, months=6):
+    """Variation (%) du cumul `window` mois sur les `months` derniers mois : la
+    confirmation que la tendance annuelle est encore en cours. Un +1,3 % sur un an peut
+    n'être qu'un effet de base (la hausse a eu lieu il y a un an, le cumul n'a plus bougé
+    depuis) ; ce chiffre-ci le dit. None si l'historique est trop court."""
+    s = df.dropna(subset=[value_col]).sort_values(date_col)[value_col]
+    roll = s.rolling(window).sum().dropna()
+    if len(roll) <= months or roll.iloc[-months - 1] <= 0:
+        return None
+    return float(roll.iloc[-1] / roll.iloc[-months - 1] - 1.0) * 100.0
 
 
 # Décennie de référence pour situer un NIVEAU. Choisie, pas trouvée : elle exclut

@@ -168,6 +168,8 @@ def faits(con, frames: dict) -> dict:
         # l'aval (chantiers) divergent, c'est la divergence qui est l'information.
         "pilier_neuf": ana.pillar_neuf(m_permis, m_mises),
         "plateau_tx": ana.plateau_months(roll_va, "Transactions"),
+        # Confirmation du taux annuel par le cumul des six derniers mois (effet de base).
+        "tx_6m": ana.evolution_cumul(roll_va, "Transactions"),
         # Altitude du niveau — l'autre moitié de la question (voir ana.level_context).
         "niveau": {"permis": ana.level_context(roll_sit, "Permis"),
                    "mises": ana.level_context(roll_sit, "MisesEnChantier"),
@@ -252,7 +254,14 @@ def rediger(f: dict) -> dict:
     pill_neuf = pn["status"]
     # Ancien : un plateau EST un état stable, et il se lit sur le niveau — plus fiable
     # qu'un taux de croissance annuel dont la base est basse (voir plateau_months).
+    # Un taux annuel ne fait « reprise » (ou « repli ») que si les six derniers mois le
+    # confirment : un +1,3 % sur un an dont toute la hausse date d'il y a dix mois est un
+    # effet de base, pas une reprise (octobre 2026 : cumul 947 k, 959 k en juillet).
     pill_ancien = "flat" if plateau_tx else statut_annuel(head["tx"]["value"])
+    tx_6m = f.get("tx_6m")
+    if pill_ancien != "flat" and tx_6m is not None:
+        if (pill_ancien == "up" and tx_6m < 0.5) or (pill_ancien == "down" and tx_6m > -0.5):
+            pill_ancien = "flat"
     pill_fin = _statut_taux(dr_yr)
 
     # Des mots de tous les jours (2026-10-04) : « amont en repli » et « en durcissement »
@@ -261,6 +270,8 @@ def rediger(f: dict) -> dict:
     w_market = {"up": "en reprise", "flat": "stable", "down": "en repli"}
     w_fin = {"up": "moins cher", "flat": "stable", "down": "plus cher"}
     w_ancien = f"au plateau depuis {plateau_tx['months']} mois" if plateau_tx else w_market[pill_ancien]
+    if plateau_tx and plateau_tx.get("recul_pct", 0) <= -1.0:
+        w_ancien += ", en léger recul"
     pillars = [
         {"key": "neuf", "label": "Neuf", "status": pill_neuf, "word": pn["word"]},
         {"key": "ancien", "label": "Ancien", "status": pill_ancien, "word": w_ancien},
@@ -288,6 +299,8 @@ def _resume(f: dict, pill_ancien: str, pill_fin: str) -> str:
     plateau_tx, pn, taux = f["plateau_tx"], f["pilier_neuf"], f["taux"]
     if plateau_tx:
         ancien = f"les ventes de logements anciens plafonnent depuis {plateau_tx['months']} mois"
+        if plateau_tx.get("recul_pct", 0) <= -1.0 and plateau_tx.get("haut_date") is not None:
+            ancien += f" (en léger recul depuis {mois_annee(plateau_tx['haut_date'])})"
     else:
         ancien = {"up": "les ventes de logements anciens progressent",
                   "flat": "les ventes de logements anciens sont stables",
@@ -304,7 +317,15 @@ def _resume(f: dict, pill_ancien: str, pill_fin: str) -> str:
     if taux is not None:
         credit += f" ({taux['now']:.2f} %".replace(".", ",")
         credit += f", {pt(taux['sur_un_an'])} sur un an)" if taux["sur_un_an"] is not None else ")"
-    return f"Aujourd'hui, {ancien}, {neuf} et {credit}."
+    phrase = f"Aujourd'hui, {ancien}, {neuf} et {credit}."
+    # Le présent ne doit pas contredire sans le dire la projection affichée au-dessus :
+    # quand le modèle va dans l'autre sens que l'état des ventes, la phrase le nomme.
+    verdict = f.get("verdict")
+    if verdict and verdict["direction"] == "baisse" and pill_ancien != "down":
+        phrase += f" Le modèle prévoit pourtant un repli d'ici {verdict['target_month']}."
+    elif verdict and verdict["direction"] == "hausse" and pill_ancien != "up":
+        phrase += f" Le modèle prévoit pourtant une hausse d'ici {verdict['target_month']}."
+    return phrase
 
 
 def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
@@ -336,6 +357,8 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
     anc = f"**Ancien** : {abrege(k['tx']['current_12m'])} ventes sur 12 mois" + _altitude(niv["tx"])
     if plateau_tx:
         anc += f", mais au plateau depuis {mois_annee(plateau_tx['since'])}"
+        if plateau_tx.get("recul_pct", 0) <= -1.0:
+            anc += f" et en léger recul depuis {mois_annee(plateau_tx['haut_date'])}"
     neu = f"**Neuf** : {abrege(k['mises']['current_12m'])} chantiers" + _altitude(niv["mises"])
     if stock:
         neu += (f", sur un stock de {milliers(stock['encours'])} invendus qui met "

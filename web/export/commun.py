@@ -237,6 +237,8 @@ def ligne_momentum(head, trend_12m=None, plateau=None, exact=None) -> str:
         parts.append("tendance 12 mois : " + pct(trend_12m))
     if plateau is not None:
         parts.append(f"au plateau depuis {mois_annee(plateau['since'])}")
+        if plateau.get("recul_pct", 0) <= -1.0:
+            parts.append(f"en léger recul depuis {mois_annee(plateau['haut_date'])}")
     if exact is not None:
         parts.append("total exact : " + milliers(exact))
     return " · ".join(parts)

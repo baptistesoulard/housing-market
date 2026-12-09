@@ -46,7 +46,9 @@ def _faits(**maj):
         "momentum": {"permis": _head(-3.6), "mises": _head(-0.5), "tx": _head(4.3, True)},
         "pilier_neuf": {"status": "flat", "kind": "amont_repli", "amont": "down",
                         "aval": "flat", "word": "permis en recul"},
-        "plateau_tx": {"months": 7, "since": pd.Timestamp("2025-12-01"), "level": 956_000},
+        "plateau_tx": {"months": 7, "since": pd.Timestamp("2025-12-01"), "level": 956_000,
+                       "haut": 956_000, "haut_date": pd.Timestamp("2026-07-01"), "recul_pct": 0.0},
+        "tx_6m": 3.0,
         "niveau": {"permis": _niveau(-18.0, 9.0), "mises": _niveau(-23.0, 10.0),
                    "tx": _niveau(17.0, 74.0)},
         "individuel_pur": {"seq": 8.3, "annuel": 22.8},
@@ -205,3 +207,30 @@ def test_aucune_famille_de_produits_n_est_nommee():
         texte = _tout_le_texte(ps.rediger(f))
         for mot in ("fermetures", "menuiseries", "sécurité", "domotique"):
             assert mot not in texte, mot
+
+
+def test_ancien_ne_dit_pas_reprise_quand_la_hausse_annuelle_est_un_effet_de_base():
+    """Octobre 2026 : +1,3 % sur un an, mais cumul à −0,1 % sur six mois et sous son haut."""
+    plateau = {"months": 11, "since": pd.Timestamp("2025-11-01"), "level": 947_000,
+               "haut": 959_000, "haut_date": pd.Timestamp("2026-07-01"), "recul_pct": -1.25}
+    r = ps.rediger(_faits(momentum={**_faits()["momentum"], "tx": _head(1.3, True)},
+                          plateau_tx=plateau, tx_6m=-0.1))
+    anc = next(p for p in r["pillars"] if p["key"] == "ancien")
+    assert anc["status"] == "flat" and "plateau" in anc["word"] and "recul" in anc["word"]
+    assert "progressent" not in r["resume"] and "juillet 2026" in r["resume"]
+    # sans plateau détecté, un taux annuel non confirmé ne fait pas « reprise » non plus
+    r2 = ps.rediger(_faits(momentum={**_faits()["momentum"], "tx": _head(1.3, True)},
+                           plateau_tx=None, tx_6m=-0.1))
+    assert next(p for p in r2["pillars"] if p["key"] == "ancien")["status"] == "flat"
+    # confirmé : « reprise » reste possible
+    r3 = ps.rediger(_faits(momentum={**_faits()["momentum"], "tx": _head(5.0, True)},
+                           plateau_tx=None, tx_6m=3.0))
+    assert next(p for p in r3["pillars"] if p["key"] == "ancien")["status"] == "up"
+
+
+def test_resume_nomme_la_projection_quand_elle_contredit_le_present():
+    r = ps.rediger(_faits(plateau_tx=None, tx_6m=3.0,
+                          momentum={**_faits()["momentum"], "tx": _head(5.0, True)}))
+    assert "Le modèle prévoit pourtant un repli d'ici mars 2027." in r["resume"]
+    r = ps.rediger(_faits(verdict=None))
+    assert "pourtant" not in r["resume"]
