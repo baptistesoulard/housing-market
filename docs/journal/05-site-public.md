@@ -1182,3 +1182,31 @@ fait « reprise » ou « repli » que si `ana.evolution_cumul` (cumul sur 6 mois
 0,5 % ; (3) quand le verdict va à l'inverse de la pastille, la phrase de l'accueil le dit
 (« Le modèle prévoit pourtant un repli d'ici … »). Le −6 % n'a pas changé : c'est la
 projection du modèle, pas l'état des ventes.
+
+## 2026-12-11 — Les onglets marché vus par un industriel des matériaux
+
+Audit demandé par Baptiste du point de vue d'un comité de direction d'industriel des
+matériaux et d'un responsable de la planification de la demande ; audit et maquette :
+https://claude.ai/artifact/UocJ5fXfnUxDeNXfPsbhms, lots A à D validés.
+
+- Constat central : le crédit est déjà engagé à la hausse par l'OAT (étage 1 du modèle de
+  taux), mais ce n'était visible que sur /methode-prevision ; la prévision centrale, elle,
+  reporte le dernier taux à plat. Le signal est maintenant en tête de Synthèse et de la page
+  Crédit, avec le mois où son effet arrive sur les ventes (décalage de l'étage 2), et la
+  phrase dit qu'il est hors de la prévision centrale.
+- Un industriel compte en m² et par marché final : la Synthèse ouvre sur quatre tuiles
+  (m² de logements, m² de locaux, ventes anciennes, second œuvre) avec mini-courbe et
+  bande de normale, puis le mélange des types en m² (barres d'écart à la normale). Les
+  résidences gérées sortent du collectif : leur envolée masquait le creux du collectif
+  classique.
+- Les réservations du neuf se comptent tous acquéreurs (particuliers, bailleurs sociaux,
+  institutionnels) : les seuls particuliers sous-estimaient la demande qui lance les
+  chantiers.
+- « Ce que le site sait de chaque horizon » : la fiabilité par plage, en mois nommés, et
+  le verdict placé dans sa plage ; répond à la question du planificateur (sur quel horizon
+  s'appuyer).
+- La courbe de l'ancien porte la prévision et sa fourchette ; neuf et ancien portent la
+  bande de normale 2010-19.
+- Aperçu relu avant fusion : barre +79 % contre phrase 78 % (double arrondi), corrigé par un
+  entier unique (`ecart_entier`).
+

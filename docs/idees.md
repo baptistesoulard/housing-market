@@ -15,6 +15,15 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 *(ajouter ici ; trier à la séance suivante)*
 
+- **Hystérésis des pastilles d'état** — 2026-12-11 (audit industriel). Une pastille peut
+  basculer d'un mois sur l'autre sur un écart minime (le crédit l'a fait). Un seuil
+  d'entrée plus haut que le seuil de sortie stabiliserait la lecture : décision d'auteur.
+- **Replier « Pourquoi pas de prévision du neuf »** sur la page Neuf — 2026-12-11. Section
+  longue en milieu de page ; la passer en `<details>` est un changement visuel à maquetter.
+- **Le crédit projeté dans la prévision centrale (mesure E1)** — 2026-12-11. Remplacer le
+  report à plat du taux par le chemin de l'étage 1 sur les mois où l'OAT est publiée : une
+  correction sans paramètre, à faire passer par sa porte (journal 06).
+
 - **Locaux : passer la référence du niveau de 2013-19 à 2010-19 ?** — 2026-12-06.
   2013-19 avait été choisi parce que la série SDES commençait en 2013 ; depuis le
   millésime de novembre 2026 elle remonte à 2002 (national et départements). 2010-19

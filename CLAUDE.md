@@ -301,8 +301,9 @@ Détail et mesures : journal 06.
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script
   tiers : c'est la promesse des mentions légales. Seule exception, l'image du compteur.
 - **Ce que le site garde dans le navigateur est déclaré dans les mentions légales** : le
-  dernier département consulté (`hm-departement`) et, seulement si la case est cochée, le
-  fichier de « Confronter vos ventes » (`hmCompanySales`). Toute nouvelle clé
+  dernier département consulté (`hm-departement`), la période de la frise des années
+  (`hm.period.v1`) et, seulement si la case est cochée, le fichier de « Confronter vos
+  ventes » (`hmCompanySales`). Toute nouvelle clé
   `localStorage` s'y ajoute, et chaque accès reste dans un `try`.
 - **La charte graphique (maquette validée le 2026-12-07, journal 05)** : une encre, un accent,
   des neutres, tout dans `web/theme.json`. Le CODE DES DONNÉES est `donnees`, le même partout :
@@ -332,7 +333,19 @@ Détail et mesures : journal 06.
   identifiant entre accents graves à ces endroits.
 - **Neuf et ancien sont jumelles** : mêmes sections de tête, même intitulé, même ordre,
   renvois croisés. Le socle garantit la forme, pas le sens — quand ils divergent, le
-  sens gagne.
+  sens gagne. Sur le neuf, les résidences gérées sont un segment À PART du collectif
+  (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
+- **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
+  le 2026-12-11, journal 05) : signal du mois, tuiles en m² (neuf, locaux) puis ventes
+  anciennes et second œuvre, mélange des types, « ce que le site sait de chaque horizon »,
+  cartes par bloc (`cle`), « depuis le mois dernier ». Les piliers et « À retenir » restent
+  dans `synthese.json` (accueil, fiche) sans s'afficher. Le signal crédit vient de
+  `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
+  tait sous `SIGNAL_CREDIT_PT` d'écart projeté. Le crédit projeté par l'étage 1 n'entre PAS
+  dans la prévision centrale (taux reporté à plat) : chaque page qui le montre le dit.
+- **`marketChart` porte la normale et la prévision** : `bande` (période de référence en
+  gris), `prevision` (trajectoire et fourchette, vue cumul 12 mois seulement, code des
+  données). La prévision n'est tracée que sur l'ancien, seul indicateur prévu.
 - **Pages départementales** : une route paramétrée (`src/departement/[code].md`) ;
   `FileAttachment` n'y marche pas (vérifié), les données sont copiées par `postbuild.mjs` à
   `/data/departements/<code>.json` et lues par `fetch()`. Budget 10 Ko par fichier, écrits
