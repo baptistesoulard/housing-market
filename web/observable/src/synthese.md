@@ -4,10 +4,11 @@ toc: true
 ---
 
 ```js
-import {ui} from "./components/theme.js";
-import {filterYears, withCsvExport, cadreGraphique, enParagraphes, pastilleEtat, pastilleEnTete, etiquetteEtat, TIP} from "./components/hm.js";
+import {ui, donnees} from "./components/theme.js";
+import {filterYears, withCsvExport, cadreGraphique, enParagraphes, pastilleEtat, TIP} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 const data = await FileAttachment("./data/synthese.json").json();
+const journal = await FileAttachment("./data/changements.json").json();
 ```
 
 ```js
@@ -19,37 +20,72 @@ const rangeS = Generators.input(periodFilter({min: data.period.min, max: data.pe
 ```
 
 ```js
-// --- Rendu des pastilles par pilier ------------------------------------------------
-function chip(p) {
-  return etiquetteEtat(p);
+// --- Tuiles des marchés finaux, mini-courbes, mix, horizons (refonte du 2026-12-11) ---
+// Tout ce qui est chiffré vient de synthese.json (page_synthese._marches, _mix,
+// _horizons, _signal) : la page ne fait que poser les éléments.
+function sparkline(t, w = 220) {
+  const rows = t.spark.map((d) => ({date: new Date(d.date), v: d.v}));
+  const marks = [];
+  // La période de référence en bande grise, et la normale en pointillé gris : c'est
+  // l'« écart à la normale » de la ligne du dessous, rendu visible.
+  if (t.ref) marks.push(Plot.rectX([{a: new Date(`${t.ref[0]}-01-01`), b: new Date(`${+t.ref[1] + 1}-01-01`)}],
+    {x1: "a", x2: "b", fill: ui.borderLight}));
+  if (t.normale != null) marks.push(Plot.ruleY([t.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}));
+  if (t.pivot != null) marks.push(Plot.ruleY([t.pivot], {stroke: donnees.comparaison}));
+  marks.push(Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.6}));
+  marks.push(Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 2.5}));
+  marks.push(Plot.tip(rows, Plot.pointerX({x: "date", y: "v", ...TIP,
+    title: (d) => `${d3.utcFormat("%m/%Y")(d.date)} : ${d.v.toLocaleString("fr-FR")} ${t.unite}`})));
+  return Plot.plot({width: w, height: 62, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
+    x: {axis: null}, y: {axis: null, nice: false}, marks});
 }
 
-// **gras** markdown minimal → <strong> (les puces « à retenir » en contiennent).
-function bold(s) {
-  const parts = s.split(/\*\*(.+?)\*\*/g);
-  return parts.map((t, i) => (i % 2 ? html`<strong>${t}</strong>` : t));
+function tuile(t) {
+  return html`<div class="hm-tuile">
+    <div class="hm-card-title">${t.titre}</div>
+    <div class="hm-card-value">${pastilleEtat(t.pastille)} ${t.valeur}</div>
+    <div class="hm-tuile-rythme">${t.rythme}</div>
+    ${sparkline(t)}
+    <div class="hm-tuile-niveau">${t.niveau}${t.ref ? " (bande grise)" : ""}</div>
+    ${t.lien ? html`<a href=".${t.lien.path}">${t.lien.label}</a>` : ""}
+  </div>`;
+}
+
+function mixBarres(m) {
+  const max = Math.max(...m.lignes.map((l) => Math.abs(l.gap_pct)), 1);
+  return html`<div class="hm-mix">${m.lignes.map((l) => {
+    const w = Math.abs(l.gap_pct) / max * 50;
+    const style = l.gap_pct < 0 ? {right: "50%", width: `${w}%`, background: donnees.prevision}
+                                : {left: "50%", width: `${w}%`, background: "var(--hm-blue)"};
+    return html`<div class="hm-mix-ligne"><span>${l.label}</span>
+      <div class="hm-mix-rail" role="img" aria-label=${`${l.label} : ${l.gap_pct.toLocaleString("fr-FR")} %`}><span style=${style}></span><i></i></div>
+      <b>${(l.gap_pct > 0 ? "+" : l.gap_pct < 0 ? "−" : "") + Math.abs(Math.round(l.gap_pct))} %</b></div>`;
+  })}</div>`;
+}
+
+// Le crédit observé et le chemin que l'étage 1 tire des OAT déjà publiées : la même
+// projection que la page Méthode. Réalisé en encre, OAT en gris (comparaison),
+// projection en brique pointillée — le code des données.
+function courbeCredit(C, w = 420) {
+  if (!C || !C.projete?.length) return "";
+  const pts = (l) => l.map((d) => ({date: new Date(d.date), v: d.v}));
+  const obs = pts(C.credit), oat = pts(C.oat);
+  const proj = [obs.at(-1), ...pts(C.projete)];
+  return Plot.plot({width: w, height: 170, marginLeft: 38, marginRight: 50, marginBottom: 22,
+    x: {label: null, ticks: 4}, y: {label: null, grid: true, tickFormat: (v) => v + " %"},
+    marks: [
+      Plot.lineY(oat, {x: "date", y: "v", stroke: donnees.comparaison, strokeWidth: 1.4}),
+      Plot.lineY(obs, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+      Plot.lineY(proj, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5,3"}),
+      Plot.text(proj.slice(-1), {x: "date", y: "v", text: (d) => d.v.toFixed(2).replace(".", ",") + " %", dx: 6, textAnchor: "start", fill: donnees.prevision, fontWeight: 700}),
+      Plot.text(obs.slice(-1), {x: "date", y: "v", text: () => "crédit", dy: 14, fill: donnees.realise}),
+      Plot.text(oat.slice(-1), {x: "date", y: "v", text: () => "OAT", dy: -9, fill: donnees.comparaison}),
+    ]});
 }
 
 function card(c) {
-  // Échelle st.metric (hm-card--metric), comme les cartes des autres pages. Ces cartes
-  // reprenaient l'échelle du markdown `**libellé**` + `### valeur` d'app.py — 16 px de
-  // libellé et 28 px de valeur : trois blocs de quatre à cette taille écrasaient le
-  // reste de la page. La pastille de statut est ramenée sous la taille du chiffre
-  // (voir .hm-card-dot) pour que ce soit le nombre qu'on lise en premier, pas le rond.
-  // Deux sous-lignes, et c'est délibéré : `sub` porte le MOMENTUM (le rythme tourne-t-il),
-  // `level` l'ALTITUDE (où se situe ce niveau dans son histoire). Les fondre en une seule
-  // ligne les mettrait sur le même plan alors qu'elles répondent à deux questions ; les
-  // séparer laisse l'œil s'arrêter à la première et descendre à la seconde s'il veut
-  // dimensionner plutôt que suivre. `level` est absent ou vide sur les cartes qui n'ont
-  // pas d'historique comparable (ECLN, soldes d'opinion, jalons).
-  //
-  // Rendues en <ul>/<li> plutôt qu'en deux <div> empilées : chaque ligne est elle-même
-  // une phrase longue à plusieurs faits (jointe par des « · »), qui prend souvent deux
-  // lignes visuelles à elle seule. Deux paragraphes qui wrappent tous les deux devenaient
-  // indiscernables l'un de l'autre — rien ne marquait où « sub » s'arrêtait et où
-  // « level » commençait. Une puce par ligne logique règle ça sans rien inventer : le
-  // bloc « À retenir » de cette même page utilise déjà un <ul>, c'est le même vocabulaire
-  // visuel plutôt qu'un ajout ad hoc.
+  // Une sous-ligne par question (rythme, puis niveau) : voir l'historique de cette
+  // fonction dans le journal 05. Le centile et le total exact ont quitté les tuiles.
   const subs = [c.sub, c.level].filter(Boolean);
   return html`<div class="hm-card hm-card--metric">
     <div class="hm-card-title">${c.title}</div>
@@ -70,27 +106,27 @@ function card(c) {
 
 # Synthèse — vue d'ensemble du marché
 
-Où en est le marché immobilier français, du présent vers l'avenir : ce qui se construit et
-se vend aujourd'hui, ce qui est déjà autorisé — sans lui prêter d'avance sur les chantiers,
-que le site a mesurée et n'a pas trouvée —, les conditions de crédit qui pilotent la suite,
-et où le modèle du site voit le marché à six mois.
+Les marchés finaux du bâtiment, vus d'un seul coup : ce qui se construit en logements et en
+locaux non résidentiels, compté en mètres carrés parce que c'est l'unité de qui fournit les
+chantiers, puis les ventes de logements anciens, qui déclenchent une part des travaux de
+rénovation, et l'activité du second œuvre. Chaque tuile porte son rythme récent et son
+écart à une période normale, tracée en gris sur la mini-courbe.
 
-Chaque chiffre porte son rythme récent **et** son niveau, parce qu'une pente ne dit rien de
-l'altitude : un marché qui progresse vite depuis un creux profond reste un petit marché.
-Chiffres nationaux, d'organismes publics ; la méthode est détaillée sous « Comment lire
-cette page », et les erreurs passées du modèle sur « Le modèle face au réel ».
+Viennent ensuite le mélange des types de logement, ce que le site peut dire de chaque
+horizon jusqu'à dix-huit mois, et les conditions de crédit qui pilotent la suite. Chiffres
+nationaux d'organismes publics ; la méthode est sous « Comment lire cette page », les
+erreurs passées du modèle sur « Le modèle face au réel ».
 
-
-<div class="hm-chips">${data.pillars.map(chip)}</div>
-
-<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
-
-<div class="hm-takeaways">
-  <strong>À retenir</strong>
-  <ul>${data.takeaways.map((t) => { const [p, reste] = pastilleEnTete(t); return html`<li>${p}${bold(reste)}</li>`; })}</ul>
-</div>
-
-<div class="hm-shortcuts"><span class="lead">Et chez vous :</span><a class="hm-shortcut" href="./carte">prix, ventes et logements commencés dans votre département</a></div>
+```js
+// Le signal du mois : n'existe que quand une règle le déclenche (page_synthese._signal).
+const S = data.signal;
+if (S) display(html`<div class="hm-signal ${S.status === "up" ? "hm-signal--up" : ""}">
+  <div><div class="hm-card-title">${pastilleEtat(S.pastille)} Signal du mois</div>
+    <div class="hm-signal-titre">${S.titre}</div>
+    <div class="hm-signal-texte">${S.texte} <a href=".${S.lien.path}">${S.lien.label}</a></div></div>
+  <div class="hm-signal-courbe">${courbeCredit(S.courbe)}</div>
+</div>`);
+```
 
 <div class="hm-meta">Dernières données — ${data.freshness.join(" · ")}</div>
 
@@ -99,18 +135,56 @@ cette page », et les erreurs passées du modèle sur « Le modèle face au rée
   <div class="hm-caption">${enParagraphes(data.how_to_read)}</div>
 </details>
 
-## Les chiffres, du présent vers l'avenir
+## Vos marchés, aujourd'hui
+
+<div class="hm-tuiles">${data.marches.map(tuile)}</div>
+
+<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
 
 ```js
-// --- Les trois blocs de cartes (Activité / Financement / Perspective) --------------
-for (const b of data.blocks) {
-  display(html`<h3>${b.title}</h3>`);
-  display(html`<div class="hm-grid">${b.cards.map(card)}</div>`);
-  // Renvois vers les pages de détail. Le JSON donne le chemin canonique de la barre
-  // latérale (« /neuf ») ; l'href est relatif à cette page, qui est la racine du site.
+const MIX = data.mix;
+if (MIX) {
+  display(html`<h3>Ce qui se construit : surface de logements commencée, écart à la normale ${MIX.ref_label}, par type</h3>`);
+  display(mixBarres(MIX));
+  display(html`<div class="hm-caption">${MIX.phrase} <a href=".${MIX.lien.path}#en-m-ce-que-voient-les-materiaux">Volume, mix et taille sur ${MIX.lien.label}</a></div>`);
+}
+```
+
+<div class="hm-shortcuts"><span class="lead">Et chez vous :</span><a class="hm-shortcut" href="./carte">prix, ventes et logements commencés dans votre département</a></div>
+
+## Ce que le site sait de chaque horizon
+
+```js
+const H = data.horizons;
+if (H) {
+  display(html`<div class="hm-horizons">${H.plages.map((p) => html`<div class="hm-horizon"><b>${p.titre}</b>${p.texte}</div>`)}</div>`);
+  display(html`<div class="hm-caption">Plages de 1 à 6, 7 à 12 et 13 à 18 mois, comptées depuis le dernier mois de ventes publié (${H.depuis}) ; la fiabilité vient des prévisions passées du modèle. Pour le neuf, aucune prévision : mesurés sur cette série, les permis n'annoncent pas les chantiers. <a href=".${H.lien.path}">${H.lien.label}</a></div>`);
+}
+```
+
+## Le détail, carte par carte
+
+```js
+// Les cartes de détail : le neuf (autorisations, transformation, réservations, stock) et
+// le financement. Les ventes anciennes et la prévision sont déjà portées plus haut.
+const blocs = Object.fromEntries(data.blocks.map((b) => [b.cle, b]));
+const stock = (blocs.aujourdhui?.cards ?? []).filter((c) => c.title.startsWith("Stock"));
+for (const [titre, b, extra] of [["Le neuf : autorisations, ventes de programmes, stock", blocs.autorisations, stock],
+                                 ["Financement", blocs.financement, []]]) {
+  if (!b) continue;
+  display(html`<h3>${titre}</h3>`);
+  display(html`<div class="hm-grid">${[...b.cards, ...extra].map(card)}</div>`);
   display(html`<div class="hm-shortcuts"><span class="lead">→ détail :</span>${
     b.links.map((l) => html`<a class="hm-shortcut" href=".${l.path}">${l.label}</a>`)}</div>`);
 }
+```
+
+```js
+// Depuis le mois dernier : le journal des changements (changements.json), les trois
+// dernières publications.
+display(html`<h3>Depuis le mois dernier</h3>`);
+display(html`<ul class="hm-journal">${journal.entrees.slice(0, 3).map((e) => html`<li><b>${new Date(e.date).toLocaleDateString("fr-FR", {day: "numeric", month: "long"})}</b> — ${e.items.join(" ")}</li>`)}</ul>`);
+display(html`<div class="hm-meta"><a href="./#revenir">Tout le journal et le flux RSS</a> · <a href="./fiche">la fiche du mois</a></div>`);
 ```
 
 ---

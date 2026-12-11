@@ -234,3 +234,63 @@ def test_resume_nomme_la_projection_quand_elle_contredit_le_present():
     assert "Le modèle prévoit pourtant un repli d'ici mars 2027." in r["resume"]
     r = ps.rediger(_faits(verdict=None))
     assert "pourtant" not in r["resume"]
+
+
+# ---------------- Marchés finaux, signal du mois, mix, horizons (2026-12-11) ----------------
+def _credit(projete, now=3.23):
+    return {"now": now, "sur_un_an": 0.2, "oat": 4.89, "oat_sur_un_an": 1.45, "ecart": -1.66,
+            "ecart_moyen": 0.6, "ecart_plus_bas_avant": None, "ecart_depuis": 2003, "lag": 7,
+            "projete": projete, "projete_date": pd.Timestamp("2027-05-01"),
+            "premier_mois": pd.Timestamp("2026-11-01"), "courbe": None}
+
+
+def _verdict_lag(**maj):
+    v = {"direction": "baisse", "change_pct": -6.5, "target_month": "juin 2027",
+         "target_date": "2027-06-01", "horizon": 8, "predicted": 885_000, "lo": 805_000,
+         "hi": 961_000, "reliability": {"direction": 0.75, "n": 206},
+         "pourquoi": {"entrees": [{"cle": "kr", "lag": 10}]}}
+    v.update(maj)
+    return v
+
+
+def test_signal_credit_se_tait_sous_le_seuil():
+    """Un bandeau qui parle chaque mois ne signale plus rien : sous 0,3 pt d'écart entre le
+    crédit projeté et le crédit observé, pas de signal."""
+    assert ps.rediger(_faits(credit_engage=_credit(3.40)))["signal"] is None
+    assert ps.rediger(_faits())["signal"] is None          # faits sans la clé : pas d'erreur
+
+
+def test_signal_credit_dit_le_sens_et_le_mois_de_l_effet():
+    s = ps.rediger(_faits(credit_engage=_credit(4.15), verdict=_verdict_lag()))["signal"]
+    assert s["status"] == "down" and "renchérir" in s["titre"] and "4,15 %" in s["titre"]
+    # Premier mois projeté (novembre 2026) + 10 mois de décalage : septembre 2027, après
+    # le mois visé par la prévision, et la phrase le dit.
+    assert "septembre 2027" in s["texte"] and "après le mois visé" in s["texte"]
+    baisse = ps.rediger(_faits(credit_engage=_credit(2.70), verdict=_verdict_lag()))["signal"]
+    assert baisse["status"] == "up" and "baisser" in baisse["titre"]
+
+
+def test_mix_accorde_et_porte_le_sens_par_le_mot():
+    mix = [{"type": "Maison Individuelle Pure", "gap_pct": -43.3, "ref_label": "2010-19", "m2_par_logement": 113},
+           {"type": "Logement en Résidence", "gap_pct": 78.5, "ref_label": "2010-19", "m2_par_logement": 48},
+           {"type": "Logement Collectif", "gap_pct": -16.1, "ref_label": "2010-19", "m2_par_logement": 63}]
+    m = ps.rediger(_faits(mix=mix))["mix"]
+    assert m["phrase"].startswith("La maison individuelle pure (113 m² par logement, le plus grand) est 43 % sous sa normale")
+    assert "les résidences gérées (48 m² par logement) sont 78 % au-dessus de leur normale" in m["phrase"]
+    assert not re.search(r"[-−]\d", m["phrase"])        # le sens est dit, jamais signé
+    assert [l["gap_pct"] for l in m["lignes"]] == sorted(l["gap_pct"] for l in m["lignes"])
+
+
+def test_horizons_nomment_les_mois_et_placent_le_verdict():
+    h = {"blocs": [{"bloc": "1-3", "skill_pct": -50.0}, {"bloc": "4-6", "skill_pct": 1.5},
+                   {"bloc": "7-12", "skill_pct": 27.8}, {"bloc": "13-18", "skill_pct": 40.1}],
+         "premier_mois": pd.Timestamp("2026-11-01"),
+         "informatif_jusqu_a": pd.Timestamp("2027-08-01"), "dernier_observe": 947_000.0}
+    r = ps.rediger(_faits(horizons=h, verdict=_verdict_lag(), credit_engage=_credit(4.15)))["horizons"]
+    p = r["plages"]
+    assert [x["titre"] for x in p] == ["Jusqu'à avril 2027", "De mai 2027 à octobre 2027",
+                                       "De novembre 2027 à avril 2028"]
+    assert "moins bien à un ou trois mois" in p[0]["texte"]          # la naïve y gagne
+    assert "885 k" in p[1]["texte"] and "après août 2027" in p[1]["texte"].lower()
+    assert "4,15 %" in p[2]["texte"]       # l'effet du crédit (mai 2027 + 10 mois) tombe ici
+    assert r["depuis"] == "octobre 2026"

@@ -216,6 +216,36 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-etat--down { background: var(--hm-etat-down-bg); color: var(--hm-etat-down-fg); }
 .hm-etat--unknown { background: var(--hm-surface); color: var(--hm-muted); }
 .hm-legende-etat { font-size: 0.875rem; color: var(--hm-muted); margin: 0 0 1.2rem; }
+/* Synthese par marche final (2026-12-11, maquette validee) : le signal du mois dans
+   l'encadre « Attention » (fond brique pale, sans liseré), les tuiles des marchés avec
+   leur mini-courbe, les barres du mix et les trois horizons. */
+.hm-signal { background: var(--hm-etat-down-bg); border-radius: 10px; padding: 1rem 1.2rem;
+  margin: 1rem 0 0.6rem; display: grid; gap: 0.4rem 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
+.hm-signal--up { background: var(--hm-etat-up-bg); }
+.hm-signal-titre { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0.15rem 0 0.4rem; }
+.hm-signal-texte { font-size: 0.95rem; line-height: 1.55; }
+.hm-signal-courbe { background: var(--hm-bg); border-radius: 6px; padding: 0.3rem; }
+.hm-tuiles { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.hm-tuile { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
+  display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.hm-tuile .hm-card-title { font-size: 0.875rem; font-weight: 400; }
+.hm-tuile .hm-card-value { font-size: 1.6rem; font-weight: 700; margin: 0.1rem 0; }
+.hm-tuile-rythme { font-size: 0.875rem; }
+.hm-tuile-niveau { font-size: 0.8rem; color: var(--hm-muted); line-height: 1.4; }
+.hm-tuile a { font-size: 0.8rem; margin-top: auto; }
+.hm-mix { max-width: 48rem; margin: 0.4rem 0; }
+.hm-mix-ligne { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 4.2rem;
+  gap: 0.6rem; align-items: center; font-size: 0.9rem; padding: 0.15rem 0; }
+.hm-mix-rail { position: relative; height: 14px; background: var(--hm-surface); }
+.hm-mix-rail span { position: absolute; top: 0; height: 14px; }
+.hm-mix-rail i { position: absolute; left: 50%; top: -3px; width: 1px; height: 20px; background: var(--hm-ink); }
+.hm-horizons { display: grid; gap: 1.2rem; margin: 0.6rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.hm-horizon { border-top: 3px solid var(--hm-ink); padding-top: 0.5rem; font-size: 0.92rem; line-height: 1.5; }
+.hm-horizon b { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+@media (max-width: 600px) { .hm-mix-ligne { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3.6rem; } }
 .hm-chips { margin: 0.4rem 0 0.3rem; }
 /* Renvois de bas de bloc (page Synthèse) : de vrais liens vers les pages de détail,
    présentés en pastilles pour qu'ils se voient comme cliquables — le texte simple

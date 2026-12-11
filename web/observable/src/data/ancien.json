@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:35:55+00:00",
+  "generated_at": "2026-12-11T23:18:22+00:00",
   "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
   "caption": "Le marché des logements anciens au niveau national : volumes de transactions (IGEDD), puis prix Notaires-INSEE et lecture de l'accessibilité.",
   "how_to_read": "Le cumul sur 12 mois reproduit la série publiée par l'IGEDD (« ventes sur un an ») ; les ventes mensuelles en sont reconstruites, utiles pour la dynamique récente mais plus heurtées.\n\nLa capacité d'emprunt est calculée pour une mensualité qui suit le revenu disponible par ménage (INSEE) : elle monte avec les revenus et baisse quand les taux montent, quels que soient les prix. L'indice d'accessibilité rapporte cette capacité aux prix : sous 100, un ménage qui consacre la même part de son revenu au crédit achète moins de surface qu'en 2015.",
@@ -11924,6 +11924,60 @@
         "color": "#388E3C"
       }
     ]
+  },
+  "prevision": {
+    "target_month": "juin 2027",
+    "trajet": [
+      {
+        "date": "2026-11-01",
+        "predicted": 954432,
+        "lo": 912666,
+        "hi": 986448
+      },
+      {
+        "date": "2026-12-01",
+        "predicted": 930832,
+        "lo": 881022,
+        "hi": 970420
+      },
+      {
+        "date": "2027-01-01",
+        "predicted": 924731,
+        "lo": 867329,
+        "hi": 975126
+      },
+      {
+        "date": "2027-02-01",
+        "predicted": 917715,
+        "lo": 854185,
+        "hi": 967077
+      },
+      {
+        "date": "2027-03-01",
+        "predicted": 912530,
+        "lo": 841032,
+        "hi": 968778
+      },
+      {
+        "date": "2027-04-01",
+        "predicted": 900937,
+        "lo": 819290,
+        "hi": 954948
+      },
+      {
+        "date": "2027-05-01",
+        "predicted": 893006,
+        "lo": 809617,
+        "hi": 959218
+      },
+      {
+        "date": "2027-06-01",
+        "predicted": 885075,
+        "lo": 804729,
+        "hi": 960969
+      }
+    ],
+    "chemin": "/previsions"
   },
   "period": {
     "min": 2001,

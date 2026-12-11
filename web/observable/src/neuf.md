@@ -73,7 +73,15 @@ const segLabelN = allTypesN ? "tous types" :
 
 ## Chiffres clés
 
-<div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée ; ils portent sur les types de logement cochés en haut de page (${segLabelN}).</div>
+### Surface commencée, par type de logement
+
+<div class="hm-caption">Ce que voient les matériaux : la surface de plancher mise en chantier sur douze mois, segment par segment, avec son rythme récent et son écart à la normale 2010-19. Les résidences gérées (étudiants, seniors, tourisme) sont séparées du collectif classique. Ces cartes ne suivent pas les cases cochées en haut de page.</div>
+
+${neuf.segments_m2?.length ? cardGrid(neuf.segments_m2, kpiCard) : ""}
+
+### Logements autorisés, commencés et réservés
+
+<div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée ; les permis et les chantiers portent sur les types de logement cochés en haut de page (${segLabelN}).</div>
 
 <div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#chiffres-cles">la même vue pour l'ancien</a><a class="hm-shortcut" href="./carte">logements commencés dans votre département</a></div>
 
@@ -104,11 +112,11 @@ function toggleN(name) { const s = new Set(visN.value); s.has(name) ? s.delete(n
 
 <div class="hm-caption">Cliquez une série de la légende pour la masquer / l'afficher.</div>
 
-${marketChart({rows: filterYears(seriesRowsN, rangeN), meta: neuf.main_series.meta, view: viewN, showMA12: maN.includes("Moyenne mobile 12 mois"), showMA6: maN.includes("Moyenne mobile 6 mois"), active: visN, yLabel: "Milliers de logements", width, filename: "marche-neuf",
+${marketChart({rows: filterYears(seriesRowsN, rangeN), meta: neuf.main_series.meta, view: viewN, bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, showMA12: maN.includes("Moyenne mobile 12 mois"), showMA6: maN.includes("Moyenne mobile 6 mois"), active: visN, yLabel: "Milliers de logements", width, filename: "marche-neuf",
   titre: "Logements autorisés et commencés en France", sousTitre: `${VUE_LIBELLE[viewN]}, en milliers · ${segLabelN}`,
   legende: legend(neuf.main_series.meta, visN, toggleN), source: neuf.main_series.source + ", séries CVS-CJO"})}
 
-## Maisons individuelles et logements collectifs
+## Maisons individuelles, collectif et résidences
 
 <div class="hm-caption">Une maison individuelle — surtout « pure », c'est-à-dire construite seule, hors
 lotissement — demande bien plus de travaux de second œuvre par logement qu'un appartement : pour un fabricant
@@ -119,13 +127,15 @@ rythme se retourne le premier. C'est l'écart entre les deux lectures qui éclai
 produits, pas le taux annuel seul.</div>
 
 ```js
-const ivMetrics = view(Inputs.checkbox(
+// Un indicateur à la fois (2026-12-11) : les deux ensemble demandaient six courbes et un
+// pointillé pour les distinguer, or le pointillé est réservé à la prévision (charte).
+const ivMetric = view(Inputs.radio(
   new Map([["Mises en chantier", "MisesEnChantier"], ["Permis de construire", "Permis"]]),
-  {value: ["MisesEnChantier"], label: "Indicateur"}));
+  {value: "MisesEnChantier", label: "Indicateur"}));
 ```
 
 ```js
-// Légende cliquable, dans SA PROPRE cellule : elle ne dépend pas de `ivMetrics`, donc
+// Légende cliquable, dans SA PROPRE cellule : elle ne dépend pas de `ivMetric`, donc
 // cocher/décocher un indicateur ne recrée pas ce Mutable et ne réinitialise donc pas ce
 // que l'utilisateur a déjà masqué. On retient les séries explicitement MASQUÉES plutôt
 // que les visibles, comme la courbe d'ouverture de page.
@@ -135,34 +145,23 @@ function toggleIv(name) { const s = new Set(ivHidden.value); s.has(name) ? s.del
 
 ```js
 const IV_METRIC_LABELS = {MisesEnChantier: "Mises en chantier", Permis: "Permis de construire"};
-const ivMulti = ivMetrics.length > 1;
-// Une ligne par (groupe, indicateur) : quand les deux indicateurs sont cochés, le nom de
-// série est suffixé pour que la légende les distingue, et les Mises en Chantier passent en
-// pointillé — la même convention que la courbe d'ouverture de page, plus haut.
-const ivLines = ivMetrics.flatMap((metric) => neuf.indiv_collectif[metric].lines.map((d) => ({
-  ...d,
-  series: ivMulti ? `${d.series} — ${IV_METRIC_LABELS[metric]}` : d.series,
-  dash: metric === "MisesEnChantier" ? "dash" : null,
-})));
-const ivMeta = [...new Map(ivLines.map((d) => [d.series, {name: d.series, color: d.color, dash: d.dash}])).values()];
+const ivLines = neuf.indiv_collectif[ivMetric].lines;
+const ivMeta = [...new Map(ivLines.map((d) => [d.series, {name: d.series, color: d.color}])).values()];
 // `ivHidden` référencé nu (pas `.value`) : cellule EN AVAL de celle qui le définit, donc
 // on récupère la valeur courante déballée — même mécanique que `visN`/`visR` ailleurs.
 const ivActive = new Set(ivMeta.map((m) => m.name).filter((n) => !ivHidden.has(n)));
 function ivSection() {
   return html`<div>
-    ${ivMetrics.map((metric) => html`<div>
-      ${ivMulti ? html`<div class="hm-panel-title">${IV_METRIC_LABELS[metric]}</div>` : ""}
-      ${cardGrid(neuf.indiv_collectif[metric].kpis, (k) => kpiCard({label: k.label, value: k.val12, delta: k.roll12_yoy ? k.roll12_yoy + " sur 12 mois" : null, subs: [`${k.last3_seq} sur 3 mois vs les 3 précédents`, k.niveau]}))}
-    </div>`)}
-    ${multiLine({rows: filterYears(ivLines, rangeN), meta: ivMeta, active: ivActive, yLabel: "Milliers de logements", valueFmt: (v) => nf1.format(v), tipUnit: " k", width, filename: "neuf-individuel-vs-collectif-" + ivMetrics.join("-"),
-      titre: `${ivMulti ? "Mises en chantier et permis" : IV_METRIC_LABELS[ivMetrics[0]]} : maison individuelle pure et collectif`,
+    ${cardGrid(neuf.indiv_collectif[ivMetric].kpis, (k) => kpiCard({label: k.label, value: k.val12, delta: k.roll12_yoy ? k.roll12_yoy + " sur 12 mois" : null, subs: [`${k.last3_seq} sur 3 mois vs les 3 précédents`, k.niveau]}))}
+    ${multiLine({rows: filterYears(ivLines, rangeN), meta: ivMeta, active: ivActive, yLabel: "Milliers de logements", valueFmt: (v) => nf1.format(v), tipUnit: " k", width, filename: "neuf-segments-" + ivMetric,
+      titre: `${IV_METRIC_LABELS[ivMetric]} : maison individuelle pure, collectif et résidences`,
       sousTitre: "Cumul sur 12 mois, en milliers de logements · France", legende: legend(ivMeta, ivActive, toggleIv),
       source: "SIT@DEL (SDES), séries CVS-CJO"})}
   </div>`;
 }
 ```
 
-${ivMetrics.length ? ivSection() : html`<div class="hm-caption">Sélectionnez au moins un indicateur.</div>`}
+${ivSection()}
 
 ## En m² : ce que voient les matériaux
 

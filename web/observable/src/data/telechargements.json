@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:36:31+00:00",
+  "generated_at": "2026-12-11T23:20:46+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -55,7 +55,7 @@
           "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 575141
+          "octets": 669572
         }
       ]
     },
@@ -88,7 +88,7 @@
           "contenu": "Ventes, prix, capacité d'emprunt, accessibilité et repère prix/revenu de l'OCDE, tels que la page les lit.",
           "producteurs": "IGEDD, INSEE, Banque de France, OCDE",
           "format": "json",
-          "octets": 261690
+          "octets": 262747
         }
       ]
     },
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 253893
+          "octets": 269547
         }
       ]
     },
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 157308
+          "octets": 236958
         }
       ]
     },

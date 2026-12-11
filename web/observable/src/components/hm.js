@@ -3,7 +3,7 @@
 import * as Plot from "npm:@observablehq/plot";
 import * as d3 from "npm:d3";
 import {html, svg} from "npm:htl";
-import {ui, series, carte} from "./theme.js";
+import {ui, series, carte, donnees} from "./theme.js";
 
 // Réexportés pour que les PAGES n'aient jamais à importer `npm:` elles-mêmes :
 // toutes les pages passent par ce module, une seule façon de charger une lib.
@@ -389,13 +389,40 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
 export function marketChart({rows, meta, view, showRaw = true, showMA12 = false, showMA6 = false,
                              active, yLabel, height = 420, width = undefined, filename = null,
                              titre = null, sousTitre = null, source = null, dernier = null,
-                             legende = null}) {
+                             legende = null, bande = null, prevision = null}) {
   const K = 1000;
   const parsed = rows.map((d) => ({...d, _x: new Date(d.date)}));
   const vis = (d) => !active || active.has(d.series);
   const colorDomain = meta.map((m) => m.name), colorRange = meta.map((m) => m.color);
   const dashed = new Set(meta.filter((m) => m.dash).map((m) => m.name));
   const marks = [];
+  // `bande` : la période de référence des cartes (« X % sous la normale 2010-19 »), en
+  // gris derrière les courbes — l'écart à la normale devient visible (2026-12-11). Rognée
+  // à la fenêtre affichée : hors de la frise, elle n'est pas tracée.
+  if (bande && parsed.length) {
+    const lo = Math.max(+new Date(bande.de), +parsed[0]._x), hi = Math.min(+new Date(bande.a), +parsed.at(-1)._x);
+    if (hi > lo) {
+      marks.push(Plot.rectX([{a: new Date(lo), b: new Date(hi)}], {x1: "a", x2: "b", fill: ui.borderLight}));
+      marks.push(Plot.text([{a: new Date(lo)}], {x: "a", frameAnchor: "top", dy: 6, dx: 4, textAnchor: "start",
+        text: () => bande.label, fill: ui.subtle, fontSize: 12}));
+    }
+  }
+  // `prevision` : [{date, predicted, lo, hi}] dans l'unité des lignes, tracée seulement en
+  // cumul 12 mois (c'est ce que le modèle prévoit) : fourchette en brique pâle, chemin
+  // central en brique pointillée, partant du dernier point réalisé (code des données).
+  if (prevision && prevision.length && view === "roll12") {
+    const der = parsed.filter((r) => r.roll12 != null && vis(r)).at(-1);
+    if (der) {
+      const pts = [{_x: der._x, v: der.roll12 / K, lo: der.roll12 / K, hi: der.roll12 / K},
+                   ...prevision.map((p) => ({_x: new Date(p.date), v: p.predicted / K, lo: p.lo / K, hi: p.hi / K}))];
+      marks.push(Plot.areaY(pts, {x: "_x", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}));
+      marks.push(Plot.lineY(pts, {x: "_x", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "6,4"}));
+      marks.push(Plot.text(pts.slice(-1), {x: "_x", y: "v", text: (d) => nf0.format(d.v), dx: 8, textAnchor: "start",
+        fill: donnees.prevision, fontWeight: 700}));
+      marks.push(Plot.tip(pts.slice(1), Plot.pointer({x: "_x", y: "v", ...TIP,
+        title: (d) => `Prévision du site\n${fmtMonthFR(d._x)}\n${nf0.format(d.v)} k (fourchette ${nf0.format(d.lo)} – ${nf0.format(d.hi)} k)`})));
+    }
+  }
   const tipCol = {roll12: "roll12", roll6: "roll6", roll3: "roll3", raw: "raw"}[view];
   const lastLabels = [];
 

@@ -75,8 +75,13 @@ const VUE_LIBELLE = {roll12: "Cumul sur 12 mois glissants", roll6: "Cumul sur 6 
                      roll3: "Cumul sur 3 mois glissants", raw: "Ventes mensuelles"};
 ```
 
-${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: anc.main_series.meta, view: viewA, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien",
-  titre: "Ventes de logements anciens en France", sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes`, source: anc.main_series.source})}
+${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: anc.main_series.meta, view: viewA, bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: anc.prevision?.trajet, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien",
+  titre: anc.prevision && viewA === "roll12" ? "Ventes de logements anciens en France, et leur prévision" : "Ventes de logements anciens en France",
+  sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes${anc.prevision && viewA === "roll12" ? ` · prévision du site en brique pointillée jusqu'en ${anc.prevision.target_month}, fourchette en brique pâle` : ""}`, source: anc.main_series.source})}
+
+${anc.prevision ? html`<div class="hm-shortcuts"><a class="hm-shortcut" href=".${anc.prevision.chemin}">ce qui fait bouger la prévision, et sa fiabilité</a></div>` : ""}
+
+<div class="hm-caption">Pourquoi l'ancien compte pour toute la filière du bâtiment : un logement qui change de main est souvent rénové dans les mois qui suivent — cuisine, isolation, menuiseries, peinture. Le volume des ventes anciennes est l'un des moteurs de la rénovation, et le seul que ce site prévoit.</div>
 
 ## Le même mois, d'une année à l'autre
 

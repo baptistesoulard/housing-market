@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
-                    jour_mois_annee, mois_annee)
+                    jour_mois_annee, mois_annee, pct, pt)
 
 import actualites as actu                       # noqa: E402
 import queries as q                             # noqa: E402
@@ -81,6 +81,8 @@ def build_macro(con, frames: dict) -> dict:
 
     return {
         "generated_at": horodatage(),
+        # Cartes de tête et chemin du crédit déjà engagé par l'OAT (2026-12-11).
+        "cartes": _cartes_credit(con, macro_cols, credit),
         "title": "🏦 Contexte Macroéconomique et Financement",
         "caption": ("Indicateurs de contexte macroéconomique et de conditions de financement : confiance "
                     "des ménages (INSEE), taux du crédit habitat (BdF/BCE), Euribor 3 mois et OAT 10 ans "
@@ -104,6 +106,46 @@ def build_macro(con, frames: dict) -> dict:
         "bls": bls,
         "renovation": reno,
     }
+
+
+def _taux(v) -> str:
+    return f"{v:.2f} %".replace(".", ",")
+
+
+def _cartes_credit(con, macro_cols, credit) -> dict | None:
+    """Les cartes de tête de la page : crédit, OAT, écart entre les deux, crédit projeté
+    par l'étage 1 à partir des seules OAT publiées, et crédits nouveaux sur douze mois.
+    Plus le chemin projeté, tracé dans le prolongement du crédit observé."""
+    from page_synthese import credit_engage
+    ce = credit_engage(con, macro_cols)
+    if not ce:
+        return None
+    cartes = [
+        {"label": "Taux du crédit habitat", "value": _taux(ce["now"]), "effet": "inverse",
+         "delta": (pt(ce["sur_un_an"]) + " sur un an") if ce["sur_un_an"] is not None else None,
+         "subs": ["toutes durées confondues, nouveaux crédits"]},
+        {"label": "OAT 10 ans", "value": _taux(ce["oat"]), "effet": "inverse",
+         "delta": (pt(ce["oat_sur_un_an"]) + " sur un an") if ce["oat_sur_un_an"] is not None else None,
+         "subs": [f"le crédit la suit avec environ {ce['lag']} mois de retard"]},
+        {"label": "Écart crédit − OAT", "value": pt(ce["ecart"]), "effet": "neutre",
+         "subs": [f"moyenne {pt(ce['ecart_moyen'])} depuis {ce['ecart_depuis']}"]
+                 + ([f"le plus bas de la série (depuis {ce['ecart_depuis']})"]
+                    if ce["ecart_plus_bas_avant"] is None else
+                    [f"plus bas qu'à tout moment depuis {mois_annee(ce['ecart_plus_bas_avant'])}"])},
+        {"label": f"Crédit projeté, {mois_annee(ce['projete_date'])}", "value": _taux(ce["projete"]),
+         "effet": "inverse", "delta": pt(ce["projete"] - ce["now"]) + " vs aujourd'hui",
+         "subs": ["par le modèle de taux du site, appliqué aux seules OAT déjà publiées"],
+         "projection": True},
+    ]
+    cum = (credit or {}).get("cum") or []
+    pures = [r for r in cum if r.get("pure") is not None]
+    if len(pures) > 12:
+        der, an = pures[-1], pures[-13]
+        cartes.append({"label": "Crédits nouveaux, hors renégociations, sur 12 mois",
+                       "value": f"{der['pure']:.0f} Md€",
+                       "delta": pct((der["pure"] / an["pure"] - 1) * 100) + " sur un an",
+                       "subs": [f"à fin {mois_annee(pd.Timestamp(der['date']))}"]})
+    return {"cartes": cartes, "courbe": ce["courbe"], "lag": ce["lag"]}
 
 
 def build_actualites(con, frames: dict) -> dict:

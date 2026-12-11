@@ -14,15 +14,20 @@ import pandas as pd
 
 from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
                     jalons_a_venir, veille_a_jour, ligne_momentum, ligne_niveau, milliers, mois_annee,
-                    pastille, pct, pt, renvoi, statut_annuel, statut_seq)
+                    pastille, pct, pt, renvoi, statut_annuel, statut_seq, surface)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
 from accueil import chiffre_projection, par_les_indicateurs
-from verdict import partage
+from verdict import blocs_horizon, partage
+from page_locaux import REF_LOCAUX
+from page_marches import reservations_totales
+import theme
 
 import actualites as actu                       # noqa: E402
 import analysis as ana                          # noqa: E402
 import queries as q                             # noqa: E402
+from api import engine                          # noqa: E402  (moteur de prévision, sans Flask)
+from housing_data.schema import LOCAUX_DESTINATIONS  # noqa: E402
 
 
 def build_synthese(con, frames: dict) -> dict:
@@ -42,6 +47,12 @@ def build_synthese(con, frames: dict) -> dict:
         "dernier_mois": texte["dernier_mois"],
         "how_to_read": COMMENT_LIRE,
         "blocks": texte["blocks"],
+        # Les marchés finaux du bâtiment, le signal du mois, le mix et les horizons
+        # (refonte « industriel » du 2026-12-11, journal 05) : la tête de la page.
+        "signal": texte["signal"],
+        "marches": texte["marches"],
+        "mix": texte["mix"],
+        "horizons": texte["horizons"],
         "chart": f["graphique"],
         # Lue par la courbe du bandeau de l'accueil, qui trace déjà les ventes réalisées
         # depuis `chart` : la prévision jusqu'au mois du verdict, sans charger
@@ -113,7 +124,7 @@ def faits(con, frames: dict) -> dict:
     if df_ecln is not None and not df_ecln.empty:
         se = df_ecln.dropna(subset=["Reservations"]).sort_values("Date")
         if len(se) >= 8:
-            r = se["Reservations"].astype(float)
+            r = reservations_totales(se)
             ecln = {"dernier": float(r.iloc[-1]),
                     "seq": (float(r.iloc[-1]) / float(r.iloc[-2]) - 1) * 100,
                     "tendance": (float(r.iloc[-4:].sum()) / float(r.iloc[-8:-4].sum()) - 1) * 100}
@@ -193,7 +204,154 @@ def faits(con, frames: dict) -> dict:
                       "igedd": _last_valid(roll_va, "Transactions"),
                       "ecln": ecln_date},
         "graphique": graphique(roll_sit, roll_va),
+        "bls_precedent": (_last_prev("Demande_Credit_Perspectives", 3)[1]
+                          if bls_now is not None else None),
+        "marches": _faits_marches(con, roll_va, macro_cols),
+        "mix": _faits_mix(con),
+        "credit_engage": credit_engage(con, macro_cols),
+        "horizons": _faits_horizons(con),
     }
+
+
+# ------------------------- Faits des marchés finaux (2026-12-11) ----------------------
+#: Début des mini-courbes des tuiles : assez tôt pour que la décennie de référence
+#: (2010-2019) y soit visible en entier, puisque chaque tuile la cite.
+SPARK_DEPUIS = "2010-01-01"
+
+
+def _spark(roll, col, echelle=1.0) -> list:
+    s = roll.dropna(subset=[col]).sort_values("Date")
+    s = s[s["Date"] >= SPARK_DEPUIS]
+    return [{"date": d.strftime("%Y-%m-%d"), "v": round(float(v) / echelle, 3)}
+            for d, v in zip(s["Date"], s[col])]
+
+
+def _normale(ctx, echelle=1.0):
+    """Le niveau moyen de la période de référence, reconstitué depuis l'écart publié :
+    la même définition que la ligne « X % sous la normale » de la carte."""
+    if not ctx:
+        return None
+    return ctx["level"] / (1.0 + ctx["gap_pct"] / 100.0) / echelle
+
+
+def _faits_marches(con, roll_va, macro_cols) -> dict:
+    """Les quatre marchés finaux d'un industriel : m² de logements et de locaux
+    commencés, ventes anciennes, activité du second œuvre. Chaque série garde SON régime
+    de lecture (CVS-CJO séquentiel pour les logements, 12 mois pour les locaux et l'IGEDD)
+    et SA référence de niveau (2010-19, 2013-19 pour les locaux)."""
+    out = {}
+    m2 = q.monthly(con, "sitadel", ["SurfaceChantiers"], (12,))
+    if not m2["SurfaceChantiers"].dropna().empty:
+        ctx = ana.level_context(m2, "SurfaceChantiers")
+        out["logements_m2"] = {
+            "kpi": ana.calculate_kpis(m2, "SurfaceChantiers"),
+            "momentum": ana.headline_momentum(ana.momentum_metrics(m2, "SurfaceChantiers"),
+                                              ana.ADJUSTED_SEQUENTIAL),
+            "niveau": ctx, "normale": _normale(ctx, 1e6),
+            "ref": list(ana.LEVEL_REF_YEARS),
+            "spark": _spark(m2, "SurfaceChantiers_12M", 1e6)}
+    loc = q.monthly(con, "locaux", ["SurfaceChantiers"], (12,), types=LOCAUX_DESTINATIONS)
+    if not loc.empty and not loc["SurfaceChantiers"].dropna().empty:
+        ctx = ana.level_context(loc, "SurfaceChantiers", ref=REF_LOCAUX)
+        out["locaux_m2"] = {
+            "kpi": ana.calculate_kpis(loc, "SurfaceChantiers"),
+            "momentum": ana.headline_momentum(ana.momentum_metrics(loc, "SurfaceChantiers"),
+                                              ana.RAW_TWELVE_MONTHS),
+            "niveau": ctx, "normale": _normale(ctx, 1e6), "ref": list(REF_LOCAUX),
+            "spark": _spark(loc, "SurfaceChantiers_12M", 1e6)}
+    ctx = ana.level_context(roll_va, "Transactions")
+    out["ventes"] = {"niveau": ctx, "normale": _normale(ctx, 1e3),
+                     "ref": list(ana.LEVEL_REF_YEARS),
+                     "spark": _spark(roll_va, "Transactions_12M", 1e3)}
+    if "Reno_Activite_Batiment" in macro_cols:
+        rn = q.macro_frame(con, "Reno_Activite_Batiment", "v")
+        out["renovation"] = {"spark": _spark(rn, "v")}
+    return out
+
+
+def _faits_mix(con) -> list:
+    """Surface commencée de chaque type de logement face à sa normale 2010-19, et sa
+    surface moyenne par logement sur les douze derniers mois."""
+    types = [r["Type"] for r in q.rows(con, "SELECT DISTINCT Type FROM sitadel ORDER BY Type")]
+    out = []
+    for t in types:
+        r = q.monthly(con, "sitadel", ["SurfaceChantiers", "MisesEnChantier"], (12,), types=[t])
+        ctx = ana.level_context(r, "SurfaceChantiers")
+        last = r.dropna(subset=["SurfaceChantiers_12M", "MisesEnChantier_12M"]).tail(1)
+        if ctx is None or last.empty or not float(last["MisesEnChantier_12M"].iloc[0]):
+            continue
+        out.append({"type": t, "gap_pct": ctx["gap_pct"], "ref_label": ctx["ref_label"],
+                    "m2_par_logement": float(last["SurfaceChantiers_12M"].iloc[0])
+                    / float(last["MisesEnChantier_12M"].iloc[0])})
+    return out
+
+
+def credit_engage(con, macro_cols) -> dict | None:
+    """Le crédit DÉJÀ engagé par les taux de marché publiés : la projection de l'étage 1
+    (le même chemin que la page Méthode), l'OAT et l'écart entre les deux."""
+    if not {"OAT_10ans", "Credit_Logement_Taux_Interet"} <= macro_cols:
+        return None
+    engine.reset()
+    try:
+        rm = engine.rate_model()
+    except engine.EngineUnavailable:
+        return None
+    finally:
+        engine.reset()
+    proj = rm.get("projected") or []
+    if not proj:
+        return None
+    c_now, c_prev = q.macro_last_and_year_ago(con, "Credit_Logement_Taux_Interet")
+    o_now, o_prev = q.macro_last_and_year_ago(con, "OAT_10ans")
+    ec = q.frame(con, """
+        SELECT Date, Credit_Logement_Taux_Interet - OAT_10ans AS e FROM macro
+        WHERE Credit_Logement_Taux_Interet IS NOT NULL AND OAT_10ans IS NOT NULL
+        ORDER BY Date""")
+    ecart = float(ec["e"].iloc[-1])
+    courbe = q.frame(con, """
+        SELECT Date, Credit_Logement_Taux_Interet AS credit, OAT_10ans AS oat FROM macro
+        WHERE Date >= DATE '2019-01-01'
+          AND (Credit_Logement_Taux_Interet IS NOT NULL OR OAT_10ans IS NOT NULL)
+        ORDER BY Date""")
+    avant = ec.iloc[:-1]
+    plus_bas = avant[avant["e"] < ecart]
+    return {"now": c_now, "sur_un_an": None if c_prev is None else c_now - c_prev,
+            "oat": o_now, "oat_sur_un_an": None if o_prev is None else o_now - o_prev,
+            "ecart": ecart, "ecart_moyen": float(ec["e"].mean()),
+            # Dernier mois où l'écart était plus bas qu'aujourd'hui ; None = jamais depuis
+            # le début de la série, dont l'année est `ecart_depuis`.
+            "ecart_plus_bas_avant": (None if plus_bas.empty
+                                     else pd.Timestamp(plus_bas["Date"].iloc[-1])),
+            "ecart_depuis": int(pd.Timestamp(ec["Date"].iloc[0]).year),
+            "lag": int(rm["lag"]),
+            "projete": float(proj[-1]["rate"]),
+            "projete_date": pd.Timestamp(proj[-1]["date"]),
+            "premier_mois": pd.Timestamp(proj[0]["date"]),
+            # La courbe du bandeau : crédit et OAT observés depuis 2019, puis le chemin de
+            # l'étage 1 (le même que la page Méthode).
+            "courbe": {"credit": [{"date": d.strftime("%Y-%m-%d"), "v": float(v)}
+                                  for d, v in zip(courbe["Date"], courbe["credit"]) if pd.notna(v)],
+                       "oat": [{"date": d.strftime("%Y-%m-%d"), "v": float(v)}
+                               for d, v in zip(courbe["Date"], courbe["oat"]) if pd.notna(v)],
+                       "projete": [{"date": p["date"], "v": float(p["rate"])} for p in proj]}}
+
+
+def _faits_horizons(con) -> dict | None:
+    """Fiabilité par plage d'horizon (archive) et étendue informative de la projection."""
+    engine.reset()
+    try:
+        pr = engine.projection()
+    except engine.EngineUnavailable:
+        return None
+    finally:
+        engine.reset()
+    serie = pr.get("series") or []
+    if not serie:
+        return None
+    return {"blocs": blocs_horizon(con)["blocks"],
+            "premier_mois": pd.Timestamp(serie[0]["date"]),
+            "informatif_jusqu_a": pd.Timestamp(serie[max(0, pr["informative_months"] - 1)]["date"]),
+            "dernier_observe": pr.get("last_observed")}
 
 
 def graphique(roll_sit, roll_va) -> dict:
@@ -208,8 +366,10 @@ def graphique(roll_sit, roll_va) -> dict:
     base = ana.base_100(merged, idx_cols)
 
     series_defs = [
-        ("Permis_12M", "permis", "Permis de construire", COLOR_INK, None),
-        ("MisesEnChantier_12M", "mises", "Mises en chantier", COLOR_TEXT, "dash"),
+        # Trois réalisés, trois traits pleins (code des données) ; les permis en gris de
+        # comparaison, comme sur la page Neuf.
+        ("Permis_12M", "permis", "Permis de construire", theme.DONNEES["comparaison"], None),
+        ("MisesEnChantier_12M", "mises", "Mises en chantier", COLOR_INK, None),
         ("Transactions_12M", "transactions", "Ventes anciennes", COLOR_GREEN, None),
     ]
     chart_rows = []
@@ -286,7 +446,234 @@ def rediger(f: dict) -> dict:
         "resume": _resume(f, pill_ancien, pill_fin),
         "dernier_mois": mois_annee(max(d for d in (f["fraicheur"]["sitadel"],
                                                    f["fraicheur"]["igedd"]) if d is not None)),
+        "signal": _signal(f),
+        "marches": _marches(f, pill_ancien),
+        "mix": _mix(f.get("mix")),
+        "horizons": _horizons(f),
     }
+
+
+# ------------------------- Rédaction des marchés finaux (2026-12-11) ------------------
+#: Écart, en points, entre le crédit projeté par l'étage 1 et le crédit d'aujourd'hui à
+#: partir duquel le mouvement devient LE signal du mois. En deçà, c'est du bruit de barème
+#: (l'erreur type de l'étage 1 est de l'ordre de 0,3 pt).
+SIGNAL_CREDIT_PT = 0.3
+
+
+def _taux(v) -> str:
+    return f"{v:.2f} %".replace(".", ",")
+
+
+def _ajoute_mois(d, n):
+    return pd.Timestamp(d) + pd.DateOffset(months=int(n))
+
+
+def _lag_credit_ventes(f) -> int | None:
+    v = f.get("verdict") or {}
+    for e in (v.get("pourquoi") or {}).get("entrees", []):
+        if e.get("cle") == "kr":
+            return int(e["lag"])
+    return None
+
+
+def _signal(f: dict) -> dict | None:
+    """Le bandeau du mois : aujourd'hui, le crédit DÉJÀ engagé par les taux de marché.
+
+    Il ne s'affiche que si l'étage 1 éloigne le crédit de son niveau actuel d'au moins
+    `SIGNAL_CREDIT_PT` : un bandeau qui parlerait chaque mois ne signalerait plus rien. Ce
+    n'est pas une prévision de plus : c'est la même projection que la page Méthode, tirée
+    des seules OAT publiées, sans hypothèse sur les mois suivants."""
+    ce = f.get("credit_engage")
+    if not ce or ce["now"] is None:
+        return None
+    mouvement = ce["projete"] - ce["now"]
+    if abs(mouvement) < SIGNAL_CREDIT_PT:
+        return None
+    monte = mouvement > 0
+    titre = (f"Le crédit devrait {'renchérir' if monte else 'baisser'} : "
+             f"{_taux(ce['projete'])} en {mois_annee(ce['projete_date'])}, "
+             f"contre {_taux(ce['now'])} aujourd'hui")
+    texte = (f"L'OAT 10 ans, que le crédit suit avec environ {ce['lag']} mois de retard, "
+             f"est à {_taux(ce['oat'])}")
+    if ce["oat_sur_un_an"] is not None:
+        texte += f" ({pt(ce['oat_sur_un_an'])} sur un an)"
+    texte += f" ; le crédit est à {_taux(ce['now'])}"
+    if ce["sur_un_an"] is not None:
+        texte += f" ({pt(ce['sur_un_an'])} sur un an)"
+    texte += ". "
+    if ce["ecart_plus_bas_avant"] is None:
+        texte += (f"L'écart entre les deux, {pt(ce['ecart'])}, est le plus bas de la série, "
+                  f"qui commence en {ce['ecart_depuis']}. ")
+    texte += ("Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le "
+              f"crédit à {_taux(ce['projete'])} en {mois_annee(ce['projete_date'])}.")
+    lag_tx, v = _lag_credit_ventes(f), f.get("verdict")
+    if lag_tx:
+        effet = _ajoute_mois(ce["premier_mois"], lag_tx)
+        texte += (f" Le crédit pèse sur les ventes anciennes avec environ {lag_tx} mois de "
+                  f"décalage : l'effet commence vers {mois_annee(effet)}")
+        if v and effet > pd.Timestamp(v["target_date"]):
+            texte += f", après le mois visé par la prévision ({v['target_month']})"
+        texte += "."
+    return {"status": "down" if monte else "up", "pastille": pastille("down" if monte else "up"),
+            "titre": titre, "texte": texte, "courbe": ce.get("courbe"),
+            "lien": renvoi("Crédit & conjoncture", "/macro")}
+
+
+def _tuile(titre, valeur, status, rythme, niveau, spark, normale=None, ref=None, unite="",
+           pivot=None, lien=None) -> dict:
+    return {"titre": titre, "valeur": valeur, "status": status, "pastille": pastille(status),
+            "rythme": rythme, "niveau": niveau, "spark": spark, "normale": normale,
+            "ref": ref, "unite": unite, "pivot": pivot, "lien": lien}
+
+
+def _ecart_normale(ctx) -> str:
+    if not ctx:
+        return ""
+    sens = "sous" if ctx["gap_pct"] < 0 else "au-dessus de"
+    return f"{abs(ctx['gap_pct']):.0f} % {sens} la normale {ctx['ref_label']}"
+
+
+def _marches(f: dict, pill_ancien: str) -> list:
+    """Quatre tuiles, une par marché final : un chiffre, UNE ligne de rythme dans le
+    régime de la série, l'écart à la normale, et la mini-courbe où cette normale se voit.
+    Le centile et le total exact restent sur les cartes de détail : ici, ils redisaient
+    l'écart à la normale."""
+    m, out = f.get("marches") or {}, []
+    lg = m.get("logements_m2")
+    if lg:
+        h = lg["momentum"]
+        out.append(_tuile("Logement neuf commencé, m² sur 12 mois",
+                           surface(lg["kpi"]["current_12m"]), statut_seq(h["value"]),
+                           f"{pct(h['value'])} {h['window']}", _ecart_normale(lg["niveau"]),
+                           lg["spark"], lg["normale"], lg["ref"], "M m²",
+                           lien=renvoi("Logement neuf", "/neuf")))
+    lc = m.get("locaux_m2")
+    if lc:
+        h = lc["momentum"]
+        out.append(_tuile("Locaux non résidentiels commencés, m² sur 12 mois",
+                          surface(lc["kpi"]["current_12m"]), statut_annuel(h["value"]),
+                          f"{pct(h['value'])} {h['window']}", _ecart_normale(lc["niveau"]),
+                          lc["spark"], lc["normale"], lc["ref"], "M m²",
+                          lien=renvoi("Construction non résidentielle", "/non-residentiel")))
+    vt, k = m.get("ventes"), f["kpi"]["tx"]
+    if vt:
+        pl = f.get("plateau_tx")
+        rythme = (f"au plateau depuis {mois_annee(pl['since'])}" if pl
+                  else f"{pct(f['momentum']['tx']['value'])} {f['momentum']['tx']['window']}")
+        out.append(_tuile("Ventes de logements anciens, sur 12 mois", abrege(k["current_12m"]),
+                          pill_ancien, rythme, _ecart_normale(vt["niveau"]), vt["spark"],
+                          vt["normale"], vt["ref"], "k",
+                          lien=renvoi("Logement ancien", "/ancien")))
+    rn, rv = m.get("renovation"), f.get("renovation")
+    if rn and rv:
+        st = "flat" if rv["delta"] is None else ("up" if rv["delta"] > 0
+                                                  else ("down" if rv["delta"] < 0 else "flat"))
+        mot = ("activité en baisse" if rv["now"] < 0
+               else ("activité en hausse" if rv["now"] > 0 else "activité stable"))
+        out.append(_tuile("Rénovation : activité du second œuvre", f"{rv['now']:+.0f}".replace("-", "−"),
+                          st, f"solde d'opinion INSEE, {mot}",
+                          "0 = autant d'entreprises en hausse qu'en baisse ; pas de mesure "
+                          "publique en volume", rn["spark"], pivot=0,
+                          lien=renvoi("Crédit & conjoncture", "/macro")))
+    return out
+
+
+#: Le nom d'un type dans une phrase, avec son article, et s'il est pluriel (accord du verbe).
+_NOMS = {"Maison Individuelle Pure": ("la maison individuelle pure", False),
+         "Maison Individuelle Groupée": ("la maison individuelle groupée", False),
+         "Logement Collectif": ("le logement collectif", False),
+         "Logement en Résidence": ("les résidences gérées", True)}
+
+
+def _libelle(t: str) -> str:
+    return {"Logement en Résidence": "Résidences gérées"}.get(t, t[:1] + t[1:].lower())
+
+
+def _mix(mix: list | None) -> dict | None:
+    """L'écart de chaque type à sa normale, en m² commencés, et la phrase qui nomme le
+    type le plus consommateur de surface par logement. Le sens est porté par le mot
+    (« sous », « au-dessus de »), jamais par un signe seul."""
+    if not mix:
+        return None
+    lignes = [{"type": m["type"], "label": _libelle(m["type"]), "gap_pct": round(m["gap_pct"], 1),
+               "m2_par_logement": round(m["m2_par_logement"])} for m in mix]
+    lignes.sort(key=lambda r: r["gap_pct"])
+    grand = max(lignes, key=lambda r: r["m2_par_logement"])
+    haut = max(lignes, key=lambda r: r["gap_pct"])
+
+    def _dit(r, note=""):
+        nom, pluriel = _NOMS.get(r["type"], (r["label"].lower(), False))
+        sens = "sous" if r["gap_pct"] < 0 else "au-dessus de"
+        return (f"{nom} ({r['m2_par_logement']} m² par logement{note}) "
+                f"{'sont' if pluriel else 'est'} {abs(r['gap_pct']):.0f} % {sens} "
+                f"{'leur' if pluriel else 'sa'} normale")
+
+    phrase = _dit(grand, ", le plus grand")
+    phrase = phrase[:1].upper() + phrase[1:]
+    if haut is not grand:
+        phrase += " ; à l'autre bout, " + _dit(haut)
+    phrase += "."
+    return {"ref_label": mix[0]["ref_label"], "lignes": lignes, "phrase": phrase,
+            "lien": renvoi("Logement neuf", "/neuf")}
+
+
+def _skill(blocs, *noms):
+    vals = [b["skill_pct"] for b in blocs if b["bloc"] in noms and b.get("skill_pct") is not None]
+    return min(vals) if vals else None
+
+
+def _horizons(f: dict) -> dict | None:
+    """Ce que le site sait de chaque plage d'horizon, en mois NOMMÉS. Les plages sont
+    celles de l'archive (1-6, 7-12, 13-18 mois), comptées depuis le dernier mois de ventes
+    publié — convention que la légende nomme."""
+    h, v = f.get("horizons"), f.get("verdict")
+    if not h:
+        return None
+    d0, blocs = h["premier_mois"], h["blocs"]
+    plages = [("1-6", 0, 5), ("7-12", 6, 11), ("13-18", 12, 17)]
+    vh = v["horizon"] if v else None
+    out = []
+    for nom, a, b in plages:
+        debut, fin = _ajoute_mois(d0, a), _ajoute_mois(d0, b)
+        titre = (f"Jusqu'à {mois_annee(fin)}" if a == 0
+                 else f"De {mois_annee(debut)} à {mois_annee(fin)}")
+        morceaux = []
+        if a == 0:
+            sk_court, sk = _skill(blocs, "1-3"), _skill(blocs, "1-3", "4-6")
+            if sk is not None and sk < 5:
+                morceaux.append("Le modèle ne fait pas mieux que de prolonger le dernier "
+                                "chiffre connu" + (", et moins bien à un ou trois mois"
+                                                   if sk_court is not None and sk_court < 0 else "")
+                                + " : pour ces mois-là, partez du niveau d'aujourd'hui.")
+            elif sk is not None:
+                morceaux.append(f"Le modèle évite {sk:.0f} % de l'erreur de la référence naïve.")
+        else:
+            sk = _skill(blocs, nom)
+            if sk is not None:
+                morceaux.append(f"{sk:.0f} % d'erreur en moins que la référence naïve sur les "
+                                "prévisions passées." if sk > 0 else
+                                "Le modèle n'y fait pas mieux que la référence naïve.")
+        if v and vh is not None and a + 1 <= vh <= b + 1:
+            rel = v.get("reliability") or {}
+            phr = (f"Ventes anciennes prévues à {abrege(v['predicted'])} sur 12 mois en "
+                   f"{v['target_month']}, {pct(v['change_pct'])} (fourchette "
+                   f"{abrege(v['lo'])} – {abrege(v['hi'])}).")
+            if rel.get("direction") is not None:
+                phr += f" Le sens annoncé a été juste {rel['direction'] * 100:.0f} % du temps."
+            morceaux.insert(0, phr)
+        inf = h["informatif_jusqu_a"]
+        if debut <= _ajoute_mois(inf, 1) <= fin:
+            morceaux.append(f"Après {mois_annee(inf)}, la trajectoire se répète : le modèle "
+                            "n'a plus d'indicateur nouveau.")
+        sig, lag_tx = f.get("credit_engage"), _lag_credit_ventes(f)
+        if (sig and lag_tx and abs(sig["projete"] - (sig["now"] or 0)) >= SIGNAL_CREDIT_PT
+                and debut <= _ajoute_mois(sig["projete_date"], lag_tx) <= fin):
+            morceaux.append(f"C'est là que pèse le crédit à {_taux(sig['projete'])}, que la "
+                            "prévision centrale ne compte pas : elle reporte le dernier taux "
+                            "connu à plat.")
+        out.append({"plage": nom, "titre": titre, "texte": " ".join(morceaux)})
+    return {"plages": out, "depuis": mois_annee(_ajoute_mois(d0, -1)),
+            "lien": renvoi("Prévision & Scénarios", "/previsions")}
 
 
 def _resume(f: dict, pill_ancien: str, pill_fin: str) -> str:
@@ -513,12 +900,11 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     cards_act = [
         {"pastille": pastille(statut_seq(head["mises"]["value"])), "title": "Mises en chantier, sur 12 mois",
          "value": abrege(k["mises"]["current_12m"]),
-         "sub": ligne_momentum(head["mises"], trend_12m=k["mises"]["yoy_12m_pct"],
-                               exact=k["mises"]["current_12m"]),
+         "sub": ligne_momentum(head["mises"], trend_12m=k["mises"]["yoy_12m_pct"]),
          "level": ligne_niveau(niv["mises"])},
         {"pastille": pastille(pill_ancien), "title": "Ventes de logements anciens, sur 12 mois",
          "value": abrege(k["tx"]["current_12m"]),
-         "sub": ligne_momentum(head["tx"], plateau=f["plateau_tx"], exact=k["tx"]["current_12m"]),
+         "sub": ligne_momentum(head["tx"], plateau=f["plateau_tx"]),
          "level": ligne_niveau(niv["tx"])},
     ]
     # L'ENCOURS ferme le bloc « aujourd'hui » : c'est le stock de logements neufs déjà
@@ -540,8 +926,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     cards_carnet = [
         {"pastille": pastille(statut_seq(head["permis"]["value"])), "title": "Permis de construire, sur 12 mois",
          "value": abrege(k["permis"]["current_12m"]),
-         "sub": ligne_momentum(head["permis"], trend_12m=k["permis"]["yoy_12m_pct"],
-                               exact=k["permis"]["current_12m"]),
+         "sub": ligne_momentum(head["permis"], trend_12m=k["permis"]["yoy_12m_pct"]),
          "level": ligne_niveau(niv["permis"])},
     ]
     # Le TAUX DE TRANSFORMATION est le pont entre les deux cartes de permis et de
@@ -564,7 +949,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     if e:
         cards_carnet.append({
             "pastille": pastille(statut_seq(e["seq"])),
-            "title": "Logements neufs réservés par des particuliers, au trimestre",
+            "title": "Logements neufs réservés, tous acquéreurs, au trimestre",
             "value": milliers(e["dernier"]),
             "sub": (pct(e["seq"]) + " vs le trimestre précédent · tendance 4 trimestres : "
                     + pct(e["tendance"])),
@@ -578,6 +963,10 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     else:
         dr = taux["sur_un_an"]
         r_sub = "toutes durées confondues · sur un an : " + (pt(dr) if dr is not None else "—")
+        ce = f.get("credit_engage")
+        if ce and abs(ce["projete"] - taux["now"]) >= SIGNAL_CREDIT_PT:
+            r_sub += (f" · projeté {_taux(ce['projete'])} en {mois_annee(ce['projete_date'])} "
+                      "par les OAT déjà publiées")
         cards_fin.append({"pastille": pastille(_statut_taux(dr)), "title": "Taux de crédit habitat",
                           "value": f"{taux['now']:.2f} %".replace(".", ","), "sub": r_sub})
     bls = f["bls"]
@@ -586,9 +975,15 @@ def _blocs(f: dict, pill_ancien: str) -> list:
     else:
         bls_word = ("attendue en hausse" if bls > 0
                     else ("attendue en baisse" if bls < -10 else "attendue stable"))
+        # L'unité et la taille de l'échantillon : « −88 » seul se lisait comme une chute
+        # de 88 %. C'est un solde net de banques interrogées, et le panel français est
+        # petit — un trimestre peut passer de −12 à −88 sans que le marché ait basculé.
+        bls_sub = (bls_word + " par les banques · solde net, en % des banques interrogées "
+                   "(enquête BLS, 3 prochains mois) ; petit panel, un trimestre peut basculer fort")
+        if f.get("bls_precedent") is not None:
+            bls_sub += f" · trimestre précédent : {f['bls_precedent']:+.0f}".replace("-", "−")
         cards_fin.append({"pastille": pastille(_statut_bls(bls)), "title": "Demande de crédit (banques)",
-                          "value": f"{bls:+.0f}",
-                          "sub": bls_word + " par les banques · enquête BLS, 3 prochains mois"})
+                          "value": f"{bls:+.0f}", "sub": bls_sub})
     acc = f["accessibilite"]
     if acc:
         da = acc["sur_un_an"]
@@ -625,16 +1020,16 @@ def _blocs(f: dict, pill_ancien: str) -> list:
                             "sub": j["libelle"], "level": ""})
 
     return [
-        {"title": "Aujourd'hui — ce qui se construit et se vend", "cards": cards_act,
+        {"cle": "aujourdhui", "title": "Aujourd'hui — ce qui se construit et se vend", "cards": cards_act,
          "links": [renvoi("Logement neuf", "/neuf"),
                    renvoi("Logement ancien", "/ancien")]},
-        {"title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
+        {"cle": "autorisations", "title": "Les autorisations — les permis délivrés, et ce qu'il en advient",
          "cards": cards_carnet,
          "links": [renvoi("Logement neuf", "/neuf")]},
-        {"title": "Ce qui pilote la suite — conditions de financement", "cards": cards_fin,
+        {"cle": "financement", "title": "Ce qui pilote la suite — conditions de financement", "cards": cards_fin,
          "links": [renvoi("Crédit & conjoncture", "/macro"),
                    renvoi("Logement ancien", "/ancien")]},
-        {"title": "Où va le marché" + (f" — {persp_verdict}" if persp_verdict else ""),
+        {"cle": "perspective", "title": "Où va le marché" + (f" — {persp_verdict}" if persp_verdict else ""),
          "cards": cards_persp,
          "links": [renvoi("Prévision & Scénarios", "/previsions"),
                    renvoi("Aides & dispositifs", "/actualites")]},

@@ -14,6 +14,7 @@ import pandas as pd
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_TEXT,
                     derniere_date, horodatage, iso_mois, ligne_niveau, lignes, milliers,
                     mois_annee, pct, pt, surface, trimestre_annee)
+import theme
 from mesures import decomposition_surface, taux_transformation
 from reperes import NEUF_GATE
 
@@ -77,15 +78,30 @@ def _yoy_kpi(kpis, mom, label, month_label, regime=ana.ADJUSTED_SEQUENTIAL,
     }
 
 
+def reservations_totales(ecln):
+    """Réservations de logements neufs, tous acquéreurs : particuliers, plus bailleurs
+    sociaux et institutionnels quand l'ECLN les publie (depuis 2018). Avant, ou si un
+    trimestre manque, la série retombe sur les seuls particuliers — sans le dire serait
+    une marche ; la comparaison séquentielle ne franchit donc jamais cette frontière, les
+    huit derniers trimestres étant tous postérieurs à 2018."""
+    autres = ecln[["Resa_Sociaux", "Resa_Institutionnels"]].fillna(0).sum(axis=1) \
+        if {"Resa_Sociaux", "Resa_Institutionnels"} <= set(ecln.columns) else 0
+    return ecln["Reservations"].astype(float) + autres
+
+
 def build_neuf(con, frames: dict) -> dict:
     df_ecln = frames["ecln"]
 
     # --- Série principale SIT@DEL (national, tous types) : brut + 12M + 6M + 3M (SQL) --
     roll = q.monthly(con, "sitadel", ["Permis", "MisesEnChantier"], (12, 6, 3))
     series_meta = [
-        {"key": "permis", "name": "Permis de construire", "color": COLOR_INK, "dash": None,
+        # Code des données (charte du 2026-12-07) : deux RÉALISÉS, donc deux traits pleins.
+        # Le pointillé est réservé à la prévision ; il marquait ici les mises en chantier.
+        # Les chantiers, ce que consomme la filière, en encre ; les permis, qui les
+        # encadrent, en gris de comparaison (2026-12-11).
+        {"key": "permis", "name": "Permis de construire", "color": theme.DONNEES["comparaison"], "dash": None,
          "raw": "Permis", "r12": "Permis_12M", "r6": "Permis_6M", "r3": "Permis_3M"},
-        {"key": "mises", "name": "Mises en chantier", "color": COLOR_TEXT, "dash": "dash",
+        {"key": "mises", "name": "Mises en chantier", "color": COLOR_INK, "dash": None,
          "raw": "MisesEnChantier", "r12": "MisesEnChantier_12M", "r6": "MisesEnChantier_6M",
          "r3": "MisesEnChantier_3M"},
     ]
@@ -119,16 +135,25 @@ def build_neuf(con, frames: dict) -> dict:
     if df_ecln is not None and not df_ecln.empty:
         ke = df_ecln.dropna(subset=["Reservations"]).sort_values("Date")
         if len(ke) >= 8:
-            r = ke["Reservations"].astype(float)
-            e_seq = (float(r.iloc[-1]) / float(r.iloc[-2]) - 1) * 100
-            e_trend = (float(r.iloc[-4:].sum()) / float(r.iloc[-8:-4].sum()) - 1) * 100
+            tot = reservations_totales(ke)
+            e_seq = (float(tot.iloc[-1]) / float(tot.iloc[-2]) - 1) * 100
+            e_trend = (float(tot.iloc[-4:].sum()) / float(tot.iloc[-8:-4].sum()) - 1) * 100
             kd = ke["Date"].iloc[-1]
+            der = ke.iloc[-1]
+            # TOUS les acquéreurs (2026-12-11) : un logement acheté en bloc par un bailleur
+            # social ou un institutionnel se construit aussi, et ces deux-là pesaient 41 %
+            # des réservations du 3e trimestre 2026. La part des particuliers reste dite.
+            detail = [f"{milliers(der['Reservations'])} par des particuliers"]
+            if pd.notna(der.get("Resa_Sociaux")):
+                detail.append(f"{milliers(der['Resa_Sociaux'])} par des bailleurs sociaux")
+            if pd.notna(der.get("Resa_Institutionnels")):
+                detail.append(f"{milliers(der['Resa_Institutionnels'])} par des institutionnels")
             kpis.append({
-                "label": "Logements neufs réservés par des particuliers (trimestre)",
-                "value": milliers(r.iloc[-1]),
+                "label": "Logements neufs réservés, tous acquéreurs (trimestre)",
+                "value": milliers(tot.iloc[-1]),
                 "delta": pct(e_trend) + " sur 4 trimestres",
                 "subs": [pct(e_seq) + " vs le trimestre précédent",
-                         "la demande qui décide des mises en vente, donc des chantiers suivants",
+                         "dont " + ", ".join(detail),
                          f"Dernier trimestre disponible : {trimestre_annee(kd)}"]})
 
     # --- Segmentation par type de logement ------------------------------------------
@@ -176,10 +201,15 @@ def build_neuf(con, frames: dict) -> dict:
                          level=ana.level_context(roll_c, "MisesEnChantier"))]
 
     # --- Individuel vs collectif -------------------------------------------------------
+    # Les résidences gérées (étudiants, seniors, tourisme) sortent du collectif
+    # (2026-12-11) : des logements de moins de 50 m², dont la part a doublé depuis les
+    # années 2010, qui faisaient passer le rebond du collectif pour celui de l'immeuble
+    # classique.
     iv_groups = [
         ("Maison individuelle pure", ana.SITADEL_INDIVIDUEL_PUR, COLOR_INK),
         ("Individuel total (pur + groupé)", ana.SITADEL_INDIVIDUEL, COLOR_TERRACOTTA),
-        ("Collectif", ana.SITADEL_COLLECTIF, COLOR_BLUE),
+        ("Logement collectif", ["Logement Collectif"], COLOR_BLUE),
+        ("Résidences gérées", ["Logement en Résidence"], COLOR_TEXT),
     ]
     # Les 3 groupes (types possiblement chevauchants) en une requête, pour les 2 métriques.
     ivg = q.monthly_by_group(con, "sitadel", {lbl: types for lbl, types, _c in iv_groups},
@@ -206,8 +236,9 @@ def build_neuf(con, frames: dict) -> dict:
                            "roll12_yoy": pct(g_mom["roll12_yoy"]) if g_mom["roll12_yoy"] is not None else None,
                            "last3_seq": pct(g_mom["last3_seq"]) if g_mom["last3_seq"] is not None else "—",
                            "niveau": ligne_niveau(g_lvl)})
-            # Courbes : seulement individuel pur + collectif.
-            if types in (ana.SITADEL_INDIVIDUEL_PUR, ana.SITADEL_COLLECTIF):
+            # Courbes : individuel pur, collectif et résidences (pas l'individuel total,
+            # qui contient le pur : trois séries au plus par graphique, charte).
+            if types != ana.SITADEL_INDIVIDUEL:
                 # La clé DOIT s'appeler "value" : c'est ce que `multiLine` trace (y: "value").
                 # Elle s'est appelée "value_k" un temps — seule série de tout l'export à
                 # diverger — et le graphique « Individuel vs Collectif » rendait ses axes
@@ -289,7 +320,33 @@ def build_neuf(con, frames: dict) -> dict:
         "ecln": ecln,
         "transformation": _transformation(con),
         "surfaces": _surfaces(con),
+        "segments_m2": _segments_m2(con),
     }
+
+
+#: Les quatre types SIT@DEL dans l'ordre de la surface par logement, du plus grand au plus
+#: petit, avec le nom que la page leur donne.
+SEGMENTS = [("Maison Individuelle Pure", "Maison individuelle pure"),
+            ("Maison Individuelle Groupée", "Maison individuelle groupée"),
+            ("Logement Collectif", "Logement collectif"),
+            ("Logement en Résidence", "Résidences gérées")]
+
+
+def _segments_m2(con) -> list:
+    """La surface commencée de chaque type, en tête de page (2026-12-11) : un fabricant
+    vend au m², et c'est par segment que se décide une gamme. Même carte que les autres
+    (`_yoy_kpi`) : rythme séquentiel (CVS-CJO), niveau face à 2010-19, dernier mois."""
+    out = []
+    for t, lib in SEGMENTS:
+        r = q.monthly(con, "sitadel", ["SurfaceChantiers"], (12,), types=[t])
+        if r["SurfaceChantiers"].dropna().empty:
+            continue
+        out.append(_yoy_kpi(ana.calculate_kpis(r, "SurfaceChantiers"),
+                            ana.momentum_metrics(r, "SurfaceChantiers"),
+                            f"{lib}, m² commencés sur 12 mois",
+                            mois_annee(derniere_date(r, "SurfaceChantiers")),
+                            level=ana.level_context(r, "SurfaceChantiers"), fmt=surface))
+    return out
 
 
 def _surfaces(con) -> dict:
@@ -494,7 +551,19 @@ def build_ancien(con, frames: dict) -> dict:
                         "rows": main_rows, "last_month": tx_month, "source": "Source : IGEDD"},
         "monthly": {"rows": monthly_rows, "last_month_num": last_month_num},
         "prix": prix,
+        # La prévision du site prolonge la courbe de la page (2026-12-11) : le même chemin
+        # que le verdict (verdict.partage), jusqu'au mois visé, avec sa fourchette.
+        "prevision": _prevision_ancien(con),
     }
+
+
+def _prevision_ancien(con) -> dict | None:
+    from verdict import partage
+    v = partage(con)
+    if not v or not v.get("trajet"):
+        return None
+    return {"target_month": v["target_month"], "trajet": v["trajet"],
+            "chemin": "/previsions"}
 
 
 def _phrase_decomposition(d, surface_lib):

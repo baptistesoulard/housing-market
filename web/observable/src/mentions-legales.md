@@ -60,15 +60,17 @@ navigateurs automatisés ne sont pas comptés.
 
 ### Ce que le site garde dans votre navigateur
 
-Deux choses, qui ne quittent jamais votre appareil et que le site ne lit que pour vous
+Trois choses, qui ne quittent jamais votre appareil et que le site ne lit que pour vous
 les rendre — des préférences d'interface, pas des traceurs :
 
+- **la période choisie sur la frise des années**, pour que les graphiques gardent la même
+  fenêtre d'une page à l'autre ;
 - **le dernier département consulté**, pour que l'accueil vous propose d'y revenir ;
 - **le fichier de ventes de la page « Confronter vos ventes », seulement si vous cochez
   « Garder mon fichier »**. Il est lu localement, tous les calculs qui en dépendent se font
   sur votre machine, et rien n'est téléversé. Le bouton « Oublier mes ventes » l'efface.
 
-Vider les données du site dans votre navigateur efface l'un et l'autre.
+Vider les données du site dans votre navigateur efface les trois.
 
 ### Le formulaire de contact
 
