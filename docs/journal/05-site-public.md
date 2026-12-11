@@ -1210,3 +1210,37 @@ https://claude.ai/artifact/UocJ5fXfnUxDeNXfPsbhms, lots A à D validés.
 - Aperçu relu avant fusion : barre +79 % contre phrase 78 % (double arrondi), corrigé par un
   entier unique (`ecart_entier`).
 
+## 2026-12-11 (suite) — Mesures E de l'audit industriel : ce qui précède les matériaux
+
+Script : `bench/mesure_materiaux.py`. Cible : IPI de l'INSEE, division NAF 23 (ciment,
+béton, plâtre, terre cuite, verre), CVS-CJO, relevé à la main (`bench/results/`, somme de
+contrôle dans le script). Évolutions sur un an de moyennes 3 mois ; décalage choisi sur
+2003-2016, jugé sur 2017-2026, crise sanitaire retirée.
+
+| Indicateur → IPI NAF 23 | Décalage | R² choix | R² jugé | Même sens |
+|---|---|---|---|---|
+| m² de logements commencés | 4 | 0,69 | 0,34 | 72 % |
+| m² de logements autorisés | 4 | 0,46 | 0,32 | 74 % |
+| m² de locaux commencés (12 mois) | 0 | 0,20 | 0,36 | 64 % |
+| Activité engagée, logements + locaux étalés sur 9 mois | 0 | 0,69 | 0,50 | 69 % |
+| Idem sur 12 mois | 0 | 0,61 | 0,53 | 68 % |
+| Ventes anciennes (12 mois) | 0 | 0,56 | 0,59 | 69 % |
+
+- **E2.** Étaler les mises en chantier sur la durée d'un chantier (9 à 12 mois) explique
+  nettement mieux la production de matériaux que les mises en chantier du mois ; mais c'est
+  une mesure CONTEMPORAINE, pas avancée (décalage 0) : sa valeur est de paraître avant l'IPI
+  et de traduire les m² du site dans l'unité d'un industriel. Durée retenue sur la période de
+  choix (9 mois) ; 12 mois fait aussi bien hors période, au-delà de 18 mois le lien disparaît.
+- **Constat du jour.** L'activité engagée est à +13 % sur un an en octobre 2026, l'IPI NAF
+  23 à −6 % : un écart de plus de 12 points, vu une seule autre fois depuis 2002 (février-
+  avril 2012). Explications possibles, non mesurées : travaux publics (gros consommateur de
+  ciment et de granulats, absent de SIT@DEL), importations, verre industriel dans la
+  division, révisions de SIT@DEL. À publier seulement avec la maquette (idées).
+- **E3.** Les ventes anciennes ne précèdent pas mesurablement le solde d'activité du second
+  œuvre de l'INSEE (R² jugé 0,15 à 7 mois) ; les m² de logements commencés le font mieux
+  (0,32 à 12 mois). La phrase « l'ancien entraîne la rénovation » reste une intuition :
+  la page Ancien ne la chiffre pas, et ne doit pas le faire.
+- **E1** (crédit projeté par l'étage 1 dans la prévision centrale) n'a pas été rejouée :
+  mesurée et refusée le 2026-12-06 (journal 06, `reperes.REFUTATIONS`), y compris après les
+  chocs d'OAT ; le scénario « Ce que l'OAT publiée implique déjà » la publie à côté.
+

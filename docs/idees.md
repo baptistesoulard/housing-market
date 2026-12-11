@@ -20,9 +20,13 @@ de proposer un chantier, et la met à jour en fin de séance.
   d'entrée plus haut que le seuil de sortie stabiliserait la lecture : décision d'auteur.
 - **Replier « Pourquoi pas de prévision du neuf »** sur la page Neuf — 2026-12-11. Section
   longue en milieu de page ; la passer en `<details>` est un changement visuel à maquetter.
-- **Le crédit projeté dans la prévision centrale (mesure E1)** — 2026-12-11. Remplacer le
-  report à plat du taux par le chemin de l'étage 1 sur les mois où l'OAT est publiée : une
-  correction sans paramètre, à faire passer par sa porte (journal 06).
+- **Publier l'activité de chantier engagée face à la production de matériaux** —
+  2026-12-11 (mesures E2-E3, journal 05). m² de logements et de locaux commencés étalés
+  sur 9 à 12 mois : contemporains de l'IPI NAF 23, R² jugé hors période ≈ 0,5, contre 0,34
+  pour les seuls logements. Depuis l'été 2026 les deux divergent comme une seule fois
+  depuis 2002 (début 2012). Demande : collecter l'IPI au job du lundi (`_fetch_bdm`,
+  idbank 010767862, l'INSEE est joignable depuis GitHub) et une maquette (page Neuf ou
+  Synthèse). Décision d'auteur.
 
 - **Locaux : passer la référence du niveau de 2013-19 à 2010-19 ?** — 2026-12-06.
   2013-19 avait été choisi parce que la série SDES commençait en 2013 ; depuis le
@@ -99,7 +103,8 @@ de proposer un chantier, et la met à jour en fin de séance.
 - **Une série d'exemple « métier » pour Confronter vos ventes** — 2026-12-06. L'exemple
   est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
   production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait
-  au cœur de cible et offrirait un historique plus long.
+  au cœur de cible et offrirait un historique plus long. Identifié le 2026-12-11 : idbank
+  010767862 (CVS-CJO, base 2021, depuis 1990), relevé dans `bench/results/ipi_naf23.csv`.
 
 ## Vérifications jamais faites
 
