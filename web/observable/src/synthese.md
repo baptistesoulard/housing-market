@@ -59,7 +59,7 @@ function mixBarres(m) {
                                 : {left: "50%", width: `${w}%`, background: "var(--hm-blue)"};
     return html`<div class="hm-mix-ligne"><span>${l.label}</span>
       <div class="hm-mix-rail" role="img" aria-label=${`${l.label} : ${l.gap_pct.toLocaleString("fr-FR")} %`}><span style=${style}></span><i></i></div>
-      <b>${(l.gap_pct > 0 ? "+" : l.gap_pct < 0 ? "−" : "") + Math.abs(Math.round(l.gap_pct))} %</b></div>`;
+      <b>${(l.ecart_entier > 0 ? "+" : l.ecart_entier < 0 ? "−" : "") + Math.abs(l.ecart_entier)} %</b></div>`;
   })}</div>`;
 }
 

@@ -596,6 +596,9 @@ def _mix(mix: list | None) -> dict | None:
     if not mix:
         return None
     lignes = [{"type": m["type"], "label": _libelle(m["type"]), "gap_pct": round(m["gap_pct"], 1),
+               # l'entier affiché, arrondi comme les cartes du neuf (« :.0f ») : la barre, la
+               # phrase et la page Neuf disent le même nombre
+               "ecart_entier": int(f"{m['gap_pct']:.0f}"),
                "m2_par_logement": round(m["m2_par_logement"])} for m in mix]
     lignes.sort(key=lambda r: r["gap_pct"])
     grand = max(lignes, key=lambda r: r["m2_par_logement"])
@@ -605,7 +608,7 @@ def _mix(mix: list | None) -> dict | None:
         nom, pluriel = _NOMS.get(r["type"], (r["label"].lower(), False))
         sens = "sous" if r["gap_pct"] < 0 else "au-dessus de"
         return (f"{nom} ({r['m2_par_logement']} m² par logement{note}) "
-                f"{'sont' if pluriel else 'est'} {abs(r['gap_pct']):.0f} % {sens} "
+                f"{'sont' if pluriel else 'est'} {abs(r['ecart_entier'])} % {sens} "
                 f"{'leur' if pluriel else 'sa'} normale")
 
     phrase = _dit(grand, ", le plus grand")

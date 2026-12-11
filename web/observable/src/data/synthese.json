@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:20:24+00:00",
+  "generated_at": "2026-12-11T23:26:42+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -4296,24 +4296,28 @@
         "type": "Maison Individuelle Pure",
         "label": "Maison individuelle pure",
         "gap_pct": -43.3,
+        "ecart_entier": -43,
         "m2_par_logement": 113
       },
       {
         "type": "Maison Individuelle Groupée",
         "label": "Maison individuelle groupée",
         "gap_pct": -26.7,
+        "ecart_entier": -27,
         "m2_par_logement": 88
       },
       {
         "type": "Logement Collectif",
         "label": "Logement collectif",
         "gap_pct": -16.1,
+        "ecart_entier": -16,
         "m2_par_logement": 63
       },
       {
         "type": "Logement en Résidence",
         "label": "Résidences gérées",
         "gap_pct": 78.5,
+        "ecart_entier": 78,
         "m2_par_logement": 48
       }
     ],

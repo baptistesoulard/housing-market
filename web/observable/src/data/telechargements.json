@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:20:46+00:00",
+  "generated_at": "2026-12-11T23:26:21+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 236958
+          "octets": 237073
         }
       ]
     },

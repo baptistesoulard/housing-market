@@ -77,10 +77,10 @@ function creditProjete() {
       Plot.lineY(oat, {x: "date", y: "v", stroke: donnees.comparaison, strokeWidth: 1.8}),
       Plot.lineY(obs, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
       Plot.lineY(proj, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "6,4"}),
-      Plot.text(proj.slice(-1), {x: "date", y: "v", text: (d) => nf1.format(d.v) + " %", dx: 8, textAnchor: "start", fill: donnees.prevision, fontWeight: 700}),
+      Plot.text(proj.slice(-1), {x: "date", y: "v", text: (d) => d.v.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " %", dx: 8, textAnchor: "start", fill: donnees.prevision, fontWeight: 700}),
       Plot.text(oat.slice(-1), {x: "date", y: "v", text: () => "OAT", dx: 8, textAnchor: "start", fill: donnees.comparaison}),
       Plot.tip([...obs.map((d) => ({...d, s: "Crédit habitat"})), ...oat.map((d) => ({...d, s: "OAT 10 ans"})), ...proj.slice(1).map((d) => ({...d, s: "Crédit projeté"}))],
-        Plot.pointer({x: "date", y: "v", ...TIP, title: (d) => `${d.s}\n${fmtMonthFR(d.date)}\n${nf1.format(d.v)} %`})),
+        Plot.pointer({x: "date", y: "v", ...TIP, title: (d) => `${d.s}\n${fmtMonthFR(d.date)}\n${d.v.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2})} %`})),
     ]});
   return cadreGraphique({titre: `Le crédit suit l'OAT avec environ ${CC.lag} mois de retard`,
     sousTitre: "Taux en % · crédit habitat en encre, OAT 10 ans en gris, projection du modèle de taux en brique pointillée",
