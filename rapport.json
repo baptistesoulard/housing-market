@@ -1,0 +1,72 @@
+[
+ {
+  "page": "/synthese",
+  "format": "bureau",
+  "capture": "synthese-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/synthese",
+  "format": "mobile",
+  "capture": "synthese-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/neuf",
+  "format": "bureau",
+  "capture": "neuf-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/neuf",
+  "format": "mobile",
+  "capture": "neuf-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/ancien",
+  "format": "bureau",
+  "capture": "ancien-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/ancien",
+  "format": "mobile",
+  "capture": "ancien-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/macro",
+  "format": "bureau",
+  "capture": "macro-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/macro",
+  "format": "mobile",
+  "capture": "macro-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/mentions-legales",
+  "format": "bureau",
+  "capture": "mentions-legales-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/mentions-legales",
+  "format": "mobile",
+  "capture": "mentions-legales-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
