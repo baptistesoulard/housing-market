@@ -1225,3 +1225,31 @@ pour « l'étage 1 dans l'étage 2 ». 213 millésimes ; erreur moyenne par plag
   spécification par horizon ajoute un choix, donc passe par la porte des prédicteurs ;
   à comparer d'abord à la naïve, que le modèle publié ne bat pas à ces horizons (idées).
 
+## 2026-12-12 (suite) — Un modèle hybride : sans intentions au départ, le publié ensuite
+
+Test demandé par Baptiste après la mesure du double comptage. Scripts
+`bench/mesure_double_comptage.py` puis `bench/mesure_hybride.py`, mêmes 213 millésimes.
+Erreur moyenne 1-3 / 4-6 / 7-12 / 13-18 (sens annoncé) :
+
+| | 1-3 | 4-6 | 7-12 | 13-18 |
+|---|---|---|---|---|
+| Publié | 3,32 (64 %) | 4,91 (70 %) | 6,11 (76 %) | 7,06 (81 %) |
+| Bascule à 3 mois | 2,10 (71 %) | 4,91 | 6,11 | 7,06 |
+| Fondu sur 9 mois | 2,09 (71 %) | 4,41 (72 %) | 6,08 (76 %) | 7,06 (81 %) |
+| Naïve | 2,21 | 4,98 | 8,46 | 11,79 |
+
+- La bascule nette crée une marche dans la courbe (3 % en moyenne entre le 3e et le 4e
+  mois, jusqu'à 12 %). Le fondu linéaire, du modèle sans intentions au premier mois vers le
+  modèle publié au 9e (la durée de `FADE_MONTHS`, pas une valeur réglée ; 6 mois donne à
+  peu près la même chose), n'en crée pas : son plus grand pas mensuel moyen est 1,3 %,
+  contre 2,0 % pour le modèle publié.
+- Le fondu ne dégrade aucune plage sur l'ensemble, en erreur comme en sens, et évite 37 %
+  et 10 % d'erreur à 1-3 et 4-6 mois. Il bat la naïve à TOUTES les plages (2,09 contre
+  2,21 à 1-3 mois). Par période : 2009-2017, 2,48 contre 2,42 pour la naïve à 1-3 mois (à
+  égalité) ; 2018-2026, 1,68 contre 1,99 ; depuis 2024, 1,08 contre 1,50. Seul recul :
+  7-12 mois sur 2018-2026, 5,67 contre 5,62.
+- Ce n'est pas une correction sans paramètre : le modèle sans intentions a ses propres
+  coefficients. Quatre variantes regardées (bascule à 3 et 6 mois, fondu sur 6 et 9) :
+  léger risque de choix a posteriori, limité parce que le fondu reprend une durée déjà
+  publiée. Décision d'auteur, en attente.
+

@@ -104,6 +104,8 @@ def run():
         futur = pd.date_range(v + pd.DateOffset(months=1), periods=HORIZON, freq="MS")
         cache = {}
         for nom, (cols, unique, etage1) in VARIANTES.items():
+            if os.environ.get("VARIANTES") and nom not in os.environ["VARIANTES"].split(","):
+                continue
             cle = tuple(cols)
             if cle not in cache:
                 cache[cle] = cherche_decalages(mi0, y, cols, min(split, v))
@@ -135,6 +137,7 @@ def run():
                 rows.append({"variante": nom, "vintage": v, "h": h, "target": d, "pred": p,
                              "naive": float(t.iloc[-1])})
     df = pd.DataFrame(rows)
+    df.to_pickle("/tmp/double_comptage.pkl")
     df["real"] = df["target"].map(tx12.dropna())
     df = df.dropna(subset=["real"])
     df["ape"] = (df["pred"] - df["real"]).abs() / df["real"] * 100
@@ -143,7 +146,7 @@ def run():
     t = df.groupby(["variante", "bloc"], observed=True).agg(mape=("ape", "mean"), sens=("sens", "mean")).unstack("bloc")
     ref = t.loc["publie", "mape"]
     print(f"=== {df['vintage'].nunique()} millésimes, erreur moyenne % (part évitée contre publie) et sens ===")
-    for var in VARIANTES:
+    for var in [v for v in VARIANTES if v in t.index]:
         mp, se = t.loc[var, "mape"], t.loc[var, "sens"]
         gain = (1 - mp / ref) * 100
         print(f"{var:26s} " + "  ".join(f"{b}: {mp[b]:.2f} ({gain[b]:+.1f} %) {se[b] * 100:.0f} %" for b in mp.index))
