@@ -181,6 +181,21 @@ REFUTATIONS = [
         "mesure_le": "2026-12-06",
     },
     {
+        "titre": "Séparer la hausse de l'OAT propre à la France de celle de la zone euro",
+        "idee": ("Les banques répercuteraient la hausse des taux européens (le Bund allemand) "
+                 "mais amortiraient sur leur marge l'écart propre à la France : le taux de "
+                 "crédit se prolongerait mieux par ces deux parts que par l'OAT entière."),
+        "mesure": ("Les banques répercutent l'écart presque autant que le reste (0,61 point "
+                   "contre 0,73 par point). Hors échantillon sur 213 millésimes, le taux "
+                   "projeté se trompe davantage à tous les horizons, et plus encore après une "
+                   "ouverture de l'écart (0,48 point d'erreur à 3 mois contre 0,26)"),
+        "lecon": ("La part française de l'OAT n'est pas un bruit que les banques ignorent : "
+                  "l'OAT entière reste la bonne référence du crédit en France. Le test de la "
+                  "prévision des ventes n'a pas été rejoué : un taux projeté moins juste ne "
+                  "pouvait pas l'améliorer."),
+        "mesure_le": "2026-12-12",
+    },
+    {
         "titre": "Modéliser les ventes mois par mois plutôt que leur cumul sur douze mois",
         "idee": ("Le modèle explique le niveau d'un cumul sur douze mois. Or ce cumul a une "
                  "mécanique connue : le mois suivant, il gagne le mois qui entre et perd celui "

@@ -1176,3 +1176,26 @@ sont refermés comme supposé. Aucune variante ne passe ni la porte des correcti
 paramètre ni celle des prédicteurs. Refus publié (`reperes.REFUTATIONS`) ; la phrase de
 tête dit la durée de l'écart AVEC ce constat (`reperes.ECARTS_LONGS`), pour qu'un fait vrai
 ne se lise pas comme une raison de douter que la mesure ne soutient pas.
+
+## 2026-12-12 — La part française de l'OAT se transmet au crédit comme le reste
+
+Question de Baptiste après le refus de « l'étage 1 dans l'étage 2 » (2026-12-06) : les
+banques amortissent-elles la hausse de l'OAT propre à la France (écart OAT − Bund), qui
+s'est ouvert de 0,8 à 1,5 point depuis l'été 2026 ? Script `bench/mesure_bund.py`, Bund
+10 ans relevé à la BCE (`bench/results/`, somme de contrôle dans le script). Le Bund ne sert
+qu'à la mesure : l'OAT France reste la seule référence publiée.
+
+- Sur tout l'échantillon, même décalage (7 mois) ; le crédit répercute 0,73 point par
+  point de Bund et 0,61 par point d'écart : la part française passe presque autant.
+  R² 0,925 contre 0,924 pour l'OAT seule.
+- Hors échantillon (213 millésimes depuis 2009, réajusté à chaque millésime), erreur
+  quadratique du taux projeté de 1 à 6 mois : OAT seule 0,13 / 0,17 / 0,20 / 0,22 / 0,24 /
+  0,28 pt, Bund + écart 0,17 / 0,21 / 0,28 / 0,25 / 0,26 / 0,28. Sur les 42 millésimes qui
+  suivent une ouverture de l'écart de plus de 0,2 point en 6 mois, l'écart se creuse
+  (0,48 contre 0,26 à 3 mois). Refusé, sans rejouer l'étage 2 : un taux projeté moins
+  juste ne pouvait pas l'améliorer. Ajouté à `reperes.REFUTATIONS`.
+- Le crédit projeté de mai 2027 ne change presque pas : 4,06 % contre 4,15 %.
+- Fait de passage : sur 1 à 4 mois, reporter le dernier taux à plat fait mieux que
+  l'étage 1 (0,07 contre 0,13 pt à 1 mois) ; l'étage 1 ne gagne qu'à partir de 5 mois. Le
+  barème des banques bouge par paliers, après coup.
+

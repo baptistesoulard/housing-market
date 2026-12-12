@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:26:21+00:00",
+  "generated_at": "2026-12-12T10:06:07+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 236713
+          "octets": 237673
         },
         {
           "nom": "synthese.json",
