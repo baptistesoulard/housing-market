@@ -419,7 +419,7 @@ if (LIVE_BILAN) display(html`<p class="hm-caption"><strong>Bilan en direct à ce
   Sur les ${nf0.format(LIVE_BILAN.n)} mois déjà jugés (horizons de 1 à ${LIVE_BILAN.hMax} mois),
   le modèle s'est trompé de ${nf1.format(LIVE_BILAN.mape)} % en moyenne, la prévision naïve de
   ${nf1.format(LIVE_BILAN.naive)} %. ${LIVE_BILAN.mape > LIVE_BILAN.naive
-    ? "À ces horizons courts, la naïve fait mieux, comme l'annoncent les rétro-simulations ; le verdict se jugera à partir de six mois."
+    ? "À ces horizons courts, la naïve a fait mieux jusqu'ici. Les prévisions publiées avant le 12 décembre 2026 partaient du modèle complet dès le premier mois ; depuis, elles partent d'un modèle sans intentions d'achat, plus juste à court terme sur les rétro-simulations (voir la page Méthode)."
     : "Le modèle fait mieux que la naïve sur ces premiers mois."}</p>`);
 ```
 

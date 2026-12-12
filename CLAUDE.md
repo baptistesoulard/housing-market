@@ -221,8 +221,10 @@ Détail et mesures : journal 06.
 - **Ce qui est publié ne se réécrit pas.** `--backfill` rejoue les `retro`, jamais les
   `archive`. Le réalisé n'est pas stocké (joint à la lecture, la source révise) ; la
   référence naïve, elle, est stockée.
-- **La référence naïve est toujours publiée à côté.** Le modèle perd contre elle aux
-  horizons courts ; la page le montre, c'est le propos.
+- **La référence naïve est toujours publiée à côté**, et toute phrase sur qui gagne est
+  GÉNÉRÉE depuis l'archive. Le modèle perdait contre elle aux horizons courts ; depuis le
+  fondu de court terme (2026-12-12) les rétro-simulations la battent partout, l'archive en
+  direct, publiée avant, la juge encore.
 - **Fenêtre de rétro-simulation : depuis 2009** (`BACKFILL_START`), pas 2022 — la fenêtre
   courte ne couvre que l'épisode que le modèle réussit le mieux.
 - **Recalage sur le dernier mois de VENTES** (`anchor_of(..., macro=, lags=)`,
@@ -236,7 +238,11 @@ Détail et mesures : journal 06.
   horizon vu moins de 20 fois retombe sur la bande constante.
 - **Étage 1** : taux de crédit ~ OAT 10 ans décalée (`RATE_DRIVER`, décalage cherché).
   L'Euribor en est sorti le 2026-08-25 (dégradait hors échantillon) mais reste une série
-  publiée. **Étage 2** : ventes ~ taux + intentions d'achat + chômage, décalés. Fenêtre
+  publiée. **Étage 2** : ventes ~ taux + intentions d'achat + chômage, décalés.
+  **Court terme** (`forecast.court_terme`, adopté le 2026-12-12, journal 06) : le même
+  sans les intentions, recalé de même ; la projection part de lui et glisse vers l'étage 2
+  avec le poids du recalage (`_fade`, `FADE_MONTHS`). Moteur, rétro-simulation et
+  décomposition passent `court` : sans lui, `forecast_path` rend le modèle complet seul. Fenêtre
   d'entraînement extensible (mesuré meilleure que glissante) ; prédicteurs reportés à plat
   au-delà de leur dernier point (mesuré meilleur que les anticipations de marché).
 - **Porte d'entrée d'un prédicteur** : ≥ 5 % d'erreur évitée HORS échantillon sur ≥ 3 des
@@ -254,7 +260,7 @@ Détail et mesures : journal 06.
   l'OAT distingue bien moins les périodes où le modèle réussit) ; le mouvement de l'OAT est
   publié À CÔTÉ, comme ce que le crédit va faire.
 - **Le verdict vise un mois à six mois du LECTEUR** (`verdict.MOIS_DEVANT`), borné par
-  `HORIZON_MIN` (en deçà, la naïve fait mieux) et par `informative_months` (au-delà, la
+  `HORIZON_MIN` (plancher gardé même depuis que la naïve est battue partout) et par `informative_months` (au-delà, la
   trajectoire se répète). Allonger l'horizon flatte la fiabilité : ce n'est jamais un motif.
 - **Pas de R² en carte de tête** (résidus autocorrélés) ; les écarts-types Newey-West
   publiés sont une borne basse, pas la mesure de l'incertitude.

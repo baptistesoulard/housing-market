@@ -124,7 +124,10 @@ def test_contre_epreuve_une_bascule_perimee_serait_detectee():
     """Sans elle, le test précédent passerait même si la phrase ne dépendait pas de
     l'horizon : l'ancienne rédaction (bascule à quatre mois) ne doit PAS être acceptée."""
     crossover = _json(ARCHIVE)["crossover_horizon"]
-    autre = accueil.phrase_bascule((crossover or 6) - 2)
+    # une bascule DIFFÉRENTE de la publiée, et qui donne une autre phrase (1 et moins se
+    # disent pareil : « dès le premier mois »)
+    autre_h = (crossover or 6) - 2 if (crossover or 6) > 3 else (crossover or 1) + 3
+    autre = accueil.phrase_bascule(autre_h)
     src = " ".join(INDEX.read_text(encoding="utf-8").split())
     assert autre not in src
 

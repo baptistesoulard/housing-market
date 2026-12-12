@@ -102,9 +102,10 @@ def _load():
         rate = fc.fit_rate_model(macro)
         lags = fc.search_tx_lags(macro, tx12, split=FORECAST_SPLIT)
         tx = fc.fit_tx_model(macro, tx12, split=FORECAST_SPLIT, **lags)
+        court = fc.court_terme(macro, tx12, split=FORECAST_SPLIT)
 
         _state.update(con=con, macro=macro, tx12=tx12,
-                      rate=rate, lags=lags, tx=tx)
+                      rate=rate, lags=lags, tx=tx, court=court)
         return _state
 
 
@@ -236,7 +237,7 @@ def projection(horizon: int = 18) -> dict:
     # honnête d'une archive de prévisions.
     path = fc.forecast_path(s["macro"], s["tx12"], s["lags"], s["tx"]["beta"], sigma,
                             horizon=horizon, anchor=_anchor(s),
-                            band=_band())
+                            band=_band(), court=s["court"])
     if path is None or path.empty:
         return {"available": False, "reason": "lags_too_short", "series": []}
     rows = _series(path, "Date", {"predicted": "pred", "lo": "lo", "hi": "hi"})
@@ -268,6 +269,11 @@ def projection(horizon: int = 18) -> dict:
         "assured_months": int(path["assured"].sum()),
         "anchor": _num(_anchor(s)),
         "fade_months": int(fc.FADE_MONTHS),
+        # Le modèle de court terme (sans intentions d'achat) vers lequel la projection
+        # penche aux premiers mois, avec le même poids que le recalage.
+        "court": {"beta": [_num(b) for b in s["court"]["beta"]],
+                  "lags": {k: int(v) for k, v in s["court"]["lags"].items()},
+                  "anchor": _num(s["court"]["anchor"])},
         "predictors": _predictor_horizons(s, path),
         "sigma": sigma,
         "last_observed": last_obs,
@@ -313,8 +319,21 @@ def decomposition(horizon: int) -> dict | None:
     vh, _ = fc.inputs_at(m, cible, lags, last_vals)
     eq0 = float(beta[0] + sum(b * v for b, v in zip(beta[1:], v0)))
     eqh = float(beta[0] + sum(b * v for b, v in zip(beta[1:], vh)))
-    ecart_actuel = float(obs.iloc[-1]) - eq0
-    ecart_restant = float(_anchor(s)) * fc._fade(horizon, fc.FADE_MONTHS)
+    # Le point publié mélange le modèle complet et celui de court terme (sans intentions),
+    # avec le poids `w` du recalage : chaque effet est mélangé de même, et la somme redonne
+    # toujours exactement la projection.
+    w = fc._fade(horizon, fc.FADE_MONTHS)
+    court = s["court"]
+    cb, cl = court["beta"], court["lags"]
+    c0 = fc.court_inputs_at(m, t0, cl, last_vals)
+    ch = fc.court_inputs_at(m, cible, cl, last_vals)
+    effet_court = {"kr": float(cb[1]) * (ch[0] - c0[0]), "ki": 0.0,
+                   "kc": float(cb[2]) * (ch[1] - c0[1])}
+    ceq0 = float(cb[0] + cb[1] * c0[0] + cb[2] * c0[1])
+    ceqh = float(cb[0] + cb[1] * ch[0] + cb[2] * ch[1])
+    ecart_actuel = float(obs.iloc[-1]) - ((1 - w) * eq0 + w * ceq0)
+    ecart_restant = ((1 - w) * float(_anchor(s)) + w * float(court["anchor"])) * w
+    eqh = (1 - w) * eqh + w * ceqh
 
     def _mois_lu(col, t, lag):
         """Le mois dont la valeur est réellement utilisée (le dernier publié si reporté)."""
@@ -331,7 +350,7 @@ def decomposition(horizon: int) -> dict | None:
             "cle": key, "label": label, "lag": lag,
             "de": {"mois": _iso(m0), "valeur": _num(a)},
             "a": {"mois": _iso(mh), "valeur": _num(z), "reporte": bool(reph)},
-            "effet": _num(float(b) * (z - a)),
+            "effet": _num((1 - w) * float(b) * (z - a) + w * effet_court[key]),
         })
     return {
         "horizon": int(horizon),
@@ -341,6 +360,7 @@ def decomposition(horizon: int) -> dict | None:
         "ecart_actuel": _num(ecart_actuel),
         "ecart_restant": _num(ecart_restant),
         "resorption": _num(ecart_restant - ecart_actuel),
+        "part_court_terme": _num(w),
         # Depuis quand le marché se tient du même côté de l'équation : le recalage suppose
         # que l'écart se résorbe, et le lecteur doit savoir s'il l'a fait récemment.
         "ecart_depuis": _ecart_depuis(s["tx"], t0, ecart_actuel),

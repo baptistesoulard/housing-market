@@ -676,8 +676,9 @@ if (T) display(html`<div class="hm-caption">
 
 ```js
 if (P && P.available) display(html`<p class="hm-enbref">En bref : pour projeter, chaque
-  indicateur est maintenu à son dernier chiffre publié, et la courbe est recalée sur le
-  niveau réel du marché. Après ${moisIso(plusMois(dernierMois, P.informative_months).toISOString())},
+  indicateur est maintenu à son dernier chiffre publié, la courbe est recalée sur le
+  niveau réel du marché, et les premiers mois s'appuient sur un modèle sans intentions
+  d'achat. Après ${moisIso(plusMois(dernierMois, P.informative_months).toISOString())},
   plus aucun indicateur ne bouge : la projection se fige.</p>`);
 ```
 
@@ -689,8 +690,9 @@ if (P && P.available) display(html`<p class="hm-enbref">En bref : pour projeter,
 // écrit nulle part : un lecteur qui reprenait l'équation de la section 2 trouvait un écart
 // sans comprendre d'où il venait.
 if (P && P.available && P.anchor != null) display(html`<div class="hm-formula">
-  <b>Projection du mois <i>t</i></b> = équation du modèle (section 2)
-  + ${nf0.format(Math.round(P.anchor))} × poids(<i>t</i>)
+  <b>Projection du mois <i>t</i></b> = (1 − poids(<i>t</i>)) × [équation du modèle (section 2)
+  + ${nf0.format(Math.round(P.anchor))} × poids(<i>t</i>)]
+  + poids(<i>t</i>) × [modèle sans intentions + ${nf0.format(Math.round(P.court?.anchor ?? 0))} × poids(<i>t</i>)]
   <div class="hm-caption" style="margin-top:0.5rem">
     L'équation reconstruit un niveau à partir de la macro, sans regarder où la série se
     trouve vraiment. L'écart est mesuré au dernier mois de ventes publié
@@ -698,8 +700,8 @@ if (P && P.available && P.anchor != null) display(html`<div class="hm-formula">
     pas encore publiés : l'équation y ${P.anchor >= 0 ? "sous-estimait" : "surestimait"} le
     marché de <b>${nf0.format(Math.abs(Math.round(P.anchor)))}</b> ventes.
     Cet écart est ajouté à l'équation au premier mois projeté, puis s'éteint linéairement
-    pour s'annuler au <b>${P.fade_months + 1}<sup>e</sup></b>. Gain mesuré sur l'archive :
-    11 % d'erreur en moins au total, 42 % sur les trois premiers mois. La durée n'est pas un
+    pour s'annuler au <b>${P.fade_months + 1}<sup>e</sup></b>. Gain mesuré sur l'archive, à
+    son adoption : 11 % d'erreur en moins au total, 42 % sur les trois premiers mois. La durée n'est pas un
     réglage ajusté : toutes les valeurs entre 6 et 12 mois donnent le même résultat à
     0,1 point près.
   </div>
@@ -711,6 +713,18 @@ if (P && P.available && P.anchor != null) display(html`<div class="hm-formula">
     marché tel qu'il est publié. La correction n'ajoute aucun paramètre : elle a été jugée
     par la règle propre à ces corrections (ne dégrader aucune plage d'horizon, ni en erreur
     ni en sens annoncé, et gagner nettement sur au moins une), et adoptée.
+  </div>
+  <div class="hm-caption" style="margin-top:0.5rem">
+    <b>Aux premiers mois, un modèle sans intentions d'achat.</b> Les intentions d'achat
+    sont bruyantes d'un mois sur l'autre : elles portent l'information des horizons longs
+    mais gênent les premiers mois. La projection part donc d'un second modèle, le même sans
+    elles (taux du crédit de M−${P.court?.lags?.kr ?? "?"} et chômage de
+    M−${P.court?.lags?.kc ?? "?"}, recalé de la même façon), et glisse vers le modèle
+    complet avec le même poids que le recalage : tout le second au premier mois, tout le
+    complet au <b>${P.fade_months + 1}<sup>e</sup></b>. Aucune durée n'a été réglée pour
+    cela. Mesuré sur plus de deux cents rétro-simulations depuis 2009 : 37 % d'erreur en
+    moins sur les trois premiers mois, 10 % sur les trois suivants, aucune plage dégradée,
+    ni en erreur ni en sens annoncé ; adopté le 12 décembre 2026.
   </div>
   <div class="hm-caption" style="margin-top:0.5rem">
     <b>Une précision sans laquelle le calcul ne se refait pas :</b> dans l'équation, un

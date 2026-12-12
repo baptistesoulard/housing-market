@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:22:10+00:00",
+  "generated_at": "2026-12-12T21:42:11+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 238639
+          "octets": 238865
         },
         {
           "nom": "synthese.json",
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 237073
+          "octets": 236974
         }
       ]
     },
@@ -208,7 +208,7 @@
           "contenu": "Chaque prévision, horizon par horizon : publiée le jour même (kind = archive, jamais réécrite) ou rétro-simulée (retro), avec la prévision naïve à côté. Le réalisé n'y est pas : il se lit dans ventes_ancien.csv.",
           "producteurs": "modèle du site",
           "format": "csv",
-          "octets": 449555,
+          "octets": 451557,
           "colonnes": [
             "run_date",
             "kind",
@@ -227,7 +227,7 @@
             "lag_intentions",
             "lag_unemployment"
           ],
-          "lignes": 4032,
+          "lignes": 4050,
           "dernier": "2026-12-07"
         },
         {
@@ -274,7 +274,7 @@
           "contenu": "Erreurs par horizon et par épisode.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 431091
+          "octets": 432571
         }
       ]
     },

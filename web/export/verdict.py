@@ -37,8 +37,10 @@ from api import engine                          # noqa: E402  (moteur de prévis
 #: reconduction — c'est ce qui empêche ce réglage d'être une sélection d'horizon flatteuse.
 MOIS_DEVANT = 6
 
-#: Plancher : jamais un horizon où le modèle est battu par la reconduction du dernier
-#: chiffre connu (voir `crossover_horizon`, publié par la page « Prévisions passées »).
+#: Plancher du verdict. Posé quand le modèle était battu par la reconduction du dernier
+#: chiffre connu en deçà (voir `crossover_horizon`) ; depuis le fondu de court terme
+#: (2026-12-12) il ne l'est plus, mais le verdict reste une affirmation sur un horizon de
+#: plusieurs mois : le plancher est gardé, le verdict vise de toute façon `MOIS_DEVANT`.
 HORIZON_MIN = 6
 
 

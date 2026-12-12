@@ -408,7 +408,8 @@ def retro_rows(macro: pd.DataFrame, tx12: pd.Series, vintages, *,
         backtest = model["backtest"]
         sigma = float(backtest.get("rmse", model["rmse"]))
         path = fc.forecast_path(m, t, lags, model["beta"], sigma, horizon=horizon,
-                                anchor=fc.anchor_of(model, t, macro=m, lags=lags), band=band)
+                                anchor=fc.anchor_of(model, t, macro=m, lags=lags), band=band,
+                                court=fc.court_terme(m, t, split=split))
         if path is None or path.empty:
             continue
         projection = {

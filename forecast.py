@@ -323,6 +323,88 @@ def fit_tx_model(df_macro, tx12, kr, ki, kc, split="2021-12-01"):
             "lags": {"kr": kr, "ki": ki, "kc": kc}, "backtest": bt}
 
 
+#: Le modèle de COURT TERME : l'étage 2 sans les intentions d'achat. Adopté le 2026-12-12
+#: (journal 06) : les intentions, bruyantes d'un mois sur l'autre, gênent les premiers mois
+#: et portent les horizons longs. La projection part de ce modèle au premier mois et glisse
+#: linéairement vers le modèle complet, atteint au mois `FADE_MONTHS` + 1 (même durée que le
+#: recalage, aucune nouvelle durée réglée). Mesuré sur 213 millésimes : 37 % d'erreur en
+#: moins à 1-3 mois, 10 % à 4-6, aucune plage dégradée ni en erreur ni en sens.
+COURT_PREDICTORS = ["Credit_Logement_Taux_Interet", "Taux_Chomage_BIT"]
+_COURT_KEYS = ("kr", "kc")
+
+
+def _court_design(m, tx12, kr, kc):
+    X = pd.DataFrame({"rate": m["Credit_Logement_Taux_Interet"].shift(kr),
+                      "chom": m["Taux_Chomage_BIT"].shift(kc)})
+    return X.join(tx12).dropna()
+
+
+def search_court_lags(df_macro, tx12, kr_range=range(0, 13), kc_range=range(0, 13, 2),
+                      min_obs=60, split=None):
+    """Décalages du modèle de court terme, cherchés comme ceux de `search_tx_lags` : sur la
+    fenêtre d'entraînement (≤ `split`) et sur les MÊMES mois pour tous les candidats."""
+    m = _macro_indexed(df_macro)
+    common = _grid_common_index(m, tx12, kr_range, range(0), kc_range, split)  # intentions non requises
+    if len(common) < min_obs:
+        return {"kr": 9, "kc": 0}
+    best = None
+    for kr in kr_range:
+        for kc in kc_range:
+            d = _court_design(m, tx12, kr, kc).reindex(common)
+            if d.isna().any().any():
+                continue
+            _, r2, _, _ = ols(d[["rate", "chom"]].values, d["tx12"].values)
+            if best is None or r2 > best[0]:
+                best = (r2, kr, kc)
+    return {"kr": 9, "kc": 0} if best is None else {"kr": best[1], "kc": best[2]}
+
+
+def fit_court_model(df_macro, tx12, kr, kc):
+    """Ajustement du modèle de court terme sur tout l'échantillon disponible."""
+    m = _macro_indexed(df_macro)
+    d = _court_design(m, tx12, kr, kc)
+    beta, r2, rmse, pred = ols(d[["rate", "chom"]].values, d["tx12"].values)
+    return {"beta": beta, "r2": r2, "rmse": rmse, "lags": {"kr": int(kr), "kc": int(kc)},
+            "frame": pd.DataFrame({"Date": d.index, "obs": d["tx12"].values, "fit": pred})}
+
+
+def court_inputs_at(m, t, lags, last_vals):
+    """Les deux entrées du modèle de court terme au mois `t`, report à plat au-delà du
+    dernier point publié (même convention que `inputs_at`)."""
+    vals = []
+    for col, key in zip(COURT_PREDICTORS, _COURT_KEYS):
+        v = m[col].get(t - pd.DateOffset(months=int(lags[key])))
+        if v is None or pd.isna(v):
+            v = last_vals[col]
+        vals.append(float(v))
+    return vals
+
+
+def court_anchor(court_model, tx12, macro):
+    """Recalage du modèle de court terme au dernier mois de ventes (comme `anchor_of`)."""
+    obs = tx12.dropna()
+    if obs.empty:
+        return 0.0
+    m = _macro_indexed(macro)
+    last_vals = {}
+    for col in COURT_PREDICTORS:
+        serie = m[col].dropna() if col in m else pd.Series(dtype=float)
+        if serie.empty:
+            return 0.0
+        last_vals[col] = float(serie.iloc[-1])
+    b = court_model["beta"]
+    vals = court_inputs_at(m, obs.index.max(), court_model["lags"], last_vals)
+    return float(obs.iloc[-1] - (b[0] + b[1] * vals[0] + b[2] * vals[1]))
+
+
+def court_terme(df_macro, tx12, split=None):
+    """Le modèle de court terme prêt pour `forecast_path` : coefficients, décalages, recalage."""
+    lags = search_court_lags(df_macro, tx12, split=split)
+    mod = fit_court_model(df_macro, tx12, **lags)
+    mod["anchor"] = court_anchor(mod, tx12, df_macro)
+    return mod
+
+
 #: Durée sur laquelle le recalage sur le dernier point observé s'éteint linéairement.
 #: L'optimum est PLAT : mesuré sur 48 millésimes puis confirmé sur 210, toutes les valeurs
 #: entre 6 et 12 mois donnent la même erreur à 0,1 point près. 9 est le milieu de ce
@@ -414,7 +496,7 @@ def inputs_at(m, t, lags, last_vals):
 
 
 def forecast_path(df_macro, tx12, lags, beta, sigma, horizon=18, z=1.2816,
-                  anchor=0.0, fade_months=FADE_MONTHS, band=None):
+                  anchor=0.0, fade_months=FADE_MONTHS, band=None, court=None):
     """Forward monthly path of 12-month transactions out to `horizon` months.
 
     `anchor` (voir `anchor_of`) est ajouté à chaque point avec un poids qui décroît
@@ -437,6 +519,11 @@ def forecast_path(df_macro, tx12, lags, beta, sigma, horizon=18, z=1.2816,
       * assured=False — beyond that, a predictor has run out; it is HELD FLAT at its last
         observed value (a transparent carry-forward assumption) so the planner still gets a
         full 12-18-month projection. The app draws a marker at the assured/assumed boundary.
+
+    `court` (voir `court_terme`) : le modèle de court terme, sans intentions d'achat. Le
+    point du mois h vaut alors poids(h) × court + (1 − poids(h)) × complet, chacun avec son
+    propre recalage, poids(h) étant celui du recalage (`_fade`) : tout court au premier
+    mois, tout complet au-delà de `fade_months`. `court=None` restitue le modèle complet seul.
 
     Each point carries an ±`z`·`sigma` band (z=1.2816 ≈ 80%); `sigma` is the out-of-sample
     backtest RMSE when available (else the in-sample RMSE). Returns a
@@ -472,6 +559,12 @@ def forecast_path(df_macro, tx12, lags, beta, sigma, horizon=18, z=1.2816,
         vals, assured = inputs_at(m, t, lags, last_vals)
         pred = float(beta[0] + beta[1] * vals[0] + beta[2] * vals[1] + beta[3] * vals[2])
         pred += float(anchor) * _fade(h, fade_months)
+        if court is not None:
+            w = _fade(h, fade_months)
+            cb = court["beta"]
+            cv = court_inputs_at(m, t, court["lags"], last_vals)
+            pc = float(cb[0] + cb[1] * cv[0] + cb[2] * cv[1]) + float(court["anchor"]) * w
+            pred = w * pc + (1 - w) * pred
         lo_off, hi_off = offsets[h]
         rows.append({"Date": t, "pred": pred,
                      "lo": pred + lo_off, "hi": pred + hi_off, "assured": assured})

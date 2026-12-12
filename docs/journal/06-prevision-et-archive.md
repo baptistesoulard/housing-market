@@ -1253,3 +1253,19 @@ Erreur moyenne 1-3 / 4-6 / 7-12 / 13-18 (sens annoncé) :
   léger risque de choix a posteriori, limité parce que le fondu reprend une durée déjà
   publiée. Décision d'auteur, en attente.
 
+## 2026-12-12 (soir) — Le fondu de court terme adopté
+
+Choix de Baptiste (carte de décision) : adopter le fondu mesuré plus haut.
+`forecast.court_terme` (taux + chômage, décalages cherchés comme ceux de l'étage 2, recalé
+au dernier mois de ventes) ; `forecast_path(court=…)` mélange les deux avec le poids du
+recalage ; moteur, rétro-simulation et décomposition (qui s'additionne toujours exactement,
+`part_court_terme` publiée) le passent. Rétro-simulation rejouée et bande recalibrée (deux
+passes, 18 min). Erreur par horizon 1 / 2 / 3 / 4 / 5 : 1,12 / 2,10 / 3,04 / 3,77 / 4,43 %
+contre 2,49 / 3,36 / 4,10 / 4,56 / 4,90 % avant, la naïve à 1,20 / 2,23 / 3,21 / 4,13 /
+4,99 % : la bascule contre la naïve passe de 5 mois à 1. Au-delà de 10 mois, inchangé.
+Verdict de juin 2027 : 888 000 (−6,2 %). L'archive en direct n'est pas réécrite : les
+prévisions publiées avant restent jugées telles quelles ; la page « Prévisions passées » le
+dit. L'accueil générait « …, et la page le dit » derrière la phrase de bascule, devenue
+fausse dans le nouveau cas : phrase statique réécrite, contre-épreuve du test corrigée (une
+bascule à 1 mois et à −1 donnaient la même phrase).
+

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:21:55+00:00",
+  "generated_at": "2026-12-12T21:41:45+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -148,8 +148,8 @@
         {
           "pastille": "−",
           "title": "Ventes anciennes sur 12 mois, prévues pour juin 2027",
-          "value": "885 k",
-          "sub": "-6,5 % vs les 12 derniers mois · −2 % par les seuls indicateurs · fourchette 805 k – 961 k · sens juste 75 % du temps à cet horizon (sur 206 prévisions passées)",
+          "value": "888 k",
+          "sub": "-6,2 % vs les 12 derniers mois · −2 % par les seuls indicateurs · fourchette 805 k – 963 k · sens juste 74 % du temps à cet horizon (sur 206 prévisions passées)",
           "level": "prévision du modèle du site, ajustée sur les taux, les intentions d'achat et le chômage — voir « Le modèle face au réel » pour ses erreurs"
         },
         {
@@ -4332,12 +4332,12 @@
       {
         "plage": "1-6",
         "titre": "Jusqu'à avril 2027",
-        "texte": "Le modèle ne fait pas mieux que de prolonger le dernier chiffre connu, et moins bien à un ou trois mois : pour ces mois-là, partez du niveau d'aujourd'hui."
+        "texte": "Le modèle évite 6 % de l'erreur de la référence naïve."
       },
       {
         "plage": "7-12",
         "titre": "De mai 2027 à octobre 2027",
-        "texte": "Ventes anciennes prévues à 885 k sur 12 mois en juin 2027, -6,5 % (fourchette 805 k – 961 k). Le sens annoncé a été juste 75 % du temps. 28 % d'erreur en moins que la référence naïve sur les prévisions passées. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
+        "texte": "Ventes anciennes prévues à 888 k sur 12 mois en juin 2027, -6,2 % (fourchette 805 k – 963 k). Le sens annoncé a été juste 74 % du temps. 28 % d'erreur en moins que la référence naïve sur les prévisions passées. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
       },
       {
         "plage": "13-18",
@@ -10492,66 +10492,66 @@
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -6.5,
+    "change_pct": -6.2,
     "from_value": 947000,
-    "predicted": 885075,
-    "lo": 804729,
-    "hi": 960969,
+    "predicted": 888453,
+    "lo": 805168,
+    "hi": 963022,
     "trajet": [
       {
         "date": "2026-11-01",
-        "predicted": 954432,
-        "lo": 912666,
-        "hi": 986448
+        "predicted": 942301,
+        "lo": 926812,
+        "hi": 954407
       },
       {
         "date": "2026-12-01",
-        "predicted": 930832,
-        "lo": 881022,
-        "hi": 970420
+        "predicted": 936764,
+        "lo": 908195,
+        "hi": 956262
       },
       {
         "date": "2027-01-01",
-        "predicted": 924731,
-        "lo": 867329,
-        "hi": 975126
+        "predicted": 930207,
+        "lo": 884358,
+        "hi": 958861
       },
       {
         "date": "2027-02-01",
-        "predicted": 917715,
-        "lo": 854185,
-        "hi": 967077
+        "predicted": 924516,
+        "lo": 861728,
+        "hi": 962335
       },
       {
         "date": "2027-03-01",
-        "predicted": 912530,
-        "lo": 841032,
-        "hi": 968778
+        "predicted": 915281,
+        "lo": 847453,
+        "hi": 961244
       },
       {
         "date": "2027-04-01",
-        "predicted": 900937,
-        "lo": 819290,
-        "hi": 954948
+        "predicted": 905324,
+        "lo": 828269,
+        "hi": 959313
       },
       {
         "date": "2027-05-01",
-        "predicted": 893006,
-        "lo": 809617,
-        "hi": 959218
+        "predicted": 896715,
+        "lo": 810457,
+        "hi": 961403
       },
       {
         "date": "2027-06-01",
-        "predicted": 885075,
-        "lo": 804729,
-        "hi": 960969
+        "predicted": 888453,
+        "lo": 805168,
+        "hi": 963022
       }
     ],
     "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.",
     "reliability": {
       "horizon": 8,
-      "direction": 0.752,
-      "mape": 5.94,
+      "direction": 0.738,
+      "mape": 5.89,
       "naive_mape": 7.44,
       "n": 206
     },

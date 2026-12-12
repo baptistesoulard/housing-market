@@ -4315,6 +4315,18 @@
     "assured_months": 0,
     "anchor": 54906.5529,
     "fade_months": 9,
+    "court": {
+      "beta": [
+        1770558.49,
+        -93988.5975,
+        -70737.4458
+      ],
+      "lags": {
+        "kr": 9,
+        "kc": 0
+      },
+      "anchor": 43153.7845
+    },
     "predictors": [
       {
         "label": "taux de crédit",
@@ -4345,128 +4357,128 @@
     "series": [
       {
         "date": "2026-11-01",
-        "predicted": 954432.119,
-        "lo": 912665.919,
-        "hi": 986448.119,
+        "predicted": 942300.57,
+        "lo": 926811.57,
+        "hi": 954407.37,
         "assured": false
       },
       {
         "date": "2026-12-01",
-        "predicted": 930831.719,
-        "lo": 881021.719,
-        "hi": 970419.719,
+        "predicted": 936764.151,
+        "lo": 908195.251,
+        "hi": 956262.251,
         "assured": false
       },
       {
         "date": "2027-01-01",
-        "predicted": 924730.991,
-        "lo": 867329.291,
-        "hi": 975125.991,
+        "predicted": 930206.518,
+        "lo": 884357.518,
+        "hi": 958860.518,
         "assured": false
       },
       {
         "date": "2027-02-01",
-        "predicted": 917715.031,
-        "lo": 854185.031,
-        "hi": 967077.431,
+        "predicted": 924515.661,
+        "lo": 861728.361,
+        "hi": 962335.061,
         "assured": false
       },
       {
         "date": "2027-03-01",
-        "predicted": 912529.535,
-        "lo": 841031.635,
-        "hi": 968778.035,
+        "predicted": 915280.79,
+        "lo": 847453.19,
+        "hi": 961243.99,
         "assured": false
       },
       {
         "date": "2027-04-01",
-        "predicted": 900937.414,
-        "lo": 819290.214,
-        "hi": 954948.014,
+        "predicted": 905323.967,
+        "lo": 828269.367,
+        "hi": 959312.767,
         "assured": false
       },
       {
         "date": "2027-05-01",
-        "predicted": 893006.222,
-        "lo": 809617.222,
-        "hi": 959217.722,
+        "predicted": 896714.988,
+        "lo": 810457.388,
+        "hi": 961403.188,
         "assured": false
       },
       {
         "date": "2027-06-01",
-        "predicted": 885075.03,
-        "lo": 804729.03,
-        "hi": 960969.43,
+        "predicted": 888453.366,
+        "lo": 805167.866,
+        "hi": 963021.866,
         "assured": false
       },
       {
         "date": "2027-07-01",
-        "predicted": 879889.534,
-        "lo": 799117.834,
-        "hi": 962694.334,
+        "predicted": 881204.378,
+        "lo": 799333.778,
+        "hi": 963040.178,
         "assured": false
       },
       {
         "date": "2027-08-01",
         "predicted": 870127.878,
-        "lo": 785776.078,
-        "hi": 953562.678,
+        "lo": 785819.178,
+        "hi": 953534.078,
         "assured": false
       },
       {
         "date": "2027-09-01",
         "predicted": 870127.878,
-        "lo": 781584.878,
-        "hi": 948926.078,
+        "lo": 781628.878,
+        "hi": 948518.278,
         "assured": false
       },
       {
         "date": "2027-10-01",
         "predicted": 870127.878,
-        "lo": 782528.878,
-        "hi": 948783.878,
+        "lo": 782630.078,
+        "hi": 948581.678,
         "assured": false
       },
       {
         "date": "2027-11-01",
         "predicted": 870127.878,
-        "lo": 774524.778,
-        "hi": 954253.878,
+        "lo": 774576.878,
+        "hi": 953761.878,
         "assured": false
       },
       {
         "date": "2027-12-01",
         "predicted": 870127.878,
-        "lo": 768521.278,
-        "hi": 963145.878,
+        "lo": 768545.578,
+        "hi": 962953.878,
         "assured": false
       },
       {
         "date": "2028-01-01",
         "predicted": 870127.878,
-        "lo": 764289.378,
-        "hi": 967510.078,
+        "lo": 764426.878,
+        "hi": 967260.678,
         "assured": false
       },
       {
         "date": "2028-02-01",
         "predicted": 870127.878,
-        "lo": 761489.678,
-        "hi": 967031.078,
+        "lo": 762120.978,
+        "hi": 966350.278,
         "assured": false
       },
       {
         "date": "2028-03-01",
         "predicted": 870127.878,
-        "lo": 758900.878,
-        "hi": 971173.878,
+        "lo": 759218.678,
+        "hi": 971023.678,
         "assured": false
       },
       {
         "date": "2028-04-01",
         "predicted": 870127.878,
-        "lo": 754154.678,
-        "hi": 979090.878,
+        "lo": 754754.878,
+        "hi": 978676.378,
         "assured": false
       }
     ]
@@ -10782,16 +10794,16 @@
     "target_month": "juin 2027",
     "target_date": "2027-06-01",
     "direction": "baisse",
-    "change_pct": -6.5,
+    "change_pct": -6.2,
     "from_value": 947000,
-    "predicted": 885075,
-    "lo": 804729,
-    "hi": 960969,
-    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 7 %, en passant de 947 000 à 885 000 ventes sur douze mois.",
+    "predicted": 888453,
+    "lo": 805168,
+    "hi": 963022,
+    "sentence": "D'ici juin 2027, dans six mois, le marché des logements anciens devrait reculer d'environ 6 %, en passant de 947 000 à 888 000 ventes sur douze mois.",
     "reliability": {
       "horizon": 8,
-      "direction": 0.752,
-      "mape": 5.94,
+      "direction": 0.738,
+      "mape": 5.89,
       "naive_mape": 7.44,
       "n": 206
     },
@@ -10803,7 +10815,7 @@
       },
       "cible": {
         "mois": "2027-06-01",
-        "valeur": 885075.03
+        "valeur": 888453.366
       },
       "entrees": [
         {
@@ -10819,7 +10831,7 @@
             "valeur": 3.2,
             "reporte": false
           },
-          "effet": -19219.8732
+          "effet": -17872.88
         },
         {
           "cle": "ki",
@@ -10852,59 +10864,60 @@
           "effet": -0.0
         }
       ],
-      "ecart_actuel": 54906.5529,
-      "ecart_restant": 12201.4562,
-      "resorption": -42705.0967,
+      "ecart_actuel": 52294.8266,
+      "ecart_restant": 11621.0726,
+      "resorption": -40673.754,
+      "part_court_terme": 0.222222222,
       "ecart_depuis": "2025-06-01"
     },
     "trajet": [
       {
         "date": "2026-11-01",
-        "predicted": 954432,
-        "lo": 912666,
-        "hi": 986448
+        "predicted": 942301,
+        "lo": 926812,
+        "hi": 954407
       },
       {
         "date": "2026-12-01",
-        "predicted": 930832,
-        "lo": 881022,
-        "hi": 970420
+        "predicted": 936764,
+        "lo": 908195,
+        "hi": 956262
       },
       {
         "date": "2027-01-01",
-        "predicted": 924731,
-        "lo": 867329,
-        "hi": 975126
+        "predicted": 930207,
+        "lo": 884358,
+        "hi": 958861
       },
       {
         "date": "2027-02-01",
-        "predicted": 917715,
-        "lo": 854185,
-        "hi": 967077
+        "predicted": 924516,
+        "lo": 861728,
+        "hi": 962335
       },
       {
         "date": "2027-03-01",
-        "predicted": 912530,
-        "lo": 841032,
-        "hi": 968778
+        "predicted": 915281,
+        "lo": 847453,
+        "hi": 961244
       },
       {
         "date": "2027-04-01",
-        "predicted": 900937,
-        "lo": 819290,
-        "hi": 954948
+        "predicted": 905324,
+        "lo": 828269,
+        "hi": 959313
       },
       {
         "date": "2027-05-01",
-        "predicted": 893006,
-        "lo": 809617,
-        "hi": 959218
+        "predicted": 896715,
+        "lo": 810457,
+        "hi": 961403
       },
       {
         "date": "2027-06-01",
-        "predicted": 885075,
-        "lo": 804729,
-        "hi": 960969
+        "predicted": 888453,
+        "lo": 805168,
+        "hi": 963022
       }
     ],
     "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé."
@@ -10918,9 +10931,9 @@
     "releve_le": "2026-11-11",
     "note": "Prévision annuelle publiée par la FNAIM en juin 2026, dont son président a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier semestre « très mauvais ». Son chiffre est un TOTAL d'année ; le nôtre un cumul sur douze mois glissants — les deux ne coïncident qu'en décembre. Les périmètres diffèrent aussi d'environ 0,6 % : à fin février 2026, les Notaires comptaient 958 000 ventes là où notre série IGEDD en voit 952 000 en mars.",
     "date": "2026-12-01",
-    "notre_prevision": 930832,
+    "notre_prevision": 936764,
     "dans_la_fourchette": false,
-    "ecart_au_milieu_pct": 2.3
+    "ecart_au_milieu_pct": 2.9
   },
   "benchmark_bpce": {
     "source": "BPCE L'Observatoire",
@@ -10939,21 +10952,21 @@
   "horizon_blocks": [
     {
       "bloc": "1-3",
-      "mape": 3.32,
+      "mape": 2.09,
       "naive_mape": 2.21,
-      "skill_pct": -50.0
+      "skill_pct": 5.6
     },
     {
       "bloc": "4-6",
-      "mape": 4.91,
+      "mape": 4.41,
       "naive_mape": 4.98,
-      "skill_pct": 1.5
+      "skill_pct": 11.4
     },
     {
       "bloc": "7-12",
-      "mape": 6.11,
+      "mape": 6.08,
       "naive_mape": 8.47,
-      "skill_pct": 27.8
+      "skill_pct": 28.2
     },
     {
       "bloc": "13-18",
@@ -10962,7 +10975,7 @@
       "skill_pct": 40.1
     }
   ],
-  "crossover_horizon": 5,
+  "crossover_horizon": 1,
   "regime": {
     "oat_mouvement_pt": 1.45,
     "oat_percentile": 93,
@@ -10972,14 +10985,14 @@
     "percentile": 42,
     "fenetre_mois": 12,
     "n": 1227,
-    "mape": 5.29,
+    "mape": 4.93,
     "naive_mape": 6.32,
-    "skill_pct": 16.2,
-    "direction": 0.703,
+    "skill_pct": 22.0,
+    "direction": 0.718,
     "direction_horizon": 0.681,
     "horizon": 8,
-    "skill_pct_tous": 27.1,
-    "direction_horizon_tous": 0.752
+    "skill_pct_tous": 31.1,
+    "direction_horizon_tous": 0.738
   },
   "refutations": [
     {
