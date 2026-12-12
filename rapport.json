@@ -1,0 +1,16 @@
+[
+ {
+  "page": "/synthese-v2",
+  "format": "bureau",
+  "capture": "synthese-v2-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/synthese-v2",
+  "format": "mobile",
+  "capture": "synthese-v2-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
