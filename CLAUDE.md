@@ -80,6 +80,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
+| `page_synthese_v2.py` | variante de travail de la Synthèse (jauges, carte de chaleur) : DÉRIVÉE des payloads `synthese` et `macro`, écrite dans `synthese_v2.json` hors compteur « n/9 » ; page `/synthese-v2`, en `noindex` et hors sitemap (`indexable: false` dans NAV). À fusionner dans la Synthèse ou retirer après comparaison (journal 05) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 
 Règles :

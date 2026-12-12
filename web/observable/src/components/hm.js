@@ -707,3 +707,111 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
     ],
   });
 }
+
+// --- Synthèse V2 : jauges, courbe prolongée, carte de chaleur (2026-12-12) ---------------
+// Maquette validée le 2026-12-12 ; données de synthese_v2.json (page_synthese_v2.py), dont
+// tous les nombres et libellés sont déjà écrits : ces fonctions ne font que les poser.
+// Rampe : celle de la carte des départements (`carte.divergente`), brique = sous le pivot,
+// bleu = au-dessus, gris neutre AU pivot.
+const RAMPE_ECART = carte.divergente;
+const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, "#1F2A3C", "#1F2A3C", "#fff", "#fff"];
+
+/** Cadran : l'aiguille se lit en écarts-types de la normale (haut = la normale, bords = ±3). */
+export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes}) {
+  const CX = 150, CY = 150;
+  const theta = (v) => Math.PI * (1 - (Math.max(-3, Math.min(3, v)) + 3) / 6);
+  const pt = (v, r) => [CX + r * Math.cos(theta(v)), CY - r * Math.sin(theta(v))];
+  const arc = (a, b, r) => {
+    const [x0, y0] = pt(a, r), [x1, y1] = pt(b, r);
+    return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  };
+  const bords = [-3, ...bornes, 3];
+  const [tx, ty] = pt(z, 92);
+  return svg`<svg viewBox="0 0 300 190" role="img" aria-label="${label}" class="hm-jauge">
+    ${RAMPE_ECART.map((c, i) => svg`<path d="${arc(bords[i], bords[i + 1], 110)}" fill="none" stroke="${c}" stroke-width="18"></path>`)}
+    ${zBas != null ? svg`<path d="${arc(Math.max(-3, zBas), Math.min(3, zHaut), 122)}" fill="none" stroke="${couleur}" stroke-width="4" stroke-linecap="round"></path>` : ""}
+    <line x1="150" y1="22" x2="150" y2="46" stroke="${donnees.realise}" stroke-width="1.5"></line>
+    <text x="150" y="16" text-anchor="middle" font-size="12" fill="${ui.subtle}">normale</text>
+    <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
+    <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
+    <text x="32" y="176" text-anchor="middle" font-size="12" fill="${ui.subtle}">très en dessous</text>
+    <text x="268" y="176" text-anchor="middle" font-size="12" fill="${ui.subtle}">très au-dessus</text>
+  </svg>`;
+}
+
+/** Ventes anciennes sur 12 mois : réalisé, normale en bande grise, prévision et fourchette. */
+export function courbeVentesPrevision(C, {width = 900, height = 300, etiquette = "prévision"} = {}) {
+  const hist = C.historique.map(([d, v]) => ({date: new Date(d), v}));
+  const dernier = hist.at(-1);
+  const prev = C.prevision.map((p) => ({date: new Date(p.date), v: p.v, bas: p.bas, haut: p.haut}));
+  const trace = [dernier, ...prev];
+  const fin = prev.at(-1);
+  return Plot.plot({width, height, marginLeft: 46, marginRight: 14, marginBottom: 24,
+    x: {label: null}, y: {label: null, grid: true, tickFormat: (v) => `${v} k`, domain: [560, 1040]},
+    marks: [
+      Plot.rectX([{a: new Date(`${C.ref[0]}-01-01`), b: new Date(`${+C.ref[1] + 1}-01-01`)}],
+        {x1: "a", x2: "b", fill: ui.borderLight}),
+      Plot.ruleY([C.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}),
+      Plot.areaY([{date: dernier.date, bas: dernier.v, haut: dernier.v}, ...prev],
+        {x: "date", y1: "bas", y2: "haut", fill: donnees.fourchette, fillOpacity: 0.15}),
+      Plot.lineY(hist, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+      Plot.lineY(trace, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "6,4"}),
+      Plot.dot([dernier], {x: "date", y: "v", fill: donnees.realise, r: 3.5}),
+      Plot.dot([fin], {x: "date", y: "v", fill: donnees.prevision, r: 3.5}),
+      Plot.text([fin], {x: "date", y: "haut", text: () => etiquette, dy: -10, textAnchor: "end",
+        fill: donnees.prevision, fontWeight: 600}),
+      Plot.tip(hist, Plot.pointerX({x: "date", y: "v", ...TIP,
+        title: (d) => `${d3.utcFormat("%m/%Y")(d.date)} : ${Math.round(d.v).toLocaleString("fr-FR")} k`})),
+    ]});
+}
+
+/** Carte de chaleur : une ligne par indicateur, douze mois, couleur = classe d'écart-type.
+ *  Deux lectures de la couleur, au choix : l'effet sur l'activité (un taux au-dessus de sa
+ *  normale freine) ou l'écart brut. Le signe reste écrit dans chaque case. */
+export function carteChaleur(K) {
+  const racine = html`<div class="hm-chaleur"></div>`;
+  const cases = [];
+  const teinte = (cell, mode) => {
+    const b = mode === "effet" ? cell.dataset.e : cell.dataset.r;
+    if (b === undefined || b === "") { cell.style.background = ""; cell.style.color = ""; return; }
+    cell.style.background = RAMPE_ECART[+b];
+    cell.style.color = TEXTE_SUR_RAMPE[+b];
+  };
+  const bouton = (mode, texte) => {
+    const b = html`<button type="button" class="hm-bascule" aria-pressed=${mode === "effet" ? "true" : "false"}>${texte}</button>`;
+    b.onclick = () => {
+      racine.querySelectorAll(".hm-bascule").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      cases.forEach((c) => teinte(c, mode));
+      racine.querySelector(".hm-chaleur-fin-bas").textContent = mode === "effet" ? "Porte l'activité" : "Au-dessus de la normale";
+      racine.querySelector(".hm-chaleur-fin-haut").textContent = mode === "effet" ? "Freine l'activité" : "Sous la normale";
+    };
+    return b;
+  };
+  const groupes = [...new Set(K.lignes.map((l) => l.groupe))];
+  const rendre = (l) => {
+    const cellules = l.cellules.map((c) => {
+      const el = html`<div class="hm-chaleur-case" data-e=${c.b ?? ""} data-r=${c.br ?? ""}>${c.t}</div>`;
+      cases.push(el); teinte(el, "effet");
+      return el;
+    });
+    return html`<div class="hm-chaleur-ligne">
+      <div class="hm-chaleur-nom"><b>${l.nom}</b><span>${l.sous}</span></div>
+      <div class="hm-chaleur-dernier"><b>${l.dernier}</b><span>${l.date}</span></div>
+      <div class="hm-chaleur-normale">${l.normale}</div>
+      ${l.type === "absent"
+        ? html`<div class="hm-chaleur-absent">Pas encore publié : un indice de production des industries de matériaux reste à décider.</div>`
+        : cellules}
+    </div>`;
+  };
+  racine.append(html`<div class="hm-chaleur-bascule" role="group" aria-label="Sens des couleurs">
+    ${bouton("effet", "Couleur = effet sur l'activité")}${bouton("ecart", "Couleur = écart brut")}</div>`);
+  racine.append(html`<div class="hm-chaleur-defil"><div class="hm-chaleur-grille">
+    <div class="hm-chaleur-ligne hm-chaleur-tete"><div>Indicateur</div><div>Dernier chiffre</div><div>Normale</div>
+      ${K.colonnes.map((c) => html`<div class="hm-chaleur-mois">${c}</div>`)}</div>
+    ${groupes.map((g) => html`<div class="hm-chaleur-groupe">${g}</div>${K.lignes.filter((l) => l.groupe === g).map(rendre)}`)}
+    <div class="hm-chaleur-legende"><span class="hm-chaleur-fin-haut">Freine l'activité</span>
+      <span class="hm-chaleur-rampe">${RAMPE_ECART.map((c) => html`<i style=${{background: c}}></i>`)}</span>
+      <span class="hm-chaleur-fin-bas">Porte l'activité</span></div>
+  </div></div>`);
+  return racine;
+}

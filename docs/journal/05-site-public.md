@@ -1256,3 +1256,22 @@ et comparent à des dates. SDES et FFB : rien d'explicite trouvé. 2010-19 est c
 le logement ; les locaux (série remontée à 2002 en novembre 2026) s'y alignent
 (`queries.LOCAUX_REF`, `page_locaux.REF_LOCAUX`). Tous les écarts « vs moyenne » des locaux
 changent (page Non résidentiel, carte, 101 fiches) ; régénération délibérée.
+
+## 2026-12-12 — Synthèse V2 : jauges et carte de chaleur (variante à comparer)
+
+Maquette validée par Baptiste (inspirée d'un baromètre de l'inflation : cadrans type boussole
+et carte de chaleur), publiée comme onglet SÉPARÉ `/synthese-v2` pour choisir ensuite les
+meilleurs éléments de chaque version. Rien n'est retiré de `/synthese`.
+
+- **Cadrans** : ventes anciennes aujourd'hui et au mois du verdict (`verdict.MOIS_DEVANT`,
+  pas 12 mois : allonger l'horizon flatte la fiabilité). L'aiguille et les couleurs se lisent
+  en écarts-types de la normale 2010-19 (moyenne et écart-type mensuels de la série), bornes
+  `page_synthese_v2.BORNES_Z`, rampe `carte.divergente`. Le cumul 12 mois n'étant pas une
+  série d'observations indépendantes, l'écart-type est une échelle de lecture, pas une probabilité.
+- **Carte de chaleur** : 8 indicateurs × 12 mois, plus une ligne « matériaux » hachurée (aucune
+  série publiée ; l'IPI NAF 23 reste une décision ouverte de `docs/idees.md`). Bouton : couleur
+  = effet sur l'activité (un taux au-dessus de sa normale freine, défaut) ou écart brut.
+- **Dérivation** : `synthese_v2.json` ne lit pas l'entrepôt, il est calculé à partir des
+  payloads `synthese` et `macro`, hors compteur « n/9 ». La page est en `noindex`.
+- Écart connu : la case « logements commencés » peut s'arrondir à 27 % là où la tuile de
+  /synthese dit 26 % (écart de 26,5 % ; arrondis différents). À aligner si la V2 est gardée.
