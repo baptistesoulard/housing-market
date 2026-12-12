@@ -734,8 +734,8 @@ export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.real
     <text x="150" y="16" text-anchor="middle" font-size="12" fill="${ui.subtle}">normale</text>
     <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
     <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
-    <text x="32" y="176" text-anchor="middle" font-size="12" fill="${ui.subtle}">très en dessous</text>
-    <text x="268" y="176" text-anchor="middle" font-size="12" fill="${ui.subtle}">très au-dessus</text>
+    <text x="4" y="176" text-anchor="start" font-size="12" fill="${ui.subtle}">très en dessous</text>
+    <text x="296" y="176" text-anchor="end" font-size="12" fill="${ui.subtle}">très au-dessus</text>
   </svg>`;
 }
 
@@ -747,7 +747,7 @@ export function courbeVentesPrevision(C, {width = 900, height = 300, etiquette =
   const trace = [dernier, ...prev];
   const fin = prev.at(-1);
   return Plot.plot({width, height, marginLeft: 46, marginRight: 14, marginBottom: 24,
-    x: {label: null}, y: {label: null, grid: true, tickFormat: (v) => `${v} k`, domain: [560, 1040]},
+    x: {label: null}, y: {label: null, grid: true, tickFormat: (v) => `${v} k`, nice: true},
     marks: [
       Plot.rectX([{a: new Date(`${C.ref[0]}-01-01`), b: new Date(`${+C.ref[1] + 1}-01-01`)}],
         {x1: "a", x2: "b", fill: ui.borderLight}),
@@ -797,7 +797,7 @@ export function carteChaleur(K) {
     return html`<div class="hm-chaleur-ligne">
       <div class="hm-chaleur-nom"><b>${l.nom}</b><span>${l.sous}</span></div>
       <div class="hm-chaleur-dernier"><b>${l.dernier}</b><span>${l.date}</span></div>
-      <div class="hm-chaleur-normale">${l.normale}</div>
+      <div class="hm-chaleur-normale">${l.normale.replace(/ \(.*\)$/, "")}</div>
       ${l.type === "absent"
         ? html`<div class="hm-chaleur-absent">Pas encore publié : un indice de production des industries de matériaux reste à décider.</div>`
         : cellules}

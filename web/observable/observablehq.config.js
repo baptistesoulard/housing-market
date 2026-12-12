@@ -266,9 +266,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   border: 0; background: var(--hm-bg); color: var(--hm-ink); cursor: pointer; }
 .hm-bascule[aria-pressed="true"] { background: var(--hm-ink); color: #fff; }
 .hm-chaleur-defil { overflow-x: auto; border: 1px solid var(--hm-border); border-radius: 4px; }
-.hm-chaleur-grille { min-width: 960px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
+.hm-chaleur-grille { min-width: 880px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
 .hm-chaleur-ligne { display: grid; gap: 3px; align-items: stretch;
-  grid-template-columns: 200px 92px 118px repeat(12, minmax(0, 1fr)); }
+  grid-template-columns: 150px 78px 84px repeat(12, minmax(0, 1fr)); }
 .hm-chaleur-tete { font-size: 0.8rem; color: var(--hm-muted); align-items: end; padding-bottom: 0.3rem; }
 .hm-chaleur-mois { text-align: center; }
 .hm-chaleur-groupe { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
@@ -279,7 +279,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-chaleur-normale { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem;
   font-size: 0.85rem; color: var(--hm-muted); text-align: right; }
 .hm-chaleur-case { display: flex; align-items: center; justify-content: center; min-height: 40px;
-  border-radius: 3px; font-size: 0.85rem; font-weight: 600; background: var(--hm-surface); }
+  border-radius: 3px; font-size: 0.8rem; font-weight: 600; background: var(--hm-surface); }
 .hm-chaleur-absent { grid-column: span 12; display: flex; align-items: center; justify-content: center;
   min-height: 40px; padding: 0 0.8rem; font-size: 0.85rem; text-align: center; border: 1px dashed #9AA5B1;
   border-radius: 3px; background: repeating-linear-gradient(135deg, #fff 0 6px, var(--hm-border) 6px 7px); }
