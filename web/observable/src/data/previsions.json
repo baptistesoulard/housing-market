@@ -11018,6 +11018,13 @@
       "mesure_le": "2026-12-12"
     },
     {
+      "titre": "Retirer les intentions d'achat, qui compteraient le taux une seconde fois",
+      "idee": "Les intentions d'achat réagissent au taux du crédit, plus vite et avec moins de recul : le modèle lirait le même choc deux fois. Le garder seul, ou fondre taux et intentions en un indicateur unique, serait plus sobre.",
+      "mesure": "Sans les intentions, 37 % d'erreur en moins à 1-3 mois mais 15 % et 12 % de plus à 7-12 et 13-18 mois ; un indicateur unique dégrade toutes les plages (19 à 55 %) ; sans le taux, l'erreur double au-delà de 6 mois. Sans les intentions, le taux prolongé par l'OAT dégrade encore (−19 % à 7-12 mois). 213 millésimes",
+      "lecon": "Les intentions ne recopient pas le taux : bruyantes d'un mois sur l'autre, elles portent l'information des horizons longs. Le double comptage n'explique pas non plus pourquoi le taux prolongé par l'OAT n'aide pas la prévision.",
+      "mesure_le": "2026-12-12"
+    },
+    {
       "titre": "Modéliser les ventes mois par mois plutôt que leur cumul sur douze mois",
       "idee": "Le modèle explique le niveau d'un cumul sur douze mois. Or ce cumul a une mécanique connue : le mois suivant, il gagne le mois qui entre et perd celui qui sort, déjà observé. Prévoir l'évolution sur un an de chaque mois de ventes, avec les mêmes trois indicateurs, puis refaire le cumul, respecterait cette mécanique.",
       "mesure": "+44,6 % et +18,0 % d'erreur évitée à 1-3 et 4-6 mois, mais −7,0 % à 7-12 et −31,9 % à 13-18 mois, sur 212 millésimes — 2 plages d'horizon sur 4",

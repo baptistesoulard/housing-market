@@ -15,6 +15,12 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 *(ajouter ici ; trier à la séance suivante)*
 
+- **Une spécification de l'étage 2 par horizon** — 2026-12-12 (journal 06). Sans les
+  intentions d'achat, l'erreur baisse de 37 % à 1-3 mois mais monte au-delà de 6 mois.
+  Un modèle sans intentions pour les premiers mois, le publié au-delà : un choix de plus,
+  donc la porte des prédicteurs, et la comparaison à la naïve d'abord (le site dit
+  aujourd'hui que la naïve fait mieux à ces horizons).
+
 - **Hystérésis des pastilles d'état** — 2026-12-11 (audit industriel). Une pastille peut
   basculer d'un mois sur l'autre sur un écart minime (le crédit l'a fait). Un seuil
   d'entrée plus haut que le seuil de sortie stabiliserait la lecture : décision d'auteur.

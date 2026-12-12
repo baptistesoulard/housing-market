@@ -1199,3 +1199,29 @@ qu'à la mesure : l'OAT France reste la seule référence publiée.
   l'étage 1 (0,07 contre 0,13 pt à 1 mois) ; l'étage 1 ne gagne qu'à partir de 5 mois. Le
   barème des banques bouge par paliers, après coup.
 
+## 2026-12-12 (suite) — Taux et intentions d'achat : pas de double comptage
+
+Question de Baptiste : les intentions d'achat suivent sans doute le taux, avec moins de
+vision longue ; le modèle compte-t-il le même choc deux fois, et un seul indicateur
+suffirait-il ? Script `bench/mesure_double_comptage.py` : une seule mécanique pour toutes
+les variantes, qui reproduit exactement la mesure du 2026-12-06 pour le modèle publié et
+pour « l'étage 1 dans l'étage 2 ». 213 millésimes ; erreur moyenne par plage 1-3 / 4-6 /
+7-12 / 13-18 et part évitée contre le modèle publié (3,32 / 4,91 / 6,11 / 7,06 ; sens 64 /
+70 / 76 / 81 %).
+
+| Variante | 1-3 | 4-6 | 7-12 | 13-18 | Sens |
+|---|---|---|---|---|---|
+| Sans intentions | +36,6 % | +3,3 % | −15,0 % | −12,3 % | 71 / 70 / 75 / 78 % |
+| Sans taux | −6,1 % | −50,7 % | −108,7 % | −100,7 % | 53 / 56 / 55 / 57 % |
+| Indicateur unique (1re composante de taux et intentions) | −18,8 % | −24,8 % | −42,4 % | −54,8 % | 50 / 55 / 58 / 61 % |
+| Sans intentions, taux prolongé par l'étage 1 | +36,6 % | +3,3 % | −19,3 % | −17,4 % | 71 / 70 / 73 / 77 % |
+
+- L'hypothèse est contredite au long terme : ce sont les intentions qui portent les
+  horizons de 7 à 18 mois. Le taux reste le moteur (sans lui l'erreur double).
+- Retirer les intentions n'aide pas l'étage 1 : le refus du 2026-12-06 ne vient pas d'un
+  double comptage. Refusé, ajouté à `reperes.REFUTATIONS`.
+- Piste ouverte : à 1-3 mois, le modèle sans intentions fait 37 % d'erreur en moins
+  (les intentions, bruyantes d'un mois sur l'autre, gênent le court terme). Une
+  spécification par horizon ajoute un choix, donc passe par la porte des prédicteurs ;
+  à comparer d'abord à la naïve, que le modèle publié ne bat pas à ces horizons (idées).
+
