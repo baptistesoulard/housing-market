@@ -396,14 +396,14 @@ if (LO) display(cardGrid([
   {label: `Locaux mis en chantier · 12 mois jusqu'à ${fmtMonthFR(new Date(LO.date))}`,
    value: surface(LO.com[0]),
    delta: ecart(LO.com[0], LO.com[2]) == null ? null
-     : `${variation(ecart(LO.com[0], LO.com[2]))} vs moyenne ${LF?.ref_label ?? "2013-19"}`,
+     : `${variation(ecart(LO.com[0], LO.com[2]))} vs moyenne ${LF?.ref_label ?? "2010-19"}`,
    subs: [ecart(LO.com[0], LO.com[1]) == null ? null
             : `${variation(ecart(LO.com[0], LO.com[1]))} vs les 12 mois précédents`,
           LO.hab != null ? `${nf0.format(LO.hab)} m² pour 1 000 habitants${LF?.hab != null ? ` · France : ${nf0.format(LF.hab)} m²` : ""}` : null,
           LO.p_hab != null ? position(LO.p_hab) : null]},
   {label: "Locaux autorisés · 12 mois", value: surface(LO.aut[0]),
    delta: ecart(LO.aut[0], LO.aut[2]) == null ? null
-     : `${variation(ecart(LO.aut[0], LO.aut[2]))} vs moyenne ${LF?.ref_label ?? "2013-19"}`,
+     : `${variation(ecart(LO.aut[0], LO.aut[2]))} vs moyenne ${LF?.ref_label ?? "2010-19"}`,
    subs: [ecart(LO.aut[0], LO.aut[1]) == null ? null
             : `${variation(ecart(LO.aut[0], LO.aut[1]))} vs les 12 mois précédents`,
           "le signal le plus frais : une autorisation remonte vite, une ouverture de chantier avec retard"]},

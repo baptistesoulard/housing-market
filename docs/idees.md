@@ -34,13 +34,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   idbank 010767862, l'INSEE est joignable depuis GitHub) et une maquette (page Neuf ou
   Synthèse). Décision d'auteur.
 
-- **Locaux : passer la référence du niveau de 2013-19 à 2010-19 ?** — 2026-12-06.
-  2013-19 avait été choisi parce que la série SDES commençait en 2013 ; depuis le
-  millésime de novembre 2026 elle remonte à 2002 (national et départements). 2010-19
-  alignerait les locaux sur les pages logement, mais changerait tous les écarts publiés
-  (page Non résidentiel, carte, 101 pages départementales) : décision d'auteur, à prendre
-  avant de toucher `page_locaux.REF_LOCAUX`.
-
 - **Charte : le point gris de « stable » trop proche du bleu** — 2026-12-07. Au validateur,
   ΔE 10,6 en vision normale (plancher 15) ; `status.flat.dot` → #3D4757 passerait à 18,2.
   Changement visuel : à valider par Baptiste. Restent aussi les emoji des champs `title`

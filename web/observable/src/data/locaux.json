@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:58:57+00:00",
+  "generated_at": "2026-12-12T21:21:55+00:00",
   "available": true,
   "regions": {
     "date": "2026-10-01",
@@ -30,16 +30,16 @@
           "val12_txt": "2,4 M m²",
           "yoy": -5.92289636,
           "yoy_txt": "-5,9 %",
-          "ecart_ref": -24.9315738,
-          "ecart_ref_txt": "-24,9 %"
+          "ecart_ref": -22.4955102,
+          "ecart_ref_txt": "-22,5 %"
         },
         "SurfacePermis": {
           "val12": 3930951.0,
           "val12_txt": "3,9 M m²",
           "yoy": -1.83521246,
           "yoy_txt": "-1,8 %",
-          "ecart_ref": -20.6786718,
-          "ecart_ref_txt": "-20,7 %"
+          "ecart_ref": -17.3964798,
+          "ecart_ref_txt": "-17,4 %"
         },
         "hab": 192.1,
         "hab_txt": "192 m²",
@@ -58,16 +58,16 @@
           "val12_txt": "2,3 M m²",
           "yoy": -11.9278583,
           "yoy_txt": "-11,9 %",
-          "ecart_ref": -26.9948917,
-          "ecart_ref_txt": "-27,0 %"
+          "ecart_ref": -26.3958299,
+          "ecart_ref_txt": "-26,4 %"
         },
         "SurfacePermis": {
           "val12": 4405445.0,
           "val12_txt": "4,4 M m²",
           "yoy": 6.82140344,
           "yoy_txt": "+6,8 %",
-          "ecart_ref": -10.1538814,
-          "ecart_ref_txt": "-10,2 %"
+          "ecart_ref": -6.46638908,
+          "ecart_ref_txt": "-6,5 %"
         },
         "hab": 286.3,
         "hab_txt": "286 m²",
@@ -86,16 +86,16 @@
           "val12_txt": "2,1 M m²",
           "yoy": 10.1537531,
           "yoy_txt": "+10,2 %",
-          "ecart_ref": -8.56620846,
-          "ecart_ref_txt": "-8,6 %"
+          "ecart_ref": -12.7254539,
+          "ecart_ref_txt": "-12,7 %"
         },
         "SurfacePermis": {
           "val12": 3828556.0,
           "val12_txt": "3,8 M m²",
           "yoy": -5.39389024,
           "yoy_txt": "-5,4 %",
-          "ecart_ref": 3.49202386,
-          "ecart_ref_txt": "+3,5 %"
+          "ecart_ref": 3.13523521,
+          "ecart_ref_txt": "+3,1 %"
         },
         "hab": 338.3,
         "hab_txt": "338 m²",
@@ -114,16 +114,16 @@
           "val12_txt": "2,1 M m²",
           "yoy": 24.2526448,
           "yoy_txt": "+24,3 %",
-          "ecart_ref": 1.90399584,
-          "ecart_ref_txt": "+1,9 %"
+          "ecart_ref": 5.81924264,
+          "ecart_ref_txt": "+5,8 %"
         },
         "SurfacePermis": {
           "val12": 3288805.0,
           "val12_txt": "3,3 M m²",
           "yoy": -30.5782736,
           "yoy_txt": "-30,6 %",
-          "ecart_ref": -6.06122534,
-          "ecart_ref_txt": "-6,1 %"
+          "ecart_ref": 0.5337559,
+          "ecart_ref_txt": "+0,5 %"
         },
         "hab": 345.5,
         "hab_txt": "346 m²",
@@ -142,16 +142,16 @@
           "val12_txt": "2,0 M m²",
           "yoy": -2.61474187,
           "yoy_txt": "-2,6 %",
-          "ecart_ref": -16.3392248,
-          "ecart_ref_txt": "-16,3 %"
+          "ecart_ref": -13.595859,
+          "ecart_ref_txt": "-13,6 %"
         },
         "SurfacePermis": {
           "val12": 2908141.0,
           "val12_txt": "2,9 M m²",
           "yoy": -10.7265396,
           "yoy_txt": "-10,7 %",
-          "ecart_ref": -12.3801723,
-          "ecart_ref_txt": "-12,4 %"
+          "ecart_ref": -4.01986125,
+          "ecart_ref_txt": "-4,0 %"
         },
         "hab": 517.3,
         "hab_txt": "517 m²",
@@ -170,16 +170,16 @@
           "val12_txt": "2,0 M m²",
           "yoy": 1.19394149,
           "yoy_txt": "+1,2 %",
-          "ecart_ref": -26.2281094,
-          "ecart_ref_txt": "-26,2 %"
+          "ecart_ref": -22.9848632,
+          "ecart_ref_txt": "-23,0 %"
         },
         "SurfacePermis": {
           "val12": 3840304.0,
           "val12_txt": "3,8 M m²",
           "yoy": 3.3001239,
           "yoy_txt": "+3,3 %",
-          "ecart_ref": -8.94284628,
-          "ecart_ref_txt": "-8,9 %"
+          "ecart_ref": -3.43593145,
+          "ecart_ref_txt": "-3,4 %"
         },
         "hab": 327.9,
         "hab_txt": "328 m²",
@@ -198,16 +198,16 @@
           "val12_txt": "1,7 M m²",
           "yoy": 13.1422034,
           "yoy_txt": "+13,1 %",
-          "ecart_ref": -12.7044757,
-          "ecart_ref_txt": "-12,7 %"
+          "ecart_ref": -14.0461285,
+          "ecart_ref_txt": "-14,0 %"
         },
         "SurfacePermis": {
           "val12": 2702406.0,
           "val12_txt": "2,7 M m²",
           "yoy": -15.4420011,
           "yoy_txt": "-15,4 %",
-          "ecart_ref": -6.22419178,
-          "ecart_ref_txt": "-6,2 %"
+          "ecart_ref": -6.83036263,
+          "ecart_ref_txt": "-6,8 %"
         },
         "hab": 308.8,
         "hab_txt": "309 m²",
@@ -226,16 +226,16 @@
           "val12_txt": "1,5 M m²",
           "yoy": 15.8756137,
           "yoy_txt": "+15,9 %",
-          "ecart_ref": 4.33241923,
-          "ecart_ref_txt": "+4,3 %"
+          "ecart_ref": 1.16702251,
+          "ecart_ref_txt": "+1,2 %"
         },
         "SurfacePermis": {
           "val12": 2363700.0,
           "val12_txt": "2,4 M m²",
           "yoy": 5.4621515,
           "yoy_txt": "+5,5 %",
-          "ecart_ref": -3.77572502,
-          "ecart_ref_txt": "-3,8 %"
+          "ecart_ref": -5.38492296,
+          "ecart_ref_txt": "-5,4 %"
         },
         "hab": 287.1,
         "hab_txt": "287 m²",
@@ -254,16 +254,16 @@
           "val12_txt": "1,4 M m²",
           "yoy": -4.67714991,
           "yoy_txt": "-4,7 %",
-          "ecart_ref": -26.6963217,
-          "ecart_ref_txt": "-26,7 %"
+          "ecart_ref": -22.4202407,
+          "ecart_ref_txt": "-22,4 %"
         },
         "SurfacePermis": {
           "val12": 2680288.0,
           "val12_txt": "2,7 M m²",
           "yoy": -2.98218104,
           "yoy_txt": "-3,0 %",
-          "ecart_ref": -4.57834203,
-          "ecart_ref_txt": "-4,6 %"
+          "ecart_ref": 6.12246789,
+          "ecart_ref_txt": "+6,1 %"
         },
         "hab": 408.6,
         "hab_txt": "409 m²",
@@ -282,16 +282,16 @@
           "val12_txt": "1,1 M m²",
           "yoy": 14.838637,
           "yoy_txt": "+14,8 %",
-          "ecart_ref": 12.4221245,
-          "ecart_ref_txt": "+12,4 %"
+          "ecart_ref": 9.11103777,
+          "ecart_ref_txt": "+9,1 %"
         },
         "SurfacePermis": {
           "val12": 1977136.0,
           "val12_txt": "2,0 M m²",
           "yoy": 1.77604222,
           "yoy_txt": "+1,8 %",
-          "ecart_ref": 34.6972297,
-          "ecart_ref_txt": "+34,7 %"
+          "ecart_ref": 32.1331327,
+          "ecart_ref_txt": "+32,1 %"
         },
         "hab": 433.6,
         "hab_txt": "434 m²",
@@ -310,16 +310,16 @@
           "val12_txt": "1,0 M m²",
           "yoy": -8.70799342,
           "yoy_txt": "-8,7 %",
-          "ecart_ref": -25.6174597,
-          "ecart_ref_txt": "-25,6 %"
+          "ecart_ref": -23.7540668,
+          "ecart_ref_txt": "-23,8 %"
         },
         "SurfacePermis": {
           "val12": 1994659.0,
           "val12_txt": "2,0 M m²",
           "yoy": 7.09112785,
           "yoy_txt": "+7,1 %",
-          "ecart_ref": -2.05708388,
-          "ecart_ref_txt": "-2,1 %"
+          "ecart_ref": 3.84499863,
+          "ecart_ref_txt": "+3,8 %"
         },
         "hab": 300.6,
         "hab_txt": "301 m²",
@@ -338,16 +338,16 @@
           "val12_txt": "930 000 m²",
           "yoy": 26.3134799,
           "yoy_txt": "+26,3 %",
-          "ecart_ref": -14.7817017,
-          "ecart_ref_txt": "-14,8 %"
+          "ecart_ref": -13.300995,
+          "ecart_ref_txt": "-13,3 %"
         },
         "SurfacePermis": {
           "val12": 1725641.0,
           "val12_txt": "1,7 M m²",
           "yoy": 18.6432393,
           "yoy_txt": "+18,6 %",
-          "ecart_ref": 6.25701616,
-          "ecart_ref_txt": "+6,3 %"
+          "ecart_ref": 10.7622297,
+          "ecart_ref_txt": "+10,8 %"
         },
         "hab": 331.7,
         "hab_txt": "332 m²",
@@ -366,16 +366,16 @@
           "val12_txt": "260 000 m²",
           "yoy": 63.1162149,
           "yoy_txt": "+63,1 %",
-          "ecart_ref": 36.7175813,
-          "ecart_ref_txt": "+36,7 %"
+          "ecart_ref": 39.2285561,
+          "ecart_ref_txt": "+39,2 %"
         },
         "SurfacePermis": {
           "val12": 474412.0,
           "val12_txt": "474 000 m²",
           "yoy": 40.2353553,
           "yoy_txt": "+40,2 %",
-          "ecart_ref": 24.2216487,
-          "ecart_ref_txt": "+24,2 %"
+          "ecart_ref": 32.8595338,
+          "ecart_ref_txt": "+32,9 %"
         },
         "hab": 292.2,
         "hab_txt": "292 m²",
@@ -394,16 +394,16 @@
           "val12_txt": "65 000 m²",
           "yoy": 38.1338179,
           "yoy_txt": "+38,1 %",
-          "ecart_ref": -16.7510557,
-          "ecart_ref_txt": "-16,8 %"
+          "ecart_ref": -12.4314109,
+          "ecart_ref_txt": "-12,4 %"
         },
         "SurfacePermis": {
           "val12": 110904.0,
           "val12_txt": "111 000 m²",
           "yoy": -13.0246565,
           "yoy_txt": "-13,0 %",
-          "ecart_ref": -22.0188452,
-          "ecart_ref_txt": "-22,0 %"
+          "ecart_ref": -25.8582649,
+          "ecart_ref_txt": "-25,9 %"
         },
         "hab": 168.2,
         "hab_txt": "168 m²",
@@ -422,16 +422,16 @@
           "val12_txt": "61 000 m²",
           "yoy": -28.6154353,
           "yoy_txt": "-28,6 %",
-          "ecart_ref": -41.7048863,
-          "ecart_ref_txt": "-41,7 %"
+          "ecart_ref": -39.6337949,
+          "ecart_ref_txt": "-39,6 %"
         },
         "SurfacePermis": {
           "val12": 153643.0,
           "val12_txt": "154 000 m²",
           "yoy": 22.8033857,
           "yoy_txt": "+22,8 %",
-          "ecart_ref": -31.8531013,
-          "ecart_ref_txt": "-31,9 %"
+          "ecart_ref": -25.8054597,
+          "ecart_ref_txt": "-25,8 %"
         },
         "hab": 170.8,
         "hab_txt": "171 m²",
@@ -450,16 +450,16 @@
           "val12_txt": "44 000 m²",
           "yoy": 13.5965252,
           "yoy_txt": "+13,6 %",
-          "ecart_ref": -22.0373089,
-          "ecart_ref_txt": "-22,0 %"
+          "ecart_ref": -25.8325127,
+          "ecart_ref_txt": "-25,8 %"
         },
         "SurfacePermis": {
           "val12": 69097.0,
           "val12_txt": "69 000 m²",
           "yoy": -16.5706765,
           "yoy_txt": "-16,6 %",
-          "ecart_ref": -38.6227071,
-          "ecart_ref_txt": "-38,6 %"
+          "ecart_ref": -43.7089127,
+          "ecart_ref_txt": "-43,7 %"
         },
         "hab": 121.8,
         "hab_txt": "122 m²",
@@ -478,16 +478,16 @@
           "val12_txt": "14 000 m²",
           "yoy": -55.1068179,
           "yoy_txt": "-55,1 %",
-          "ecart_ref": -60.3290135,
-          "ecart_ref_txt": "-60,3 %"
+          "ecart_ref": -65.7986919,
+          "ecart_ref_txt": "-65,8 %"
         },
         "SurfacePermis": {
           "val12": 88284.0,
           "val12_txt": "88 000 m²",
           "yoy": -47.3076051,
           "yoy_txt": "-47,3 %",
-          "ecart_ref": 13.2599319,
-          "ecart_ref_txt": "+13,3 %"
+          "ecart_ref": 5.94944547,
+          "ecart_ref_txt": "+5,9 %"
         },
         "hab": 46.3,
         "hab_txt": "46 m²",
@@ -506,16 +506,16 @@
           "val12_txt": "13 000 m²",
           "yoy": -0.525497743,
           "yoy_txt": "-0,5 %",
-          "ecart_ref": 55.4521007,
-          "ecart_ref_txt": "+55,5 %"
+          "ecart_ref": 122.07443,
+          "ecart_ref_txt": "+122,1 %"
         },
         "SurfacePermis": {
           "val12": 53034.0,
           "val12_txt": "53 000 m²",
           "yoy": -29.8278577,
           "yoy_txt": "-29,8 %",
-          "ecart_ref": 38.9967201,
-          "ecart_ref_txt": "+39,0 %"
+          "ecart_ref": 98.566743,
+          "ecart_ref_txt": "+98,6 %"
         },
         "hab": null,
         "hab_txt": "—",
@@ -529,9 +529,9 @@
       }
     ]
   },
-  "how_to_read": "Toutes les valeurs sont des surfaces de plancher, en m², cumulées sur 12 mois glissants.\n\nLa tendance compare les 12 derniers mois aux 12 précédents : d'un mois à l'autre, ces séries sont trop heurtées pour qu'un rythme sur trois mois veuille dire quelque chose. Le niveau se lit par rapport à la moyenne 2013-2019.\n\nLes quatre destinations s'additionnent au total ; les sous-destinations (hôtels, industrie, entrepôts, bureaux) sont un zoom à l'intérieur de la leur.\n\nLes m² commencés sont datés du jour où l'administration enregistre la déclaration, pas du premier coup de pelle : ils arrivent avec retard, et les m² autorisés sont le signal le plus frais.",
+  "how_to_read": "Toutes les valeurs sont des surfaces de plancher, en m², cumulées sur 12 mois glissants.\n\nLa tendance compare les 12 derniers mois aux 12 précédents : d'un mois à l'autre, ces séries sont trop heurtées pour qu'un rythme sur trois mois veuille dire quelque chose. Le niveau se lit par rapport à la moyenne 2010-2019.\n\nLes quatre destinations s'additionnent au total ; les sous-destinations (hôtels, industrie, entrepôts, bureaux) sont un zoom à l'intérieur de la leur.\n\nLes m² commencés sont datés du jour où l'administration enregistre la déclaration, pas du premier coup de pelle : ils arrivent avec retard, et les m² autorisés sont le signal le plus frais.",
   "last_month": "octobre 2026",
-  "ref_label": "2013-19",
+  "ref_label": "2010-19",
   "mesures": [
     {
       "key": "SurfaceChantiers",
@@ -548,7 +548,7 @@
       "value": "21,1 M m²",
       "delta": "+4,1 % sur un an",
       "subs": [
-        "16 % sous la normale 2013-19 · plus bas que 91 % des mois depuis 2002",
+        "15 % sous la normale 2010-19 · plus bas que 91 % des mois depuis 2002",
         "Dernier mois (octobre 2026) : 1,9 M m²"
       ]
     },
@@ -557,18 +557,18 @@
       "value": "36,6 M m²",
       "delta": "-5,4 % sur un an",
       "subs": [
-        "6 % sous la normale 2013-19 · plus bas que 74 % des mois depuis 2002",
+        "2 % sous la normale 2010-19 · plus bas que 74 % des mois depuis 2002",
         "Dernier mois (octobre 2026) : 2,9 M m²"
       ]
     },
     {
       "label": "Part des locaux dans la surface neuve commencée",
       "value": "46 %",
-      "delta": "+2,2 pt vs 2013-19",
+      "delta": "+3,6 pt vs 2010-19",
       "effet": "neutre",
       "subs": [
         "locaux 21,1 M m² · logements 24,2 M m² (cumuls 12 mois)",
-        "44 % en moyenne 2013-19"
+        "43 % en moyenne 2010-19"
       ]
     }
   ],
@@ -6322,17 +6322,17 @@
     "part": {
       "SurfaceChantiers": {
         "part": 46.5,
-        "part_ref": 44.3,
+        "part_ref": 42.9,
         "logements": "24,2 M m²",
         "locaux": "21,1 M m²",
-        "ecart_txt": "+2,2 pt"
+        "ecart_txt": "+3,6 pt"
       },
       "SurfacePermis": {
         "part": 57.3,
-        "part_ref": 51.6,
+        "part_ref": 49.6,
         "logements": "27,3 M m²",
         "locaux": "36,6 M m²",
-        "ecart_txt": "+5,6 pt"
+        "ecart_txt": "+7,7 pt"
       }
     },
     "meta": [
@@ -16325,9 +16325,9 @@
         "val12_txt": "3,9 M m²",
         "yoy": 0.9,
         "yoy_txt": "+0,9 %",
-        "ecart_ref": -33.5,
-        "ecart_ref_txt": "-33,5 %",
-        "niveau": "34 % sous la normale 2013-19 · plus bas que 76 % des mois depuis 2002",
+        "ecart_ref": -17.9,
+        "ecart_ref_txt": "-17,9 %",
+        "niveau": "18 % sous la normale 2010-19 · plus bas que 76 % des mois depuis 2002",
         "part": 18.4
       },
       "SurfacePermis": {
@@ -16335,9 +16335,9 @@
         "val12_txt": "8,7 M m²",
         "yoy": -1.1,
         "yoy_txt": "-1,1 %",
-        "ecart_ref": -14.7,
-        "ecart_ref_txt": "-14,7 %",
-        "niveau": "15 % sous la normale 2013-19 · plus bas que 54 % des mois depuis 2002",
+        "ecart_ref": 8.5,
+        "ecart_ref_txt": "+8,5 %",
+        "niveau": "8 % au-dessus de la normale 2010-19 · plus bas que 54 % des mois depuis 2002",
         "part": 23.8
       }
     },
@@ -16351,9 +16351,9 @@
         "val12_txt": "3,7 M m²",
         "yoy": -2.4,
         "yoy_txt": "-2,4 %",
-        "ecart_ref": -20.6,
-        "ecart_ref_txt": "-20,6 %",
-        "niveau": "21 % sous la normale 2013-19 · plus bas que 91 % des mois depuis 2002",
+        "ecart_ref": -23.8,
+        "ecart_ref_txt": "-23,8 %",
+        "niveau": "24 % sous la normale 2010-19 · plus bas que 91 % des mois depuis 2002",
         "part": 17.7
       },
       "SurfacePermis": {
@@ -16361,9 +16361,9 @@
         "val12_txt": "6,4 M m²",
         "yoy": -3.9,
         "yoy_txt": "-3,9 %",
-        "ecart_ref": -14.9,
-        "ecart_ref_txt": "-14,9 %",
-        "niveau": "15 % sous la normale 2013-19 · plus bas que 75 % des mois depuis 2002",
+        "ecart_ref": -17.6,
+        "ecart_ref_txt": "-17,6 %",
+        "niveau": "18 % sous la normale 2010-19 · plus bas que 75 % des mois depuis 2002",
         "part": 17.5
       }
     },
@@ -16377,9 +16377,9 @@
         "val12_txt": "4,5 M m²",
         "yoy": 19.2,
         "yoy_txt": "+19,2 %",
-        "ecart_ref": -7.0,
-        "ecart_ref_txt": "-7,0 %",
-        "niveau": "7 % sous la normale 2013-19 · plus bas que 59 % des mois depuis 2002",
+        "ecart_ref": -15.8,
+        "ecart_ref_txt": "-15,8 %",
+        "niveau": "16 % sous la normale 2010-19 · plus bas que 59 % des mois depuis 2002",
         "part": 21.3
       },
       "SurfacePermis": {
@@ -16387,9 +16387,9 @@
         "val12_txt": "6,7 M m²",
         "yoy": 2.4,
         "yoy_txt": "+2,4 %",
-        "ecart_ref": 8.1,
-        "ecart_ref_txt": "+8,1 %",
-        "niveau": "8 % au-dessus de la normale 2013-19 · plus haut que 50 % des mois depuis 2002",
+        "ecart_ref": -1.2,
+        "ecart_ref_txt": "-1,2 %",
+        "niveau": "1 % sous la normale 2010-19 · plus haut que 50 % des mois depuis 2002",
         "part": 18.3
       }
     },
@@ -16403,9 +16403,9 @@
         "val12_txt": "9,0 M m²",
         "yoy": 1.8,
         "yoy_txt": "+1,8 %",
-        "ecart_ref": -7.8,
-        "ecart_ref_txt": "-7,8 %",
-        "niveau": "8 % sous la normale 2013-19 · plus bas que 82 % des mois depuis 2002",
+        "ecart_ref": -8.6,
+        "ecart_ref_txt": "-8,6 %",
+        "niveau": "9 % sous la normale 2010-19 · plus bas que 82 % des mois depuis 2002",
         "part": 42.6
       },
       "SurfacePermis": {
@@ -16413,9 +16413,9 @@
         "val12_txt": "14,8 M m²",
         "yoy": -11.3,
         "yoy_txt": "-11,3 %",
-        "ecart_ref": -1.0,
-        "ecart_ref_txt": "-1,0 %",
-        "niveau": "1 % sous la normale 2013-19 · plus bas que 72 % des mois depuis 2002",
+        "ecart_ref": 0.4,
+        "ecart_ref_txt": "+0,4 %",
+        "niveau": "0 % au-dessus de la normale 2010-19 · plus bas que 72 % des mois depuis 2002",
         "part": 40.4
       }
     },
@@ -16429,9 +16429,9 @@
         "val12_txt": "532 000 m²",
         "yoy": -0.2,
         "yoy_txt": "-0,2 %",
-        "ecart_ref": -13.6,
-        "ecart_ref_txt": "-13,6 %",
-        "niveau": "14 % sous la normale 2013-19 · plus bas que 68 % des mois depuis 2002",
+        "ecart_ref": -13.9,
+        "ecart_ref_txt": "-13,9 %",
+        "niveau": "14 % sous la normale 2010-19 · plus bas que 68 % des mois depuis 2002",
         "part": 2.5
       },
       "SurfacePermis": {
@@ -16439,9 +16439,9 @@
         "val12_txt": "893 000 m²",
         "yoy": -6.1,
         "yoy_txt": "-6,1 %",
-        "ecart_ref": -19.0,
-        "ecart_ref_txt": "-19,0 %",
-        "niveau": "19 % sous la normale 2013-19 · plus bas que 70 % des mois depuis 2002",
+        "ecart_ref": -18.9,
+        "ecart_ref_txt": "-18,9 %",
+        "niveau": "19 % sous la normale 2010-19 · plus bas que 70 % des mois depuis 2002",
         "part": 2.4
       }
     },
@@ -16455,9 +16455,9 @@
         "val12_txt": "2,6 M m²",
         "yoy": 9.9,
         "yoy_txt": "+9,9 %",
-        "ecart_ref": 0.3,
-        "ecart_ref_txt": "+0,3 %",
-        "niveau": "0 % au-dessus de la normale 2013-19 · plus bas que 75 % des mois depuis 2002",
+        "ecart_ref": -7.7,
+        "ecart_ref_txt": "-7,7 %",
+        "niveau": "8 % sous la normale 2010-19 · plus bas que 75 % des mois depuis 2002",
         "part": 12.3
       },
       "SurfacePermis": {
@@ -16465,9 +16465,9 @@
         "val12_txt": "4,8 M m²",
         "yoy": -9.1,
         "yoy_txt": "-9,1 %",
-        "ecart_ref": 30.8,
-        "ecart_ref_txt": "+30,8 %",
-        "niveau": "31 % au-dessus de la normale 2013-19 · plus haut que 64 % des mois depuis 2002",
+        "ecart_ref": 25.4,
+        "ecart_ref_txt": "+25,4 %",
+        "niveau": "25 % au-dessus de la normale 2010-19 · plus haut que 64 % des mois depuis 2002",
         "part": 13.1
       }
     },
@@ -16481,9 +16481,9 @@
         "val12_txt": "4,2 M m²",
         "yoy": 2.9,
         "yoy_txt": "+2,9 %",
-        "ecart_ref": 11.3,
-        "ecart_ref_txt": "+11,3 %",
-        "niveau": "11 % au-dessus de la normale 2013-19 · plus haut que 69 % des mois depuis 2002",
+        "ecart_ref": 14.9,
+        "ecart_ref_txt": "+14,9 %",
+        "niveau": "15 % au-dessus de la normale 2010-19 · plus haut que 69 % des mois depuis 2002",
         "part": 20.1
       },
       "SurfacePermis": {
@@ -16491,9 +16491,9 @@
         "val12_txt": "7,0 M m²",
         "yoy": -13.2,
         "yoy_txt": "-13,2 %",
-        "ecart_ref": 9.5,
-        "ecart_ref_txt": "+9,5 %",
-        "niveau": "10 % au-dessus de la normale 2013-19 · plus haut que 68 % des mois depuis 2002",
+        "ecart_ref": 16.0,
+        "ecart_ref_txt": "+16,0 %",
+        "niveau": "16 % au-dessus de la normale 2010-19 · plus haut que 68 % des mois depuis 2002",
         "part": 19.0
       }
     },
@@ -16507,9 +16507,9 @@
         "val12_txt": "2,0 M m²",
         "yoy": -13.1,
         "yoy_txt": "-13,1 %",
-        "ecart_ref": -38.3,
-        "ecart_ref_txt": "-38,3 %",
-        "niveau": "38 % sous la normale 2013-19 · plus bas que 100 % des mois depuis 2002",
+        "ecart_ref": -37.7,
+        "ecart_ref_txt": "-37,7 %",
+        "niveau": "38 % sous la normale 2010-19 · plus bas que 100 % des mois depuis 2002",
         "part": 9.7
       },
       "SurfacePermis": {
@@ -16517,9 +16517,9 @@
         "val12_txt": "3,1 M m²",
         "yoy": -7.2,
         "yoy_txt": "-7,2 %",
-        "ecart_ref": -38.2,
-        "ecart_ref_txt": "-38,2 %",
-        "niveau": "38 % sous la normale 2013-19 · plus bas que 99 % des mois depuis 2002",
+        "ecart_ref": -37.8,
+        "ecart_ref_txt": "-37,8 %",
+        "niveau": "38 % sous la normale 2010-19 · plus bas que 99 % des mois depuis 2002",
         "part": 8.3
       }
     },
@@ -16533,9 +16533,9 @@
         "val12_txt": "21,1 M m²",
         "yoy": 4.1,
         "yoy_txt": "+4,1 %",
-        "ecart_ref": -16.0,
-        "ecart_ref_txt": "-16,0 %",
-        "niveau": "16 % sous la normale 2013-19 · plus bas que 91 % des mois depuis 2002",
+        "ecart_ref": -14.9,
+        "ecart_ref_txt": "-14,9 %",
+        "niveau": "15 % sous la normale 2010-19 · plus bas que 91 % des mois depuis 2002",
         "part": 100.0
       },
       "SurfacePermis": {
@@ -16543,9 +16543,9 @@
         "val12_txt": "36,6 M m²",
         "yoy": -5.4,
         "yoy_txt": "-5,4 %",
-        "ecart_ref": -5.8,
-        "ecart_ref_txt": "-5,8 %",
-        "niveau": "6 % sous la normale 2013-19 · plus bas que 74 % des mois depuis 2002",
+        "ecart_ref": -1.9,
+        "ecart_ref_txt": "-1,9 %",
+        "niveau": "2 % sous la normale 2010-19 · plus bas que 74 % des mois depuis 2002",
         "part": 100.0
       }
     }

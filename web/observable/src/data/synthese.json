@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:26:42+00:00",
+  "generated_at": "2026-12-12T21:21:55+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -1806,7 +1806,7 @@
       "status": "up",
       "pastille": "+",
       "rythme": "+4,1 % sur 12 mois vs les 12 précédents",
-      "niveau": "16 % sous la normale 2013-19",
+      "niveau": "15 % sous la normale 2010-19",
       "spark": [
         {
           "date": "2010-01-01",
@@ -2617,9 +2617,9 @@
           "v": 21.057
         }
       ],
-      "normale": 25.0678286,
+      "normale": 24.7438026,
       "ref": [
-        "2013",
+        "2010",
         "2019"
       ],
       "unite": "M m²",

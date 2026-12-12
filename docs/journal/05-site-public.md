@@ -1244,3 +1244,15 @@ contrôle dans le script). Évolutions sur un an de moyennes 3 mois ; décalage 
   mesurée et refusée le 2026-12-06 (journal 06, `reperes.REFUTATIONS`), y compris après les
   chocs d'OAT ; le scénario « Ce que l'OAT publiée implique déjà » la publie à côté.
 
+
+## 2026-12-12 — Locaux : la normale passe de 2013-19 à 2010-19
+
+Décision de Baptiste. Recherche préalable : aucune autorité n'a de « normale » commune.
+L'INSEE (enquêtes de conjoncture) compare à la moyenne depuis le début de la série
+(promoteurs : depuis juillet 1991) ; la Banque de France trace la « moyenne depuis janv.
+2003 » (début de série) ; une note régionale INSEE/DREAL sur Sit@del parle de la moyenne
+des dix dernières années ; les Notaires de France (note n° 63) ne chiffrent aucune moyenne
+et comparent à des dates. SDES et FFB : rien d'explicite trouvé. 2010-19 est conservée pour
+le logement ; les locaux (série remontée à 2002 en novembre 2026) s'y alignent
+(`queries.LOCAUX_REF`, `page_locaux.REF_LOCAUX`). Tous les écarts « vs moyenne » des locaux
+changent (page Non résidentiel, carte, 101 fiches) ; régénération délibérée.

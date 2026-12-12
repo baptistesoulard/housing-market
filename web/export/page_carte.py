@@ -99,14 +99,14 @@ INDICATEURS = [
      "unite": "pct", "echelle": "sequentielle", "source": "SIT@DEL (SDES)"},
     # --- Construction non résidentielle (SIT@DEL2, séries brutes par département) --------
     # Rapportées aux habitants : en valeur absolue, la carte ne dirait que la taille des
-    # départements. L'écart à 2013-19, lui, se lit sans dénominateur — mais il est BRUITÉ à
+    # départements. L'écart à 2010-19, lui, se lit sans dénominateur — mais il est BRUITÉ à
     # cette maille : un seul grand entrepôt suffit à doubler le chiffre d'un département
     # peu construit, d'où la note affichée.
     {"key": "loc_hab", "groupe": "Construction non résidentielle",
      "label": "Locaux mis en chantier sur 12 mois, en m² pour 1 000 habitants",
      "unite": "m2", "echelle": "sequentielle", "source": "SIT@DEL (SDES) et recensement (INSEE)"},
     {"key": "loc_ecart", "groupe": "Construction non résidentielle",
-     "label": "Locaux mis en chantier sur 12 mois, écart à la moyenne 2013-19",
+     "label": "Locaux mis en chantier sur 12 mois, écart à la moyenne 2010-19",
      "unite": "pct_signe", "echelle": "divergente", "source": "SIT@DEL (SDES)",
      "note": ("à l'échelle d'un département, un seul grand projet — un entrepôt, une usine "
               "— peut faire basculer ce chiffre d'une année sur l'autre")},

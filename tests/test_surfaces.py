@@ -114,7 +114,7 @@ def test_la_phrase_de_decomposition_suit_le_sens_de_la_donnee():
 def test_les_reperes_locaux_rapportent_des_sommes_pas_des_moyennes_de_ratios():
     """France = somme des m² ÷ somme des habitants, sur les territoires dont la population
     est connue ; un territoire sans recensement (Mayotte) reste sans repère par habitant
-    mais garde son écart à 2013-19."""
+    mais garde son écart à 2010-19."""
     from mesures import locaux_indicateurs
     terr = [{"code": "A", "Chantiers_Ensemble_12m": 1000.0, "Chantiers_Ensemble_ref": 800.0,
              "Chantiers_Entrepots_12m": 100.0},

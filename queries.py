@@ -729,7 +729,7 @@ def territoires_retournement(con, millesime: int, debut: int, fin: int) -> list[
 #: Les colonnes du dataset, dans l'ordre du contrat : <Permis|Chantiers>_<clé>.
 LOCAUX_CLES = hd.schema.LOCAUX_CLES
 #: Période de référence du niveau — la même que la page nationale (page_locaux.REF_LOCAUX).
-LOCAUX_REF = (2013, 2019)
+LOCAUX_REF = (2010, 2019)
 
 
 def _cumuls_territoires(con, table: str, mesures: list[str], ref: tuple[int, int],
@@ -782,7 +782,7 @@ def _cumuls_territoires(con, table: str, mesures: list[str], ref: tuple[int, int
 
 def locaux_territoires(con, echelon: str = "departement") -> list[dict]:
     """Locaux par territoire : `_cumuls_territoires` sur chaque mesure et chaque clé
-    (`Chantiers_Entrepots_12m`, …), référence 2013-19 (la série démarre en 2013)."""
+    (`Chantiers_Entrepots_12m`, …), référence 2010-19 (celle des pages logement)."""
     mesures = [f"{m}_{c}" for c in LOCAUX_CLES for m in ("Permis", "Chantiers")]
     return _cumuls_territoires(con, "locaux_departements", mesures, LOCAUX_REF, echelon)
 

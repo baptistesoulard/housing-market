@@ -52,7 +52,7 @@ def _colonnes(serie, cles):
 
 def _locaux(con, code: str, terr: dict | None, ind: dict | None, rang: int | None):
     """Le bloc « locaux non résidentiels » d'un département : cumuls 12 mois (courant,
-    précédent, niveau 2013-19) pour les m² autorisés et commencés, m² commencés par
+    précédent, niveau 2010-19) pour les m² autorisés et commencés, m² commencés par
     destination, repères par habitant, et les années civiles complètes.
 
     SIT@DEL couvre les 101 départements, y compris les quatre hors DVF : le bloc est donc
@@ -232,7 +232,7 @@ def build_departements(con) -> int:
     if terr:
         from housing_data.schema import LOCAUX_DESTINATIONS as _LIBELLES
         index["locaux_france"] = {
-            "date": next(iter(terr.values()))["date"], "ref_label": "2013-19",
+            "date": next(iter(terr.values()))["date"], "ref_label": "2010-19",
             **ind["france"],
             # Clés du dataset → libellés du site, dans l'ordre des tableaux `dest`.
             "destinations": dict(zip(LOCAUX_DESTINATIONS, _LIBELLES)),

@@ -244,7 +244,7 @@ def _grille(valeurs, departements_=("44", "49", "75")):
 
 def test_la_reference_sql_a_la_definition_de_la_page_nationale():
     """`queries.locaux_territoires` et `analysis.level_context` doivent dire le MÊME
-    « écart à 2013-19 » : sinon deux chiffres différents pour une même série s'affichent
+    « écart à 2010-19 » : sinon deux chiffres différents pour une même série s'affichent
     sur la même page (−16,4 % contre −15,5 %, vu en préparant la section régionale)."""
     import numpy as np
     import analysis as ana
@@ -256,7 +256,7 @@ def test_la_reference_sql_a_la_definition_de_la_page_nationale():
     res = {r["code"]: r for r in q.locaux_territoires(_con_departements(df))}
     for dep in ("44", "75"):
         serie = df[df["Department"] == dep][["Date", "Chantiers_Ensemble"]]
-        ctx = ana.level_context(serie, "Chantiers_Ensemble", ref=("2013", "2019"))
+        ctx = ana.level_context(serie, "Chantiers_Ensemble", ref=("2010", "2019"))
         r = res[dep]
         assert r["Chantiers_Ensemble_12m"] == pytest.approx(ctx["level"])
         assert (r["Chantiers_Ensemble_12m"] / r["Chantiers_Ensemble_ref"] - 1) * 100 \

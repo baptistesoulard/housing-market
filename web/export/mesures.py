@@ -133,7 +133,7 @@ def percentiles(valeurs: dict) -> dict:
 def locaux_indicateurs(territoires: list[dict], population: dict) -> dict:
     """Les trois repères « locaux » d'un territoire, calculés une fois pour la carte et
     pour les pages départementales : m² commencés sur 12 mois pour 1 000 habitants,
-    écart de ce cumul à son niveau 2013-19, m² d'entrepôts commencés pour 1 000 habitants.
+    écart de ce cumul à son niveau 2010-19, m² d'entrepôts commencés pour 1 000 habitants.
 
     `territoires` vient de `queries.locaux_territoires`, `population` est {code: habitants}.
     La référence France est un RAPPORT DE SOMMES sur les territoires dont la population est

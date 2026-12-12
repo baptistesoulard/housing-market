@@ -181,20 +181,19 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   DÉJÀ dans la leur. Un total se lit sur `Niveau = 'Destination'`, jamais en sommant tout.
   Séries en **date de prise en compte** (chantiers en retard, non révisés) : on ne les
   compare aux logements qu'en cumul 12 mois. Lecture 12 mois vs 12 précédents (trop
-  bruitées pour le séquentiel), niveau vs **2013-19** (choisi quand la série démarrait en 2013 ; elle remonte à 2002
-  depuis novembre 2026, voir `docs/idees.md`), et pas
+  bruitées pour le séquentiel), niveau vs **2010-19** (comme les pages logement : aligné le 2026-12-12, journal 05), et pas
   de taux de transformation (journal 05).
 - **Locaux par département (`locaux_departements`)** : BRUT seulement (le SDES ne publie
   pas mieux), format large, une valeur mensuelle peut être négative. Les régions ne sont
   PAS stockées : elles se recalculent en SQL (`queries.locaux_territoires`), exactes — le
   fichier régional sert de contrôle à la collecte, un écart d'un m² l'arrête. Le niveau
   de référence y a la définition de `analysis.level_context`, sinon deux « écarts à
-  2013-19 » différents s'affichent pour la même série (test de parité).
+  2010-19 » différents s'affichent pour la même série (test de parité).
 - **Logements par département (`logements_departements`)** : la déclinaison locale de
   `sitadel` (même jeu SDES), BRUT, en date réelle estimée, deux types (individuel ;
   collectif + résidences) qui partitionnent le total — contrôlé à la collecte, comme la
   somme des départements contre les régions. Mayotte absente. Niveau vs **2010-19** (celle
-  des pages nationales du logement, pas 2013-19). Les cumuls territoriaux des locaux et
+  des pages nationales du logement). Les cumuls territoriaux des locaux et
   des logements passent par UNE fonction, `queries._cumuls_territoires` (journal 07).
 - **Pas de m² dans l'ancien** : la surface moyenne d'une vente ne bouge pas (des m²
   vendus recopieraient les ventes) et m² vendus ≠ m² rénovés (journal 05).

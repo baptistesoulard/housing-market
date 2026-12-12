@@ -238,7 +238,7 @@ def _faits_marches(con, roll_va, macro_cols) -> dict:
     """Les quatre marchés finaux d'un industriel : m² de logements et de locaux
     commencés, ventes anciennes, activité du second œuvre. Chaque série garde SON régime
     de lecture (CVS-CJO séquentiel pour les logements, 12 mois pour les locaux et l'IGEDD)
-    et SA référence de niveau (2010-19, 2013-19 pour les locaux)."""
+    et SA référence de niveau (2010-19, locaux compris)."""
     out = {}
     m2 = q.monthly(con, "sitadel", ["SurfaceChantiers"], (12,))
     if not m2["SurfaceChantiers"].dropna().empty:
