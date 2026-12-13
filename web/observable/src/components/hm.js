@@ -743,13 +743,18 @@ export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.real
 /** Une carte de marché : cadran, chiffres, tendance sur 24 mois avec la normale en pointillé. */
 export function carteCadran(c, bornes) {
   const rows = c.tendance.map(([d, v]) => ({date: new Date(d), v}));
+  const lo = Math.min(...rows.map((r) => r.v)), hi = Math.max(...rows.map((r) => r.v));
+  const marge = (hi - lo) * 0.1 || 1;
+  const dansEchelle = c.normale >= lo - marge && c.normale <= hi + marge;
   const spark = Plot.plot({width: 240, height: 56, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
-    x: {axis: null}, y: {axis: null, nice: false},
+    x: {axis: null}, y: {axis: null, nice: false, domain: [lo - marge, hi + marge]},
     marks: [
-      Plot.ruleY([c.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}),
+      // La normale n'est tracée que si elle tient dans l'échelle de la tendance : sinon
+      // (le neuf, très sous la sienne) elle écraserait la courbe, que le cadran situe déjà.
+      dansEchelle ? Plot.ruleY([c.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}) : null,
       Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.8}),
       Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 3}),
-    ]});
+    ].filter(Boolean)});
   spark.setAttribute("role", "img");
   spark.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
   return html`<div class="hm-cadran">
@@ -761,7 +766,7 @@ export function carteCadran(c, bornes) {
     <div class="hm-cadran-ligne">${c.niveau}</div>
     <div class="hm-cadran-ligne hm-cadran-ligne--discret">${c.rythme}${c.rythme ? " · " : ""}${c.ecart_types}</div>
     ${spark}
-    <div class="hm-cadran-ligne hm-cadran-ligne--discret">24 derniers mois, normale en pointillé</div>
+    <div class="hm-cadran-ligne hm-cadran-ligne--discret">24 derniers mois</div>
     <a href=".${c.lien.path}">${c.lien.label}</a>
   </div>`;
 }

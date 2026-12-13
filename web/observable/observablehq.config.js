@@ -250,7 +250,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    Les couleurs des cadrans et des cases sont posées en JS depuis le thème. */
 .hm-resume { font-size: 1.1rem; line-height: 1.5; max-width: 42rem; margin: 0.6rem 0; }
 .hm-cadrans { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .hm-cadran { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
   display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .hm-cadran-nom { font-size: 1.1rem; font-weight: 700; }
