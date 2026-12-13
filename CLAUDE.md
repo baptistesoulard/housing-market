@@ -294,14 +294,19 @@ Détail et mesures : journal 06.
 - **`site.config.js` est la source unique d'identité** (URL, titres, descriptions, NAV,
   logo), lue par le `<head>`, `postbuild.mjs` et les tests.
 - **La navigation est groupée par ÉCHELLE** (`SECTIONS` : France entière, Par département,
-  Prévision, Outils & méthode), jamais par public — les publics se croisent. Mêmes
+  Prévision, Vos outils, Le site), jamais par public — les publics se croisent. Mêmes
   groupes dans la barre latérale et le pied de page (le menu statique sur téléphone, masqué
   dès 1008 px, où la barre latérale le porte déjà). Un
   libellé peut changer, une URL jamais (journal 05). `observablehq.config.js` ne
   porte que le rendu. Aucune URL d'hébergement en dur : `HM_SITE_URL`, repli sur le domaine.
+- **Sur téléphone, une barre fine** (nom du site, bouton « Menu », posée par `postbuild.mjs`)
+  ouvre la barre latérale ; elle est masquée dès 1008 px. Les raccourcis de menu vers une
+  section de page (`RACCOURCIS`) ne sont pas des pages. La **frise de période n'est plus dans
+  le menu** : chaque page qui appelle `periodFilter` porte `<div id="hm-period-slot"></div>`
+  avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil suit les questions du visiteur, pas le plan du site** : la réponse sous le
-  titre (générée), le département, « Ce que vous pouvez faire ici » (des TÂCHES, avec des
-  profils donnés « par exemple », jamais des cases où se ranger), le marché, la preuve,
+  titre (générée), la preuve en une ligne, « Ce que vous pouvez faire ici » (des TÂCHES, avec des
+  profils donnés, jamais des cases où se ranger), le département, le marché, « Pourquoi s'y fier »,
   « Ce qui a changé récemment » (journal des changements, flux RSS, contact ; ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages :
   la barre latérale et le pied de page le portent déjà.

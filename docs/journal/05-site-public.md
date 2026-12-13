@@ -1317,3 +1317,20 @@ les fiches font le gros des impressions, vers la position 60.
 - JSON-LD `Dataset`, `BreadcrumbList`, `Organization` ; `llms.txt` ; fiche du mois dédoublonnée.
 
 Non mesuré : l'effet sur le trafic. À relire dans Search Console vers février 2027.
+
+## 2026-12-13 — Accueil et menu : audit, maquette validée, réalisation
+
+Audit du site en ligne (Chrome sans écran). Sur téléphone (375 px) : ni nom du site à
+l'écran, premier bouton à 1 419 px, accueil de 7 385 px. Menu : liens à environ 4:1 de
+contraste, plus haut que 768 px sur les pages à frise, frise cachée dans le tiroir.
+
+Fait après validation de la maquette : barre du haut sur téléphone ; menu resserré et
+foncé, groupes « Vos outils » et « Le site », raccourcis « Trouver mon département » et
+« Me contacter » ; frise sortie du menu ; accueil réordonné (chiffre, deux boutons, courbe,
+hypothèse repliée), bande de quatre chiffres réduite à la ligne de preuve, cartes avec
+libellé d'action, champ département après elles avec un bouton. Mesuré après, sur le site
+construit : premier bouton à 458 px sur téléphone, menu à 768 px de haut.
+
+Écarté : un bandeau de navigation horizontal (trop de liens sans menus déroulants). Aucune
+mesure du comportement des visiteurs : ce sont des choix de conception, pas des gains
+constatés.
