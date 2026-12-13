@@ -228,12 +228,12 @@ if (P && P.available) {
         // que le modèle annonce.
         Plot.ruleX([projete[0]], {x: "date", stroke: ui.subtle, strokeDasharray: "2 3"}),
         Plot.text([projete[0]], {x: "date", frameAnchor: "top", dy: -14, text: () => "dernier chiffre publié",
-                                 fill: ui.subtle, fontSize: 11, textAnchor: "middle"}),
+                                 fill: ui.subtle, fontSize: 14, textAnchor: "middle"}),
         // L'échéance du verdict, posée sur la courbe : le chiffre de la phrase de tête se
         // retrouve ainsi à sa place.
         Plot.dot(cible, {x: "date", y: "v", r: 4.5, fill: donnees.prevision, stroke: "white", strokeWidth: 2}),
         // Ancrée à GAUCHE du point : à droite, elle sortait du cadre sur téléphone.
-        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 700, fill: donnees.prevision, fontSize: 12,
+        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 700, fill: donnees.prevision, fontSize: 14,
                           stroke: "white", strokeWidth: 4, paintOrder: "stroke",
                           text: (d) => `${V.target_month} : ≈ ${k1(d.v)}`}),
         // Le repère FNAIM : un segment sur décembre, jamais une courbe — leur chiffre est un

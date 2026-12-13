@@ -332,7 +332,7 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
       // ne peut pas voir que tout ce qui est à droite a été produit SANS avoir vu la suite.
       splitAt ? Plot.ruleX([new Date(splitAt.date)], {stroke: ui.subtle, strokeDasharray: "3,3"}) : null,
       splitAt ? Plot.text([{d: new Date(splitAt.date)}], {x: "d", frameAnchor: "top", dy: 4, dx: 4,
-        text: () => splitAt.label, fill: ui.subtle, textAnchor: "start", fontSize: 12}) : null,
+        text: () => splitAt.label, fill: ui.subtle, textAnchor: "start", fontSize: 14}) : null,
       Plot.lineY(shown.filter((d) => !dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4}),
       Plot.lineY(shown.filter((d) => dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4, strokeDasharray: "6,4"}),
       // Étiquette déplacée pour ne pas en chevaucher une autre : un trait la relie au bout
@@ -404,7 +404,7 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
     if (hi > lo) {
       marks.push(Plot.rectX([{a: new Date(lo), b: new Date(hi)}], {x1: "a", x2: "b", fill: ui.borderLight}));
       marks.push(Plot.text([{a: new Date(lo)}], {x: "a", frameAnchor: "top", dy: 6, dx: 4, textAnchor: "start",
-        text: () => bande.label, fill: ui.subtle, fontSize: 12}));
+        text: () => bande.label, fill: ui.subtle, fontSize: 14}));
     }
   }
   // `prevision` : [{date, predicted, lo, hi}] dans l'unité des lignes, tracée seulement en
@@ -641,7 +641,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640,
       Plot.geo(geo.cadres ?? [], {fill: "none", stroke: carte.cadre, strokeWidth: 0.8}),
       // clip: false — l'étiquette de l'encart le plus haut (Paris) déborde dans la marge,
       // au-dessus du cadre de la carte, que la projection rogne par défaut.
-      Plot.text(etiquettes, {x: "x", y: "y", text: "nom", dy: -12, fontSize: 11,
+      Plot.text(etiquettes, {x: "x", y: "y", text: "nom", dy: -12, fontSize: 14,
                              fill: ui.muted, textAnchor: "middle", clip: false}),
     ],
   });
@@ -703,7 +703,7 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
                                       `${yLabel} : ${fmtY(d.y)}`,
                         tip: {...TIP}}),
       Plot.text(nommes, {x: "x", y: "y", text: "nom", dx: 7, textAnchor: "start",
-                         fontSize: 11, fill: ui.muted}),
+                         fontSize: 14, fill: ui.muted}),
     ],
   });
 }

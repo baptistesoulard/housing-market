@@ -487,7 +487,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-capacite { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
   border-radius: 10px; padding: 1rem 1.2rem; margin: 0.6rem 0 0.4rem;
   background: var(--hm-surface); }
-.hm-capacite-chiffre { font-size: 2.6rem; font-weight: 700; color: var(--hm-ink);
+.hm-capacite-chiffre { font-size: var(--fs-chiffre); font-weight: 700; color: var(--hm-ink);
   line-height: 1.1; }
 .hm-capacite-legende { font-size: var(--fs-note); color: var(--hm-ink); }
 /* [href] dans le sélecteur, MÊME DÉFAUT qu'à .hm-shortcut et .hm-btn : le thème
@@ -589,7 +589,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    navigateur à partir des JSON, ce qu'un robot d'indexation qui n'exécute pas de
    JavaScript ne voit pas. C'est ici que vit le texte indexable du site. */
 .hm-hero { margin: 0 0 2.4rem; }
-.hm-hero h1 { font-size: 2.6rem; line-height: 1.15; border-bottom: none; padding-bottom: 0;
+.hm-hero h1 { font-size: var(--fs-titre); line-height: 1.15; border-bottom: none; padding-bottom: 0;
   margin-bottom: 0.6rem; letter-spacing: -0.5px; }
 /* --- Le bandeau ---------------------------------------------------------------------
    Les huit pages de données se ressemblent par construction : même colonne, même filet
@@ -662,7 +662,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent);
   background: color-mix(in srgb, var(--hm-bg) 6%, transparent); }
 .hm-stats li { margin: 0; }
-.hm-stats .n { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.15;
+.hm-stats .n { display: block; font-size: var(--fs-texte); font-weight: 700; line-height: 1.15;
   color: var(--hm-bg); }
 .hm-stats .d { display: block; font-size: var(--fs-note); line-height: 1.4; margin-top: 0.15rem;
   color: var(--hm-bg); opacity: 0.82; }
@@ -671,7 +671,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 }
 @media (max-width: 640px) {
   .hm-hero--band { padding: 1.8rem 1.3rem 0; border-radius: 12px; }
-  .hm-hero--band h1 { font-size: 2rem; }
+  .hm-hero--band h1 { font-size: var(--fs-titre); }
   .hm-stats { margin: 1.5rem -1.3rem 0; padding: 1.1rem 1.3rem 1.2rem; }
 }
 /* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
@@ -682,7 +682,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-accroche .hm-legend { margin-top: 0.35rem; }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */
-.hm-lead, .hm-lead p { font-size: 1.18rem; line-height: 1.55; color: var(--hm-ink); }
+.hm-lead, .hm-lead p { font-size: var(--fs-section); line-height: 1.5; color: var(--hm-ink); }
 .hm-lead { margin: 0 0 1.4rem; }
 .hm-rule { width: 88px; height: 4px; border-radius: 2px; background: var(--hm-accent); margin: 0 0 1.3rem; }
 .hm-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 0.4rem; }
@@ -758,14 +758,14 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 1.4rem; }
 @container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
 .hm-reponse { margin: 0; max-width: 34rem; }
-.hm-reponse p { color: var(--hm-bg); font-size: 1.05rem; line-height: 1.5; margin: 0 0 0.6rem;
+.hm-reponse p { color: var(--hm-bg); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem;
   opacity: 0.92; }
 .hm-reponse strong { color: var(--hm-bg); }
 .hm-reponse .hm-reponse-chiffre { opacity: 1; margin: 0 0 1rem; }
 .hm-reponse-chiffre .n { display: block; font-size: 4.6rem; font-weight: 700; line-height: 1;
   letter-spacing: -1.5px; white-space: nowrap; margin: 0 0 0.35rem; }
-.hm-reponse-chiffre .l { display: block; font-size: 1.05rem; line-height: 1.45; }
-.hm-reponse-chiffre .l strong { display: block; font-size: 1.3rem; line-height: 1.3;
+.hm-reponse-chiffre .l { display: block; font-size: var(--fs-texte); line-height: 1.45; }
+.hm-reponse-chiffre .l strong { display: block; font-size: var(--fs-section); line-height: 1.3;
   text-wrap: balance; }
 .hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
 .hm-reponse .hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; margin: 0; }
