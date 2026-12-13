@@ -390,7 +390,7 @@ if (TR) display(cadreGraphique({
     Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
     Plot.text([{x: new Date(TR.rows[0].date), y: TR.moyenne}],
               {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
-               dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 11}),
+               dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 14}),
     Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
                          stroke: series.violet, strokeWidth: 2.2}),
     Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
@@ -490,3 +490,6 @@ if (TR) display(html`<details class="hm-howto">
 ```
 
 <div class="hm-meta">Source : SDES — SIT@DEL2 (CVS-CJO), France entière</div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

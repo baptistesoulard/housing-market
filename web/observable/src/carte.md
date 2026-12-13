@@ -193,3 +193,6 @@ département, avec son historique complet et son profil.
 <summary>Afficher le tableau des départements</summary>
 <!-- hm:tableau-departements — écrit par scripts/postbuild.mjs à chaque build --><!-- hm:tableau-departements:fin -->
 </details>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

@@ -182,3 +182,6 @@ if (reno.length) display(multiLine({rows: reno.flatMap((r) => filterYears(r.rows
 
 ${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), width, filename: "macro-confiance-menages",
   titre: "Confiance des ménages", sousTitre: "Indicateur synthétique CVS, base 100 = moyenne de longue période · France", source: "INSEE, enquête de conjoncture auprès des ménages"})}
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

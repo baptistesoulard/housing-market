@@ -828,10 +828,10 @@ if (P && P.available && P.predictors) {
         Plot.lineY(obs, {x: "date", y: "value", stroke: ui.muted, strokeWidth: 1.6}),
         plat.length ? Plot.lineY(plat, {x: "date", y: "value", stroke: ui.muted,
           strokeWidth: 1.6, strokeDasharray: "3 3"}) : null,
-        Plot.text([0], {frameAnchor: "top-left", dy: -14, fontSize: 12, fill: ui.muted,
+        Plot.text([0], {frameAnchor: "top-left", dy: -14, fontSize: 14, fill: ui.muted,
           text: () => `${x.label[0].toUpperCase()}${x.label.slice(1)}` +
             (x.lag ? `, décalé de ${x.lag} mois` : ", sans décalage")}),
-        Plot.text([dernier], {x: "date", y: "value", dx: 4, dy: -8, fontSize: 11,
+        Plot.text([dernier], {x: "date", y: "value", dx: 4, dy: -8, fontSize: 14,
           textAnchor: "start", fill: ui.muted,
           text: () => `${x.held_value.toLocaleString("fr-FR", {maximumFractionDigits: 2})}`}),
         Plot.tip(obs, Plot.pointerX({x: "date", y: "value", ...TIP,

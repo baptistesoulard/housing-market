@@ -240,7 +240,7 @@ display(cadreGraphique({
       x1: "x1", x2: "x2", y1: 0, y2: yMaxErr, fill: ui.border, fillOpacity: 0.55}) : null,
     A.crossover_horizon ? Plot.text([{x: (0.6 + A.crossover_horizon - 0.4) / 2, y: yMaxErr * 0.94}], {
       x: "x", y: "y", text: () => "le modèle\nfait moins bien", fill: ui.subtle,
-      fontSize: 11, lineHeight: 1.2, textAnchor: "middle"}) : null,
+      fontSize: 14, lineHeight: 1.2, textAnchor: "middle"}) : null,
     Plot.line(parHorizon, {x: "horizon", y: "valeur", stroke: "serie", strokeWidth: 2}),
     Plot.dot(parHorizon, {x: "horizon", y: "valeur", fill: "serie", r: 3}),
     // Étiquettes en bout de ligne : l'identité ne repose jamais sur la seule couleur.
@@ -569,7 +569,7 @@ if (CMP_TRAJ.length) {
     marks: [
       Plot.ruleX([d(t.vintage)], {stroke: ui.subtle, strokeDasharray: "3 3"}),
       Plot.text([{x: d(t.vintage)}], {x: "x", frameAnchor: "top", dy: 4, dx: 4,
-        text: () => "départ de la prévision →", fill: ui.subtle, textAnchor: "start", fontSize: 12}),
+        text: () => "départ de la prévision →", fill: ui.subtle, textAnchor: "start", fontSize: 14}),
       Plot.line(lignes, {x: "date", y: "value", z: "serie",
                          stroke: (r) => CMP_COULEURS[r.cle], strokeWidth: 2,
                          strokeDasharray: "5 3"}),
@@ -622,3 +622,6 @@ if (CMP) display(html`<p class="hm-caption">Le détail du protocole et toutes le
   <a class="hm-shortcut" href="/methode-prevision">La méthode de la prévision</a>
   <a class="hm-shortcut" href="/a-propos">Les sources</a>
 </div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

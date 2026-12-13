@@ -191,3 +191,6 @@ if (px.available && px.new_vs_old.available) {
   </div>`);
 }
 ```
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

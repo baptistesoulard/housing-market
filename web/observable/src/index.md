@@ -137,7 +137,7 @@ function traceBandeau(w) {
   return Plot.plot({
     width: w, height: Math.round(Math.min(250, Math.max(190, w * 0.52))),
     marginLeft: 46, marginRight: 14, marginTop: 30, marginBottom: 26,
-    style: {color: bandeau.texte, background: "transparent", fontSize: "12px"},
+    style: {color: bandeau.texte, background: "transparent", fontSize: "14px"},
     x: {label: null, ticks: annees, tickFormat: (d) => String(d.getUTCFullYear()), tickSize: 0},
     y: {label: null, ticks: 4, tickFormat: k, tickSize: 0},
     marks: [

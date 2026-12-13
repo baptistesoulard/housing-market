@@ -79,6 +79,7 @@ function card(c) {
 
 # Synthèse — vue d'ensemble du marché
 
+<div class="hm-caption">
 Les marchés finaux du bâtiment, vus d'un seul coup : quatre cadrans placent chacun, face à sa
 période normale, le neuf et les locaux non résidentiels (comptés en mètres carrés, l'unité de
 qui fournit les chantiers), les ventes de logements anciens et le crédit. Une tendance sur deux
@@ -87,6 +88,7 @@ un complément mois par mois pour ce que les cadrans ne montrent pas, le mélang
 logement et ce que le site sait de chaque horizon. Chiffres nationaux d'organismes publics ;
 la méthode est sous « Comment lire cette page », les erreurs passées du modèle sur « Le modèle
 face au réel ».
+</div>
 
 ```js
 // La phrase de synthèse, GÉNÉRÉE (page_synthese.rediger) : elle raconte ce que les cadrans montrent.
@@ -336,3 +338,6 @@ function figure({titre, sous_titre, ...opts}) {
 </div>
 
 <div class="hm-meta">Sources et méthode : <a href="/a-propos">À propos</a>.</div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

@@ -74,7 +74,7 @@ function courbe(w) {
   const prev = [{date: der.date, v: der.v, lo: der.v, hi: der.v},
     ...T.trajet.map((p) => ({date: new Date(p.date), v: p.predicted, lo: p.lo, hi: p.hi}))];
   return Plot.plot({width: w, height: 190, marginLeft: 44, marginTop: 12, marginBottom: 24,
-    style: {fontSize: "11px"},
+    style: {fontSize: "14px"},
     x: {label: null, tickFormat: (d) => String(d.getUTCFullYear()), ticks: 4},
     y: {label: null, ticks: 4, tickFormat: (v) => `${nf0.format(v / 1000)} k`},
     marks: [
@@ -132,27 +132,27 @@ display(html`<article class="hm-fiche">
 .hm-fiche-ecran button.hm-btn { font: inherit; font-weight: 700; cursor: pointer; }
 .hm-fiche { max-width: 794px; box-sizing: border-box; border: 1px solid var(--hm-border); border-radius: 4px;
   padding: 40px 44px 32px; display: flex; flex-direction: column; gap: 20px; background: #fff; color: var(--hm-ink); }
-.hm-fiche h2 { margin: 0; font-size: 1.9rem; line-height: 1.15; }
-.hm-fiche h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.hm-fiche h2 { margin: 0; font-size: var(--fs-section); line-height: 1.15; }
+.hm-fiche h3 { margin: 0 0 0.4rem; font-size: var(--fs-texte); }
 .hm-fiche p { margin: 0 0 0.45rem; max-width: none; }
-.hm-fiche .meta, .hm-fiche figcaption { color: var(--hm-muted); font-size: 0.82rem; }
+.hm-fiche .meta, .hm-fiche figcaption { color: var(--hm-muted); font-size: var(--fs-note); }
 .hm-fiche figcaption { font-weight: 700; color: var(--hm-ink); }
 .hm-fiche-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
   border-bottom: 3px solid var(--hm-ink); padding-bottom: 10px; }
-.hm-fiche-tete .sur { font-size: 0.78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hm-accent-text); }
-.hm-fiche-tete .date { font-size: 0.8rem; color: var(--hm-muted); text-align: right; }
+.hm-fiche-tete .sur { font-size: var(--fs-note); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hm-accent-text); }
+.hm-fiche-tete .date { font-size: var(--fs-note); color: var(--hm-muted); text-align: right; }
 .hm-fiche-tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .hm-fiche-tuile { background: var(--hm-surface, #F6F7F9); border-radius: 4px; padding: 10px 12px; }
-.hm-fiche-tuile .l { font-size: 0.8rem; color: var(--hm-muted); }
-.hm-fiche-tuile .v { font-size: 1.6rem; font-weight: 700; }
-.hm-fiche-tuile .s { font-size: 0.8rem; }
+.hm-fiche-tuile .l { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-fiche-tuile .v { font-size: var(--fs-chiffre); font-weight: 700; }
+.hm-fiche-tuile .s { font-size: var(--fs-note); }
 .hm-fiche-prevision { display: flex; gap: 22px; }
 .hm-fiche-prevision > * { flex: 1 1 0; min-width: 0; margin: 0; }
 .hm-fiche-prevision .chiffre { display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
-.hm-fiche-prevision .chiffre .n { flex: none; white-space: nowrap; font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--hm-accent-text); }
+.hm-fiche-prevision .chiffre .n { flex: none; white-space: nowrap; font-size: var(--fs-titre); font-weight: 700; line-height: 1; color: var(--hm-accent-text); }
 .hm-fiche ul { margin: 0; padding-left: 1.2rem; max-width: none; }
 .hm-fiche-retenir { background: var(--hm-surface, #F6F7F9); border-radius: 4px; padding: 12px 16px; }
-.hm-fiche-pied { border-top: 1px solid var(--hm-rule, #B7BFCB); padding-top: 8px; font-size: 0.75rem;
+.hm-fiche-pied { border-top: 1px solid var(--hm-rule, #B7BFCB); padding-top: 8px; font-size: var(--fs-note);
   color: var(--hm-muted); display: flex; justify-content: space-between; gap: 16px; }
 @media (max-width: 640px) {
   .hm-fiche { padding: 20px 16px; }

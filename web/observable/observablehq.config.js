@@ -96,6 +96,7 @@ ${VARS}
   --hm-measure: 64rem;
   /* Largeur de la prose : ~70 caractères par ligne. */
   --hm-prose: 42rem;
+  --fs-titre: 2.25rem; --fs-chiffre: 1.75rem; --fs-section: 1.375rem; --fs-texte: 1rem; --fs-note: 0.875rem;
 }
 /* --- Échelle typographique (charte du 2026-12-07) ---------------------------------
    Six crans : 36 / 26 / 20 / 16 / 14 / 12 px. Le texte courant est à l'encre ; le texte
@@ -105,7 +106,7 @@ ${VARS}
 body { font-family: var(--sans-serif); font-size: 16px; line-height: 1.6;
   color: var(--hm-ink); background: var(--hm-bg); }
 h1, h2, h3, h4 { font-family: var(--sans-serif); color: var(--hm-ink); }
-h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.4px;
+h1 { font-size: var(--fs-titre); font-weight: 700; line-height: 1.15; letter-spacing: -0.4px;
   margin-bottom: 0.6rem; }
 
 /* --- Deux largeurs, un seul bord gauche (charte du 2026-12-07) ----------------------
@@ -121,8 +122,28 @@ h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0
 #observablehq-main > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta, .hm-enbref,
                          .hm-takeaways, .hm-note, .hm-privacy, .hm-api-offline, .hm-absence,
                          .hm-legende-etat, .hm-lead) { max-width: var(--hm-prose); }
-main h2 { font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-top: 2.8rem; margin-bottom: 0.5rem; }
-main h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
+/* --- Pages à encarts : titre à gauche, texte à droite (maquette B validée le 2026-12-13) ---
+   Sur les pages qui portent un marqueur .hm-edito, la colonne de 64 rem se coupe en deux : le
+   texte occupe la colonne de droite (42 rem, la mesure de lecture), dont le bord droit tombe
+   exactement sur celui des encarts ; un titre de section suivi de texte se place à sa gauche.
+   Graphiques, grilles et tableaux restent sur toute la largeur. Sous 1280 px (la colonne de
+   gauche serait trop étroite) et sur téléphone, rien ne change : tout s'empile. */
+@media (min-width: 1280px) {
+  #observablehq-main:has(> .hm-edito) { display: grid; column-gap: 2rem;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, var(--hm-prose)); }
+  #observablehq-main:has(> .hm-edito) > * { grid-column: 1 / -1; }
+  #observablehq-main:has(> .hm-edito) > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta,
+      .hm-note, .hm-enbref, .hm-takeaways, .hm-lead, .hm-legende-etat, .hm-privacy, .hm-absence,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p, ul))) { grid-column: 2; }
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))) { grid-column: 1; }
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))),
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3) + :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p))) { align-self: baseline; }
+}
+main h2 { font-size: var(--fs-section); font-weight: 700; line-height: 1.25; margin-top: 2.8rem; margin-bottom: 0.5rem; }
+main h3 { font-size: var(--fs-texte); font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
 /* Sélecteur [href], pas juste l'élément : le thème Observable pose déjà une règle sur ce
    même motif pour donner sa couleur de lien par défaut, à spécificité égale à un simple
    élément seul augmenté d'un attribut. Un simple élément seul, sans l'attribut, se fait
@@ -153,23 +174,23 @@ a[href]:not([class]), a[href]:visited:not([class]) { color: var(--hm-link); }
    « Texte statique »), le glossaire complet vit dans le repli d'À propos. */
 abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm-subtle);
   text-underline-offset: 2px; cursor: help; }
-.hm-caption { color: var(--hm-muted); font-size: 0.875rem; margin: 0.2rem 0 1rem; }
+.hm-caption { color: var(--hm-muted); font-size: var(--fs-note); margin: 0.2rem 0 1rem; }
 /* Trois encadrés, pas sept (charte du 2026-12-07) : « À retenir » sur fond bleu pâle,
    « Note » sur la surface grise, « Attention » sur fond brique pâle. Plus de liseré
    coloré à gauche : la couleur du fond suffit, et elle porte un sens stable. */
-.hm-takeaways > strong:first-child { display: block; font-size: 0.8rem; font-weight: 700;
+.hm-takeaways > strong:first-child { display: block; font-size: var(--fs-note); font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--hm-etat-up-fg); }
 .hm-takeaways { background: var(--hm-etat-up-bg);
   border-radius: 10px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 1rem; }
 .hm-takeaways ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .hm-takeaways li { margin: 0.35rem 0; line-height: 1.5; }
-.hm-meta { color: var(--hm-muted); font-size: 0.875rem; margin: 0.4rem 0 0.2rem; }
-.hm-meta-inline { color: var(--hm-muted); font-size: 0.875rem; }
+.hm-meta { color: var(--hm-muted); font-size: var(--fs-note); margin: 0.4rem 0 0.2rem; }
+.hm-meta-inline { color: var(--hm-muted); font-size: var(--fs-note); }
 /* Tableau de données simple, partagé — declaré ici et non dans un <style> de page depuis
    que DEUX pages l'emploient (Actualités, Prévision). Une classe partagée qui vit dans une
    seule page se casse silencieusement le jour où la seconde l'utilise : elle s'affiche
    sans style, et le build ne dit rien. */
-.hm-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.hm-table { border-collapse: collapse; width: 100%; font-size: var(--fs-note); }
 .hm-table th, .hm-table td { text-align: left; padding: 0.45rem 0.7rem;
   border-bottom: 1px solid var(--hm-border-light); }
 .hm-table th { font-weight: 700; color: var(--hm-ink); }
@@ -177,9 +198,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-grid { display: grid; gap: 1.8rem 1.6rem; margin: 0.8rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .hm-card { padding: 0.15rem 0; background: transparent; border: none; }
-.hm-card-title { font-weight: 600; font-size: 1rem; color: var(--hm-muted); }
-.hm-card-value { font-size: 1.75rem; font-weight: 600; color: var(--hm-ink); margin: 0.5rem 0 0.4rem; line-height: 1.2; }
-.hm-card-sub { font-size: 0.875rem; color: var(--hm-muted); line-height: 1.6; }
+.hm-card-title { font-weight: 600; font-size: var(--fs-texte); color: var(--hm-muted); }
+.hm-card-value { font-size: var(--fs-chiffre); font-weight: 600; color: var(--hm-ink); margin: 0.5rem 0 0.4rem; line-height: 1.2; }
+.hm-card-sub { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.6; }
 /* Cartes à sous-lignes multiples (Synthèse : momentum + niveau) — une <li> par ligne
    logique, pas une <div> nue, sinon deux paragraphes qui wrappent tous deux deviennent
    indiscernables. Puce discrète (::marker en couleur atténuée) : elle marque la
@@ -191,13 +212,13 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    Relevé sur st.metric : libellé 14px/400, valeur 24px/700, delta en pastille de 14px à
    rayon plein sur un fond teinté à ~10 %, SUR SA PROPRE LIGNE. C'est ce dernier point qui
    fait la lisibilité : collé derrière la valeur, le delta concurrençait le chiffre. */
-.hm-card--metric .hm-card-title { font-size: 0.875rem; font-weight: 400; }
-.hm-card--metric .hm-card-value { font-size: 1.5rem; font-weight: 700; margin: 0.1rem 0 0.25rem; }
+.hm-card--metric .hm-card-title { font-size: var(--fs-note); font-weight: 400; }
+.hm-card--metric .hm-card-value { font-size: var(--fs-chiffre); font-weight: 700; margin: 0.1rem 0 0.25rem; }
 .hm-card-delta { margin: 0 0 0.4rem; }
 /* Variation (charte du 2026-12-07) : la FLÈCHE dit le sens du chiffre, la COULEUR son
    effet sur l'activité (hm.js, fonction etiquetteVariation). Étiquette à coins de 4 px : elle se lit, elle
    ne se clique pas — les pilules sont réservées aux actions. */
-.hm-delta { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem;
+.hm-delta { display: inline-flex; align-items: center; gap: 0.25rem; font-size: var(--fs-note);
   font-weight: 600; border-radius: 4px; padding: 1px 8px; line-height: 1.5; }
 .hm-delta.pos { color: var(--hm-delta-pos); background: var(--hm-etat-up-bg); }
 .hm-delta.neg { color: var(--hm-delta-neg); background: var(--hm-etat-down-bg); }
@@ -213,12 +234,12 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-card-value .hm-pastille { font-size: 0.6em; vertical-align: 0.3em; }
 /* Étiquette d'état d'un pilier (Synthèse, accueil). */
 .hm-etat { display: inline-flex; align-items: center; padding: 4px 10px; margin: 0 8px 6px 0;
-  border-radius: 4px; font-weight: 600; font-size: 0.98rem; }
+  border-radius: 4px; font-weight: 600; font-size: var(--fs-texte); }
 .hm-etat--up { background: var(--hm-etat-up-bg); color: var(--hm-etat-up-fg); }
 .hm-etat--flat { background: var(--hm-etat-flat-bg); color: var(--hm-etat-flat-fg); }
 .hm-etat--down { background: var(--hm-etat-down-bg); color: var(--hm-etat-down-fg); }
 .hm-etat--unknown { background: var(--hm-surface); color: var(--hm-muted); }
-.hm-legende-etat { font-size: 0.875rem; color: var(--hm-muted); margin: 0 0 1.2rem; }
+.hm-legende-etat { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 1.2rem; }
 /* Synthese par marche final (2026-12-11, maquette validee) : le signal du mois dans
    l'encadre « Attention » (fond brique pale, sans liseré), les tuiles des marchés avec
    leur mini-courbe, les barres du mix et les trois horizons. */
@@ -226,44 +247,45 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   margin: 1rem 0 0.6rem; display: grid; gap: 0.4rem 1.4rem;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
 .hm-signal--up { background: var(--hm-etat-up-bg); }
-.hm-signal-titre { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0.15rem 0 0.4rem; }
-.hm-signal-texte { font-size: 0.95rem; line-height: 1.55; }
+.hm-signal-titre { font-size: var(--fs-texte); font-weight: 700; line-height: 1.3; margin: 0.15rem 0 0.4rem; }
+.hm-signal-texte { font-size: var(--fs-note); line-height: 1.55; }
 .hm-signal-courbe { background: var(--hm-bg); border-radius: 6px; padding: 0.3rem; }
 .hm-tuiles { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .hm-tuile { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
   display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
-.hm-tuile .hm-card-title { font-size: 0.875rem; font-weight: 400; }
-.hm-tuile .hm-card-value { font-size: 1.6rem; font-weight: 700; margin: 0.1rem 0; }
-.hm-tuile-rythme { font-size: 0.875rem; }
-.hm-tuile-niveau { font-size: 0.8rem; color: var(--hm-muted); line-height: 1.4; }
-.hm-tuile a { font-size: 0.8rem; margin-top: auto; }
+.hm-tuile .hm-card-title { font-size: var(--fs-note); font-weight: 400; }
+.hm-tuile .hm-card-value { font-size: var(--fs-chiffre); font-weight: 700; margin: 0.1rem 0; }
+.hm-tuile-rythme { font-size: var(--fs-note); }
+.hm-tuile-niveau { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.4; }
+.hm-tuile a { font-size: var(--fs-note); margin-top: auto; }
 .hm-mix { max-width: 48rem; margin: 0.4rem 0; }
 .hm-mix-ligne { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 4.2rem;
-  gap: 0.6rem; align-items: center; font-size: 0.9rem; padding: 0.15rem 0; }
+  gap: 0.6rem; align-items: center; font-size: var(--fs-note); padding: 0.15rem 0; }
 .hm-mix-rail { position: relative; height: 14px; background: var(--hm-surface); }
 .hm-mix-rail span { position: absolute; top: 0; height: 14px; }
 .hm-mix-rail i { position: absolute; left: 50%; top: -3px; width: 1px; height: 20px; background: var(--hm-ink); }
 .hm-horizons { display: grid; gap: 1.2rem; margin: 0.6rem 0;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.hm-horizon { border-top: 3px solid var(--hm-ink); padding-top: 0.5rem; font-size: 0.92rem; line-height: 1.5; }
-.hm-horizon b { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+.hm-horizon { border-top: 3px solid var(--hm-ink); padding-top: 0.5rem; font-size: var(--fs-note); line-height: 1.5; }
+.hm-horizon b { display: block; font-size: var(--fs-texte); margin-bottom: 0.2rem; }
 @media (max-width: 600px) { .hm-mix-ligne { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3.6rem; } }
 /* Synthèse (2026-12-13) : cadrans par marché, prévision de l'ancien, carte de chaleur.
    Les couleurs des cadrans et des cases sont posées en JS depuis le thème. */
-.hm-resume { font-size: 1.1rem; line-height: 1.5; max-width: 42rem; margin: 0.6rem 0; }
+.hm-resume { font-size: var(--fs-section); font-weight: 500; line-height: 1.5; margin: 0.6rem 0; }
+#observablehq-main .hm-resume { max-width: var(--hm-prose); }
 .hm-cadrans { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .hm-cadran { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
   display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.hm-cadran-nom { font-size: 1.1rem; font-weight: 700; }
-.hm-cadran-note { font-size: 0.85rem; color: var(--hm-muted); }
-.hm-cadran-valeur { font-size: 1.7rem; font-weight: 700; text-align: center; }
-.hm-cadran-ligne { font-size: 0.9rem; text-align: center; line-height: 1.35; }
-.hm-cadran-ligne--discret { font-size: 0.8rem; color: var(--hm-muted); }
+.hm-cadran-nom { font-size: var(--fs-texte); font-weight: 700; }
+.hm-cadran-note { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-cadran-valeur { font-size: var(--fs-chiffre); font-weight: 700; text-align: center; }
+.hm-cadran-ligne { font-size: var(--fs-note); text-align: center; line-height: 1.35; font-weight: 600; }
+.hm-cadran-ligne--discret { font-size: var(--fs-note); color: var(--hm-muted); font-weight: 400; }
 .hm-cadran svg { max-width: 100%; height: auto; }
-.hm-cadran a { font-size: 0.85rem; text-align: center; margin-top: auto; padding-top: 0.3rem; }
-.hm-jauge { width: 100%; height: auto; }
+.hm-cadran a { font-size: var(--fs-note); text-align: center; margin-top: auto; padding-top: 0.3rem; }
+.hm-jauge { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
 .hm-prevision { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: stretch; margin: 0.6rem 0; }
 .hm-prevision-cadran { flex: 1 1 280px; max-width: 360px; border: 1px solid var(--hm-border);
   border-radius: 4px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
@@ -273,18 +295,18 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-chaleur-grille { min-width: 800px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
 .hm-chaleur-ligne { display: grid; gap: 3px; align-items: stretch;
   grid-template-columns: 170px 90px repeat(12, minmax(0, 1fr)); }
-.hm-chaleur-tete { font-size: 0.8rem; color: var(--hm-muted); align-items: end; padding-bottom: 0.3rem; }
+.hm-chaleur-tete { font-size: var(--fs-note); color: var(--hm-muted); align-items: end; padding-bottom: 0.3rem; }
 .hm-chaleur-tete div:nth-child(2) { text-align: right; padding-right: 0.4rem; }
 .hm-chaleur-mois { text-align: center; }
-.hm-chaleur-groupe { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+.hm-chaleur-groupe { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   padding: 0.6rem 0 0.2rem; border-top: 1px solid var(--hm-border); margin-top: 0.3rem; }
 .hm-chaleur-nom, .hm-chaleur-dernier { display: flex; flex-direction: column; justify-content: center; }
-.hm-chaleur-nom span, .hm-chaleur-dernier span { font-size: 0.8rem; color: var(--hm-muted); }
+.hm-chaleur-nom span, .hm-chaleur-dernier span { font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-chaleur-dernier { text-align: right; padding-right: 0.4rem; }
 .hm-chaleur-case { display: flex; align-items: center; justify-content: center; min-height: 40px;
-  border-radius: 3px; font-size: 0.8rem; font-weight: 600; background: var(--hm-surface); }
+  border-radius: 3px; font-size: var(--fs-note); font-weight: 600; background: var(--hm-surface); }
 .hm-chaleur-legende { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 0.6rem;
-  padding-top: 0.6rem; border-top: 1px solid var(--hm-border); font-size: 0.8rem; color: var(--hm-muted); }
+  padding-top: 0.6rem; border-top: 1px solid var(--hm-border); font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-chaleur-rampe { display: inline-flex; }
 .hm-chaleur-rampe i { display: block; width: 34px; height: 14px; }
 .hm-chips { margin: 0.4rem 0 0.3rem; }
@@ -292,7 +314,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    présentés en pastilles pour qu'ils se voient comme cliquables — le texte simple
    qu'ils remplacent nommait les onglets sans y mener. */
 .hm-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
-  font-size: 0.875rem; margin: 0.5rem 0 2rem; }
+  font-size: var(--fs-note); margin: 0.5rem 0 2rem; }
 .hm-shortcuts .lead { color: var(--hm-subtle); }
 /* [href] dans le sélecteur, pas juste la classe : troisième rencontre de ce fichier avec
    le même défaut (voir plus bas « L'onglet courant » et « Boutons sur fond sombre » pour
@@ -337,35 +359,35 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc ~ #observablehq-main { padding-right: 0; }
 }
 .hm-panels { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
-.hm-panel-title { font-weight: 600; font-size: 0.98rem; color: var(--hm-ink); margin: 0.4rem 0 0.1rem; }
-.hm-panel-sub { color: var(--hm-muted); font-size: 0.875rem; margin-bottom: 0.2rem; }
+.hm-panel-title { font-weight: 600; font-size: var(--fs-texte); color: var(--hm-ink); margin: 0.4rem 0 0.1rem; }
+.hm-panel-sub { color: var(--hm-muted); font-size: var(--fs-note); margin-bottom: 0.2rem; }
 /* Graphique autonome (Synthèse) : titre, légende, courbe et source dans un même bloc,
    pour qu'une capture ou une copie emporte tout ce qu'il faut pour le lire. */
 .hm-figure { margin: 0; min-width: 0; }
 .hm-figure .hm-chart-title { margin-top: 0.4rem; }
 .hm-figure .hm-legend { margin: 0.45rem 0 0.2rem; gap: 0.3rem 0.9rem; }
-.hm-figure .hm-legend-item { font-size: 0.82rem; gap: 0.35rem; }
+.hm-figure .hm-legend-item { font-size: var(--fs-note); gap: 0.35rem; }
 .hm-nowrap { white-space: nowrap; }
-.hm-figure-source { color: var(--hm-muted); font-size: 0.875rem; margin-top: 0.15rem; }
+.hm-figure-source { color: var(--hm-muted); font-size: var(--fs-note); margin-top: 0.15rem; }
 /* Schéma du modèle (page Méthode) : des boîtes et des flèches en HTML, pas en SVG, pour
    qu'il se réorganise seul sur téléphone (les lignes passent à la ligne). */
 .hm-schema { margin: 0.8rem 0 1.1rem; padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--hm-border);
   border-radius: 10px; display: grid; gap: 0.45rem; max-width: 46rem; }
-.hm-schema-etage { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+.hm-schema-etage { font-size: var(--fs-note); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--hm-subtle); margin-top: 0.35rem; }
 .hm-schema-ligne { display: flex; align-items: center; gap: 0.5rem 0.7rem; flex-wrap: wrap; }
 .hm-schema-sources { display: grid; gap: 0.4rem; }
 .hm-schema-entree { display: flex; align-items: center; gap: 0.5rem 0.7rem; flex-wrap: wrap; }
 .hm-schema-boite { border: 1px solid var(--hm-border); border-radius: 8px; padding: 0.4rem 0.7rem;
-  background: var(--hm-surface); color: var(--hm-ink); font-size: 0.9rem; min-width: 12rem; }
+  background: var(--hm-surface); color: var(--hm-ink); font-size: var(--fs-note); min-width: 12rem; }
 .hm-schema-boite--pivot { border-color: var(--hm-blue); }
 .hm-schema-boite--cible { border: 2px solid var(--hm-accent); font-weight: 600; }
 .hm-schema-boite small { font-weight: 400; color: var(--hm-subtle); }
-.hm-schema-fleche { font-size: 0.82rem; font-weight: 600; color: var(--hm-subtle); white-space: nowrap; min-width: 5.5rem; }
-.hm-schema-note { font-size: 0.9rem; color: var(--hm-ink); }
+.hm-schema-fleche { font-size: var(--fs-note); font-weight: 600; color: var(--hm-subtle); white-space: nowrap; min-width: 5.5rem; }
+.hm-schema-note { font-size: var(--fs-note); color: var(--hm-ink); }
 /* Phrase-clé en tête de section (pages de prévision) : ce qu'un lecteur pressé doit
    retenir, avant le détail. */
-.hm-enbref { font-size: 1.02rem; font-weight: 600; color: var(--hm-ink); line-height: 1.5;
+.hm-enbref { font-size: var(--fs-texte); font-weight: 600; color: var(--hm-ink); line-height: 1.5;
   margin: 0.4rem 0 0.8rem; }
 /* Frise « Peut-on s'y fier ? » : la projection en zones, largeur proportionnelle au nombre
    de mois. Empilée sur téléphone, où trois colonnes étroites ne se liraient pas. */
@@ -375,10 +397,10 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-frise-zone--naive { border-top-color: var(--hm-subtle); }
 .hm-frise-zone--modele { border-top-color: var(--hm-blue); }
 .hm-frise-zone--niveau { border-top-color: var(--hm-border); }
-.hm-frise-dates { font-size: 0.78rem; font-weight: 700; color: var(--hm-subtle); text-transform: uppercase;
+.hm-frise-dates { font-size: var(--fs-note); font-weight: 700; color: var(--hm-subtle); text-transform: uppercase;
   letter-spacing: 0.03em; }
-.hm-frise-titre { font-weight: 600; font-size: 0.95rem; margin-top: 0.2rem; color: var(--hm-ink); }
-.hm-frise-texte { font-size: 0.85rem; color: var(--hm-muted); margin-top: 0.15rem; }
+.hm-frise-titre { font-weight: 600; font-size: var(--fs-texte); margin-top: 0.2rem; color: var(--hm-ink); }
+.hm-frise-texte { font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.15rem; }
 @media (max-width: 640px) { .hm-frise { flex-direction: column; } }
 /* Scénarios prêts : un bouton par scénario, avec sa description visible (elle n'était
    qu'en infobulle, invisible sur téléphone). */
@@ -388,10 +410,10 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   padding: 0.6rem 0.8rem; border: 1px solid var(--hm-border); border-radius: 8px;
   background: var(--hm-bg); color: var(--hm-ink); cursor: pointer; min-height: 44px; }
 .hm-scenario:hover, .hm-scenario:focus-visible { border-color: var(--hm-accent); }
-.hm-scenario-nom { font-weight: 700; font-size: 0.95rem; }
-.hm-scenario-aide { font-size: 0.82rem; color: var(--hm-muted); line-height: 1.4; }
+.hm-scenario-nom { font-weight: 700; font-size: var(--fs-texte); }
+.hm-scenario-aide { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.4; }
 .hm-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin: 0.6rem 0 0.1rem; }
-.hm-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font-size: 0.9rem; user-select: none; }
+.hm-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font-size: var(--fs-note); user-select: none; }
 .hm-legend-item.off { opacity: 0.4; text-decoration: line-through; }
 /* Légende NON interactive (page « Prévisions passées ») : mêmes pastilles, mais rien à
    cliquer. Sans ce modificateur, le curseur en main promet une interaction qui n'existe
@@ -402,7 +424,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    départements dit qu'un clic ouvre leur page — c'est vrai, le lien est dans le SVG. */
 .hm-carte { margin: 0.4rem 0 0.6rem; }
 .hm-carte-legende { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem 1.2rem; }
-.hm-carte-nd { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--hm-ink); padding-bottom: 0.9rem; }
+.hm-carte-nd { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-note); color: var(--hm-ink); padding-bottom: 0.9rem; }
 .hm-carte svg a path { cursor: pointer; }
 .hm-carte svg a:hover path, .hm-carte svg a:focus path { stroke: var(--hm-ink); stroke-width: 1.4; }
 .hm-choix { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
@@ -415,14 +437,14 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    inline collait un sous-titre d'une ligne et demie derrière le titre. Même forme que
    .hm-panel-sub, qui est un élément séparé. */
 .hm-chart-title .sub { display: block; color: var(--hm-subtle); font-weight: 400;
-  font-size: 0.875rem; line-height: 1.5; margin-top: 0.15rem; }
+  font-size: var(--fs-note); line-height: 1.5; margin-top: 0.15rem; }
 /* --- Export CSV au survol d'un graphique -------------------------------------------
    Le bouton reste invisible tant qu'on n'a pas amené le pointeur (ou le focus clavier)
    sur le graphique : un site de lecture n'a pas à afficher des commandes en permanence.
    :focus-within couvre le clavier, qui n'a pas de survol. */
 .hm-chart-card { position: relative; }
 .hm-chart-exports { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2; display: flex; gap: 0.4rem; }
-.hm-chart-export { display: inline-flex; text-decoration: none; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.78rem;
+.hm-chart-export { display: inline-flex; text-decoration: none; align-items: center; gap: 0.3rem; font: inherit; font-size: var(--fs-note);
   font-weight: 600; line-height: 1; padding: 0.32rem 0.6rem; border-radius: 6px;
   border: 1px solid var(--hm-border); background: var(--hm-bg); color: var(--hm-ink);
   cursor: pointer; opacity: 0; transition: opacity 0.15s ease; }
@@ -438,10 +460,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    de la barre latérale Streamlit. Deux <input type=range> superposés sur un rail
    commun ; seules les poignées captent les clics, pour que les deux cohabitent. */
 #hm-period-slot { padding: 0.55rem 1rem 0.75rem; border-bottom: 1px solid var(--hm-border-light); }
-.hm-period-label { font-size: 0.82rem; font-weight: 600; color: var(--hm-ink); margin-bottom: 0.15rem; }
+.hm-period-label { font-size: var(--fs-note); font-weight: 600; color: var(--hm-ink); margin-bottom: 0.15rem; }
 .hm-period-values { position: relative; height: 1.05rem; }
 .hm-period-val { position: absolute; transform: translateX(-50%); white-space: nowrap;
-  font-size: 0.78rem; font-weight: 700; color: var(--hm-accent-text); }
+  font-size: var(--fs-note); font-weight: 700; color: var(--hm-accent-text); }
 .hm-period-track { position: relative; height: 20px; }
 .hm-period-rail { position: absolute; top: 8px; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--hm-border); }
 .hm-period-fill { position: absolute; top: 8px; height: 4px; border-radius: 2px; background: var(--hm-accent); }
@@ -457,20 +479,20 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-period-track input[type="range"]::-moz-range-track { background: transparent; height: 4px; }
 .hm-period-track input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--hm-blue); outline-offset: 1px; }
 .hm-period-track input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--hm-blue); outline-offset: 1px; }
-.hm-period-bounds { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--theme-foreground-muted); }
+.hm-period-bounds { display: flex; justify-content: space-between; font-size: var(--fs-note); color: var(--theme-foreground-muted); }
 .hm-dep-head h1 { margin-bottom: 0.2rem; }
 .hm-absence { border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0;
   background: var(--hm-etat-down-bg); }
 .hm-absence-titre { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
-.hm-absence p { margin: 0.35rem 0; font-size: 0.9rem; }
+.hm-absence p { margin: 0.35rem 0; font-size: var(--fs-note); }
 /* Le chiffre personnel de la page départementale : il doit se lire d'un coup d'oeil et
    se retenir, c'est lui qu'on partage. */
 .hm-capacite { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
   border-radius: 10px; padding: 1rem 1.2rem; margin: 0.6rem 0 0.4rem;
   background: var(--hm-surface); }
-.hm-capacite-chiffre { font-size: 2.6rem; font-weight: 700; color: var(--hm-ink);
+.hm-capacite-chiffre { font-size: var(--fs-chiffre); font-weight: 700; color: var(--hm-ink);
   line-height: 1.1; }
-.hm-capacite-legende { font-size: 0.9rem; color: var(--hm-ink); }
+.hm-capacite-legende { font-size: var(--fs-note); color: var(--hm-ink); }
 /* [href] dans le sélecteur, MÊME DÉFAUT qu'à .hm-shortcut et .hm-btn : le thème
    Observable pose « a[href] { color: var(--theme-foreground-focus) } », à spécificité
    0,1,1 — la simple classe .hm-cta (0,1,0) se faisait battre en silence, et le bouton
@@ -498,10 +520,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-api-offline { border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0;
   background: var(--hm-etat-down-bg); }
 .hm-api-offline-title { font-weight: 600; color: var(--hm-ink); margin-bottom: 0.4rem; }
-.hm-api-offline p { margin: 0.35rem 0; font-size: 0.875rem; }
-.hm-privacy { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1rem 0; font-size: 0.875rem;
+.hm-api-offline p { margin: 0.35rem 0; font-size: var(--fs-note); }
+.hm-privacy { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1rem 0; font-size: var(--fs-note);
   background: var(--hm-surface); }
-.hm-period-note { font-size: 0.72rem; color: var(--theme-foreground-muted); margin-top: 0.3rem; line-height: 1.35; }
+.hm-period-note { font-size: var(--fs-note); color: var(--theme-foreground-muted); margin-top: 0.3rem; line-height: 1.35; }
 
 /* --- Barre latérale : bloc de marque et onglets -----------------------------------
    Deux défauts du rendu par défaut d'Observable Framework, tous deux visibles d'un coup
@@ -520,7 +542,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 #observablehq-sidebar > ol:first-child > li > a {
   height: auto; align-items: center; gap: 0.55rem;
   padding: 0.1rem 2rem 0.1rem 1.5rem;
-  color: var(--hm-ink); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.2px;
+  color: var(--hm-ink); font-size: var(--fs-texte); font-weight: 700; letter-spacing: -0.2px;
   background: none; }
 #observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-accent-text); }
 #observablehq-sidebar > ol:first-child > li > a::before {
@@ -531,7 +553,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 #observablehq-sidebar > ol:first-child > li::after {
   content: "${SITE.tagline}";
   display: block; padding: 0.1rem 1rem 0 calc(1.5rem + 26px + 0.55rem);
-  font-size: 0.72rem; font-weight: 500; line-height: 1.25; color: var(--hm-subtle); }
+  font-size: var(--fs-note); font-weight: 500; line-height: 1.25; color: var(--hm-subtle); }
 /* L'onglet courant : liseré à la couleur de marque (il était au bleu de focus du thème,
    la seule teinte de l'écran qui ne vienne pas de theme.json) et libellé à l'encre. */
 #observablehq-sidebar > section li.observablehq-link-active::before { background: var(--hm-accent); }
@@ -542,7 +564,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    passer pour une douzième entrée cliquable. */
 #observablehq-sidebar > section { margin: 0.2rem 0; padding-bottom: 0.3rem; }
 #observablehq-sidebar > section > summary {
-  padding: 0.55rem 1rem 0.15rem 1.5rem; font-size: 0.68rem; font-weight: 700;
+  padding: 0.55rem 1rem 0.15rem 1.5rem; font-size: var(--fs-note); font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--hm-subtle); }
 
 /* --- Le menu sur téléphone ------------------------------------------------------------
@@ -570,7 +592,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    navigateur à partir des JSON, ce qu'un robot d'indexation qui n'exécute pas de
    JavaScript ne voit pas. C'est ici que vit le texte indexable du site. */
 .hm-hero { margin: 0 0 2.4rem; }
-.hm-hero h1 { font-size: 2.6rem; line-height: 1.15; border-bottom: none; padding-bottom: 0;
+.hm-hero h1 { font-size: var(--fs-titre); line-height: 1.15; border-bottom: none; padding-bottom: 0;
   margin-bottom: 0.6rem; letter-spacing: -0.5px; }
 /* --- Le bandeau ---------------------------------------------------------------------
    Les huit pages de données se ressemblent par construction : même colonne, même filet
@@ -599,7 +621,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   background: var(--hm-ink); }
 .hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
 .hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
-.hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: 0.74rem;
+.hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: var(--fs-note);
   font-weight: 700; margin: 0 0 0.8rem; color: var(--hm-bg); opacity: 0.72; }
 /* Boutons sur fond sombre. Le primaire est BLANC, pas brick : blanc sur brick plafonne
    à 3,9:1, sous le seuil de 4,5:1 qu'exige un libellé de cette taille, alors qu'encre
@@ -643,16 +665,16 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent);
   background: color-mix(in srgb, var(--hm-bg) 6%, transparent); }
 .hm-stats li { margin: 0; }
-.hm-stats .n { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.15;
+.hm-stats .n { display: block; font-size: var(--fs-texte); font-weight: 700; line-height: 1.15;
   color: var(--hm-bg); }
-.hm-stats .d { display: block; font-size: 0.78rem; line-height: 1.4; margin-top: 0.15rem;
+.hm-stats .d { display: block; font-size: var(--fs-note); line-height: 1.4; margin-top: 0.15rem;
   color: var(--hm-bg); opacity: 0.82; }
 @media (max-width: 820px) {
   .hm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .hm-hero--band { padding: 1.8rem 1.3rem 0; border-radius: 12px; }
-  .hm-hero--band h1 { font-size: 2rem; }
+  .hm-hero--band h1 { font-size: var(--fs-titre); }
   .hm-stats { margin: 1.5rem -1.3rem 0; padding: 1.1rem 1.3rem 1.2rem; }
 }
 /* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
@@ -663,7 +685,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-accroche .hm-legend { margin-top: 0.35rem; }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */
-.hm-lead, .hm-lead p { font-size: 1.18rem; line-height: 1.55; color: var(--hm-ink); }
+.hm-lead, .hm-lead p { font-size: var(--fs-section); line-height: 1.5; color: var(--hm-ink); }
 .hm-lead { margin: 0 0 1.4rem; }
 .hm-rule { width: 88px; height: 4px; border-radius: 2px; background: var(--hm-accent); margin: 0 0 1.3rem; }
 .hm-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 0.4rem; }
@@ -672,7 +694,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    (.hm-btn[href], avant le bandeau — voir son commentaire pour la contrainte d'ordre). */
 .hm-btn { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none;
   min-height: 44px; box-sizing: border-box;
-  padding: 0.5rem 1.1rem; border-radius: 9999px; font-weight: 600; font-size: 0.95rem;
+  padding: 0.5rem 1.1rem; border-radius: 9999px; font-weight: 600; font-size: var(--fs-texte);
   border: 1px solid var(--hm-border); background: var(--hm-surface); color: var(--hm-ink); }
 /* Fond --hm-accent-text et non --hm-accent, même raison qu'à .hm-cta plus haut : blanc sur
    brick mesure 3,92:1, sous les 4,5:1 requis pour ce libellé (15,2 px / 600). Le jeton
@@ -696,9 +718,9 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-form { display: flex; flex-direction: column; gap: 1rem; margin: 1.2rem 0 0.6rem;
   max-width: 44rem; }
 .hm-field { display: flex; flex-direction: column; gap: 0.3rem; }
-.hm-field label { font-size: 0.9rem; font-weight: 600; color: var(--hm-ink); }
+.hm-field label { font-size: var(--fs-note); font-weight: 600; color: var(--hm-ink); }
 .hm-field-note { font-weight: 400; color: var(--hm-ink); }
-.hm-form input, .hm-form select, .hm-form textarea { font: inherit; font-size: 0.95rem;
+.hm-form input, .hm-form select, .hm-form textarea { font: inherit; font-size: var(--fs-texte);
   color: var(--hm-ink); background: var(--hm-surface); border: 1px solid var(--hm-border);
   border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; }
 .hm-form textarea { resize: vertical; min-height: 7rem; line-height: 1.55; }
@@ -708,10 +730,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
 .hm-form button[type="submit"] { cursor: pointer; }
 .hm-form button[disabled] { opacity: 0.6; cursor: progress; }
-.hm-form-status { margin: 0; font-size: 0.9rem; color: var(--hm-ink); }
+.hm-form-status { margin: 0; font-size: var(--fs-note); color: var(--hm-ink); }
 .hm-form-status--ok { color: var(--hm-green); font-weight: 600; }
 .hm-form-status--ko { color: var(--hm-accent-text); font-weight: 600; }
-.hm-form-legal { font-size: 0.82rem; line-height: 1.5; color: var(--hm-ink);
+.hm-form-legal { font-size: var(--fs-note); line-height: 1.5; color: var(--hm-ink);
   margin: 0.2rem 0 0; }
 /* Le sommaire des pages : de vrais liens décrits, pas une liste de titres. Ils donnent
    au visiteur le plan du site et aux moteurs le maillage interne qui manquait. */
@@ -724,9 +746,9 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-page-card:hover, .hm-page-card:focus-visible { border-color: var(--hm-accent); background: var(--hm-bg); }
 .hm-page-card .t { font-weight: 600; display: flex; align-items: baseline; gap: 0.45rem; }
 .hm-page-card:hover .t, .hm-page-card:focus-visible .t { color: var(--hm-accent-text); }
-.hm-page-card .d { font-size: 0.875rem; line-height: 1.5; margin-top: 0.3rem; color: var(--hm-muted); }
+.hm-page-card .d { font-size: var(--fs-note); line-height: 1.5; margin-top: 0.3rem; color: var(--hm-muted); }
 /* Les cartes-tâches de l'accueil : à qui la tâche parle, en pied de carte. */
-.hm-page-card .p { display: block; font-size: 0.8rem; line-height: 1.45; margin-top: 0.55rem;
+.hm-page-card .p { display: block; font-size: var(--fs-note); line-height: 1.45; margin-top: 0.55rem;
   color: var(--hm-subtle); }
 /* La réponse sous le titre de l'accueil, depuis le 2026-10-20 : UN chiffre en très grand
    (la variation annoncée des ventes), sa légende à côté, puis l'état du marché. Elle
@@ -739,33 +761,33 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 1.4rem; }
 @container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
 .hm-reponse { margin: 0; max-width: 34rem; }
-.hm-reponse p { color: var(--hm-bg); font-size: 1.05rem; line-height: 1.5; margin: 0 0 0.6rem;
+.hm-reponse p { color: var(--hm-bg); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem;
   opacity: 0.92; }
 .hm-reponse strong { color: var(--hm-bg); }
 .hm-reponse .hm-reponse-chiffre { opacity: 1; margin: 0 0 1rem; }
 .hm-reponse-chiffre .n { display: block; font-size: 4.6rem; font-weight: 700; line-height: 1;
   letter-spacing: -1.5px; white-space: nowrap; margin: 0 0 0.35rem; }
-.hm-reponse-chiffre .l { display: block; font-size: 1.05rem; line-height: 1.45; }
-.hm-reponse-chiffre .l strong { display: block; font-size: 1.3rem; line-height: 1.3;
+.hm-reponse-chiffre .l { display: block; font-size: var(--fs-texte); line-height: 1.45; }
+.hm-reponse-chiffre .l strong { display: block; font-size: var(--fs-section); line-height: 1.3;
   text-wrap: balance; }
 .hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
-.hm-cible { color: var(--hm-bg); opacity: 0.9; font-size: 1.1rem; margin: 0 0 1rem; max-width: 40rem; }
+.hm-cible { color: var(--hm-bg); opacity: 0.9; font-size: var(--fs-texte); margin: 0 0 1rem; max-width: 40rem; }
 .hm-reponse .hm-actions { margin: 0 0 1.1rem; }
 .hm-reponse-pourquoi { margin: 0 0 0.6rem; }
-.hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: 0.95rem; }
+.hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: var(--fs-texte); }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
   list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
 .hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
-.hm-chiffres-dep b { display: block; font-size: 1.5rem; line-height: 1.2; }
-.hm-chiffres-dep span { font-size: 0.82rem; color: var(--hm-muted); }
-.hm-reponse .hm-reponse-maj { font-size: 0.86rem; opacity: 0.75; margin: 0; }
+.hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
+.hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-reponse .hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; margin: 0; }
 /* La courbe de la prévision, sur le bandeau. Couleurs : jeton bandeau de theme.json. */
 .hm-hero-courbe { margin: 0; }
-.hm-hero-courbe-titre { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.6px;
+.hm-hero-courbe-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.6px;
   text-transform: uppercase; color: var(--hm-bg); opacity: 0.75; margin: 0 0 0.2rem; }
 .hm-hero-courbe svg { display: block; overflow: visible; }
-.hm-hero-courbe-legende { font-size: 0.82rem; color: var(--hm-bg); opacity: 0.85;
+.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-bg); opacity: 0.85;
   margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
 .hm-hero-courbe-legende > span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .hm-hero-courbe-legende .trait, .hm-hero-courbe-legende .pointille { display: inline-block;
@@ -775,26 +797,26 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero--band .hm-hero-courbe-legende a, .hm-hero--band .hm-hero-courbe-legende a:visited {
   color: var(--hm-bg); }
 @media (max-width: 640px) { .hm-reponse-chiffre .n { font-size: 3.6rem; } }
-.hm-hero--band .hm-lead { font-size: 1rem; }
+.hm-hero--band .hm-lead { font-size: var(--fs-texte); }
 /* Le sélecteur de département, juste sous le bandeau. */
 .hm-dep { border: 1px solid var(--hm-border); border-radius: 12px; background: var(--hm-surface);
   padding: 0.9rem 1.1rem 0.4rem; margin: 0 0 2rem; }
-.hm-dep .hm-dep-titre { margin: 0 0 0.6rem; font-size: 0.95rem; }
-.hm-dep .hm-dep-memo { margin: 0.3rem 0 0; font-size: 0.92rem; }
+.hm-dep .hm-dep-titre { margin: 0 0 0.6rem; font-size: var(--fs-texte); }
+.hm-dep .hm-dep-memo { margin: 0.3rem 0 0; font-size: var(--fs-note); }
 /* Le journal des changements de l'accueil. */
 .hm-journal { margin: 0.8rem 0 0.4rem; }
 .hm-journal-entree { border-left: 2px solid var(--hm-border); padding: 0 0 0.2rem 0.9rem;
   margin: 0 0 0.8rem; }
-.hm-journal-date { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+.hm-journal-date { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em;
   text-transform: uppercase; color: var(--hm-subtle); }
-.hm-journal ul { margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.hm-journal ul { margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: var(--fs-note); }
 /* Les trois arguments de crédibilité de l'accueil. Trois colonnes courtes plutôt qu'un
    paragraphe : c'est ce qu'un visiteur de passage lit réellement. */
 .hm-proof { display: grid; gap: 1.2rem 1.6rem; margin: 1rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.hm-proof h3 { margin: 0 0 0.35rem; font-size: 1.02rem; border-bottom: none; padding-bottom: 0; }
-.hm-proof p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--hm-muted); }
-.hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: 0.9rem;
+.hm-proof h3 { margin: 0 0 0.35rem; font-size: var(--fs-texte); border-bottom: none; padding-bottom: 0; }
+.hm-proof p { margin: 0; font-size: var(--fs-note); line-height: 1.55; color: var(--hm-muted); }
+.hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: var(--fs-note);
   background: var(--hm-surface); }
 .hm-note p { margin: 0.3rem 0; }
 /* Formule affichee. Une definition de calcul se lit comme une equation, pas comme une
@@ -803,7 +825,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    veut savoir CE QU'ON DIVISE PAR QUOI, pas a qui lit du LaTeX. */
 .hm-formula { background: var(--hm-surface); border: 1px solid var(--hm-border);
   border-radius: 6px; padding: 0.7rem 1rem; margin: 1rem 0; text-align: center;
-  font-size: 0.95rem; color: var(--hm-ink); }
+  font-size: var(--fs-texte); color: var(--hm-ink); }
 .hm-formula b { font-weight: 700; }
 /* L'equation reste centree, ses explications non : un paragraphe de cinq lignes centre se
    lit mal, chaque ligne commencant a un endroit different. */
@@ -818,16 +840,16 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   border-radius: 10px; padding: 0.7rem 1.1rem; background: var(--hm-surface); }
 .hm-refutation summary { cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
 .hm-refutation[open] summary { margin-bottom: 0.4rem; }
-.hm-refutation__titre { font-weight: 700; font-size: 1rem; color: var(--hm-ink); }
-.hm-refutation p { margin: 0.4rem 0; font-size: 0.92rem; }
-.hm-refutation__mesure { font-weight: 600; font-size: 0.88rem; color: var(--hm-accent-text); }
+.hm-refutation__titre { font-weight: 700; font-size: var(--fs-texte); color: var(--hm-ink); }
+.hm-refutation p { margin: 0.4rem 0; font-size: var(--fs-note); }
+.hm-refutation__mesure { font-weight: 600; font-size: var(--fs-note); color: var(--hm-accent-text); }
 .hm-refutation .hm-caption { margin-top: 0.6rem; }
 /* Tableau des sources (page À propos) : lisible sans être un tableau de données.
    Quatre colonnes ne tiennent plus sur un téléphone : le tableau défile DANS son
    conteneur plutôt que de pousser la page entière de côté. La colonne de date est
    insécable — « juin 2026 » coupé en deux lignes ne se lit plus comme une date. */
 .hm-sources-wrap { overflow-x: auto; }
-.hm-sources { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.6rem 0 1rem; }
+.hm-sources { width: 100%; border-collapse: collapse; font-size: var(--fs-note); margin: 0.6rem 0 1rem; }
 .hm-sources th, .hm-sources td { text-align: left; padding: 0.45rem 0.7rem 0.45rem 0;
   border-bottom: 1px solid var(--hm-border-light); vertical-align: top; }
 .hm-sources th { font-weight: 600; }
@@ -839,7 +861,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    rangent la provenance des données, le code source et le lien « À propos » — les trois
    choses qu'un visiteur cherche avant de citer un graphique. */
 #observablehq-footer { max-width: var(--hm-measure); margin-top: 3rem; padding-top: 1.1rem;
-  border-top: 1px solid var(--hm-border); font-size: 0.85rem; color: var(--hm-muted); }
+  border-top: 1px solid var(--hm-border); font-size: var(--fs-note); color: var(--hm-muted); }
 #observablehq-footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 0.4rem; }
 #observablehq-footer p { margin: 0.3rem 0; max-width: none; }
 /* Le plan du site : une colonne par section de la barre latérale. */
@@ -851,7 +873,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    précédente / suivante ») : douze cadres empilés écrasaient le plan. Des liens simples. */
 #observablehq-footer nav.hm-footer-plan a {
   display: block; border: none; padding: 0.1rem 0; line-height: 1.45; }
-.hm-footer-titre { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+.hm-footer-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--hm-subtle); }
 /* Le plan n'est montré que là où la barre latérale ne l'est pas (2026-10-04). À partir
    de 1008 px, elle reste affichée à côté de la page et porte les mêmes liens : le plan en
@@ -888,16 +910,16 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
 /* --- Graphiques et contrôles (charte du 2026-12-07) --------------------------------
    Graduations à 12 px au lieu des 10 px de Plot (un attribut de présentation, que la
    moindre règle CSS surpasse), dans la police du site. */
-#observablehq-main svg[class^="plot"] { font-family: var(--sans-serif); font-size: 12px; }
+#observablehq-main svg[class^="plot"] { font-family: var(--sans-serif); font-size: 14px; }
 /* Champs de formulaire des Inputs d'Observable : 40 px de haut au lieu de ~21 px, une
    cible qu'on atteint au doigt. Cases, boutons radio et curseurs gardent leur taille. */
 #observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {
-  min-height: 40px; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--hm-ink);
+  min-height: 40px; box-sizing: border-box; font: inherit; font-size: var(--fs-texte); color: var(--hm-ink);
   padding: 0 0.6rem; border: 1px solid var(--hm-rule); border-radius: 8px; background: var(--hm-bg); }
 /* Étiquette de périmètre (page Aides : FR, UE). */
 .hm-tag { display: inline-block; padding: 0 6px; margin-right: 0.3rem; border-radius: 4px;
   background: var(--hm-surface); border: 1px solid var(--hm-border); color: var(--hm-muted);
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; vertical-align: 0.1em; }
+  font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em; vertical-align: 0.1em; }
 </style>`;
 
 

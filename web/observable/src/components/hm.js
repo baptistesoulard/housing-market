@@ -53,7 +53,7 @@ export const nf1 = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 1});
 //
 // À importer partout où une vignette est créée (`Plot.tip(..., {...TIP})`, ou
 // `tip: {...TIP}` sur une marque) : une seule valeur pour tout le site.
-export const TIP = {fontSize: 13};
+export const TIP = {fontSize: 14};
 
 // --- Export CSV au survol d'un graphique --------------------------------------------
 // Bouton discret révélé au survol (.hm-chart-card / .hm-chart-export dans
@@ -332,7 +332,7 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
       // ne peut pas voir que tout ce qui est à droite a été produit SANS avoir vu la suite.
       splitAt ? Plot.ruleX([new Date(splitAt.date)], {stroke: ui.subtle, strokeDasharray: "3,3"}) : null,
       splitAt ? Plot.text([{d: new Date(splitAt.date)}], {x: "d", frameAnchor: "top", dy: 4, dx: 4,
-        text: () => splitAt.label, fill: ui.subtle, textAnchor: "start", fontSize: 12}) : null,
+        text: () => splitAt.label, fill: ui.subtle, textAnchor: "start", fontSize: 14}) : null,
       Plot.lineY(shown.filter((d) => !dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4}),
       Plot.lineY(shown.filter((d) => dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4, strokeDasharray: "6,4"}),
       // Étiquette déplacée pour ne pas en chevaucher une autre : un trait la relie au bout
@@ -404,7 +404,7 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
     if (hi > lo) {
       marks.push(Plot.rectX([{a: new Date(lo), b: new Date(hi)}], {x1: "a", x2: "b", fill: ui.borderLight}));
       marks.push(Plot.text([{a: new Date(lo)}], {x: "a", frameAnchor: "top", dy: 6, dx: 4, textAnchor: "start",
-        text: () => bande.label, fill: ui.subtle, fontSize: 12}));
+        text: () => bande.label, fill: ui.subtle, fontSize: 14}));
     }
   }
   // `prevision` : [{date, predicted, lo, hi}] dans l'unité des lignes, tracée seulement en
@@ -641,7 +641,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640,
       Plot.geo(geo.cadres ?? [], {fill: "none", stroke: carte.cadre, strokeWidth: 0.8}),
       // clip: false — l'étiquette de l'encart le plus haut (Paris) déborde dans la marge,
       // au-dessus du cadre de la carte, que la projection rogne par défaut.
-      Plot.text(etiquettes, {x: "x", y: "y", text: "nom", dy: -12, fontSize: 11,
+      Plot.text(etiquettes, {x: "x", y: "y", text: "nom", dy: -12, fontSize: 14,
                              fill: ui.muted, textAnchor: "middle", clip: false}),
     ],
   });
@@ -703,7 +703,7 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
                                       `${yLabel} : ${fmtY(d.y)}`,
                         tip: {...TIP}}),
       Plot.text(nommes, {x: "x", y: "y", text: "nom", dx: 7, textAnchor: "start",
-                         fontSize: 11, fill: ui.muted}),
+                         fontSize: 14, fill: ui.muted}),
     ],
   });
 }
@@ -718,7 +718,7 @@ const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, donnees.realise, donne
 
 /** Cadran : l'aiguille se lit en écarts-types de la normale (haut = la normale, bords = ±3). */
 export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes,
-                            gauche = "très en dessous", droite = "très au-dessus"}) {
+                            gauche = "très bas", droite = "très haut"}) {
   const CX = 150, CY = 150;
   const theta = (v) => Math.PI * (1 - (Math.max(-3, Math.min(3, v)) + 3) / 6);
   const pt = (v, r) => [CX + r * Math.cos(theta(v)), CY - r * Math.sin(theta(v))];
@@ -732,11 +732,11 @@ export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.real
     ${RAMPE_ECART.map((c, i) => svg`<path d="${arc(bords[i], bords[i + 1], 110)}" fill="none" stroke="${c}" stroke-width="18"></path>`)}
     ${zBas != null ? svg`<path d="${arc(Math.max(-3, zBas), Math.min(3, zHaut), 122)}" fill="none" stroke="${couleur}" stroke-width="4" stroke-linecap="round"></path>` : ""}
     <line x1="150" y1="22" x2="150" y2="46" stroke="${donnees.realise}" stroke-width="1.5"></line>
-    <text x="150" y="16" text-anchor="middle" font-size="15" fill="${ui.subtle}">normale</text>
+    <text x="150" y="16" text-anchor="middle" font-size="20" fill="${ui.subtle}">normale</text>
     <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
     <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
-    <text x="4" y="176" text-anchor="start" font-size="15" fill="${ui.subtle}">${gauche}</text>
-    <text x="296" y="176" text-anchor="end" font-size="15" fill="${ui.subtle}">${droite}</text>
+    <text x="4" y="176" text-anchor="start" font-size="20" fill="${ui.subtle}">${gauche}</text>
+    <text x="296" y="176" text-anchor="end" font-size="20" fill="${ui.subtle}">${droite}</text>
   </svg>`;
 }
 
