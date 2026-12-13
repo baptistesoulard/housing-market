@@ -52,7 +52,9 @@ import {existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
-import {SITE, INDEXABLE, MARK_SVG, depMeta, depChapeau, carteTableau} from "../site.config.js";
+import {lecteur, chapeauNational, tableauComparatif, chiffresDep, voisinsDep, llmsTxt,
+        PAGES_CHIFFREES} from "./chapeaux.mjs";
+import {SITE, INDEXABLE, MARK_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
@@ -182,13 +184,14 @@ const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const H1_GENERIQUE = "Prix de l'immobilier par département";
 const CHAPEAU_RE = /\s*<p class="hm-chapeau-dep">[\s\S]*?<\/p>/g;
 let titresDep = 0, chapeauxDep = 0;
+const annuaireDep = lecteur(ROOT)("departements");
 for (const file of pages) {
   const rel = file.slice(DIST.length).replace(/\\/g, "/").replace(/\.html$/, "");
   const meta = depMeta(rel);
   if (!meta) continue;
   const html = await readFile(file, "utf-8");
   let patchedDep = html.replace(
-    /<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)} | ${SITE.name}</title>`);
+    /<title>[\s\S]*?<\/title>/i, () => `<title>${esc(titreDocument(meta))}</title>`);
   // Le framework enveloppe le texte du <h1> dans un <a class="observablehq-header-
   // anchor"> (permalien de section) : le motif doit le traverser sans le perdre.
   patchedDep = patchedDep.replace(
@@ -208,6 +211,14 @@ for (const file of pages) {
       if (patchedDep !== avant) chapeauxDep++;
       else console.warn(`postbuild: ${rel} — accroche introuvable, chapeau chiffré non posé`);
     }
+    // Les chiffres clés en tête, les voisins en pied : remplacés, jamais empilés.
+    const dep = JSON.parse(await readFile(jsonDep, "utf-8"));
+    patchedDep = patchedDep.replace(/\s*<ul class="hm-chiffres-dep">[\s\S]*?<\/ul>/g, "")
+      .replace(/\s*<section class="hm-voisins">[\s\S]*?<\/section>/g, "");
+    const chiffres = chiffresDep(dep);
+    if (chiffres) patchedDep = patchedDep.replace(/<p class="hm-chapeau-dep">[\s\S]*?<\/p>/,
+      (p) => `${p}\n${chiffres}`);
+    if (annuaireDep) patchedDep = patchedDep.replace(/<\/main>/, () => `${voisinsDep(dep, annuaireDep)}\n</main>`);
   }
   if (patchedDep !== html) { await writeFile(file, patchedDep); titresDep++; }
 }
@@ -231,6 +242,57 @@ if (existsSync(carteJson) && existsSync(cartePage)) {
     console.warn("postbuild: carte.html — marqueurs hm:tableau-departements introuvables, tableau non posé");
   }
 }
+
+// 11. Les chapeaux chiffrés des pages nationales, le tableau des prévisions comparées et
+//     le retrait des commentaires de travail (voir scripts/chapeaux.mjs).
+const lire = lecteur(ROOT);
+const BLOC_RE = /\s*<div class="hm-chapeau-chiffre">[\s\S]*?<!-- hm:chapeau:fin --><\/div>/g;
+let nationaux = 0;
+for (const chemin of PAGES_CHIFFREES) {
+  const file = join(DIST, `${chemin.slice(1)}.html`);
+  const corps = chapeauNational(chemin, lire);
+  if (!corps || !existsSync(file)) continue;
+  const html = await readFile(file, "utf-8");
+  const apres = html.replace(BLOC_RE, "").replace(/<h1[^>]*>[\s\S]*?<\/h1>/,
+    (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${corps}<!-- hm:chapeau:fin --></div>`);
+  if (apres !== html) { await writeFile(file, apres); nationaux++; }
+}
+console.log(`postbuild: ${nationaux} chapeau(x) chiffré(s) sur les pages nationales`);
+
+const comparees = join(DIST, "previsions-comparees.html");
+const tableauPrev = tableauComparatif(lire);
+if (tableauPrev && existsSync(comparees)) {
+  const html = await readFile(comparees, "utf-8");
+  const apres = html.replace(/(<!-- hm:comparatif -->)[\s\S]*?(<!-- hm:comparatif:fin -->)/,
+    (_, debut, fin) => `${debut}\n${tableauPrev}\n${fin}`);
+  if (apres !== html) await writeFile(comparees, apres);
+  else console.warn("postbuild: previsions-comparees.html — marqueurs hm:comparatif introuvables");
+}
+
+// Les commentaires de travail des sources .md partent dans le HTML : on les retire du
+// contenu (les marqueurs hm:* restent). ATTENTION : le framework repère l'emplacement de
+// chaque cellule par un commentaire « <!--:empreinte:--> » ; le retirer vide la page.
+for (const file of pages) {
+  const html = await readFile(file, "utf-8");
+  const apres = html.replace(/<main[\s\S]*<\/main>/, (main) => main.replace(/<!--(?! hm:|:)[\s\S]*?-->\n?/g, ""));
+  if (apres !== html) await writeFile(file, apres);
+}
+
+// Le framework suffixe chaque <title> du nom LONG du site (60 à 80 caractères en tout,
+// tronqués par Google) : il est réécrit depuis la même règle que og:title.
+for (const file of pages) {
+  const rel = file.slice(DIST.length).replace(/\\/g, "/").replace(/\.html$/, "");
+  const chemin = rel === "/index" ? "/" : rel;
+  if (depMeta(chemin)) continue;
+  const meta = pageMeta(chemin);
+  if (!meta.title && chemin !== "/" && chemin !== "/404") continue;
+  const titre = chemin === "/404" ? `Page introuvable | ${SITE.name}` : titreDocument(meta);
+  const html = await readFile(file, "utf-8");
+  const apres = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(titre)}</title>`);
+  if (apres !== html) await writeFile(file, apres);
+}
+
+await writeFile(join(DIST, "llms.txt"), llmsTxt());
 
 const nTele = await ecrireTelechargements({root: ROOT, repo: join(ROOT, "..", ".."), dist: DIST, siteUrl: SITE.url});
 if (nTele === null) console.warn("postbuild: src/data/telechargements.json absent — /donnees/ non écrit");

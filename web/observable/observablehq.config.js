@@ -8,7 +8,10 @@
 //
 // L'IDENTITÉ du site (adresse publique, descriptions de pages, navigation, logo) vit
 // dans site.config.js — ce fichier-ci ne porte que le rendu.
-import {SITE, NAV, MARK, THEME as T, AUTHOR, COMPTEUR, pageMeta, DEP_PATHS, navSections} from "./site.config.js";
+import {SITE, NAV, MARK, THEME as T, AUTHOR, COMPTEUR, pageMeta, DEP_PATHS, navSections, depMeta, titreDocument} from "./site.config.js";
+import {existsSync, readFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {dirname, join} from "node:path";
 
 // {--hm-xxx: valeur} à plat, à partir des groupes du thème.
 const VARS = Object.entries({
@@ -746,6 +749,16 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-reponse-chiffre .l strong { display: block; font-size: 1.3rem; line-height: 1.3;
   text-wrap: balance; }
 .hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
+.hm-cible { color: var(--hm-bg); opacity: 0.9; font-size: 1.1rem; margin: 0 0 1rem; max-width: 40rem; }
+.hm-reponse .hm-actions { margin: 0 0 1.1rem; }
+.hm-reponse-pourquoi { margin: 0 0 0.6rem; }
+.hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: 0.95rem; }
+.hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
+.hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
+  list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
+.hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
+.hm-chiffres-dep b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.hm-chiffres-dep span { font-size: 0.82rem; color: var(--hm-muted); }
 .hm-reponse .hm-reponse-maj { font-size: 0.86rem; opacity: 0.75; margin: 0; }
 /* La courbe de la prévision, sur le bandeau. Couleurs : jeton bandeau de theme.json. */
 .hm-hero-courbe { margin: 0; }
@@ -907,9 +920,26 @@ const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const tag = (attr, name, content) => `<meta ${attr}="${esc(name)}" content="${esc(content)}">`;
 
+const LICENCE = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/";
+
+/** Un nœud Dataset par page du catalogue des téléchargements. */
+function jeuxDeDonnees() {
+  const f = join(dirname(fileURLToPath(import.meta.url)), "src", "data", "telechargements.json");
+  if (!existsSync(f)) return [];
+  return JSON.parse(readFileSync(f, "utf-8")).pages.map((p) => ({
+    "@type": "Dataset", name: `${p.page} — ${SITE.name}`,
+    description: p.fichiers.map((x) => x.contenu).join(" ").slice(0, 4900),
+    url: SITE.url + "/telecharger", license: LICENCE, isAccessibleForFree: true,
+    creator: {"@id": SITE.url + AUTHOR.page + "#" + AUTHOR.anchor},
+    distribution: p.fichiers.map((x) => ({"@type": "DataDownload",
+      encodingFormat: x.format === "csv" ? "text/csv" : x.format === "json" ? "application/json" : x.format,
+      contentUrl: `${SITE.url}/donnees/${x.nom}`})),
+  }));
+}
+
 function META({path}) {
   const page = pageMeta(path);
-  const title = page.path === "/" ? SITE.fullName : `${page.title} | ${SITE.name}`;
+  const title = titreDocument(page);
   const image = SITE.url + SITE.ogImage.path;
   const out = [tag("name", "description", page.description)];
 
@@ -962,7 +992,24 @@ function META({path}) {
     out.push(`<script type="application/ld+json">${JSON.stringify(
       {"@context": "https://schema.org", ...data})}</script>`);
 
+  // Les séries téléchargeables, décrites comme des jeux de données (Google Dataset
+  // Search) depuis le catalogue que l'export tient.
+  if (page.path === "/telecharger") {
+    for (const d of jeuxDeDonnees()) ld(d);
+  }
+  const dep = depMeta(page.path);
+  if (dep) {
+    ld({"@type": "BreadcrumbList", itemListElement: [
+      ["Accueil", "/"], ["Carte des départements", "/carte"], [dep.nom, page.path],
+    ].map(([name, p], i) => ({"@type": "ListItem", position: i + 1, name, item: SITE.url + p}))});
+    ld({"@type": "Dataset", name: dep.title, description: dep.description, url: page.url,
+      inLanguage: SITE.lang, spatialCoverage: {"@type": "AdministrativeArea", name: dep.nom},
+      creator: {"@id": AUTHOR_ID}, license: LICENCE, isAccessibleForFree: true});
+  }
+
   if (page.path === "/") {
+    ld({"@type": "Organization", name: SITE.name, url: SITE.url + "/",
+      logo: SITE.url + "/favicon-96.png", founder: {"@id": AUTHOR_ID}});
     ld({
       "@type": "WebSite",
       name: SITE.fullName,
@@ -971,7 +1018,7 @@ function META({path}) {
       inLanguage: SITE.lang,
       description: SITE.description,
       author: {"@id": AUTHOR_ID},
-      license: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      license: LICENCE,
     });
   }
 
@@ -1047,10 +1094,23 @@ const RELOAD_GUARD = `
 // d'accent grave dans ce littéral, ni de ${...} : il est interpolé tel quel dans le <head>.
 const COMPTEUR_HEAD = COMPTEUR
   ? "<script>(function(){var H=" + JSON.stringify(new URL(SITE.url).hostname) + ",U=" + JSON.stringify(COMPTEUR) + ";" +
-    "function vu(){if(location.hostname!==H||navigator.webdriver)return;" +
+    "function env(o){if(location.hostname!==H||navigator.webdriver)return;" +
+    "o.rnd=Math.random().toString(36).slice(2);try{new Image().src=U+'?'+new URLSearchParams(o)}catch(e){}}" +
+    // Une action : son nom seul, jamais un contenu saisi ni un nom de fichier du visiteur.
+    "function ev(n){env({p:n,e:'true'})}" +
+    "document.addEventListener('click',function(x){var a=x.target.closest&&x.target.closest('a,button');if(!a)return;" +
+    "var h=a.getAttribute('href')||'',d=a.getAttribute('download');" +
+    "if(h.indexOf('/donnees/')===0)ev('telechargement/'+h.slice(9));" +
+    "else if(d!==null)ev('export-csv'+location.pathname);" +
+    "else if(a.closest('.hm-fiche-ecran'))ev('impression-fiche')},true);" +
+    "document.addEventListener('change',function(x){var t=x.target;if(!t||!t.closest)return;" +
+    "if(t.type==='file')ev('import-ventes');else if(t.closest('[data-hm-scenario]'))ev('scenario')},true);" +
+    "document.addEventListener('submit',function(){ev('message-contact')},true);" +
+    "function vu(){" +
     "var r=document.referrer&&document.referrer.indexOf(location.origin)!==0?document.referrer:'';" +
-    "var q=new URLSearchParams({p:location.pathname,t:document.title,r:r,s:String(screen.width),rnd:Math.random().toString(36).slice(2)});" +
-    "try{new Image().src=U+'?'+q}catch(e){}}" +
+    // Seuls les paramètres de campagne (utm_*) de l'adresse sont transmis.
+    "var c=new URLSearchParams();new URLSearchParams(location.search).forEach(function(v,k){if(k.indexOf('utm_')===0)c.append(k,v)});" +
+    "env({p:location.pathname,t:document.title,r:r,s:String(screen.width),q:c.toString()?'?'+c:''})}" +
     "if(document.prerendering){document.addEventListener('prerenderingchange',vu,{once:true})}else{vu()}})();</script>"
   : "";
 

@@ -139,6 +139,8 @@ if (data.available) {
 // des chiffres, donc elle ne peut pas vivre dans le chapeau statique. UNE seule mesure de
 // fiabilité ici, celle de l'échéance annoncée ; les autres (par régime de taux, par plage
 // d'horizon, par épisode) sont sur les pages Méthode et Face au réel.
+// La phrase du verdict a été écrite dans le HTML au build (pour les robots) : une seule à l'écran.
+if (V) document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 if (V) display(html`<div class="hm-takeaways">
   <strong>Ce que dit le modèle aujourd'hui</strong>
   <ul>
@@ -508,7 +510,7 @@ function appliquer(sc) {
 }
 // Chaque scénario porte sa description À L'ÉCRAN : elle n'était que dans l'infobulle,
 // invisible sur téléphone et pour qui ne survole pas.
-if (base) display(html`<div class="hm-scenarios">
+if (base) display(html`<div class="hm-scenarios" data-hm-scenario>
   ${SCENARIOS.map((sc) => {
     const b = html`<button class="hm-scenario" type="button">
       <span class="hm-scenario-nom">${sc.nom}</span>

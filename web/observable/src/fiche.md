@@ -28,7 +28,17 @@ const jourFr = (d) => d.toLocaleDateString("fr-FR", {day: "numeric", month: "lon
 const moisFr = (d) => d.toLocaleDateString("fr-FR", {month: "long", year: "numeric", timeZone: "Europe/Paris"});
 // Ce qui a changé : les entrées du journal des quatre dernières semaines.
 const depuis = new Date(publie.getTime() - 28 * 864e5).toISOString().slice(0, 10);
-const recents = J.entrees.filter((e) => e.date >= depuis).flatMap((e) => e.items);
+// Le journal est daté du plus récent au plus ancien : pour chaque sujet, seule la dernière
+// ligne compte (trois révisions successives de la prévision se lisaient comme des
+// contradictions). La comparaison avec la publication précédente et son « moteur » sont
+// retirés : ils portent sur une semaine, pas sur le mois de la fiche.
+const parSujet = new Map();
+for (const item of J.entrees.filter((e) => e.date >= depuis).flatMap((e) => e.items)) {
+  const sujet = item.split(" : ")[0];
+  if (!parSujet.has(sujet)) parSujet.set(sujet,
+    item.replace(/ \(contre [^)]*\)/, "").replace(/ ; principal moteur.*\.$/, "."));
+}
+const recents = [...parSujet.values()];
 const k = (v) => nf0.format(Math.round(v / 1000) * 1000);
 ```
 
@@ -139,7 +149,7 @@ display(html`<article class="hm-fiche">
 .hm-fiche-prevision { display: flex; gap: 22px; }
 .hm-fiche-prevision > * { flex: 1 1 0; min-width: 0; margin: 0; }
 .hm-fiche-prevision .chiffre { display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
-.hm-fiche-prevision .chiffre .n { font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--hm-accent-text); }
+.hm-fiche-prevision .chiffre .n { flex: none; white-space: nowrap; font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--hm-accent-text); }
 .hm-fiche ul { margin: 0; padding-left: 1.2rem; max-width: none; }
 .hm-fiche-retenir { background: var(--hm-surface, #F6F7F9); border-radius: 4px; padding: 12px 16px; }
 .hm-fiche-pied { border-top: 1px solid var(--hm-rule, #B7BFCB); padding-top: 8px; font-size: 0.75rem;
