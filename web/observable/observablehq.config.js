@@ -249,7 +249,8 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 @media (max-width: 600px) { .hm-mix-ligne { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3.6rem; } }
 /* Synthèse (2026-12-13) : cadrans par marché, prévision de l'ancien, carte de chaleur.
    Les couleurs des cadrans et des cases sont posées en JS depuis le thème. */
-.hm-resume { font-size: var(--fs-section); font-weight: 500; line-height: 1.5; max-width: 42rem; margin: 0.6rem 0; }
+.hm-resume { font-size: var(--fs-section); font-weight: 500; line-height: 1.5; margin: 0.6rem 0; }
+#observablehq-main .hm-resume { max-width: var(--hm-prose); }
 .hm-cadrans { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .hm-cadran { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
