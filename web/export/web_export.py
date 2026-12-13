@@ -46,7 +46,7 @@ import page_locaux                              # noqa: E402
 import page_marches                             # noqa: E402
 import page_previsions                          # noqa: E402
 import page_synthese                            # noqa: E402
-import page_synthese_v2                         # noqa: E402
+import synthese_cadrans                          # noqa: E402
 import sources_table                            # noqa: E402  (tableau de la page À propos)
 import theme                                    # noqa: E402  (palette partagée web/theme.json)
 
@@ -120,12 +120,12 @@ def main():
             print(f"[web_export] {name}.json inchangé")
     print(f"[web_export] {len(changed)}/{len(_BUILDERS)} fichier(s) modifié(s)"
           + (f" ({', '.join(changed)})" if changed else " — rien de neuf."))
-    # La Synthèse V2 (jauges, carte de chaleur) : dérivée des payloads ci-dessus, donc hors
-    # compteur — il garde son pouvoir d'alerte sur les neuf constructeurs.
-    v2 = page_synthese_v2.construire(payloads["synthese"], payloads["macro"])
-    v2["period"] = period
-    if ecrire_si_change(os.path.join(DATA_DIR, "synthese_v2.json"), v2):
-        print("[web_export] synthese_v2.json mis à jour (dérivé, hors compteur)")
+    # Les cadrans et la carte de chaleur de la Synthèse : dérivés des payloads ci-dessus,
+    # donc hors compteur — il garde son pouvoir d'alerte sur les neuf constructeurs.
+    cadrans = synthese_cadrans.construire(payloads["synthese"], payloads["macro"])
+    cadrans["period"] = period
+    if ecrire_si_change(os.path.join(DATA_DIR, "synthese_cadrans.json"), cadrans):
+        print("[web_export] synthese_cadrans.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
     page_departements.build_departements(con)
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :

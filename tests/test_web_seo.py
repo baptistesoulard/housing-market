@@ -88,8 +88,6 @@ def test_descriptions_uniques_et_courtes(heads):
 def test_les_pages_indexables_portent_leurs_balises(heads):
     """Description, adresse canonique et carte de partage — sur CHAQUE page servie."""
     for page in heads["nav"]:
-        if page.get("indexable") is False:   # variante de travail : voir le test dédié
-            continue
         internal = "/index" if page["path"] == "/" else page["path"]
         head = heads["head"][internal]
         attendu = SITE_URL + page["path"]
@@ -97,16 +95,6 @@ def test_les_pages_indexables_portent_leurs_balises(heads):
         for balise in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
             assert balise in head, f"{page['path']} : {balise} manquante"
         assert 'name="robots"' not in head, f"{page['path']} ne doit pas être désindexée"
-
-
-def test_une_page_de_travail_est_hors_sitemap_et_en_noindex(heads):
-    """La Synthèse V2 est servie et dans le menu, mais ne doit ni concurrencer /synthese
-    dans les résultats de recherche ni figurer au sitemap."""
-    travail = [p["path"] for p in heads["nav"] if p.get("indexable") is False]
-    assert "/synthese-v2" in travail
-    for chemin in travail:
-        assert chemin not in heads["indexable"], chemin
-        assert 'content="noindex, follow"' in heads["head"][chemin], chemin
 
 
 def test_les_url_de_partage_sont_absolues(heads):

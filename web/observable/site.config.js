@@ -181,12 +181,6 @@ export const NAV = [
   {name: "Synthèse", path: "/synthese", section: "france",
    description: "L'état du marché du logement français en un coup d'œil : neuf, ancien " +
      "et financement, avec les chiffres clés du dernier mois publié."},
-  // Variante de travail de la Synthèse (jauges, carte de chaleur), à comparer à la
-  // première : servie, dans le menu, mais hors du sitemap et en noindex — deux pages qui
-  // se ressemblent se cannibaliseraient. À fusionner ou à retirer après la comparaison.
-  {name: "Synthèse V2", path: "/synthese-v2", section: "france", indexable: false,
-   description: "Variante de travail de la Synthèse : cadrans des ventes anciennes face à " +
-     "leur normale et carte de chaleur de tous les indicateurs sur douze mois."},
   // « Logement » neuf / ancien depuis le 2026-10-03 (« Marché du neuf / de l'ancien »
   // avant) : à côté de « Construction non résidentielle », « le neuf » pouvait se lire
   // toute la construction neuve. Le seoTitle garde « marché », le mot que l'on cherche.
@@ -487,8 +481,7 @@ export function carteTableau(carte) {
 }
 
 /** Les pages indexables, dans l'ordre du sitemap. */
-export const INDEXABLE = [...NAV.filter((p) => p.indexable !== false).map(({path}) => path),
-                          ...DEP_PATHS];
+export const INDEXABLE = [...NAV.map(({path}) => path), ...DEP_PATHS];
 
 /**
  * Métadonnées de la page servie à `path`.
@@ -509,7 +502,7 @@ export function pageMeta(path) {
     path: clean,
     // La 404 ne doit pas être indexée : elle répond pour n'importe quelle URL fausse,
     // et une adresse canonique n'aurait aucun sens.
-    indexable: Boolean(entry) && entry.indexable !== false,
+    indexable: Boolean(entry),
     // Le libellé de navigation par défaut ; `seoTitle` prend le dessus quand la page
     // en déclare un (voir l'en-tête de NAV).
     title: entry ? (entry.seoTitle || entry.name) : null,

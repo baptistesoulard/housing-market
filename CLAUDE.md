@@ -80,7 +80,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
-| `page_synthese_v2.py` | variante de travail de la Synthèse (jauges, carte de chaleur) : DÉRIVÉE des payloads `synthese` et `macro`, écrite dans `synthese_v2.json` hors compteur « n/9 » ; page `/synthese-v2`, en `noindex` et hors sitemap (`indexable: false` dans NAV). À fusionner dans la Synthèse ou retirer après comparaison (journal 05) |
+| `synthese_cadrans.py` | les quatre cadrans par marché, la prévision de l'ancien et la carte de chaleur de la Synthèse : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 
 Règles :
@@ -342,8 +342,11 @@ Détail et mesures : journal 06.
   sens gagne. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
 - **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
-  le 2026-12-11, journal 05) : signal du mois, tuiles en m² (neuf, locaux) puis ventes
-  anciennes et second œuvre, mélange des types, « ce que le site sait de chaque horizon »,
+  le 2026-12-11, refondue le 2026-12-13, journal 05) : phrase de synthèse générée, signal du
+  mois, QUATRE CADRANS (neuf et locaux en m², ancien, crédit lu en effet) en écarts-types de la
+  normale 2010-19, chacun avec sa tendance sur 24 mois, la prévision de l'ancien (seul marché
+  prévu) et sa courbe, une petite carte de chaleur de ce que les cadrans ne montrent pas, puis
+  mélange des types, « ce que le site sait de chaque horizon »,
   cartes par bloc (`cle`), « depuis le mois dernier ». Les piliers et « À retenir » restent
   dans `synthese.json` (accueil, fiche) sans s'afficher. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se

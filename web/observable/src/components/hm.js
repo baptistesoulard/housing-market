@@ -708,16 +708,17 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
   });
 }
 
-// --- Synthèse V2 : jauges, courbe prolongée, carte de chaleur (2026-12-12) ---------------
-// Maquette validée le 2026-12-12 ; données de synthese_v2.json (page_synthese_v2.py), dont
-// tous les nombres et libellés sont déjà écrits : ces fonctions ne font que les poser.
+// --- Synthèse : cadrans par marché, courbe prolongée, carte de chaleur --------------------
+// Maquette validée le 2026-12-13 ; données de synthese_cadrans.json (synthese_cadrans.py),
+// dont tous les nombres et libellés sont déjà écrits : ces fonctions ne font que les poser.
 // Rampe : celle de la carte des départements (`carte.divergente`), brique = sous le pivot,
 // bleu = au-dessus, gris neutre AU pivot.
 const RAMPE_ECART = carte.divergente;
-const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, "#1F2A3C", "#1F2A3C", "#fff", "#fff"];
+const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, donnees.realise, donnees.realise, "#fff", "#fff"];
 
 /** Cadran : l'aiguille se lit en écarts-types de la normale (haut = la normale, bords = ±3). */
-export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes}) {
+export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes,
+                            gauche = "très en dessous", droite = "très au-dessus"}) {
   const CX = 150, CY = 150;
   const theta = (v) => Math.PI * (1 - (Math.max(-3, Math.min(3, v)) + 3) / 6);
   const pt = (v, r) => [CX + r * Math.cos(theta(v)), CY - r * Math.sin(theta(v))];
@@ -734,9 +735,35 @@ export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.real
     <text x="150" y="16" text-anchor="middle" font-size="12" fill="${ui.subtle}">normale</text>
     <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
     <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
-    <text x="4" y="176" text-anchor="start" font-size="12" fill="${ui.subtle}">très en dessous</text>
-    <text x="296" y="176" text-anchor="end" font-size="12" fill="${ui.subtle}">très au-dessus</text>
+    <text x="4" y="176" text-anchor="start" font-size="12" fill="${ui.subtle}">${gauche}</text>
+    <text x="296" y="176" text-anchor="end" font-size="12" fill="${ui.subtle}">${droite}</text>
   </svg>`;
+}
+
+/** Une carte de marché : cadran, chiffres, tendance sur 24 mois avec la normale en pointillé. */
+export function carteCadran(c, bornes) {
+  const rows = c.tendance.map(([d, v]) => ({date: new Date(d), v}));
+  const spark = Plot.plot({width: 240, height: 56, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
+    x: {axis: null}, y: {axis: null, nice: false},
+    marks: [
+      Plot.ruleY([c.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}),
+      Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.8}),
+      Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 3}),
+    ]});
+  spark.setAttribute("role", "img");
+  spark.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
+  return html`<div class="hm-cadran">
+    <div class="hm-cadran-nom">${c.nom}</div>
+    <div class="hm-cadran-note">${c.note}</div>
+    ${jaugeEcart({z: c.z, bornes, gauche: c.gauche, droite: c.droite,
+      label: `${c.nom} : ${c.valeur}, ${c.niveau}, ${c.ecart_types}`})}
+    <div class="hm-cadran-valeur">${c.valeur}</div>
+    <div class="hm-cadran-ligne">${c.niveau}</div>
+    <div class="hm-cadran-ligne hm-cadran-ligne--discret">${c.rythme}${c.rythme ? " · " : ""}${c.ecart_types}</div>
+    ${spark}
+    <div class="hm-cadran-ligne hm-cadran-ligne--discret">24 derniers mois, normale en pointillé</div>
+    <a href=".${c.lien.path}">${c.lien.label}</a>
+  </div>`;
 }
 
 /** Ventes anciennes sur 12 mois : réalisé, normale en bande grise, prévision et fourchette. */
@@ -765,53 +792,22 @@ export function courbeVentesPrevision(C, {width = 900, height = 300, etiquette =
     ]});
 }
 
-/** Carte de chaleur : une ligne par indicateur, douze mois, couleur = classe d'écart-type.
- *  Deux lectures de la couleur, au choix : l'effet sur l'activité (un taux au-dessus de sa
- *  normale freine) ou l'écart brut. Le signe reste écrit dans chaque case. */
+/** Carte de chaleur : une ligne par indicateur, douze mois, couleur = classe d'écart-type
+ *  lue en EFFET sur l'activité. Le signe reste écrit dans chaque case. */
 export function carteChaleur(K) {
-  const racine = html`<div class="hm-chaleur"></div>`;
-  const cases = [];
-  const teinte = (cell, mode) => {
-    const b = mode === "effet" ? cell.dataset.e : cell.dataset.r;
-    if (b === undefined || b === "") { cell.style.background = ""; cell.style.color = ""; return; }
-    cell.style.background = RAMPE_ECART[+b];
-    cell.style.color = TEXTE_SUR_RAMPE[+b];
-  };
-  const bouton = (mode, texte) => {
-    const b = html`<button type="button" class="hm-bascule" aria-pressed=${mode === "effet" ? "true" : "false"}>${texte}</button>`;
-    b.onclick = () => {
-      racine.querySelectorAll(".hm-bascule").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      cases.forEach((c) => teinte(c, mode));
-      racine.querySelector(".hm-chaleur-fin-bas").textContent = mode === "effet" ? "Porte l'activité" : "Au-dessus de la normale";
-      racine.querySelector(".hm-chaleur-fin-haut").textContent = mode === "effet" ? "Freine l'activité" : "Sous la normale";
-    };
-    return b;
-  };
   const groupes = [...new Set(K.lignes.map((l) => l.groupe))];
-  const rendre = (l) => {
-    const cellules = l.cellules.map((c) => {
-      const el = html`<div class="hm-chaleur-case" data-e=${c.b ?? ""} data-r=${c.br ?? ""}>${c.t}</div>`;
-      cases.push(el); teinte(el, "effet");
-      return el;
-    });
-    return html`<div class="hm-chaleur-ligne">
-      <div class="hm-chaleur-nom"><b>${l.nom}</b><span>${l.sous}</span></div>
-      <div class="hm-chaleur-dernier"><b>${l.dernier}</b><span>${l.date}</span></div>
-      <div class="hm-chaleur-normale">${l.normale.replace(/ \(.*\)$/, "")}</div>
-      ${l.type === "absent"
-        ? html`<div class="hm-chaleur-absent">Pas encore publié : un indice de production des industries de matériaux reste à décider.</div>`
-        : cellules}
-    </div>`;
-  };
-  racine.append(html`<div class="hm-chaleur-bascule" role="group" aria-label="Sens des couleurs">
-    ${bouton("effet", "Couleur = effet sur l'activité")}${bouton("ecart", "Couleur = écart brut")}</div>`);
-  racine.append(html`<div class="hm-chaleur-defil"><div class="hm-chaleur-grille">
-    <div class="hm-chaleur-ligne hm-chaleur-tete"><div>Indicateur</div><div>Dernier chiffre</div><div>Normale</div>
+  const rendre = (l) => html`<div class="hm-chaleur-ligne">
+    <div class="hm-chaleur-nom"><b>${l.nom}</b><span>${l.sous}</span></div>
+    <div class="hm-chaleur-dernier"><b>${l.dernier}</b><span>${l.date}</span></div>
+    ${l.cellules.map((c) => html`<div class="hm-chaleur-case" style=${c.b == null ? "" :
+      {background: RAMPE_ECART[c.b], color: TEXTE_SUR_RAMPE[c.b]}}>${c.t}</div>`)}
+  </div>`;
+  return html`<div class="hm-chaleur"><div class="hm-chaleur-defil"><div class="hm-chaleur-grille">
+    <div class="hm-chaleur-ligne hm-chaleur-tete"><div>Indicateur</div><div>Dernier chiffre</div>
       ${K.colonnes.map((c) => html`<div class="hm-chaleur-mois">${c}</div>`)}</div>
     ${groupes.map((g) => html`<div class="hm-chaleur-groupe">${g}</div>${K.lignes.filter((l) => l.groupe === g).map(rendre)}`)}
-    <div class="hm-chaleur-legende"><span class="hm-chaleur-fin-haut">Freine l'activité</span>
+    <div class="hm-chaleur-legende"><span>Freine l'activité</span>
       <span class="hm-chaleur-rampe">${RAMPE_ECART.map((c) => html`<i style=${{background: c}}></i>`)}</span>
-      <span class="hm-chaleur-fin-bas">Porte l'activité</span></div>
-  </div></div>`);
-  return racine;
+      <span>Porte l'activité</span></div>
+  </div></div></div>`;
 }

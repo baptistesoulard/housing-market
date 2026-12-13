@@ -5,10 +5,11 @@ toc: true
 
 ```js
 import {ui, donnees} from "./components/theme.js";
-import {filterYears, withCsvExport, cadreGraphique, enParagraphes, pastilleEtat, TIP} from "./components/hm.js";
+import {filterYears, withCsvExport, cadreGraphique, enParagraphes, pastilleEtat, TIP, carteCadran, jaugeEcart, courbeVentesPrevision, carteChaleur} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 const data = await FileAttachment("./data/synthese.json").json();
 const journal = await FileAttachment("./data/changements.json").json();
+const cad = await FileAttachment("./data/synthese_cadrans.json").json();
 ```
 
 ```js
@@ -20,37 +21,9 @@ const rangeS = Generators.input(periodFilter({min: data.period.min, max: data.pe
 ```
 
 ```js
-// --- Tuiles des marchés finaux, mini-courbes, mix, horizons (refonte du 2026-12-11) ---
-// Tout ce qui est chiffré vient de synthese.json (page_synthese._marches, _mix,
-// _horizons, _signal) : la page ne fait que poser les éléments.
-function sparkline(t, w = 220) {
-  const rows = t.spark.map((d) => ({date: new Date(d.date), v: d.v}));
-  const marks = [];
-  // La période de référence en bande grise, et la normale en pointillé gris : c'est
-  // l'« écart à la normale » de la ligne du dessous, rendu visible.
-  if (t.ref) marks.push(Plot.rectX([{a: new Date(`${t.ref[0]}-01-01`), b: new Date(`${+t.ref[1] + 1}-01-01`)}],
-    {x1: "a", x2: "b", fill: ui.borderLight}));
-  if (t.normale != null) marks.push(Plot.ruleY([t.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}));
-  if (t.pivot != null) marks.push(Plot.ruleY([t.pivot], {stroke: donnees.comparaison}));
-  marks.push(Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.6}));
-  marks.push(Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 2.5}));
-  marks.push(Plot.tip(rows, Plot.pointerX({x: "date", y: "v", ...TIP,
-    title: (d) => `${d3.utcFormat("%m/%Y")(d.date)} : ${d.v.toLocaleString("fr-FR")} ${t.unite}`})));
-  return Plot.plot({width: w, height: 62, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
-    x: {axis: null}, y: {axis: null, nice: false}, marks});
-}
-
-function tuile(t) {
-  return html`<div class="hm-tuile">
-    <div class="hm-card-title">${t.titre}</div>
-    <div class="hm-card-value">${pastilleEtat(t.pastille)} ${t.valeur}</div>
-    <div class="hm-tuile-rythme">${t.rythme}</div>
-    ${sparkline(t)}
-    <div class="hm-tuile-niveau">${t.niveau}${t.ref ? " (bande grise)" : ""}</div>
-    ${t.lien ? html`<a href=".${t.lien.path}">${t.lien.label}</a>` : ""}
-  </div>`;
-}
-
+// --- Mix, horizons, signal du mois (refonte du 2026-12-11) et cadrans par marché (2026-12-13) ---
+// Tout ce qui est chiffré vient de synthese.json (page_synthese._mix, _horizons, _signal) et de
+// synthese_cadrans.json (synthese_cadrans.py) : la page ne fait que poser les éléments.
 function mixBarres(m) {
   const max = Math.max(...m.lignes.map((l) => Math.abs(l.gap_pct)), 1);
   return html`<div class="hm-mix">${m.lignes.map((l) => {
@@ -106,16 +79,19 @@ function card(c) {
 
 # Synthèse — vue d'ensemble du marché
 
-Les marchés finaux du bâtiment, vus d'un seul coup : ce qui se construit en logements et en
-locaux non résidentiels, compté en mètres carrés parce que c'est l'unité de qui fournit les
-chantiers, puis les ventes de logements anciens, qui déclenchent une part des travaux de
-rénovation, et l'activité du second œuvre. Chaque tuile porte son rythme récent et son
-écart à une période normale, tracée en gris sur la mini-courbe.
+Les marchés finaux du bâtiment, vus d'un seul coup : quatre cadrans placent chacun, face à sa
+période normale, le neuf et les locaux non résidentiels (comptés en mètres carrés, l'unité de
+qui fournit les chantiers), les ventes de logements anciens et le crédit. Une tendance sur deux
+ans les accompagne. Vient ensuite la seule prévision du site, celle des ventes anciennes, puis
+un complément mois par mois pour ce que les cadrans ne montrent pas, le mélange des types de
+logement et ce que le site sait de chaque horizon. Chiffres nationaux d'organismes publics ;
+la méthode est sous « Comment lire cette page », les erreurs passées du modèle sur « Le modèle
+face au réel ».
 
-Viennent ensuite le mélange des types de logement, ce que le site peut dire de chaque
-horizon jusqu'à dix-huit mois, et les conditions de crédit qui pilotent la suite. Chiffres
-nationaux d'organismes publics ; la méthode est sous « Comment lire cette page », les
-erreurs passées du modèle sur « Le modèle face au réel ».
+```js
+// La phrase de synthèse, GÉNÉRÉE (page_synthese.rediger) : elle raconte ce que les cadrans montrent.
+if (data.resume) display(html`<p class="hm-resume">${data.resume}</p>`);
+```
 
 ```js
 // Le signal du mois : n'existe que quand une règle le déclenche (page_synthese._signal).
@@ -135,11 +111,44 @@ if (S) display(html`<div class="hm-signal ${S.status === "up" ? "hm-signal--up" 
   <div class="hm-caption">${enParagraphes(data.how_to_read)}</div>
 </details>
 
-## Vos marchés, aujourd'hui
+## Chaque marché face à sa normale
 
-<div class="hm-tuiles">${data.marches.map(tuile)}</div>
+<div class="hm-caption">Chaque aiguille se lit contre la moyenne de la période de référence (haut du cadran) ; les bords sont à trois écarts-types. Les cadrans montrent le dernier chiffre publié, pas une estimation du mois en cours. Celui du crédit se lit en effet sur l'activité : un taux au-dessus de sa normale freine, donc l'aiguille penche à gauche.</div>
 
-<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
+```js
+display(html`<div class="hm-cadrans">${cad.cadrans.map((c) => carteCadran(c, cad.bornes_z))}</div>`);
+```
+
+## Où vont les ventes anciennes
+
+<div class="hm-caption">La seule prévision du site. Les ventes anciennes sont le seul marché où un lien mesuré avec des indicateurs publiés en avance (taux de crédit, intentions d'achat, chômage) a tenu hors échantillon. Pour le neuf, les permis n'annoncent pas les chantiers dans les données : le site s'en tient au dernier chiffre publié et à un taux de transformation. Pour les locaux, il n'a pas de modèle.</div>
+
+```js
+const PV = cad.prevision;
+if (PV) {
+  display(html`<div class="hm-prevision">
+    <div class="hm-prevision-cadran">
+      <div class="hm-cadran-note">Prévu, au mois visé par le verdict</div>
+      <div class="hm-cadran-nom">${PV.mois}</div>
+      ${jaugeEcart({z: PV.z, zBas: PV.z_bas, zHaut: PV.z_haut, bornes: cad.bornes_z, couleur: donnees.prevision,
+        label: `Ventes anciennes prévues pour ${PV.mois} : ${PV.ecart_types} de la normale, fourchette ${PV.fourchette}`})}
+      <div class="hm-cadran-valeur">${Math.round(PV.valeur)} k</div>
+      <div class="hm-cadran-ligne hm-cadran-ligne--discret">${PV.ecart_types} · fourchette ${PV.fourchette}</div>
+      ${cad.horizon ? html`<div class="hm-cadran-ligne">${cad.horizon.texte}</div>` : ""}
+    </div>
+    <div class="hm-prevision-courbe">${courbeVentesPrevision(cad.courbe, {width: Math.min(width, 720), etiquette: `prévision ${PV.mois}`})}
+      <div class="hm-caption">Ventes anciennes sur 12 mois. Bande grise : période de référence ; pointillé gris : sa moyenne ; brique : prévision et fourchette.</div></div>
+  </div>`);
+}
+```
+
+## Ce que les cadrans ne montrent pas
+
+<div class="hm-caption">Le détail du neuf (permis, mises en chantier), le taux des emprunts d'État qui annonce le crédit et le second œuvre, mois par mois sur un an. Écart à la normale ; la couleur dit l'effet sur l'activité et le signe reste écrit dans la case.</div>
+
+```js
+display(carteChaleur(cad.carte));
+```
 
 ```js
 const MIX = data.mix;

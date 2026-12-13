@@ -246,43 +246,40 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-horizon { border-top: 3px solid var(--hm-ink); padding-top: 0.5rem; font-size: 0.92rem; line-height: 1.5; }
 .hm-horizon b { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
 @media (max-width: 600px) { .hm-mix-ligne { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3.6rem; } }
-/* Synthèse V2 (2026-12-12) : cadrans, carte de chaleur. Couleurs posées en JS depuis le thème. */
-.hm-jauges { display: grid; gap: 1rem; margin: 0.6rem 0 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.hm-jauge-carte { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.9rem 1rem;
-  display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
-.hm-jauge-mois { font-size: 1.2rem; font-weight: 600; }
+/* Synthèse (2026-12-13) : cadrans par marché, prévision de l'ancien, carte de chaleur.
+   Les couleurs des cadrans et des cases sont posées en JS depuis le thème. */
+.hm-resume { font-size: 1.1rem; line-height: 1.5; max-width: 42rem; margin: 0.6rem 0; }
+.hm-cadrans { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.hm-cadran { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
+  display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.hm-cadran-nom { font-size: 1.1rem; font-weight: 700; }
+.hm-cadran-note { font-size: 0.85rem; color: var(--hm-muted); }
+.hm-cadran-valeur { font-size: 1.7rem; font-weight: 700; text-align: center; }
+.hm-cadran-ligne { font-size: 0.9rem; text-align: center; line-height: 1.35; }
+.hm-cadran-ligne--discret { font-size: 0.8rem; color: var(--hm-muted); }
+.hm-cadran svg { max-width: 100%; height: auto; }
+.hm-cadran a { font-size: 0.85rem; text-align: center; margin-top: auto; padding-top: 0.3rem; }
 .hm-jauge { width: 100%; height: auto; }
-.hm-jauge-valeur { font-size: 2rem; font-weight: 700; text-align: center; }
-.hm-jauge-valeur span { font-size: 1rem; font-weight: 600; color: var(--hm-etat-up-fg); }
-.hm-jauge-valeur--prevision { color: var(--hm-accent); }
-.hm-jauge-sous { text-align: center; font-size: 0.9rem; color: var(--hm-muted); }
-.hm-jauge-lire { background: var(--hm-surface); border-radius: 4px; padding: 0.9rem 1rem;
-  font-size: 0.95rem; line-height: 1.45; }
-.hm-jauge-lire p { margin: 0.5rem 0; }
-.hm-chaleur-bascule { display: inline-flex; border: 1px solid var(--hm-rule); border-radius: 4px;
-  overflow: hidden; margin: 0.4rem 0 0.8rem; }
-.hm-bascule { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.5rem 0.9rem; min-height: 44px;
-  border: 0; background: var(--hm-bg); color: var(--hm-ink); cursor: pointer; }
-.hm-bascule[aria-pressed="true"] { background: var(--hm-ink); color: #fff; }
+.hm-prevision { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: stretch; margin: 0.6rem 0; }
+.hm-prevision-cadran { flex: 1 1 280px; max-width: 360px; border: 1px solid var(--hm-border);
+  border-radius: 4px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.hm-prevision-cadran .hm-cadran-valeur { color: var(--hm-accent); }
+.hm-prevision-courbe { flex: 3 1 420px; min-width: 0; }
 .hm-chaleur-defil { overflow-x: auto; border: 1px solid var(--hm-border); border-radius: 4px; }
-.hm-chaleur-grille { min-width: 880px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
+.hm-chaleur-grille { min-width: 800px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
 .hm-chaleur-ligne { display: grid; gap: 3px; align-items: stretch;
-  grid-template-columns: 150px 78px 84px repeat(12, minmax(0, 1fr)); }
+  grid-template-columns: 170px 90px repeat(12, minmax(0, 1fr)); }
 .hm-chaleur-tete { font-size: 0.8rem; color: var(--hm-muted); align-items: end; padding-bottom: 0.3rem; }
+.hm-chaleur-tete div:nth-child(2) { text-align: right; padding-right: 0.4rem; }
 .hm-chaleur-mois { text-align: center; }
 .hm-chaleur-groupe { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   padding: 0.6rem 0 0.2rem; border-top: 1px solid var(--hm-border); margin-top: 0.3rem; }
 .hm-chaleur-nom, .hm-chaleur-dernier { display: flex; flex-direction: column; justify-content: center; }
 .hm-chaleur-nom span, .hm-chaleur-dernier span { font-size: 0.8rem; color: var(--hm-muted); }
-.hm-chaleur-dernier { text-align: right; }
-.hm-chaleur-normale { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem;
-  font-size: 0.85rem; color: var(--hm-muted); text-align: right; }
+.hm-chaleur-dernier { text-align: right; padding-right: 0.4rem; }
 .hm-chaleur-case { display: flex; align-items: center; justify-content: center; min-height: 40px;
   border-radius: 3px; font-size: 0.8rem; font-weight: 600; background: var(--hm-surface); }
-.hm-chaleur-absent { grid-column: span 12; display: flex; align-items: center; justify-content: center;
-  min-height: 40px; padding: 0 0.8rem; font-size: 0.85rem; text-align: center; border: 1px dashed #9AA5B1;
-  border-radius: 3px; background: repeating-linear-gradient(135deg, #fff 0 6px, var(--hm-border) 6px 7px); }
 .hm-chaleur-legende { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 0.6rem;
   padding-top: 0.6rem; border-top: 1px solid var(--hm-border); font-size: 0.8rem; color: var(--hm-muted); }
 .hm-chaleur-rampe { display: inline-flex; }

@@ -1275,3 +1275,24 @@ meilleurs éléments de chaque version. Rien n'est retiré de `/synthese`.
   payloads `synthese` et `macro`, hors compteur « n/9 ». La page est en `noindex`.
 - Écart connu : la case « logements commencés » peut s'arrondir à 27 % là où la tuile de
   /synthese dit 26 % (écart de 26,5 % ; arrondis différents). À aligner si la V2 est gardée.
+
+## 2026-12-13 — Synthèse : fusion avec la V2 (cadrans par marché), onglet V2 retiré
+
+Baptiste a retenu la V2 comme base et demandé de la mêler à la Synthèse d'origine. Il a fait
+remarquer que les deux jauges de la V2 ne couvraient que les ventes anciennes. Décisions :
+
+- **Un cadran par grand segment** (neuf, locaux, ancien, crédit), plutôt qu'un indice
+  composite : additionner des m², des ventes et un taux imposerait des pondérations
+  arbitraires, soit un score, ce que le site s'interdit de publier. Chaque cadran porte sa
+  tendance sur 24 mois (normale en pointillé), parce qu'une jauge dit le niveau, pas le sens.
+- **Prévision : l'ancien seulement**, expliquée sur la page (permis qui ne précèdent pas les
+  chantiers, pas de modèle pour les locaux). Les cadrans disent « dernier chiffre publié » :
+  le site ne produit pas de nowcast.
+- **Carte de chaleur réduite à ce que les cadrans ne montrent pas** (mises en chantier,
+  permis, OAT, second œuvre) : la version à huit lignes répétait les cadrans. Sans bouton
+  (couleur = effet sur l'activité), sans ligne « matériaux » hachurée tant qu'aucune série
+  n'est publiée (IPI NAF 23 : `docs/idees.md`).
+- La page `/synthese-v2` et l'option de page `noindex` sont retirées ; `synthese_v2.json`
+  devient `synthese_cadrans.json` (dérivé de `synthese` et `macro`, hors compteur « n/9 »).
+- Le crédit se lit en effet : son aiguille penche à gauche quand le taux est haut. Écart connu
+  conservé : la tuile affiche un arrondi (26 %) que la carte, calculée à part, peut écrire 27 %.
