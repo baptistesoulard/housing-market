@@ -1296,3 +1296,24 @@ remarquer que les deux jauges de la V2 ne couvraient que les ventes anciennes. D
   devient `synthese_cadrans.json` (dérivé de `synthese` et `macro`, hors compteur « n/9 »).
 - Le crédit se lit en effet : son aiguille penche à gauche quand le taux est haut. Écart connu
   conservé : la tuile affiche un arrondi (26 %) que la carte, calculée à part, peut écrire 27 %.
+
+## 2026-12-13 — Audit SEO / marketing et ses douze points
+
+Audit demandé par Baptiste (skills marketing de Corey Haines), avec l'export Search Console
+du 22 août au 11 décembre 2026 : 26 clics pour 2 549 impressions, position moyenne 51,7 ;
+/neuf (224 impressions, position 14,7, 0 clic) et /ancien les plus près de la première page ;
+les fiches font le gros des impressions, vers la position 60.
+
+- **Le HTML ne portait aucun chiffre** hors accueil, carte et fiches : `scripts/chapeaux.mjs`
+  les écrit au build depuis les JSON. Sur Synthèse et Prévision, la page retire la phrase
+  écrite en dur une fois sa propre version affichée.
+- **Toute adresse fausse répondait 200** avec l'accueil : 404 ajoutée.
+- **Titres de 61 à 83 caractères** : le framework suffixe le nom long, réécrit au build.
+- **Premier écran de l'accueil** : public nommé, boutons sous le chiffre, l'explication des
+  deux lectures repliée.
+- **Fiches** : titre « prix au m² et mises en chantier », chiffres de construction en tête,
+  pédagogie repliée, liens vers les départements de la région.
+- **Page /previsions-comparees** : FNAIM et BPCE (`reperes.py`) face au modèle.
+- JSON-LD `Dataset`, `BreadcrumbList`, `Organization` ; `llms.txt` ; fiche du mois dédoublonnée.
+
+Non mesuré : l'effet sur le trafic. À relire dans Search Console vers février 2027.

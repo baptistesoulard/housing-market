@@ -122,8 +122,14 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   réponse sous le titre (projection, état du marché, dernier mois publié), l'erreur du
   modèle et l'horizon de bascule — (`accueil.py`), le chapeau chiffré des 101
   pages départementales et le tableau des départements de la page carte
-  (`scripts/postbuild.mjs`, à chaque build). Les marqueurs `hm:*` délimitent ce qui est
+  (`scripts/postbuild.mjs`, à chaque build), et les textes de `scripts/chapeaux.mjs` :
+  chapeaux chiffrés des pages nationales, tableau de /previsions-comparees, chiffres de
+  construction et voisins des fiches, `llms.txt`. Les marqueurs `hm:*` délimitent ce qui est
   réécrit.
+- **Ne jamais retirer un commentaire `<!--:empreinte:-->` du HTML construit** : c'est
+  l'emplacement d'une cellule, la page sort vide et rien ne le signale au build.
+- **Le `<title>` de chaque page est réécrit au build** (`titreDocument`) : le framework y
+  ajoute sinon le nom long du site.
 - **Jamais de `# ${…}`** ni de chapeau interpolé : ≥ 40 mots statiques avant la première
   section (`tests/test_web_structure.py`).
 - **Corriger un chiffre dans la doc ne le corrige pas sur le site** : `grep` la valeur dans
@@ -300,8 +306,11 @@ Détail et mesures : journal 06.
   `#revenir`, visée par le flux). Pas de catalogue des pages :
   la barre latérale et le pied de page le portent déjà.
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
-  2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Les mentions
+  2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Il
+  envoie aussi les paramètres `utm_*` et quelques actions par leur seul nom (téléchargement,
+  export, fiche, scénario, import de ventes, contact), jamais un contenu. Les mentions
   légales le déclarent, et `test_web_compteur.py` interdit de les faire diverger du code.
+- **Une 404 réelle** (`src/404.md`) : sans elle, Cloudflare sert l'accueil en 200.
 - **Aucune requête vers un tiers, sauf le compteur.** La police (Source Sans 3) est servie par le site :
   `assets/fonts/`, copiée à `/fonts/` par `postbuild.mjs` (la préversion `dev` ne la sert
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script

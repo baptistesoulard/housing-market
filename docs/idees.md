@@ -15,6 +15,15 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 *(ajouter ici ; trier à la séance suivante)*
 
+- **Relire Search Console vers février 2027** — 2026-12-13 (audit SEO, journal 05) : /neuf,
+  /ancien et les fiches ont changé de titre ; comparer positions et clics à l'export du
+  2026-12-13.
+- **Côté comptes, non faits** — 2026-12-13 : `www` en DNS avec redirection 301 (Cloudflare),
+  sitemap et rapports « Pages » et « Liens » de Search Console, déclarer le site en
+  réutilisation sur data.gouv.fr.
+- **Deux tests de téléchargement échouent sous Windows** (`core.autocrlf` : tailles en CRLF)
+  — 2026-12-13.
+
 - **Hystérésis des pastilles d'état** — 2026-12-11 (audit industriel). Une pastille peut
   basculer d'un mois sur l'autre sur un écart minime (le crédit l'a fait). Un seuil
   d'entrée plus haut que le seuil de sortie stabiliserait la lecture : décision d'auteur.
