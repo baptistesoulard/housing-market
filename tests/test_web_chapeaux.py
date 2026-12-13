@@ -1,0 +1,74 @@
+"""Les textes chiffrés que postbuild écrit dans le HTML des pages nationales, le titre des
+documents, llms.txt et la page 404 (audit SEO du 2026-12-13).
+
+Sans eux, un robot qui n'exécute pas de JavaScript ne lit aucun chiffre sur le site.
+"""
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+
+import pytest
+
+NODE = shutil.which("node")
+WEB = pathlib.Path(__file__).resolve().parent.parent / "web" / "observable"
+pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js absent")
+
+_HTML = ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<title>x | trop long</title>\n'
+         '</head>\n<body><main id="observablehq-main">\n<h1 id="t">Titre</h1>\n'
+         '<!-- note de travail -->\n<p><!--:5f3a:--></p>\n<!-- hm:comparatif -->\n<!-- hm:comparatif:fin -->\n'
+         '</main></body>\n</html>\n')
+
+
+def _build(tmp_path, *noms, fois=1):
+    for nom in noms:
+        (tmp_path / f"{nom}.html").write_text(_HTML, encoding="utf-8")
+    for _ in range(fois):
+        out = subprocess.run([NODE, str(WEB / "scripts" / "postbuild.mjs"), str(tmp_path)],
+                             capture_output=True, text=True, encoding="utf-8", timeout=120)
+        assert out.returncode == 0, out.stderr
+    return {nom: (tmp_path / f"{nom}.html").read_text(encoding="utf-8") for nom in noms}
+
+
+def _data(nom):
+    return json.loads((WEB / "src" / "data" / f"{nom}.json").read_text(encoding="utf-8"))
+
+
+def test_les_pages_nationales_portent_leurs_chiffres_une_seule_fois(tmp_path):
+    pages = _build(tmp_path, "neuf", "previsions", "synthese", fois=2)
+    for html in pages.values():
+        assert html.count('class="hm-chapeau-chiffre"') == 1
+        assert "note de travail" not in html
+        assert "<!--:5f3a:-->" in html, "l'emplacement d'une cellule : sans lui, la page est vide"
+    assert _data("neuf")["kpis"][0]["value"].split()[0] in pages["neuf"]
+    assert _data("previsions")["verdict"]["target_month"] in pages["previsions"]
+    assert _data("synthese")["dernier_mois"] in pages["synthese"]
+
+
+def test_les_previsions_comparees_viennent_du_json(tmp_path):
+    html = _build(tmp_path, "previsions-comparees")["previsions-comparees"]
+    previsions = _data("previsions")
+    for cle in ("benchmark", "benchmark_bpce"):
+        if previsions.get(cle):
+            assert previsions[cle]["url"].replace("&", "&amp;") in html
+    assert "<table>" in html
+
+
+def test_les_titres_ne_sont_plus_suffixes_du_nom_long(tmp_path):
+    pages = _build(tmp_path, "neuf", "404")
+    for html in pages.values():
+        titre = html.split("<title>")[1].split("</title>")[0]
+        assert "trop long" not in titre and len(titre) <= 70, titre
+
+
+def test_llms_txt_liste_les_pages(tmp_path):
+    _build(tmp_path, "neuf")
+    texte = (tmp_path / "llms.txt").read_text(encoding="utf-8")
+    assert texte.startswith("# Baromètre du Logement")
+    assert "/previsions-comparees" in texte and "/synthese" in texte
+
+
+def test_la_page_404_existe():
+    """Sans 404.html, Cloudflare Pages sert l'accueil en 200 à toute adresse fausse."""
+    assert os.path.exists(WEB / "src" / "404.md")

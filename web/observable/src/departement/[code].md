@@ -272,13 +272,16 @@ local quand le pays tient, ou l'inverse, est ce qu'il faut y chercher.
 
 ## Les logements qui se construisent ici
 
-<div class="hm-caption">
+<details class="hm-howto">
+  <summary>D'où viennent ces chiffres, et comment les lire</summary>
+  <div class="hm-caption">
 Les logements autorisés et mis en chantier dans le département, maisons individuelles et
 immeubles séparés, publiés par le SDES à partir des permis de construire (<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>) :
 la déclinaison locale de la page <a href="/neuf">Logement neuf</a>. Les séries
 départementales sont publiées brutes — sans correction saisonnière —, d'où une lecture sur
 douze mois cumulés, comparée aux douze mois d'avant et au niveau moyen de 2010-2019.
 </div>
+</details>
 
 ```js
 // Le bloc vient des mêmes fonctions que la carte (mesures.logements_indicateurs) : le
@@ -366,7 +369,9 @@ if (!LG) display(html`<div class="hm-caption">Le SDES ne publie pas de série d�
 
 ## Ce qui se construit ici, hors logement
 
-<div class="hm-caption">
+<details class="hm-howto">
+  <summary>D'où viennent ces chiffres, et comment les lire</summary>
+  <div class="hm-caption">
 Entrepôts, usines, bâtiments agricoles, commerces, bureaux, écoles et hôpitaux : les
 surfaces de locaux autorisées et mises en chantier dans le département, publiées par le
 SDES à partir des autorisations d'urbanisme (<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>).
@@ -375,6 +380,7 @@ et un département compte assez peu de grands chantiers pour qu'un seul — une 
 logistique, une usine — fasse varier son chiffre du simple au double d'une année sur
 l'autre. Le niveau se lit donc sur plusieurs années, et par rapport au pays.
 </div>
+</details>
 
 ```js
 // Le bloc vient du même calcul que la carte (mesures.locaux_indicateurs) : le chiffre
@@ -462,7 +468,9 @@ if (!LO) display(html`<div class="hm-caption">Les surfaces de locaux ne sont pas
 
 ## Qui habite ici, et qui arrive ?
 
-<div class="hm-caption">
+<details class="hm-howto">
+  <summary>Ce que ces repères disent, et ce qu'ils ne disent pas</summary>
+  <div class="hm-caption">
 Le prix d'un logement dépend de qui l'occupe et de qui voudrait l'occuper. Les repères
 ci-dessous décrivent le département tel que le <abbr title="Recensement de la population : enquête annuelle de l'INSEE, dont chaque millésime agrège cinq années de collecte">recensement</abbr>
 le voit : l'âge de ses propriétaires — un parc détenu par des ménages âgés se transmettra
@@ -471,6 +479,7 @@ population, qui disent si l'on vient s'y installer ou si l'on en part. Chaque re
 situé parmi les départements couverts : c'est la position qui parle, plus que la valeur.
 Ils décrivent, ils ne prévoient pas.
 </div>
+</details>
 
 ```js
 // Le profil est DESCRIPTIF, et c'est mesuré : la porte qui aurait autorisé un classement

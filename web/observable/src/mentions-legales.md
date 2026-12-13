@@ -53,7 +53,12 @@ Le site compte ses visites avec [GoatCounter](https://www.goatcounter.com), un s
 sans cookie et sans identifiant, qui ne suit pas les visiteurs d'une page à l'autre. À
 chaque page vue, votre navigateur envoie à `barometredulogement.goatcounter.com` l'adresse
 de la page, son titre, le site d'où vous venez et la largeur de votre écran, rien d'autre
-(pas de script de GoatCounter chargé : une simple image). GoatCounter reçoit donc votre
+(pas de script de GoatCounter chargé : une simple image). Si l'adresse par laquelle vous
+arrivez porte des paramètres de campagne (« utm_ »), ils sont transmis aussi. Quelques
+actions sont comptées de la même façon, par leur seul nom : téléchargement ou export d'une
+série, impression de la fiche, usage d'un scénario, chargement d'un fichier de ventes et
+envoi du formulaire de contact. Ni le contenu de votre fichier ni son nom, ni le texte de
+votre message ne sont envoyés à ce service. GoatCounter reçoit donc votre
 adresse IP, comme tout serveur contacté, mais n'en conserve pas de trace exploitable pour
 vous identifier. Ces statistiques servent à savoir quelles pages sont lues. Les
 navigateurs automatisés ne sont pas comptés.

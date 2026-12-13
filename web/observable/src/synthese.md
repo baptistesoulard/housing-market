@@ -93,6 +93,8 @@ face au réel ».
 ```js
 // La phrase de synthèse, GÉNÉRÉE (page_synthese.rediger) : elle raconte ce que les cadrans montrent.
 if (data.resume) display(html`<p class="hm-resume">${data.resume}</p>`);
+// La même phrase a été écrite dans le HTML au build (pour les robots) : on ne la montre qu'une fois.
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
 ```js

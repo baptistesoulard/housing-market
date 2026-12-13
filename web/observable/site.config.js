@@ -139,7 +139,7 @@ export const SITE = {
   // lue avant le clic. La qualification porte « marché immobilier », le terme que le public
   // cherche, là où le reste du site emploie le vocabulaire des sources (« logement »).
   // Tenu sous 60 caractères par tests/test_web_seo.py : au-delà, Google tronque le titre.
-  fullName: "Baromètre du Logement — marché immobilier français",
+  fullName: "Baromètre du Logement : prévision immobilière France",
   // Description par défaut : celle de l'accueil, reprise par toute page qui n'en
   // déclare pas (page 404, page ajoutée sans entrée dans PAGES).
   // ~155 caractères : au-delà, Google tronque et LinkedIn coupe l'aperçu. Le propos
@@ -179,23 +179,24 @@ export const NAV = [
   {name: "Accueil", path: "/", nav: false,
    description: SITE.description},
   {name: "Synthèse", path: "/synthese", section: "france",
+   seoTitle: "Marché du logement en France : la synthèse",
    description: "L'état du marché du logement français en un coup d'œil : neuf, ancien " +
      "et financement, avec les chiffres clés du dernier mois publié."},
   // « Logement » neuf / ancien depuis le 2026-10-03 (« Marché du neuf / de l'ancien »
   // avant) : à côté de « Construction non résidentielle », « le neuf » pouvait se lire
   // toute la construction neuve. Le seoTitle garde « marché », le mot que l'on cherche.
   {name: "Logement neuf", path: "/neuf", section: "france",
-   seoTitle: "Marché du logement neuf en France",
+   seoTitle: "Logements neufs : commercialisation, permis, chantiers",
    description: "Permis et mises en chantier (SIT@DEL), individuel contre collectif, " +
      "commercialisation ECLN : encours, délai d'écoulement, acquéreurs et prix au m²."},
   {name: "Logement ancien", path: "/ancien", section: "france",
-   seoTitle: "Marché du logement ancien en France",
+   seoTitle: "Logement ancien : ventes, prix et accessibilité",
    description: "Ventes de logements anciens (IGEDD), prix Notaires-INSEE, capacité " +
      "d'emprunt et indice d'accessibilité rapportés au revenu, neuf contre ancien."},
   // L'autre moitié de la construction neuve, en m² : ce que le logement ne dit pas à qui
   // fabrique des matériaux. Après les pages logement, avant le financement.
   {name: "Construction non résidentielle", path: "/non-residentiel", section: "france",
-   seoTitle: "Construction de bureaux, entrepôts et commerces en France",
+   seoTitle: "Construction de bureaux, entrepôts et commerces",
    description: "Surfaces de locaux autorisées et mises en chantier (SIT@DEL) : entrepôts, " +
      "industrie, bureaux, commerces, bâtiments agricoles et équipements publics, en m²."},
   // « Environnement & Financement » jusqu'au 2026-10-03 : sur un site de logement,
@@ -208,7 +209,7 @@ export const NAV = [
   // et « actualités » promettait une fraîcheur qu'un site relu chaque lundi par un
   // automate laisse supposer, mais que cette page-là n'a pas. Le libellé dit ce qu'elle est.
   {name: "Aides & dispositifs", path: "/actualites", section: "france",
-   seoTitle: "Aides au logement et à la rénovation : MaPrimeRénov', PTZ, DPE",
+   seoTitle: "Aides au logement : MaPrimeRénov', PTZ, DPE",
    description: "Veille des dispositifs d'aide au logement en France et en Europe : " +
      "MaPrimeRénov', PTZ, DPE, CEE — impacts par pilier et échéancier des mesures."},
   // La porte des 101 pages départementales : la carte s'ouvre sur un sélecteur, puis
@@ -219,6 +220,8 @@ export const NAV = [
    description: "Carte des 101 départements : prix au m², ventes, logements mis en " +
      "chantier, locaux et profil des habitants (DVF, SIT@DEL, INSEE), à comparer."},
   {name: "Prévision & Scénarios", path: "/previsions", section: "prevision",
+   // Repli : l'année visée par le verdict est ajoutée au build (titrePrevision, plus bas).
+   seoTitle: "Prévision immobilière : ventes et scénarios",
    description: "Prévision des transactions de logements à 12-18 mois : le verdict, sa " +
      "fourchette, jusqu'où s'y fier, et des scénarios à trois leviers."},
   // Scindée de /previsions le 2026-10-17 : la page Prévision garde le verdict, la courbe
@@ -227,6 +230,12 @@ export const NAV = [
    seoTitle: "Méthode de prévision des transactions immobilières",
    description: "Comment la prévision des ventes est fabriquée : modèle à deux étages, " +
      "décalages vérifiables, mise à l'épreuve et idées testées puis écartées."},
+  // Les repères extérieurs (FNAIM, BPCE) face au modèle : la requête « prévision
+  // immobilière » + année. Tableau écrit au build (scripts/chapeaux.mjs).
+  {name: "Prévisions comparées", path: "/previsions-comparees", section: "prevision",
+   seoTitle: "Prévisions immobilières comparées : FNAIM, BPCE, modèle",
+   description: "Les prévisions publiées de ventes de logements anciens, FNAIM et BPCE " +
+     "L'Observatoire, à côté de celle du modèle du site, avec leurs dates et sources."},
   // Le libellé que l'accueil employait déjà pour cette page (« Prévisions passées » avant).
   {name: "Le modèle face au réel", path: "/previsions-passees", section: "prevision",
    seoTitle: "Prévisions passées du marché immobilier, face au réel",
@@ -304,6 +313,27 @@ export const DEPARTEMENTS = existsSync(DEP_INDEX)
 /** Chemins des pages départementales, pour `dynamicPaths` et le sitemap. */
 export const DEP_PATHS = DEPARTEMENTS.map((d) => `/departement/${d.code}`);
 
+const titreDep = (d) => `${d.nom} (${d.code}) : ` + (d.couvert ? "prix au m² et mises en chantier"
+  : d.code === "976" ? "locaux et habitants" : "logements mis en chantier");
+
+/** Le <title> d'une page : le nom du site s'y ajoute tant que l'ensemble tient sous les
+ *  65 caractères que Google affiche ; au-delà, le sujet de la page passe seul. */
+export function titreDocument(page) {
+  if (page.path === "/") return SITE.fullName;
+  if (!page.title) return SITE.name;
+  const complet = `${page.title} | ${SITE.name}`;
+  return complet.length <= 65 ? complet : page.title;
+}
+
+// L'année visée par le verdict, lue dans le JSON publié : un titre qui la porte reste
+// juste parce qu'il est réécrit à chaque build.
+function titrePrevision(repli) {
+  const f = join(_dir, "src", "data", "previsions.json");
+  if (!existsSync(f)) return repli;
+  const annee = JSON.parse(readFileSync(f, "utf-8")).verdict?.target_date?.slice(0, 4);
+  return annee ? `Prévision immobilière ${annee} : ventes et scénarios` : repli;
+}
+
 /** Métadonnées d'une page départementale, ou null si le chemin n'en est pas une. */
 export function depMeta(path) {
   const m = /^\/departement\/([0-9AB]{2,3})$/.exec(path);
@@ -317,24 +347,25 @@ export function depMeta(path) {
     // latent de la première version de cette fonctionnalité — jamais vu, parce que
     // l'intermittence a masqué le reste avant qu'on y regarde.
     indexable: true,
-    title: `Prix immobilier ${d.nom} (${d.code}) — prix au m² et volume des ventes`,
+    // Le titre porte les DEUX sujets : le prix (le particulier) et les mises en chantier
+    // (le professionnel). Mayotte n'a ni l'un ni l'autre.
+    title: titreDep(d),
+    nom: d.nom,
     // La description porte le CHIFFRE quand il existe : c'est lui qui décide du clic
     // depuis une page de résultats, pas la promesse d'en avoir un.
     // Aucune préposition devant le nom : « en Paris » et « en Rhône » sont fautifs, et
     // les 101 articles français ne se déduisent d'aucune règle mécanique (voir le
     // commentaire dans departements.py). Le nom est donc apposé, jamais accordé.
+    // Sous 160 caractères : au-delà, Google tronque.
     description: d.couvert
-      ? `${d.nom} (${d.code}), ${d.region} : prix médian au m²` +
-        `${prix ? ` — ${prix}` : ""}, nombre de ventes et évolution trimestre par ` +
-        `trimestre depuis 2014, d'après les ventes enregistrées (DVF). ` +
-        `Logements mis en chantier et capacité d'emprunt.`
-      : `${d.nom} (${d.code}) : le fichier DVF de la DGFiP ne couvre pas ce ` +
-        `département. Explication du régime de publicité foncière applicable et ` +
-        `renvoi vers les indicateurs nationaux de prix et de financement.`,
+      ? `${d.nom} (${d.code}) : prix médian au m²${prix ? ` (${prix})` : ""}, ventes et ` +
+        `logements mis en chantier. Données DVF et SIT@DEL, relues chaque semaine.`
+      : `${d.nom} (${d.code}) : logements et locaux mis en chantier, profil des habitants. ` +
+        `Le fichier DVF des prix ne couvre pas ce département.`,
     // Réutilisé par postbuild.mjs pour réécrire le <h1> générique du markdown : lui
     // aussi doit rester du texte statique par page, pas un `${dep.nom}` interpolé qui
     // ne rendrait qu'un <h1> vide tant que le JS n'a pas tourné.
-    h1: `Prix de l'immobilier · ${d.nom} (${d.code})`,
+    h1: titreDep(d),
   };
 }
 
@@ -505,7 +536,8 @@ export function pageMeta(path) {
     indexable: Boolean(entry),
     // Le libellé de navigation par défaut ; `seoTitle` prend le dessus quand la page
     // en déclare un (voir l'en-tête de NAV).
-    title: entry ? (entry.seoTitle || entry.name) : null,
+    title: !entry ? null : clean === "/previsions" ? titrePrevision(entry.seoTitle)
+      : (entry.seoTitle || entry.name),
     description: entry ? entry.description : SITE.description,
     url: SITE.url + (clean === "/" ? "/" : clean),
   };
