@@ -1,4 +1,4 @@
-// Filtre de période GLOBAL — la frise à deux poignées de la barre latérale.
+// Filtre de période GLOBAL — la frise à deux poignées.
 //
 // Miroir du curseur « Période (années) » de la barre latérale Streamlit : un seul
 // contrôle pour toutes les pages, au lieu des deux listes déroulantes qui vivaient
@@ -11,9 +11,7 @@
 //    relue au montage — c'est ce qui donne l'illusion d'un contrôle unique qui suit
 //    l'utilisateur d'un onglet à l'autre, comme la barre latérale Streamlit qui, elle,
 //    survit aux changements d'onglet sans rien faire.
-// 2. La barre latérale est rendue par Observable Framework, pas par les pages : le
-//    contrôle est monté dans le DOM du `<nav id="observablehq-sidebar">` au lieu d'être
-//    affiché en flux dans `main`.
+// 2. Une seule frise par page, montée dans son emplacement (voir periodFilter).
 //
 // Comme les listes déroulantes qu'il remplace, ce filtre ne rogne que l'AFFICHAGE :
 // cumuls glissants et moyennes mobiles restent calculés en amont, côté Python, sur
@@ -114,26 +112,16 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
   return node;
 }
 
-// --- Montage dans la barre latérale -------------------------------------------------
-// Renvoie l'élément : à passer à `Generators.input(...)` côté page pour rendre la valeur
-// réactive, SANS `view(...)` qui l'afficherait aussi en plein milieu de la page.
+// --- Montage dans la page --------------------------------------------------------------
+// La frise se pose dans l'emplacement `<div id="hm-period-slot"></div>` que chaque page
+// écrit avant son premier graphique. Elle vivait dans la barre latérale, qu'elle repoussait
+// et qui est fermée sur téléphone : le réglage y était loin des courbes (audit du
+// 2026-12-13). Renvoie l'élément : à passer à `Generators.input(...)` côté page, SANS
+// `view(...)` qui l'afficherait une seconde fois.
 export function periodFilter({min, max, note = null} = {}) {
   const node = periodInput({min, max, value: readStored(min, max), note});
   node.addEventListener("input", () => writeStored(node.value));
-
-  const nav = document.querySelector("#observablehq-sidebar");
-  if (nav) {
-    let slot = nav.querySelector("#hm-period-slot");
-    if (!slot) {
-      slot = document.createElement("div");
-      slot.id = "hm-period-slot";
-      // Sous le titre du site (premier <ol> de la barre latérale), au-dessus de la
-      // liste des onglets — la place qu'occupe le curseur dans l'app Streamlit.
-      const title = nav.querySelector("ol");
-      if (title) title.after(slot);
-      else nav.prepend(slot);
-    }
-    slot.replaceChildren(node);        // idempotent si le bloc est réexécuté
-  }
+  const slot = document.querySelector("#hm-period-slot");
+  if (slot) slot.replaceChildren(node);   // idempotent si le bloc est réexécuté
   return node;
 }

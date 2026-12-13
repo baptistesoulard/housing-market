@@ -97,6 +97,8 @@ millésime.
   </div>
 </details>
 
+<div id="hm-period-slot"></div>
+
 ## Toutes nos prévisions, face au réel
 
 ```js

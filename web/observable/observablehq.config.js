@@ -8,7 +8,7 @@
 //
 // L'IDENTITÉ du site (adresse publique, descriptions de pages, navigation, logo) vit
 // dans site.config.js — ce fichier-ci ne porte que le rendu.
-import {SITE, NAV, MARK, THEME as T, AUTHOR, COMPTEUR, pageMeta, DEP_PATHS, navSections, depMeta, titreDocument} from "./site.config.js";
+import {SITE, NAV, MARK, THEME as T, AUTHOR, COMPTEUR, pageMeta, DEP_PATHS, navSections, RACCOURCIS, depMeta, titreDocument} from "./site.config.js";
 import {existsSync, readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname, join} from "node:path";
@@ -54,8 +54,9 @@ const VARS = Object.entries({
 // Les onglets sont GROUPÉS (site.config.js, SECTIONS) : une section du framework sans
 // `open` n'est pas repliable, elle est rendue en <section><summary>titre</summary><ol>…
 // — toujours ouverte, ce qu'on veut pour onze onglets.
-const PAGES = navSections().map(({name, pages}) => ({
-  name, pages: pages.map(({name, path}) => ({name, path}))}));
+const PAGES = navSections().map(({key, name, pages}) => ({
+  name, pages: [...(RACCOURCIS[key]?.avant ?? []), ...pages, ...(RACCOURCIS[key]?.apres ?? [])]
+    .map(({name, path}) => ({name, path}))}));
 const ONGLETS = PAGES.flatMap((s) => s.pages);
 
 // Source Sans 3, servie par le site lui-même (2026-10-04) : chargée depuis Google Fonts,
@@ -459,7 +460,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* --- Frise de période (barre latérale) : miroir du curseur « Période (années) »
    de la barre latérale Streamlit. Deux <input type=range> superposés sur un rail
    commun ; seules les poignées captent les clics, pour que les deux cohabitent. */
-#hm-period-slot { padding: 0.55rem 1rem 0.75rem; border-bottom: 1px solid var(--hm-border-light); }
+#hm-period-slot { max-width: 20rem; margin: 1.2rem 0 0; }
 .hm-period-label { font-size: var(--fs-note); font-weight: 600; color: var(--hm-ink); margin-bottom: 0.15rem; }
 .hm-period-values { position: relative; height: 1.05rem; }
 .hm-period-val { position: absolute; transform: translateX(-50%); white-space: nowrap;
@@ -567,23 +568,34 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   padding: 0.55rem 1rem 0.15rem 1.5rem; font-size: var(--fs-note); font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--hm-subtle); }
 
-/* --- Le menu sur téléphone ------------------------------------------------------------
-   Sous 1008 px, la barre latérale est fermée et le framework ne l'ouvre que par une bande
-   de 2rem collée au bord gauche, marquée d'un glyphe gris à mi-hauteur, sans un mot :
-   vérifié à 375 px le 2026-10-03, on ne la trouve pas. Le même interrupteur devient ici un
-   bouton « Menu » flottant en bas à gauche, à portée de pouce. Le pied de page porte
-   aussi tous les onglets, en HTML statique : un second chemin qui ne dépend de rien —
-   affiché seulement sous ce seuil (voir le plan du pied de page, plus bas). */
-@media (max-width: 1007.98px) {
-  #observablehq-sidebar-toggle {
-    top: auto; bottom: 1rem; left: 0.75rem; height: auto; width: auto; gap: 0.45rem;
-    padding: 0.5rem 0.95rem; border-radius: 999px; cursor: pointer;
-    background: var(--hm-ink); color: var(--hm-bg);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22); z-index: 3; }
-  #observablehq-sidebar-toggle::after {
-    content: "Menu"; font: 600 0.9rem var(--hm-font-sans); line-height: 1; }
-  #observablehq-sidebar-toggle:checked { display: none; }
+/* Les liens au texte foncé (le gris du thème tombait vers 4:1 sur le fond de la barre) et,
+   sur ordinateur, des lignes resserrées pour que le menu tienne dans 768 px de haut. */
+#observablehq-sidebar > section .observablehq-link a { color: var(--hm-muted); }
+#observablehq-sidebar > section li.observablehq-link-active > a { color: var(--hm-accent-text); }
+@media (min-width: 1008px) {
+  #observablehq-sidebar > section .observablehq-link a { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  #observablehq-sidebar > section { margin: 0; padding-bottom: 0.15rem; }
+  #observablehq-sidebar > section > summary { padding-top: 0.4rem; }
 }
+
+/* --- Le menu sur téléphone ------------------------------------------------------------
+   Sous 1008 px, la barre latérale est fermée. Une barre fine en haut de page porte le nom du
+   site et un bouton « Menu » (posée au build par scripts/postbuild.mjs) : avant elle, le
+   visiteur d'un téléphone ne voyait ni sur quel site il était ni de vrai menu (audit du
+   2026-12-13). Le bouton actionne l'interrupteur du framework, qui reste caché. */
+.hm-barre { position: sticky; top: 0; z-index: 2; display: flex; align-items: center;
+  justify-content: space-between; gap: 0.8rem; background: var(--hm-bg);
+  border-bottom: 1px solid var(--hm-border); padding: 0.5rem 1rem; }
+.hm-barre a[href], .hm-barre a[href]:visited { display: flex; align-items: center; gap: 0.5rem;
+  color: var(--hm-ink); font-weight: 700; text-decoration: none; }
+.hm-barre a::before { content: ""; width: 22px; height: 22px; background: url("${MARK}") center / contain no-repeat; }
+.hm-barre button { font: 600 var(--fs-note) var(--hm-font-sans); color: var(--hm-ink); background: var(--hm-bg);
+  border: 1px solid var(--hm-ink); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; }
+@media (max-width: 1007.98px) {
+  #observablehq-sidebar-toggle { display: none; }
+}
+/* Après la règle de base, sinon celle-ci l'emporte à spécificité égale. */
+@media (min-width: 1008px), print { .hm-barre { display: none; } }
 
 /* --- Page d'accueil ----------------------------------------------------------------
    Cette page a un rôle que les sept autres n'ont pas : elle s'adresse à quelqu'un qui
@@ -617,7 +629,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-btn[href] { color: var(--hm-ink); }
 .hm-btn--primary[href], .hm-btn--primary[href]:visited { color: var(--hm-bg); }
 .hm-hero--band { color: var(--hm-bg); border-radius: 12px; margin: 0 0 2rem;
-  padding: 2.4rem 2.2rem 0; overflow: hidden;
+  padding: 2.4rem 2.2rem 1.4rem; overflow: hidden;
   background: var(--hm-ink); }
 .hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
 .hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
@@ -652,30 +664,12 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   background: color-mix(in srgb, var(--hm-bg) 14%, transparent);
   border-color: var(--hm-bg); color: var(--hm-bg); }
 .hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-bg); }
-/* La bande de chiffres, en pied de bandeau : un liseré et un voile suffisent à la
-   détacher sans introduire une seconde boîte. Marges négatives ici, mais INTERNES au
-   bandeau — elles annulent exactement son padding, il n'y a rien à déborder. */
-/* Quatre colonnes EXPLICITES, puis deux — pas de repeat(auto-fit) ici. Mesuré : dans la
-   colonne de 897 px, minmax(190px, 1fr) retombait à trois colonnes et laissait le
-   quatrième chiffre seul sur une deuxième ligne. Une bande de preuve qui se termine par
-   un orphelin a l'air cassée ; 4 puis 2 (2+2) reste toujours équilibré. */
-.hm-stats { list-style: none; display: grid; gap: 1.1rem 1.6rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 1.6rem -2.2rem 0; padding: 0.9rem 2.2rem 1rem;
-  border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent);
-  background: color-mix(in srgb, var(--hm-bg) 6%, transparent); }
-.hm-stats li { margin: 0; }
-.hm-stats .n { display: block; font-size: var(--fs-texte); font-weight: 700; line-height: 1.15;
-  color: var(--hm-bg); }
-.hm-stats .d { display: block; font-size: var(--fs-note); line-height: 1.4; margin-top: 0.15rem;
-  color: var(--hm-bg); opacity: 0.82; }
-@media (max-width: 820px) {
-  .hm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* La preuve sous le bandeau : UNE ligne, l'erreur du modèle face à la naïve. */
+.hm-preuve { font-size: var(--fs-note); color: var(--hm-muted); margin: -1.2rem 0 2rem; }
+.hm-preuve .n { font-weight: 700; color: var(--hm-ink); }
 @media (max-width: 640px) {
-  .hm-hero--band { padding: 1.8rem 1.3rem 0; border-radius: 12px; }
-  .hm-hero--band h1 { font-size: var(--fs-titre); }
-  .hm-stats { margin: 1.5rem -1.3rem 0; padding: 1.1rem 1.3rem 1.2rem; }
+  .hm-hero--band { padding: 1.4rem 1.1rem 1rem; border-radius: 12px; }
+  .hm-hero--band h1 { font-size: var(--fs-section); }
 }
 /* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
    non comme un fond de page. */
@@ -746,6 +740,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-page-card:hover, .hm-page-card:focus-visible { border-color: var(--hm-accent); background: var(--hm-bg); }
 .hm-page-card .t { font-weight: 600; display: flex; align-items: baseline; gap: 0.45rem; }
 .hm-page-card:hover .t, .hm-page-card:focus-visible .t { color: var(--hm-accent-text); }
+.hm-taches > .hm-page-card { display: flex; flex-direction: column; border: 1px solid var(--hm-border);
+  border-radius: 10px; padding: 0.85rem 1rem 0.95rem; background: var(--hm-surface); color: var(--hm-ink); }
+.hm-page-card .go { margin-top: auto; padding-top: 0.6rem; font-size: var(--fs-note); font-weight: 700;
+  color: var(--hm-accent-text); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
 .hm-page-card .d { font-size: var(--fs-note); line-height: 1.5; margin-top: 0.3rem; color: var(--hm-muted); }
 /* Les cartes-tâches de l'accueil : à qui la tâche parle, en pied de carte. */
 .hm-page-card .p { display: block; font-size: var(--fs-note); line-height: 1.45; margin-top: 0.55rem;
@@ -758,7 +756,11 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    place qu'un téléphone tenu en largeur. */
 .hm-hero--band { container-type: inline-size; }
 .hm-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 1.4rem; }
+  gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 0; }
+/* Ordre : la réponse, la courbe, puis l'hypothèse repliée sur toute la largeur. */
+.hm-hero-grille > * { order: 2; }
+.hm-hero-grille > .hm-reponse { order: 1; }
+.hm-hero-grille > details { order: 3; grid-column: 1 / -1; }
 @container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
 .hm-reponse { margin: 0; max-width: 34rem; }
 .hm-reponse p { color: var(--hm-bg); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem;
@@ -771,9 +773,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-reponse-chiffre .l strong { display: block; font-size: var(--fs-section); line-height: 1.3;
   text-wrap: balance; }
 .hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
-.hm-cible { color: var(--hm-bg); opacity: 0.9; font-size: var(--fs-texte); margin: 0 0 1rem; max-width: 40rem; }
-.hm-reponse .hm-actions { margin: 0 0 1.1rem; }
-.hm-reponse-pourquoi { margin: 0 0 0.6rem; }
+.hm-reponse .hm-actions { margin: 0; }
+.hm-reponse-pourquoi { margin: 0; padding-top: 0.8rem; color: var(--hm-bg);
+  border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent); }
+.hm-reponse-pourquoi p { color: var(--hm-bg); opacity: 0.9; margin: 0.6rem 0 0; max-width: 46rem; }
 .hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: var(--fs-texte); }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
@@ -781,7 +784,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
 .hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
 .hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-reponse .hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; margin: 0; }
+.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; }
 /* La courbe de la prévision, sur le bandeau. Couleurs : jeton bandeau de theme.json. */
 .hm-hero-courbe { margin: 0; }
 .hm-hero-courbe-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.6px;
@@ -797,12 +800,15 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero--band .hm-hero-courbe-legende a, .hm-hero--band .hm-hero-courbe-legende a:visited {
   color: var(--hm-bg); }
 @media (max-width: 640px) { .hm-reponse-chiffre .n { font-size: 3.6rem; } }
-.hm-hero--band .hm-lead { font-size: var(--fs-texte); }
-/* Le sélecteur de département, juste sous le bandeau. */
+/* Le sélecteur de département, sous les cartes. */
 .hm-dep { border: 1px solid var(--hm-border); border-radius: 12px; background: var(--hm-surface);
   padding: 0.9rem 1.1rem 0.4rem; margin: 0 0 2rem; }
 .hm-dep .hm-dep-titre { margin: 0 0 0.6rem; font-size: var(--fs-texte); }
 .hm-dep .hm-dep-memo { margin: 0.3rem 0 0; font-size: var(--fs-note); }
+.hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
+.hm-dep-ligne form { margin: 0; }
+.hm-dep-bouton { font: 600 var(--fs-note) var(--hm-font-sans); background: var(--hm-ink); color: var(--hm-bg);
+  border: 0; border-radius: 999px; padding: 0.55rem 1.1rem; cursor: pointer; }
 /* Le journal des changements de l'accueil. */
 .hm-journal { margin: 0.8rem 0 0.4rem; }
 .hm-journal-entree { border-left: 2px solid var(--hm-border); padding: 0 0 0.2rem 0.9rem;

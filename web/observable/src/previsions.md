@@ -161,6 +161,8 @@ if (V) display(html`<div class="hm-takeaways">
 </div>`);
 ```
 
+<div id="hm-period-slot"></div>
+
 ## 1. Où va le marché ?
 
 ```js

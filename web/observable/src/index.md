@@ -32,11 +32,9 @@ const data = await FileAttachment("./data/synthese.json").json();
 
 <div class="hm-hero hm-hero--band">
 
-<p class="hm-eyebrow">Sources publiques officielles · relues chaque lundi</p>
+<p class="hm-eyebrow">Pour qui fabrique, distribue ou construit · sources publiques, relues chaque lundi</p>
 
 # Où en est le marché du logement en France ?
-
-<p class="hm-cible">Pour qui fabrique, distribue ou construit : où vont les ventes, les chantiers et le crédit.</p>
 
 <!--
   LA RÉPONSE — réécrite entre les marqueurs hm:reponse par web/export/accueil.py, depuis
@@ -54,58 +52,31 @@ const data = await FileAttachment("./data/synthese.json").json();
 <div class="hm-reponse">
 <p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 947 000 à 888 000 ventes sur douze mois, selon le modèle du site.</span></span></p>
 <div class="hm-actions">
-  <a class="hm-btn hm-btn--onband-primary" href="/synthese">Lire la synthèse →</a>
-  <a class="hm-btn hm-btn--onband" href="/previsions">La prévision à 12-18 mois</a>
-  <a class="hm-btn hm-btn--onband" href="/previsions-passees">Le modèle face au réel</a>
+  <a class="hm-btn hm-btn--onband-primary" href="/previsions">D'où vient ce chiffre →</a>
+  <a class="hm-btn hm-btn--onband" href="/synthese">Voir tout le marché</a>
 </div>
+</div>
+<details class="hm-reponse-pourquoi"><summary>Ce que ce chiffre suppose</summary>
+<p>Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici juin 2027.</p>
-<details class="hm-reponse-pourquoi"><summary>Comment lire ce chiffre</summary><p>Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p></details>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
-</div>
+</details>
 <!-- hm:reponse:fin -->
 ${courbeBandeau}
 </div>
 
-<p class="hm-lead">Le Baromètre du Logement suit les permis, les chantiers, les ventes dans
-l'ancien et le crédit, à partir des seules sources publiques, et en tire une prévision des
-ventes à 12-18 mois — archivée le jour même, puis confrontée au réel.</p>
+</div>
 
 <!--
-  BANDE DE CHIFFRES — STATIQUE, comme le reste du texte de cette page. L'équivalent
-  honnête des « logos clients » d'un site commercial : rassurer en deux secondes un
-  visiteur qui ne connaît pas le site. Compactée le 2026-10-04 : la réponse passe avant
-  les références.
-
-  Trois sont des grandeurs LENTES, écrites à la main (profondeur d'historique, nombre de
-  producteurs, cadence de rafraîchissement). Le quatrième, l'erreur du modèle, bouge à
-  chaque publication : il est RÉÉCRIT entre les marqueurs hm:erreur par
-  web/export/accueil.py — ne pas l'éditer à la main. Il porte l'erreur à l'horizon du
-  VERDICT (« dans six mois » pour qui lit, comme la réponse ci-dessus), dit qu'il vient
-  de prévisions rétro-simulées, et cite l'erreur naïve à côté : seul, le chiffre du modèle
-  laisserait croire qu'il bat la référence à tous les horizons.
+  LA PREUVE — une ligne sous le bandeau, réécrite à chaque publication entre les marqueurs
+  hm:erreur par web/export/accueil.py (ne pas l'éditer à la main). Elle porte l'erreur à
+  l'horizon du VERDICT, dit qu'elle vient de prévisions rétro-simulées et cite l'erreur
+  naïve à côté : seul, le chiffre du modèle laisserait croire qu'il bat la référence à tous
+  les horizons.
 -->
-<ul class="hm-stats">
-  <!-- hm:erreur:début — régénéré par web/export/accueil.py -->
-  <li>
-    <span class="n">5,9 %</span>
-    <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,4 % pour une prévision naïve</span>
-  </li>
-  <!-- hm:erreur:fin -->
-  <li>
-    <span class="n">7 institutions</span>
-    <span class="d">INSEE, SDES, IGEDD, DGFiP, Banque de France, BCE, OCDE — aucune donnée achetée</span>
-  </li>
-  <li>
-    <span class="n">2000</span>
-    <span class="d">début de l'historique continu : de décembre 2000 au dernier mois publié</span>
-  </li>
-  <li>
-    <span class="n">Chaque lundi</span>
-    <span class="d">les sources sont relues et le site reconstruit, sans intervention</span>
-  </li>
-</ul>
-
-</div>
+<!-- hm:erreur:début — régénéré par web/export/accueil.py -->
+<p class="hm-preuve"><span class="n">5,9 %</span> <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,4 % pour une prévision naïve.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
+<!-- hm:erreur:fin -->
 
 ```js
 // --- La courbe du bandeau -------------------------------------------------------------
@@ -212,38 +183,26 @@ const champDep = Inputs.text({
   autocomplete: "off",
   width: 320,
 });
-// Entrée valide la saisie, comme dans un champ de recherche.
+// Le bouton et la touche Entrée font la même chose ; une saisie incomprise ramène au champ.
+function ouvrirDep() {
+  const champ = champDep.querySelector("input");
+  const d = trouverDep(champ.value);
+  if (d) { retenirDep(d); location.href = `/departement/${d.code}`; }
+  else champ.focus();
+}
 champDep.addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
-  const d = trouverDep(e.target.value);
-  if (d) { retenirDep(d); location.href = `/departement/${d.code}`; }
+  e.preventDefault();
+  ouvrirDep();
 });
-const saisieDep = Generators.input(champDep);
 ```
 
 ```js
-// Les cellules qui LISENT la saisie sont séparées de celle qui crée le champ : lue dans
-// sa propre cellule, une entrée vaut le générateur, pas sa valeur (CLAUDE.md).
-const depTrouve = trouverDep(saisieDep);
 const depMemo = depRetenu();
 const nf0Dep = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 0});
 const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code}"
   onclick=${() => retenirDep(d)}>${texte}</a>`;
 ```
-
-<div class="hm-dep">
-  <p class="hm-dep-titre">Prix, ventes, construction et habitants de votre département —
-  les 101, comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
-  ${champDep}
-  ${depTrouve
-    ? lienDep(depTrouve, depTrouve.couvert ? `Voir la fiche — ${depTrouve.nom} →`
-                                           : `${depTrouve.nom} : ce que la fiche contient →`)
-    : depMemo
-      ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo,
-          depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →`
-                          : `${depMemo.nom} →`)}</p>`
-      : html`<span></span>`}
-</div>
 
 ## Ce que vous pouvez faire ici
 
@@ -259,54 +218,55 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
 <div class="hm-pages hm-taches">
   <a class="hm-page-card" href="/previsions">
     <span class="t">Anticiper votre activité</span>
-    <span class="d">La prévision des ventes de logements anciens à 12-18 mois, un panneau
-    de scénarios à trois leviers, et le bilan de toutes les prévisions déjà publiées.</span>
-    <span class="p">Par exemple : industriels des matériaux et des équipements, négoces,
-    directions commerciales, planification, promoteurs.</span>
-  </a>
-  <a class="hm-page-card" href="/donnees">
-    <span class="t">Tester vos ventes contre le marché</span>
-    <span class="d">Chargez vos ventes mensuelles : le site cherche quel indicateur du
-    logement les précède, et de combien de mois. Votre fichier ne quitte pas votre
-    navigateur.</span>
-    <span class="p">Par exemple : directions commerciales, contrôle de gestion,
-    planification de la demande.</span>
+    <span class="d">La prévision des ventes anciennes à 12-18 mois et des scénarios à trois leviers.</span>
+    <span class="p">Industriels, négoces, directions commerciales, promoteurs.</span>
+    <span class="go">Voir la prévision →</span>
   </a>
   <a class="hm-page-card" href="/non-residentiel">
     <span class="t">Compter en m²</span>
-    <span class="d">La construction neuve en surfaces autorisées et commencées : entrepôts,
-    industrie, bureaux, commerces, bâtiments agricoles et publics — et les logements.</span>
-    <span class="p">Par exemple : fabricants de matériaux, de structures et d'équipements
-    du bâtiment.</span>
+    <span class="d">Surfaces autorisées et commencées : entrepôts, bureaux, commerces, industrie — et les logements.</span>
+    <span class="p">Fabricants de matériaux et d'équipements.</span>
+    <span class="go">Voir les surfaces →</span>
   </a>
-  <a class="hm-page-card" href="/carte">
+  <a class="hm-page-card" href="/donnees">
+    <span class="t">Tester vos ventes</span>
+    <span class="d">Quel indicateur précède vos ventes, et de combien de mois. Le fichier reste chez vous.</span>
+    <span class="p">Contrôle de gestion, planification.</span>
+    <span class="go">Charger un fichier →</span>
+  </a>
+  <a class="hm-page-card" href="#departement">
     <span class="t">Lire un marché local</span>
-    <span class="d">Prix au m², ventes, logements et locaux mis en chantier, habitants :
-    chaque département a sa fiche, et la carte les compare.</span>
-    <span class="p">Par exemple : agents immobiliers, notaires, courtiers, collectivités —
-    et particuliers.</span>
+    <span class="d">Prix, ventes et constructions des 101 départements.</span>
+    <span class="p">Agents, notaires, courtiers, collectivités, particuliers.</span>
+    <span class="go">Trouver un département →</span>
   </a>
+  <div class="hm-page-card">
+    <span class="t">Reprendre les chiffres</span>
+    <span class="d">Une fiche à imprimer, les séries en CSV et Excel, les sources datées.</span>
+    <span class="p">Journalistes, analystes, comités de direction.</span>
+    <span class="go"><a href="/telecharger">Télécharger →</a> <a href="/fiche">Fiche du mois →</a></span>
+  </div>
   <a class="hm-page-card" href="/actualites">
     <span class="t">Suivre les aides publiques</span>
-    <span class="d">Prêt à taux zéro, MaPrimeRénov', diagnostic de performance énergétique :
-    où en est chaque mesure, ses prochaines échéances et son effet attendu sur le neuf,
-    l'ancien et la rénovation.</span>
-    <span class="p">Par exemple : promoteurs, artisans et installateurs, bailleurs,
-    conseillers en financement.</span>
-  </a>
-  <a class="hm-page-card" href="/synthese">
-    <span class="t">Citer un chiffre sourcé</span>
-    <span class="d">Chaque série est datée et rattachée à sa source officielle, chaque
-    graphique s'exporte en CSV, la méthode et ses limites sont publiques.</span>
-    <span class="p">Par exemple : journalistes, analystes, enseignants.</span>
+    <span class="d">PTZ, MaPrimeRénov', DPE : état de chaque mesure et échéances.</span>
+    <span class="p">Promoteurs, artisans, bailleurs.</span>
+    <span class="go">Voir les aides →</span>
   </a>
 </div>
 
-## Le marché en ce moment
+<div class="hm-dep" id="departement">
+  <p class="hm-dep-titre">Prix, ventes, construction et habitants de votre département —
+  les 101, comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
+  <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
+    onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
+  ${depMemo
+      ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo,
+          depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →`
+                          : `${depMemo.nom} →`)}</p>`
+    : html`<span></span>`}
+</div>
 
-Trois courbes suffisent à poser le décor : les permis de construire, les mises en chantier
-et les ventes de logements anciens ne tournent ni au même rythme ni toujours dans le même
-sens, et c'est leur écart qui porte l'information.
+## Le marché en ce moment
 
 ```js
 // Aperçu, volontairement mince : les pastilles par pilier et une courbe d'accroche. Le
@@ -359,6 +319,10 @@ dernier mois sur la Synthèse</a>.</div>
 <div class="hm-meta">Derniers mois publiés — ${data.freshness.join(" · ")}.</div>
 
 ## Pourquoi s'y fier
+
+Le Baromètre du Logement suit les permis, les chantiers, les ventes dans
+l'ancien et le crédit, à partir des seules sources publiques, et en tire une prévision des
+ventes à 12-18 mois — archivée le jour même, puis confrontée au réel.
 
 <div class="hm-proof">
   <div>

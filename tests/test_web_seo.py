@@ -138,9 +138,10 @@ def test_la_barre_laterale_est_groupee_par_echelle(heads):
     sections = heads["sections"]
     assert all("pages" in s for s in sections), "un onglet hors de toute section"
     assert [s["name"] for s in sections] == [
-        "France entière", "Par département", "Prévision", "Outils & méthode"]
+        "France entière", "Par département", "Prévision", "Vos outils", "Le site"]
     assert all(not s.get("open") and not s.get("collapsible") for s in sections)
-    onglets = [p["path"] for s in sections for p in s["pages"]]
+    # Les raccourcis vers une section de page (« # ») ne sont pas des pages.
+    onglets = [p["path"] for s in sections for p in s["pages"] if "#" not in p["path"]]
     attendus = [p["path"] for p in heads["nav"] if p.get("nav") is not False]
     assert sorted(onglets) == sorted(attendus)
 
@@ -150,6 +151,8 @@ def test_le_pied_de_page_porte_tous_les_onglets(heads):
     est le menu qui ne dépend de rien — et le maillage interne de chaque page."""
     pied = heads["footer"]
     for page in heads["pages"]:
+        if "#" in page["path"]:   # raccourci vers une section, propre à la barre latérale
+            continue
         assert f'href="{page["path"]}"' in pied, f"{page['path']} absent du pied de page"
     assert 'href="/a-propos#d-ou-viennent-les-donnees"' in pied
     assert 'href="/donnees">Sources' not in pied, "« Sources » menait à l'import des ventes"

@@ -87,6 +87,8 @@ function tableau(lignes, avecPart) {
 }
 ```
 
+<div id="hm-period-slot"></div>
+
 ## Chiffres clés
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée. La tendance compare les douze derniers mois aux douze précédents ; le niveau se lit par rapport à la moyenne de la période de référence, nommée sur chaque carte.</div>

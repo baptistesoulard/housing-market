@@ -72,14 +72,13 @@ def _json(chemin):
 
 
 def _chiffres_de_l_accueil():
-    """Les couples (nombre, légende) de la bande <ul class="hm-stats"> de l'accueil."""
+    """Les couples (nombre, légende) de la ligne de preuve sous le bandeau de l'accueil."""
     src = INDEX.read_text(encoding="utf-8")
-    bande = re.search(r'<ul class="hm-stats">(.*?)</ul>', src, re.S)
-    assert bande, "bande de chiffres introuvable dans index.md"
+    ligne = re.search(r'<p class="hm-preuve">(.*?)</p>', src, re.S)
+    assert ligne, "ligne de preuve introuvable dans index.md"
     couples = re.findall(
         r'<span class="n">(.*?)</span>\s*<span class="d">(.*?)</span>',
-        bande.group(1), re.S)
-    assert len(couples) == 4, f"4 chiffres attendus dans la bande, {len(couples)} trouvés"
+        ligne.group(1), re.S)
     return [(n.strip(), re.sub(r"<[^>]+>", "", " ".join(d.split()))) for n, d in couples]
 
 

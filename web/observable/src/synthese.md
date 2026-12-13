@@ -115,6 +115,8 @@ if (S) display(html`<div class="hm-signal ${S.status === "up" ? "hm-signal--up" 
   <div class="hm-caption">${enParagraphes(data.how_to_read)}</div>
 </details>
 
+<div id="hm-period-slot"></div>
+
 ## Chaque marché face à sa normale
 
 <div class="hm-caption">Chaque aiguille se lit contre la moyenne de la période de référence (haut du cadran) ; les bords sont à trois écarts-types. Les cadrans montrent le dernier chiffre publié, pas une estimation du mois en cours. Celui du crédit se lit en effet sur l'activité : un taux au-dessus de sa normale freine, donc l'aiguille penche à gauche.</div>

@@ -71,6 +71,8 @@ const segLabelN = allTypesN ? "tous types" :
   neuf.by_type.types.filter((t) => codesN.includes(t.code)).map((t) => (t.label ?? t.name).toLowerCase()).join(" + ");
 ```
 
+<div id="hm-period-slot"></div>
+
 ## Chiffres clés
 
 ### Surface commencée, par type de logement

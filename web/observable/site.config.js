@@ -224,12 +224,6 @@ export const NAV = [
    seoTitle: "Prévision immobilière : ventes et scénarios",
    description: "Prévision des transactions de logements à 12-18 mois : le verdict, sa " +
      "fourchette, jusqu'où s'y fier, et des scénarios à trois leviers."},
-  // Scindée de /previsions le 2026-10-17 : la page Prévision garde le verdict, la courbe
-  // et les scénarios ; celle-ci, la fabrication du chiffre et les idées écartées.
-  {name: "Méthode de la prévision", path: "/methode-prevision", section: "prevision",
-   seoTitle: "Méthode de prévision des transactions immobilières",
-   description: "Comment la prévision des ventes est fabriquée : modèle à deux étages, " +
-     "décalages vérifiables, mise à l'épreuve et idées testées puis écartées."},
   // Les repères extérieurs (FNAIM, BPCE) face au modèle : la requête « prévision
   // immobilière » + année. Tableau écrit au build (scripts/chapeaux.mjs).
   {name: "Prévisions comparées", path: "/previsions-comparees", section: "prevision",
@@ -241,6 +235,12 @@ export const NAV = [
    seoTitle: "Prévisions passées du marché immobilier, face au réel",
    description: "Toutes les prévisions de transactions produites par le modèle, face au " +
      "réalisé : erreur par horizon et comparaison avec une prévision naïve."},
+  // Scindée de /previsions le 2026-10-17 : la page Prévision garde le verdict, la courbe
+  // et les scénarios ; celle-ci, la fabrication du chiffre et les idées écartées.
+  {name: "Méthode de la prévision", path: "/methode-prevision", section: "prevision",
+   seoTitle: "Méthode de prévision des transactions immobilières",
+   description: "Comment la prévision des ventes est fabriquée : modèle à deux étages, " +
+     "décalages vérifiables, mise à l'épreuve et idées testées puis écartées."},
   // « ⚙️ Données & Sources » jusqu'au 2026-10-03, alors que la page ne sert qu'à importer
   // ses ventes — les sources sont sur À propos. L'outil le plus utile à un professionnel
   // se cachait derrière un libellé de documentation.
@@ -259,7 +259,7 @@ export const NAV = [
    seoTitle: "Fiche mensuelle du marché du logement, à imprimer",
    description: "Le marché du logement en une page imprimable : chiffres clés, prévision " +
      "des ventes et sa fourchette, ce qui a changé ce mois-ci."},
-  {name: "À propos & sources", path: "/a-propos", section: "outils",
+  {name: "À propos & sources", path: "/a-propos", section: "site",
    seoTitle: "À propos — Baptiste Soulard",
    description: "Baptiste Soulard publie ce baromètre du marché du logement : " +
      "sources publiques, méthode, limites et calculs reproductibles."},
@@ -287,8 +287,16 @@ export const SECTIONS = [
   {key: "france", name: "France entière"},
   {key: "departements", name: "Par département"},
   {key: "prevision", name: "Prévision"},
-  {key: "outils", name: "Outils & méthode"},
+  {key: "outils", name: "Vos outils"},
+  {key: "site", name: "Le site"},
 ];
+
+// Des raccourcis vers une SECTION d'une page, propres à la barre latérale (le pied de page a
+// ses propres liens). Ils ne sont pas des pages : ni sitemap, ni description, donc hors de NAV.
+export const RACCOURCIS = {
+  departements: {avant: [{name: "Trouver mon département", path: "/carte#votre-departement"}]},
+  site: {apres: [{name: "Me contacter", path: "/a-propos#me-contacter"}]},
+};
 
 /** Les onglets groupés : [{key, name, pages: [entrée NAV, …]}, …], sans section vide. */
 export function navSections() {

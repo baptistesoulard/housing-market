@@ -50,6 +50,8 @@ qui rapporte les revenus aux prix sans tenir compte du crédit.
 const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max}));
 ```
 
+<div id="hm-period-slot"></div>
+
 ## Chiffres clés
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée.</div>

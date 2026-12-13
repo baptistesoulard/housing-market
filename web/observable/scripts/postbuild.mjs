@@ -61,6 +61,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // script sur un dist/ jetable plutôt que sur celui du dépôt.
 const DIST = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, "dist");
 const SKIP = `<a class="hm-skip" href="#observablehq-main">Aller au contenu</a>`;
+// La barre du haut sur téléphone (masquée dès 1008 px) : le nom du site et le bouton qui
+// ouvre la barre latérale du framework.
+const BARRE = `<div class="hm-barre"><a href="/">${SITE.name}</a>` +
+  `<button type="button" onclick="document.getElementById('observablehq-sidebar-toggle')?.click()">Menu</button></div>`;
 // Le PNG pour Google (qui aplatit le SVG sur du blanc, voir og-image.mjs), le SVG ensuite
 // pour les navigateurs, qui le préfèrent.
 const ICON = `<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n` +
@@ -90,6 +94,7 @@ for (const file of pages) {
   let after = before;
   // `<html>` nu uniquement : si un attribut lang est déjà là, on ne le touche pas.
   after = after.replace(/<html>/i, `<html lang="${SITE.lang}">`);
+  if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);
   if (!after.includes('type="application/rss+xml"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${FLUX}`);

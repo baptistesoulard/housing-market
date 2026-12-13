@@ -55,6 +55,8 @@ const visR = Mutable(new Set(macro.rates.meta.map((m) => m.name)));
 function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(name) : s.add(name); visR.value = s; }
 ```
 
+<div id="hm-period-slot"></div>
+
 ## Le crédit et ce qui le pilote
 
 ```js

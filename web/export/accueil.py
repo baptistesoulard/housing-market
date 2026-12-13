@@ -76,7 +76,7 @@ def episode_perdant(episodes: list | None) -> dict | None:
 
 def bandeau_erreur(verdict: dict | None, depuis: str | None,
                    episodes: list | None = None) -> str | None:
-    """L'item du bandeau : l'erreur à l'horizon du VERDICT, pas à un rang de millésime.
+    """La ligne de preuve sous le bandeau : l'erreur à l'horizon du VERDICT, pas à un rang de millésime.
 
     C'est le même horizon que la prévision publiée sur la Synthèse et sur « Prévision &
     Scénarios » — « dans six mois » veut dire six mois pour qui lit, partout. Le chiffre
@@ -86,23 +86,23 @@ def bandeau_erreur(verdict: dict | None, depuis: str | None,
     laisserait croire qu'il bat la référence à tous les horizons.
 
     None si le modèle n'a pas de verdict à cette publication : l'appelant garde alors
-    l'item en place plutôt que de publier un trou.
+    la ligne en place plutôt que de publier un trou.
     """
     rel = (verdict or {}).get("reliability")
     if not rel or rel.get("mape") is None or rel.get("naive_mape") is None:
         return None
     periode = f" depuis {depuis}" if depuis else ""
     return (
-        "  <li>\n"
-        f'    <span class="n">{_pct(rel["mape"])}</span>\n'
+        '<p class="hm-preuve">'
+        f'<span class="n">{_pct(rel["mape"])}</span> '
         # L'échéance est NOMMÉE (« pour une échéance comme avril 2027 ») : « à six mois »
         # se lisait comme l'horizon « six mois » de la page « Le modèle face au réel », qui
         # se compte depuis le dernier chiffre publié et donne un autre chiffre.
-        f'    <span class="d">d\'erreur moyenne pour une échéance comme '
+        f'<span class="d">d\'erreur moyenne pour une échéance comme '
         f'{verdict["target_month"]} (<abbr title="recalculées après coup en tronquant les '
         f'données au mois visé">prévisions rétro-simulées</abbr>{periode}) ; '
-        f"{_pct(rel['naive_mape'])} pour une prévision naïve{_suite_episode(episodes)}</span>\n"
-        "  </li>")
+        f"{_pct(rel['naive_mape'])} pour une prévision naïve{_suite_episode(episodes)}.</span> "
+        '<a href="/previsions-passees">Le modèle face au réel</a></p>')
 
 
 def _suite_episode(episodes: list | None) -> str:
@@ -170,10 +170,13 @@ def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
 #: Les deux boutons du premier écran, placés juste sous le chiffre : sur téléphone, sous
 #: les paragraphes, ils sortaient de l'écran (audit du 2026-12-13).
 ACTIONS = ('<div class="hm-actions">\n'
-           '  <a class="hm-btn hm-btn--onband-primary" href="/synthese">Lire la synthèse →</a>\n'
-           '  <a class="hm-btn hm-btn--onband" href="/previsions">La prévision à 12-18 mois</a>\n'
-           '  <a class="hm-btn hm-btn--onband" href="/previsions-passees">Le modèle face au réel</a>\n'
+           '  <a class="hm-btn hm-btn--onband-primary" href="/previsions">D\'où vient ce chiffre →</a>\n'
+           '  <a class="hm-btn hm-btn--onband" href="/synthese">Voir tout le marché</a>\n'
            '</div>')
+#: Sans projection, il n'y a pas de chiffre à expliquer.
+ACTIONS_SANS_CHIFFRE = ('<div class="hm-actions">\n'
+                        '  <a class="hm-btn hm-btn--onband-primary" href="/synthese">Voir tout le marché</a>\n'
+                        '</div>')
 
 
 _MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -275,19 +278,22 @@ def bloc_reponse(previsions: dict, synthese: dict) -> str | None:
         chiffre, legende = projection
         lignes.append(f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
                       f'<span class="l">{legende}</span></p>')
-    lignes.append(ACTIONS)
-    lignes.append(f"<p>{resume}</p>")
+    lignes.append(ACTIONS if projection else ACTIONS_SANS_CHIFFRE)
+    lignes.append("</div>")
+    # Dépliable, hors de la colonne de la réponse : présent dans le HTML, sur toute la
+    # largeur du bandeau, sous la courbe.
     explication = part_expliquee((previsions or {}).get("verdict")).strip()
+    titre = "Ce que ce chiffre suppose" if explication else "Le marché aujourd'hui"
+    lignes.append(f'<details class="hm-reponse-pourquoi"><summary>{titre}</summary>')
     if explication:
-        # Dépliable : présent dans le HTML, sans repousser le reste hors du premier écran.
-        lignes.append('<details class="hm-reponse-pourquoi"><summary>Comment lire ce '
-                      f"chiffre</summary><p>{explication}</p></details>")
+        lignes.append(f"<p>{explication}</p>")
+    lignes.append(f"<p>{resume}</p>")
     if synthese.get("dernier_mois"):
         lignes.append(
             f'<p class="hm-reponse-maj">Dernier mois publié par les sources : '
             f"{synthese['dernier_mois']} — elles paraissent avec quelques mois de "
             "décalage.</p>")
-    lignes.append("</div>")
+    lignes.append("</details>")
     return "\n".join(lignes)
 
 
@@ -326,9 +332,8 @@ def ecrire(previsions: dict, archive: dict, synthese: dict | None = None,
             print(f"[web_export] index.md : pas de valeur pour hm:{cle}, passage laissé tel quel")
             continue
         i, j = _bornes(apres, cle, path)
-        # Le bandeau est un bloc (retours à la ligne autour), la bascule est en ligne.
-        corps = (f"\n{texte}\n  " if cle == "erreur"
-                 else f"\n{texte}\n" if cle == "reponse" else texte)
+        # La preuve et la réponse sont des blocs (retours à la ligne autour), la bascule est en ligne.
+        corps = (f"\n{texte}\n" if cle in ("erreur", "reponse") else texte)
         apres = apres[:i] + corps + apres[j:]
     if apres == avant:
         return False

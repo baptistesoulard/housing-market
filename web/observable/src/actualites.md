@@ -48,6 +48,8 @@ appréciation d'auteur, révisable, et signalée comme telle.
 
 ${cardGrid(A.kpis, kpiCard)}
 
+<div id="hm-period-slot"></div>
+
 ## Filtres
 
 ```js

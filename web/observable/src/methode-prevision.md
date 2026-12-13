@@ -205,6 +205,8 @@ else display(html`<div class="hm-api-offline">
 </div>`);
 ```
 
+<div id="hm-period-slot"></div>
+
 ## 1. Le taux de crédit : ce que l'OAT 10 ans détermine d'avance
 
 ```js
