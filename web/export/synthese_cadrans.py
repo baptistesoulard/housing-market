@@ -126,8 +126,8 @@ def construire(synthese: dict, macro: dict) -> dict:
         z = (serie[max(serie)] - mu) / sd
         cadrans.append({"cle": cle, "nom": nom, "note": note, "valeur": m["valeur"],
                         "rythme": m["rythme"], "niveau": m["niveau"], "z": z,
-                        "ecart_types": _ecarts_types(z), "gauche": "très en dessous",
-                        "droite": "très au-dessus", "tendance": _tendance(serie), "normale": mu,
+                        "ecart_types": _ecarts_types(z), "gauche": "très bas",
+                        "droite": "très haut", "tendance": _tendance(serie), "normale": mu,
                         "lien": {"label": label, "path": path}})
     credit = taux("Taux Cr")
     mu, sd = _normale(credit)

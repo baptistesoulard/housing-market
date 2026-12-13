@@ -18,8 +18,8 @@
       "niveau": "26 % sous la normale 2010-19",
       "z": -2.83064278,
       "ecart_types": "−2,8 écarts-types",
-      "gauche": "très en dessous",
-      "droite": "très au-dessus",
+      "gauche": "très bas",
+      "droite": "très haut",
       "tendance": [
         [
           "2024-10-01",
@@ -137,8 +137,8 @@
       "niveau": "15 % sous la normale 2010-19",
       "z": -2.46618288,
       "ecart_types": "−2,5 écarts-types",
-      "gauche": "très en dessous",
-      "droite": "très au-dessus",
+      "gauche": "très bas",
+      "droite": "très haut",
       "tendance": [
         [
           "2024-10-01",
@@ -256,8 +256,8 @@
       "niveau": "16 % au-dessus de la normale 2010-19",
       "z": 1.09482158,
       "ecart_types": "+1,1 écart-type",
-      "gauche": "très en dessous",
-      "droite": "très au-dessus",
+      "gauche": "très bas",
+      "droite": "très haut",
       "tendance": [
         [
           "2024-10-01",

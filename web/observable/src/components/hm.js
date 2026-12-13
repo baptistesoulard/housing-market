@@ -53,7 +53,7 @@ export const nf1 = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 1});
 //
 // À importer partout où une vignette est créée (`Plot.tip(..., {...TIP})`, ou
 // `tip: {...TIP}` sur une marque) : une seule valeur pour tout le site.
-export const TIP = {fontSize: 13};
+export const TIP = {fontSize: 14};
 
 // --- Export CSV au survol d'un graphique --------------------------------------------
 // Bouton discret révélé au survol (.hm-chart-card / .hm-chart-export dans
@@ -718,7 +718,7 @@ const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, donnees.realise, donne
 
 /** Cadran : l'aiguille se lit en écarts-types de la normale (haut = la normale, bords = ±3). */
 export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes,
-                            gauche = "très en dessous", droite = "très au-dessus"}) {
+                            gauche = "très bas", droite = "très haut"}) {
   const CX = 150, CY = 150;
   const theta = (v) => Math.PI * (1 - (Math.max(-3, Math.min(3, v)) + 3) / 6);
   const pt = (v, r) => [CX + r * Math.cos(theta(v)), CY - r * Math.sin(theta(v))];
@@ -732,11 +732,11 @@ export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.real
     ${RAMPE_ECART.map((c, i) => svg`<path d="${arc(bords[i], bords[i + 1], 110)}" fill="none" stroke="${c}" stroke-width="18"></path>`)}
     ${zBas != null ? svg`<path d="${arc(Math.max(-3, zBas), Math.min(3, zHaut), 122)}" fill="none" stroke="${couleur}" stroke-width="4" stroke-linecap="round"></path>` : ""}
     <line x1="150" y1="22" x2="150" y2="46" stroke="${donnees.realise}" stroke-width="1.5"></line>
-    <text x="150" y="16" text-anchor="middle" font-size="15" fill="${ui.subtle}">normale</text>
+    <text x="150" y="16" text-anchor="middle" font-size="20" fill="${ui.subtle}">normale</text>
     <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
     <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
-    <text x="4" y="176" text-anchor="start" font-size="15" fill="${ui.subtle}">${gauche}</text>
-    <text x="296" y="176" text-anchor="end" font-size="15" fill="${ui.subtle}">${droite}</text>
+    <text x="4" y="176" text-anchor="start" font-size="20" fill="${ui.subtle}">${gauche}</text>
+    <text x="296" y="176" text-anchor="end" font-size="20" fill="${ui.subtle}">${droite}</text>
   </svg>`;
 }
 
