@@ -59,15 +59,14 @@ export const THEME = {
     "borderLight": "#EDEFF2"
   },
   "font": {
-    "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif",
-    "serif": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif"
+    "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif"
   },
   "bandeau": {
-    "realise": "#1F2A3C",
-    "prevision": "#C2410C",
-    "fourchette": "#C2410C",
-    "grille": "#E3E6EB",
-    "texte": "#4A5568"
+    "realise": "#F1F3F6",
+    "prevision": "#F08A5D",
+    "fourchette": "#F08A5D",
+    "grille": "rgba(255,255,255,0.14)",
+    "texte": "rgba(255,255,255,0.80)"
   },
   "carte": {
     "sequentielle": [
