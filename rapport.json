@@ -1,0 +1,30 @@
+[
+ {
+  "page": "/synthese",
+  "format": "bureau",
+  "capture": "synthese-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/synthese",
+  "format": "mobile",
+  "capture": "synthese-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/ancien",
+  "format": "bureau",
+  "capture": "ancien-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/ancien",
+  "format": "mobile",
+  "capture": "ancien-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
