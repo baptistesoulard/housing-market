@@ -261,7 +261,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-cadran-ligne--discret { font-size: var(--fs-note); color: var(--hm-muted); font-weight: 400; }
 .hm-cadran svg { max-width: 100%; height: auto; }
 .hm-cadran a { font-size: var(--fs-note); text-align: center; margin-top: auto; padding-top: 0.3rem; }
-.hm-jauge { width: 100%; height: auto; }
+.hm-jauge { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
 .hm-prevision { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: stretch; margin: 0.6rem 0; }
 .hm-prevision-cadran { flex: 1 1 280px; max-width: 360px; border: 1px solid var(--hm-border);
   border-radius: 4px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
