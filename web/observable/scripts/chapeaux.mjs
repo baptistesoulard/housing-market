@@ -61,11 +61,7 @@ const CHAPEAUX = {
     return d?.kpis?.length ? liste(d.kpis.slice(0, 2)) +
       pied(d, d.last_month ? `Données connues jusqu'à ${esc(d.last_month)}.` : "") : null;
   },
-  "/actualites": (lire) => {
-    const d = lire("actualites");
-    return d?.kpis?.length ? `<p>Veille relue le <strong>${esc(d.maj_fr)}</strong> : ` +
-      `${esc(d.kpis[0].value)} dispositifs suivis, dont ${esc(d.kpis[1].value)} en vigueur.</p>` : null;
-  },
+  // « /actualites » : chapeau retiré tant que la page est en construction (en-attente/).
 };
 
 // Les pages vers lesquelles un lecteur d'une page nationale continue : liens dans le corps,
