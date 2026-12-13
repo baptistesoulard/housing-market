@@ -341,6 +341,11 @@ Détail et mesures : journal 06.
   vert et rouge. Prose ≤ 42 rem, figures et grilles 64 rem. Étiquettes à coins de 4 px,
   pilules réservées aux actions ; trois encadrés (à retenir, note, attention), sans liseré.
   **Tout changement visuel passe d'abord par une maquette** (Claude Design) que Baptiste valide.
+- **Deux polices, un rôle chacune** (maquette « Accueil et méthode, avant et après », validée le
+  2026-12-13, journal 05) : Source Sans 3 pour le texte, **Source Serif 4** (`font.serif`,
+  servie par le site comme l'autre) pour les titres de l'accueil et de /methode-prevision et
+  leurs grands chiffres. Le bandeau de l'accueil est CLAIR (courbe dans une carte, jeton
+  `bandeau` = code des données) ; la recherche de département y vit ; trois tâches, pas six.
 - **Les pages n'importent jamais `npm:`** : tout passe par `src/components/hm.js`, qui pose
   aussi la **locale française de d3** (graduations « 1 000 », mois « janv. »). Vignettes :
   `{...TIP}` en option de marque, jamais en CSS. `multiLine` pose sa légende dès deux

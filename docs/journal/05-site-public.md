@@ -1334,3 +1334,17 @@ construit : premier bouton à 458 px sur téléphone, menu à 768 px de haut.
 Écarté : un bandeau de navigation horizontal (trop de liens sans menus déroulants). Aucune
 mesure du comportement des visiteurs : ce sont des choix de conception, pas des gains
 constatés.
+
+
+## 2026-12-13 — Accueil et méthode, d'après la maquette « avant et après »
+
+Inspirée de la forme (pas du fond) d'un site de prix au m² parisien que Baptiste trouvait plus
+clair : bandeau clair, titre en serif, recherche en point d'entrée, sources dites d'emblée,
+trois tâches, et pour /methode-prevision une illustration en feuilles empilées (les vraies
+courbes de chaque étage, étape dépliée = feuille en avant), la fiabilité en barres par plage
+d'horizon (lues dans `horizon_blocks`), le détail en seconde partie de la même page (les ancres
+`#ce-qu-on-a-essaye…` sont liées depuis trois pages, d'où pas de scission). Rendu vérifié par
+`apercu-rendu.yml` lancé à la main sur la branche de travail (workflow_dispatch). Non repris de
+la maquette : la décomposition en barres du −6 % (les deux chiffres ne sont dans le JSON que
+sous forme de phrase), la barre Holt-Winters, les trois grands chiffres de preuve (un seul,
+généré). Piège : `.hm-barre` désigne déjà la barre mobile ; les barres de fiabilité sont `.hm-barreh`.
