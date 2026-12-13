@@ -653,8 +653,9 @@ def _horizons(f: dict) -> dict | None:
         else:
             sk = _skill(blocs, nom)
             if sk is not None:
-                morceaux.append(f"{sk:.0f} % d'erreur en moins que la référence naïve sur les "
-                                "prévisions passées." if sk > 0 else
+                morceaux.append(f"{sk:.0f} % d'erreur en moins que la référence naïve, en "
+                                f"moyenne des prévisions passées à {nom.replace('-', ' à ')} mois."
+                                if sk > 0 else
                                 "Le modèle n'y fait pas mieux que la référence naïve.")
         if v and vh is not None and a + 1 <= vh <= b + 1:
             rel = v.get("reliability") or {}

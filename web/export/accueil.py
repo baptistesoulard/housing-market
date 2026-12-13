@@ -164,7 +164,16 @@ def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
     # Deux lignes à l'écran : la tête en gras sous le chiffre, la suite en dessous — qui
     # continue la phrase, d'où sa minuscule.
     return chiffre, (f'<strong>{tete}</strong> <span class="s">{dans}{trajet}, selon le '
-                     f"modèle du site.{part_expliquee(verdict)}</span>")
+                     f"modèle du site.</span>")
+
+
+#: Les deux boutons du premier écran, placés juste sous le chiffre : sur téléphone, sous
+#: les paragraphes, ils sortaient de l'écran (audit du 2026-12-13).
+ACTIONS = ('<div class="hm-actions">\n'
+           '  <a class="hm-btn hm-btn--onband-primary" href="/synthese">Lire la synthèse →</a>\n'
+           '  <a class="hm-btn hm-btn--onband" href="/previsions">La prévision à 12-18 mois</a>\n'
+           '  <a class="hm-btn hm-btn--onband" href="/previsions-passees">Le modèle face au réel</a>\n'
+           '</div>')
 
 
 _MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -266,7 +275,13 @@ def bloc_reponse(previsions: dict, synthese: dict) -> str | None:
         chiffre, legende = projection
         lignes.append(f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
                       f'<span class="l">{legende}</span></p>')
+    lignes.append(ACTIONS)
     lignes.append(f"<p>{resume}</p>")
+    explication = part_expliquee((previsions or {}).get("verdict")).strip()
+    if explication:
+        # Dépliable : présent dans le HTML, sans repousser le reste hors du premier écran.
+        lignes.append('<details class="hm-reponse-pourquoi"><summary>Comment lire ce '
+                      f"chiffre</summary><p>{explication}</p></details>")
     if synthese.get("dernier_mois"):
         lignes.append(
             f'<p class="hm-reponse-maj">Dernier mois publié par les sources : '

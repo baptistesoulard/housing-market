@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:41:45+00:00",
+  "generated_at": "2026-12-13T16:04:41+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -4337,12 +4337,12 @@
       {
         "plage": "7-12",
         "titre": "De mai 2027 à octobre 2027",
-        "texte": "Ventes anciennes prévues à 888 k sur 12 mois en juin 2027, -6,2 % (fourchette 805 k – 963 k). Le sens annoncé a été juste 74 % du temps. 28 % d'erreur en moins que la référence naïve sur les prévisions passées. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
+        "texte": "Ventes anciennes prévues à 888 k sur 12 mois en juin 2027, -6,2 % (fourchette 805 k – 963 k). Le sens annoncé a été juste 74 % du temps. 28 % d'erreur en moins que la référence naïve, en moyenne des prévisions passées à 7 à 12 mois. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
       },
       {
         "plage": "13-18",
         "titre": "De novembre 2027 à avril 2028",
-        "texte": "40 % d'erreur en moins que la référence naïve sur les prévisions passées. C'est là que pèse le crédit à 4,15 %, que la prévision centrale ne compte pas : elle reporte le dernier taux connu à plat."
+        "texte": "40 % d'erreur en moins que la référence naïve, en moyenne des prévisions passées à 13 à 18 mois. C'est là que pèse le crédit à 4,15 %, que la prévision centrale ne compte pas : elle reporte le dernier taux connu à plat."
       }
     ],
     "depuis": "octobre 2026",

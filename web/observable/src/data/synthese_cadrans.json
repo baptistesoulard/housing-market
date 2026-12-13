@@ -1366,7 +1366,7 @@
   },
   "horizon": {
     "titre": "De mai 2027 à octobre 2027",
-    "texte": "Ventes anciennes prévues à 888 k sur 12 mois en juin 2027, -6,2 % (fourchette 805 k – 963 k). Le sens annoncé a été juste 74 % du temps. 28 % d'erreur en moins que la référence naïve sur les prévisions passées. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
+    "texte": "Ventes anciennes prévues à 888 k sur 12 mois en juin 2027, -6,2 % (fourchette 805 k – 963 k). Le sens annoncé a été juste 74 % du temps. 28 % d'erreur en moins que la référence naïve, en moyenne des prévisions passées à 7 à 12 mois. Après août 2027, la trajectoire se répète : le modèle n'a plus d'indicateur nouveau."
   },
   "carte": {
     "colonnes": [
