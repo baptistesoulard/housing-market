@@ -102,41 +102,155 @@ Prévoir des transactions immobilières revient à prévoir une demande, et ce s
 les méthodes de la planification : un modèle à deux étages, mis à l'épreuve sur des données
 qu'il n'a pas vues, publié avec ses limites.
 
-Le schéma ci-dessous résume le modèle. Le premier étage relie le taux du crédit immobilier
-aux taux d'emprunt de l'État, avec le délai que les banques mettent à le répercuter ; le
-second relie les ventes de logements anciens à ce taux de crédit, à l'envie d'acheter des
-ménages et au chômage, chacun avec son propre délai. Les sections suivent ce chemin, de
-l'équation à la projection, puis disent jusqu'où s'y fier. Les idées essayées puis
-écartées sont publiées en fin de page.
+L'illustration ci-dessous résume le modèle, étape par étape. Le premier étage relie le taux
+du crédit immobilier aux taux d'emprunt de l'État, avec le délai que les banques mettent à le
+répercuter ; le second relie les ventes de logements anciens à ce taux de crédit, à l'envie
+d'acheter des ménages et au chômage, chacun avec son propre délai. Viennent ensuite la
+fiabilité mesurée, puis le détail équation par équation pour qui veut vérifier. Les idées
+essayées puis écartées sont publiées en fin de page.
+
+<div class="hm-methode"></div>
 
 ```js
-// LE MODÈLE EN UN SCHÉMA. Trois paragraphes et deux équations disaient la même chose ; un
-// lecteur qui ne les lit pas jusqu'au bout repartait sans savoir ce qui pilote quoi. Les
-// délais viennent des données (ils sont recherchés, pas fixés) : le schéma suit le modèle.
-// En HTML et non en SVG : il se réorganise seul sur téléphone.
+// LE MODÈLE EN COUCHES (maquette « Accueil et méthode, avant et après », validée le
+// 2026-12-13). Remplace le schéma en boîtes : trois feuilles empilées en perspective, chacune
+// porte les VRAIES courbes de son étage (crédit ; intentions d'achat et chômage ; ventes
+// avec la projection et sa fourchette), et l'étape dépliée à gauche met sa feuille en avant.
+// Même axe de temps sur les trois : la profondeur de la feuille porte la valeur. Les délais
+// viennent des données (recherchés, pas fixés), comme dans l'ancien schéma.
 const delai = (k) => (k ? `${k} mois` : "sans délai");
-if (R && T) display(html`<figure class="hm-schema" role="img" aria-label=${`Schéma du modèle : l'OAT 10 ans détermine le taux du crédit immobilier avec ${delai(R.lag)} de délai ; le taux du crédit, les intentions d'achat et le chômage expliquent les ventes de logements anciens, avec respectivement ${delai(T.lags.kr)}, ${delai(T.lags.ki)} et ${delai(T.lags.kc)} de délai.`}>
-  <div class="hm-schema-etage">Étage 1 · le prix du crédit</div>
-  <div class="hm-schema-ligne">
-    <div class="hm-schema-boite">Taux d'emprunt de l'État à 10 ans (OAT)</div>
-    <div class="hm-schema-fleche">${delai(R.lag)} →</div>
-    <div class="hm-schema-boite hm-schema-boite--pivot">Taux du crédit immobilier</div>
-  </div>
-  <div class="hm-schema-etage">Étage 2 · les ventes</div>
-  <div class="hm-schema-ligne">
-    <div class="hm-schema-sources">
-      <div class="hm-schema-entree"><div class="hm-schema-boite hm-schema-boite--pivot">Taux du crédit immobilier</div><div class="hm-schema-fleche">${delai(T.lags.kr)} →</div></div>
-      <div class="hm-schema-entree"><div class="hm-schema-boite">Intentions d'achat des ménages</div><div class="hm-schema-fleche">${delai(T.lags.ki)} →</div></div>
-      <div class="hm-schema-entree"><div class="hm-schema-boite">Taux de chômage</div><div class="hm-schema-fleche">${delai(T.lags.kc)} →</div></div>
-    </div>
-    <div class="hm-schema-boite hm-schema-boite--cible">Ventes de logements anciens<br><small>cumul sur douze mois</small></div>
-  </div>
-  <div class="hm-schema-etage">Projection</div>
-  <div class="hm-schema-note">L'équation de l'étage 2, recalée sur le dernier chiffre observé.
-    Au-delà des derniers chiffres publiés, chaque indicateur est maintenu à sa dernière valeur.</div>
-  <figcaption class="hm-figure-source">Délais recherchés sur les données, réestimés chaque semaine · Baromètre du Logement</figcaption>
-</figure>`);
+function feuilles() {
+  if (!(R && T && P)) return null;
+  const d = (x) => +new Date(String(x).slice(0, 10) + "T00:00:00Z");
+  const t0 = d(T.series[0].date), t1 = d(P.series[P.series.length - 1].date);
+  const ux = (x) => Math.max(0, Math.min(1, (d(x) - t0) / (t1 - t0)));
+  const echelle = (vals) => {
+    const lo = Math.min(...vals), hi = Math.max(...vals), m = (hi - lo) * 0.08 || 1;
+    return (v) => (v - lo + m) / (hi - lo + 2 * m);
+  };
+  const ligne = (pts, uy) => pts.map(([x, v]) => `${ux(x).toFixed(4)},${uy(v).toFixed(4)}`).join(" ");
+  const dans = (pts) => pts.filter(([x]) => d(x) >= t0);
+  const credit = dans(R.series.filter((r) => r.observed != null).map((r) => [r.date, r.observed]));
+  const yc = echelle(credit.map(([, v]) => v));
+  const intent = dans(donneesSerie("intentions"));
+  const chom = dans(donneesSerie("unemployment"));
+  const yi = echelle(intent.map(([, v]) => v)), yu = echelle(chom.map(([, v]) => v));
+  const ventes = T.series.filter((r) => r.observed != null).map((r) => [r.date, r.observed]);
+  const prev = [[T.series[T.series.length - 1].date, T.series[T.series.length - 1].observed],
+    ...P.series.map((r) => [r.date, r.predicted])];
+  const yv = echelle([...ventes.map(([, v]) => v), ...P.series.map((r) => r.lo), ...P.series.map((r) => r.hi)]);
+  const bande = [...P.series.map((r) => `${ux(r.date).toFixed(4)},${yv(r.hi).toFixed(4)}`),
+    ...[...P.series].reverse().map((r) => `${ux(r.date).toFixed(4)},${yv(r.lo).toFixed(4)}`)].join(" ");
+  return [
+    {nom: "Taux du crédit immobilier", lignes: [{p: ligne(credit, yc), c: "ink"}]},
+    {nom: "Intentions d'achat et chômage", lignes: [{p: ligne(intent, yi), c: "bleu"}, {p: ligne(chom, yu), c: "gris"}]},
+    {nom: "Ventes de logements anciens", lignes: [{p: ligne(ventes, yv), c: "ink"}], prev: ligne(prev, yv), bande},
+  ];
+}
+function donneesSerie(cle) {
+  return (data.lag_sensitivity?.[cle]?.predictor_series ?? []).map((r) => [r.date, r.value]);
+}
+const FEUILLES = feuilles();
+const ETAPES = FEUILLES ? [
+  {titre: "Le crédit", sous: `OAT 10 ans, avance de ${delai(R.lag)}`, feuilles: [0],
+   texte: `Le taux des emprunts de l'État à dix ans bouge d'abord ; le taux du crédit immobilier suit, avec le délai que les banques mettent à le répercuter (${delai(R.lag)}). C'est ce qui rend une partie du crédit connue à l'avance.`},
+  {titre: "Les ventes", sous: "Crédit, intentions d'achat, chômage", feuilles: [1, 2],
+   texte: `Les ventes de logements anciens sont reliées à trois indicateurs, chacun avec son délai : le taux du crédit (${delai(T.lags.kr)}), les intentions d'achat des ménages (${delai(T.lags.ki)}) et le chômage (${delai(T.lags.kc)}).`},
+  {titre: "La projection", sous: "Recalée sur le dernier chiffre", feuilles: [2],
+   texte: "Au-delà des derniers chiffres publiés, chaque indicateur est maintenu à sa dernière valeur. La projection part du dernier chiffre de ventes observé et glisse vers l'équation complète."},
+  {titre: "Jusqu'où se fier", sous: "Rejoué sur le passé", feuilles: [2],
+   texte: "Chaque prévision est rejouée comme si elle avait été faite à l'époque, puis comparée au réel et à une référence naïve : la section suivante donne ce que cela vaut."},
+] : null;
 ```
+
+```js
+// Le dessin et l'accordéon vivent dans UN seul nœud : l'ouverture d'une étape met en avant
+// ses feuilles sans état partagé entre cellules. Sans JavaScript, le texte des étapes reste
+// lisible (details) et le dessin montre les trois feuilles à égalité.
+function couches() {
+  if (!FEUILLES) return html`<span></span>`;
+  const W = 380, DX = 90, DY = 80, PAS = 140, X0 = 20, Y0 = 14;
+  const matrice = (i) => `matrix(${W} 0 ${DX} ${-DY} ${X0} ${Y0 + i * PAS + DY})`;
+  const sheet = (i) => `M${X0},${Y0 + i * PAS + DY} h${W} l${DX},${-DY} h${-W} z`;
+  const couleur = {ink: donnees.realise, bleu: series.blue, gris: ui.greyLine};
+  const dessin = svg`<svg viewBox="0 0 ${X0 + W + DX + 10} ${Y0 + 2 * PAS + DY + 34}" class="hm-couches-svg" role="img"
+      aria-label="Trois feuilles empilées en perspective : le taux du crédit immobilier, les intentions d'achat et le chômage, puis les ventes de logements anciens avec leur prévision.">
+    <g stroke="${ui.subtle}" stroke-dasharray="3 4" fill="none" opacity="0.7">
+      <path d="M${X0},${Y0 + DY} V${Y0 + 2 * PAS + DY}"></path>
+      <path d="M${X0 + W + DX},${Y0} V${Y0 + 2 * PAS}"></path>
+      <path d="M${X0 + W},${Y0 + DY} V${Y0 + 2 * PAS + DY}"></path></g>
+    ${FEUILLES.map((f, i) => svg`<g class="hm-feuille" data-i="${i}">
+      <path d="${sheet(i)}" class="hm-feuille-fond"></path>
+      <g transform="${matrice(i)}" fill="none" stroke-linejoin="round">
+        ${f.bande ? svg`<polygon points="${f.bande}" fill="${donnees.prevision}" fill-opacity="0.16" stroke="none"></polygon>` : ""}
+        ${f.lignes.map((l) => svg`<polyline points="${l.p}" stroke="${couleur[l.c]}" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>`)}
+        ${f.prev ? svg`<polyline points="${f.prev}" stroke="${donnees.prevision}" stroke-width="2.4" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"></polyline>` : ""}
+      </g>
+      <text x="${X0}" y="${Y0 + i * PAS + DY + 18}" class="hm-feuille-nom">${f.nom}</text>
+    </g>`)}
+  </svg>`;
+  const racine = html`<div class="hm-couches">
+    <div class="hm-couches-etapes">${ETAPES.map((e, i) => html`<details data-i="${i}" open=${i === 1}>
+      <summary><span class="hm-etape-titre">${i + 1}. ${e.titre}</span><span class="hm-etape-sous">${e.sous}</span></summary>
+      <p>${e.texte}</p></details>`)}</div>
+    <figure class="hm-couches-fig">${dessin}
+      <figcaption class="hm-figure-source">Courbes réelles du modèle, même axe de temps sur les trois feuilles · délais recherchés sur les données, réestimés chaque semaine</figcaption></figure>
+  </div>`;
+  const mettre = () => {
+    const ouvert = racine.querySelector("details[open]");
+    const actives = ouvert ? ETAPES[+ouvert.dataset.i].feuilles : [0, 1, 2];
+    racine.querySelectorAll(".hm-feuille").forEach((g) => g.classList.toggle("hm-feuille--eteinte", !actives.includes(+g.dataset.i)));
+  };
+  racine.querySelectorAll("details").forEach((det) => det.addEventListener("toggle", () => {
+    if (det.open) racine.querySelectorAll("details").forEach((o) => { if (o !== det) o.open = false; });
+    mettre();
+  }));
+  mettre();
+  return racine;
+}
+display(couches());
+```
+
+## Quelle fiabilité ?
+
+<div class="hm-caption">Chaque prévision depuis 2009 est recalculée avec les seules données
+connues à l'époque, puis comparée au réel et à une prévision naïve qui recopie le dernier
+chiffre. Plus la barre est courte, mieux c'est.</div>
+
+```js
+// FIABILITÉ EN BARRES (maquette du 2026-12-13) : l'erreur moyenne du modèle et celle de la
+// prévision naïve, plage d'horizon par plage, lues dans `horizon_blocks` — les mêmes chiffres
+// que le tableau de la section « Ce qu'on a essayé ». Une barre par mesure, sur une échelle
+// commune à toutes les plages, pour que la lecture soit directe.
+if (data.horizon_blocks && data.horizon_blocks.length) {
+  const max = Math.max(...data.horizon_blocks.flatMap((b) => [b.mape, b.naive_mape]));
+  const rel = V?.reliability;
+  display(html`<div class="hm-barres" role="group" aria-label="Erreur moyenne du modèle et de la prévision naïve, par plage d'horizon">
+    ${data.horizon_blocks.map((b) => html`<div class="hm-barres-plage">
+      <div class="hm-barres-nom">${b.bloc} mois devant</div>
+      <div class="hm-barres-ligne"><span>Le modèle</span><span class="hm-barres-piste"><span class="hm-barre hm-barre--modele" style=${{width: (b.mape / max * 100) + "%"}}></span></span><b>${nf1.format(b.mape)} %</b></div>
+      <div class="hm-barres-ligne"><span>Prévision naïve</span><span class="hm-barres-piste"><span class="hm-barre hm-barre--naive" style=${{width: (b.naive_mape / max * 100) + "%"}}></span></span><b>${nf1.format(b.naive_mape)} %</b></div>
+    </div>`)}
+  </div>`);
+  if (rel) display(html`<p class="hm-caption">À l'échéance du verdict en cours (${V.target_month}),
+    l'erreur moyenne est de ${nf1.format(rel.mape)} %, contre ${nf1.format(rel.naive_mape)} %
+    pour la prévision naïve. <a href="/previsions-passees">Le modèle face au réel</a>.</p>`);
+}
+```
+
+## D'où vient le chiffre du moment
+
+```js
+// La phrase vient de `verdict.deux_lectures`, générée côté export : ce que disent les
+// indicateurs seuls, puis ce que suppose en plus la résorption de l'écart actuel.
+if (V?.deux_lectures) display(html`<div class="hm-note"><p>${V.deux_lectures}</p></div>`);
+```
+
+## Le détail, équation par équation
+
+<div class="hm-caption">Ce qui suit est le détail : mots utilisés, équations, délais retenus,
+projection et contrôles. Le sommaire de droite en donne le plan ; les idées écartées sont en
+fin de page.</div>
 
 <details class="hm-howto">
   <summary>Les mots de cette page</summary>

@@ -62,10 +62,24 @@ const data = await FileAttachment("./data/synthese.json").json();
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
 <!-- hm:reponse:fin -->
+<div class="hm-dep" id="departement">
+<p class="hm-dep-titre">Prix, ventes, construction et habitants de votre département, parmi les 101 comparables sur la <a href="/carte">carte des départements</a>.</p>
+<div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton" onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
+<p class="hm-essayez"><span>Essayez</span> <a href="/departement/69">Rhône</a> <a href="/departement/33">Gironde</a> <a href="/departement/75">Paris</a> <a href="/departement/13">Bouches-du-Rhône</a></p>
+${depMemo ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo, depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →` : `${depMemo.nom} →`)}</p>` : html`<span></span>`}
+</div>
 ${courbeBandeau}
 </div>
 
 </div>
+
+<!--
+  LES SOURCES — une bande statique sous le bandeau (maquette du 2026-12-13, d'après ce que
+  fait Liais : dire d'où viennent les données avant tout le reste). Des noms d'organismes,
+  aucun chiffre ni état : la bande résiste à l'année qui passe.
+-->
+
+<p class="hm-sources"><span class="lead">Sources</span> <b>INSEE</b> <b>SDES</b> (SIT@DEL, ECLN) <b>DGFiP</b> (DVF) <b>IGEDD</b> <b>Banque de France</b> <b>OCDE</b></p>
 
 <!--
   LA PREUVE — une ligne sous le bandeau, réécrite à chaque publication entre les marqueurs
@@ -211,60 +225,35 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
   personne n'a à se ranger dans une case — « par exemple » donne des profils pour que
   chacun s'y reconnaisse, pas une liste fermée. Ces cartes remplacent le catalogue des
   onze pages (déjà dans la barre latérale et le pied de page) et « À qui ça sert », qui
-  arrivait en dernier. SIX cartes depuis le 2026-10-20 (les aides publiques) : cinq
-  laissaient une case vide en bout de seconde ligne, sur trois colonnes.
+  arrivait en dernier. TROIS cartes depuis le 2026-12-13 (maquette « avant et après »), avec
+  une ligne « Aussi » pour les trois autres tâches : six cartes faisaient un mur.
 -->
 
 <div class="hm-pages hm-taches">
   <a class="hm-page-card" href="/previsions">
+    <svg class="ill" viewBox="0 0 200 48" aria-hidden="true"><polyline fill="none" stroke="#1F2A3C" stroke-width="2" points="0,30 50,38 80,18 110,10"/><polyline fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="4 3" points="110,10 200,36"/></svg>
     <span class="t">Anticiper votre activité</span>
     <span class="d">La prévision des ventes anciennes à 12-18 mois et des scénarios à trois leviers.</span>
     <span class="p">Industriels, négoces, directions commerciales, promoteurs.</span>
     <span class="go">Voir la prévision →</span>
   </a>
   <a class="hm-page-card" href="/non-residentiel">
+    <svg class="ill" viewBox="0 0 200 48" aria-hidden="true"><g fill="#1F2A3C"><rect x="0" y="26" width="20" height="22"/><rect x="28" y="14" width="20" height="34"/><rect x="56" y="20" width="20" height="28"/><rect x="84" y="4" width="20" height="44"/></g><g fill="#8794A8"><rect x="112" y="12" width="20" height="36"/><rect x="140" y="22" width="20" height="26"/></g></svg>
     <span class="t">Compter en m²</span>
     <span class="d">Surfaces autorisées et commencées : entrepôts, bureaux, commerces, industrie — et les logements.</span>
     <span class="p">Fabricants de matériaux et d'équipements.</span>
     <span class="go">Voir les surfaces →</span>
   </a>
-  <a class="hm-page-card" href="/donnees">
-    <span class="t">Tester vos ventes</span>
-    <span class="d">Quel indicateur précède vos ventes, et de combien de mois. Le fichier reste chez vous.</span>
-    <span class="p">Contrôle de gestion, planification.</span>
-    <span class="go">Charger un fichier →</span>
-  </a>
   <a class="hm-page-card" href="#departement">
+    <svg class="ill" viewBox="0 0 200 48" aria-hidden="true"><g fill="#E3E6EB" stroke="#8794A8"><rect x="0.5" y="2.5" width="40" height="43"/><rect x="48.5" y="2.5" width="40" height="43"/><rect x="96.5" y="2.5" width="40" height="43" fill="#1F78B4" fill-opacity="0.35"/><rect x="144.5" y="2.5" width="40" height="43"/></g></svg>
     <span class="t">Lire un marché local</span>
     <span class="d">Prix, ventes et constructions des 101 départements.</span>
     <span class="p">Agents, notaires, courtiers, collectivités, particuliers.</span>
     <span class="go">Trouver un département →</span>
   </a>
-  <div class="hm-page-card">
-    <span class="t">Reprendre les chiffres</span>
-    <span class="d">Une fiche à imprimer, les séries en CSV et Excel, les sources datées.</span>
-    <span class="p">Journalistes, analystes, comités de direction.</span>
-    <span class="go"><a href="/telecharger">Télécharger →</a> <a href="/fiche">Fiche du mois →</a></span>
-  </div>
-  <a class="hm-page-card" href="/actualites">
-    <span class="t">Suivre les aides publiques</span>
-    <span class="d">PTZ, MaPrimeRénov', DPE : état de chaque mesure et échéances.</span>
-    <span class="p">Promoteurs, artisans, bailleurs.</span>
-    <span class="go">Voir les aides →</span>
-  </a>
 </div>
 
-<div class="hm-dep" id="departement">
-  <p class="hm-dep-titre">Prix, ventes, construction et habitants de votre département —
-  les 101, comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
-  <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
-    onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
-  ${depMemo
-      ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo,
-          depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →`
-                          : `${depMemo.nom} →`)}</p>`
-    : html`<span></span>`}
-</div>
+<p class="hm-aussi">Aussi : <a href="/telecharger">reprendre les chiffres</a> (<a href="/fiche">fiche du mois</a>, CSV, Excel) · <a href="/donnees">tester vos ventes</a> · <a href="/actualites">suivre les aides publiques</a></p>
 
 ## Le marché en ce moment
 

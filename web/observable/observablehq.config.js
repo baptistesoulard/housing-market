@@ -16,6 +16,7 @@ import {dirname, join} from "node:path";
 // {--hm-xxx: valeur} à plat, à partir des groupes du thème.
 const VARS = Object.entries({
   "font-sans": T.font.sans,
+  "font-serif": T.font.serif,
   bg: T.brand.bg,
   surface: T.brand.surface,
   ink: T.brand.ink,
@@ -74,14 +75,21 @@ const LATIN = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
 const LATIN_EXT = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, " +
   "U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, " +
   "U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF";
+// Source Serif 4 (ajoutée le 2026-12-13, maquette validée) : même famille, même licence
+// (OFL), mêmes fichiers que Google servait, en graisses 400 à 700. Elle ne sert que les
+// titres de l'accueil et de la page Méthode et leurs grands chiffres (`--hm-font-serif`).
 const FONT_FILES = [
-  {file: "source-sans-3-latin-ext.woff2", style: "normal", range: LATIN_EXT},
-  {file: "source-sans-3-latin.woff2", style: "normal", range: LATIN},
-  {file: "source-sans-3-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
-  {file: "source-sans-3-italic-latin.woff2", style: "italic", range: LATIN},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-latin-ext.woff2", style: "normal", range: LATIN_EXT},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-latin.woff2", style: "normal", range: LATIN},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-italic-latin.woff2", style: "italic", range: LATIN},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-latin-ext.woff2", style: "normal", range: LATIN_EXT},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-latin.woff2", style: "normal", range: LATIN},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-italic-latin.woff2", style: "italic", range: LATIN},
 ];
-const FONT_FACES = FONT_FILES.map(({file, style, range}) => `@font-face {
-  font-family: "Source Sans 3"; font-style: ${style}; font-weight: 300 900;
+const FONT_FACES = FONT_FILES.map(({family, weights, file, style, range}) => `@font-face {
+  font-family: "${family}"; font-style: ${style}; font-weight: ${weights};
   font-display: swap; src: url("/fonts/${file}") format("woff2");
   unicode-range: ${range};
 }`).join("\n");
@@ -372,6 +380,43 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-figure-source { color: var(--hm-muted); font-size: var(--fs-note); margin-top: 0.15rem; }
 /* Schéma du modèle (page Méthode) : des boîtes et des flèches en HTML, pas en SVG, pour
    qu'il se réorganise seul sur téléphone (les lignes passent à la ligne). */
+/* --- Page Méthode, première couche (maquette du 2026-12-13) --------------------------------
+   Trois feuilles en perspective (une par étage) à droite, les étapes dépliables à gauche ;
+   la fiabilité en barres. Titres de la page en serif. */
+#observablehq-main:has(> .hm-methode) :is(h1, h2) { font-family: var(--hm-font-serif); font-weight: 500;
+  letter-spacing: -0.01em; }
+#observablehq-main:has(> .hm-methode) h1 { font-size: 2.9rem; line-height: 1.06; }
+#observablehq-main:has(> .hm-methode) h2 { font-size: 2rem; }
+.hm-couches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1rem 2.4rem;
+  align-items: start; margin: 1.2rem 0 1.6rem; }
+@media (max-width: 760px) { .hm-couches { grid-template-columns: minmax(0, 1fr); } }
+.hm-couches-etapes details { border-top: 1px solid var(--hm-border); padding: 0.9rem 0; }
+.hm-couches-etapes details:last-child { border-bottom: 1px solid var(--hm-border); }
+.hm-couches-etapes summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; }
+.hm-couches-etapes summary::-webkit-details-marker { display: none; }
+.hm-etape-titre { font-family: var(--hm-font-serif); font-size: 1.45rem; line-height: 1.2; }
+.hm-etape-sous { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-couches-etapes details[open] .hm-etape-titre { color: var(--hm-accent-text); }
+.hm-couches-etapes summary:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 3px; }
+.hm-couches-etapes p { margin: 0.6rem 0 0; max-width: 32rem; color: var(--hm-ink); }
+.hm-couches-fig { margin: 0; position: sticky; top: 1rem; }
+.hm-couches-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hm-feuille { transition: opacity 0.25s; }
+.hm-feuille--eteinte { opacity: 0.38; }
+.hm-feuille-fond { fill: var(--hm-surface); stroke: var(--hm-border); }
+.hm-feuille-nom { font-size: 13px; font-weight: 700; fill: var(--hm-ink); }
+@media (prefers-reduced-motion: reduce) { .hm-feuille { transition: none; } }
+.hm-barres { display: grid; gap: 1.1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  margin: 0.8rem 0 0.6rem; }
+.hm-barres-nom { font-weight: 700; margin-bottom: 0.35rem; }
+.hm-barres-ligne { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 3.4rem; gap: 0.6rem;
+  align-items: center; font-size: var(--fs-note); margin: 0.2rem 0; }
+.hm-barres-ligne b { text-align: right; }
+.hm-barres-piste { display: block; height: 0.8rem; border-radius: 3px; background: var(--hm-surface); }
+.hm-barre { display: block; height: 100%; border-radius: 3px; }
+.hm-barre--modele { background: var(--hm-accent); }
+.hm-barre--naive { background: var(--hm-grey-line, #8A94A6); }
 .hm-schema { margin: 0.8rem 0 1.1rem; padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--hm-border);
   border-radius: 10px; display: grid; gap: 0.45rem; max-width: 46rem; }
 .hm-schema-etage { font-size: var(--fs-note); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
@@ -628,13 +673,17 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    reperdraient leur blanc pour l'encre de .hm-btn[href]. */
 .hm-btn[href] { color: var(--hm-ink); }
 .hm-btn--primary[href], .hm-btn--primary[href]:visited { color: var(--hm-bg); }
-.hm-hero--band { color: var(--hm-bg); border-radius: 12px; margin: 0 0 2rem;
-  padding: 2.4rem 2.2rem 1.4rem; overflow: hidden;
-  background: var(--hm-ink); }
-.hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
-.hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
+/* Depuis le 2026-12-13 (maquette « Accueil et méthode, avant et après », validée) : le
+   bandeau n'est plus un aplat d'encre mais un fond clair, titre en serif, courbe dans une
+   carte. Les noms de classes (.hm-hero--band, --onband) restent ceux d'avant : le HTML
+   généré par accueil.py n'a pas changé. */
+.hm-hero--band { color: var(--hm-ink); margin: 0 0 1.6rem; padding: 0.4rem 0 0; }
+.hm-hero--band h1 { color: var(--hm-ink); font-family: var(--hm-font-serif); font-weight: 500;
+  font-size: 2.9rem; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance;
+  margin-bottom: 0.9rem; }
+.hm-hero--band .hm-lead { color: var(--hm-ink); max-width: 46rem; }
 .hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: var(--fs-note);
-  font-weight: 700; margin: 0 0 0.8rem; color: var(--hm-bg); opacity: 0.72; }
+  font-weight: 700; margin: 0 0 0.8rem; color: var(--hm-muted); }
 /* Boutons sur fond sombre. Le primaire est BLANC, pas brick : blanc sur brick plafonne
    à 3,9:1, sous le seuil de 4,5:1 qu'exige un libellé de cette taille, alors qu'encre
    sur blanc dépasse 11:1. C'est aussi ce qui le fait ressortir — sur un fond déjà teinté
@@ -651,25 +700,35 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    gabarit JS, un backtick le refermerait et le build échouerait sur une erreur de
    syntaxe sans rapport apparent.) */
 .hm-hero--band .hm-btn--onband-primary,
-.hm-hero--band .hm-btn--onband-primary:visited { background: var(--hm-bg);
-  border-color: var(--hm-bg); color: var(--hm-ink); }
+.hm-hero--band .hm-btn--onband-primary:visited { background: var(--hm-accent);
+  border-color: var(--hm-accent); color: var(--hm-bg); }
 .hm-hero--band .hm-btn--onband-primary:hover,
 .hm-hero--band .hm-btn--onband-primary:focus-visible {
-  background: var(--hm-surface); border-color: var(--hm-surface); color: var(--hm-ink); }
+  background: var(--hm-accent-text); border-color: var(--hm-accent-text); color: var(--hm-bg); }
 .hm-hero--band .hm-btn--onband,
-.hm-hero--band .hm-btn--onband:visited { background: transparent; color: var(--hm-bg);
-  border-color: color-mix(in srgb, var(--hm-bg) 55%, transparent); }
+.hm-hero--band .hm-btn--onband:visited { background: transparent; color: var(--hm-ink);
+  border-color: var(--hm-border); }
 .hm-hero--band .hm-btn--onband:hover,
 .hm-hero--band .hm-btn--onband:focus-visible {
-  background: color-mix(in srgb, var(--hm-bg) 14%, transparent);
-  border-color: var(--hm-bg); color: var(--hm-bg); }
-.hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-bg); }
+  background: var(--hm-surface); border-color: var(--hm-ink); color: var(--hm-ink); }
+.hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-accent); }
 /* La preuve sous le bandeau : UNE ligne, l'erreur du modèle face à la naïve. */
-.hm-preuve { font-size: var(--fs-note); color: var(--hm-muted); margin: -1.2rem 0 2rem; }
-.hm-preuve .n { font-weight: 700; color: var(--hm-ink); }
+/* Les sources, puis la preuve : deux bandes sous le bandeau (maquette du 2026-12-13). */
+.hm-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.4rem;
+  margin: 1.4rem 0 0; padding: 0.8rem 1rem; background: var(--hm-surface);
+  border-top: 1px solid var(--hm-border); border-bottom: 1px solid var(--hm-border);
+  font-size: var(--fs-note); color: var(--hm-muted); max-width: none; }
+.hm-sources b { color: var(--hm-ink); font-size: var(--fs-texte); }
+.hm-sources .lead { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+.hm-preuve { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem;
+  font-size: var(--fs-texte); color: var(--hm-muted); margin: 0 0 2.2rem; padding: 1.2rem 0;
+  border-bottom: 1px solid var(--hm-border); max-width: none; }
+.hm-preuve .n { font-family: var(--hm-font-serif); font-size: 2.8rem; font-weight: 500;
+  line-height: 1; color: var(--hm-accent-text); }
+.hm-preuve .d { flex: 1 1 22rem; max-width: 36rem; color: var(--hm-ink); line-height: 1.45; }
 @media (max-width: 640px) {
   .hm-hero--band { padding: 1.4rem 1.1rem 1rem; border-radius: 12px; }
-  .hm-hero--band h1 { font-size: var(--fs-section); }
+  .hm-hero--band h1 { font-size: 2rem; }
 }
 /* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
    non comme un fond de page. */
@@ -758,39 +817,49 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 0; }
 /* Ordre : la réponse, la courbe, puis l'hypothèse repliée sur toute la largeur. */
-.hm-hero-grille > * { order: 2; }
-.hm-hero-grille > .hm-reponse { order: 1; }
-.hm-hero-grille > details { order: 3; grid-column: 1 / -1; }
-@container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
+.hm-hero-grille > .hm-reponse { grid-column: 1; grid-row: 1; }
+.hm-hero-grille > .hm-dep { grid-column: 1; grid-row: 2; align-self: start; }
+.hm-hero-grille > .hm-hero-courbe { grid-column: 2; grid-row: 1 / span 2; }
+.hm-hero-grille > details { grid-column: 1 / -1; grid-row: 3; }
+@container (max-width: 760px) {
+  .hm-hero-grille { grid-template-columns: minmax(0, 1fr); }
+  .hm-hero-grille > .hm-reponse, .hm-hero-grille > .hm-dep, .hm-hero-grille > .hm-hero-courbe,
+  .hm-hero-grille > details { grid-column: 1; grid-row: auto; }
+  .hm-hero-grille > .hm-hero-courbe { order: 2; }
+  .hm-hero-grille > .hm-dep { order: 3; }
+  .hm-hero-grille > details { order: 4; }
+}
 .hm-reponse { margin: 0; max-width: 34rem; }
-.hm-reponse p { color: var(--hm-bg); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem;
-  opacity: 0.92; }
-.hm-reponse strong { color: var(--hm-bg); }
-.hm-reponse .hm-reponse-chiffre { opacity: 1; margin: 0 0 1rem; }
-.hm-reponse-chiffre .n { display: block; font-size: 4.6rem; font-weight: 700; line-height: 1;
-  letter-spacing: -1.5px; white-space: nowrap; margin: 0 0 0.35rem; }
+.hm-reponse p { color: var(--hm-ink); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
+.hm-reponse strong { color: var(--hm-ink); }
+.hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; }
+.hm-reponse-chiffre .n { display: block; font-family: var(--hm-font-serif); font-style: italic;
+  font-size: 4.6rem; font-weight: 500; color: var(--hm-accent-text); line-height: 1;
+  letter-spacing: -0.02em; white-space: nowrap; margin: 0 0 0.35rem; }
 .hm-reponse-chiffre .l { display: block; font-size: var(--fs-texte); line-height: 1.45; }
 .hm-reponse-chiffre .l strong { display: block; font-size: var(--fs-section); line-height: 1.3;
   text-wrap: balance; }
-.hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
+.hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; color: var(--hm-muted); }
 .hm-reponse .hm-actions { margin: 0; }
-.hm-reponse-pourquoi { margin: 0; padding-top: 0.8rem; color: var(--hm-bg);
-  border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent); }
-.hm-reponse-pourquoi p { color: var(--hm-bg); opacity: 0.9; margin: 0.6rem 0 0; max-width: 46rem; }
-.hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: var(--fs-texte); }
+.hm-reponse-pourquoi { margin: 0; padding-top: 0.8rem; color: var(--hm-ink);
+  border-top: 1px solid var(--hm-border); }
+.hm-reponse-pourquoi p { color: var(--hm-ink); margin: 0.6rem 0 0; max-width: 46rem; }
+.hm-reponse-pourquoi summary { color: var(--hm-ink); cursor: pointer; text-decoration: underline; font-size: var(--fs-texte); }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
   list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
 .hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
 .hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
 .hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; }
+.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); color: var(--hm-muted); }
 /* La courbe de la prévision, sur le bandeau. Couleurs : jeton bandeau de theme.json. */
-.hm-hero-courbe { margin: 0; }
+.hm-hero-courbe { margin: 0; border: 1px solid var(--hm-border); border-radius: 10px;
+  padding: 0.9rem 1.1rem 0.6rem; background: var(--hm-bg);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--hm-ink) 10%, transparent); }
 .hm-hero-courbe-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.6px;
-  text-transform: uppercase; color: var(--hm-bg); opacity: 0.75; margin: 0 0 0.2rem; }
+  text-transform: uppercase; color: var(--hm-muted); margin: 0 0 0.2rem; }
 .hm-hero-courbe svg { display: block; overflow: visible; }
-.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-bg); opacity: 0.85;
+.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-ink);
   margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
 .hm-hero-courbe-legende > span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .hm-hero-courbe-legende .trait, .hm-hero-courbe-legende .pointille { display: inline-block;
@@ -798,8 +867,23 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero-courbe-legende .pointille { border-top-style: dashed;
   border-top-color: var(--hm-bandeau-prevision); }
 .hm-hero--band .hm-hero-courbe-legende a, .hm-hero--band .hm-hero-courbe-legende a:visited {
-  color: var(--hm-bg); }
+  color: var(--hm-accent-text); font-weight: 700; }
 @media (max-width: 640px) { .hm-reponse-chiffre .n { font-size: 3.6rem; } }
+/* La recherche de département, sous la réponse du bandeau (la barre « adresse » de Liais,
+   en version département) ; les suggestions sont des liens simples. */
+.hm-hero--band .hm-dep { border: 0; background: none; padding: 0; margin: 0; }
+.hm-hero--band .hm-dep .hm-dep-titre { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-hero--band .hm-dep-bouton { background: var(--hm-accent); }
+.hm-essayez { margin: 0.5rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); display: flex;
+  flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; max-width: none; }
+.hm-essayez a { padding: 0.1rem 0.6rem; border-radius: 4px; background: var(--hm-surface);
+  color: var(--hm-ink); text-decoration: underline; }
+/* Titres en serif sur l'accueil (maquette du 2026-12-13). */
+#observablehq-main:has(> .hm-hero) > h2 { font-family: var(--hm-font-serif); font-weight: 500;
+  font-size: 2rem; letter-spacing: -0.01em; }
+.hm-taches .t { font-family: var(--hm-font-serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; }
+.hm-taches .ill { display: block; width: 100%; height: 3rem; margin: 0 0 0.5rem; }
+.hm-aussi { font-size: var(--fs-texte); margin: 0.2rem 0 1.6rem; max-width: none; }
 /* Le sélecteur de département, sous les cartes. */
 .hm-dep { border: 1px solid var(--hm-border); border-radius: 12px; background: var(--hm-surface);
   padding: 0.9rem 1.1rem 0.4rem; margin: 0 0 2rem; }
