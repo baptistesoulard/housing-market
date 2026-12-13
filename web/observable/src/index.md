@@ -195,7 +195,7 @@ const champDep = Inputs.text({
   placeholder: "Nom ou numéro — Rhône, 69…",
   datalist: DEPS.map(libelleDep),
   autocomplete: "off",
-  width: 320,
+  width: 240,
 });
 // Le bouton et la touche Entrée font la même chose ; une saisie incomprise ramène au champ.
 function ouvrirDep() {

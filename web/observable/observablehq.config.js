@@ -414,9 +414,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   align-items: center; font-size: var(--fs-note); margin: 0.2rem 0; }
 .hm-barres-ligne b { text-align: right; }
 .hm-barres-piste { display: block; height: 0.8rem; border-radius: 3px; background: var(--hm-surface); }
-.hm-barre { display: block; height: 100%; border-radius: 3px; }
-.hm-barre--modele { background: var(--hm-accent); }
-.hm-barre--naive { background: var(--hm-grey-line, #8A94A6); }
+.hm-barreh { display: block; height: 100%; border-radius: 3px; }
+.hm-barreh--modele { background: var(--hm-accent); }
+.hm-barreh--naive { background: var(--hm-greyline, #8A94A6); }
 .hm-schema { margin: 0.8rem 0 1.1rem; padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--hm-border);
   border-radius: 10px; display: grid; gap: 0.45rem; max-width: 46rem; }
 .hm-schema-etage { font-size: var(--fs-note); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
@@ -714,6 +714,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-accent); }
 /* La preuve sous le bandeau : UNE ligne, l'erreur du modèle face à la naïve. */
 /* Les sources, puis la preuve : deux bandes sous le bandeau (maquette du 2026-12-13). */
+#observablehq-main > p.hm-sources, #observablehq-main > p.hm-preuve { max-width: none; }
 .hm-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.4rem;
   margin: 1.4rem 0 0; padding: 0.8rem 1rem; background: var(--hm-surface);
   border-top: 1px solid var(--hm-border); border-bottom: 1px solid var(--hm-border);

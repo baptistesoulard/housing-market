@@ -132,7 +132,11 @@ function feuilles() {
   const dans = (pts) => pts.filter(([x]) => d(x) >= t0);
   const credit = dans(R.series.filter((r) => r.observed != null).map((r) => [r.date, r.observed]));
   const yc = echelle(credit.map(([, v]) => v));
-  const intent = dans(donneesSerie("intentions"));
+  // Les intentions d'achat sont très bruitées d'un mois à l'autre : moyenne sur six mois,
+  // pour le dessin seulement (la légende le dit).
+  const brut = donneesSerie("intentions");
+  const lisse = brut.map(([x], i) => [x, brut.slice(Math.max(0, i - 5), i + 1).reduce((a, [, v]) => a + v, 0) / Math.min(i + 1, 6)]);
+  const intent = dans(lisse);
   const chom = dans(donneesSerie("unemployment"));
   const yi = echelle(intent.map(([, v]) => v)), yu = echelle(chom.map(([, v]) => v));
   const ventes = T.series.filter((r) => r.observed != null).map((r) => [r.date, r.observed]);
@@ -169,7 +173,7 @@ const ETAPES = FEUILLES ? [
 // lisible (details) et le dessin montre les trois feuilles à égalité.
 function couches() {
   if (!FEUILLES) return html`<span></span>`;
-  const W = 380, DX = 90, DY = 80, PAS = 140, X0 = 20, Y0 = 14;
+  const W = 360, DX = 110, DY = 96, PAS = 150, X0 = 20, Y0 = 14;
   const matrice = (i) => `matrix(${W} 0 ${DX} ${-DY} ${X0} ${Y0 + i * PAS + DY})`;
   const sheet = (i) => `M${X0},${Y0 + i * PAS + DY} h${W} l${DX},${-DY} h${-W} z`;
   const couleur = {ink: donnees.realise, bleu: series.blue, gris: ui.greyLine};
@@ -194,7 +198,7 @@ function couches() {
       <summary><span class="hm-etape-titre">${i + 1}. ${e.titre}</span><span class="hm-etape-sous">${e.sous}</span></summary>
       <p>${e.texte}</p></details>`)}</div>
     <figure class="hm-couches-fig">${dessin}
-      <figcaption class="hm-figure-source">Courbes réelles du modèle, même axe de temps sur les trois feuilles · délais recherchés sur les données, réestimés chaque semaine</figcaption></figure>
+      <figcaption class="hm-figure-source">Courbes réelles du modèle, même axe de temps sur les trois feuilles (intentions d'achat lissées sur six mois pour le dessin) · délais recherchés sur les données, réestimés chaque semaine</figcaption></figure>
   </div>`;
   const mettre = () => {
     const ouvert = racine.querySelector("details[open]");
@@ -228,8 +232,8 @@ if (data.horizon_blocks && data.horizon_blocks.length) {
   display(html`<div class="hm-barres" role="group" aria-label="Erreur moyenne du modèle et de la prévision naïve, par plage d'horizon">
     ${data.horizon_blocks.map((b) => html`<div class="hm-barres-plage">
       <div class="hm-barres-nom">${b.bloc} mois devant</div>
-      <div class="hm-barres-ligne"><span>Le modèle</span><span class="hm-barres-piste"><span class="hm-barre hm-barre--modele" style=${{width: (b.mape / max * 100) + "%"}}></span></span><b>${nf1.format(b.mape)} %</b></div>
-      <div class="hm-barres-ligne"><span>Prévision naïve</span><span class="hm-barres-piste"><span class="hm-barre hm-barre--naive" style=${{width: (b.naive_mape / max * 100) + "%"}}></span></span><b>${nf1.format(b.naive_mape)} %</b></div>
+      <div class="hm-barres-ligne"><span>Le modèle</span><span class="hm-barres-piste"><span class="hm-barreh hm-barreh--modele" style="width: ${b.mape / max * 100}%"></span></span><b>${nf1.format(b.mape)} %</b></div>
+      <div class="hm-barres-ligne"><span>Prévision naïve</span><span class="hm-barres-piste"><span class="hm-barreh hm-barreh--naive" style="width: ${b.naive_mape / max * 100}%"></span></span><b>${nf1.format(b.naive_mape)} %</b></div>
     </div>`)}
   </div>`);
   if (rel) display(html`<p class="hm-caption">À l'échéance du verdict en cours (${V.target_month}),
