@@ -714,7 +714,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-accent); }
 /* La preuve sous le bandeau : UNE ligne, l'erreur du modèle face à la naïve. */
 /* Les sources, puis la preuve : deux bandes sous le bandeau (maquette du 2026-12-13). */
-#observablehq-main > p.hm-sources, #observablehq-main > p.hm-preuve { max-width: none; }
+#observablehq-main > p.hm-sources, #observablehq-main > p.hm-preuve { max-width: none; width: auto; box-sizing: border-box; }
 .hm-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.4rem;
   margin: 1.4rem 0 0; padding: 0.8rem 1rem; background: var(--hm-surface);
   border-top: 1px solid var(--hm-border); border-bottom: 1px solid var(--hm-border);
