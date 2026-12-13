@@ -108,6 +108,11 @@ Règles :
   statiques). Les retirer se fait dans une régénération délibérée, pas au détour d'autre
   chose.
 
+- **Pages en attente** (2026-12-13) : `/actualites` (Aides & dispositifs) et `/donnees`
+  (Confronter vos ventes) servent une page générique « en cours de construction » ; leur
+  contenu complet est dans `web/observable/en-attente/` (hors build, voir son LISEZMOI), les
+  adresses ne changent pas. Les tests de structure ne les couvrent plus tant qu'elles y sont.
+
 ## Texte statique : aucun chiffre, aucun état
 
 Accueil, À propos, mentions légales et les chapeaux de toutes les pages sont du **HTML
