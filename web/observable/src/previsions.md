@@ -605,3 +605,6 @@ les prix, les ventes et les logements mis en chantier réellement observés. Pou
 cette prévision avec <b>vos</b> ventes, voir la page
 <a href="./donnees">Confronter vos ventes</a> — le fichier reste dans votre navigateur.
 </div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

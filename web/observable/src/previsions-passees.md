@@ -622,3 +622,6 @@ if (CMP) display(html`<p class="hm-caption">Le détail du protocole et toutes le
   <a class="hm-shortcut" href="/methode-prevision">La méthode de la prévision</a>
   <a class="hm-shortcut" href="/a-propos">Les sources</a>
 </div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

@@ -336,3 +336,6 @@ function figure({titre, sous_titre, ...opts}) {
 </div>
 
 <div class="hm-meta">Sources et méthode : <a href="/a-propos">À propos</a>.</div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

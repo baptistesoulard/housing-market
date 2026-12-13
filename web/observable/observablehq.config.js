@@ -119,6 +119,26 @@ h1 { font-size: var(--fs-titre); font-weight: 700; line-height: 1.15; letter-spa
 #observablehq-main > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta, .hm-enbref,
                          .hm-takeaways, .hm-note, .hm-privacy, .hm-api-offline, .hm-absence,
                          .hm-legende-etat, .hm-lead) { max-width: var(--hm-prose); }
+/* --- Pages à encarts : titre à gauche, texte à droite (maquette B validée le 2026-12-13) ---
+   Sur les pages qui portent un marqueur .hm-edito, la colonne de 64 rem se coupe en deux : le
+   texte occupe la colonne de droite (42 rem, la mesure de lecture), dont le bord droit tombe
+   exactement sur celui des encarts ; un titre de section suivi de texte se place à sa gauche.
+   Graphiques, grilles et tableaux restent sur toute la largeur. Sous 1280 px (la colonne de
+   gauche serait trop étroite) et sur téléphone, rien ne change : tout s'empile. */
+@media (min-width: 1280px) {
+  #observablehq-main:has(> .hm-edito) { display: grid; column-gap: 2rem;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, var(--hm-prose)); }
+  #observablehq-main:has(> .hm-edito) > * { grid-column: 1 / -1; }
+  #observablehq-main:has(> .hm-edito) > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta,
+      .hm-note, .hm-enbref, .hm-takeaways, .hm-lead, .hm-legende-etat, .hm-privacy, .hm-absence,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p, ul))) { grid-column: 2; }
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))) { grid-column: 1; }
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))),
+  #observablehq-main:has(> .hm-edito) > :is(h2, h3) + :is(p, .hm-caption, .hm-meta, .hm-enbref,
+      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p))) { align-self: baseline; }
+}
 main h2 { font-size: var(--fs-section); font-weight: 700; line-height: 1.25; margin-top: 2.8rem; margin-bottom: 0.5rem; }
 main h3 { font-size: var(--fs-texte); font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
 /* Sélecteur [href], pas juste l'élément : le thème Observable pose déjà une règle sur ce

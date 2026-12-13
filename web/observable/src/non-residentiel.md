@@ -239,3 +239,6 @@ if (R) display(html`<div class="hm-caption">Données brutes par région, cumul d
 <p><b>L'entretien et la rénovation.</b> Seules figurent les surfaces de plancher créées par des travaux soumis à autorisation d'urbanisme. L'entretien, la rénovation ou le réaménagement de locaux existants n'y apparaissent pas.</p>
 <p><b>Le détail local, à la même précision.</b> Les régions et les départements ne sont publiés qu'en données brutes, et un département compte assez peu de grands chantiers pour qu'un seul fasse varier son chiffre d'une année sur l'autre. Leur détail se lit en niveau et sur plusieurs années, pas comme une tendance.</p>
 </div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>

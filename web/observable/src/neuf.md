@@ -490,3 +490,6 @@ if (TR) display(html`<details class="hm-howto">
 ```
 
 <div class="hm-meta">Source : SDES — SIT@DEL2 (CVS-CJO), France entière</div>
+
+<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
+<div class="hm-edito" hidden></div>
