@@ -1,0 +1,100 @@
+[
+ {
+  "page": "/",
+  "format": "bureau",
+  "capture": "accueil-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/",
+  "format": "mobile",
+  "capture": "accueil-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/carte",
+  "format": "bureau",
+  "capture": "carte-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/carte",
+  "format": "mobile",
+  "capture": "carte-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/fiche",
+  "format": "bureau",
+  "capture": "fiche-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/fiche",
+  "format": "mobile",
+  "capture": "fiche-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/previsions",
+  "format": "bureau",
+  "capture": "previsions-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/previsions",
+  "format": "mobile",
+  "capture": "previsions-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/departement/75",
+  "format": "bureau",
+  "capture": "departement_75-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/departement/75",
+  "format": "mobile",
+  "capture": "departement_75-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/a-propos",
+  "format": "bureau",
+  "capture": "a-propos-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/a-propos",
+  "format": "mobile",
+  "capture": "a-propos-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/methode-prevision",
+  "format": "bureau",
+  "capture": "methode-prevision-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/methode-prevision",
+  "format": "mobile",
+  "capture": "methode-prevision-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
