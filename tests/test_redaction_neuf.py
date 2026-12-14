@@ -9,7 +9,7 @@ import redaction_neuf as R  # noqa: E402
 
 def test_surface_mix_ou_taille():
     assert R.titre_surface(-6.2, -3.5, 76, 86) == \
-        "Moins de m² par logement : le mélange bascule vers les petits logements."
+        "Moins de m² par logement\u00a0: le mélange bascule vers les petits logements."
     assert R.titre_surface(-1, 4, 90, 86).endswith("chaque type de logement grandit.")
     assert R.titre_surface(-1, 1, 86.2, 86).startswith("Autant de m²")
 

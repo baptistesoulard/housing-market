@@ -8,7 +8,7 @@ import redaction_credit as R  # noqa: E402
 
 
 def test_volume():
-    assert R.titre_volume(156.2, 0.6) == "156 Md€ de crédits nouveaux sur un an : un volume stable."
+    assert R.titre_volume(156.2, 0.6) == "156 Md€ de crédits nouveaux sur un an\u00a0: un volume stable."
     assert R.titre_volume(140, -12.4).endswith("en baisse de 12 %.")
 
 

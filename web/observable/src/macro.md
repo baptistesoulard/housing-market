@@ -100,7 +100,7 @@ function creditCum(w) {
   const meta = [{name: "Total (y.c. renégo.)", color: series.green}];
   if (cr.has_split) {
     rows.push(...filterYears(cr.cum, rangeM).filter((d) => d.pure != null).map((d) => ({date: d.date, series: "Hors renégociations", value: d.pure})));
-    meta.push({name: "Hors renégociations", color: series.ink, dash: true});
+    meta.push({name: "Hors renégociations", color: series.blue});
   }
   return multiLine({rows, meta, yLabel: "Md€", valueFmt: (v) => nf0.format(v), ...(w ? {width: w} : {}), filename: "macro-credits-production-cumulee",
     titre: "Production de crédits à l'habitat sur 12 mois", sousTitre: "Cumul sur 12 mois glissants, en milliards d'euros", source: SOURCE_CREDITS});

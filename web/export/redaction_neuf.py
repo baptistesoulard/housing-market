@@ -13,7 +13,7 @@ _NBSP = "\u00a0"
 def _insecable(f):
     def g(*a, **k):
         r = f(*a, **k)
-        return r.replace(" %", _NBSP + "%") if isinstance(r, str) else r
+        return r.replace(" %", _NBSP + "%").replace(" :", _NBSP + ":") if isinstance(r, str) else r
     g.__name__, g.__doc__ = f.__name__, f.__doc__
     return g
 

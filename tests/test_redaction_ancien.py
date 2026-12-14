@@ -1,6 +1,6 @@
 """Les titres générés de la page Ancien (`redaction_ancien`), sur des faits fabriqués.
 
-Maquette du 2026-12-14 : chaque écran porte la conclusion de son graphique, jamais un titre
+Maquette du 2026-12-14\u00a0: chaque écran porte la conclusion de son graphique, jamais un titre
 figé qui deviendrait faux au prochain chiffre.
 """
 import sys
@@ -13,7 +13,7 @@ import redaction_ancien as R  # noqa: E402
 
 def test_titre_volume_plateau_puis_sens():
     assert R.titre_volume(947_000, {"months": 11}, 0.5) == \
-        "947 000 ventes sur un an : l'ancien plafonne depuis onze mois."
+        "947 000 ventes sur un an\u00a0: l'ancien plafonne depuis onze mois."
     assert R.titre_volume(947_000, None, 0.5).endswith("l'ancien est stable.")
     assert R.titre_volume(947_000, None, 6).endswith("l'ancien progresse sur un an.")
     assert R.titre_volume(947_000, None, -6).endswith("l'ancien recule sur un an.")

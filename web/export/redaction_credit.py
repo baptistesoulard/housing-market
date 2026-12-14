@@ -16,7 +16,7 @@ def titre_volume(md: float, yoy: float) -> str:
     """Les crédits nouveaux (hors renégociations) sur douze mois, et leur sens sur un an."""
     tete = f"{md:.0f}{_NBSP}Md€ de crédits nouveaux sur un an"
     if abs(yoy) < 2:
-        return f"{tete} : un volume stable."
+        return f"{tete}{_NBSP}: un volume stable."
     return f"{tete}, {'en hausse' if yoy > 0 else 'en baisse'} de {_fr(yoy)}{_NBSP}%."
 
 
