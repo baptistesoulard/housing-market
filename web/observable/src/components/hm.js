@@ -676,7 +676,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
   const aucune = geo.features.some((f) => val(f).v == null);
   const temoin = aucune ? html`<span class="hm-carte-nd">${svg`<svg width="16" height="12"
       aria-hidden="true">${hachures(motif + "-l")}<rect width="16" height="12"
-      fill=${"url(#" + motif + "-l)"} stroke=${carte.cadre}/></svg>`} non renseigné</span>` : "";
+      fill=${"url(#" + motif + "-l)"} stroke=${carte.cadre} /></svg>`} non renseigné</span>` : "";
   return html`<div class="hm-carte">
     <div class="hm-carte-legende">${legende}${temoin}</div>
     ${plot}
@@ -686,7 +686,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
 // Le motif des départements sans valeur : des hachures, et non un aplat gris.
 function hachures(id) {
   return svg`<defs><pattern id=${id} width="6" height="6" patternUnits="userSpaceOnUse"
-      patternTransform="rotate(45)"><rect width="6" height="6" fill=${carte.hachures_fond}/>
+      patternTransform="rotate(45)"><rect width="6" height="6" fill=${carte.hachures_fond} />
       <line x1="0" y1="0" x2="0" y2="6" stroke=${carte.sans_donnee} stroke-width="1.2"/>
     </pattern></defs>`;
 }

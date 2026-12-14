@@ -337,7 +337,7 @@ if (W) display(html`<section class="hm-ecran">
     ${k1(W.depuis.valeur)} à ${k1(W.cible.valeur)} ventes sur douze mois, soit
     <b>${signe(mouvement)}</b>.${phraseCle()}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Le mouvement, facteur par facteur →</a></div>
-  <figure>${graphiqueDecomposition(Math.min(width, 620))}
+  <figure>${resize((w) => graphiqueDecomposition(Math.min(w, 620)))}
     <figcaption>Du dernier chiffre publié au mois visé, en ventes sur douze mois ; une marche plate : l'indicateur ne bouge pas d'ici là, le modèle le reporte à plat · IGEDD, Banque de France, INSEE ; modèle du site</figcaption></figure>
 </section>`);
 ```
