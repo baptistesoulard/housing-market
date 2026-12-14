@@ -63,7 +63,7 @@ function frequence(p) {
 }
 const H6 = RETRO.horizons.find((h) => h.horizon === 6);
 const H12 = RETRO.horizons.find((h) => h.horizon === 12);
-const pctT = (v) => `${nf1.format(v)} %`;
+const pctT = (v) => `${v.toLocaleString("fr-FR", {minimumFractionDigits: 1, maximumFractionDigits: 1})} %`;
 if (H6) display(html`<p class="hm-une">À six mois, le modèle se trompe de ${pctT(H6.mape)}
   en moyenne ; une prévision naïve, de ${pctT(H6.naive_mape)}.</p>`);
 if (H12) display(html`<p class="hm-sous-une">À douze mois, il annonce le bon sens du marché
@@ -265,10 +265,11 @@ const EP_EN_COURS = EP.length ? EP[EP.length - 1] : null;
 // nomme les épisodes perdants depuis le tableau, jamais en texte statique : ils changent
 // avec les données.
 function courbeEpisodes(w) {
-  const court = w < 520;
-  const lib = (e) => court ? e.label.split(" · ")[0] : e.label;
+  // Les années seules en libellé (le nom de l'épisode est dans la vignette) : en colonne,
+  // les noms complets étaient coupés.
+  const lib = (e) => e.label.split(" · ")[0];
   const plot = Plot.plot({
-    width: w, height: 42 + EP.length * 38, marginLeft: court ? 72 : 210, marginRight: 64, marginTop: 10,
+    width: w, height: 42 + EP.length * 38, marginLeft: 64, marginRight: 64, marginTop: 10,
     x: {label: "Erreur moyenne (%)", grid: true, ticks: 4, domain: [0, Math.max(...EP.map((e) => e.naive_mape)) * 1.1]},
     y: {label: null, domain: EP.map(lib)},
     marks: [

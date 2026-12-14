@@ -119,7 +119,9 @@ const moisObserve = dernierMois ? moisIso(dernierMois) : "—";
 // celle de l'échéance annoncée ; les autres sont sur les pages Méthode et Face au réel.
 if (V) {
   document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
-  display(html`<p class="hm-une">${V.sentence}</p>`);
+  // Jamais de coupure dans un nombre (« 888 / 000 ») ni avant « % » ou « : ».
+  const une = V.sentence.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0").replace(/ ([%:])/g, "\u00a0$1");
+  display(html`<p class=${une.length > 90 ? "hm-une hm-une--long" : "hm-une"}>${une}</p>`);
   display(html`<p class="hm-sous-une">Fourchette probable : de ${k10(V.lo)} à ${k10(V.hi)}
     ventes, huit fois sur dix.${EP_PERD
     ? html` Mais dans l'épisode en cours, il fait moins bien qu'une prévision naïve.` : ""}</p>`);
@@ -254,7 +256,7 @@ function titrePourquoi() {
   const sens = mouvement < 0 ? "Le recul" : "La hausse";
   const premier = [...CONTRIB].sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0];
   return premier.cle === "ecart"
-    ? `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout d'une hypothèse : l'écart du marché à ses moteurs se résorbe.`
+    ? `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout d'une hypothèse\u00a0: l'écart du marché à ses moteurs se résorbe.`
     : `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout ${DE[premier.cle]}.`;
 }
 function phraseCle() {
@@ -279,8 +281,8 @@ function graphiqueDecomposition(w) {
   const marge = etendue * 0.22;   // place pour l'étiquette au bout des barres courtes
   const domaine = [Math.min(0, ...vals) - marge, Math.max(0, ...vals) + marge];
   const plot = Plot.plot({
-    width: w, height: 44 * rows.length + 30, marginLeft: court ? 120 : 200, marginRight: 24,
-    x: {label: null, grid: true, domain: domaine, ticks: 4, tickFormat: (v) => signe(v, nf0.format)},
+    width: w, height: 44 * rows.length + 30, marginLeft: court ? 136 : 200, marginRight: 24,
+    x: {label: null, grid: true, domain: domaine, ticks: court ? 3 : 4, tickFormat: (v) => signe(v, nf0.format)},
     y: {label: null, domain: rows.map((d) => d.nom)},
     marks: [
       Plot.barX(rows, {y: "nom", x: "v", fillOpacity: 0.9,

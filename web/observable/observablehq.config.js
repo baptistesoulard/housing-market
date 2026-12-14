@@ -261,6 +261,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-une { font-family: var(--hm-font-serif); font-size: 2.75rem; font-weight: 500; line-height: 1.1;
   letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.9rem; max-width: 52rem; }
 #observablehq-main .hm-une { max-width: 52rem; }
+/* Un titre généré long (le verdict de la prévision) : un cran plus petit, surtout sur téléphone. */
+.hm-une--long { font-size: 2.2rem; }
+@media (max-width: 640px) { .hm-une { font-size: 2.1rem; } .hm-une--long { font-size: 1.7rem; } }
 .hm-lead-court { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.55; }
 .hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--hm-accent-text); margin: 0 0 0.4rem; }
@@ -606,9 +609,9 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 #observablehq-sidebar > ol:first-child > li::before { display: none; }
 #observablehq-sidebar > ol:first-child > li > a {
   height: auto; align-items: center; gap: 0.55rem;
-  padding: 0.1rem 2rem 0.1rem 1.5rem;
-  color: var(--hm-ink); font-family: var(--hm-font-serif); font-size: 1.08rem; font-weight: 600;
-  letter-spacing: -0.1px; background: none; }
+  padding: 0.1rem 1rem 0.1rem 1.5rem;
+  color: var(--hm-ink); font-family: var(--hm-font-serif); font-size: 1.04rem; font-weight: 600;
+  letter-spacing: -0.2px; white-space: nowrap; background: none; }
 #observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-accent-text); }
 #observablehq-sidebar > ol:first-child > li > a::before {
   content: ""; flex: none; width: 26px; height: 26px;
