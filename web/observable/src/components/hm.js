@@ -756,7 +756,7 @@ export function positionNormale(c) {
   if (p) {
     const a = x(z), b = x(p.z), d = b > a ? 1 : -1;
     proj = svg`<line x1="${a + 8 * d}" x2="${b - 8 * d}" y1="22" y2="22" stroke="${donnees.prevision}" stroke-width="2" stroke-dasharray="4 3"></line>
-      <circle cx="${b}" cy="22" r="6" fill="#fff" stroke="${donnees.prevision}" stroke-width="2.5"></circle>
+      <circle cx="${b}" cy="22" r="6" fill="#fff" stroke="${donnees.prevision}" stroke-width="1.25"></circle>
       <text x="${b}" y="9" font-size="11" font-weight="700" fill="${donnees.prevision}" text-anchor="middle">${p.mois}</text>`;
   }
   return svg`<svg viewBox="0 0 280 46" class="hm-position" role="img"
