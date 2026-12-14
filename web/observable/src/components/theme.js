@@ -2,8 +2,8 @@
 // Source de vérité : web/theme.json  ·  régénérer : python web/export/web_export.py
 export const THEME = {
   "brand": {
-    "bg": "#FFFFFF",
-    "surface": "#F6F7F9",
+    "bg": "#F6F3EC",
+    "surface": "#EEE9DF",
     "ink": "#1F2A3C",
     "accent": "#C2410C",
     "blue": "#1F78B4",
@@ -57,7 +57,7 @@ export const THEME = {
     "greyLine": "#8A94A6",
     "border": "#E3E6EB",
     "borderLight": "#EDEFF2",
-    "papier": "#F6F3EC",
+    "papier": "#FBF9F4",
     "papierBord": "#E3DED3"
   },
   "font": {

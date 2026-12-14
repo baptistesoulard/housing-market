@@ -117,6 +117,15 @@ ${VARS}
    sont en 700, sans filet : la hiérarchie tient à la taille et à l'espace. */
 body { font-family: var(--sans-serif); font-size: 16px; line-height: 1.6;
   color: var(--hm-ink); background: var(--hm-bg); }
+/* Le site en crème (essai du 2026-12-14) : le fond du framework, des graphiques Plot et de
+   la barre latérale suit --hm-bg ; « Aller plus loin » se lit sur une bande plus claire. */
+:root { --theme-background: var(--hm-bg); --theme-background-alt: var(--hm-surface);
+  --plot-background: transparent; }
+#observablehq-sidebar { background: var(--hm-surface); }
+#aller-plus-loin, #aller-plus-loin ~ * { background: var(--hm-papier); box-shadow: 0 0 0 100vmax var(--hm-papier);
+  clip-path: inset(0 -100vmax); margin-top: 0; margin-bottom: 0; }
+#aller-plus-loin { padding-top: 2.4rem; margin-top: 2.4rem; }
+#aller-plus-loin ~ *:last-child { padding-bottom: 2.4rem; }
 h1, h2, h3, h4 { font-family: var(--sans-serif); color: var(--hm-ink); }
 /* Titres en serif (charte du 2026-12-14) : h1 et h2 seulement, graisse 500 ; h3 et le
    texte restent en sans-serif. */
