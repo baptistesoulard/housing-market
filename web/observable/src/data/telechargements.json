@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:36:08+00:00",
+  "generated_at": "2026-12-14T11:27:02+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -55,7 +55,7 @@
           "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 669572
+          "octets": 669930
         }
       ]
     },

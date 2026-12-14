@@ -29,26 +29,6 @@ import pytest
 _WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "web", "observable", "src")
 
-# Les sections du socle commun, dans l'ordre attendu sur les DEUX pages.
-#
-# « 📅 Comparaison Mensuelle par Année » en faisait partie et a été RETIRÉE du socle le
-# 2026-08-27, parce qu'elle ne voulait pas dire la même chose des deux côtés. Mesuré sur
-# 2015-2026 : la série IGEDD (brute) garde 38,6 % d'amplitude saisonnière, que comparer un
-# même mois d'une année à l'autre neutralise — le graphique y fait son travail. Les séries
-# SIT@DEL sont publiées CVS-CJO et n'en gardent que 6,9 % (permis) et 7,8 % (chantiers) :
-# la même vue n'y comparait plus que du bruit résiduel, en invitant à lire une saisonnalité
-# que la source a déjà retirée. La section reste donc sur « ancien » seulement, et son
-# chapeau dit pourquoi. Le socle garantit la symétrie de FORME, pas celle du sens : quand
-# les deux divergent, c'est le sens qui gagne.
-SOCLE = ["Chiffres clés",
-         "Courbes d'évolution du marché"]
-
-# Depuis la maquette du 2026-12-14 (« Quatre pages plus directes », journal 05), l'ancien a
-# quitté le socle : trois écrans titrés par leur conclusion, le reste replié. Le neuf le
-# garde tant qu'il n'a pas suivi (docs/idees.md) ; les renvois croisés de section à section
-# ont disparu avec lui.
-PAGES_A_SOCLE = ["neuf"]
-
 
 def _composant(nom):
     """Le source d'un module de web/observable/src/components/."""
@@ -91,17 +71,6 @@ def test_l_ancre_reproduit_le_build():
     assert _ancre("📅 Comparaison Mensuelle par Année") == "comparaison-mensuelle-par-annee"
     assert _ancre("🏷️ Prix des logements & accessibilité") == "prix-des-logements-and-accessibilite"
     assert _ancre("📐 En m² : ce que voient les matériaux") == "en-m-ce-que-voient-les-materiaux"
-
-
-@pytest.mark.parametrize("page", PAGES_A_SOCLE)
-def test_le_socle_commun_est_en_tete_et_dans_le_meme_ordre(page):
-    """Les trois sections partagées ouvrent la page, dans l'ordre convenu.
-
-    L'ordre compte autant que les noms : c'est lui qui fait qu'on retrouve la même chose
-    au même endroit. « Dynamique Individuel vs Collectif » s'intercalait au milieu du
-    socle côté neuf — d'où son déplacement après le socle."""
-    assert _titres(page)[:len(SOCLE)] == SOCLE, (
-        f"{page}.md : socle commun attendu {SOCLE}, trouvé {_titres(page)[:len(SOCLE)]}")
 
 
 # L'accueil a des sections et PAS de sommaire, délibérément : c'est une page

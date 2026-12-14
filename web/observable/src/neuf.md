@@ -1,129 +1,221 @@
 ---
 title: Logement neuf
-toc: true
+toc: false
 ---
 
 ```js
-import {kpiCard, cardGrid, legend, marketChart, multiLine,
-        filterYears, sumByType, withCsvExport, cadreGraphique, enParagraphes, dernierPoint,
+import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
+        filterYears, sumByType, withCsvExport, cadreGraphique, dernierPoint,
         nf0, nf1, fmtMonthFR, TIP, Plot} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
-import {series, ui} from "./components/theme.js";
+import {series, ui, donnees} from "./components/theme.js";
 const neuf = await FileAttachment("./data/neuf.json").json();
+const cad = await FileAttachment("./data/synthese_cadrans.json").json();
+const U = cad.pages?.neuf ?? {};
+const SF = neuf.surfaces ?? null;
+const DCc = SF?.decomposition?.chantiers ?? null;
+const TR = neuf.transformation ?? null;
+const e = neuf.ecln;
 ```
 
 <!--
   TITRE ET CHAPEAU STATIQUES — rendus au build, pas construits dans le navigateur.
-  Tout le reste de la page est monté en JS à partir du JSON : un robot d'indexation, comme
-  tout aperçu de partage, n'en voit rien. Ces deux blocs sont donc le SEUL texte de la page
-  que lisent Google et LinkedIn. Le titre valait auparavant `${neuf.title}`, c'est-à-dire un titre
-  VIDE dans le HTML livré. Ne pas les reconvertir en interpolation.
+  Format des pages de marché (Ancien, validé le 2026-12-14, étendu au neuf à la demande de
+  Baptiste) : titre et sous-titre GÉNÉRÉS (synthese_cadrans.titres_pages), un écran par
+  conclusion (titres de redaction_neuf), le reste replié sous « Aller plus loin ».
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# Logement neuf — de l'autorisation à la vente
+# Logement neuf
 
-Un logement neuf passe par trois étapes, que cette page suit à l'échelle nationale :
-l'autorisation (le permis de construire), l'ouverture du chantier, et, pour les programmes
-des promoteurs, la vente — souvent sur plan, avant la fin des travaux. Les permis et les
-mises en chantier sont publiés par le SDES (<abbr title="Fichier du SDES qui recense les permis de construire et mises en chantier — voir « Le vocabulaire » sur la page À propos">SIT@DEL</abbr>), avec la répartition entre
-maisons individuelles et logements collectifs ; la vente, par l'enquête sur la
-commercialisation des logements neufs (<abbr title="Enquête trimestrielle du SDES sur la commercialisation des logements neufs">ECLN</abbr>) : logements mis en vente, réservés, encore
-à vendre, et leur prix au m².
-
-Un permis n'est pas encore un chantier : une partie des projets autorisés n'est jamais
-commencée, et le délai entre les deux varie. Mesuré sur cette série, le rythme des permis
-n'annonce d'ailleurs pas de façon fiable celui des chantiers des mois suivants. La page
-rapporte donc les chantiers aux permis de la même période, plutôt que de publier une
-prévision du neuf.
-
-
-<details class="hm-howto">
-  <summary>Comment lire cette page</summary>
-  <div class="hm-caption">${enParagraphes(neuf.how_to_read)}</div>
-</details>
+<div class="hm-page-une" hidden></div>
 
 ```js
-// --- Contrôles de la page (parité avec la barre latérale + le panneau
-// « paramètres supplémentaires » de l'app Streamlit). --------------------------------
-// La période vient de la frise GLOBALE de la barre latérale (components/period.js) :
-// même contrôle et même valeur sur tous les onglets, comme le curseur d'années de la
-// barre latérale Streamlit.
-const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max}));
-const typesN = view(Inputs.checkbox(new Map(neuf.by_type.types.map((t) => [t.label ?? t.name, t.name])),
-  {value: neuf.by_type.types.map((t) => t.name), label: "Types de logement"}));
+// Les titres GÉNÉRÉS (synthese_cadrans.json, `pages.neuf`) ; le paragraphe écrit au build
+// pour les robots (scripts/chapeaux.mjs) n'est montré qu'une fois.
+if (U.titre) display(html`<p class="hm-une">${U.titre}</p>`);
+if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
+<p class="hm-lead-court">Un logement neuf passe par trois étapes : l'autorisation (le permis
+de construire), l'ouverture du chantier et, pour les programmes des promoteurs, la vente,
+souvent sur plan. Cette page les suit à l'échelle nationale, en logements et en mètres
+carrés, l'unité de qui fournit les chantiers, avec les données publiques du
+<abbr title="Service des données et études statistiques du ministère chargé du logement">SDES</abbr>.</p>
+
 ```js
-// Aucun type coché = tous les types, comme le multiselect vide d'app.py.
-const pickedN = neuf.by_type.types.filter((t) => typesN.includes(t.name)).map((t) => t.code);
-const codesN = pickedN.length ? pickedN : neuf.by_type.types.map((t) => t.code);
-const allTypesN = codesN.length === neuf.by_type.types.length;
-// Tous types : on réutilise la série et les KPI déjà prêts. Sinon on somme les types
-// retenus (exact) et on lit les KPI pré-calculés côté Python pour ce sous-ensemble.
-const seriesRowsN = allTypesN
-  ? neuf.main_series.rows
-  : sumByType(neuf.by_type, codesN, neuf.main_series.meta);
-const kpisN = allTypesN
-  ? neuf.kpis
-  : [...neuf.kpis_by_type[codesN.slice().sort().join("+")], ...neuf.kpis.slice(2)];
-const segLabelN = allTypesN ? "tous types" :
-  neuf.by_type.types.filter((t) => codesN.includes(t.code)).map((t) => (t.label ?? t.name).toLowerCase()).join(" + ");
+const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max,
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${neuf.period.min}`, null]]}));
 ```
 
 <div id="hm-period-slot"></div>
 
-## Chiffres clés
+```js
+// Le volume : permis et chantiers en cumul sur 12 mois, normale 2010-19 en bande grise.
+display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neuf.main_series.meta, view: "roll12",
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements",
+  width, filename: "marche-neuf", height: 400,
+  titre: "Logements autorisés et commencés sur douze mois", sousTitre: "En milliers · séries corrigées des variations saisonnières",
+  legende: legendStatic(neuf.main_series.meta), source: neuf.main_series.source + ", séries CVS-CJO"}));
+```
 
-### Surface commencée, par type de logement
+```js
+// En m² : la conclusion de la décomposition, et la surface commencée de chaque segment.
+const nomSegment = (l) => l.split(",")[0];
+if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${DCc.titre}</h2>
+    <p>${DCc.phrase}</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Le calcul : volume, mélange, taille →</a></div>
+  <div class="hm-prix-lignes">${neuf.segments_m2.map((k) => html`<div class="hm-prix-ligne"><span>${nomSegment(k.label)}</span>
+    <span><b>${k.value}</b> <small>${k.delta.replace("-", "−")}</small></span></div>`)}
+    <p class="hm-lead-court">m² commencés sur douze mois, et leur évolution sur un an.</p></div>
+</section>`);
+```
 
-<div class="hm-caption">Ce que voient les matériaux : la surface de plancher mise en chantier sur douze mois, segment par segment, avec son rythme récent et son écart à la normale 2010-19. Les résidences gérées (étudiants, seniors, tourisme) sont séparées du collectif classique. Ces cartes ne suivent pas les cases cochées en haut de page.</div>
+```js
+// Du permis au chantier : le taux de transformation, face à sa moyenne.
+if (TR) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${TR.titre}</h2>
+    <p>Les mises en chantier des douze derniers mois rapportées aux permis de la même période.
+    C'est un indicateur de régime, pas une prévision : mesurée, l'avance des permis sur les
+    chantiers ne tient pas dans cette série.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi pas de prévision du neuf →</a></div>
+  <figure>${courbeTransformation(Math.min(width, 620))}</figure>
+</section>`);
+```
 
-${neuf.segments_m2?.length ? cardGrid(neuf.segments_m2, kpiCard) : ""}
+```js
+// La commercialisation (ECLN) : le délai d'écoulement du stock, face à sa moyenne.
+if (e) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${e.titre}</h2>
+    <p>Le temps qu'il faudrait pour vendre le stock des promoteurs au rythme actuel des
+    réservations. Un stock qui ne part plus retarde le lancement des programmes suivants.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Stock, réservations et prix →</a></div>
+  <figure>${eclnDelai(Math.min(width, 620))}</figure>
+</section>`);
+```
 
-### Logements autorisés, commencés et réservés
+```js
+const courbeTransformation = (w) => cadreGraphique({
+  titre: "Chantiers rapportés aux permis, sur douze mois",
+  sousTitre: "Mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois, en % · France",
+  dernier: dernierPoint(TR.rows, {value: "taux"}), source: "SIT@DEL (SDES) ; calcul du site",
+  children: withCsvExport(Plot.plot({
+  width: w, height: 300, marginLeft: 52, marginBottom: 34,
+  x: {type: "utc", label: null},
+  y: {label: "Chantiers ÷ permis (%)", grid: true, zero: false,
+      tickFormat: (v) => nf0.format(v) + " %"},
+  marks: [
+    Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
+    Plot.text([{x: new Date(TR.rows[0].date), y: TR.moyenne}],
+              {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
+               dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 14}),
+    Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
+                         stroke: series.violet, strokeWidth: 2.2}),
+    Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
+                                             fill: series.violet, r: 4.5,
+                                             stroke: "white", strokeWidth: 2}),
+    Plot.crosshairX(TR.rows, {x: (d) => new Date(d.date), y: "taux", color: ui.subtle}),
+    Plot.tip(TR.rows, Plot.pointerX({
+      x: (d) => new Date(d.date), y: "taux", ...TIP,
+      title: (d) => `${fmtMonthFR(new Date(d.date))}\nchantiers = ${nf1.format(d.taux)} % des permis (cumuls 12 mois)`,
+    })),
+  ],
+}), TR.rows, "neuf-taux-transformation")});
+```
 
-<div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée ; les permis et les chantiers portent sur les types de logement cochés en haut de page (${segLabelN}).</div>
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien">la page de l'ancien</a><a class="hm-shortcut" href="./carte">logements commencés dans votre département</a></div>
+```js
+// Charts ECLN (rendus seulement si les données existent).
+function eclnStock() {
+  const rows = [
+    ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Encours à la vente", value: d.encours})),
+    ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Mises en vente", value: d.mises_en_vente})),
+  ];
+  return multiLine({rows, meta: [{name: "Encours à la vente", color: series.violet}, {name: "Mises en vente", color: series.blue}],
+    yLabel: "Nombre de logements", valueFmt: (v) => nf0.format(v), filename: "neuf-ecln-encours-mises-en-vente",
+    titre: "Stock et mises en vente de logements neufs", sousTitre: "Encours = stock en fin de trimestre ; mises en vente = flux du trimestre · France",
+    source: "SDES, ECLN (CVS-CJO)"});
+}
+function eclnDelai(w) {
+  const rows = filterYears(e.delai_rows, rangeN).map((d) => ({...d, _x: new Date(d.date)}));
+  const plot = Plot.plot({...(w ? {width: w} : {}), height: 320, marginLeft: 48, marginRight: 60, y: {label: "Mois", grid: true, zero: true}, x: {label: null},
+    marks: [
+      Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.ink, fillOpacity: 0.12}),
+      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.ink, strokeWidth: 2.4}),
+      Plot.ruleY([24], {stroke: "grey", strokeDasharray: "4,4"}),
+      Plot.text([{x: rows.at(-1)._x, y: 24}], {x: "x", y: "y", text: () => "≈ 2 ans", dy: -8, fill: "grey"}),
+      Plot.tip(rows, Plot.pointerX({x: "_x", y: "delai_mois", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.delai_mois)} mois`})),
+    ]});
+  return cadreGraphique({titre: "Délai d'écoulement du stock de logements neufs",
+    sousTitre: "Mois nécessaires pour vendre le stock au rythme actuel · France",
+    dernier: dernierPoint(rows, {value: "delai_mois"}), source: "SDES, ECLN (CVS-CJO)",
+    children: withCsvExport(plot, rows.map(({_x, ...r}) => r), "neuf-ecln-delai-ecoulement")});
+}
+function eclnCat() {
+  const rows = [];
+  const map = {particuliers: "Particuliers", sociaux: "Bailleurs sociaux", institutionnels: "Investisseurs institutionnels"};
+  for (const d of filterYears(e.cat_rows, rangeN)) for (const k of Object.keys(map)) rows.push({date: d.date, cat: map[k], value: d[k]});
+  const plotRows = rows.map((r) => ({...r, date: new Date(r.date)}));
+  const plot = Plot.plot({height: 340, marginLeft: 54, x: {label: null}, y: {label: "Réservations", grid: true},
+    color: {domain: ["Particuliers", "Bailleurs sociaux", "Investisseurs institutionnels"], range: [series.ink, series.blue, series.gold], legend: true},
+    marks: [Plot.rectY(plotRows, {x: "date", y: "value", fill: "cat", interval: "3 months", tip: {...TIP}}), Plot.ruleY([0])]});
+  return cadreGraphique({titre: "Réservations de logements neufs par type d'acquéreur",
+    sousTitre: "Logements réservés par trimestre · France", dernier: rows, source: "SDES, ECLN (CVS-CJO)",
+    children: withCsvExport(plot, rows, "neuf-ecln-reservations-par-categorie")});
+}
+function eclnPrix() {
+  const rows = filterYears(e.prixm2_rows, rangeN).map((d) => ({date: d.date, series: "Prix au m²", value: d.prix}));
+  return multiLine({rows, meta: [{name: "Prix au m²", color: series.green}], yLabel: "€/m²", valueFmt: (v) => nf0.format(v), tipUnit: " €/m²", filename: "neuf-ecln-prix-m2",
+    titre: "Prix des appartements neufs", sousTitre: "Prix moyen au m², en euros · France", source: "SDES, ECLN (CVS-CJO)"});
+}
+```
+
+
+## Aller plus loin
+
+<div class="hm-replis">
+
+<details>
+<summary>Les courbes en cumul sur 6 ou 3 mois, ou mois par mois, par type de logement</summary>
+
+```js
+const typesN = view(Inputs.checkbox(new Map(neuf.by_type.types.map((t) => [t.label ?? t.name, t.name])),
+  {value: neuf.by_type.types.map((t) => t.name), label: "Types de logement"}));
+const viewN = view(Inputs.radio(
+  new Map([["Cumul sur 6 mois", "roll6"], ["Cumul sur 3 mois", "roll3"], ["Chiffres mensuels", "raw"]]),
+  {value: "roll6", label: "Afficher"}));
+const maN = view(Inputs.checkbox(["Moyenne mobile 12 mois", "Moyenne mobile 6 mois"],
+  {label: "Lisser (chiffres mensuels)"}));
+const VUE_LIBELLE = {roll6: "Cumul sur 6 mois glissants", roll3: "Cumul sur 3 mois glissants", raw: "Logements par mois"};
+// Le détail en couleur : chantiers en bleu, permis en or (la tête de page garde l'encre).
+const metaCouleur = neuf.main_series.meta.map((m) => ({...m, color: m.key === "mises" ? series.blue : series.gold}));
+```
+
+```js
+// Aucun type coché = tous les types. La somme des types retenus est exacte.
+const pickedN = neuf.by_type.types.filter((t) => typesN.includes(t.name)).map((t) => t.code);
+const codesN = pickedN.length ? pickedN : neuf.by_type.types.map((t) => t.code);
+const allTypesN = codesN.length === neuf.by_type.types.length;
+const seriesRowsN = allTypesN ? neuf.main_series.rows : sumByType(neuf.by_type, codesN, neuf.main_series.meta);
+const segLabelN = allTypesN ? "tous types" :
+  neuf.by_type.types.filter((t) => codesN.includes(t.code)).map((t) => (t.label ?? t.name).toLowerCase()).join(" + ");
+const kpisN = allTypesN ? neuf.kpis : [...neuf.kpis_by_type[codesN.slice().sort().join("+")], ...neuf.kpis.slice(2)];
+```
+
+${marketChart({rows: filterYears(seriesRowsN, rangeN), meta: metaCouleur, view: viewN, zero: false, showMA12: maN.includes("Moyenne mobile 12 mois"), showMA6: maN.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de logements", width, filename: "marche-neuf-" + viewN,
+  titre: "Logements autorisés et commencés en France", sousTitre: `${VUE_LIBELLE[viewN]}, en milliers · ${segLabelN}`,
+  legende: legendStatic(metaCouleur), source: neuf.main_series.source + ", séries CVS-CJO"})}
 
 ${cardGrid(kpisN, kpiCard)}
 
-## Courbes d'évolution du marché
+</details>
 
-```js
-const viewN = view(Inputs.radio(
-  new Map([["Cumul sur 12 mois", "roll12"], ["Cumul sur 6 mois", "roll6"],
-           ["Cumul sur 3 mois", "roll3"], ["Chiffres mensuels", "raw"]]),
-  {value: "roll12", label: "Afficher"}));
-const maN = view(Inputs.checkbox(["Moyenne mobile 12 mois", "Moyenne mobile 6 mois"],
-  {label: "Lisser (chiffres mensuels)"}));
-// Ce que montre la courbe, selon la vue choisie : le sous-titre du graphique.
-const VUE_LIBELLE = {roll12: "Cumul sur 12 mois glissants", roll6: "Cumul sur 6 mois glissants",
-                     roll3: "Cumul sur 3 mois glissants", raw: "Logements par mois"};
-```
+<details>
+<summary>Maisons individuelles, collectif et résidences gérées</summary>
 
-```js
-// État réactif : séries visibles (clic-légende comme Plotly). Partagé avec le graphique.
-const visN = Mutable(new Set(neuf.main_series.meta.map((m) => m.name)));
-function toggleN(name) { const s = new Set(visN.value); s.has(name) ? s.delete(name) : s.add(name); visN.value = s; }
-```
-
-<div class="hm-caption">Cliquez une série de la légende pour la masquer / l'afficher.</div>
-
-${marketChart({rows: filterYears(seriesRowsN, rangeN), meta: neuf.main_series.meta, view: viewN, bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, showMA12: maN.includes("Moyenne mobile 12 mois"), showMA6: maN.includes("Moyenne mobile 6 mois"), active: visN, yLabel: "Milliers de logements", width, filename: "marche-neuf",
-  titre: "Logements autorisés et commencés en France", sousTitre: `${VUE_LIBELLE[viewN]}, en milliers · ${segLabelN}`,
-  legende: legend(neuf.main_series.meta, visN, toggleN), source: neuf.main_series.source + ", séries CVS-CJO"})}
-
-## Maisons individuelles, collectif et résidences
-
-<div class="hm-caption">Une maison individuelle — surtout « pure », c'est-à-dire construite seule, hors
-lotissement — demande bien plus de travaux de second œuvre par logement qu'un appartement : pour un fabricant
-de matériaux, c'est le segment qui pèse le plus à l'unité.</div>
-<div class="hm-caption">Chaque carte se lit sur ses deux lignes, qui peuvent se contredire : une forte hausse sur douze mois décrit
-parfois un simple rebond depuis un plancher historique, et le segment le moins dégradé peut être celui dont le
-rythme se retourne le premier. C'est l'écart entre les deux lectures qui éclaire un arbitrage entre gammes de
-produits, pas le taux annuel seul.</div>
+<div class="hm-caption">Une maison individuelle, surtout « pure » (construite seule, hors lotissement), demande bien plus de travaux de second œuvre par logement qu'un appartement. Les résidences gérées (étudiants, seniors, tourisme) sont un segment à part du collectif : leur surface par logement est deux fois moindre.</div>
 
 ```js
 // Un indicateur à la fois (2026-12-11) : les deux ensemble demandaient six courbes et un
@@ -162,20 +254,14 @@ function ivSection() {
 
 ${ivSection()}
 
-## En m² : ce que voient les matériaux
+</details>
 
-<!--
-  Le compte de logements est l'unité du promoteur ; un fabricant de matériaux vend au m².
-  Le texte statique ne porte AUCUN chiffre (voir CLAUDE.md) : il dit ce que la section
-  mesure, les phrases chiffrées sont construites plus bas à partir de neuf.surfaces.
--->
+<details>
+<summary>Logements et m², et le calcul volume, mélange, taille</summary>
 
-<div class="hm-caption">Un fabricant de matériaux vend au mètre carré — de dalle, de toiture, de façade, de cloison — et non au logement. Les deux unités ne bougent pas ensemble : quand la construction glisse de la maison individuelle vers l'immeuble collectif et les résidences gérées, le nombre de logements résiste mieux que la surface bâtie. Cette section mesure l'écart et dit d'où il vient. Elle porte sur tous les types de logement, quelle que soit la sélection plus haut, puisque c'est justement leur mélange qu'elle mesure.</div>
-
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./non-residentiel">les m² de bureaux, d'entrepôts et de commerces</a></div>
+<div class="hm-caption">Un fabricant de matériaux vend au mètre carré, pas au logement. Les deux unités ne bougent pas ensemble : quand la construction glisse de la maison vers l'immeuble et les résidences, le nombre de logements résiste mieux que la surface. Tous types de logement, quelle que soit la sélection plus haut.</div>
 
 ```js
-const SF = neuf.surfaces ?? null;
 const sfMetric = view(Inputs.radio(
   new Map([["Mises en chantier", "chantiers"], ["Permis de construire", "permis"]]),
   {value: "chantiers", label: "Indicateur"}));
@@ -189,11 +275,13 @@ if (SF) display(cardGrid(SF.kpis, kpiCard));
 // Logements et m² sur la même échelle : base 100 = moyenne 2015 des cumuls 12 mois.
 // L'écart entre les deux courbes EST l'information — il n'existerait pas si la surface
 // suivait le nombre de logements.
-function sfIndices() {
+function sfIndices(w = width) {
   const I = SF.indices;
   const rows = I[sfMetric].flatMap((s) => s.values.map((v, i) => ({date: I.dates[i], series: s.name, value: v})));
-  return multiLine({rows: filterYears(rows, rangeN), meta: SF.meta[sfMetric], yLabel: "Indice, base 100",
-    valueFmt: (v) => nf0.format(v), width, filename: "neuf-logements-vs-m2-" + sfMetric,
+  // En couleur dans le détail : la surface en bleu, les logements en or.
+  const meta = SF.meta[sfMetric].map((m, i) => ({...m, color: i === 0 ? series.gold : series.blue}));
+  return multiLine({rows: filterYears(rows, rangeN), meta, yLabel: "Indice, base 100",
+    valueFmt: (v) => nf0.format(v), width: w, filename: "neuf-logements-vs-m2-" + sfMetric,
     titre: `Logements ${sfMetric === "chantiers" ? "commencés" : "autorisés"} et surface de plancher`,
     sousTitre: "Cumuls sur 12 mois, base 100 = moyenne 2015 · France", source: "SIT@DEL (SDES), séries CVS-CJO"});
 }
@@ -271,158 +359,34 @@ if (DC) display(sfTypes());
   <p><b>Ce qu'elle ne dit pas.</b> Le m² de plancher n'est pas un tonnage : un m² de collectif mobilise davantage de béton de structure, un m² de maison davantage de toiture et d'enveloppe. La décomposition dit quel type de logement porte la baisse ; c'est à chaque ligne de produits de traduire ce déplacement dans sa propre unité.</p>
 </details>
 
-```js
-// ============================ Section ECLN ============================
-const e = neuf.ecln;
-```
 
-## Commercialisation des logements neufs (ECLN)
+</details>
 
-<div class="hm-caption">Ce que les promoteurs mettent en vente, ce que les acquéreurs réservent et ce qui reste à vendre, chaque trimestre et pour la France entière (enquête ECLN du SDES, corrigée des variations saisonnières). Le délai d'écoulement est le temps qu'il faudrait pour vendre ce stock au rythme actuel des réservations : il monte quand le stock ne part plus — et un stock qui ne part plus retarde le lancement des programmes suivants.</div>
+<details>
+<summary>La commercialisation : stock, réservations par acquéreur et prix</summary>
 
-${e ? cardGrid(e.kpis, (k) => kpiCard({label: k.label, value: k.value})) : html`<div class="hm-caption">Données ECLN indisponibles.</div>`}
-
-${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter} · Source : SDES — ECLN (CVS-CJO).</div>` : ""}
-
-```js
-// Charts ECLN (rendus seulement si les données existent).
-function eclnStock() {
-  const rows = [
-    ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Encours à la vente", value: d.encours})),
-    ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Mises en vente", value: d.mises_en_vente})),
-  ];
-  return multiLine({rows, meta: [{name: "Encours à la vente", color: series.violet}, {name: "Mises en vente", color: series.blue}],
-    yLabel: "Nombre de logements", valueFmt: (v) => nf0.format(v), filename: "neuf-ecln-encours-mises-en-vente",
-    titre: "Stock et mises en vente de logements neufs", sousTitre: "Encours = stock en fin de trimestre ; mises en vente = flux du trimestre · France",
-    source: "SDES, ECLN (CVS-CJO)"});
-}
-function eclnDelai() {
-  const rows = filterYears(e.delai_rows, rangeN).map((d) => ({...d, _x: new Date(d.date)}));
-  const plot = Plot.plot({height: 340, marginLeft: 48, marginRight: 60, y: {label: "Mois", grid: true, zero: true}, x: {label: null},
-    marks: [
-      Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.ink, fillOpacity: 0.12}),
-      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.ink, strokeWidth: 2.4}),
-      Plot.ruleY([24], {stroke: "grey", strokeDasharray: "4,4"}),
-      Plot.text([{x: rows.at(-1)._x, y: 24}], {x: "x", y: "y", text: () => "≈ 2 ans", dy: -8, fill: "grey"}),
-      Plot.tip(rows, Plot.pointerX({x: "_x", y: "delai_mois", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.delai_mois)} mois`})),
-    ]});
-  return cadreGraphique({titre: "Délai d'écoulement du stock de logements neufs",
-    sousTitre: "Mois nécessaires pour vendre le stock au rythme actuel · France",
-    dernier: dernierPoint(rows, {value: "delai_mois"}), source: "SDES, ECLN (CVS-CJO)",
-    children: withCsvExport(plot, rows.map(({_x, ...r}) => r), "neuf-ecln-delai-ecoulement")});
-}
-function eclnCat() {
-  const rows = [];
-  const map = {particuliers: "Particuliers", sociaux: "Bailleurs sociaux", institutionnels: "Investisseurs institutionnels"};
-  for (const d of filterYears(e.cat_rows, rangeN)) for (const k of Object.keys(map)) rows.push({date: d.date, cat: map[k], value: d[k]});
-  const plotRows = rows.map((r) => ({...r, date: new Date(r.date)}));
-  const plot = Plot.plot({height: 340, marginLeft: 54, x: {label: null}, y: {label: "Réservations", grid: true},
-    color: {domain: ["Particuliers", "Bailleurs sociaux", "Investisseurs institutionnels"], range: [series.ink, series.blue, series.gold], legend: true},
-    marks: [Plot.rectY(plotRows, {x: "date", y: "value", fill: "cat", interval: "3 months", tip: {...TIP}}), Plot.ruleY([0])]});
-  return cadreGraphique({titre: "Réservations de logements neufs par type d'acquéreur",
-    sousTitre: "Logements réservés par trimestre · France", dernier: rows, source: "SDES, ECLN (CVS-CJO)",
-    children: withCsvExport(plot, rows, "neuf-ecln-reservations-par-categorie")});
-}
-function eclnPrix() {
-  const rows = filterYears(e.prixm2_rows, rangeN).map((d) => ({date: d.date, series: "Prix au m²", value: d.prix}));
-  return multiLine({rows, meta: [{name: "Prix au m²", color: series.green}], yLabel: "€/m²", valueFmt: (v) => nf0.format(v), tipUnit: " €/m²", filename: "neuf-ecln-prix-m2",
-    titre: "Prix des appartements neufs", sousTitre: "Prix moyen au m², en euros · France", source: "SDES, ECLN (CVS-CJO)"});
-}
-```
+${e ? cardGrid(e.kpis, (k) => kpiCard({label: k.label, value: k.value, subs: k.subs})) : ""}
 
 <div class="hm-panels">
   ${e ? eclnStock() : ""}
-  ${e ? eclnDelai() : ""}
-</div>
-
-<div class="hm-panels">
   ${e ? eclnCat() : ""}
-  ${e ? eclnPrix() : ""}
 </div>
 
-## Du permis au chantier : ce que les autorisations disent vraiment
+${e ? eclnPrix() : ""}
 
-<!--
-  Cette section publie un RÉSULTAT NÉGATIF autant qu'un indicateur, et c'est délibéré. Le
-  plan initial prévoyait ici un modèle de prévision « permis → mises en chantier » pour le
-  professionnel du bâtiment, sur l'intuition qu'un permis précède mécaniquement un chantier.
-  Mesuré, c'est faux dans cette série : voir le profil de décalage plus bas et CLAUDE.md.
-  Ce qui subsiste — le taux de transformation — est descriptif, ne prévoit rien, et n'a
-  donc besoin d'aucune validation hors échantillon.
--->
+${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter} · Source : SDES — ECLN (CVS-CJO).</div>` : ""}
 
-Un logement autorisé n'est pas un logement construit. L'écart entre les deux se mesure, il
-bouge beaucoup, et il dit ce que les promoteurs font réellement de leurs autorisations —
-une information plus directe, pour qui fournit le chantier, qu'une prévision.
+</details>
 
-```js
-const TR = neuf.transformation ?? null;
-```
-
-```js
-if (TR) display(cardGrid([
-  {label: "Chantiers rapportés aux permis", value: nf1.format(TR.actuel) + " %",
-   subs: [`moyenne ${TR.ref_label} : ${nf1.format(TR.moyenne)} %`]},
-  {label: "Logements autorisés", value: nf0.format(TR.dernier_permis),
-   subs: ["sur les 12 derniers mois"]},
-  {label: "Logements mis en chantier", value: nf0.format(TR.dernier_chantier),
-   subs: ["sur les 12 derniers mois"]},
-], kpiCard));
-```
+<details>
+<summary>Pourquoi le site ne publie pas de prévision du neuf</summary>
 
 <div class="hm-formula">
   <b>Chantiers rapportés aux permis</b> =
   mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois
 </div>
 
-```js
-if (TR) display(cadreGraphique({
-  titre: "Chantiers rapportés aux permis, sur douze mois",
-  sousTitre: "Mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois, en % · France",
-  dernier: dernierPoint(TR.rows, {value: "taux"}), source: "SIT@DEL (SDES) ; calcul du site",
-  children: withCsvExport(Plot.plot({
-  width, height: 300, marginLeft: 52, marginBottom: 34,
-  x: {type: "utc", label: null},
-  y: {label: "Chantiers ÷ permis (%)", grid: true, zero: false,
-      tickFormat: (v) => nf0.format(v) + " %"},
-  marks: [
-    Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
-    Plot.text([{x: new Date(TR.rows[0].date), y: TR.moyenne}],
-              {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
-               dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 14}),
-    Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
-                         stroke: series.violet, strokeWidth: 2.2}),
-    Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
-                                             fill: series.violet, r: 4.5,
-                                             stroke: "white", strokeWidth: 2}),
-    Plot.crosshairX(TR.rows, {x: (d) => new Date(d.date), y: "taux", color: ui.subtle}),
-    Plot.tip(TR.rows, Plot.pointerX({
-      x: (d) => new Date(d.date), y: "taux", ...TIP,
-      title: (d) => `${fmtMonthFR(new Date(d.date))}\nchantiers = ${nf1.format(d.taux)} % des permis (cumuls 12 mois)`,
-    })),
-  ],
-}), TR.rows, "neuf-taux-transformation")}));
-```
-
-```js
-if (TR) display(html`<div class="hm-caption">Sur les douze derniers mois, les chantiers
-  valent <b>${nf1.format(TR.actuel)} %</b> des permis de la même période, contre
-  ${nf1.format(TR.moyenne)} % en moyenne sur ${TR.ref_label}. Le creux de
-  ${nf1.format(TR.min.valeur)} % date de ${fmtMonthFR(new Date(TR.min.date))}, le pic de
-  ${nf1.format(TR.max.valeur)} % de ${fmtMonthFR(new Date(TR.max.date))}. C'est un rapport
-  de deux flux, pas la part des permis menés à terme : il monte quand les chantiers
-  rattrapent des permis plus anciens, et baisse quand des projets autorisés sont
-  différés.</div>`);
-```
-
-### Pourquoi cette page ne publie pas de prévision du neuf
-
-<div class="hm-caption">
-Le plan de ce site prévoyait ici un modèle « permis → mises en chantier », sur une intuition
-qui paraît solide : une autorisation précède forcément un chantier, donc elle devrait donner
-de l'avance. Mesurée, l'intuition ne tient pas. Publier la mesure vaut mieux que publier le
-modèle.
-</div>
+<div class="hm-caption">Une autorisation précède forcément un chantier, donc elle devrait donner de l'avance. Mesurée sur cette série, l'intuition ne tient pas : publier la mesure vaut mieux que publier un modèle qui perd contre une prévision naïve.</div>
 
 ```js
 // La preuve tient dans une seule courbe. Si les permis précédaient les chantiers, le R²
@@ -488,7 +452,9 @@ if (TR) display(html`<details class="hm-howto">
 </details>`);
 ```
 
-<div class="hm-meta">Source : SDES — SIT@DEL2 (CVS-CJO), France entière</div>
 
-<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>
+</details>
+
+</div>
+
+<div class="hm-meta">Le logement ancien : <a href="./ancien">sa page</a> · les m² de bureaux, d'entrepôts et de commerces : <a href="./non-residentiel">la construction non résidentielle</a> · votre département : <a href="./carte">la carte</a> · Source : SDES — SIT@DEL2 (CVS-CJO).</div>

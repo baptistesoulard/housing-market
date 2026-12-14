@@ -29,6 +29,14 @@ const liste = (kpis) => `<ul>${kpis.map((k) => `<li>${kpi(k)}</li>`).join("")}</
 const pied = (d, extra) => `<p class="hm-caption">${extra ? `${extra} ` : ""}Mise à jour du ${jour(d.generated_at)}.</p>`;
 const dernierMois = (k) => /Dernier mois \(([^)]+)\)/.exec((k.subs ?? []).join(" | "))?.[1];
 
+// Le titre et le sous-titre générés d'une page de marché (synthese_cadrans.json, `pages`),
+// pour les robots ; la page les affiche elle-même et retire ce paragraphe ([data-double]).
+// Sans eux, la liste des chiffres clés.
+const pageUne = (lire, cle, kpis) => {
+  const U = lire("synthese_cadrans")?.pages?.[cle];
+  return U?.titre ? `<p data-double><strong>${esc(U.titre)}</strong> ${esc(U.sous_titre ?? "")}</p>` : liste(kpis);
+};
+
 const CHAPEAUX = {
   "/synthese": (lire) => {
     // Le titre généré de la page (synthese_cadrans.json) et le résumé, pour les robots ;
@@ -46,7 +54,7 @@ const CHAPEAUX = {
     const d = lire("neuf");
     if (!d?.kpis?.length) return null;
     const m = dernierMois(d.kpis[0]);
-    return liste(d.kpis) + pied(d, m ? `Permis et chantiers connus jusqu'à ${esc(m)}.` : "");
+    return pageUne(lire, "neuf", d.kpis) + pied(d, m ? `Permis et chantiers connus jusqu'à ${esc(m)}.` : "");
   },
   "/ancien": (lire) => {
     const d = lire("ancien");

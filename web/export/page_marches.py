@@ -15,6 +15,7 @@ from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_
                     derniere_date, horodatage, iso_mois, ligne_niveau, lignes, milliers,
                     mois_annee, pct, pt, surface, trimestre_annee)
 import redaction_ancien
+import redaction_neuf
 import theme
 from mesures import decomposition_surface, taux_transformation
 from reperes import NEUF_GATE
@@ -271,6 +272,7 @@ def build_neuf(con, frames: dict) -> dict:
         _dl_ecart = (_dl_now / _dl_moy - 1) * 100 if _dl_moy else None
         ecln = {
             "last_quarter": lastq,
+            "titre": redaction_neuf.titre_ecoulement(_dl_now, _dl_moy),
             "kpis": [
                 {"label": "Réservations particuliers (trim.)", "value": milliers(last["Reservations"]),
                  "subs": [pct(_eseq("Reservations")) + " vs le trimestre précédent"]},
@@ -425,7 +427,9 @@ def _surfaces(con) -> dict:
     def _points(d, surface_lib):
         if not d:
             return None
-        return {"total": pct(d["total"]), "volume": pt(d["volume"]), "mix": pt(d["mix"]),
+        sm = d["surface_moyenne"]
+        return {"titre": redaction_neuf.titre_surface(d["mix"], d["taille"], sm["recent"], sm["ref"]),
+                "total": pct(d["total"]), "volume": pt(d["volume"]), "mix": pt(d["mix"]),
                 "taille": pt(d["taille"]), "ref_label": d["ref_label"],
                 "phrase": _phrase_decomposition(d, surface_lib),
                 "valeurs": {k: round(d[k], 2) for k in ("total", "volume", "mix", "taille")},
@@ -650,7 +654,7 @@ def _transformation(con) -> dict:
         _, r2, _, _ = _fc.ols(X[["x"]].values, X["y"].values)
         profil.append({"lag": k, "r2": round(float(r2), 4)})
 
-    return {
+    out = {
         "rows": [{"date": iso_mois(d), "taux": round(float(v) * 100, 2)}
                  for d, v in taux.items()],
         "actuel": round(float(taux.iloc[-1]) * 100, 1),
@@ -666,3 +670,5 @@ def _transformation(con) -> dict:
         "lag_profile": profil,
         "gate": NEUF_GATE,
     }
+    out["titre"] = redaction_neuf.titre_transformation(out["actuel"], out["moyenne"], out["ref_label"])
+    return out

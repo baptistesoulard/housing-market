@@ -9,6 +9,20 @@
   ],
   "ref_label": "2010-19",
   "titre": "Le crédit va renchérir, l'ancien plafonne, et le neuf repart de très bas.",
+  "pages": {
+    "neuf": {
+      "titre": "24,2 M m² de logements commencés sur un an : le neuf repart de très bas.",
+      "sous_titre": "En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19."
+    },
+    "locaux": {
+      "titre": "21,1 M m² de locaux commencés sur un an : le non résidentiel repart de très bas.",
+      "sous_titre": "En hausse (+4,1 % sur 12 mois), mais 15 % sous la normale 2010-19."
+    },
+    "credit": {
+      "titre": "Le crédit immobilier est à 3,23 % et va renchérir.",
+      "sous_titre": "0,6 pt au-dessus de la normale 2010-19 : il freine l'activité. Attendu à 4,15 % en mai 2027."
+    }
+  },
   "cadrans": [
     {
       "cle": "credit",

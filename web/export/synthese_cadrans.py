@@ -145,6 +145,38 @@ def titre(cadrans: list[dict]) -> str:
     return f"{a[0].upper()}{a[1:]}, {b}, et {c}."
 
 
+def _clause_locaux(c: dict) -> str:
+    st, z = c.get("status"), c.get("z_niveau", 0)
+    if st == "up":
+        return "le non résidentiel repart de très bas" if z <= -2 else "le non résidentiel repart"
+    if st == "down":
+        return "le non résidentiel recule"
+    return "le non résidentiel stagne"
+
+
+def titres_pages(cadrans: list[dict]) -> dict:
+    """Le titre et le sous-titre des pages Neuf, Non résidentiel et Crédit (2026-12-14) :
+    la même lecture que leur ligne de la Synthèse, dite en tête de page. Une page dont la
+    ligne manque n'a pas de titre généré : elle garde son titre statique."""
+    par = {c["cle"]: c for c in cadrans}
+    out = {}
+    if "neuf" in par:
+        c = par["neuf"]
+        out["neuf"] = {"titre": f"{c['valeur']} de logements commencés sur un an : "
+                                f"{_clause_neuf(c)}.", "sous_titre": c["phrase"]}
+    if "locaux" in par:
+        c = par["locaux"]
+        out["locaux"] = {"titre": f"{c['valeur']} de locaux commencés sur un an : "
+                                  f"{_clause_locaux(c)}.", "sous_titre": c["phrase"]}
+    if "credit" in par:
+        c = par["credit"]
+        verbe = _clause_credit(c).removeprefix("le crédit ")
+        p = c.get("projection")
+        out["credit"] = {"titre": f"Le crédit immobilier est à {c['valeur']} et {verbe}.",
+                         "sous_titre": c["phrase"] + (f" {p['court']}" if p else "")}
+    return out
+
+
 def _mois_long(date: str) -> str:
     noms = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
             "septembre", "octobre", "novembre", "décembre")
@@ -278,5 +310,5 @@ def construire(synthese: dict, macro: dict) -> dict:
                lambda v: _signe(v, 0, ""), colonnes),
     ]
     return {"bornes_z": list(BORNES_Z), "ref_label": f"{REF[0]}-{str(REF[1])[2:]}",
-            "titre": titre(cadrans), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
+            "titre": titre(cadrans), "pages": titres_pages(cadrans), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
             "carte": {"colonnes": [_mois(d) for d in colonnes], "lignes": lignes}}
