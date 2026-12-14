@@ -372,8 +372,12 @@ Détail et mesures : journal 06.
 - **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
   le 2026-12-14, journal 05) : un titre GÉNÉRÉ (générique si un marché manque, jamais à
   moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non résidentiel :
-  valeur, phrase générée, position sur une jauge −3..+3 écarts-types de la normale 2010-19
-  avec la PROJECTION pour l'ancien et le crédit seulement, tendance sur 24 mois ; puis le
+  valeur (avec son unité dessous), phrase générée, position sur une jauge −3..+3 écarts-types
+  de la normale 2010-19 avec la PROJECTION pour l'ancien et le crédit seulement, tendance
+  sur 24 mois. Le neuf s'y lit en VENTES (réservations ECLN tous acquéreurs, cumul de quatre
+  trimestres, 2026-12-14), face à une normale 2018-19 : l'ECLN du site commence en 2017 et
+  les ventes aux bailleurs et institutionnels en 2018 ; ses écarts-types sont ceux de toute la
+  série. Les m² du neuf restent le titre de la page Neuf (cadran interne `neuf_m2`) ; puis le
   signal du mois et la carte de la prévision. Les piliers et « À retenir » restent
   dans `synthese.json` (accueil, fiche) sans s'afficher. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se

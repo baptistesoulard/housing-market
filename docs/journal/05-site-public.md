@@ -1374,3 +1374,18 @@ modèle bat la naïve dès le premier mois, et le chapeau statique y affirmait e
 la battait pas partout ; les deux sont corrigés (le titre d'écran est généré). Le nom du site
 passe en serif, comme les titres, à la question de Baptiste ; le sous-titre reste en sans.
 
+## 2026-12-14 — Synthèse : le neuf en ventes, l'unité sous chaque chiffre ; nouveau logo
+
+Baptiste préfère lire le neuf de la Synthèse en ventes, comme l'ancien, plutôt qu'en m²
+commencés. Les seules ventes du neuf publiées sont les réservations de l'ECLN ; le site ne
+les a que depuis 2017, et tous acquéreurs (bailleurs sociaux, institutionnels) depuis 2018.
+Une normale 2010-19 y est impossible : la ligne se situe face à la moyenne 2018-19 (cumuls
+de quatre trimestres de 2018 T4 à 2019 T4), en écarts-types de toute la série disponible,
+cinq points de référence n'en donnant pas un d'eux-mêmes. Le choix entre cette normale, une
+ligne sans jauge et les logements commencés en nombre a été posé à Baptiste ; la normale
+2018-19 était l'option recommandée et a été retenue. « 947 k » devient « 947 000 », avec
+« ventes sur un an » dessous : le « k » et l'absence d'unité gênaient la lecture.
+Le logo est redessiné (maquette de trois variantes, « A · Affiné » choisie) : même idée,
+trait plus fin, angles nets, maison à l'encre et seule la tendance en brique ; la favicon
+passe l'encre au clair sur un onglet sombre.
+

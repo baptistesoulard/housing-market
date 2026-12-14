@@ -33,7 +33,9 @@ MOIS = ("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sep
 
 #: Les quatre cadrans : (clé, nom, précision, indice dans `synthese["marches"]`, renvoi).
 _CADRANS = (
-    ("neuf", "Logement neuf", "de logements commencés sur un an", 0, ("Logement neuf", "/neuf")),
+    # Les m² du neuf ne s'affichent plus sur la Synthèse (2026-12-14 : la ligne du neuf y est
+    # en VENTES, comme l'ancien) ; ils gardent le titre de la page Neuf (`titres_pages`).
+    ("neuf_m2", "Logement neuf", "de logements commencés sur un an", 0, ("Logement neuf", "/neuf")),
     ("locaux", "Non résidentiel", "de locaux commencés sur un an", 1,
      ("Construction non résidentielle", "/non-residentiel")),
     ("ancien", "Logement ancien", "ventes sur un an", 2, ("Logement ancien", "/ancien")),
@@ -160,8 +162,8 @@ def titres_pages(cadrans: list[dict]) -> dict:
     ligne manque n'a pas de titre généré : elle garde son titre statique."""
     par = {c["cle"]: c for c in cadrans}
     out = {}
-    if "neuf" in par:
-        c = par["neuf"]
+    if "neuf_m2" in par:
+        c = par["neuf_m2"]
         out["neuf"] = {"titre": f"{c['valeur']} de logements commencés sur un an : "
                                 f"{_clause_neuf(c)}.", "sous_titre": c["phrase"]}
     if "locaux" in par:
@@ -230,7 +232,7 @@ def construire(synthese: dict, macro: dict) -> dict:
         mu, sd = _normale(serie)
         z = (serie[max(serie)] - mu) / sd
         # L'ancien en nombre entier (« 947 000 », pas « 947 k ») : l'unité se lit dessous.
-        valeur = (milliers(serie[max(serie)] * 1000) if cle == "ancien" else m["valeur"])
+        valeur = (milliers(round(serie[max(serie)]) * 1000) if cle == "ancien" else m["valeur"])
         cadrans.append({"cle": cle, "nom": nom, "note": note, "valeur": valeur,
                         "rythme": m["rythme"], "niveau": m["niveau"], "z": z, "z_niveau": z,
                         "status": m.get("status"),
@@ -238,6 +240,29 @@ def construire(synthese: dict, macro: dict) -> dict:
                         "ecart_types": _ecarts_types(z), "gauche": "très bas",
                         "droite": "très haut", "tendance": _tendance(serie), "normale": mu,
                         "lien": {"label": label, "path": path}})
+    # ---- le neuf en VENTES (réservations ECLN, tous acquéreurs, cumul 4 trimestres) ------
+    # Normale 2018-19, seules années complètes connues tous acquéreurs avant 2020 ; l'écart
+    # se mesure en écarts-types de TOUTE la série disponible (cinq points de référence n'en
+    # donnent pas un), ce que dit `ref_label`.
+    vn = synthese.get("ventes_neuf")
+    if vn:
+        sv = _serie((p["date"], p["v"]) for p in vn["spark"])
+        ref = [v for d, v in sv.items() if vn["ref"][0] <= d[:4] <= vn["ref"][1]]
+        mu_n, sd_n = statistics.mean(ref), statistics.pstdev(list(sv.values()))
+        x = sv[max(sv)]
+        ecart = (x / mu_n - 1) * 100
+        ref_label = f"{vn['ref'][0]}-{vn['ref'][1][2:]}"
+        niveau = f"{abs(ecart):.0f} % {'sous' if ecart < 0 else 'au-dessus de'} la normale {ref_label}"
+        z = (x - mu_n) / sd_n
+        cadrans.append({"cle": "neuf", "nom": "Logement neuf", "note": "ventes sur un an",
+                        "valeur": milliers(round(x) * 1000), "rythme": vn["rythme"], "niveau": niveau,
+                        "z": z, "z_niveau": z, "status": vn["status"],
+                        "phrase": phrase_marche(vn["status"], vn["rythme"], niveau),
+                        "ecart_types": _ecarts_types(z), "gauche": "très bas", "droite": "très haut",
+                        # 24 mois = 9 points trimestriels (le premier ouvre la fenêtre).
+                        "tendance": [[d, sv[d]] for d in sorted(sv)[-9:]], "normale": mu_n,
+                        "ref_label": ref_label, "lien": {"label": "Logement neuf", "path": "/neuf"}})
+
     credit = taux("Taux Cr")
     mu, sd = _normale(credit)
     dernier = max(credit)
@@ -312,5 +337,5 @@ def construire(synthese: dict, macro: dict) -> dict:
                lambda v: _signe(v, 0, ""), colonnes),
     ]
     return {"bornes_z": list(BORNES_Z), "ref_label": f"{REF[0]}-{str(REF[1])[2:]}",
-            "titre": titre(cadrans), "pages": titres_pages(cadrans), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
+            "titre": titre(cadrans), "pages": titres_pages(list(par.values())), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
             "carte": {"colonnes": [_mois(d) for d in colonnes], "lignes": lignes}}

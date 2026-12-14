@@ -760,14 +760,14 @@ export function positionNormale(c) {
       <text x="${b}" y="9" font-size="11" font-weight="700" fill="${donnees.prevision}" text-anchor="middle">${p.mois}</text>`;
   }
   return svg`<svg viewBox="0 0 280 46" class="hm-position" role="img"
-      aria-label="${`${c.nom} face à sa normale ${"2010-19"} : ${c.ecart_types}${p ? `, ${p.texte}` : ""}`}">
+      aria-label="${`${c.nom} face à sa normale ${c.ref_label ?? "2010-19"} : ${c.ecart_types}${p ? `, ${p.texte}` : ""}`}">
     <rect x="10" y="18" width="260" height="8" rx="4" fill="${ui.borderLight}"></rect>
     <rect x="${x(-1)}" y="18" width="${x(1) - x(-1)}" height="8" fill="${ui.border}"></rect>
     <line x1="140" x2="140" y1="12" y2="32" stroke="${donnees.comparaison}"></line>
     ${proj}
     <circle cx="${x(z)}" cy="22" r="7" fill="${donnees.realise}"></circle>
     <text x="10" y="44" font-size="11" fill="${ui.subtle}">très bas</text>
-    <text x="140" y="44" font-size="11" fill="${ui.subtle}" text-anchor="middle">normale 2010-19</text>
+    <text x="140" y="44" font-size="11" fill="${ui.subtle}" text-anchor="middle">normale ${c.ref_label ?? "2010-19"}</text>
     <text x="270" y="44" font-size="11" fill="${ui.subtle}" text-anchor="end">très haut</text>
   </svg>`;
 }
@@ -780,7 +780,7 @@ export function ligneMarche(c) {
     <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
       ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
                      : html`<p class="hm-marche-proj hm-marche-proj--sans">pas de prévision publiée</p>`}</div>
-    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 derniers mois · pointillé : normale</span></div>
+    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 derniers mois · pointillé : normale ${c.ref_label ?? "2010-19"}</span></div>
   </div>`;
 }
 

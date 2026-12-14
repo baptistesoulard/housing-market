@@ -51,6 +51,9 @@ def build_synthese(con, frames: dict) -> dict:
         # (refonte « industriel » du 2026-12-11, journal 05) : la tête de la page.
         "signal": texte["signal"],
         "marches": texte["marches"],
+        # Le neuf en VENTES (réservations ECLN, tous acquéreurs) : la ligne « Logement
+        # neuf » de la Synthèse depuis le 2026-12-14 (synthese_cadrans).
+        "ventes_neuf": texte["ventes_neuf"],
         "mix": texte["mix"],
         "horizons": texte["horizons"],
         "chart": f["graphique"],
@@ -207,6 +210,7 @@ def faits(con, frames: dict) -> dict:
         "bls_precedent": (_last_prev("Demande_Credit_Perspectives", 3)[1]
                           if bls_now is not None else None),
         "marches": _faits_marches(con, roll_va, macro_cols),
+        "ventes_neuf": _faits_ventes_neuf(df_ecln),
         "mix": _faits_mix(con),
         "credit_engage": credit_engage(con, macro_cols),
         "horizons": _faits_horizons(con),
@@ -267,6 +271,31 @@ def _faits_marches(con, roll_va, macro_cols) -> dict:
         rn = q.macro_frame(con, "Reno_Activite_Batiment", "v")
         out["renovation"] = {"spark": _spark(rn, "v")}
     return out
+
+
+#: Les ventes de logements neufs ne se lisent TOUS ACQUÉREURS qu'à partir de 2018 (l'ECLN
+#: publie depuis lors les ventes aux bailleurs sociaux et aux institutionnels) : leur
+#: normale est 2018-19, pas 2010-19 (choix de Baptiste, 2026-12-14, journal 05).
+REF_VENTES_NEUF = ("2018", "2019")
+
+
+def _faits_ventes_neuf(df_ecln) -> dict | None:
+    """Les ventes de logements neufs, tous acquéreurs, en cumul de quatre trimestres : la
+    ligne « Logement neuf » de la Synthèse, lue comme l'ancien (en ventes). Un cumul n'est
+    gardé que si ses quatre trimestres connaissent tous les acquéreurs."""
+    if df_ecln is None or df_ecln.empty or "Resa_Sociaux" not in df_ecln.columns:
+        return None
+    e = df_ecln.dropna(subset=["Reservations"]).sort_values("Date").reset_index(drop=True)
+    tot = reservations_totales(e)
+    complet = e["Resa_Sociaux"].notna() & e["Resa_Institutionnels"].notna()
+    cumul = tot.rolling(4).sum().where(complet.rolling(4).sum() == 4)
+    pts = [{"date": d.strftime("%Y-%m-%d"), "v": round(float(v) / 1e3, 3)}
+           for d, v in zip(pd.to_datetime(e["Date"]), cumul) if pd.notna(v)]
+    if len(pts) < 8:
+        return None
+    return {"spark": pts, "dernier_trimestre": float(tot.iloc[-1]),
+            "seq": (float(tot.iloc[-1]) / float(tot.iloc[-2]) - 1) * 100,
+            "ref": list(REF_VENTES_NEUF)}
 
 
 def _faits_mix(con) -> list:
@@ -448,6 +477,7 @@ def rediger(f: dict) -> dict:
                                                    f["fraicheur"]["igedd"]) if d is not None)),
         "signal": _signal(f),
         "marches": _marches(f, pill_ancien),
+        "ventes_neuf": _ventes_neuf(f.get("ventes_neuf")),
         "mix": _mix(f.get("mix")),
         "horizons": _horizons(f),
     }
@@ -576,6 +606,13 @@ def _marches(f: dict, pill_ancien: str) -> list:
                           "publique en volume", rn["spark"], pivot=0,
                           lien=renvoi("Crédit & conjoncture", "/macro")))
     return out
+
+
+def _ventes_neuf(v: dict | None) -> dict | None:
+    """La ligne des ventes neuves : série CVS-CJO, donc lue au trimestre (séquentiel)."""
+    if not v:
+        return None
+    return {**v, "status": statut_seq(v["seq"]), "rythme": f"{pct(v['seq'])} sur un trimestre"}
 
 
 #: Le nom d'un type dans une phrase, avec son article, et s'il est pluriel (accord du verbe).

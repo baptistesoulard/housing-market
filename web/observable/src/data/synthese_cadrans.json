@@ -8,7 +8,7 @@
     2.0
   ],
   "ref_label": "2010-19",
-  "titre": "Le crédit va renchérir, l'ancien plafonne, et le neuf repart de très bas.",
+  "titre": "Le crédit va renchérir, l'ancien plafonne, et le neuf recule encore.",
   "pages": {
     "neuf": {
       "titre": "24,2 M m² de logements commencés sur un an : le neuf repart de très bas.",
@@ -284,120 +284,57 @@
     {
       "cle": "neuf",
       "nom": "Logement neuf",
-      "note": "de logements commencés sur un an",
-      "valeur": "24,2 M m²",
-      "rythme": "+11,9 % sur 3 mois vs les 3 précédents",
-      "niveau": "26 % sous la normale 2010-19",
-      "z": -2.83064278,
-      "z_niveau": -2.83064278,
-      "status": "up",
-      "phrase": "En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19.",
-      "ecart_types": "−2,8 écarts-types",
+      "note": "ventes sur un an",
+      "valeur": "117 000",
+      "rythme": "-7,4 % sur un trimestre",
+      "niveau": "35 % sous la normale 2018-19",
+      "z": -2.57340473,
+      "z_niveau": -2.57340473,
+      "status": "down",
+      "phrase": "En baisse (-7,4 % sur un trimestre), 35 % sous la normale 2018-19.",
+      "ecart_types": "−2,6 écarts-types",
       "gauche": "très bas",
       "droite": "très haut",
       "tendance": [
         [
+          "2024-07-01",
+          129.554
+        ],
+        [
           "2024-10-01",
-          21.03
-        ],
-        [
-          "2024-11-01",
-          20.869
-        ],
-        [
-          "2024-12-01",
-          20.657
+          129.443
         ],
         [
           "2025-01-01",
-          20.591
-        ],
-        [
-          "2025-02-01",
-          20.438
-        ],
-        [
-          "2025-03-01",
-          20.299
+          128.36
         ],
         [
           "2025-04-01",
-          20.158
-        ],
-        [
-          "2025-05-01",
-          19.76
-        ],
-        [
-          "2025-06-01",
-          19.836
+          124.866
         ],
         [
           "2025-07-01",
-          19.843
-        ],
-        [
-          "2025-08-01",
-          19.5
-        ],
-        [
-          "2025-09-01",
-          19.628
+          125.651
         ],
         [
           "2025-10-01",
-          19.691
-        ],
-        [
-          "2025-11-01",
-          19.751
-        ],
-        [
-          "2025-12-01",
-          19.985
+          123.843
         ],
         [
           "2026-01-01",
-          20.213
-        ],
-        [
-          "2026-02-01",
-          20.424
-        ],
-        [
-          "2026-03-01",
-          20.999
+          124.023
         ],
         [
           "2026-04-01",
-          21.37
-        ],
-        [
-          "2026-05-01",
-          21.754
-        ],
-        [
-          "2026-06-01",
-          21.978
+          123.176
         ],
         [
           "2026-07-01",
-          22.395
-        ],
-        [
-          "2026-08-01",
-          23.387
-        ],
-        [
-          "2026-09-01",
-          23.802
-        ],
-        [
-          "2026-10-01",
-          24.182
+          116.794
         ]
       ],
-      "normale": 32.9033417,
+      "normale": 180.7924,
+      "ref_label": "2018-19",
       "lien": {
         "label": "Logement neuf",
         "path": "/neuf"
