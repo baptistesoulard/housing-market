@@ -1,6 +1,6 @@
 ---
 title: Le modèle face au réel
-toc: true
+toc: false
 ---
 
 ```js
@@ -17,10 +17,10 @@ const INFO = PREV.available ? PREV.projection.informative_months : null;
 
 ```js
 // Sur cette page, la frise borne le DÉBUT du grand graphique (réel et faisceaux) ; la
-// borne haute est sans effet, sinon la prévision en cours disparaîtrait. Les tableaux
-// par horizon et par épisode n'ont pas d'axe du temps.
+// borne haute est sans effet, sinon la prévision en cours disparaîtrait. Les écrans par
+// horizon et par épisode n'ont pas d'axe du temps.
 const periodeArchive = Generators.input(periodFilter({min: A.period.min, max: A.period.max,
-  note: "Borne le début du graphique « Toutes nos prévisions » ; sans effet sur les autres."}));
+  presets: [["10 ans", 10], [`Depuis ${A.period.min}`, null]]}));
 ```
 
 ```js
@@ -42,114 +42,42 @@ const encours = (A.current?.points ?? []).map((p) => ({...p, date: d(p.date)}));
 ```
 
 <!--
-  TITRE ET CHAPEAU STATIQUES — rendus au build, pas construits dans le navigateur.
-  Tout le reste de la page est monté en JS à partir du JSON : un robot d'indexation, comme
-  tout aperçu de partage, n'en voit rien. Ces deux blocs sont donc le SEUL texte de la page
-  que lisent Google et LinkedIn. Le titre valait auparavant `${A.title}`, c'est-à-dire un titre
-  VIDE dans le HTML livré. Ne pas les reconvertir en interpolation.
-  Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
+  SURTITRE ET CHAPEAU STATIQUES, rendus au build. Le titre de la page est GÉNÉRÉ juste
+  dessous (format des pages de marché, 2026-12-14) : il dit le score, le statique dit ce
+  que la page fait. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# Le modèle face au réel — ce que nous annoncions
+# Le modèle face au réel
 
-Une prévision qui n'est jamais vérifiée n'est qu'une opinion. Chaque prévision de
-ventes publiée par ce site est enregistrée le jour de sa publication, avant que la
-suite ne soit connue, puis confrontée aux chiffres réellement observés — y compris quand
-elle a eu tort.
+<div class="hm-page-une" hidden></div>
 
-Cette page publie l'erreur du modèle horizon par horizon et la compare à une référence
-naïve, qui se contente de prolonger le dernier niveau observé. Le modèle ne bat pas cette
-référence à tous les horizons, et c'est précisément ce que cette page sert à montrer.
+```js
+// LE TITRE, depuis l'archive : l'erreur à six mois face à la naïve, puis le bon sens du
+// marché à douze mois, dit en fréquence (« 3 fois sur 4 »).
+function frequence(p) {
+  for (const n of [2, 3, 4, 5, 10]) {
+    const k = Math.round(p * n);
+    if (k > 0 && k < n && Math.abs(k / n - p) <= 0.02) return `${k} fois sur ${n}`;
+  }
+  return `${nf0.format(p * 100)} % du temps`;
+}
+const H6 = RETRO.horizons.find((h) => h.horizon === 6);
+const H12 = RETRO.horizons.find((h) => h.horizon === 12);
+const pctT = (v) => `${nf1.format(v)} %`;
+if (H6) display(html`<p class="hm-une">À six mois, le modèle se trompe de ${pctT(H6.mape)}
+  en moyenne ; une prévision naïve, de ${pctT(H6.naive_mape)}.</p>`);
+if (H12) display(html`<p class="hm-sous-une">À douze mois, il annonce le bon sens du marché
+  ${frequence(H12.direction)}. Ces scores viennent de ${nf0.format(RETRO.n_vintages)}
+  prévisions rejouées depuis 2009 ; l'archive publiée en direct est jugée plus bas.</p>`);
+```
 
-
-<div class="hm-takeaways">
-  <strong>Ce que dit cette page</strong>
-  <ul>
-    <li>Le modèle annonce le <strong>bon sens du marché</strong> — hausse ou baisse — dans <strong>${nf0.format((RETRO.horizons.find((h) => h.horizon === 12)?.direction ?? 0) * 100)} %</strong> des cas douze mois après le dernier chiffre publié, et <strong>${nf0.format((RETRO.horizons.find((h) => h.horizon === 6)?.direction ?? 0) * 100)} %</strong> six mois après. C'est la mesure qui compte pour décider ; l'erreur en pourcentage vient après.</li>
-    <li>Six mois après le dernier chiffre publié, il se trompe de <strong>${nf1.format(RETRO.horizons.find((h) => h.horizon === 6)?.mape ?? 0)} %</strong> en moyenne, contre <strong>${nf1.format(RETRO.horizons.find((h) => h.horizon === 6)?.naive_mape ?? 0)} %</strong> pour une prévision naïve, qui recopie le dernier chiffre connu.</li>
-    <li>En deçà de <strong>${A.crossover_horizon} mois</strong>, il fait <strong>moins bien</strong> que cette prévision naïve : à court terme, un cumul de douze mois bouge trop peu pour qu'un modèle apporte quoi que ce soit.</li>
-    <li>À partir de ${A.crossover_horizon} mois, il la bat, et jusqu'au bout des dix-huit mois.${INFO ? html` Au-delà de ${INFO} mois, sa projection ne bouge plus : c'est alors un niveau qu'il faut lire, pas un chemin mois par mois.` : ""} Ce score moyen cache l'essentiel : piloté par les taux, le modèle excelle quand ce sont les taux qui font le marché et décroche quand c'est autre chose — voir la ventilation par épisode plus bas.</li>
-  </ul>
-</div>
-
-<details class="hm-howto">
-  <summary>Comment lire cette page — et pourquoi deux natures de prévisions</summary>
-  <div class="hm-caption">${enParagraphes(A.how_to_read)}</div>
-</details>
-
-<details class="hm-howto">
-  <summary>Les mots de cette page</summary>
-  <div class="hm-caption">
-
-**Horizon.** Le nombre de mois qui séparent le dernier chiffre publié du mois prévu. Toutes
-les distances de cette page se comptent ainsi.
-
-**Prévision naïve.** La prévision la plus simple possible, qui recopie le dernier chiffre
-connu : « le marché restera où il est ». C'est la référence que le modèle doit battre.
-
-**Erreur évitée.** La part de l'erreur de la prévision naïve que le modèle évite. Positive,
-le modèle fait mieux ; « perd » quand il fait moins bien.
-
-**Rétro-simulation, millésime.** On rejoue le modèle comme si l'on était à une date
-passée, en ne lui donnant que les données connues ce jour-là ; chaque date de départ est un
-millésime.
-
-  </div>
-</details>
+<p class="hm-lead-court">Une prévision qui n'est jamais vérifiée n'est qu'une opinion. Chaque
+prévision de ventes publiée par ce site est enregistrée le jour de sa publication, avant que la
+suite ne soit connue, puis confrontée aux chiffres réellement observés. Cette page publie
+l'erreur du modèle horizon par horizon et épisode par épisode, face à une prévision naïve qui
+recopie le dernier chiffre connu, y compris là où il a eu tort.</p>
 
 <div id="hm-period-slot"></div>
-
-## Toutes nos prévisions, face au réel
-
-```js
-// Un millésime peut être mis en avant : « que disions-nous en juin 2024 ? » est la
-// question que se pose un lecteur devant un faisceau, et elle n'a pas de réponse tant
-// qu'on ne peut pas isoler une trajectoire.
-// Les millésimes publiés en direct (`archive`) y figurent aussi : sans eux, la liste
-// s'arrêtait au dernier millésime rétro-simulé. Un même mois peut exister dans les deux
-// natures, d'où une clé qui porte la nature.
-const choix = [
-  ...RETRO.fans.map((f) => ({key: `retro:${f.vintage}`, vintage: f.vintage, kind: "retro", points: f.points})),
-  ...LIVE.fans.map((f) => ({key: `archive:${f.vintage}`, vintage: f.vintage, kind: "archive", points: f.points})),
-];
-// Plusieurs millésimes à la fois, sans limite. La charte plafonne à trois séries
-// distinguées par la couleur (`series`, ordre fixe) : les trois premiers choisis prennent
-// bleu, violet, or ; les suivants partagent un trait unique (`ui.subtle`), plus sombre que
-// le nuage, et se lisent au survol (vignette au nom du millésime).
-// Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
-const COULEURS_SPOT = [series.blue, series.violet, series.gold];
-const spot = view(Inputs.select(choix.map((c) => c.key), {
-  label: "Mettre en avant des millésimes (Ctrl/Cmd + clic)",
-  multiple: true, size: 8,
-  format: (k) => {
-    const c = choix.find((x) => x.key === k);
-    return moisFR(c.vintage) + (c.kind === "archive" ? " (publiée en direct)" : "");
-  },
-}));
-```
-
-```js
-const libelleSpot = (c) => `${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`;
-const spotChoix = spot.map((k, i) => {
-  const c = choix.find((x) => x.key === k);
-  return {...c, color: COULEURS_SPOT[i] ?? ui.subtle, nom: libelleSpot(c),
-          rows: c.points.map(([date, value]) => ({date: d(date), value, nom: libelleSpot(c)}))
-                        .filter(apresDebut)};
-}).filter((c) => c.rows.length);
-const spotColores = spotChoix.filter((c) => c.color !== ui.subtle);
-const spotAutres = spotChoix.filter((c) => c.color === ui.subtle);
-const dernierReel = reel[reel.length - 1];
-
-const legende = [
-  {name: "Ventes réelles (cumul 12 mois)", color: donnees.realise},
-  {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
-  {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
-   color: donnees.prevision, dash: true},
-].concat(spotColores.map((c) => ({name: `Millésime ${c.nom}`, color: c.color})))
- .concat(spotAutres.length
-   ? [{name: `${spotAutres.length} autre${spotAutres.length > 1 ? "s" : ""} millésime${spotAutres.length > 1 ? "s" : ""} (au survol)`, color: ui.subtle}]
-   : []);
-```
 
 ```js
 const faisceauExport = [
@@ -203,14 +131,59 @@ display(cadreGraphique({
 }), faisceauExport, "previsions-passees-faisceau")}));
 ```
 
+```js
+// Un millésime peut être mis en avant : « que disions-nous en juin 2024 ? » est la
+// question que se pose un lecteur devant un faisceau, et elle n'a pas de réponse tant
+// qu'on ne peut pas isoler une trajectoire.
+// Les millésimes publiés en direct (`archive`) y figurent aussi : sans eux, la liste
+// s'arrêtait au dernier millésime rétro-simulé. Un même mois peut exister dans les deux
+// natures, d'où une clé qui porte la nature.
+const choix = [
+  ...RETRO.fans.map((f) => ({key: `retro:${f.vintage}`, vintage: f.vintage, kind: "retro", points: f.points})),
+  ...LIVE.fans.map((f) => ({key: `archive:${f.vintage}`, vintage: f.vintage, kind: "archive", points: f.points})),
+];
+// Plusieurs millésimes à la fois, sans limite. La charte plafonne à trois séries
+// distinguées par la couleur (`series`, ordre fixe) : les trois premiers choisis prennent
+// bleu, violet, or ; les suivants partagent un trait unique (`ui.subtle`), plus sombre que
+// le nuage, et se lisent au survol (vignette au nom du millésime).
+// Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
+const COULEURS_SPOT = [series.blue, series.violet, series.gold];
+const spot = view(Inputs.select(choix.map((c) => c.key), {
+  label: "Mettre en avant des millésimes (Ctrl/Cmd + clic)",
+  multiple: true, size: 5,
+  format: (k) => {
+    const c = choix.find((x) => x.key === k);
+    return moisFR(c.vintage) + (c.kind === "archive" ? " (publiée en direct)" : "");
+  },
+}));
+```
+
+```js
+const libelleSpot = (c) => `${moisFR(c.vintage)}${c.kind === "archive" ? " (publiée en direct)" : ""}`;
+const spotChoix = spot.map((k, i) => {
+  const c = choix.find((x) => x.key === k);
+  return {...c, color: COULEURS_SPOT[i] ?? ui.subtle, nom: libelleSpot(c),
+          rows: c.points.map(([date, value]) => ({date: d(date), value, nom: libelleSpot(c)}))
+                        .filter(apresDebut)};
+}).filter((c) => c.rows.length);
+const spotColores = spotChoix.filter((c) => c.color !== ui.subtle);
+const spotAutres = spotChoix.filter((c) => c.color === ui.subtle);
+const dernierReel = reel[reel.length - 1];
+
+const legende = [
+  {name: "Ventes réelles (cumul 12 mois)", color: donnees.realise},
+  {name: "Prévisions rétro-simulées, un trait par millésime", color: ui.greyLine},
+  {name: `Prévision en cours (millésime ${A.current ? A.current.vintage_label : "—"})`,
+   color: donnees.prevision, dash: true},
+].concat(spotColores.map((c) => ({name: `Millésime ${c.nom}`, color: c.color})))
+ .concat(spotAutres.length
+   ? [{name: `${spotAutres.length} autre${spotAutres.length > 1 ? "s" : ""} millésime${spotAutres.length > 1 ? "s" : ""} (au survol)`, color: ui.subtle}]
+   : []);
+```
+
 <div class="hm-caption">Chaque trait gris est une prévision à 18 mois produite à partir des seules
-données connues à sa date. La courbe rouge est ce qui s'est passé. Le faisceau s'écarte du réel
-au moment où les prédicteurs doivent être prolongés — c'est là que l'incertitude vit.</div>
-
-## À partir de quand le modèle sert-il à quelque chose ?
-
-<div class="hm-caption">Comparé à la prévision la plus paresseuse qui soit : « le marché restera
-là où il est aujourd'hui ». Un modèle qui ne bat pas celle-là ne mérite pas d'être publié.</div>
+données connues à sa date ; le trait foncé est ce qui s'est passé. Le faisceau s'écarte du réel
+au moment où les indicateurs doivent être prolongés : c'est là que vit l'incertitude.</div>
 
 ```js
 const parHorizon = RETRO.horizons.flatMap((h) => [
@@ -225,75 +198,55 @@ const finLignes = ["Notre modèle", A.naive_label].map((s) => {
 ```
 
 ```js
-display(cadreGraphique({
-  titre: "Erreur moyenne des prévisions selon leur horizon",
-  sousTitre: "Écart au réalisé, en %, sur tous les millésimes rétro-simulés depuis 2009 · ventes de logements anciens",
-  legende: legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}]),
-  source: SOURCE_ARCHIVE,
-  children: withCsvExport(Plot.plot({
-  width, height: 360, marginLeft: 52, marginRight: 118, marginBottom: 42,
-  x: {label: "Horizon de la prévision (mois)", ticks: [1, 3, 6, 9, 12, 15, 18], grid: false},
-  y: {label: "Erreur moyenne (%)", grid: true, domain: [0, yMaxErr]},
-  color: {domain: ["Notre modèle", A.naive_label], range: [donnees.prevision, donnees.comparaison]},
-  marks: [
-    // La zone où le modèle PERD. La montrer est le propos de ce graphique : la masquer
-    // derrière un score moyen unique reviendrait à vendre le modèle au-delà de son domaine.
-    A.crossover_horizon ? Plot.rect([{x1: 0.6, x2: A.crossover_horizon - 0.4}], {
-      x1: "x1", x2: "x2", y1: 0, y2: yMaxErr, fill: ui.border, fillOpacity: 0.55}) : null,
-    A.crossover_horizon ? Plot.text([{x: (0.6 + A.crossover_horizon - 0.4) / 2, y: yMaxErr * 0.94}], {
-      x: "x", y: "y", text: () => "le modèle\nfait moins bien", fill: ui.subtle,
-      fontSize: 14, lineHeight: 1.2, textAnchor: "middle"}) : null,
-    Plot.line(parHorizon, {x: "horizon", y: "valeur", stroke: "serie", strokeWidth: 2}),
-    Plot.dot(parHorizon, {x: "horizon", y: "valeur", fill: "serie", r: 3}),
-    // Étiquettes en bout de ligne : l'identité ne repose jamais sur la seule couleur.
-    Plot.text(finLignes, {x: "horizon", y: "valeur", text: (r) => ` ${nf1.format(r.valeur)} %`,
-                          fill: "serie", textAnchor: "start", dx: 6, fontWeight: 600}),
-    Plot.crosshairX(parHorizon, {x: "horizon", y: "valeur", color: ui.subtle}),
-    Plot.tip(parHorizon, Plot.pointerX({
-      x: "horizon", y: "valeur", ...TIP,
-      title: (r) => `${r.horizon} mois\n${r.serie} : ${nf1.format(r.valeur)} % d'erreur`,
-    })),
-  ],
-}), parHorizon, "previsions-passees-erreur-par-horizon")}));
+// L'ÉCRAN DES HORIZONS. Le titre suit `crossover_horizon` : à 1, le modèle bat la naïve
+// dès le premier mois et la zone « fait moins bien » n'a rien à montrer.
+const XO = A.crossover_horizon;
+function courbeHorizon(w) {
+  const plot = Plot.plot({
+    width: w, height: 320, marginLeft: 44, marginRight: 70, marginBottom: 42,
+    x: {label: "Mois après le dernier chiffre publié", ticks: [1, 3, 6, 9, 12, 15, 18], grid: false},
+    y: {label: "Erreur moyenne (%)", grid: true, domain: [0, yMaxErr]},
+    color: {domain: ["Notre modèle", A.naive_label], range: [donnees.prevision, donnees.comparaison]},
+    marks: [
+      // La zone où le modèle PERD, s'il y en a une : la masquer derrière un score moyen
+      // reviendrait à vendre le modèle au-delà de son domaine.
+      XO > 1 ? Plot.rect([{x1: 0.6, x2: XO - 0.4}], {
+        x1: "x1", x2: "x2", y1: 0, y2: yMaxErr, fill: ui.border, fillOpacity: 0.55}) : null,
+      XO > 1 ? Plot.text([{x: (0.6 + XO - 0.4) / 2, y: yMaxErr * 0.94}], {
+        x: "x", y: "y", text: () => "le modèle\nfait moins bien", fill: ui.subtle,
+        fontSize: 14, lineHeight: 1.2, textAnchor: "middle"}) : null,
+      Plot.line(parHorizon, {x: "horizon", y: "valeur", stroke: "serie", strokeWidth: 2}),
+      Plot.dot(parHorizon, {x: "horizon", y: "valeur", fill: "serie", r: 3}),
+      // Étiquettes en bout de ligne : l'identité ne repose jamais sur la seule couleur.
+      Plot.text(finLignes, {x: "horizon", y: "valeur", text: (r) => ` ${nf1.format(r.valeur)} %`,
+                            fill: "serie", textAnchor: "start", dx: 6, fontWeight: 600}),
+      Plot.crosshairX(parHorizon, {x: "horizon", y: "valeur", color: ui.subtle}),
+      Plot.tip(parHorizon, Plot.pointerX({
+        x: "horizon", y: "valeur", ...TIP,
+        title: (r) => `${r.horizon} mois\n${r.serie} : ${nf1.format(r.valeur)} % d'erreur`,
+      })),
+    ],
+  });
+  plot.setAttribute("role", "img");
+  plot.setAttribute("aria-label", "Erreur moyenne du modèle et d'une prévision naïve selon l'horizon");
+  return withCsvExport(plot, parHorizon, "previsions-passees-erreur-par-horizon");
+}
+const titreHorizon = !XO ? "Le modèle ne bat la prévision naïve à aucun horizon."
+  : XO <= 1 ? "Le modèle bat la prévision naïve à tous les horizons, du premier au dix-huitième mois."
+  : `Le modèle bat la prévision naïve à partir de ${XO} mois.`;
+display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${titreHorizon}</h2>
+    <p>La référence est la prévision la plus paresseuse qui soit : « le marché restera là où
+    il est aujourd'hui ». Un modèle qui ne la bat pas ne mérite pas d'être publié. L'écart se
+    creuse avec la distance : à court terme, un cumul de douze mois bouge peu.${INFO ? html` Au-delà
+    de ${INFO} mois, la projection ne bouge plus : c'est un niveau qu'il faut lire, pas un
+    chemin mois par mois.` : ""}</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Les mêmes chiffres en tableau →</a></div>
+  <figure>${courbeHorizon(Math.min(width, 620))}
+    <figcaption>${legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}])}
+      Écart au réalisé, en %, sur tous les millésimes rétro-simulés depuis 2009</figcaption></figure>
+</section>`);
 ```
-
-```js
-// Le tableau est monté en JS pour la même raison que la légende, aggravée d'un cas propre
-// aux tables : un `<observablehq-loading>` posé dans un `<tbody>` écrit en HTML brut est
-// éjecté hors de la table par l'analyseur HTML, et les lignes atterrissent avant elle.
-//
-// Il existe parce qu'un graphique n'est pas lisible par tout le monde : les mêmes chiffres
-// doivent être disponibles sous une forme qu'un lecteur d'écran parcourt.
-display(html`<details class="hm-howto">
-  <summary>Les mêmes chiffres en tableau</summary>
-  <div class="hm-scroller">
-    <table class="hm-sources">
-      <caption class="hm-caption">Erreur moyenne par horizon sur les millésimes rétro-simulés.</caption>
-      <thead><tr>
-        <th scope="col">Horizon</th><th scope="col">Mois évalués</th>
-        <th scope="col">Erreur du modèle</th><th scope="col">Erreur d'une prévision naïve</th>
-        <th scope="col">Erreur évitée</th>
-      </tr></thead>
-      <tbody>${RETRO.horizons.map((h) => html`<tr>
-        <th scope="row">${h.horizon} mois</th>
-        <td>${h.n}</td>
-        <td>${nf1.format(h.mape)} %</td>
-        <td>${nf1.format(h.naive_mape)} %</td>
-        <td>${h.skill == null ? "—" : h.skill > 0 ? "+" + nf0.format(h.skill * 100) + " %" : "aucune"}</td>
-      </tr>`)}</tbody>
-    </table>
-  </div>
-</details>`);
-```
-
-## Où le modèle gagne, où il perd
-
-<div class="hm-caption">
-Un score moyen unique répond à la mauvaise question. Ce modèle est piloté par les taux :
-il excelle quand ce sont les taux qui font le marché, et décroche quand c'est autre chose.
-Publier la ventilation, c'est publier son domaine de validité plutôt que sa meilleure
-année.
-</div>
 
 ```js
 // Cette ventilation est le pendant du graphique par horizon : l'un dit "à quelle distance
@@ -308,102 +261,56 @@ const EP_EN_COURS = EP.length ? EP[EP.length - 1] : null;
 ```
 
 ```js
-if (EP.length) display(cadreGraphique({
-  titre: "Erreur du modèle selon l'épisode de marché",
-  sousTitre: "Écart moyen au réalisé, en %, contre une prévision naïve ; à droite, l'erreur évitée · millésimes rétro-simulés",
-  source: SOURCE_ARCHIVE,
-  children: Plot.plot({
-  width, height: 42 + EP.length * 38, marginLeft: 220, marginRight: 60, marginTop: 26,
-  x: {label: "Erreur moyenne (%)", grid: true, domain: [0, Math.max(...EP.map((e) => e.naive_mape)) * 1.1]},
-  y: {label: null, domain: EP.map((e) => e.label)},
-  color: {domain: ["Notre modèle", A.naive_label], range: [donnees.prevision, donnees.comparaison], legend: true},
-  marks: [
-    Plot.ruleY(EP, {y: "label", x1: "mape", x2: "naive_mape", stroke: ui.border, strokeWidth: 2}),
-    Plot.dot(EP, {y: "label", x: "naive_mape", fill: donnees.comparaison, r: 5.5}),
-    Plot.dot(EP, {y: "label", x: "mape", fill: donnees.prevision, r: 5.5}),
-    Plot.text(EP, {y: "label", x: "naive_mape", dx: 14, textAnchor: "start",
-                   // Même convention que partout ailleurs : l'erreur ÉVITÉE est positive
-                   // quand le modèle fait mieux (« +42 % »). Elle s'écrivait « −42 % » ici, et
-                   // « −0 % » pour un épisode à égalité — un zéro signé que le site s'interdit.
-                   text: (e) => (Math.abs(e.skill) < 0.01 ? "égalité"
-                     : e.skill > 0 ? `+${nf0.format(e.skill * 100)} %` : "perd"),
-                   fill: (e) => (Math.abs(e.skill) < 0.01 ? ui.subtle
-                     : e.skill > 0 ? delta.positive : delta.negative), fontWeight: 600}),
-    Plot.tip(EP, Plot.pointer({
-      y: "label", x: "mape", ...TIP,
-      title: (e) => `${e.label}
-${e.vintages} millésimes
-Modèle : ${nf1.format(e.mape)} %
-Naïve : ${nf1.format(e.naive_mape)} %
-Bon sens : ${nf0.format(e.direction * 100)} %`,
-    })),
-  ],
-})}));
-```
-
-<div class="hm-caption">
-Point rouge = notre erreur, point bleu = celle d'une prévision naïve. À droite, la part
-d'erreur évitée — « perd » quand le modèle fait moins bien, « égalité » quand les deux se
-valent. Là où le modèle perd, le marché a bougé pour une autre raison que le coût du
-crédit : rationnement bancaire, confiance, fermeture des études notariales, ou un rebond
-plus fort que ce que les taux expliquent.
-</div>
-
-```js
-if (EP.length) display(html`<p class="hm-caption">${
-  EP_PERDANTS.length
-    ? `Épisodes où le modèle fait moins bien que la prévision naïve : ${EP_PERDANTS.map((e) => e.label).join(" ; ")}.`
-    : "Le modèle fait au moins aussi bien que la prévision naïve dans chaque épisode."
-}${
-  EP_EN_COURS && EP_PERDANTS.includes(EP_EN_COURS)
-    ? ` L'épisode en cours en fait partie : le modèle y annonce le bon sens ${nf0.format(EP_EN_COURS.direction * 100)} % du temps, sur ${EP_EN_COURS.vintages} millésimes seulement.`
-    : ""
-}</p>`);
-```
-
-```js
-if (EP.length) display(html`<details class="hm-howto">
-  <summary>Les mêmes chiffres en tableau</summary>
-  <div class="hm-scroller">
-    <table class="hm-sources">
-      <caption class="hm-caption">Erreur par épisode de marché, sur les millésimes rétro-simulés.</caption>
-      <thead><tr>
-        <th scope="col">Épisode</th><th scope="col">Millésimes</th>
-        <th scope="col">Erreur du modèle</th><th scope="col">Erreur d'une prévision naïve</th>
-        <th scope="col">Erreur évitée</th><th scope="col">Sens annoncé juste</th>
-      </tr></thead>
-      <tbody>${EP.map((e) => html`<tr>
-        <th scope="row">${e.label}</th>
-        <td>${e.vintages}</td>
-        <td>${nf1.format(e.mape)} %</td>
-        <td>${nf1.format(e.naive_mape)} %</td>
-        <td>${e.skill == null || e.skill <= 0 ? "aucune" : "+" + nf0.format(e.skill * 100) + " %"}</td>
-        <td>${nf0.format(e.direction * 100)} %</td>
-      </tr>`)}</tbody>
-    </table>
-  </div>
-</details>`);
-```
-
-## L'archive en direct
-
-```js
-const premierEcheance = A.current
-  ? fmtMonthFR(new Date(A.current.points[0].date))
-  : null;
-display(cardGrid([
-  {label: "Prévisions publiées et enregistrées", value: nf0.format(LIVE.n_vintages),
-   subs: [LIVE.n_vintages ? `depuis ${moisFR(LIVE.first_vintage)}` : "aucune pour l'instant"]},
-  // « 0 mois échu » se lit comme une page inachevée, alors que c'est une promesse datée :
-  // la première prévision publiée sera jugeable à un mois précis, connu d'avance. Un
-  // compte à rebours dit la même vérité en la rendant vérifiable.
-  {label: LIVE.n_evaluated ? "Mois déjà échus, jugeables" : "Première échéance jugeable",
-   value: LIVE.n_evaluated ? nf0.format(LIVE.n_evaluated) : (premierEcheance ?? "—"),
-   subs: [LIVE.n_evaluated ? "confrontés au réalisé"
-                           : "d'ici là, seules les rétro-simulations ont un verdict"]},
-  {label: "Millésimes rétro-simulés", value: nf0.format(RETRO.n_vintages),
-   subs: [`${nf0.format(RETRO.n_evaluated)} mois confrontés au réalisé`]},
-], kpiCard));
+// L'ÉCRAN DES ÉPISODES : le pendant des horizons, « dans quelles conditions ». Le titre
+// nomme les épisodes perdants depuis le tableau, jamais en texte statique : ils changent
+// avec les données.
+function courbeEpisodes(w) {
+  const court = w < 520;
+  const lib = (e) => court ? e.label.split(" · ")[0] : e.label;
+  const plot = Plot.plot({
+    width: w, height: 42 + EP.length * 38, marginLeft: court ? 72 : 210, marginRight: 64, marginTop: 10,
+    x: {label: "Erreur moyenne (%)", grid: true, ticks: 4, domain: [0, Math.max(...EP.map((e) => e.naive_mape)) * 1.1]},
+    y: {label: null, domain: EP.map(lib)},
+    marks: [
+      Plot.ruleY(EP, {y: lib, x1: "mape", x2: "naive_mape", stroke: ui.border, strokeWidth: 2}),
+      Plot.dot(EP, {y: lib, x: "naive_mape", fill: donnees.comparaison, r: 5.5}),
+      Plot.dot(EP, {y: lib, x: "mape", fill: donnees.prevision, r: 5.5}),
+      // L'erreur ÉVITÉE est positive quand le modèle fait mieux (« +42 % ») ; jamais de
+      // zéro signé : « égalité ».
+      Plot.text(EP, {y: lib, x: (e) => Math.max(e.mape, e.naive_mape), dx: 12, textAnchor: "start",
+                     text: (e) => (Math.abs(e.skill) < 0.01 ? "égalité"
+                       : e.skill > 0 ? `+${nf0.format(e.skill * 100)} %` : "perd"),
+                     fill: (e) => (Math.abs(e.skill) < 0.01 ? ui.subtle
+                       : e.skill > 0 ? delta.positive : delta.negative), fontWeight: 600}),
+      Plot.tip(EP, Plot.pointer({
+        y: lib, x: "mape", ...TIP,
+        title: (e) => `${e.label}\n${e.vintages} millésimes\nModèle : ${nf1.format(e.mape)} %\nNaïve : ${nf1.format(e.naive_mape)} %\nBon sens : ${nf0.format(e.direction * 100)} %`,
+      })),
+    ],
+  });
+  plot.setAttribute("role", "img");
+  plot.setAttribute("aria-label", "Erreur du modèle et d'une prévision naïve selon l'épisode de marché");
+  return plot;
+}
+const nomEp = (e) => e.label.split(" · ")[0];
+const titreEpisodes = EP_PERDANTS.length
+  ? `Le modèle fait moins bien que la naïve en ${EP_PERDANTS.map(nomEp).join(", ").replace(/, ([^,]*)$/, " et $1")}.`
+  : "Le modèle fait au moins aussi bien que la naïve dans chaque épisode.";
+if (EP.length) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${titreEpisodes}</h2>
+    <p>Ce modèle est piloté par les taux : il excelle quand ce sont eux qui font le marché, et
+    décroche quand c'est autre chose (rationnement bancaire, confiance, fermeture des études
+    notariales, rebond plus fort que ce que les taux expliquent). Publier la ventilation, c'est
+    publier son domaine de validité plutôt que sa meilleure année.${
+      EP_EN_COURS && EP_PERDANTS.includes(EP_EN_COURS)
+        ? html` L'épisode en cours en fait partie : le modèle y annonce le bon sens
+          ${nf0.format(EP_EN_COURS.direction * 100)} % du temps, sur ${EP_EN_COURS.vintages} millésimes seulement.`
+        : ""}</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Le détail par épisode →</a></div>
+  <figure>${courbeEpisodes(Math.min(width, 620))}
+    <figcaption>${legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}])}
+      À droite, l'erreur évitée · millésimes rétro-simulés</figcaption></figure>
+</section>`);
 ```
 
 ```js
@@ -417,50 +324,53 @@ const LIVE_BILAN = (() => {
   const moy = (k) => h.reduce((a, x) => a + x[k] * x.n, 0) / n;
   return {n, mape: moy("mape"), naive: moy("naive_mape"), hMax: Math.max(...h.map((x) => x.horizon))};
 })();
-if (LIVE_BILAN) display(html`<p class="hm-caption"><strong>Bilan en direct à ce jour.</strong>
-  Sur les ${nf0.format(LIVE_BILAN.n)} mois déjà jugés (horizons de 1 à ${LIVE_BILAN.hMax} mois),
-  le modèle s'est trompé de ${nf1.format(LIVE_BILAN.mape)} % en moyenne, la prévision naïve de
-  ${nf1.format(LIVE_BILAN.naive)} %. ${LIVE_BILAN.mape > LIVE_BILAN.naive
-    ? "À ces horizons courts, la naïve a fait mieux jusqu'ici. Les prévisions publiées avant le 12 décembre 2026 partaient du modèle complet dès le premier mois ; depuis, elles partent d'un modèle sans intentions d'achat, plus juste à court terme sur les rétro-simulations (voir la page Méthode)."
-    : "Le modèle fait mieux que la naïve sur ces premiers mois."}</p>`);
 ```
 
-<div class="hm-note">
-  <p><strong>Pourquoi si peu de prévisions « publiées » pour l'instant.</strong> L'archive
-  ne peut enregistrer que l'avenir : elle a commencé le jour de sa mise en service, et
-  chaque semaine ajoute au plus une prévision — seulement si le modèle a changé d'avis.
-  Les millésimes rétro-simulés comblent le vide en montrant ce que la méthode aurait dit,
-  mais ils ne remplacent pas une promesse tenue. Cette colonne se remplira toute seule.</p>
-</div>
-
 ```js
-display(A.current ? html`<div class="hm-meta">Prévision en cours, enregistrée le
-  ${A.current.run_date} sur les données arrêtées à ${A.current.vintage_label} : de
-  <strong>${nf0.format(A.current.points[0].predicted)}</strong> ventes en
-  ${fmtMonthFR(new Date(A.current.points[0].date))} à
-  <strong>${nf0.format(A.current.points[A.current.points.length - 1].predicted)}</strong> en
-  ${fmtMonthFR(new Date(A.current.points[A.current.points.length - 1].date))}.</div>`
-  : html`<div class="hm-meta">Aucune prévision en direct enregistrée pour l'instant.</div>`);
+// L'ÉCRAN DE L'ARCHIVE EN DIRECT : le bilan des mois déjà jugés, première passe de chaque
+// millésime seulement (page_archive._premiere_passe), ou la date de la première échéance.
+const premierEcheance = A.current ? fmtMonthFR(new Date(A.current.points[0].date)) : null;
+const titreDirect = LIVE_BILAN
+  ? `En direct, sur ${nf0.format(LIVE_BILAN.n)} mois déjà jugés, le modèle s'est trompé de ${pctT(LIVE_BILAN.mape)}, la naïve de ${pctT(LIVE_BILAN.naive)}.`
+  : premierEcheance ? `La première prévision publiée sera jugeable en ${premierEcheance}.`
+  : "Aucune prévision publiée n'est encore jugeable.";
+const ligneChiffre = (label, valeur, note) => html`<div class="hm-prix-ligne"><span>${label}</span>
+  <span><b>${valeur}</b> <small>${note}</small></span></div>`;
+display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${titreDirect}</h2>
+    <p>L'archive ne peut enregistrer que l'avenir : elle a commencé le jour de sa mise en
+    service, et chaque semaine ajoute au plus une prévision, seulement si le modèle a changé
+    d'avis. Les rétro-simulations montrent ce que la méthode aurait dit ; elles ne remplacent
+    pas une promesse tenue.${LIVE_BILAN && LIVE_BILAN.mape > LIVE_BILAN.naive ? html` Les
+    prévisions publiées avant le 12 décembre 2026 partaient du modèle complet dès le premier
+    mois ; depuis, elles partent d'un modèle sans intentions d'achat, plus juste à court terme
+    sur les rétro-simulations.` : ""}</p></div>
+  <figure><div class="hm-prix-lignes">
+    ${ligneChiffre("Prévisions publiées", nf0.format(LIVE.n_vintages), LIVE.n_vintages ? `depuis ${moisFR(LIVE.first_vintage)}` : "aucune pour l'instant")}
+    ${ligneChiffre("Mois déjà jugés", nf0.format(LIVE.n_evaluated), LIVE_BILAN ? `horizons de 1 à ${LIVE_BILAN.hMax} mois` : "confrontés au réalisé")}
+    ${ligneChiffre("Millésimes rétro-simulés", nf0.format(RETRO.n_vintages), `${nf0.format(RETRO.n_evaluated)} mois jugés`)}
+  </div>
+  <figcaption>${A.current ? html`Prévision en cours, enregistrée le ${A.current.run_date} sur
+    les données arrêtées à ${A.current.vintage_label} : de ${nf0.format(A.current.points[0].predicted)}
+    ventes en ${fmtMonthFR(new Date(A.current.points[0].date))} à
+    ${nf0.format(A.current.points.at(-1).predicted)} en ${fmtMonthFR(new Date(A.current.points.at(-1).date))}.`
+    : "Aucune prévision en direct enregistrée pour l'instant."}</figcaption></figure>
+</section>`);
 ```
 
-## D'autres modèles, jugés de la même façon
-
-<div class="hm-caption">
-Un modèle ne se juge pas seul. Les mêmes millésimes ont été rejoués avec d'autres méthodes
-de prévision : la référence naïve, un lissage exponentiel saisonnier, un modèle de
-fondation pour séries temporelles, et la moyenne du modèle publié et de ce dernier. Même
-troncature des données, même réalisé, mêmes plages d'horizon. Ce sont des rétro-simulations,
-pas des prévisions publiées à leur date.
-</div>
+<h2 class="hm-ecran-titre" id="d-autres-modeles-juges-de-la-meme-facon">D'autres modèles, jugés de la même façon</h2>
 
 ```js
-// LA CONCLUSION D'ABORD : elle fermait la section, après un tableau de cinq méthodes et
-// deux graphiques. Un lecteur qui s'arrêtait au tableau repartait sans savoir ce qui est
-// publié, ni pourquoi.
+// LA CONCLUSION D'ABORD : ce qui est publié, et pourquoi (phrase générée par
+// page_archive._statut). L'archive EN DIRECT de Holt-Winters a aussi sa phrase générée.
 if (A.comparaison) display(html`<p class="hm-enbref">${A.comparaison.statut}</p>`);
-// L'archive EN DIRECT de Holt-Winters (ouverte le 2026-12-06) : sa phrase est générée.
 if (A.holt_winters_direct) display(html`<p class="hm-caption">${A.holt_winters_direct.phrase}</p>`);
 ```
+
+Les mêmes millésimes ont été rejoués avec d'autres méthodes : la référence naïve, un lissage
+exponentiel saisonnier, un modèle de fondation pour séries temporelles, et la moyenne du modèle
+publié et de ce dernier. Même troncature des données, même réalisé, mêmes plages d'horizon. Ce
+sont des rétro-simulations, pas des prévisions publiées à leur date.
 
 ```js
 // La comparaison est un INSTANTANÉ DATÉ (data/comparaison_modeles.csv, produit par
@@ -519,6 +429,13 @@ if (CMP) {
   </table></div>`);
 }
 ```
+
+## Aller plus loin
+
+<div class="hm-replis">
+
+<details>
+<summary>Ce que chaque méthode annonçait, à la date de votre choix</summary>
 
 ```js
 // Un graphique à six courbes ne se lit pas : on choisit ce qu'on compare, le réalisé
@@ -613,17 +530,90 @@ if (CMP_TRAJ.length) {
 }
 ```
 
+</details>
+
+<details>
+<summary>L'erreur par horizon, en tableau</summary>
+
 ```js
-if (CMP) display(html`<p class="hm-caption">Le détail du protocole et toutes les variantes
-  essayées sont sur <a href="/methode-prevision">la méthode de la prévision</a>.</p>`);
+// Le tableau est monté en JS pour la même raison que la légende, aggravée d'un cas propre
+// aux tables : un `<observablehq-loading>` posé dans un `<tbody>` écrit en HTML brut est
+// éjecté hors de la table par l'analyseur HTML, et les lignes atterrissent avant elle.
+//
+// Il existe parce qu'un graphique n'est pas lisible par tout le monde : les mêmes chiffres
+// doivent être disponibles sous une forme qu'un lecteur d'écran parcourt.
+display(html`  <div class="hm-scroller">
+    <table class="hm-sources">
+      <caption class="hm-caption">Erreur moyenne par horizon sur les millésimes rétro-simulés.</caption>
+      <thead><tr>
+        <th scope="col">Horizon</th><th scope="col">Mois évalués</th>
+        <th scope="col">Erreur du modèle</th><th scope="col">Erreur d'une prévision naïve</th>
+        <th scope="col">Erreur évitée</th>
+      </tr></thead>
+      <tbody>${RETRO.horizons.map((h) => html`<tr>
+        <th scope="row">${h.horizon} mois</th>
+        <td>${h.n}</td>
+        <td>${nf1.format(h.mape)} %</td>
+        <td>${nf1.format(h.naive_mape)} %</td>
+        <td>${h.skill == null ? "—" : h.skill > 0 ? "+" + nf0.format(h.skill * 100) + " %" : "aucune"}</td>
+      </tr>`)}</tbody>
+    </table>
+  </div>`);
 ```
 
-<div class="hm-shortcuts">
-  <span class="lead">Voir aussi :</span>
-  <a class="hm-shortcut" href="/previsions">La prévision en cours</a>
-  <a class="hm-shortcut" href="/methode-prevision">La méthode de la prévision</a>
-  <a class="hm-shortcut" href="/a-propos">Les sources</a>
+</details>
+
+<details>
+<summary>L'erreur par épisode de marché, en tableau</summary>
+
+```js
+if (EP.length) display(html`  <div class="hm-scroller">
+    <table class="hm-sources">
+      <caption class="hm-caption">Erreur par épisode de marché, sur les millésimes rétro-simulés.</caption>
+      <thead><tr>
+        <th scope="col">Épisode</th><th scope="col">Millésimes</th>
+        <th scope="col">Erreur du modèle</th><th scope="col">Erreur d'une prévision naïve</th>
+        <th scope="col">Erreur évitée</th><th scope="col">Sens annoncé juste</th>
+      </tr></thead>
+      <tbody>${EP.map((e) => html`<tr>
+        <th scope="row">${e.label}</th>
+        <td>${e.vintages}</td>
+        <td>${nf1.format(e.mape)} %</td>
+        <td>${nf1.format(e.naive_mape)} %</td>
+        <td>${e.skill == null || e.skill <= 0 ? "aucune" : "+" + nf0.format(e.skill * 100) + " %"}</td>
+        <td>${nf0.format(e.direction * 100)} %</td>
+      </tr>`)}</tbody>
+    </table>
+  </div>`);
+```
+
+</details>
+
+<details>
+<summary>Comment lire cette page, et pourquoi deux natures de prévisions</summary>
+
+<div class="hm-caption">${enParagraphes(A.how_to_read)}</div>
+
+</details>
+
+<details>
+<summary>Les mots de cette page</summary>
+
+**Horizon.** Le nombre de mois qui séparent le dernier chiffre publié du mois prévu. Toutes
+les distances de cette page se comptent ainsi.
+
+**Prévision naïve.** La prévision la plus simple possible, qui recopie le dernier chiffre
+connu : « le marché restera où il est ». C'est la référence que le modèle doit battre.
+
+**Erreur évitée.** La part de l'erreur de la prévision naïve que le modèle évite. Positive,
+le modèle fait mieux ; « perd » quand il fait moins bien.
+
+**Rétro-simulation, millésime.** On rejoue le modèle comme si l'on était à une date
+passée, en ne lui donnant que les données connues ce jour-là ; chaque date de départ est un
+millésime.
+
+</details>
+
 </div>
 
-<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>
+<div class="hm-meta">La prévision en cours : <a href="/previsions">sa page</a> · comment elle est fabriquée et les variantes essayées : <a href="/methode-prevision">la méthode</a> · les sources : <a href="/a-propos">À propos</a>.</div>

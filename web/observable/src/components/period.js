@@ -22,7 +22,7 @@ const STORE_KEY = "hm.period.v1";
 const THUMB = 14; // diamètre de la poignée, en px (doit suivre le CSS de la config)
 
 // --- Persistance inter-pages -------------------------------------------------------
-function readStored(min, max) {
+function readStored(min, max, defaut = [min, max]) {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY));
     if (Array.isArray(raw) && raw.length === 2) {
@@ -32,9 +32,9 @@ function readStored(min, max) {
     }
   } catch (e) {
     // localStorage indisponible (navigation privée, cookies bloqués) ou valeur illisible :
-    // on retombe simplement sur la plage complète, comme au premier chargement.
+    // on retombe simplement sur la plage par défaut, comme au premier chargement.
   }
-  return [min, max];
+  return defaut;
 }
 
 function writeStored(value) {
@@ -140,8 +140,9 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
 // et qui est fermée sur téléphone : le réglage y était loin des courbes (audit du
 // 2026-12-13). Renvoie l'élément : à passer à `Generators.input(...)` côté page, SANS
 // `view(...)` qui l'afficherait une seconde fois.
-export function periodFilter({min, max, note = null, presets = null} = {}) {
-  const node = periodInput({min, max, value: readStored(min, max), note, presets});
+// `defaut` : la plage d'un premier passage (rien de mémorisé) ; la plage complète sinon.
+export function periodFilter({min, max, note = null, presets = null, defaut = null} = {}) {
+  const node = periodInput({min, max, value: readStored(min, max, defaut ?? [min, max]), note, presets});
   node.addEventListener("input", () => writeStored(node.value));
   const slot = document.querySelector("#hm-period-slot");
   if (slot) slot.replaceChildren(node);   // idempotent si le bloc est réexécuté

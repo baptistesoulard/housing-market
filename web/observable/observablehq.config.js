@@ -462,6 +462,11 @@ details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
 .hm-frise-titre { font-weight: 600; font-size: var(--fs-texte); margin-top: 0.2rem; color: var(--hm-ink); }
 .hm-frise-texte { font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.15rem; }
 @media (max-width: 640px) { .hm-frise { flex-direction: column; } }
+/* La frise posée dans un écran (colonne de droite) : les zones s'empilent, liseré à gauche. */
+.hm-frise--colonne { flex-direction: column; gap: 6px; margin-top: 0; }
+.hm-frise--colonne .hm-frise-zone { flex-basis: auto; border-top: 0; border-left: 4px solid var(--hm-border); }
+.hm-frise--colonne .hm-frise-zone--naive { border-left-color: var(--hm-subtle); }
+.hm-frise--colonne .hm-frise-zone--modele { border-left-color: var(--hm-blue); }
 /* Scénarios prêts : un bouton par scénario, avec sa description visible (elle n'était
    qu'en infobulle, invisible sur téléphone). */
 .hm-scenarios { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
@@ -602,8 +607,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 #observablehq-sidebar > ol:first-child > li > a {
   height: auto; align-items: center; gap: 0.55rem;
   padding: 0.1rem 2rem 0.1rem 1.5rem;
-  color: var(--hm-ink); font-size: var(--fs-texte); font-weight: 700; letter-spacing: -0.2px;
-  background: none; }
+  color: var(--hm-ink); font-family: var(--hm-font-serif); font-size: 1.08rem; font-weight: 600;
+  letter-spacing: -0.1px; background: none; }
 #observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-accent-text); }
 #observablehq-sidebar > ol:first-child > li > a::before {
   content: ""; flex: none; width: 26px; height: 26px;
@@ -646,7 +651,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   justify-content: space-between; gap: 0.8rem; background: var(--hm-bg);
   border-bottom: 1px solid var(--hm-border); padding: 0.5rem 1rem; }
 .hm-barre a[href], .hm-barre a[href]:visited { display: flex; align-items: center; gap: 0.5rem;
-  color: var(--hm-ink); font-weight: 700; text-decoration: none; }
+  color: var(--hm-ink); font-family: var(--hm-font-serif); font-weight: 600; text-decoration: none; }
 .hm-barre a::before { content: ""; width: 22px; height: 22px; background: url("${MARK}") center / contain no-repeat; }
 .hm-barre button { font: 600 var(--fs-note) var(--hm-font-sans); color: var(--hm-ink); background: var(--hm-bg);
   border: 1px solid var(--hm-ink); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; }
