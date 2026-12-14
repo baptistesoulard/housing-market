@@ -1334,3 +1334,27 @@ construit : premier bouton à 458 px sur téléphone, menu à 768 px de haut.
 Écarté : un bandeau de navigation horizontal (trop de liens sans menus déroulants). Aucune
 mesure du comportement des visiteurs : ce sont des choix de conception, pas des gains
 constatés.
+
+## 2026-12-14 — Quatre pages plus directes : accueil, Synthèse, Ancien, Méthode
+
+Demande de Baptiste : trop de fioritures, pas assez direct, trop dense. Une première version
+inspirée d'un site tiers (forme seulement) avait été codée le 2026-12-13 puis annulée. Une
+maquette de quatre pages, commentée point par point puis validée, a été codée ce jour.
+
+- **Charte** : titres et grands chiffres en Source Serif 4 (servie par le site), bandeau
+  clair, une couleur d'accent ; les règles du code des données ne changent pas.
+- **Titres générés, jamais figés** : la Synthèse (`synthese_cadrans.titre`) et l'Ancien
+  (`redaction_ancien`) titrent sur la conclusion du mois ; un fait manquant donne un titre
+  générique plutôt qu'un titre à moitié vrai.
+- **Synthèse** : lignes dans l'ordre crédit, ancien, neuf, non résidentiel (choix de
+  Baptiste), projection sur la jauge pour l'ancien et le crédit seuls (« pas de prévision
+  publiée » ailleurs). Carte de chaleur, mélange des types et horizons retirés de l'affichage.
+- **Ancien** : le titre d'accessibilité dit le RAPPORT capacité ÷ prix (−4 %), pas l'écart en
+  points entre les deux courbes (−5) : la question de Baptiste l'a montré, l'accolade du
+  graphique porte le même chiffre. Prix : trimestre face au même trimestre un an plus tôt,
+  dit en toutes lettres. Frise gardée (demande), avec raccourcis.
+- **Méthode** : pas de formule dans les étapes (« restons simple ») ; les équations restent
+  dans le détail replié.
+
+Neuf et ancien ne sont plus jumelles : le neuf attend sa maquette. Aucune mesure d'usage :
+choix de conception.

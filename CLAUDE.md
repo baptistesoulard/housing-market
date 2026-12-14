@@ -80,7 +80,8 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
-| `synthese_cadrans.py` | les quatre cadrans par marché, la prévision de l'ancien et la carte de chaleur de la Synthèse : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
+| `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
+| `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 
 Règles :
@@ -309,19 +310,19 @@ Détail et mesures : journal 06.
   section de page (`RACCOURCIS`) ne sont pas des pages. La **frise de période n'est plus dans
   le menu** : chaque page qui appelle `periodFilter` porte `<div id="hm-period-slot"></div>`
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
-- **L'accueil suit les questions du visiteur, pas le plan du site** : la réponse sous le
-  titre (générée), la preuve en une ligne, « Ce que vous pouvez faire ici » (des TÂCHES, avec des
-  profils donnés, jamais des cases où se ranger), le département, le marché, « Pourquoi s'y fier »,
-  « Ce qui a changé récemment » (journal des changements, flux RSS, contact ; ancre
-  `#revenir`, visée par le flux). Pas de catalogue des pages :
-  la barre latérale et le pied de page le portent déjà.
+- **L'accueil suit les questions du visiteur, pas le plan du site** (maquette « Quatre pages
+  plus directes », validée le 2026-12-14) : la réponse sous le titre (générée) et sa courbe,
+  UN lien, le département, une bande de trois marchés (une phrase chacun), « Pourquoi s'y
+  fier » et « D'où viennent les chiffres » côte à côte, « Ce qui a changé récemment » (ancre
+  `#revenir`, visée par le flux). Pas de catalogue des pages ni de cartes de tâches.
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
   2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Il
   envoie aussi les paramètres `utm_*` et quelques actions par leur seul nom (téléchargement,
   export, fiche, scénario, import de ventes, contact), jamais un contenu. Les mentions
   légales le déclarent, et `test_web_compteur.py` interdit de les faire diverger du code.
 - **Une 404 réelle** (`src/404.md`) : sans elle, Cloudflare sert l'accueil en 200.
-- **Aucune requête vers un tiers, sauf le compteur.** La police (Source Sans 3) est servie par le site :
+- **Aucune requête vers un tiers, sauf le compteur.** Les polices (Source Sans 3 pour le texte,
+  Source Serif 4 pour les titres et les grands chiffres) sont servies par le site :
   `assets/fonts/`, copiée à `/fonts/` par `postbuild.mjs` (la préversion `dev` ne la sert
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script
   tiers : c'est la promesse des mentions légales. Seule exception, l'image du compteur.
@@ -356,17 +357,18 @@ Détail et mesures : journal 06.
 - **Accent grave dans un littéral gabarit** (le CSS de `observablehq.config.js`, un
   commentaire HTML dans une cellule) : il referme la chaîne. Ne jamais citer un
   identifiant entre accents graves à ces endroits.
-- **Neuf et ancien sont jumelles** : mêmes sections de tête, même intitulé, même ordre,
-  renvois croisés. Le socle garantit la forme, pas le sens — quand ils divergent, le
-  sens gagne. Sur le neuf, les résidences gérées sont un segment À PART du collectif
+- **Neuf et ancien ne sont plus jumelles** (2026-12-14) : l'Ancien suit la maquette
+  « Quatre pages plus directes » — titre et sous-titre GÉNÉRÉS (`redaction_ancien`), frise
+  avec raccourcis 5 ans / 10 ans / tout, un écran par conclusion (volume, accessibilité,
+  prix), le reste replié sous « Aller plus loin ». Le neuf garde le socle commun
+  (`PAGES_A_SOCLE`) jusqu'à sa propre maquette. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
 - **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
-  le 2026-12-11, refondue le 2026-12-13, journal 05) : phrase de synthèse générée, signal du
-  mois, QUATRE CADRANS (neuf et locaux en m², ancien, crédit lu en effet) en écarts-types de la
-  normale 2010-19, chacun avec sa tendance sur 24 mois, la prévision de l'ancien (seul marché
-  prévu) et sa courbe, une petite carte de chaleur de ce que les cadrans ne montrent pas, puis
-  mélange des types, « ce que le site sait de chaque horizon »,
-  cartes par bloc (`cle`), « depuis le mois dernier ». Les piliers et « À retenir » restent
+  le 2026-12-14, journal 05) : un titre GÉNÉRÉ (générique si un marché manque, jamais à
+  moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non résidentiel :
+  valeur, phrase générée, position sur une jauge −3..+3 écarts-types de la normale 2010-19
+  avec la PROJECTION pour l'ancien et le crédit seulement, tendance sur 24 mois ; puis le
+  signal du mois et la carte de la prévision. Les piliers et « À retenir » restent
   dans `synthese.json` (accueil, fiche) sans s'afficher. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
   tait sous `SIGNAL_CREDIT_PT` d'écart projeté. Le crédit projeté par l'étage 1 n'entre PAS
@@ -400,6 +402,11 @@ Détail et mesures : journal 06.
   (/fiche) ne lit que `synthese.json` et `changements.json`, et n'écrit aucune phrase à elle.
 - **Le formulaire de contact** : l'adresse de destination n'entre JAMAIS dans le dépôt
   (`CONTACT_TO`, `RESEND_API_KEY` côté Cloudflare) ; sans elles la route répond 503.
+- **/methode-prevision s'ouvre sur l'essentiel, le détail est replié** (maquette du
+  2026-12-14) : quatre étapes dépliables (aucune formule) à côté d'un schéma de flux tiré
+  des vraies séries, la fiabilité par horizon contre la naïve (titre généré), d'où vient la
+  prévision en cours, cinq idées écartées ; puis TOUT l'ancien contenu dans
+  `<details class="hm-detail">`, qui s'ouvre seul quand l'adresse vise une de ses ancres.
 - **/previsions est GRAND PUBLIC, /methode-prevision porte le reste** (scission du
   2026-10-17, refonte du 2026-10-20, journal 06) : verdict, courbe zoomée, « d'où vient ce
   mouvement » (`engine.decomposition`, qui doit s'additionner exactement à la prévision —
