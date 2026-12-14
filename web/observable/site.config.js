@@ -14,16 +14,25 @@ export const THEME = JSON.parse(readFileSync(join(_dir, "..", "theme.json"), "ut
 // logement + série temporelle. Au trait et SANS FOND : un carré plein réduisait le dessin
 // à quelques pixels dans un onglet, et la maison seule se confondait avec n'importe quel
 // site immobilier. Le dessin occupe tout le carré 32×32, ce qui le garde lisible à 16 px.
+// Redessiné le 2026-12-14 (variante « A · Affiné », choisie par Baptiste avec le passage
+// du nom en serif) : trait plus fin, angles nets, la maison à l'ENCRE et seules la
+// tendance et son point en brique — le code des données (réalisé / prévision).
 //
 // Il vit ici, et non dans observablehq.config.js, parce qu'il a maintenant TROIS
 // consommateurs : le bloc de marque de la barre latérale (en CSS, via une data URI), la
 // favicon écrite au build, et la vignette de partage. Une seule définition.
-export const MARK_SVG =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<path d="M17 21V28H4V17L12 9L17 14Q22 19 25.6 9.4" fill="none" ` +
-  `stroke="${THEME.brand.accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-  `<circle cx="26.6" cy="6.4" r="2.9" fill="${THEME.brand.accent}"/>` +
+const markSvg = (encre, style = "") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${style}` +
+  `<path class="m" d="M17 21V28H4V17L12 9L17 14" fill="none" stroke="${encre}" stroke-width="2.4" ` +
+  `stroke-linecap="square" stroke-linejoin="miter"/>` +
+  `<path d="M17 14Q22 19 25.4 9.8" fill="none" stroke="${THEME.brand.accent}" stroke-width="2.4"/>` +
+  `<circle cx="26.4" cy="7" r="2.3" fill="${THEME.brand.accent}"/>` +
   `</svg>`;
+export const MARK_SVG = markSvg(THEME.brand.ink);
+/** La favicon : la même, dont l'encre passe au clair sur un onglet sombre (sans quoi la
+ *  maison disparaît). Pas dans la barre latérale : le site n'a pas de thème sombre. */
+export const FAVICON_SVG = markSvg(THEME.brand.ink,
+  `<style>@media (prefers-color-scheme: dark){.m{stroke:#E8EAED}}</style>`);
 
 /** Le même logo en data URI, pour être posé directement dans du CSS (aucune requête). */
 export const MARK = "data:image/svg+xml," + encodeURIComponent(MARK_SVG);

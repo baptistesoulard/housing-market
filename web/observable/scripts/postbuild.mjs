@@ -54,7 +54,7 @@ import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
 import {lecteur, chapeauNational, tableauComparatif, chiffresDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
-import {SITE, INDEXABLE, MARK_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
+import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
@@ -101,7 +101,7 @@ for (const file of pages) {
   if (after !== before) { await writeFile(file, after); patched++; }
 }
 
-await writeFile(join(DIST, "favicon.svg"), MARK_SVG + "\n");
+await writeFile(join(DIST, "favicon.svg"), FAVICON_SVG + "\n");
 // Les favicons matricielles sont COMMITÉES, comme la vignette ci-dessous (og-image.mjs).
 for (const f of ["favicon-96.png", "favicon.ico"]) {
   const src = join(ROOT, "assets", f);
