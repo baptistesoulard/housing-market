@@ -58,10 +58,10 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
 <p class="hm-lead-court">Les marchés que suivent les fournisseurs du bâtiment, chacun placé
-face à sa normale des années 2010 avec sa tendance sur deux ans : le crédit, les ventes de
-logements anciens, le logement neuf et les locaux non résidentiels, ces deux derniers en
-mètres carrés, l'unité de qui fournit les chantiers. Puis le signal du mois et la seule
-prévision du site, celle des ventes anciennes.</p>
+face à sa normale avec sa tendance sur deux ans : le crédit, les ventes de logements anciens,
+les ventes de logements neufs, et les locaux non résidentiels en mètres carrés commencés,
+l'unité de qui fournit les chantiers. Puis le signal du mois et la seule prévision du site,
+celle des ventes anciennes.</p>
 
 ```js
 // Une ligne par marché, dans l'ordre validé : crédit, ancien, neuf, non résidentiel.

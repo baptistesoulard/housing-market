@@ -280,7 +280,7 @@ def construire(synthese: dict, macro: dict) -> dict:
         "variation_an": credit[dernier] - credit[an] if an in credit else None,
         "phrase": (f"{_fr(ecart, 1)} pt {'au-dessus' if ecart > 0 else 'au-dessous'} de la "
                    f"normale {REF[0]}-{str(REF[1])[2:]} : il "
-                   f"{'freine' if ecart > 0 else 'porte'} l'activité."),
+                   f"{'freine' if ecart > 0 else 'porte'} l'activité.").replace(" :", "\u00a0:"),
         "gauche": "freine", "droite": "porte", "tendance": _tendance(credit), "normale": mu,
         "lien": {"label": "Crédit & conjoncture", "path": "/macro"}})
 
