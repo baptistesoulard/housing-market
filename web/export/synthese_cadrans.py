@@ -174,7 +174,7 @@ def titres_pages(cadrans: list[dict]) -> dict:
         p = c.get("projection")
         out["credit"] = {"titre": f"Le crédit immobilier est à {c['valeur']} et {verbe}.",
                          "sous_titre": c["phrase"] + (f" {p['court']}" if p else "")}
-    return out
+    return {k: {c: v.replace(" %", "\u00a0%") for c, v in d.items()} for k, d in out.items()}
 
 
 def _mois_long(date: str) -> str:

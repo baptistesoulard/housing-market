@@ -21,9 +21,9 @@ def test_titre_volume_plateau_puis_sens():
 
 def test_sous_titre_mais_seulement_si_contraire():
     prev = {"change_pct": -6.2, "target_month": "juin 2027"}
-    assert R.sous_titre_volume(16.1, prev) == ("C'est 16 % de plus que la moyenne des années "
+    assert R.sous_titre_volume(16.1, prev) == ("C'est 16\u00a0% de plus que la moyenne des années "
                                                "2010, mais le modèle du site attend un repli "
-                                               "de 6 % d'ici juin 2027.")
+                                               "de 6\u00a0% d'ici juin 2027.")
     assert ", et le modèle" in R.sous_titre_volume(-10, prev)
     assert R.sous_titre_volume(None, prev).startswith("Le modèle du site attend un repli")
     assert R.sous_titre_volume(None, None) == ""
@@ -31,13 +31,13 @@ def test_sous_titre_mais_seulement_si_contraire():
 
 def test_accessibilite_rapport_et_signes():
     assert R.titre_accessibilite(95.8) == \
-        "Avec le même effort, on achète 4 % de logement en moins qu'en 2015."
+        "Avec le même effort, on achète 4\u00a0% de logement en moins qu'en 2015."
     assert "en plus" in R.titre_accessibilite(104)
     assert "autant" in R.titre_accessibilite(100.2)
     # Jamais de signe dans le texte : le verbe porte le sens.
     t = R.texte_accessibilite(121, 116)
     assert "−" not in t and "-" not in t.replace("peut-", "")
-    assert "a reculé de 8 %" in R.texte_accessibilite(121, 92)
+    assert "a reculé de 8\u00a0%" in R.texte_accessibilite(121, 92)
 
 
 def test_prix_et_trimestre():

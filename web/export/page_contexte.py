@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+import redaction_credit
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
                     jour_mois_annee, mois_annee, pct, pt)
 
@@ -79,8 +80,18 @@ def build_macro(con, frames: dict) -> dict:
     reno = [{"title": name, "color": color, "rows": series(col)}
             for col, name, color in reno_defs if col in macro_cols]
 
+    # Les titres des écrans (2026-12-14), rédigés par redaction_credit.
+    titres = {}
+    pures = [r for r in ((credit or {}).get("cum") or []) if r.get("pure") is not None]
+    if len(pures) > 12:
+        titres["volume"] = redaction_credit.titre_volume(
+            pures[-1]["pure"], (pures[-1]["pure"] / pures[-13]["pure"] - 1) * 100)
+    if intentions:
+        titres["intentions"] = redaction_credit.titre_intentions(intentions[-1]["value"])
+
     return {
         "generated_at": horodatage(),
+        "titres": titres,
         # Cartes de tête et chemin du crédit déjà engagé par l'OAT (2026-12-11).
         "cartes": _cartes_credit(con, macro_cols, credit),
         "title": "🏦 Contexte Macroéconomique et Financement",

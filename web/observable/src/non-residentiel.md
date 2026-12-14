@@ -1,47 +1,47 @@
 ---
 title: Construction non résidentielle
-toc: true
+toc: false
 ---
 
 ```js
-import {kpiCard, cardGrid, legendStatic, multiLine, filterYears, withCsvExport, cadreGraphique, enParagraphes,
+import {kpiCard, cardGrid, legendStatic, multiLine, filterYears, withCsvExport, cadreGraphique,
         nf0, nf1, TIP, Plot} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
+import {donnees} from "./components/theme.js";
 const L = await FileAttachment("./data/locaux.json").json();
+const cad = await FileAttachment("./data/synthese_cadrans.json").json();
+const U = cad.pages?.locaux ?? {};
 ```
 
 <!--
   TITRE ET CHAPEAU STATIQUES — rendus au build, seul texte de la page que lisent Google et
-  les aperçus de partage. AUCUN chiffre ici (voir CLAUDE.md, « Texte statique ») : la part
-  des locaux dans la construction, leur niveau, leur tendance changent chaque mois et
-  vivent dans locaux.json (web/export/page_locaux.py).
+  les aperçus de partage. AUCUN chiffre ici (voir CLAUDE.md, « Texte statique »). Format des
+  pages de marché (Ancien, 2026-12-14) : titre et sous-titre GÉNÉRÉS
+  (synthese_cadrans.titres_pages), deux écrans titrés par leur conclusion
+  (redaction_locaux), le reste replié sous « Aller plus loin ».
 -->
 
-# Construction non résidentielle — bureaux, entrepôts, commerces
+# Construction non résidentielle
 
-Les logements ne sont qu'une partie de la construction neuve. L'autre, ce sont les locaux :
-entrepôts logistiques, bâtiments industriels et agricoles, commerces et hôtels, bureaux,
-écoles et hôpitaux. Leur cycle obéit à d'autres moteurs que celui du logement :
-l'investissement des entreprises, le commerce en ligne, la commande publique, les revenus
-agricoles, plutôt que le crédit immobilier des ménages. Cette page suit, destination par destination puis région
-par région, les surfaces de locaux autorisées et mises en chantier en France, publiées
-chaque mois par le SDES
-(<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier — voir « Le vocabulaire » sur la page À propos">SIT@DEL</abbr>).
+<div class="hm-page-une" hidden></div>
 
-Tout y est compté en mètres carrés de surface de plancher. Il n'y a pas d'autre unité pour
-un local — un « nombre de locaux » additionnerait un kiosque et une plateforme logistique —
-et c'est aussi l'unité dans laquelle un fabricant de matériaux mesure son marché.
+```js
+if (U.titre) display(html`<p class="hm-une">${U.titre}</p>`);
+if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
+```
 
-<details class="hm-howto">
-  <summary>Comment lire cette page</summary>
-  <div class="hm-caption">${enParagraphes(L.available ? L.how_to_read : "Données indisponibles.")}</div>
-</details>
+<p class="hm-lead-court">L'autre moitié de la construction neuve : entrepôts, bâtiments
+industriels et agricoles, commerces et hôtels, bureaux, écoles et hôpitaux. Leur cycle suit
+l'investissement des entreprises et la commande publique plutôt que le crédit des ménages.
+Tout est compté en mètres carrés de surface de plancher, publiés chaque mois par le SDES
+(<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>).</p>
 
 ```js
 // La période vit dans SA cellule : dans la cellule qui la définit, `rangeL` est encore le
-// générateur et non sa valeur — un filtre qui s'y référait vidait silencieusement les
-// deux graphiques par destination (vu au premier rendu, 2026-09-26).
-const rangeL = Generators.input(periodFilter({min: L.period.min, max: L.period.max}));
+// générateur et non sa valeur.
+const rangeL = Generators.input(periodFilter({min: L.period.min, max: L.period.max,
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${L.period.min}`, null]]}));
 ```
 
 ```js
@@ -89,51 +89,65 @@ function tableau(lignes, avecPart) {
 
 <div id="hm-period-slot"></div>
 
-## Chiffres clés
+```js
+// Toute la construction neuve en m² : les locaux (réalisé, à l'encre) face aux logements.
+const metaTete = [{name: "Locaux non résidentiels", color: donnees.realise}, {name: "Logements", color: donnees.comparaison}];
+if (L.available) display(multiLine({
+  rows: filterYears(L.construction.rows.SurfaceChantiers, rangeL), meta: metaTete,
+  yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²",
+  width, filename: "construction-neuve-m2-logements-locaux-commencees",
+  titre: "Surfaces commencées sur douze mois : locaux et logements",
+  sousTitre: "En millions de m² · France",
+  source: "SIT@DEL (SDES), séries CVS-CJO ; locaux en date de prise en compte"}));
+```
 
-<div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée. La tendance compare les douze derniers mois aux douze précédents ; le niveau se lit par rapport à la moyenne de la période de référence, nommée sur chaque carte.</div>
+```js
+// Écran 1 : d'où vient le mouvement, par destination (m² commencés).
+if (L.available) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${L.titres.destinations}</h2>
+    <p>Les quatre destinations du code de l'urbanisme s'additionnent exactement au total :
+    agriculture, commerce et services, équipements publics, et l'industrie, les entrepôts et
+    les bureaux.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Le détail chiffré, commencé et autorisé →</a></div>
+  <figure>${multiLine({rows: roll12(DEST.map((t) => t.type), "SurfaceChantiers"), meta: DEST.map((t) => ({name: t.type, color: t.color})),
+    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: Math.min(width, 620),
+    filename: "locaux-par-destination-commencees", titre: "Surfaces commencées, par destination",
+    sousTitre: "Cumul sur 12 mois, en millions de m²",
+    source: "SIT@DEL (SDES), CVS-CJO, date de prise en compte"})}</figure>
+</section>`);
+```
+
+```js
+// Écran 2 : entrepôts, industrie, bureaux, hôtels face à leur normale.
+if (L.available) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${L.titres.sous_destinations}</h2>
+    <p>Quatre marchés de nature différente, la logistique, la production, le tertiaire de
+    bureau et l'hôtellerie, qu'un total confond. Chacun est corrigé des variations
+    saisonnières pour lui-même : ils se comparent, ils ne s'additionnent pas.</p></div>
+  <figure>${multiLine({rows: roll12(SOUS.map((t) => t.type), "SurfaceChantiers"), meta: SOUS.map((t) => ({name: t.type, color: t.color})),
+    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: Math.min(width, 620),
+    filename: "locaux-sous-destinations-commencees", titre: "Surfaces commencées : hôtels, industrie, entrepôts, bureaux",
+    sousTitre: "Cumul sur 12 mois, en millions de m²",
+    source: "SIT@DEL (SDES), CVS-CJO, date de prise en compte"})}</figure>
+</section>`);
+```
+
+## Aller plus loin
+
+<div class="hm-replis">
+
+<details>
+<summary>Les chiffres clés, et le détail commencé ou autorisé par destination</summary>
 
 ```js
 if (L.available) display(cardGrid(L.kpis, kpiCard));
 ```
 
-## Toute la construction neuve en m²
-
-<div class="hm-caption">Logements et locaux sur la même échelle : la surface de plancher, cumulée sur douze mois. Les deux séries ne sont pas datées de la même façon — les logements à la date réelle estimée de l'événement, les locaux à la date où l'administration enregistre la déclaration, ce qui retarde la courbe des locaux. En cumul sur un an ce décalage pèse peu ; il interdit en revanche de comparer deux mois isolés.</div>
-
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./neuf#en-m-ce-que-voient-les-materiaux">les m² de logements, et pourquoi ils reculent plus que les logements</a></div>
-
 ```js
-const mesureC = view(Inputs.radio(MESURES, {value: "SurfaceChantiers", label: "Mesure"}));
+const mesureD = view(Inputs.radio(MESURES, {value: "SurfacePermis", label: "Mesure"}));
 ```
 
 ```js
-if (L.available) display(multiLine({
-  rows: filterYears(L.construction.rows[mesureC], rangeL), meta: L.construction.meta,
-  yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²",
-  width, filename: "construction-neuve-m2-logements-locaux-" + LIB[mesureC],
-  titre: `Surfaces ${LIB[mesureC]} : logements et locaux non résidentiels`,
-  sousTitre: "Cumul sur 12 mois, en millions de m² · France",
-  source: "SIT@DEL (SDES), séries CVS-CJO ; locaux en date de prise en compte"}));
-```
-
-## Par destination
-
-<div class="hm-caption">Le code de l'urbanisme range chaque local dans une destination : exploitation agricole ou forestière ; commerce et activités de service, hôtels compris ; équipements d'intérêt collectif et services publics — écoles, hôpitaux, équipements sportifs ou culturels ; et les autres activités des secteurs primaire, secondaire et tertiaire, c'est-à-dire l'industrie, les entrepôts et les bureaux. Les quatre s'additionnent exactement au total ; la part de chacune est dans le tableau sous le graphique.</div>
-
-<div class="hm-caption">Le SDES publie chaque mois un détail plus fin pour les hôtels, l'industrie, les entrepôts et les bureaux, mais pas pour les équipements publics : écoles, hôpitaux, équipements sportifs ou culturels y restent ensemble.</div>
-
-<div class="hm-shortcuts"><a class="hm-shortcut" href="#entrepots-industrie-bureaux-hotels">le détail : entrepôts, industrie, bureaux, hôtels</a></div>
-
-```js
-const mesureD = view(Inputs.radio(MESURES, {value: "SurfaceChantiers", label: "Mesure"}));
-```
-
-```js
-// Quatre COURBES, comme partout ailleurs sur le site. C'étaient des aires empilées
-// pleines (2026-09-26 → 2026-10-20) : seules la couche du bas et le total s'y lisaient,
-// les deux du milieu flottaient sur les autres, et le graphique était le seul du site en
-// aplats saturés. La part de chaque destination est dans le tableau juste dessous.
 if (L.available) display(multiLine({
   rows: roll12(DEST.map((t) => t.type), mesureD), meta: DEST.map((t) => ({name: t.type, color: t.color})),
   yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²",
@@ -147,22 +161,12 @@ if (L.available) display(multiLine({
 if (L.available) display(tableau([...DEST, ...L.tableau.filter((t) => t.niveau === "Ensemble")], true));
 ```
 
-<div class="hm-caption">La tendance compare les douze derniers mois aux douze précédents ; la dernière colonne de chaque bloc situe le niveau par rapport à la moyenne de la période de référence. Un écart durable entre les deux blocs — des autorisations au-dessus de leur normale, des chantiers en dessous — peut signaler des projets qui tardent à démarrer ; mais les chantiers de locaux remontent avec retard, et une partie des déclarations d'ouverture ne remonte jamais : l'écart se lit dans la durée, pas sur un trimestre.</div>
-
-## Entrepôts, industrie, bureaux, hôtels
-
-<div class="hm-caption">Quatre sous-destinations sont publiées à part : les hôtels, au sein du commerce, puis l'industrie, les entrepôts et les bureaux, qui forment ensemble la dernière destination. Ce sont des marchés de nature différente — la logistique, la production, le tertiaire de bureau — qu'un total confond. Chacune est corrigée des variations saisonnières pour elle-même : elles servent à comparer, pas à reconstituer un total.</div>
-
-```js
-const mesureS = view(Inputs.radio(MESURES, {value: "SurfaceChantiers", label: "Mesure"}));
-```
-
 ```js
 if (L.available) display(multiLine({
-  rows: roll12(SOUS.map((t) => t.type), mesureS), meta: SOUS.map((t) => ({name: t.type, color: t.color})),
+  rows: roll12(SOUS.map((t) => t.type), mesureD), meta: SOUS.map((t) => ({name: t.type, color: t.color})),
   yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²",
-  width, filename: "locaux-sous-destinations-" + LIB[mesureS],
-  titre: `Surfaces ${LIB[mesureS]} : hôtels, industrie, entrepôts, bureaux`,
+  width, filename: "locaux-sous-destinations-" + LIB[mesureD],
+  titre: `Surfaces ${LIB[mesureD]} : hôtels, industrie, entrepôts, bureaux`,
   sousTitre: "Cumul sur 12 mois, en millions de m² ; chaque série corrigée des variations saisonnières pour elle-même · France",
   source: "SIT@DEL (SDES), séries CVS-CJO, date de prise en compte"}));
 ```
@@ -171,11 +175,14 @@ if (L.available) display(multiLine({
 if (L.available) display(tableau(SOUS, false));
 ```
 
-## Par région
+<div class="hm-caption">Un écart durable entre autorisations et chantiers peut signaler des projets qui tardent à démarrer ; mais les chantiers de locaux remontent avec retard, et une partie des déclarations d'ouverture ne remonte jamais : l'écart se lit dans la durée, pas sur un trimestre.</div>
 
-<div class="hm-caption">Les mêmes surfaces, région par région. Le SDES ne publie le détail géographique qu'en données brutes, non corrigées des variations saisonnières : sur douze mois cumulés, la différence avec les séries corrigées utilisées plus haut reste marginale, mais elle existe, et les totaux ne se recoupent donc pas au dixième près. Chaque région est exactement la somme de ses départements. Rapportée au nombre d'habitants, la surface dit l'intensité de la construction de locaux, que le seul volume confondrait avec la taille de la région.</div>
+</details>
 
-<div class="hm-shortcuts"><a class="hm-shortcut" href="./carte">les 101 départements sur la carte — mesures « Construction non résidentielle »</a></div>
+<details>
+<summary>Par région</summary>
+
+<div class="hm-caption">Le SDES ne publie le détail géographique qu'en données brutes, non corrigées des variations saisonnières : les totaux ne se recoupent donc pas au dixième près avec les séries nationales. Chaque région est exactement la somme de ses départements ; les 101 départements sont sur <a href="./carte">la carte</a>.</div>
 
 ```js
 // Barres empilées par destination, régions triées par volume : l'empilement est exact
@@ -232,7 +239,10 @@ if (R) display(html`<div class="hm-caption">Données brutes par région, cumul d
   qui se lit le mieux.</div>`);
 ```
 
-## Ce que ces chiffres ne disent pas
+</details>
+
+<details>
+<summary>Ce que ces chiffres ne disent pas</summary>
 
 <div class="hm-caption">
 <p><b>Le moment exact des chantiers.</b> Les surfaces de locaux sont datées du jour où l'administration enregistre l'événement, pas du jour où il a lieu. Une autorisation remonte vite ; une déclaration d'ouverture de chantier, qui dépend du maître d'ouvrage, remonte en général dans les dix-huit mois. Les m² commencés d'un mois sont donc des chantiers ouverts au fil de l'année écoulée : un signal en retard, que les m² autorisés précèdent. En contrepartie, la série n'est pas révisée — ce qui est publié reste.</p>
@@ -242,5 +252,8 @@ if (R) display(html`<div class="hm-caption">Données brutes par région, cumul d
 <p><b>Le détail local, à la même précision.</b> Les régions et les départements ne sont publiés qu'en données brutes, et un département compte assez peu de grands chantiers pour qu'un seul fasse varier son chiffre d'une année sur l'autre. Leur détail se lit en niveau et sur plusieurs années, pas comme une tendance.</p>
 </div>
 
-<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>
+</details>
+
+</div>
+
+<div class="hm-meta">Les m² de logements : <a href="./neuf">le logement neuf</a> · votre département : <a href="./carte">la carte</a> · sources et méthode : <a href="/a-propos">À propos</a>.</div>

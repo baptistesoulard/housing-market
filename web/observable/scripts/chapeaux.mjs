@@ -69,11 +69,11 @@ const CHAPEAUX = {
   },
   "/macro": (lire) => {
     const d = lire("macro")?.cartes;
-    return d?.cartes?.length ? liste(d.cartes.slice(0, 2)) + pied(lire("macro")) : null;
+    return d?.cartes?.length ? pageUne(lire, "credit", d.cartes.slice(0, 2)) + pied(lire("macro")) : null;
   },
   "/non-residentiel": (lire) => {
     const d = lire("locaux");
-    return d?.kpis?.length ? liste(d.kpis.slice(0, 2)) +
+    return d?.kpis?.length ? pageUne(lire, "locaux", d.kpis.slice(0, 2)) +
       pied(d, d.last_month ? `Données connues jusqu'à ${esc(d.last_month)}.` : "") : null;
   },
   // « /actualites » : chapeau retiré tant que la page est en construction (en-attente/).

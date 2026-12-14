@@ -1,70 +1,50 @@
 ---
 title: Crédit & conjoncture
-toc: true
+toc: false
 ---
 
 ```js
-import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, enParagraphes, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP} from "./components/hm.js";
+import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP, Plot} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees} from "./components/theme.js";
 const macro = await FileAttachment("./data/macro.json").json();
+const cad = await FileAttachment("./data/synthese_cadrans.json").json();
+const U = cad.pages?.credit ?? {};
+const T = macro.titres ?? {};
 ```
 
 <!--
   TITRE ET CHAPEAU STATIQUES — rendus au build, pas construits dans le navigateur.
-  Tout le reste de la page est monté en JS à partir du JSON : un robot d'indexation, comme
-  tout aperçu de partage, n'en voit rien. Ces deux blocs sont donc le SEUL texte de la page
-  que lisent Google et LinkedIn. Le titre valait auparavant `${macro.title}`, c'est-à-dire un titre
-  VIDE dans le HTML livré. Ne pas les reconvertir en interpolation.
-  Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
+  Format des pages de marché (Ancien, 2026-12-14) : titre et sous-titre GÉNÉRÉS
+  (synthese_cadrans.titres_pages), écrans titrés par leur conclusion (redaction_credit), le
+  reste replié. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# Crédit & conjoncture — taux, confiance, emploi
+# Crédit & conjoncture
 
-Le marché du logement ne se comprend pas sans ce qui le finance et ce qui décide les
-ménages. Cette page rassemble les indicateurs qui expliquent le marché plus qu'ils ne le
-décrivent, et qui pour la plupart le précèdent : taux du crédit immobilier (toutes durées confondues), <abbr title="Taux auquel les banques de la zone euro se prêtent entre elles à court terme">Euribor</abbr> 3 mois
-et <abbr title="Obligation d'État française à 10 ans, référence du coût du crédit à long terme">OAT</abbr> 10 ans, confiance des ménages, intentions d'achat de logement, chômage au sens du
-<abbr title="Bureau International du Travail, dont la définition standardisée permet de comparer le chômage entre pays">BIT</abbr>, production de crédits à l'habitat et demande de crédits mesurée par l'enquête <abbr title="Bank Lending Survey : enquête trimestrielle de la BCE sur les conditions de crédit bancaire">BLS</abbr>.
-
-La page s'ouvre sur le crédit et sur l'OAT qu'il suit avec retard, avec ce que les taux de
-marché déjà publiés engagent pour les mois qui viennent ; viennent ensuite les entrées du
-modèle de prévision, les volumes et la demande de crédit, puis le contexte.
-
-Les soldes d'opinion — confiance, intentions d'achat, demande de crédits — se lisent en
-écart à leur repère et non en niveau absolu : c'est leur mouvement qui informe, pas leur
-valeur. Trois de ces séries alimentent la prévision des ventes publiée sur ce site : le
-taux du crédit immobilier (lui-même expliqué par l'OAT), les intentions d'achat et le
-chômage. Les autres décrivent le contexte, sans entrer dans le modèle.
-
-
-<details class="hm-howto">
-  <summary>Comment lire cette page</summary>
-  <div class="hm-caption">${enParagraphes(macro.how_to_read)}</div>
-</details>
+<div class="hm-page-une" hidden></div>
 
 ```js
-// Filtre de période : la frise GLOBALE de la barre latérale, partagée par tous les
-// onglets (parité avec le curseur d'années de la barre latérale Streamlit).
-const rangeM = Generators.input(periodFilter({min: macro.period.min, max: macro.period.max}));
+if (U.titre) display(html`<p class="hm-une">${U.titre}</p>`);
+if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
+<p class="hm-lead-court">Ce qui finance le marché du logement et ce qui décide les ménages :
+le taux du crédit immobilier et l'<abbr title="Obligation d'État française à 10 ans, référence du coût du crédit à long terme">OAT</abbr>
+à dix ans qu'il suit avec retard, le volume de crédits accordés, les intentions d'achat et
+le chômage. Trois de ces séries alimentent la prévision des ventes du site : le crédit, les
+intentions d'achat et le chômage.</p>
+
 ```js
-// Légende cliquable pour les 3 taux.
-const visR = Mutable(new Set(macro.rates.meta.map((m) => m.name)));
-function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(name) : s.add(name); visR.value = s; }
+const rangeM = Generators.input(periodFilter({min: macro.period.min, max: macro.period.max,
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${macro.period.min}`, null]]}));
 ```
 
 <div id="hm-period-slot"></div>
 
-## Le crédit et ce qui le pilote
-
 ```js
 const CC = macro.cartes;
-if (CC) display(cardGrid(CC.cartes, (c) => kpiCard(c)));
-```
-
-```js
 // Le crédit observé, l'OAT qu'il suit, et le chemin que le modèle de taux tire des OAT déjà
 // publiées : réalisé en encre, OAT en gris (comparaison), projection en brique pointillée.
 function creditProjete() {
@@ -92,25 +72,6 @@ function creditProjete() {
 if (CC) display(creditProjete());
 ```
 
-<div class="hm-caption">Les banques fixent leur barème d'après le coût de leur propre financement, dont l'OAT à dix ans est le repère : quand elle monte, le crédit suit, avec retard. La projection n'est pas une prévision de plus : c'est ce que le modèle de taux du site déduit des OAT déjà publiées, sans hypothèse sur les mois suivants. Sa méthode et ses erreurs sont sur la page Méthode de la prévision.</div>
-
-## Taux, intentions d'achat et emploi
-
-<div class="hm-caption">Les trois entrées de la prévision des ventes anciennes : le taux du crédit, les intentions d'achat déclarées et le chômage. L'Euribor est publié à côté, sans entrer dans le modèle.</div>
-
-<div class="hm-panels">
-  ${multiLine({rows: filterYears(macro.rates.rows, rangeM), meta: macro.rates.meta, active: visR, yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-taux-interet",
-    titre: "Taux du crédit habitat et taux de marché", sousTitre: "Crédit habitat toutes durées, Euribor 3 mois, OAT 10 ans, en %", legende: legend(macro.rates.meta, visR, toggleR),
-    source: "Banque de France, BCE"})}
-  ${multiLine({rows: filterYears(macro.intentions, rangeM).map((d) => ({...d, series: "Intentions d'achat"})), meta: [{name: "Intentions d'achat", color: series.blue}], yLabel: "Écarts-types", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v), filename: "macro-intentions-achat",
-    titre: "Intentions d'achat de logement dans l'année", sousTitre: "Solde CVS centré-réduit, en écarts-types (0 = moyenne de long terme) · France", source: "INSEE, enquête de conjoncture auprès des ménages"})}
-</div>
-
-<div class="hm-panels">
-  ${multiLine({rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.ink}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
-    titre: "Taux de chômage au sens du BIT", sousTitre: "En % de la population active · France hors Mayotte", source: "INSEE"})}
-</div>
-
 ```js
 // Sections conditionnelles (crédits / BLS / rénovation) rendues via display().
 const cr = macro.credit, bls = macro.bls, reno = macro.renovation;
@@ -134,14 +95,14 @@ function creditMonthly() {
     sousTitre: "Crédits nouveaux et renégociations, en milliards d'euros par mois", dernier: rows, source: SOURCE_CREDITS,
     children: withCsvExport(plot, rows, "macro-credits-production-mensuelle")});
 }
-function creditCum() {
+function creditCum(w) {
   const rows = [...filterYears(cr.cum, rangeM).map((d) => ({date: d.date, series: "Total (y.c. renégo.)", value: d.total}))];
   const meta = [{name: "Total (y.c. renégo.)", color: series.green}];
   if (cr.has_split) {
     rows.push(...filterYears(cr.cum, rangeM).filter((d) => d.pure != null).map((d) => ({date: d.date, series: "Hors renégociations", value: d.pure})));
     meta.push({name: "Hors renégociations", color: series.ink, dash: true});
   }
-  return multiLine({rows, meta, yLabel: "Md€", valueFmt: (v) => nf0.format(v), filename: "macro-credits-production-cumulee",
+  return multiLine({rows, meta, yLabel: "Md€", valueFmt: (v) => nf0.format(v), ...(w ? {width: w} : {}), filename: "macro-credits-production-cumulee",
     titre: "Production de crédits à l'habitat sur 12 mois", sousTitre: "Cumul sur 12 mois glissants, en milliards d'euros", source: SOURCE_CREDITS});
 }
 
@@ -151,39 +112,98 @@ const indisponible = (quoi) => html`<div class="hm-caption">${quoi} : série abs
   export. La page « À propos » liste les séries publiées et leur dernier point.</div>`;
 ```
 
-## Volume de crédits à l'habitat
-
 ```js
-display(cr ? html`<div class="hm-panels">${creditMonthly()}${creditCum()}</div>` : indisponible("Production de crédits à l'habitat"));
+// Écran 1 : le volume de crédits nouveaux (hors renégociations), sur douze mois.
+if (cr && T.volume) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${T.volume}</h2>
+    <p>La production de crédits à l'habitat, renégociations mises à part : elles ne
+    déclenchent ni vente ni chantier. Le volume suit le nombre de ventes et leur prix.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Mois par mois, et la demande vue par les banques →</a></div>
+  <figure>${creditCum(Math.min(width, 620))}</figure>
+</section>`);
 ```
 
-## Demande de crédits à l'habitat (enquête BLS)
+```js
+// Écran 2 : les intentions d'achat, une des trois entrées de la prévision.
+if (macro.intentions.length && T.intentions) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${T.intentions}</h2>
+    <p>La part des ménages qui disent vouloir acheter un logement dans l'année, en écart à sa
+    moyenne de long terme. C'est l'une des trois entrées de la prévision des ventes, avec le
+    crédit et le chômage.</p>
+    <a class="hm-lien-fort" href="/methode-prevision">Comment la prévision s'en sert →</a></div>
+  <figure>${multiLine({rows: filterYears(macro.intentions, rangeM).map((d) => ({...d, series: "Intentions d'achat"})), meta: [{name: "Intentions d'achat", color: series.blue}], yLabel: "Écarts-types", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v), width: Math.min(width, 620), filename: "macro-intentions-achat",
+    titre: "Intentions d'achat de logement dans l'année", sousTitre: "Solde centré-réduit, en écarts-types (0 = moyenne de long terme)", source: "INSEE, enquête de conjoncture auprès des ménages"})}</figure>
+</section>`);
+```
 
-<div class="hm-caption">Un solde net, en % des banques interrogées : au-dessus de zéro, plus de banques voient la demande monter que baisser. L'échantillon français est petit, si bien qu'un trimestre peut basculer fortement sans que le marché ait changé d'autant.</div>
+## Aller plus loin
+
+<div class="hm-replis">
+
+<details>
+<summary>Les chiffres clés du crédit et de l'OAT</summary>
+
+```js
+if (CC) display(cardGrid(CC.cartes, (c) => kpiCard(c)));
+```
+
+<div class="hm-caption">Les banques fixent leur barème d'après le coût de leur propre financement, dont l'OAT à dix ans est le repère : quand elle monte, le crédit suit, avec retard. La projection n'est pas une prévision de plus : c'est ce que le modèle de taux du site déduit des OAT déjà publiées. Sa méthode et ses erreurs sont sur la page <a href="/methode-prevision">Méthode de la prévision</a>.</div>
+
+</details>
+
+<details>
+<summary>Les taux de marché et le chômage</summary>
+
+```js
+// Légende cliquable pour les 3 taux.
+const visR = Mutable(new Set(macro.rates.meta.map((m) => m.name)));
+function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(name) : s.add(name); visR.value = s; }
+```
+
+<div class="hm-panels">
+  ${multiLine({rows: filterYears(macro.rates.rows, rangeM), meta: macro.rates.meta, active: visR, yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-taux-interet",
+    titre: "Taux du crédit habitat et taux de marché", sousTitre: "Crédit habitat toutes durées, Euribor 3 mois, OAT 10 ans, en %", legende: legend(macro.rates.meta, visR, toggleR),
+    source: "Banque de France, BCE"})}
+  ${multiLine({rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.violet}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
+    titre: "Taux de chômage au sens du BIT", sousTitre: "En % de la population active · France hors Mayotte", source: "INSEE"})}
+</div>
+
+</details>
+
+<details>
+<summary>Les crédits mois par mois, et la demande vue par les banques</summary>
+
+```js
+display(cr ? creditMonthly() : indisponible("Production de crédits à l'habitat"));
+```
+
+<div class="hm-caption">La demande de crédits (enquête BLS) est un solde net, en % des banques interrogées : au-dessus de zéro, plus de banques voient la demande monter que baisser. L'échantillon français est petit, si bien qu'un trimestre peut basculer fortement sans que le marché ait changé d'autant.</div>
 
 ```js
 if (!bls) display(indisponible("Demande de crédits (BLS)"));
-if (bls) display(multiLine({rows: filterYears(bls.rows, rangeM), meta: bls.meta, yLabel: "Solde net (%)", yPct: true, valueFmt: (v) => nf0.format(v) + " %", tipUnit: " %", width, filename: "macro-demande-credits-bls",
+if (bls) display(multiLine({rows: filterYears(bls.rows, rangeM), meta: bls.meta.map((m, i) => ({...m, color: i === 0 ? series.gold : series.blue})), yLabel: "Solde net (%)", yPct: true, valueFmt: (v) => nf0.format(v) + " %", tipUnit: " %", width, filename: "macro-demande-credits-bls",
   titre: "Demande de crédits à l'habitat vue par les banques", sousTitre: "Solde d'opinion net, en % ; au-dessus de 0, demande en hausse · France",
   source: "BCE, Banque de France, enquête sur la distribution du crédit (Bank Lending Survey)"}));
 ```
 
-## Rénovation & second œuvre
+</details>
+
+<details>
+<summary>Rénovation, second œuvre et confiance des ménages</summary>
 
 ```js
 if (!reno.length) display(indisponible("Activité du second œuvre"));
 if (reno.length) display(multiLine({rows: reno.flatMap((r) => filterYears(r.rows, rangeM).map((d) => ({...d, series: r.title}))),
-  meta: reno.map((r) => ({name: r.title, color: r.color})), yLabel: "Solde d'opinion", yPct: true, valueFmt: (v) => nf0.format(v), width, filename: "macro-renovation-second-oeuvre",
+  meta: reno.map((r, i) => ({name: r.title, color: i === 0 ? series.blue : series.green})), yLabel: "Solde d'opinion", yPct: true, valueFmt: (v) => nf0.format(v), width, filename: "macro-renovation-second-oeuvre",
   titre: "Activité des entreprises du second œuvre", sousTitre: "Solde d'opinion ; sous 0, plus d'entreprises signalent une baisse qu'une hausse · France",
   source: "INSEE, enquête mensuelle de conjoncture dans l'industrie du bâtiment (second œuvre)"}));
 ```
 
-## Confiance des ménages
+${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.blue}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), width, filename: "macro-confiance-menages",
+  titre: "Confiance des ménages", sousTitre: "Indicateur synthétique CVS, base 100 = moyenne de longue période · France ; hors prévision du site", source: "INSEE, enquête de conjoncture auprès des ménages"})}
 
-<div class="hm-caption">Le moral des ménages, en contexte : il n'entre pas dans la prévision du site.</div>
+</details>
 
-${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), width, filename: "macro-confiance-menages",
-  titre: "Confiance des ménages", sousTitre: "Indicateur synthétique CVS, base 100 = moyenne de longue période · France", source: "INSEE, enquête de conjoncture auprès des ménages"})}
+</div>
 
-<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>
+<div class="hm-meta">La prévision des ventes : <a href="/previsions">Prévision &amp; Scénarios</a> · comment elle utilise ces séries : <a href="/methode-prevision">Méthode</a> · sources : <a href="/a-propos">À propos</a>.</div>

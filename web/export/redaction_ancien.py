@@ -14,6 +14,17 @@ Trois titres, un par écran de la page, chacun la conclusion de son graphique :
 """
 from __future__ import annotations
 
+#: Espace insécable avant « % » : le nombre et son signe ne se séparent pas en fin de ligne.
+_NBSP = "\u00a0"
+
+
+def _insecable(f):
+    def g(*a, **k):
+        r = f(*a, **k)
+        return r.replace(" %", _NBSP + "%") if isinstance(r, str) else r
+    g.__name__, g.__doc__ = f.__name__, f.__doc__
+    return g
+
 from commun import milliers
 
 _LETTRES = ("zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
@@ -31,6 +42,7 @@ def _entier(x: float) -> str:
     return f"{abs(round(x)):.0f}"
 
 
+@_insecable
 def titre_volume(ventes: float, plateau: dict | None, yoy_pct: float | None) -> str:
     """Le titre du volume : le niveau sur un an, puis le sens, plateau d'abord."""
     tete = f"{milliers(ventes)} ventes sur un an"
@@ -41,6 +53,7 @@ def titre_volume(ventes: float, plateau: dict | None, yoy_pct: float | None) -> 
     return f"{tete} : l'ancien {'progresse' if yoy_pct > 0 else 'recule'} sur un an."
 
 
+@_insecable
 def sous_titre_volume(ecart_normale_pct: float | None, prevision: dict | None) -> str:
     """Le niveau face aux années 2010, puis ce que le modèle attend — « mais » s'ils
     tirent en sens contraire."""
@@ -65,6 +78,7 @@ def sous_titre_volume(ecart_normale_pct: float | None, prevision: dict | None) -
     return (", ".join(parts) + ".") if parts else ""
 
 
+@_insecable
 def titre_accessibilite(indice: float) -> str:
     """Le rapport capacité ÷ prix, base 100 = 2015, dit en surface achetée."""
     ecart = indice - 100
@@ -74,6 +88,7 @@ def titre_accessibilite(indice: float) -> str:
     return f"Avec le même effort, on achète {_entier(ecart)} % de logement {sens} qu'en 2015."
 
 
+@_insecable
 def texte_accessibilite(prix: float, capacite: float) -> str:
     def verbe(v):
         return f"ont pris {_entier(v - 100)} %" if v >= 100 else f"ont perdu {_entier(v - 100)} %"
@@ -83,6 +98,7 @@ def texte_accessibilite(prix: float, capacite: float) -> str:
             f"part de son revenu {c} de {_entier(capacite - 100)} %.")
 
 
+@_insecable
 def titre_prix(yoy_ensemble: float) -> str:
     y = yoy_ensemble
     if y <= -3:

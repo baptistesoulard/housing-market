@@ -17,7 +17,7 @@ def test_surface_mix_ou_taille():
 def test_transformation_seuil_trois_points():
     assert R.titre_transformation(85.5, 85.0, "2010-19").endswith("comme en moyenne sur 2010-19.")
     assert "ne valent que 70" in R.titre_transformation(70, 85, "2010-19")
-    assert "plus que les 85 %" in R.titre_transformation(95, 85, "2010-19")
+    assert "plus que les 85\u00a0%" in R.titre_transformation(95, 85, "2010-19")
 
 
 def test_ecoulement():

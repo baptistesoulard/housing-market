@@ -1,6 +1,10 @@
 {
-  "generated_at": "2026-12-12T21:21:55+00:00",
+  "generated_at": "2026-12-14T11:33:30+00:00",
   "available": true,
+  "titres": {
+    "destinations": "La hausse vient surtout des équipements publics.",
+    "sous_destinations": "Les entrepôts sont 15 % au-dessus de leur normale 2010-19, les bureaux 38 % en dessous."
+  },
   "regions": {
     "date": "2026-10-01",
     "periode": "octobre 2026",

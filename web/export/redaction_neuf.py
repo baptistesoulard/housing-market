@@ -6,11 +6,23 @@ conclusion de son graphique ; le titre de tête vient de `synthese_cadrans.titre
 """
 from __future__ import annotations
 
+#: Espace insécable avant « % » : le nombre et son signe ne se séparent pas en fin de ligne.
+_NBSP = "\u00a0"
+
+
+def _insecable(f):
+    def g(*a, **k):
+        r = f(*a, **k)
+        return r.replace(" %", _NBSP + "%") if isinstance(r, str) else r
+    g.__name__, g.__doc__ = f.__name__, f.__doc__
+    return g
+
 
 def _fr(x: float, n: int = 0) -> str:
     return f"{x:.{n}f}".replace(".", ",")
 
 
+@_insecable
 def titre_surface(mix: float, taille: float, m2_recent: float, m2_ref: float) -> str:
     """D'où vient l'écart entre m² et logements : le mélange des types ou leur taille."""
     moins = m2_recent < m2_ref
@@ -23,6 +35,7 @@ def titre_surface(mix: float, taille: float, m2_recent: float, m2_ref: float) ->
     return f"{tete} : chaque type de logement {'rétrécit' if taille < 0 else 'grandit'}."
 
 
+@_insecable
 def titre_transformation(actuel: float, moyenne: float, ref_label: str) -> str:
     """Les chantiers rapportés aux permis, face à leur moyenne de référence (±3 pt)."""
     a, m = _fr(actuel), _fr(moyenne)
@@ -33,6 +46,7 @@ def titre_transformation(actuel: float, moyenne: float, ref_label: str) -> str:
     return f"Les chantiers valent {a} % des permis, comme en moyenne sur {ref_label}."
 
 
+@_insecable
 def titre_ecoulement(delai: float, moyenne: float) -> str:
     """Le délai d'écoulement du stock, en mois, face à sa moyenne longue (±10 %)."""
     d, m = _fr(delai), _fr(moyenne)

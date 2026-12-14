@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+import redaction_locaux
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_SUNFLOWER, COLOR_TEXT,
                     derniere_date, horodatage, iso_mois, ligne_niveau, mois_annee, pct, pt,
                     surface)
@@ -213,9 +214,20 @@ def build_locaux(con, frames: dict) -> dict:
                     **{col: _ligne(total, col, total12=float(total[f"{col}_12M"].dropna().iloc[-1]))
                        for col in cols}})
 
+    # Les titres des écrans (2026-12-14) : rédigés par redaction_locaux, sur les m²
+    # COMMENCÉS, la mesure que la page montre d'abord.
+    def _faits(niveau):
+        return [{"type": t["type"], **{k: t["SurfaceChantiers"][k] for k in ("val12", "yoy", "ecart_ref")}}
+                for t in tableau if t["niveau"] == niveau and t["SurfaceChantiers"]]
+    ens = next(t for t in tableau if t["niveau"] == "Ensemble")["SurfaceChantiers"]
+    titres = {"destinations": redaction_locaux.titre_destinations(_faits("Destination"), ens["yoy"]),
+              "sous_destinations": redaction_locaux.titre_sous_destinations(
+                  _faits("Sous-destination"), f"{REF_LOCAUX[0]}-{REF_LOCAUX[1][-2:]}")}
+
     return {
         "generated_at": horodatage(),
         "available": True,
+        "titres": titres,
         "regions": _regions(con),
         "how_to_read": (
             "Toutes les valeurs sont des surfaces de plancher, en m², cumulées sur 12 mois "
