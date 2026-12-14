@@ -5,7 +5,7 @@ toc: false
 
 ```js
 import {marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
-        cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
+        cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP, picto} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees, ui} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
@@ -22,6 +22,11 @@ const U = anc.une ?? {};
   repère OCDE, prix du neuf) est replié sous « Aller plus loin ». Le titre de niveau 1,
   statique, se lit en surtitre. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
+
+```js
+// Le pictogramme du marché (charte d'illustration, journal 05) : décoratif.
+display(picto("ancien", {taille: 64, classe: "hm-picto hm-picto-tete"}));
+```
 
 # Logement ancien
 

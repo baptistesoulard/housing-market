@@ -6,7 +6,7 @@ toc: false
 ```js
 import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
         filterYears, sumByType, withCsvExport, cadreGraphique, dernierPoint,
-        nf0, nf1, fmtMonthFR, TIP, Plot} from "./components/hm.js";
+        nf0, nf1, fmtMonthFR, TIP, Plot, picto} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, ui, donnees} from "./components/theme.js";
 const neuf = await FileAttachment("./data/neuf.json").json();
@@ -25,6 +25,11 @@ const e = neuf.ecln;
   conclusion (titres de redaction_neuf), le reste replié sous « Aller plus loin ».
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
+
+```js
+// Le pictogramme du marché (charte d'illustration, journal 05) : décoratif.
+display(picto("neuf", {taille: 64, classe: "hm-picto hm-picto-tete"}));
+```
 
 # Logement neuf
 

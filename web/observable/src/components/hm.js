@@ -4,6 +4,8 @@ import * as Plot from "npm:@observablehq/plot";
 import * as d3 from "npm:d3";
 import {html, svg} from "npm:htl";
 import {ui, series, carte, donnees} from "./theme.js";
+import {picto} from "./pictos.js";
+export {picto};
 
 // Réexportés pour que les PAGES n'aient jamais à importer `npm:` elles-mêmes :
 // toutes les pages passent par ce module, une seule façon de charger une lib.
@@ -598,13 +600,18 @@ export function positionRang(p) {
  * Un département sans valeur est HACHURÉ, jamais gris : un gris plein se confondrait avec
  * le pivot du divergent, c'est-à-dire avec « zéro ».
  */
-export function carteDepartements({geo, valeurs, mesure, width = 640,
+export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = null,
+                                   etiquettesEncarts = true,
                                    href = (code) => `/departement/${code}`}) {
   const fmt = formatMesure(mesure.unite);
   const val = (f) => valeurs.get(f.properties.code) ?? {};
   const xs = geo.features.map((f) => val(f).v).filter((v) => v != null);
   let echelle;
-  if (mesure.echelle === "divergente") {
+  if (seuils && mesure.echelle === "divergente") {
+    // Classes à seuils FIXES (accueil) : une case par classe, frontières écrites sous la
+    // légende. Le gris ne dit que « stable » (entre les deux seuils centraux).
+    echelle = {type: "threshold", domain: seuils, range: carte.divergente};
+  } else if (mesure.echelle === "divergente") {
     const m = d3.quantile(xs.map(Math.abs).sort(d3.ascending), 0.95) || 1;
     const n = carte.divergente.length;
     echelle = {type: "linear", domain: d3.range(n).map((i) => -m + (2 * m * i) / (n - 1)),
@@ -648,20 +655,24 @@ export function carteDepartements({geo, valeurs, mesure, width = 640,
                           features: [...geo.features, ...(geo.cadres ?? [])]}},
     color: {type: "identity"},
     marks: [
+      // Le socle : la même géométrie, décalée, dans un neutre chaud (charte d'illustration
+      // du 2026-12-14) — un relief discret, sans ombre ni dégradé.
+      Plot.geo(geo.features, {fill: carte.socle, stroke: carte.socle, strokeWidth: 1.2, dx: 2, dy: 4}),
       Plot.geo(geo.features, {
         fill: (f) => (val(f).v == null ? `url(#${motif})` : couleur.apply(val(f).v)),
-        stroke: carte.contour, strokeWidth: 0.7,
+        stroke: carte.contour, strokeWidth: 0.55, strokeLinejoin: "round",
         href: (f) => href(f.properties.code), title: titre, tip: {...TIP}}),
-      Plot.geo(geo.cadres ?? [], {fill: "none", stroke: carte.cadre, strokeWidth: 0.8}),
+      Plot.geo(geo.cadres ?? [], {fill: "none", stroke: carte.cadre, strokeWidth: 0.7}),
       // clip: false — l'étiquette de l'encart le plus haut (Paris) déborde dans la marge,
       // au-dessus du cadre de la carte, que la projection rogne par défaut.
-      Plot.text(etiquettes, {x: "x", y: "y", text: "nom", dy: -12, fontSize: 14,
+      Plot.text(etiquettesEncarts ? etiquettes : [], {x: "x", y: "y", text: "nom", dy: -12, fontSize: 12,
                              fill: ui.muted, textAnchor: "middle", clip: false}),
     ],
   });
   plot.insertBefore(hachures(motif), plot.firstChild);
   const legende = Plot.legend({color: echelle, label: mesure.label, tickFormat: fmt,
-                               width: Math.min(420, width), ticks: 5});
+                               width: Math.min(420, width), ticks: 5,
+                               ...(seuils ? {tickSize: 0} : {})});
   const aucune = geo.features.some((f) => val(f).v == null);
   const temoin = aucune ? html`<span class="hm-carte-nd">${svg`<svg width="16" height="12"
       aria-hidden="true">${hachures(motif + "-l")}<rect width="16" height="12"
@@ -675,8 +686,8 @@ export function carteDepartements({geo, valeurs, mesure, width = 640,
 // Le motif des départements sans valeur : des hachures, et non un aplat gris.
 function hachures(id) {
   return svg`<defs><pattern id=${id} width="6" height="6" patternUnits="userSpaceOnUse"
-      patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/>
-      <line x1="0" y1="0" x2="0" y2="6" stroke=${carte.sans_donnee} stroke-width="1.6"/>
+      patternTransform="rotate(45)"><rect width="6" height="6" fill=${carte.hachures_fond}/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke=${carte.sans_donnee} stroke-width="1.2"/>
     </pattern></defs>`;
 }
 
@@ -775,7 +786,7 @@ export function positionNormale(c) {
 /** Une ligne de marché de la Synthèse. */
 export function ligneMarche(c) {
   return html`<div class="hm-marche">
-    <div class="hm-marche-nom"><span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label} →</a></div>
+    <div class="hm-marche-nom">${picto(c.cle, {taille: 52}) ?? ""}<span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label} →</a></div>
     <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
     <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
       ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
@@ -787,7 +798,7 @@ export function ligneMarche(c) {
 /** Une case du bandeau de l'accueil : valeur, phrase, tendance, lien. */
 export function caseMarche(c, {titre = c.nom} = {}) {
   return html`<div class="hm-case">
-    <p class="hm-case-titre">${titre}</p>
+    <div class="hm-case-tete">${picto(c.cle, {taille: 40}) ?? ""}<p class="hm-case-titre">${titre}</p></div>
     <p class="hm-case-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</p>
     <p class="hm-case-phrase">${c.phrase}${c.projection?.court ? ` ${c.projection.court}` : ""}</p>
     ${sparkMarche(c, {width: 260, height: 44})}

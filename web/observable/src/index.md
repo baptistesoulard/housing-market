@@ -5,7 +5,7 @@ toc: false
 
 ```js
 import {bandeau} from "./components/theme.js";
-import {nf0, fmtMonthFR, periodeFR, caseMarche, Plot, TIP, d3} from "./components/hm.js";
+import {nf0, fmtMonthFR, periodeFR, caseMarche, carteDepartements, Plot, TIP, d3} from "./components/hm.js";
 const data = await FileAttachment("./data/synthese.json").json();
 const cad = await FileAttachment("./data/synthese_cadrans.json").json();
 ```
@@ -159,11 +159,36 @@ champDep.addEventListener("keydown", (e) => {
 });
 ```
 
-<div class="hm-dep" id="departement">
+```js
+// --- La carte des ventes (charte d'illustration, maquette validée le 2026-12-14) -------
+// L'évolution des ventes sur un an par département, en classes à seuils FIXES (1, 5 et
+// 12 %) : le gris ne dit que « stable ». Un clic mène à la fiche. Un APERÇU : la recherche
+// et le lien vers la carte complète restent, même si elle ne s'affiche pas.
+const geoDep = await FileAttachment("./data/departements-geo.json").json();
+const carteDep = await FileAttachment("./data/carte.json").json();
+const iVentes = carteDep.indicateurs.findIndex((m) => m.key === "evol_ventes");
+const mesureVentes = carteDep.indicateurs[iVentes];
+const valeursVentes = new Map(carteDep.departements.map((d) => [d.code,
+  {nom: d.nom, couvert: d.couvert, v: d.v[iVentes], p: d.p[iVentes]}]));
+const renseignes = [...valeursVentes.values()].filter((d) => d.v != null);
+const enHausse = renseignes.filter((d) => d.v > 0).length;
+```
+
+<div class="hm-dep-panneau" id="departement">
+<div class="hm-dep">
   <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
     onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
   <p class="hm-dep-aide">Prix au m², ventes et construction, pour chacun des 101 départements,
   comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
+  ${iVentes >= 0 ? html`<p class="hm-dep-constat">Les ventes progressent sur un an dans
+  <strong>${enHausse} départements sur ${renseignes.length}</strong>.</p>` : ""}
+</div>
+<figure class="hm-dep-carte">
+  ${iVentes >= 0 ? resize((w) => carteDepartements({geo: geoDep, valeurs: valeursVentes,
+    mesure: mesureVentes, width: Math.min(w, 520), seuils: [-12, -5, -1, 1, 5, 12],
+    etiquettesEncarts: false})) : ""}
+  ${iVentes >= 0 ? html`<figcaption>${mesureVentes.label} · ${mesureVentes.periode} · ${mesureVentes.source}</figcaption>` : ""}
+</figure>
 </div>
 
 ```js

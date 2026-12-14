@@ -511,6 +511,17 @@ def test_theme_js_est_a_jour_de_theme_json():
         "(ou theme.write_theme_js()) et commiter le résultat")
 
 
+def test_pictos_js_est_a_jour_de_son_generateur():
+    """components/pictos.js est GÉNÉRÉ par web/export/pictos.py (charte d'illustration)."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                    "web", "export"))
+    import pictos
+    with open(os.path.join(_COMPOSANTS, "pictos.js"), encoding="utf-8") as f:
+        assert f.read() == pictos.contenu_js(), (
+            "components/pictos.js est périmé — relancer python web/export/pictos.py")
+
+
 def test_chaque_nom_importe_de_theme_js_y_est_exporte():
     with open(os.path.join(_COMPOSANTS, "theme.js"), encoding="utf-8") as f:
         source = f.read()

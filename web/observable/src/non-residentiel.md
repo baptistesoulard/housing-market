@@ -5,7 +5,7 @@ toc: false
 
 ```js
 import {kpiCard, cardGrid, legendStatic, multiLine, filterYears, withCsvExport, cadreGraphique,
-        nf0, nf1, TIP, Plot} from "./components/hm.js";
+        nf0, nf1, TIP, Plot, picto} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {donnees} from "./components/theme.js";
 const L = await FileAttachment("./data/locaux.json").json();
@@ -20,6 +20,11 @@ const U = cad.pages?.locaux ?? {};
   (synthese_cadrans.titres_pages), deux écrans titrés par leur conclusion
   (redaction_locaux), le reste replié sous « Aller plus loin ».
 -->
+
+```js
+// Le pictogramme du marché (charte d'illustration, journal 05) : décoratif.
+display(picto("locaux", {taille: 64, classe: "hm-picto hm-picto-tete"}));
+```
 
 # Construction non résidentielle
 

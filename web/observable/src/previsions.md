@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {cardGrid, kpiCard, legendStatic, withCsvExport, cadreGraphique, filterYears, nf0, nf1, fmtMonthFR, Plot, TIP, d3} from "./components/hm.js";
+import {cardGrid, kpiCard, legendStatic, withCsvExport, cadreGraphique, filterYears, nf0, nf1, fmtMonthFR, Plot, TIP, d3, svg} from "./components/hm.js";
 import {series, donnees, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
@@ -270,35 +270,66 @@ function phraseCle() {
       marché, aujourd'hui ${W.ecart_actuel > 0 ? "au-dessus" : "au-dessous"} de ce que ses moteurs
       expliquent, s'en rapproche.` : "";
 }
+// L'ESCALIER (charte d'illustration validée le 2026-12-14, journal 05) : du dernier chiffre
+// publié au mois visé, une marche par cause, en ventes sur douze mois. Le départ en neutre
+// chaud, chaque marche hachurée, l'arrivée en brique pointillée (code des données : c'est
+// une prévision). Une marche plate dit qu'un indicateur ne bouge pas d'ici le mois visé :
+// au-delà de son dernier point publié, le modèle le reporte à plat. Axe tronqué, marqué.
 function graphiqueDecomposition(w) {
   const court = w < 520;
-  const rows = CONTRIB.concat([{cle: "total", nom: "Mouvement total", v: mouvement}])
-    .map((d) => (court ? {...d, nom: NOMS_COURTS[d.cle]} : d));
-  // Le domaine suit les barres : avec un axe symétrique, la moitié du graphique restait
-  // vide quand toutes les contributions vont dans le même sens.
-  const vals = rows.map((d) => d.v);
-  const etendue = (Math.max(0, ...vals) - Math.min(0, ...vals)) || 1;
-  const marge = etendue * 0.22;   // place pour l'étiquette au bout des barres courtes
-  const domaine = [Math.min(0, ...vals) - marge, Math.max(0, ...vals) + marge];
-  const plot = Plot.plot({
-    width: w, height: 44 * rows.length + 30, marginLeft: court ? 136 : 200, marginRight: 24,
-    x: {label: null, grid: true, domain: domaine, ticks: court ? 3 : 4, tickFormat: (v) => signe(v, nf0.format)},
-    y: {label: null, domain: rows.map((d) => d.nom)},
-    marks: [
-      Plot.barX(rows, {y: "nom", x: "v", fillOpacity: 0.9,
-        fill: (d) => d.cle === "total" ? ui.subtle : d.cle === "ecart" ? series.gold : series.blue}),
-      Plot.ruleX([0]),
-      // Étiquette au bout de la barre, à l'extérieur ; À L'INTÉRIEUR (en blanc) pour les
-      // barres longues, sans quoi elle mordait sur les libellés de gauche sur téléphone.
-      Plot.text(rows.filter((d) => d.v < 0 && -d.v <= etendue * 0.45), {y: "nom", x: "v", text: (d) => signe(d.v), dx: -6, textAnchor: "end", fontWeight: 700}),
-      Plot.text(rows.filter((d) => d.v < 0 && -d.v > etendue * 0.45), {y: "nom", x: "v", text: (d) => signe(d.v), dx: 6, textAnchor: "start", fontWeight: 700, fill: "white"}),
-      Plot.text(rows.filter((d) => d.v >= 0 && d.v <= etendue * 0.45), {y: "nom", x: "v", text: (d) => Math.abs(d.v) < SEUIL ? "rien" : signe(d.v), dx: 6, textAnchor: "start", fontWeight: 700}),
-      Plot.text(rows.filter((d) => d.v > etendue * 0.45), {y: "nom", x: "v", text: (d) => signe(d.v), dx: -6, textAnchor: "end", fontWeight: 700, fill: "white"}),
-    ],
+  const pas = CONTRIB.map((d) => ({...d, nom: NOMS_COURTS[d.cle]}));
+  const dep = W.depuis.valeur, arr = W.cible.valeur;
+  let cur = dep;
+  const cols = [{t: "dep", lo: null, hi: dep, v1: k1(dep), l: [moisCourt(new Date(W.depuis.mois)), "dernier chiffre"]}];
+  for (const d of pas) {
+    const nul = Math.abs(d.v) < SEUIL;
+    cols.push({t: nul ? "nul" : "pas", lo: Math.min(cur, cur + d.v), hi: Math.max(cur, cur + d.v),
+               niveau: cur + d.v, v1: nul ? "rien" : signe(d.v), l: coupe(d.nom)});
+    cur += d.v;
+  }
+  cols.push({t: "arr", lo: null, hi: arr, v1: `≈\u00a0${k1(arr)}`, l: [V.target_month, "projection"]});
+  const niveaux = cols.flatMap((c) => [c.lo, c.hi]).filter((v) => v != null);
+  const etendue = d3.max(niveaux) - d3.min(niveaux) || 1;
+  const bas = d3.min(niveaux) - etendue * 0.9, haut = d3.max(niveaux) + etendue * 0.15;
+  const H = court ? 220 : 250, Y0 = H - 46, Y1 = 30;
+  const y = (v) => Y0 - (v - bas) / (haut - bas) * (Y0 - Y1);
+  const n = cols.length, gap = court ? 10 : 22, cw = (w - 24 - gap * (n - 1)) / n;
+  const x = (i) => 16 + i * (cw + gap);
+  const hach = (x0, y0, h) => d3.range(y0 + 4, y0 + h, 4).map((yy) =>
+    svg`<line x1=${x0} y1=${yy} x2=${x0 + cw} y2=${yy} stroke="#D9D1C1" stroke-width="0.6"></line>`);
+  let niveauPrec = null;
+  const marques = cols.map((c, i) => {
+    const x0 = x(i), cx = x0 + cw / 2;
+    const fil = niveauPrec == null ? "" : svg`<line x1=${x(i - 1) + cw} y1=${y(niveauPrec)} x2=${x0} y2=${y(niveauPrec)} stroke=${ui.subtle} stroke-width="0.8" stroke-dasharray="2 3"></line>`;
+    let forme, haut_ = y(c.hi);
+    if (c.t === "dep") { forme = svg`<rect x=${x0} y=${y(c.hi)} width=${cw} height=${Y0 - y(c.hi)} fill="#EDE6D8" stroke=${donnees.realise} stroke-width="1.1"></rect>`; niveauPrec = c.hi; }
+    else if (c.t === "pas") { forme = svg`<rect x=${x0} y=${y(c.hi)} width=${cw} height=${y(c.lo) - y(c.hi)} fill="#FBF8F2" stroke=${donnees.realise} stroke-width="1.1"></rect>${hach(x0, y(c.hi), y(c.lo) - y(c.hi))}`; niveauPrec = c.niveau; }
+    else if (c.t === "nul") { forme = svg`<line x1=${x0} y1=${y(c.niveau)} x2=${x0 + cw} y2=${y(c.niveau)} stroke=${donnees.realise} stroke-width="1.6"></line>`; haut_ = y(c.niveau); niveauPrec = c.niveau; }
+    else { forme = svg`<rect x=${x0} y=${y(c.hi)} width=${cw} height=${Y0 - y(c.hi)} fill=${donnees.fourchette} fill-opacity="0.16" stroke=${donnees.prevision} stroke-width="1.2" stroke-dasharray="4 3"></rect>`; }
+    const coul = c.t === "arr" ? donnees.prevision : c.t === "dep" ? donnees.realise : ui.subtle;
+    return svg`${fil}${forme}
+      <text x=${cx} y=${haut_ - 9} text-anchor="middle" class="hm-serif-svg" font-size=${court ? 13 : 15} font-weight="600" fill=${coul}>${c.v1}</text>
+      ${c.l.map((t, j) => svg`<text x=${cx} y=${Y0 + 17 + j * 13} text-anchor="middle" font-size=${court ? 9.5 : 10.5} fill=${ui.subtle}>${t}</text>`)}`;
   });
-  plot.setAttribute("role", "img");
-  plot.setAttribute("aria-label", `Contribution de chaque facteur au mouvement projeté d'ici ${V.target_month}`);
-  return withCsvExport(plot, rows.map(({nom, v}) => ({facteur: nom, ventes: Math.round(v)})), "previsions-decomposition");
+  const plot = svg`<svg viewBox=${`0 0 ${w} ${H}`} width=${w} style="max-width:100%;height:auto" role="img"
+      aria-label=${`Du dernier chiffre publié à ${V.target_month} : ${cols.map((c) => `${c.l.join(" ")} ${c.v1}`).join(" ; ")}`}>
+    <line x1="0" y1=${Y0} x2=${w} y2=${Y0} stroke=${donnees.realise} stroke-width="1"></line>
+    <path d=${`M3 ${Y0 - 5} l6 -4 M3 ${Y0 + 1} l6 -4`} stroke=${donnees.realise} stroke-width="0.8"></path>
+    ${marques}</svg>`;
+  return withCsvExport(plot, [{facteur: "Dernier chiffre", ventes: Math.round(dep)},
+    ...pas.map(({nom, v}) => ({facteur: nom, ventes: Math.round(v)})),
+    {facteur: `Projection ${V.target_month}`, ventes: Math.round(arr)}], "previsions-decomposition");
+}
+// Un libellé sur deux lignes, coupé au mot le plus proche du milieu.
+function coupe(t) {
+  const m = t.split(" ");
+  if (m.length < 2) return [t];
+  let best = 1, ecart = Infinity;
+  for (let i = 1; i < m.length; i++) {
+    const e = Math.abs(m.slice(0, i).join(" ").length - m.slice(i).join(" ").length);
+    if (e < ecart) { ecart = e; best = i; }
+  }
+  return [m.slice(0, best).join(" "), m.slice(best).join(" ")];
 }
 if (W) display(html`<section class="hm-ecran">
   <div><h2 class="hm-ecran-titre">${titrePourquoi()}</h2>
@@ -307,7 +338,7 @@ if (W) display(html`<section class="hm-ecran">
     <b>${signe(mouvement)}</b>.${phraseCle()}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Le mouvement, facteur par facteur →</a></div>
   <figure>${graphiqueDecomposition(Math.min(width, 620))}
-    <figcaption>Contribution de chaque facteur, en ventes sur douze mois · IGEDD, Banque de France, INSEE ; modèle du site</figcaption></figure>
+    <figcaption>Du dernier chiffre publié au mois visé, en ventes sur douze mois ; une marche plate : l'indicateur ne bouge pas d'ici là, le modèle le reporte à plat · IGEDD, Banque de France, INSEE ; modèle du site</figcaption></figure>
 </section>`);
 ```
 
