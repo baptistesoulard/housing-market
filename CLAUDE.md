@@ -347,6 +347,11 @@ Détail et mesures : journal 06.
   (`ui.papier`) pour les dessins, le bleu pour les données seulement. Les pictogrammes de
   marché sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
   l'éditer). On s'inspire de la mise en scène de Liais, jamais de ses dessins.
+- **Le site est sur fond crème** (`brand.bg`, validé le 2026-12-14 sur captures, journal 05) :
+  barre latérale un cran plus soutenue (`brand.surface`), « Aller plus loin » sur une bande
+  blanche pleine largeur (`ui.papier`, ancre `#aller-plus-loin`), gris chauds pour filets,
+  jauges et bande de normale. Les graphiques Plot sont transparents (`--plot-background`) :
+  aucun fond blanc en dur dans un nouveau graphique.
 - **Les pages n'importent jamais `npm:`** : tout passe par `src/components/hm.js`, qui pose
   aussi la **locale française de d3** (graduations « 1 000 », mois « janv. »). Vignettes :
   `{...TIP}` en option de marque, jamais en CSS. `multiLine` pose sa légende dès deux

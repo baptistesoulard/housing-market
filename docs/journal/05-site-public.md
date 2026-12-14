@@ -1418,3 +1418,16 @@ Liais ; sa teinte la plus foncée côté baisse est voisine de la brique, réser
   visé, une marche par cause. Il rend visible qu'un indicateur dont le délai est plus court
   que l'horizon (intentions, chômage) n'apporte « rien » au mouvement : reporté à plat au-delà
   de son dernier point, il fixe le niveau mais ne bouge pas la projection. La légende le dit.
+
+## 2026-12-14 — Tout le site sur fond crème
+
+Baptiste a relevé que Liais est en crème partout, alors que la charte d'illustration ne
+réservait le crème qu'aux encarts (recommandation de prudence : contraste des teintes pâles,
+crème comme signal d'illustration, fonds blancs en dur). Essai sur la branche `site/creme`,
+jugé sur captures en trois passes : un premier crème (#F6F3EC) jugé trop soutenu, un second
+(#FAF8F3), puis le retenu, #FCFBF7, à la demande de Baptiste (« plus clair »). Trois tons :
+le fond, la barre latérale un cran plus soutenue (#F5F2EB), « Aller plus loin » sur une bande
+blanche pleine largeur, à la façon des bandes alternées de Liais (idée de Baptiste). Les gris
+froids (filets, jauges, bande de normale 2010-19) passent en gris chauds, validé. Les cadres
+autour de la carte de l'accueil et du schéma de la Méthode sont retirés à sa demande : posées
+sur le fond, l'une et l'autre se lisent sans encart.
