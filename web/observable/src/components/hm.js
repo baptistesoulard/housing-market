@@ -7,7 +7,7 @@ import {ui, series, carte, donnees} from "./theme.js";
 
 // Réexportés pour que les PAGES n'aient jamais à importer `npm:` elles-mêmes :
 // toutes les pages passent par ce module, une seule façon de charger une lib.
-export {Plot, d3};
+export {Plot, d3, svg};
 export const csvParse = d3.csvParse;
 
 // --- Formatage FR ------------------------------------------------------------------
@@ -708,111 +708,75 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
   });
 }
 
-// --- Synthèse : cadrans par marché, courbe prolongée, carte de chaleur --------------------
-// Maquette validée le 2026-12-13 ; données de synthese_cadrans.json (synthese_cadrans.py),
-// dont tous les nombres et libellés sont déjà écrits : ces fonctions ne font que les poser.
-// Rampe : celle de la carte des départements (`carte.divergente`), brique = sous le pivot,
-// bleu = au-dessus, gris neutre AU pivot.
-const RAMPE_ECART = carte.divergente;
-const TEXTE_SUR_RAMPE = ["#fff", "#fff", donnees.realise, donnees.realise, donnees.realise, "#fff", "#fff"];
+// --- Lignes de marché (maquette « Quatre pages plus directes », validée le 2026-12-14) ---
+// Une ligne par marché : nom, valeur, phrase générée (synthese_cadrans.phrase_marche), barre
+// de position face à la normale 2010-19 (en écarts-types, de −3 à +3, sur le NIVEAU : un
+// crédit haut est à droite) et tendance sur 24 mois. La projection (ancien et crédit
+// seulement, seuls marchés projetés) se pose en rond vide brique, reliée au point du jour.
 
-/** Cadran : l'aiguille se lit en écarts-types de la normale (haut = la normale, bords = ±3). */
-export function jaugeEcart({z, zBas = null, zHaut = null, couleur = donnees.realise, label, bornes,
-                            gauche = "très bas", droite = "très haut"}) {
-  const CX = 150, CY = 150;
-  const theta = (v) => Math.PI * (1 - (Math.max(-3, Math.min(3, v)) + 3) / 6);
-  const pt = (v, r) => [CX + r * Math.cos(theta(v)), CY - r * Math.sin(theta(v))];
-  const arc = (a, b, r) => {
-    const [x0, y0] = pt(a, r), [x1, y1] = pt(b, r);
-    return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
-  };
-  const bords = [-3, ...bornes, 3];
-  const [tx, ty] = pt(z, 92);
-  return svg`<svg viewBox="0 0 300 190" role="img" aria-label="${label}" class="hm-jauge">
-    ${RAMPE_ECART.map((c, i) => svg`<path d="${arc(bords[i], bords[i + 1], 110)}" fill="none" stroke="${c}" stroke-width="18"></path>`)}
-    ${zBas != null ? svg`<path d="${arc(Math.max(-3, zBas), Math.min(3, zHaut), 122)}" fill="none" stroke="${couleur}" stroke-width="4" stroke-linecap="round"></path>` : ""}
-    <line x1="150" y1="22" x2="150" y2="46" stroke="${donnees.realise}" stroke-width="1.5"></line>
-    <text x="150" y="16" text-anchor="middle" font-size="20" fill="${ui.subtle}">normale</text>
-    <line x1="150" y1="150" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${couleur}" stroke-width="3.5" stroke-linecap="round"></line>
-    <circle cx="150" cy="150" r="8" fill="${couleur}"></circle>
-    <text x="4" y="176" text-anchor="start" font-size="20" fill="${ui.subtle}">${gauche}</text>
-    <text x="296" y="176" text-anchor="end" font-size="20" fill="${ui.subtle}">${droite}</text>
-  </svg>`;
-}
-
-/** Une carte de marché : cadran, chiffres, tendance sur 24 mois avec la normale en pointillé. */
-export function carteCadran(c, bornes) {
+/** Tendance sur 24 mois, normale en pointillé gris quand elle tient dans l'échelle. */
+export function sparkMarche(c, {width = 220, height = 50} = {}) {
   const rows = c.tendance.map(([d, v]) => ({date: new Date(d), v}));
   const lo = Math.min(...rows.map((r) => r.v)), hi = Math.max(...rows.map((r) => r.v));
   const marge = (hi - lo) * 0.1 || 1;
-  const dansEchelle = c.normale >= lo - marge && c.normale <= hi + marge;
-  const spark = Plot.plot({width: 240, height: 56, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
-    x: {axis: null}, y: {axis: null, nice: false, domain: [lo - marge, hi + marge]},
+  const dansEchelle = c.normale >= lo - 3 * marge && c.normale <= hi + 3 * marge;
+  const bas = dansEchelle ? Math.min(lo, c.normale) - marge : lo - marge;
+  const haut = dansEchelle ? Math.max(hi, c.normale) + marge : hi + marge;
+  const s = Plot.plot({width, height, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
+    x: {axis: null}, y: {axis: null, nice: false, domain: [bas, haut]},
     marks: [
-      // La normale n'est tracée que si elle tient dans l'échelle de la tendance : sinon
-      // (le neuf, très sous la sienne) elle écraserait la courbe, que le cadran situe déjà.
       dansEchelle ? Plot.ruleY([c.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}) : null,
       Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.8}),
       Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 3}),
     ].filter(Boolean)});
-  spark.setAttribute("role", "img");
-  spark.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
-  return html`<div class="hm-cadran">
-    <div class="hm-cadran-nom">${c.nom}</div>
-    <div class="hm-cadran-note">${c.note}</div>
-    ${jaugeEcart({z: c.z, bornes, gauche: c.gauche, droite: c.droite,
-      label: `${c.nom} : ${c.valeur}, ${c.niveau}, ${c.ecart_types}`})}
-    <div class="hm-cadran-valeur">${c.valeur}</div>
-    <div class="hm-cadran-ligne">${c.niveau}</div>
-    <div class="hm-cadran-ligne hm-cadran-ligne--discret">${c.rythme}${c.rythme ? " · " : ""}${c.ecart_types}</div>
-    ${spark}
-    <div class="hm-cadran-ligne hm-cadran-ligne--discret">24 derniers mois</div>
-    <a href=".${c.lien.path}">${c.lien.label}</a>
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
+  return s;
+}
+
+/** Barre de position face à la normale, avec la projection quand il y en a une. */
+export function positionNormale(c) {
+  const x = (v) => 10 + (Math.max(-3, Math.min(3, v)) + 3) / 6 * 260;
+  const z = c.z_niveau, p = c.projection;
+  let proj = svg``;
+  if (p) {
+    const a = x(z), b = x(p.z), d = b > a ? 1 : -1;
+    proj = svg`<line x1="${a + 8 * d}" x2="${b - 8 * d}" y1="22" y2="22" stroke="${donnees.prevision}" stroke-width="2" stroke-dasharray="4 3"></line>
+      <circle cx="${b}" cy="22" r="6" fill="#fff" stroke="${donnees.prevision}" stroke-width="2.5"></circle>
+      <text x="${b}" y="9" font-size="11" font-weight="700" fill="${donnees.prevision}" text-anchor="middle">${p.mois}</text>`;
+  }
+  return svg`<svg viewBox="0 0 280 46" class="hm-position" role="img"
+      aria-label="${`${c.nom} face à sa normale ${"2010-19"} : ${c.ecart_types}${p ? `, ${p.texte}` : ""}`}">
+    <rect x="10" y="18" width="260" height="8" rx="4" fill="${ui.borderLight}"></rect>
+    <rect x="${x(-1)}" y="18" width="${x(1) - x(-1)}" height="8" fill="${ui.border}"></rect>
+    <line x1="140" x2="140" y1="12" y2="32" stroke="${donnees.comparaison}"></line>
+    ${proj}
+    <circle cx="${x(z)}" cy="22" r="7" fill="${donnees.realise}"></circle>
+    <text x="10" y="44" font-size="11" fill="${ui.subtle}">très bas</text>
+    <text x="140" y="44" font-size="11" fill="${ui.subtle}" text-anchor="middle">normale 2010-19</text>
+    <text x="270" y="44" font-size="11" fill="${ui.subtle}" text-anchor="end">très haut</text>
+  </svg>`;
+}
+
+/** Une ligne de marché de la Synthèse. */
+export function ligneMarche(c) {
+  return html`<div class="hm-marche">
+    <div class="hm-marche-nom"><span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label} →</a></div>
+    <div class="hm-marche-valeur">${c.valeur}</div>
+    <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
+      ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
+                     : html`<p class="hm-marche-proj hm-marche-proj--sans">pas de prévision publiée</p>`}</div>
+    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 derniers mois · pointillé : normale</span></div>
   </div>`;
 }
 
-/** Ventes anciennes sur 12 mois : réalisé, normale en bande grise, prévision et fourchette. */
-export function courbeVentesPrevision(C, {width = 900, height = 300, etiquette = "prévision"} = {}) {
-  const hist = C.historique.map(([d, v]) => ({date: new Date(d), v}));
-  const dernier = hist.at(-1);
-  const prev = C.prevision.map((p) => ({date: new Date(p.date), v: p.v, bas: p.bas, haut: p.haut}));
-  const trace = [dernier, ...prev];
-  const fin = prev.at(-1);
-  return Plot.plot({width, height, marginLeft: 46, marginRight: 14, marginBottom: 24,
-    x: {label: null}, y: {label: null, grid: true, tickFormat: (v) => `${v} k`, nice: true},
-    marks: [
-      Plot.rectX([{a: new Date(`${C.ref[0]}-01-01`), b: new Date(`${+C.ref[1] + 1}-01-01`)}],
-        {x1: "a", x2: "b", fill: ui.borderLight}),
-      Plot.ruleY([C.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}),
-      Plot.areaY([{date: dernier.date, bas: dernier.v, haut: dernier.v}, ...prev],
-        {x: "date", y1: "bas", y2: "haut", fill: donnees.fourchette, fillOpacity: 0.15}),
-      Plot.lineY(hist, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
-      Plot.lineY(trace, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "6,4"}),
-      Plot.dot([dernier], {x: "date", y: "v", fill: donnees.realise, r: 3.5}),
-      Plot.dot([fin], {x: "date", y: "v", fill: donnees.prevision, r: 3.5}),
-      Plot.text([fin], {x: "date", y: "haut", text: () => etiquette, dy: -10, textAnchor: "end",
-        fill: donnees.prevision, fontWeight: 600}),
-      Plot.tip(hist, Plot.pointerX({x: "date", y: "v", ...TIP,
-        title: (d) => `${d3.utcFormat("%m/%Y")(d.date)} : ${Math.round(d.v).toLocaleString("fr-FR")} k`})),
-    ]});
-}
-
-/** Carte de chaleur : une ligne par indicateur, douze mois, couleur = classe d'écart-type
- *  lue en EFFET sur l'activité. Le signe reste écrit dans chaque case. */
-export function carteChaleur(K) {
-  const groupes = [...new Set(K.lignes.map((l) => l.groupe))];
-  const rendre = (l) => html`<div class="hm-chaleur-ligne">
-    <div class="hm-chaleur-nom"><b>${l.nom}</b><span>${l.sous}</span></div>
-    <div class="hm-chaleur-dernier"><b>${l.dernier}</b><span>${l.date}</span></div>
-    ${l.cellules.map((c) => html`<div class="hm-chaleur-case" style=${c.b == null ? "" :
-      {background: RAMPE_ECART[c.b], color: TEXTE_SUR_RAMPE[c.b]}}>${c.t}</div>`)}
+/** Une case du bandeau de l'accueil : valeur, phrase, tendance, lien. */
+export function caseMarche(c, {titre = c.nom} = {}) {
+  return html`<div class="hm-case">
+    <p class="hm-case-titre">${titre}</p>
+    <p class="hm-case-valeur">${c.valeur}</p>
+    <p class="hm-case-phrase">${c.phrase}${c.projection?.court ? ` ${c.projection.court}` : ""}</p>
+    ${sparkMarche(c, {width: 260, height: 44})}
+    <a href=".${c.lien.path}">${c.lien.label} →</a>
   </div>`;
-  return html`<div class="hm-chaleur"><div class="hm-chaleur-defil"><div class="hm-chaleur-grille">
-    <div class="hm-chaleur-ligne hm-chaleur-tete"><div>Indicateur</div><div>Dernier chiffre</div>
-      ${K.colonnes.map((c) => html`<div class="hm-chaleur-mois">${c}</div>`)}</div>
-    ${groupes.map((g) => html`<div class="hm-chaleur-groupe">${g}</div>${K.lignes.filter((l) => l.groupe === g).map(rendre)}`)}
-    <div class="hm-chaleur-legende"><span>Freine l'activité</span>
-      <span class="hm-chaleur-rampe">${RAMPE_ECART.map((c) => html`<i style=${{background: c}}></i>`)}</span>
-      <span>Porte l'activité</span></div>
-  </div></div></div>`;
 }

@@ -17,9 +17,10 @@ pour l'ancien, seul marché où le modèle a passé la porte d'entrée (journal 
 """
 from __future__ import annotations
 
+import re
 import statistics
 
-from commun import pt
+from commun import milliers, pt
 
 #: Bords des 7 classes de couleur, en écarts-types (le cadran va de -3 à +3).
 BORNES_Z = (-2.0, -1.2, -0.4, 0.4, 1.2, 2.0)
@@ -78,6 +79,78 @@ def _tendance(serie: dict[str, float]) -> list[list]:
     return [[d, serie[d]] for d in sorted(serie)[-(NB_MOIS_TENDANCE + 1):]]
 
 
+# ---- Les phrases générées (maquette « Quatre pages plus directes », 2026-12-14) ------------
+#: Le mot du sens récent, lu sur la pastille de la Synthèse (`marches[i]["status"]`).
+_SENS = {"up": "En hausse", "down": "En baisse", "flat": "Stable"}
+
+
+def phrase_marche(status: str | None, rythme: str, niveau: str) -> str:
+    """La ligne d'un marché : son sens récent, puis son niveau face à la normale.
+
+    « En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19. » Le « mais » ne
+    vient que quand le sens et le niveau tirent en sens contraire. Un rythme déjà rédigé
+    (« au plateau depuis novembre 2025 ») est repris tel quel, avec sa capitale.
+    """
+    rythme = re.sub(r" vs les \d+ précédents", "", rythme or "").strip()
+    if rythme[:1] in "+−-" and rythme:
+        tete = f"{_SENS.get(status, 'Stable')} ({rythme})"
+    else:
+        tete = rythme[:1].upper() + rythme[1:] if rythme else _SENS.get(status, "Stable")
+    if not niveau:
+        return f"{tete}."
+    contraire = ((status == "up" and " sous " in f" {niveau}")
+                 or (status == "down" and "au-dessus" in niveau))
+    # Insécable avant « % » : « 16 » et « % » ne se séparent pas en fin de ligne.
+    return f"{tete}, {'mais ' if contraire else ''}{niveau}.".replace(" %", "\u00a0%")
+
+
+def _clause_credit(c: dict) -> str:
+    p = c.get("projection")
+    if p:
+        delta = p["valeur"] - c["dernier"]
+        if delta >= 0.1:
+            return "le crédit va renchérir"
+        if delta <= -0.1:
+            return "le crédit va baisser"
+    an = c.get("variation_an")
+    if an is None or abs(an) < 0.1:
+        return "le crédit est stable"
+    return "le crédit renchérit" if an > 0 else "le crédit baisse"
+
+
+def _clause_ancien(c: dict) -> str:
+    return {"up": "l'ancien progresse", "down": "l'ancien recule"}.get(c.get("status"),
+                                                                          "l'ancien plafonne")
+
+
+def _clause_neuf(c: dict) -> str:
+    st, z = c.get("status"), c.get("z_niveau", 0)
+    if st == "up":
+        return "le neuf repart de très bas" if z <= -2 else "le neuf repart"
+    if st == "down":
+        return "le neuf recule encore" if z <= -1.2 else "le neuf recule"
+    return "le neuf reste au plus bas" if z <= -2 else "le neuf stagne"
+
+
+def titre(cadrans: list[dict]) -> str:
+    """Le titre de la Synthèse : une proposition par marché, dans l'ordre des lignes.
+
+    « Le crédit va renchérir, l'ancien plafonne, et le neuf repart de très bas. » Titre
+    générique si un des trois marchés manque : jamais un titre à moitié vrai.
+    """
+    par = {c["cle"]: c for c in cadrans}
+    if not all(k in par for k in ("credit", "ancien", "neuf")):
+        return "Le marché du logement ce mois-ci"
+    a, b, c = _clause_credit(par["credit"]), _clause_ancien(par["ancien"]), _clause_neuf(par["neuf"])
+    return f"{a[0].upper()}{a[1:]}, {b}, et {c}."
+
+
+def _mois_long(date: str) -> str:
+    noms = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+            "septembre", "octobre", "novembre", "décembre")
+    return f"{noms[int(date[5:7]) - 1]} {date[:4]}"
+
+
 def _ligne(groupe, nom, sous, serie, genre, fmt_dernier, colonnes):
     mu, sd = _normale(serie)
     dernier = max(serie)
@@ -125,7 +198,9 @@ def construire(synthese: dict, macro: dict) -> dict:
         mu, sd = _normale(serie)
         z = (serie[max(serie)] - mu) / sd
         cadrans.append({"cle": cle, "nom": nom, "note": note, "valeur": m["valeur"],
-                        "rythme": m["rythme"], "niveau": m["niveau"], "z": z,
+                        "rythme": m["rythme"], "niveau": m["niveau"], "z": z, "z_niveau": z,
+                        "status": m.get("status"),
+                        "phrase": phrase_marche(m.get("status"), m["rythme"], m["niveau"]),
                         "ecart_types": _ecarts_types(z), "gauche": "très bas",
                         "droite": "très haut", "tendance": _tendance(serie), "normale": mu,
                         "lien": {"label": label, "path": path}})
@@ -141,7 +216,12 @@ def construire(synthese: dict, macro: dict) -> dict:
         "niveau": f"{pt(ecart)} vs la normale {REF[0]}-{str(REF[1])[2:]} : "
                   + ("le taux freine l'activité" if ecart > 0 else "le taux porte l'activité"),
         # Cadran lu en EFFET : l'aiguille penche à gauche quand le taux est haut.
-        "z": -(ecart / sd), "ecart_types": _ecarts_types(ecart / sd),
+        "z": -(ecart / sd), "z_niveau": ecart / sd, "ecart_types": _ecarts_types(ecart / sd),
+        "dernier": credit[dernier],
+        "variation_an": credit[dernier] - credit[an] if an in credit else None,
+        "phrase": (f"{_fr(ecart, 1)} pt {'au-dessus' if ecart > 0 else 'au-dessous'} de la "
+                   f"normale {REF[0]}-{str(REF[1])[2:]} : il "
+                   f"{'freine' if ecart > 0 else 'porte'} l'activité."),
         "gauche": "freine", "droite": "porte", "tendance": _tendance(credit), "normale": mu,
         "lien": {"label": "Crédit & conjoncture", "path": "/macro"}})
 
@@ -165,6 +245,26 @@ def construire(synthese: dict, macro: dict) -> dict:
         horizon = next(({"titre": p["titre"], "texte": p["texte"]} for p in plages
                         if p["plage"] == "7-12"), None)
 
+    # ---- les projections posées sur les lignes de marché (ancien et crédit seulement) ---
+    par = {c["cle"]: c for c in cadrans}
+    if prevision:
+        mu_a, sd_a = _normale(_serie((p["date"], p["v"]) for p in marches[2]["spark"]))
+        par["ancien"]["projection"] = {
+            "z": (prevision["valeur"] - mu_a) / sd_a, "mois": prevision["mois"],
+            "texte": f"prévision : {milliers(round(prevision['valeur']) * 1000)} ventes en "
+                     f"{prevision['mois']}"}
+    projete = ((synthese.get("signal") or {}).get("courbe") or {}).get("projete") or []
+    if projete:
+        fin_p = projete[-1]
+        mu_c, sd_c = _normale(credit)
+        par["credit"]["projection"] = {
+            "z": (fin_p["v"] - mu_c) / sd_c, "valeur": fin_p["v"], "mois": _mois_long(fin_p["date"]),
+            "texte": f"projection : {_fr(fin_p['v'], 2)} % en {_mois_long(fin_p['date'])} "
+                     "(hors prévision des ventes)",
+            "court": f"Attendu à {_fr(fin_p['v'], 2)} % en {_mois_long(fin_p['date'])}."}
+    # Ordre de lecture validé le 2026-12-14 : crédit, ancien, neuf, non résidentiel.
+    cadrans = [par[k] for k in ("credit", "ancien", "neuf", "locaux") if k in par]
+
     # ---- la carte : ce que les cadrans ne montrent pas ---------------------------------
     lignes = [
         _ligne("Neuf", "Mises en chantier", "logements sur 12 mois", niveaux("mises"), "vol",
@@ -178,5 +278,5 @@ def construire(synthese: dict, macro: dict) -> dict:
                lambda v: _signe(v, 0, ""), colonnes),
     ]
     return {"bornes_z": list(BORNES_Z), "ref_label": f"{REF[0]}-{str(REF[1])[2:]}",
-            "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
+            "titre": titre(cadrans), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
             "carte": {"colonnes": [_mois(d) for d in colonnes], "lignes": lignes}}
