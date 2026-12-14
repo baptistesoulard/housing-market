@@ -27,7 +27,7 @@
     {
       "cle": "credit",
       "nom": "Crédit",
-      "note": "taux, toutes durées",
+      "note": "taux moyen, toutes durées",
       "valeur": "3,23 %",
       "rythme": "+0,2 pt sur un an",
       "niveau": "+0,6 pt vs la normale 2010-19 : le taux freine l'activité",
@@ -157,8 +157,8 @@
     {
       "cle": "ancien",
       "nom": "Logement ancien",
-      "note": "ventes, cumul 12 mois",
-      "valeur": "947 k",
+      "note": "ventes sur un an",
+      "valeur": "947 000",
       "rythme": "au plateau depuis novembre 2025",
       "niveau": "16 % au-dessus de la normale 2010-19",
       "z": 1.09482158,
@@ -284,7 +284,7 @@
     {
       "cle": "neuf",
       "nom": "Logement neuf",
-      "note": "commencé, cumul 12 mois",
+      "note": "de logements commencés sur un an",
       "valeur": "24,2 M m²",
       "rythme": "+11,9 % sur 3 mois vs les 3 précédents",
       "niveau": "26 % sous la normale 2010-19",
@@ -406,7 +406,7 @@
     {
       "cle": "locaux",
       "nom": "Non résidentiel",
-      "note": "commencé, cumul 12 mois",
+      "note": "de locaux commencés sur un an",
       "valeur": "21,1 M m²",
       "rythme": "+4,1 % sur 12 mois vs les 12 précédents",
       "niveau": "15 % sous la normale 2010-19",

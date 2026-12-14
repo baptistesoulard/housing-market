@@ -33,10 +33,10 @@ MOIS = ("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sep
 
 #: Les quatre cadrans : (clé, nom, précision, indice dans `synthese["marches"]`, renvoi).
 _CADRANS = (
-    ("neuf", "Logement neuf", "commencé, cumul 12 mois", 0, ("Logement neuf", "/neuf")),
-    ("locaux", "Non résidentiel", "commencé, cumul 12 mois", 1,
+    ("neuf", "Logement neuf", "de logements commencés sur un an", 0, ("Logement neuf", "/neuf")),
+    ("locaux", "Non résidentiel", "de locaux commencés sur un an", 1,
      ("Construction non résidentielle", "/non-residentiel")),
-    ("ancien", "Logement ancien", "ventes, cumul 12 mois", 2, ("Logement ancien", "/ancien")),
+    ("ancien", "Logement ancien", "ventes sur un an", 2, ("Logement ancien", "/ancien")),
 )
 
 
@@ -229,7 +229,9 @@ def construire(synthese: dict, macro: dict) -> dict:
         serie = _serie((p["date"], p["v"]) for p in m["spark"])
         mu, sd = _normale(serie)
         z = (serie[max(serie)] - mu) / sd
-        cadrans.append({"cle": cle, "nom": nom, "note": note, "valeur": m["valeur"],
+        # L'ancien en nombre entier (« 947 000 », pas « 947 k ») : l'unité se lit dessous.
+        valeur = (milliers(serie[max(serie)] * 1000) if cle == "ancien" else m["valeur"])
+        cadrans.append({"cle": cle, "nom": nom, "note": note, "valeur": valeur,
                         "rythme": m["rythme"], "niveau": m["niveau"], "z": z, "z_niveau": z,
                         "status": m.get("status"),
                         "phrase": phrase_marche(m.get("status"), m["rythme"], m["niveau"]),
@@ -242,7 +244,7 @@ def construire(synthese: dict, macro: dict) -> dict:
     an = f"{int(dernier[:4]) - 1}{dernier[4:]}"
     ecart = credit[dernier] - mu
     cadrans.append({
-        "cle": "credit", "nom": "Crédit", "note": "taux, toutes durées",
+        "cle": "credit", "nom": "Crédit", "note": "taux moyen, toutes durées",
         "valeur": f"{_fr(credit[dernier], 2)} %",
         "rythme": f"{pt(credit[dernier] - credit[an])} sur un an" if an in credit else "",
         "niveau": f"{pt(ecart)} vs la normale {REF[0]}-{str(REF[1])[2:]} : "

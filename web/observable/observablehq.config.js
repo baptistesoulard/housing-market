@@ -273,6 +273,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-marche-nom span { display: block; font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.15; }
 .hm-marche-nom a { font-size: var(--fs-note); font-weight: 700; }
 .hm-marche-valeur { font-family: var(--hm-font-serif); font-size: 2rem; line-height: 1.1; white-space: nowrap; }
+/* L'unité sous le chiffre (« ventes sur un an ») : sans elle, « 947 000 » ne dit pas quoi. */
+.hm-marche-valeur small, .hm-case-valeur small { display: block; font-family: var(--hm-font-sans);
+  font-size: var(--fs-note); color: var(--hm-subtle); white-space: normal; margin-top: 0.3rem; line-height: 1.3; }
 .hm-marche-position p { margin: 0 0 0.2rem; font-size: 0.95rem; line-height: 1.4; }
 .hm-marche-position .hm-marche-proj { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.1rem; }
 .hm-marche-proj span { color: var(--hm-accent-text); font-weight: 700; }

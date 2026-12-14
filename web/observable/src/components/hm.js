@@ -776,7 +776,7 @@ export function positionNormale(c) {
 export function ligneMarche(c) {
   return html`<div class="hm-marche">
     <div class="hm-marche-nom"><span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label} →</a></div>
-    <div class="hm-marche-valeur">${c.valeur}</div>
+    <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
     <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
       ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
                      : html`<p class="hm-marche-proj hm-marche-proj--sans">pas de prévision publiée</p>`}</div>
@@ -788,7 +788,7 @@ export function ligneMarche(c) {
 export function caseMarche(c, {titre = c.nom} = {}) {
   return html`<div class="hm-case">
     <p class="hm-case-titre">${titre}</p>
-    <p class="hm-case-valeur">${c.valeur}</p>
+    <p class="hm-case-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</p>
     <p class="hm-case-phrase">${c.phrase}${c.projection?.court ? ` ${c.projection.court}` : ""}</p>
     ${sparkMarche(c, {width: 260, height: 44})}
     <a href=".${c.lien.path}">${c.lien.label} →</a>
