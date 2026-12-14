@@ -4,7 +4,7 @@ toc: true
 ---
 
 ```js
-import {multiLine, cardGrid, kpiCard, legendStatic, withCsvExport, filterYears, cadreGraphique, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP} from "./components/hm.js";
+import {multiLine, cardGrid, kpiCard, legendStatic, withCsvExport, filterYears, cadreGraphique, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP, d3, svg} from "./components/hm.js";
 import {series, donnees, ui, delta} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
@@ -90,53 +90,196 @@ const depuis = (rows, field = "date") => {
 
 <!--
   CHAPEAU STATIQUE, rendu au build — voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
-  Page créée le 2026-10-17 en scindant /previsions ; réordonnée le 2026-10-20 dans l'ordre
-  du modèle lui-même (schéma, étage 1, étage 2, projection, fiabilité), avec ce que la page
-  Prévision a cédé en devenant grand public : les bandes d'indicateurs, le régime de
-  taux, le statut de la comparaison des modèles, le détail du repère FNAIM.
+  Maquette « Quatre pages plus directes », validée le 2026-12-14 (journal 05) : une première
+  partie courte — les étapes et le schéma du modèle, sa fiabilité face à la prévision naïve,
+  d'où vient la prévision en cours, cinq idées écartées — puis TOUT le détail d'avant, replié
+  sous « Le détail, équation par équation » (il s'ouvre seul quand un lien vise une de ses
+  sections). Page créée le 2026-10-17 en scindant /previsions.
 -->
 
 Cette page explique comment est fabriquée la [prévision des ventes de logements
-anciens](/previsions), et pourquoi elle se lit avec précaution à certains horizons.
-Prévoir des transactions immobilières revient à prévoir une demande, et ce site le fait avec
-les méthodes de la planification : un modèle à deux étages, mis à l'épreuve sur des données
-qu'il n'a pas vues, publié avec ses limites.
-
-Le schéma ci-dessous résume le modèle. Le premier étage relie le taux du crédit immobilier
-aux taux d'emprunt de l'État, avec le délai que les banques mettent à le répercuter ; le
-second relie les ventes de logements anciens à ce taux de crédit, à l'envie d'acheter des
-ménages et au chômage, chacun avec son propre délai. Les sections suivent ce chemin, de
-l'équation à la projection, puis disent jusqu'où s'y fier. Les idées essayées puis
-écartées sont publiées en fin de page.
+anciens](/previsions), et jusqu'où s'y fier. Deux étages : le prix du crédit, puis les
+ventes. Le modèle est rejoué sur le passé, sur des données qu'il n'a pas vues, comparé au
+réel et publié avec ses erreurs, et avec les idées essayées puis écartées.
 
 ```js
-// LE MODÈLE EN UN SCHÉMA. Trois paragraphes et deux équations disaient la même chose ; un
-// lecteur qui ne les lit pas jusqu'au bout repartait sans savoir ce qui pilote quoi. Les
-// délais viennent des données (ils sont recherchés, pas fixés) : le schéma suit le modèle.
-// En HTML et non en SVG : il se réorganise seul sur téléphone.
-const delai = (k) => (k ? `${k} mois` : "sans délai");
-if (R && T) display(html`<figure class="hm-schema" role="img" aria-label=${`Schéma du modèle : l'OAT 10 ans détermine le taux du crédit immobilier avec ${delai(R.lag)} de délai ; le taux du crédit, les intentions d'achat et le chômage expliquent les ventes de logements anciens, avec respectivement ${delai(T.lags.kr)}, ${delai(T.lags.ki)} et ${delai(T.lags.kc)} de délai.`}>
-  <div class="hm-schema-etage">Étage 1 · le prix du crédit</div>
-  <div class="hm-schema-ligne">
-    <div class="hm-schema-boite">Taux d'emprunt de l'État à 10 ans (OAT)</div>
-    <div class="hm-schema-fleche">${delai(R.lag)} →</div>
-    <div class="hm-schema-boite hm-schema-boite--pivot">Taux du crédit immobilier</div>
-  </div>
-  <div class="hm-schema-etage">Étage 2 · les ventes</div>
-  <div class="hm-schema-ligne">
-    <div class="hm-schema-sources">
-      <div class="hm-schema-entree"><div class="hm-schema-boite hm-schema-boite--pivot">Taux du crédit immobilier</div><div class="hm-schema-fleche">${delai(T.lags.kr)} →</div></div>
-      <div class="hm-schema-entree"><div class="hm-schema-boite">Intentions d'achat des ménages</div><div class="hm-schema-fleche">${delai(T.lags.ki)} →</div></div>
-      <div class="hm-schema-entree"><div class="hm-schema-boite">Taux de chômage</div><div class="hm-schema-fleche">${delai(T.lags.kc)} →</div></div>
-    </div>
-    <div class="hm-schema-boite hm-schema-boite--cible">Ventes de logements anciens<br><small>cumul sur douze mois</small></div>
-  </div>
-  <div class="hm-schema-etage">Projection</div>
-  <div class="hm-schema-note">L'équation de l'étage 2, recalée sur le dernier chiffre observé.
-    Au-delà des derniers chiffres publiés, chaque indicateur est maintenu à sa dernière valeur.</div>
-  <figcaption class="hm-figure-source">Délais recherchés sur les données, réestimés chaque semaine · Baromètre du Logement</figcaption>
-</figure>`);
+// --- Les données du schéma : les vraies séries depuis 2019 --------------------------------
+const macro = await FileAttachment("./data/macro.json").json();
+const synth = await FileAttachment("./data/synthese.json").json();
 ```
+
+```js
+// LE MODÈLE EN UN SCHÉMA (maquette du 2026-12-14) : quatre entrées avec leur valeur du mois
+// et leur tendance depuis 2019, les deux étages numérotés comme les étapes, les délais
+// mesurés sur les liens, la sortie avec sa prévision. Tout vient des JSON publiés.
+function schemaModele() {
+  const T0 = new Date("2019-01-01");
+  const serie = (rows, k = "value") => rows.filter((d) => new Date(d.date) >= T0).map((d) => [new Date(d.date), d[k]]);
+  const taux = (nom) => serie(macro.rates.rows.filter((r) => r.series.startsWith(nom)));
+  const ls = data.lag_sensitivity ?? {};
+  const moy6 = (pts) => pts.map(([d], i) => [d, d3.mean(pts.slice(Math.max(0, i - 5), i + 1), (p) => p[1])]);
+  const E = {
+    oat: {lab: "Taux de l'État à 10 ans", pts: taux("OAT 10"), fmt: (v) => `${nf1.format(v)} %`, gris: true},
+    credit: {lab: "Crédit immobilier", pts: taux("Taux Cr"), fmt: (v) => `${v.toFixed(2).replace(".", ",")} %`},
+    intent: {lab: "Intentions d'achat (solde)", pts: moy6(serie(ls.intentions?.predictor_series ?? [])),
+             brut: serie(ls.intentions?.predictor_series ?? []), fmt: (v) => (v < 0 ? "−" : "") + nf0.format(Math.abs(v))},
+    chom: {lab: "Chômage", pts: serie(ls.unemployment?.predictor_series ?? macro.chomage), fmt: (v) => `${nf1.format(v)} %`},
+  };
+  const CW = 170, CH = 74, Y = {oat: 0, credit: 118, intent: 214, chom: 310};
+  const mini = (pts, x, y, w, h, col) => {
+    if (!pts.length) return svg``;
+    const xs = d3.scaleTime(d3.extent(pts, (p) => p[0]), [x, x + w]);
+    const ys = d3.scaleLinear(d3.extent(pts, (p) => p[1]), [y + h, y]).nice();
+    const der = pts.at(-1);
+    return svg`<path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(pts)}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"></path>
+      <circle cx="${xs(der[0])}" cy="${ys(der[1])}" r="3" fill="${col}"></circle>`;
+  };
+  const carte = (k) => {
+    const e = E[k], y = Y[k], col = e.gris ? donnees.comparaison : donnees.realise;
+    const der = (e.brut ?? e.pts).at(-1);
+    return svg`<rect x="0" y="${y}" width="${CW}" height="${CH}" rx="10" fill="${ui.borderLight}"></rect>
+      <text x="14" y="${y + 22}" font-size="12" fill="${ui.subtle}">${e.lab}</text>
+      <text x="14" y="${y + 56}" font-size="22" class="hm-serif-svg" fill="${donnees.realise}">${der ? e.fmt(der[1]) : "—"}</text>
+      ${mini(e.pts, CW - 78, y + 34, 62, 28, col)}`;
+  };
+  const delai = (k) => (k ? `${k} mois` : "sans délai");
+  const NX = 232, NY = Y.intent + CH / 2;
+  const liens = [["credit", T.lags.kr], ["intent", T.lags.ki], ["chom", T.lags.kc]].map(([k, lag]) => {
+    const y = Y[k] + CH / 2;
+    return svg`<path d="M${CW} ${y} C ${CW + 34} ${y}, ${NX - 40} ${NY}, ${NX - 13} ${NY}" fill="none" stroke="${donnees.realise}" stroke-width="1.5"></path>
+      <text x="${CW + 6}" y="${y + (k === "chom" ? 16 : -7)}" font-size="11" fill="${ui.subtle}">${delai(lag)}</text>`;
+  });
+  // La sortie : ventes sur 12 mois depuis 2019, puis la prévision et sa fourchette.
+  const OX = 278, OY = Y.credit, OW = 202, OH = Y.chom + CH - Y.credit;
+  const ventes = synth.chart.rows.filter((r) => r.key === "transactions" && r.level_k != null && new Date(r.date) >= T0)
+    .map((r) => [new Date(r.date), r.level_k]);
+  const tr = (V?.trajet ?? []).map((p) => [new Date(p.date), p.predicted / 1000, p.lo / 1000, p.hi / 1000]);
+  let sortie = svg``;
+  if (ventes.length && tr.length) {
+    const der = ventes.at(-1), fin = tr.at(-1);
+    const cx = OX + 16, cy = OY + 108, cw = OW - 32, ch = OH - 140;
+    const xs = d3.scaleTime([T0, fin[0]], [cx, cx + cw]);
+    const ys = d3.scaleLinear([d3.min([...ventes.map((p) => p[1]), ...tr.map((p) => p[2])]),
+                               d3.max([...ventes.map((p) => p[1]), ...tr.map((p) => p[3])])], [cy + ch, cy]).nice();
+    const bande = [[der[0], der[1], der[1]], ...tr.map((p) => [p[0], p[2], p[3]])];
+    const k = (v) => `${nf0.format(v)} k`;
+    sortie = svg`<text x="${OX + 16}" y="${OY + 24}" font-size="12" fill="${ui.subtle}">Ventes de logements anciens</text>
+      <text x="${OX + 16}" y="${OY + 60}" font-size="30" class="hm-serif-svg" fill="${donnees.realise}">${k(der[1])}</text>
+      <text x="${OX + 16}" y="${OY + 86}" font-size="15" class="hm-serif-svg" font-style="italic" fill="${donnees.prevision}">→ ${k(fin[1])} en ${V.target_month}</text>
+      <path d="${d3.area().x((p) => xs(p[0])).y0((p) => ys(p[1])).y1((p) => ys(p[2]))(bande)}" fill="${donnees.fourchette}" opacity="0.14"></path>
+      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(ventes)}" fill="none" stroke="${donnees.realise}" stroke-width="2"></path>
+      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))([der, ...tr])}" fill="none" stroke="${donnees.prevision}" stroke-width="2.2" stroke-dasharray="4 3"></path>
+      <circle cx="${xs(fin[0])}" cy="${ys(fin[1])}" r="3.5" fill="${donnees.prevision}"></circle>
+      <text x="${cx}" y="${cy + ch + 18}" font-size="11" fill="${ui.subtle}">${T0.getUTCFullYear()}</text>
+      <text x="${cx + cw}" y="${cy + ch + 18}" font-size="11" fill="${ui.subtle}" text-anchor="end">${fin[0].getUTCFullYear()}</text>`;
+  }
+  return html`<figure class="hm-schema-flux">
+    <svg viewBox="-2 -2 484 390" role="img" aria-label=${`Schéma du modèle : le taux de l'État conduit le crédit immobilier avec ${delai(R.lag)} de délai ; le crédit, les intentions d'achat et le chômage conduisent les ventes de logements anciens, avec ${delai(T.lags.kr)}, ${delai(T.lags.ki)} et ${delai(T.lags.kc)} de délai.`}>
+      <defs><marker id="hm-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="${donnees.realise}"></path></marker></defs>
+      ${["oat", "credit", "intent", "chom"].map(carte)}
+      <line x1="${CW / 2}" y1="${CH + 2}" x2="${CW / 2}" y2="${Y.credit - 4}" stroke="${donnees.realise}" stroke-width="1.5" marker-end="url(#hm-fleche)"></line>
+      <circle cx="${CW / 2}" cy="${(CH + Y.credit) / 2}" r="11" fill="${donnees.realise}"></circle>
+      <text x="${CW / 2}" y="${(CH + Y.credit) / 2 + 4}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+      <text x="${CW / 2 + 18}" y="${(CH + Y.credit) / 2 + 4}" font-size="12" fill="${ui.subtle}">${delai(R.lag)} plus tard</text>
+      ${liens}
+      <circle cx="${NX}" cy="${NY}" r="13" fill="${donnees.realise}"></circle>
+      <text x="${NX}" y="${NY + 4}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+      <line x1="${NX + 13}" y1="${NY}" x2="272" y2="${NY}" stroke="${donnees.realise}" stroke-width="1.5" marker-end="url(#hm-fleche)"></line>
+      <rect x="${OX}" y="${OY}" width="${OW}" height="${OH}" rx="12" fill="#fff" stroke="${donnees.realise}" stroke-width="1.5"></rect>
+      ${sortie}
+    </svg>
+    <figcaption>Les vraies séries depuis ${T0.getUTCFullYear()} · les délais sont ceux que le modèle a mesurés</figcaption>
+  </figure>`;
+}
+```
+
+```js
+// Les étapes, dépliables ; la deuxième est ouverte. Chiffres lus dans previsions.json.
+const etape = (n, titre, sous, texte, ouvert = false) => html`<details class="hm-etape" open=${ouvert}>
+  <summary><span class="hm-etape-titre">${n}. ${titre}</span><span class="hm-etape-sous">${sous}</span></summary>
+  <p>${texte}</p></details>`;
+if (R && T && V) display(html`<section class="hm-methode-tete">
+  <div class="hm-etapes">
+    ${etape(1, "Le crédit", `suit l'OAT avec ${R.lag} mois de retard`,
+      `Le taux du crédit immobilier suit celui des emprunts de l'État à 10 ans, avec le délai que les banques mettent à le répercuter (${R.lag} mois, mesuré). Les OAT déjà publiées disent donc où ira le crédit dans les mois qui viennent.`)}
+    ${etape(2, "Les ventes", "crédit, intentions d'achat, chômage",
+      `Les ventes sont reliées à trois indicateurs, chacun avec son délai mesuré : le crédit (${T.lags.kr} mois), les intentions d'achat des ménages (${T.lags.ki} mois) et le chômage (${T.lags.kc ? `${T.lags.kc} mois` : "sans délai"}).`, true)}
+    ${etape(3, "La projection", "part du dernier chiffre",
+      "La projection part du dernier chiffre de ventes publié, puis rejoint peu à peu l'équation. Au-delà des derniers chiffres publiés, chaque indicateur est maintenu à sa dernière valeur : l'hypothèse la plus simple, et la seule qui n'invente rien.")}
+    ${etape(4, "Jusqu'où se fier", `rejoué depuis ${String(data.health?.backfill_start ?? "2009").slice(0, 4)}`,
+      "Le modèle est rejoué sur le passé comme si l'on était à chaque date, avec les seules données connues ce jour-là, puis comparé au réel et à une prévision naïve qui recopie le dernier chiffre.")}
+  </div>
+  ${schemaModele()}
+</section>`);
+```
+
+```js
+// Il bat la prévision naïve… : le titre se lit sur les plages d'horizon publiées.
+const HB = data.horizon_blocks ?? [];
+function titreFiabilite(hb) {
+  const gagne = hb.map((b) => b.mape < b.naive_mape);
+  if (gagne.every(Boolean)) return "Il bat la prévision naïve à tous les horizons.";
+  if (!gagne.some(Boolean)) return "Il ne bat la prévision naïve à aucun horizon.";
+  const i = gagne.findIndex((g, j) => gagne.slice(j).every(Boolean));
+  return i > 0 ? `Il bat la prévision naïve au-delà de ${hb[i - 1].bloc.split("-")[1]} mois.`
+               : `Il bat la prévision naïve sur ${gagne.filter(Boolean).length} plages d'horizon sur ${hb.length}.`;
+}
+if (HB.length) {
+  const mx = d3.max(HB, (b) => Math.max(b.mape, b.naive_mape));
+  display(html`<section class="hm-ecran hm-ecran--bordure">
+    <div><h2 class="hm-ecran-titre">${titreFiabilite(HB)}</h2>
+      <p>Erreur moyenne des prévisions rejouées depuis ${String(data.health?.backfill_start ?? "2009").slice(0, 4)}, selon la distance au mois visé. En brique, le modèle ; en gris, une prévision qui recopie le dernier chiffre.</p>
+      <a class="hm-lien-fort" href="/previsions-passees">Le modèle face au réel →</a></div>
+    <div class="hm-fiab">${HB.map((b) => html`<div class="hm-fiab-ligne">
+      <span class="hm-fiab-nom">${b.bloc} mois</span>
+      <span class="hm-fiab-piste"><span style=${`width:${(b.mape / mx * 100).toFixed(1)}%;background:${donnees.prevision}`}></span></span>
+      <b>${nf1.format(b.mape)} %</b>
+      <span class="hm-fiab-piste"><span style=${`width:${(b.naive_mape / mx * 100).toFixed(1)}%;background:${donnees.comparaison}`}></span></span>
+      <span class="hm-fiab-naive">${nf1.format(b.naive_mape)} %</span></div>`)}</div>
+  </section>`);
+}
+```
+
+```js
+// D'où vient la prévision en cours : la phrase générée du verdict (verdict.deux_lectures).
+if (V?.deux_lectures && V.direction !== "stable") {
+  const chiffre = `${V.change_pct < 0 ? "−" : "+"}${nf0.format(Math.abs(V.change_pct))} %`;
+  display(html`<section class="hm-ecran hm-ecran--bordure">
+    <div><h2 class="hm-ecran-titre">D'où vient le ${chiffre} actuel</h2></div>
+    <p class="hm-ecran-texte">${V.deux_lectures}</p>
+  </section>`);
+}
+```
+
+```js
+// Essayé, puis écarté : cinq des idées refusées (reperes.REFUTATIONS), puis le lien vers toutes.
+const REFS = data.refutations ?? [];
+if (REFS.length) display(html`<section class="hm-ecran hm-ecran--bordure">
+  <div><h2 class="hm-ecran-titre">Essayé, puis écarté</h2>
+    <p>${REFS.length} idées mesurées et refusées, toutes publiées.</p></div>
+  <div><ul class="hm-liste-sobre">${REFS.slice(0, 5).map((r) => html`<li>${r.titre}</li>`)}</ul>
+    <a class="hm-lien-fort" href="#ce-qu-on-a-essaye-et-qui-ne-marche-pas">Les ${REFS.length} idées et leurs mesures →</a></div>
+</section>`);
+```
+
+```js
+// Le détail s'ouvre seul quand l'adresse vise une de ses sections (liens d'autres pages,
+// sommaire de la page) : un lien vers une section repliée ne mènerait sinon nulle part.
+{
+  const ouvrir = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const cible = id ? document.getElementById(id) : null;
+    const repli = cible?.closest("details.hm-detail");
+    if (repli && !repli.open) { repli.open = true; requestAnimationFrame(() => cible.scrollIntoView()); }
+  };
+  ouvrir();
+  addEventListener("hashchange", ouvrir);
+  invalidation.then(() => removeEventListener("hashchange", ouvrir));
+}
+```
+
+<details class="hm-detail" id="le-detail">
+<summary><span class="t">Le détail, équation par équation</span><span class="d">Délais, coefficients, recalage, contrôles et les idées écartées : tout le reste de la page.</span></summary>
 
 <details class="hm-howto">
   <summary>Les mots de cette page</summary>
@@ -1193,3 +1336,5 @@ chiffre connu ; pour un classement, garder le même sens d'un cycle au suivant.
   <a class="hm-shortcut" href="/previsions">La prévision en cours</a>
   <a class="hm-shortcut" href="/previsions-passees">Nos prévisions passées, face au réel</a>
 </div>
+
+</details>
