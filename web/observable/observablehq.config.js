@@ -609,8 +609,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 #observablehq-sidebar > ol:first-child > li::before { display: none; }
 #observablehq-sidebar > ol:first-child > li > a {
   height: auto; align-items: center; gap: 0.55rem;
-  padding: 0.1rem 1rem 0.1rem 1.5rem;
-  color: var(--hm-ink); font-family: var(--hm-font-serif); font-size: 1.04rem; font-weight: 600;
+  padding: 0.1rem 2rem 0.1rem 1.5rem;
+  color: var(--hm-ink); font-family: var(--hm-font-serif); font-size: 0.95rem; font-weight: 600;
   letter-spacing: -0.2px; white-space: nowrap; background: none; }
 #observablehq-sidebar > ol:first-child > li > a:hover { background: none; color: var(--hm-accent-text); }
 #observablehq-sidebar > ol:first-child > li > a::before {
