@@ -51,7 +51,7 @@ function writeStored(value) {
 // rail commun. Seules les poignées reçoivent les clics (`pointer-events` dans le CSS),
 // si bien que les deux curseurs cohabitent sans se voler les événements.
 export function periodInput({min, max, value = [min, max], label = "Période (années)",
-                             note = null} = {}) {
+                             note = null, presets = null} = {}) {
   const lo = html`<input type="range" min=${min} max=${max} step="1" value=${value[0]}
                          aria-label="Première année">`;
   const hi = html`<input type="range" min=${min} max=${max} step="1" value=${value[1]}
@@ -59,7 +59,21 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
   const loTxt = html`<span class="hm-period-val"></span>`;
   const hiTxt = html`<span class="hm-period-val"></span>`;
   const fill = html`<div class="hm-period-fill"></div>`;
+  // Raccourcis (« 5 ans », « 10 ans », « Depuis 2003 ») : chacun pose [max − n + 1, max],
+  // n = null pour toute la période. Le bouton actif suit la position des poignées.
+  const boutons = (presets ?? []).map(([texte, n]) => {
+    const b = html`<button type="button" aria-pressed="false">${texte}</button>`;
+    b.dataset.debut = n == null ? min : Math.max(min, max - n + 1);
+    b.addEventListener("click", () => {
+      lo.value = b.dataset.debut;
+      hi.value = max;
+      refresh();
+      node.dispatchEvent(new Event("input", {bubbles: true}));
+    });
+    return b;
+  });
   const node = html`<div class="hm-period">
+    ${boutons.length ? html`<div class="hm-period-presets">${boutons}</div>` : ""}
     <div class="hm-period-label">${label}</div>
     <div class="hm-period-values">${loTxt}${hiTxt}</div>
     <div class="hm-period-track"><div class="hm-period-rail"></div>${fill}${lo}${hi}</div>
@@ -89,6 +103,7 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
     // Poignées superposées (typiquement les deux au maximum) : celle du bas deviendrait
     // inatteignable. On remonte `lo` dès qu'elle est dans la moitié haute du domaine.
     lo.style.zIndex = pa > 50 ? 4 : 2;
+    for (const bt of boutons) bt.setAttribute("aria-pressed", String(+bt.dataset.debut === a && b === max));
   }
 
   for (const el of [lo, hi]) {
@@ -118,8 +133,8 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
 // et qui est fermée sur téléphone : le réglage y était loin des courbes (audit du
 // 2026-12-13). Renvoie l'élément : à passer à `Generators.input(...)` côté page, SANS
 // `view(...)` qui l'afficherait une seconde fois.
-export function periodFilter({min, max, note = null} = {}) {
-  const node = periodInput({min, max, value: readStored(min, max), note});
+export function periodFilter({min, max, note = null, presets = null} = {}) {
+  const node = periodInput({min, max, value: readStored(min, max), note, presets});
   node.addEventListener("input", () => writeStored(node.value));
   const slot = document.querySelector("#hm-period-slot");
   if (slot) slot.replaceChildren(node);   // idempotent si le bloc est réexécuté

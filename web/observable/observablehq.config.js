@@ -16,6 +16,7 @@ import {dirname, join} from "node:path";
 // {--hm-xxx: valeur} à plat, à partir des groupes du thème.
 const VARS = Object.entries({
   "font-sans": T.font.sans,
+  "font-serif": T.font.serif,
   bg: T.brand.bg,
   surface: T.brand.surface,
   ink: T.brand.ink,
@@ -74,14 +75,21 @@ const LATIN = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
 const LATIN_EXT = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, " +
   "U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, " +
   "U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF";
+// Source Serif 4 (charte du 2026-12-14, maquette « Quatre pages plus directes ») : même
+// famille, même licence (OFL), en graisses 400 à 700. Elle sert les titres (h1, h2) et les
+// grands chiffres (`--hm-font-serif`) ; le texte courant reste en Source Sans 3.
 const FONT_FILES = [
-  {file: "source-sans-3-latin-ext.woff2", style: "normal", range: LATIN_EXT},
-  {file: "source-sans-3-latin.woff2", style: "normal", range: LATIN},
-  {file: "source-sans-3-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
-  {file: "source-sans-3-italic-latin.woff2", style: "italic", range: LATIN},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-latin-ext.woff2", style: "normal", range: LATIN_EXT},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-latin.woff2", style: "normal", range: LATIN},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
+  {family: "Source Sans 3", weights: "300 900", file: "source-sans-3-italic-latin.woff2", style: "italic", range: LATIN},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-latin-ext.woff2", style: "normal", range: LATIN_EXT},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-latin.woff2", style: "normal", range: LATIN},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-italic-latin-ext.woff2", style: "italic", range: LATIN_EXT},
+  {family: "Source Serif 4", weights: "400 700", file: "source-serif-4-italic-latin.woff2", style: "italic", range: LATIN},
 ];
-const FONT_FACES = FONT_FILES.map(({file, style, range}) => `@font-face {
-  font-family: "Source Sans 3"; font-style: ${style}; font-weight: 300 900;
+const FONT_FACES = FONT_FILES.map(({family, weights, file, style, range}) => `@font-face {
+  font-family: "${family}"; font-style: ${style}; font-weight: ${weights};
   font-display: swap; src: url("/fonts/${file}") format("woff2");
   unicode-range: ${range};
 }`).join("\n");
@@ -97,7 +105,7 @@ ${VARS}
   --hm-measure: 64rem;
   /* Largeur de la prose : ~70 caractères par ligne. */
   --hm-prose: 42rem;
-  --fs-titre: 2.25rem; --fs-chiffre: 1.75rem; --fs-section: 1.375rem; --fs-texte: 1rem; --fs-note: 0.875rem;
+  --fs-titre: 2.6rem; --fs-chiffre: 1.75rem; --fs-section: 1.375rem; --fs-texte: 1rem; --fs-note: 0.875rem;
 }
 /* --- Échelle typographique (charte du 2026-12-07) ---------------------------------
    Six crans : 36 / 26 / 20 / 16 / 14 / 12 px. Le texte courant est à l'encre ; le texte
@@ -107,7 +115,11 @@ ${VARS}
 body { font-family: var(--sans-serif); font-size: 16px; line-height: 1.6;
   color: var(--hm-ink); background: var(--hm-bg); }
 h1, h2, h3, h4 { font-family: var(--sans-serif); color: var(--hm-ink); }
-h1 { font-size: var(--fs-titre); font-weight: 700; line-height: 1.15; letter-spacing: -0.4px;
+/* Titres en serif (charte du 2026-12-14) : h1 et h2 seulement, graisse 500 ; h3 et le
+   texte restent en sans-serif. */
+h1, h2 { font-family: var(--hm-font-serif); }
+h1 { font-size: var(--fs-titre); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em;
+  text-wrap: balance;
   margin-bottom: 0.6rem; }
 
 /* --- Deux largeurs, un seul bord gauche (charte du 2026-12-07) ----------------------
@@ -143,7 +155,7 @@ h1 { font-size: var(--fs-titre); font-weight: 700; line-height: 1.15; letter-spa
   #observablehq-main:has(> .hm-edito) > :is(h2, h3) + :is(p, .hm-caption, .hm-meta, .hm-enbref,
       .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p))) { align-self: baseline; }
 }
-main h2 { font-size: var(--fs-section); font-weight: 700; line-height: 1.25; margin-top: 2.8rem; margin-bottom: 0.5rem; }
+main h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2.8rem; margin-bottom: 0.5rem; }
 main h3 { font-size: var(--fs-texte); font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
 /* Sélecteur [href], pas juste l'élément : le thème Observable pose déjà une règle sur ce
    même motif pour donner sa couleur de lien par défaut, à spécificité égale à un simple
@@ -241,75 +253,107 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-etat--down { background: var(--hm-etat-down-bg); color: var(--hm-etat-down-fg); }
 .hm-etat--unknown { background: var(--hm-surface); color: var(--hm-muted); }
 .hm-legende-etat { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 1.2rem; }
-/* Synthese par marche final (2026-12-11, maquette validee) : le signal du mois dans
-   l'encadre « Attention » (fond brique pale, sans liseré), les tuiles des marchés avec
-   leur mini-courbe, les barres du mix et les trois horizons. */
-.hm-signal { background: var(--hm-etat-down-bg); border-radius: 10px; padding: 1rem 1.2rem;
-  margin: 1rem 0 0.6rem; display: grid; gap: 0.4rem 1.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
-.hm-signal--up { background: var(--hm-etat-up-bg); }
-.hm-signal-titre { font-size: var(--fs-texte); font-weight: 700; line-height: 1.3; margin: 0.15rem 0 0.4rem; }
-.hm-signal-texte { font-size: var(--fs-note); line-height: 1.55; }
-.hm-signal-courbe { background: var(--hm-bg); border-radius: 6px; padding: 0.3rem; }
-.hm-tuiles { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-.hm-tuile { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
-  display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
-.hm-tuile .hm-card-title { font-size: var(--fs-note); font-weight: 400; }
-.hm-tuile .hm-card-value { font-size: var(--fs-chiffre); font-weight: 700; margin: 0.1rem 0; }
-.hm-tuile-rythme { font-size: var(--fs-note); }
-.hm-tuile-niveau { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.4; }
-.hm-tuile a { font-size: var(--fs-note); margin-top: auto; }
-.hm-mix { max-width: 48rem; margin: 0.4rem 0; }
-.hm-mix-ligne { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 4.2rem;
-  gap: 0.6rem; align-items: center; font-size: var(--fs-note); padding: 0.15rem 0; }
-.hm-mix-rail { position: relative; height: 14px; background: var(--hm-surface); }
-.hm-mix-rail span { position: absolute; top: 0; height: 14px; }
-.hm-mix-rail i { position: absolute; left: 50%; top: -3px; width: 1px; height: 20px; background: var(--hm-ink); }
-.hm-horizons { display: grid; gap: 1.2rem; margin: 0.6rem 0;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.hm-horizon { border-top: 3px solid var(--hm-ink); padding-top: 0.5rem; font-size: var(--fs-note); line-height: 1.5; }
-.hm-horizon b { display: block; font-size: var(--fs-texte); margin-bottom: 0.2rem; }
-@media (max-width: 600px) { .hm-mix-ligne { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3.6rem; } }
-/* Synthèse (2026-12-13) : cadrans par marché, prévision de l'ancien, carte de chaleur.
-   Les couleurs des cadrans et des cases sont posées en JS depuis le thème. */
-.hm-resume { font-size: var(--fs-section); font-weight: 500; line-height: 1.5; margin: 0.6rem 0; }
-#observablehq-main .hm-resume { max-width: var(--hm-prose); }
-.hm-cadrans { display: grid; gap: 1rem; margin: 0.6rem 0 0.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.hm-cadran { border: 1px solid var(--hm-border); border-radius: 4px; padding: 0.8rem 0.9rem;
-  display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.hm-cadran-nom { font-size: var(--fs-texte); font-weight: 700; }
-.hm-cadran-note { font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-cadran-valeur { font-size: var(--fs-chiffre); font-weight: 700; text-align: center; }
-.hm-cadran-ligne { font-size: var(--fs-note); text-align: center; line-height: 1.35; font-weight: 600; }
-.hm-cadran-ligne--discret { font-size: var(--fs-note); color: var(--hm-muted); font-weight: 400; }
-.hm-cadran svg { max-width: 100%; height: auto; }
-.hm-cadran a { font-size: var(--fs-note); text-align: center; margin-top: auto; padding-top: 0.3rem; }
-.hm-jauge { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
-.hm-prevision { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: stretch; margin: 0.6rem 0; }
-.hm-prevision-cadran { flex: 1 1 280px; max-width: 360px; border: 1px solid var(--hm-border);
-  border-radius: 4px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
-.hm-prevision-cadran .hm-cadran-valeur { color: var(--hm-accent); }
-.hm-prevision-courbe { flex: 3 1 420px; min-width: 0; }
-.hm-chaleur-defil { overflow-x: auto; border: 1px solid var(--hm-border); border-radius: 4px; }
-.hm-chaleur-grille { min-width: 800px; padding: 0.6rem; display: flex; flex-direction: column; gap: 2px; }
-.hm-chaleur-ligne { display: grid; gap: 3px; align-items: stretch;
-  grid-template-columns: 170px 90px repeat(12, minmax(0, 1fr)); }
-.hm-chaleur-tete { font-size: var(--fs-note); color: var(--hm-muted); align-items: end; padding-bottom: 0.3rem; }
-.hm-chaleur-tete div:nth-child(2) { text-align: right; padding-right: 0.4rem; }
-.hm-chaleur-mois { text-align: center; }
-.hm-chaleur-groupe { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  padding: 0.6rem 0 0.2rem; border-top: 1px solid var(--hm-border); margin-top: 0.3rem; }
-.hm-chaleur-nom, .hm-chaleur-dernier { display: flex; flex-direction: column; justify-content: center; }
-.hm-chaleur-nom span, .hm-chaleur-dernier span { font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-chaleur-dernier { text-align: right; padding-right: 0.4rem; }
-.hm-chaleur-case { display: flex; align-items: center; justify-content: center; min-height: 40px;
-  border-radius: 3px; font-size: var(--fs-note); font-weight: 600; background: var(--hm-surface); }
-.hm-chaleur-legende { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 0.6rem;
-  padding-top: 0.6rem; border-top: 1px solid var(--hm-border); font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-chaleur-rampe { display: inline-flex; }
-.hm-chaleur-rampe i { display: block; width: 34px; height: 14px; }
+/* Synthèse (maquette « Quatre pages plus directes », 2026-12-14) : le titre statique en
+   surtitre, la phrase générée en titre, une ligne par marché, le signal du mois, la carte
+   de la prévision. */
+#observablehq-main:has(> .hm-page-une) > h1 { font-family: var(--hm-font-sans); font-size: var(--fs-note);
+  font-weight: 600; letter-spacing: 0.02em; color: var(--hm-muted); margin-bottom: 0.4rem; }
+.hm-une { font-family: var(--hm-font-serif); font-size: 2.75rem; font-weight: 500; line-height: 1.1;
+  letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.9rem; max-width: 52rem; }
+#observablehq-main .hm-une { max-width: 52rem; }
+.hm-lead-court { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.55; }
+.hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--hm-accent-text); margin: 0 0 0.4rem; }
+.hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }
+.hm-marche { display: grid; grid-template-columns: 12rem 10.5rem minmax(0, 1fr) 14rem; gap: 1.6rem;
+  align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--hm-border); }
+.hm-marche-nom span { display: block; font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.15; }
+.hm-marche-nom a { font-size: var(--fs-note); font-weight: 700; }
+.hm-marche-valeur { font-family: var(--hm-font-serif); font-size: 2rem; line-height: 1.1; white-space: nowrap; }
+.hm-marche-position p { margin: 0 0 0.2rem; font-size: 0.95rem; line-height: 1.4; }
+.hm-marche-position .hm-marche-proj { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.1rem; }
+.hm-marche-proj span { color: var(--hm-accent-text); font-weight: 700; }
+.hm-marche-proj--sans { color: var(--hm-grey-line, #8A94A6); }
+.hm-position { display: block; width: 100%; max-width: 22rem; height: auto; overflow: visible; }
+.hm-marche-tendance svg { display: block; max-width: 100%; height: auto; }
+.hm-marche-tendance span { font-size: 0.7rem; color: var(--hm-muted); }
+@media (max-width: 900px) {
+  .hm-marche { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 1rem; }
+  .hm-marche-position, .hm-marche-tendance { grid-column: 1 / -1; }
+}
+.hm-signal-mois { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.2rem 3rem;
+  align-items: center; margin: 0 0 2.4rem; }
+@media (max-width: 900px) { .hm-signal-mois { grid-template-columns: minmax(0, 1fr); } }
+.hm-signal-titre { font-family: var(--hm-font-serif); font-size: 1.85rem; font-weight: 500; line-height: 1.15;
+  margin: 0 0 0.7rem; text-wrap: balance; }
+.hm-signal-texte { font-size: var(--fs-texte); line-height: 1.55; margin: 0 0 0.8rem; }
+.hm-signal-courbe svg { display: block; max-width: 100%; height: auto; }
+.hm-carte-prevision[href] { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.8rem 1.6rem; padding: 1.5rem 1.8rem; background: var(--hm-surface); border-radius: 8px;
+  color: var(--hm-ink); text-decoration: none; margin: 0 0 1.6rem; }
+.hm-carte-prevision .t { display: block; font-family: var(--hm-font-serif); font-size: 1.6rem; line-height: 1.2; }
+.hm-carte-prevision em { color: var(--hm-accent-text); }
+.hm-carte-prevision .d { display: block; font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.2rem; }
+.hm-carte-prevision .go { font-weight: 700; color: var(--hm-accent-text); white-space: nowrap; }
+.hm-carte-prevision:hover .go, .hm-carte-prevision:focus-visible .go { text-decoration: underline; }
+/* Ancien et Méthode (maquette « Quatre pages plus directes », 2026-12-14) : le sous-titre
+   généré, des écrans texte + figure, les lignes de prix, les replis « Aller plus loin »,
+   les étapes du modèle, son schéma, les barres de fiabilité et le détail replié. */
+.hm-sous-une { font-size: 1.15rem; line-height: 1.5; color: var(--hm-muted); max-width: 46rem; margin: 0 0 1.2rem; }
+.hm-lien-sous { margin: 0.4rem 0 2.2rem; }
+.hm-ecran { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.2rem 3rem;
+  align-items: center; margin: 0 0 2.6rem; max-width: var(--hm-measure); }
+.hm-ecran--bordure { border-top: 1px solid var(--hm-border); padding-top: 1.8rem; }
+.hm-ecran > div > p { font-size: var(--fs-texte); line-height: 1.55; margin: 0 0 0.8rem; }
+.hm-ecran figure { margin: 0; }
+.hm-ecran figure svg { max-width: 100%; height: auto; }
+.hm-ecran figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
+#observablehq-main .hm-ecran-titre { font-family: var(--hm-font-serif); font-size: 1.85rem; font-weight: 500;
+  line-height: 1.15; margin: 0 0 0.7rem; text-wrap: balance; }
+.hm-ecran-texte { font-size: var(--fs-texte); line-height: 1.6; margin: 0; }
+@media (max-width: 900px) { .hm-ecran { grid-template-columns: minmax(0, 1fr); } }
+.hm-prix-lignes { border-top: 1px solid var(--hm-ink); }
+.hm-prix-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.75rem 0; border-bottom: 1px solid var(--hm-border); }
+.hm-prix-ligne b { font-family: var(--hm-font-serif); font-size: 1.5rem; font-weight: 500; }
+.hm-prix-ligne small { font-size: 0.75rem; color: var(--hm-muted); }
+.hm-replis { border-top: 1px solid var(--hm-border); margin: 0 0 2rem; max-width: var(--hm-measure); }
+.hm-replis > details { border-bottom: 1px solid var(--hm-border); padding: 0.85rem 0; }
+.hm-replis > details > summary { cursor: pointer; font-weight: 600; color: var(--hm-ink); }
+.hm-replis > details[open] > summary { margin-bottom: 0.8rem; }
+.hm-methode-tete { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.6rem 3rem;
+  align-items: start; margin: 1.4rem 0 2.6rem; max-width: var(--hm-measure); }
+@media (max-width: 900px) { .hm-methode-tete { grid-template-columns: minmax(0, 1fr); } }
+.hm-etapes { border-top: 1px solid var(--hm-ink); }
+details.hm-etape { border-bottom: 1px solid var(--hm-border); padding: 0.85rem 0; }
+details.hm-etape > summary { cursor: pointer; list-style: none; display: flex; flex-direction: column; gap: 0.1rem; }
+details.hm-etape > summary::-webkit-details-marker { display: none; }
+.hm-etape-titre { font-family: var(--hm-font-serif); font-size: 1.35rem; line-height: 1.2; }
+.hm-etape-sous { font-size: var(--fs-note); color: var(--hm-muted); }
+details.hm-etape > p { margin: 0.6rem 0 0.1rem; font-size: 0.95rem; line-height: 1.55; }
+.hm-schema-flux { margin: 0; }
+.hm-schema-flux svg { display: block; width: 100%; height: auto; font-family: var(--hm-font-sans); }
+.hm-schema-flux figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.4rem; }
+.hm-serif-svg { font-family: var(--hm-font-serif); }
+.hm-fiab { display: grid; gap: 0.7rem; }
+.hm-fiab-ligne { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 3.4rem; gap: 0.15rem 0.7rem; align-items: center; }
+.hm-fiab-nom { grid-row: span 2; font-size: var(--fs-note); font-weight: 600; }
+.hm-fiab-piste { display: block; height: 9px; background: var(--hm-border-light, #EEF0F3); border-radius: 2px; }
+.hm-fiab-piste > span { display: block; height: 100%; border-radius: 2px; }
+.hm-fiab-ligne b { font-family: var(--hm-font-serif); font-weight: 500; font-size: 1.05rem; }
+.hm-fiab-naive { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-liste-sobre { list-style: none; padding: 0; margin: 0 0 0.9rem; border-top: 1px solid var(--hm-border); }
+.hm-liste-sobre li { padding: 0.55rem 0; border-bottom: 1px solid var(--hm-border); font-size: 0.95rem; }
+details.hm-detail { background: var(--hm-surface); border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0 2rem;
+  max-width: var(--hm-measure); }
+details.hm-detail > summary { cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
+details.hm-detail > summary .t { font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.2; }
+details.hm-detail > summary .d { font-size: var(--fs-note); color: var(--hm-muted); }
+details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
+.hm-period-presets { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.hm-period-presets button { font: inherit; font-size: var(--fs-note); padding: 0.2rem 0.7rem; border-radius: 999px;
+  border: 1px solid var(--hm-border); background: transparent; color: var(--hm-ink); cursor: pointer; }
+.hm-period-presets button[aria-pressed="true"] { background: var(--hm-ink); border-color: var(--hm-ink); color: #fff; }
 .hm-chips { margin: 0.4rem 0 0.3rem; }
 /* Renvois de bas de bloc (page Synthèse) : de vrais liens vers les pages de détail,
    présentés en pastilles pour qu'ils se voient comme cliquables — le texte simple
@@ -604,79 +648,19 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    navigateur à partir des JSON, ce qu'un robot d'indexation qui n'exécute pas de
    JavaScript ne voit pas. C'est ici que vit le texte indexable du site. */
 .hm-hero { margin: 0 0 2.4rem; }
-.hm-hero h1 { font-size: var(--fs-titre); line-height: 1.15; border-bottom: none; padding-bottom: 0;
-  margin-bottom: 0.6rem; letter-spacing: -0.5px; }
-/* --- Le bandeau ---------------------------------------------------------------------
-   Les huit pages de données se ressemblent par construction : même colonne, même filet
-   sous le titre. L'accueil doit se distinguer AVANT d'être lue, pour quelqu'un qui
-   arrive d'un lien et ne sait pas encore où il est — d'où un pavé plein, à contraste
-   inversé, qui casse la colonne par la couleur.
-
-   Il ne DÉBORDE PAS de la colonne, volontairement. Un vrai bord-à-bord supposerait des
-   marges négatives calculées sur les marges « auto » de #observablehq-main, qui varient
-   avec la largeur de la fenêtre et avec la barre latérale : le premier écran étroit
-   ferait glisser la page latéralement. Le fond plein suffit à produire la rupture ; le
-   dépassement n'y ajouterait rien qu'un risque.
-
-   Un APLAT d'encre depuis la charte du 2026-12-07 : le dégradé encre-brique qui l'avait
-   précédé donnait un brun sourd, et l'accent est réservé à la prévision et aux actions. */
-/* .hm-btn[href] / .hm-btn--primary[href] (couleur pour le cas <a>, voir la classe de
-   base .hm-btn plus bas — même défaut qu'à .hm-shortcut plus haut) DOIVENT précéder le
-   bloc « Boutons sur fond sombre » ci-dessous : les deux sont à spécificité égale (deux
-   classes, ou classe + attribut), et .hm-hero--band .hm-btn--onband(-primary) doit
-   rester déclaré APRÈS pour gagner sur cette égalité — sans quoi les boutons du bandeau
-   reperdraient leur blanc pour l'encre de .hm-btn[href]. */
+.hm-hero h1 { border-bottom: none; padding-bottom: 0; }
+/* .hm-btn[href] / .hm-btn--primary[href] : couleur pour le cas <a>, voir la classe de base
+   .hm-btn plus bas (même défaut qu'à .hm-shortcut plus haut). */
 .hm-btn[href] { color: var(--hm-ink); }
 .hm-btn--primary[href], .hm-btn--primary[href]:visited { color: var(--hm-bg); }
-.hm-hero--band { color: var(--hm-bg); border-radius: 12px; margin: 0 0 2rem;
-  padding: 2.4rem 2.2rem 1.4rem; overflow: hidden;
-  background: var(--hm-ink); }
-.hm-hero--band h1 { color: var(--hm-bg); margin-bottom: 0.7rem; }
-.hm-hero--band .hm-lead { color: var(--hm-bg); max-width: 46rem; opacity: 0.92; }
-.hm-eyebrow { text-transform: uppercase; letter-spacing: 1.1px; font-size: var(--fs-note);
-  font-weight: 700; margin: 0 0 0.8rem; color: var(--hm-bg); opacity: 0.72; }
-/* Boutons sur fond sombre. Le primaire est BLANC, pas brick : blanc sur brick plafonne
-   à 3,9:1, sous le seuil de 4,5:1 qu'exige un libellé de cette taille, alors qu'encre
-   sur blanc dépasse 11:1. C'est aussi ce qui le fait ressortir — sur un fond déjà teinté
-   de brick, un bouton brick se fondrait dedans.
-
-   Ces règles sont préfixées par .hm-hero--band, et pas seulement pour se restreindre au
-   bandeau : .hm-btn est déclaré PLUS BAS dans cette même feuille, à spécificité égale
-   (une classe). Sans le préfixe, c'est lui qui gagne, à l'ordre — mesuré dans le
-   navigateur, les trois boutons ressortaient en fond gris clair et texte bleu de lien
-   visité. Le sélecteur :visited est répété pour battre a:visited, comme le fait déjà
-   .hm-btn--primary.
-
-   (Pas d'accent grave dans ce commentaire : tout ce bloc CSS vit dans un littéral
-   gabarit JS, un backtick le refermerait et le build échouerait sur une erreur de
-   syntaxe sans rapport apparent.) */
-.hm-hero--band .hm-btn--onband-primary,
-.hm-hero--band .hm-btn--onband-primary:visited { background: var(--hm-bg);
-  border-color: var(--hm-bg); color: var(--hm-ink); }
-.hm-hero--band .hm-btn--onband-primary:hover,
-.hm-hero--band .hm-btn--onband-primary:focus-visible {
-  background: var(--hm-surface); border-color: var(--hm-surface); color: var(--hm-ink); }
-.hm-hero--band .hm-btn--onband,
-.hm-hero--band .hm-btn--onband:visited { background: transparent; color: var(--hm-bg);
-  border-color: color-mix(in srgb, var(--hm-bg) 55%, transparent); }
-.hm-hero--band .hm-btn--onband:hover,
-.hm-hero--band .hm-btn--onband:focus-visible {
-  background: color-mix(in srgb, var(--hm-bg) 14%, transparent);
-  border-color: var(--hm-bg); color: var(--hm-bg); }
-.hm-hero--band .hm-btn:focus-visible { outline-color: var(--hm-bg); }
-/* La preuve sous le bandeau : UNE ligne, l'erreur du modèle face à la naïve. */
-.hm-preuve { font-size: var(--fs-note); color: var(--hm-muted); margin: -1.2rem 0 2rem; }
-.hm-preuve .n { font-weight: 700; color: var(--hm-ink); }
-@media (max-width: 640px) {
-  .hm-hero--band { padding: 1.4rem 1.1rem 1rem; border-radius: 12px; }
-  .hm-hero--band h1 { font-size: var(--fs-section); }
-}
-/* La courbe d'accroche : cadrée comme un panneau pour qu'on la lise comme une figure et
-   non comme un fond de page. */
-.hm-accroche { border: 1px solid var(--hm-border); border-radius: 12px;
-  padding: 0.9rem 1.1rem 0.4rem; background: var(--hm-bg); margin: 0.6rem 0 0.5rem; }
-.hm-accroche .hm-panel-title { margin-top: 0; }
-.hm-accroche .hm-legend { margin-top: 0.35rem; }
+/* Depuis le 2026-12-14 (maquette « Quatre pages plus directes », validée) : le bandeau
+   n'est plus un aplat d'encre mais la page elle-même, titre en serif, réponse en serif
+   italique brique, courbe à côté. Les noms de classes restent ceux du HTML généré par
+   accueil.py. */
+.hm-hero--band { color: var(--hm-ink); margin: 0 0 1.6rem; padding: 1rem 0 0; }
+.hm-hero--band h1 { font-size: 3.1rem; line-height: 1.04; margin-bottom: 1rem; max-width: 30rem; }
+.hm-lien-fort, .hm-lien-fort:visited { font-weight: 700; color: var(--hm-accent-text); }
+@media (max-width: 640px) { .hm-hero--band h1 { font-size: 2.2rem; } }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */
 .hm-lead, .hm-lead p { font-size: var(--fs-section); line-height: 1.5; color: var(--hm-ink); }
@@ -729,86 +713,79 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-form-status--ko { color: var(--hm-accent-text); font-weight: 600; }
 .hm-form-legal { font-size: var(--fs-note); line-height: 1.5; color: var(--hm-ink);
   margin: 0.2rem 0 0; }
-/* Le sommaire des pages : de vrais liens décrits, pas une liste de titres. Ils donnent
-   au visiteur le plan du site et aux moteurs le maillage interne qui manquait. */
-.hm-pages { display: grid; gap: 0.9rem; margin: 1rem 0 0.6rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-/* [href] : toujours un anchor, même défaut qu'à .hm-shortcut plus haut. */
-.hm-page-card[href] { display: block; text-decoration: none; color: var(--hm-ink);
-  border: 1px solid var(--hm-border); border-radius: 10px; padding: 0.85rem 1rem 0.95rem;
-  background: var(--hm-surface); }
-.hm-page-card:hover, .hm-page-card:focus-visible { border-color: var(--hm-accent); background: var(--hm-bg); }
-.hm-page-card .t { font-weight: 600; display: flex; align-items: baseline; gap: 0.45rem; }
-.hm-page-card:hover .t, .hm-page-card:focus-visible .t { color: var(--hm-accent-text); }
-.hm-taches > .hm-page-card { display: flex; flex-direction: column; border: 1px solid var(--hm-border);
-  border-radius: 10px; padding: 0.85rem 1rem 0.95rem; background: var(--hm-surface); color: var(--hm-ink); }
-.hm-page-card .go { margin-top: auto; padding-top: 0.6rem; font-size: var(--fs-note); font-weight: 700;
-  color: var(--hm-accent-text); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
-.hm-page-card .d { font-size: var(--fs-note); line-height: 1.5; margin-top: 0.3rem; color: var(--hm-muted); }
-/* Les cartes-tâches de l'accueil : à qui la tâche parle, en pied de carte. */
-.hm-page-card .p { display: block; font-size: var(--fs-note); line-height: 1.45; margin-top: 0.55rem;
-  color: var(--hm-subtle); }
-/* La réponse sous le titre de l'accueil, depuis le 2026-10-20 : UN chiffre en très grand
-   (la variation annoncée des ventes), sa légende à côté, puis l'état du marché. Elle
-   partage la ligne avec la courbe de la prévision ; la grille repasse sur une colonne
-   quand le BANDEAU (et non la fenêtre) devient étroit — d'où la requête de conteneur :
-   avec la barre latérale ouverte, une fenêtre de 1 100 px laisse au bandeau moins de
-   place qu'un téléphone tenu en largeur. */
+/* La réponse sous le titre de l'accueil : le chiffre et sa tête en serif italique brique,
+   la suite en texte courant, un seul lien. Elle partage la ligne avec la courbe ; la grille
+   repasse sur une colonne quand le BANDEAU (et non la fenêtre) devient étroit — d'où la
+   requête de conteneur. */
 .hm-hero--band { container-type: inline-size; }
-.hm-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 1.2rem 2.2rem; align-items: center; margin: 0.6rem 0 0; }
-/* Ordre : la réponse, la courbe, puis l'hypothèse repliée sur toute la largeur. */
+.hm-hero-grille { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.2rem 3rem; align-items: center; margin: 0.4rem 0 0; }
 .hm-hero-grille > * { order: 2; }
 .hm-hero-grille > .hm-reponse { order: 1; }
 .hm-hero-grille > details { order: 3; grid-column: 1 / -1; }
 @container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
-.hm-reponse { margin: 0; max-width: 34rem; }
-.hm-reponse p { color: var(--hm-bg); font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem;
-  opacity: 0.92; }
-.hm-reponse strong { color: var(--hm-bg); }
-.hm-reponse .hm-reponse-chiffre { opacity: 1; margin: 0 0 1rem; }
-.hm-reponse-chiffre .n { display: block; font-size: 4.6rem; font-weight: 700; line-height: 1;
-  letter-spacing: -1.5px; white-space: nowrap; margin: 0 0 0.35rem; }
-.hm-reponse-chiffre .l { display: block; font-size: var(--fs-texte); line-height: 1.45; }
-.hm-reponse-chiffre .l strong { display: block; font-size: var(--fs-section); line-height: 1.3;
-  text-wrap: balance; }
-.hm-reponse-chiffre .l .s { display: block; margin-top: 0.15rem; opacity: 0.9; }
+.hm-reponse { margin: 0; max-width: 30rem; }
+.hm-reponse p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
+.hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; }
+.hm-reponse-chiffre .n { margin-right: 0.08em; }
+.hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-family: var(--hm-font-serif);
+  font-style: italic; font-weight: 500; color: var(--hm-accent-text); font-size: 2.3rem;
+  line-height: 1.12; letter-spacing: -0.01em; }
+.hm-reponse-chiffre .l .s { display: block; margin-top: 0.8rem; font-size: 1.125rem;
+  line-height: 1.5; color: var(--hm-ink); }
 .hm-reponse .hm-actions { margin: 0; }
-.hm-reponse-pourquoi { margin: 0; padding-top: 0.8rem; color: var(--hm-bg);
-  border-top: 1px solid color-mix(in srgb, var(--hm-bg) 22%, transparent); }
-.hm-reponse-pourquoi p { color: var(--hm-bg); opacity: 0.9; margin: 0.6rem 0 0; max-width: 46rem; }
-.hm-reponse-pourquoi summary { color: var(--hm-bg); cursor: pointer; text-decoration: underline; font-size: var(--fs-texte); }
+.hm-reponse-pourquoi { margin: 0.4rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--hm-border); }
+.hm-reponse-pourquoi p { margin: 0.6rem 0 0; max-width: 46rem; }
+.hm-reponse-pourquoi summary { cursor: pointer; font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
   list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
 .hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
 .hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
 .hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); opacity: 0.75; }
-/* La courbe de la prévision, sur le bandeau. Couleurs : jeton bandeau de theme.json. */
+/* La courbe de la prévision, à côté de la réponse. Couleurs : jeton bandeau de theme.json. */
 .hm-hero-courbe { margin: 0; }
-.hm-hero-courbe-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.6px;
-  text-transform: uppercase; color: var(--hm-bg); opacity: 0.75; margin: 0 0 0.2rem; }
 .hm-hero-courbe svg { display: block; overflow: visible; }
-.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-bg); opacity: 0.85;
-  margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-muted);
+  margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.2rem; }
 .hm-hero-courbe-legende > span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .hm-hero-courbe-legende .trait, .hm-hero-courbe-legende .pointille { display: inline-block;
   width: 1.4rem; height: 0; border-top: 2.5px solid var(--hm-bandeau-realise); }
 .hm-hero-courbe-legende .pointille { border-top-style: dashed;
   border-top-color: var(--hm-bandeau-prevision); }
-.hm-hero--band .hm-hero-courbe-legende a, .hm-hero--band .hm-hero-courbe-legende a:visited {
-  color: var(--hm-bg); }
-@media (max-width: 640px) { .hm-reponse-chiffre .n { font-size: 3.6rem; } }
-/* Le sélecteur de département, sous les cartes. */
-.hm-dep { border: 1px solid var(--hm-border); border-radius: 12px; background: var(--hm-surface);
-  padding: 0.9rem 1.1rem 0.4rem; margin: 0 0 2rem; }
-.hm-dep .hm-dep-titre { margin: 0 0 0.6rem; font-size: var(--fs-texte); }
+@media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.9rem; } }
+/* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
+.hm-dep { margin: 0 0 2.4rem; max-width: 40rem; }
 .hm-dep .hm-dep-memo { margin: 0.3rem 0 0; font-size: var(--fs-note); }
+.hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
-.hm-dep-ligne form { margin: 0; }
-.hm-dep-bouton { font: 600 var(--fs-note) var(--hm-font-sans); background: var(--hm-ink); color: var(--hm-bg);
-  border: 0; border-radius: 999px; padding: 0.55rem 1.1rem; cursor: pointer; }
+.hm-dep-ligne form { margin: 0; flex: 1 1 18rem; }
+.hm-dep-ligne form label { font-weight: 700; font-size: var(--fs-texte); color: var(--hm-ink); }
+.hm-dep-ligne input { font-size: var(--fs-texte); padding: 0.55rem 0.7rem; border-radius: 8px; }
+.hm-dep-bouton { font: 600 var(--fs-texte) var(--hm-font-sans); background: var(--hm-accent-text); color: var(--hm-bg);
+  border: 0; border-radius: 999px; padding: 0.6rem 1.3rem; cursor: pointer; }
+.hm-dep-bouton:hover, .hm-dep-bouton:focus-visible { background: var(--hm-ink); }
+/* Trois marchés en une ligne (accueil) : une case par marché, filet d'encre au-dessus. */
+.hm-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  border-top: 1px solid var(--hm-ink); margin: 0 0 2.4rem; }
+.hm-case { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.3rem 1.2rem 0; }
+.hm-case + .hm-case { padding-left: 1.3rem; border-left: 1px solid var(--hm-border); }
+.hm-case p { margin: 0; }
+.hm-case-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--hm-muted); }
+.hm-case-valeur { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.05; }
+.hm-case-phrase { font-size: var(--fs-note); line-height: 1.45; min-height: 2.9em; }
+.hm-case svg { display: block; max-width: 100%; height: auto; }
+.hm-case a { font-size: var(--fs-note); font-weight: 700; margin-top: auto; }
+@media (max-width: 640px) { .hm-case + .hm-case { padding-left: 0; border-left: 0;
+  border-top: 1px solid var(--hm-border); } }
+/* Pourquoi s'y fier / D'où viennent les chiffres : deux colonnes. */
+.hm-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem 3rem;
+  border-top: 1px solid var(--hm-border); padding-top: 0.6rem; }
+.hm-deux h2 { margin-top: 1rem; }
+.hm-deux p { font-size: var(--fs-texte); line-height: 1.55; }
+.hm-preuve .n { font-weight: 700; }
 /* Le journal des changements de l'accueil. */
 .hm-journal { margin: 0.8rem 0 0.4rem; }
 .hm-journal-entree { border-left: 2px solid var(--hm-border); padding: 0 0 0.2rem 0.9rem;
@@ -816,12 +793,6 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-journal-date { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em;
   text-transform: uppercase; color: var(--hm-subtle); }
 .hm-journal ul { margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: var(--fs-note); }
-/* Les trois arguments de crédibilité de l'accueil. Trois colonnes courtes plutôt qu'un
-   paragraphe : c'est ce qu'un visiteur de passage lit réellement. */
-.hm-proof { display: grid; gap: 1.2rem 1.6rem; margin: 1rem 0 0.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.hm-proof h3 { margin: 0 0 0.35rem; font-size: var(--fs-texte); border-bottom: none; padding-bottom: 0; }
-.hm-proof p { margin: 0; font-size: var(--fs-note); line-height: 1.55; color: var(--hm-muted); }
 .hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: var(--fs-note);
   background: var(--hm-surface); }
 .hm-note p { margin: 0.3rem 0; }

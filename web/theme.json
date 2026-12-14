@@ -36,8 +36,10 @@
     "dessus, gris neutre AU pivot — jamais une teinte). `sans_donnee` est le trait des HACHURES",
     "des départements non renseignés : une texture et non un gris plein.",
     "",
-    "`bandeau` sert la courbe tracée SUR le bandeau sombre (aplat d'encre) de l'accueil : réalisé à",
-    "l'encre claire, prévision en brique éclaircie (5,8:1 sur l'encre), en pointillé et étiquetée."
+    "`bandeau` sert la courbe de l'accueil, sur fond clair depuis le 2026-12-14 : réalisé à",
+    "l'encre, prévision en brique, en pointillé et étiquetée ; mêmes valeurs que `donnees`.",
+    "`font.serif` (Source Serif 4, servie par le site) sert les titres h1 et h2 et les grands",
+    "chiffres ; le texte courant reste en Source Sans 3."
   ],
   "brand": {
     "bg": "#FFFFFF",
@@ -97,14 +99,15 @@
     "borderLight": "#EDEFF2"
   },
   "font": {
-    "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif"
+    "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif",
+    "serif": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif"
   },
   "bandeau": {
-    "realise": "#F1F3F6",
-    "prevision": "#F08A5D",
-    "fourchette": "#F08A5D",
-    "grille": "rgba(255,255,255,0.14)",
-    "texte": "rgba(255,255,255,0.80)"
+    "realise": "#1F2A3C",
+    "prevision": "#C2410C",
+    "fourchette": "#C2410C",
+    "grille": "#E3E6EB",
+    "texte": "#4A5568"
   },
   "carte": {
     "sequentielle": ["#91b7de", "#76a0cb", "#5c89b8", "#4173a5", "#265d92", "#00487f", "#00326c"],
