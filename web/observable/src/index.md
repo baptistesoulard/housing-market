@@ -5,8 +5,9 @@ toc: false
 
 ```js
 import {bandeau} from "./components/theme.js";
-import {multiLine, nf0, filterYears, fmtMonthFR, periodeFR, etiquetteEtat, Plot, TIP, d3} from "./components/hm.js";
+import {nf0, fmtMonthFR, periodeFR, caseMarche, Plot, TIP, d3} from "./components/hm.js";
 const data = await FileAttachment("./data/synthese.json").json();
+const cad = await FileAttachment("./data/synthese_cadrans.json").json();
 ```
 
 <!--
@@ -18,43 +19,32 @@ const data = await FileAttachment("./data/synthese.json").json();
   donc rendu au build, en HTML : c'est le seul cadrage qu'ait un visiteur arrivé par un
   lien sans savoir ce qu'il regarde.
 
-  L'ORDRE est celui des questions du visiteur (2026-10-04) : où en est le marché (la
-  réponse, sous le titre), qu'est-ce que je peux faire ici (les tâches), à quoi ça
-  ressemble (la courbe), pourquoi m'y fier, et comment revenir. La page parlait d'abord
-  d'elle-même — méthode, références, catalogue des pages, et « À qui ça sert » en dernier.
-  Le cœur de cible est le PROFESSIONNEL dont l'activité suit les volumes du logement ; le
-  particulier arrive surtout par Google sur les fiches départementales.
+  Maquette « Quatre pages plus directes », validée le 2026-12-14 (journal 05) : une idée par
+  écran. La réponse et sa courbe ; la recherche de département ; trois marchés en une ligne ;
+  pourquoi s'y fier et d'où viennent les chiffres ; ce qui a changé. Les tâches, les
+  pastilles et la courbe en indice sont parties : la barre latérale porte le reste du site.
 
   Corollaire à tenir : ce qui compte ici reste en markdown/HTML statique. Les blocs
-  dynamiques (sélecteur de département, pastilles, courbe, journal des changements) sont
-  des APERÇUS — s'ils ne s'affichent pas, la page dit toujours ce qu'elle a à dire.
+  dynamiques (recherche de département, courbe, marchés, journal des changements) sont des
+  APERÇUS — s'ils ne s'affichent pas, la page dit toujours ce qu'elle a à dire.
 -->
 
 <div class="hm-hero hm-hero--band">
 
-<p class="hm-eyebrow">Pour qui fabrique, distribue ou construit · sources publiques, relues chaque lundi</p>
-
-# Où en est le marché du logement en France ?
+# Où va le marché du logement en France ?
 
 <!--
   LA RÉPONSE — réécrite entre les marqueurs hm:reponse par web/export/accueil.py, depuis
   le verdict du modèle et le résumé de la Synthèse, et commitée par le job hebdomadaire.
   Ne pas l'éditer à la main. tests/test_web_links.py vérifie que le passage est bien
-  celui que l'export écrirait.
-
-  Depuis le 2026-10-20, elle s'ouvre sur UN chiffre (la variation annoncée) et partage la
-  ligne avec la courbe de la prévision : la phrase de soixante mots qu'elle était se
-  lisait mal en entier et pas du tout en diagonale. Aucune ligne vide dans la grille
-  ci-dessous : une ligne vide fermerait le bloc HTML et la courbe sortirait de la grille.
+  celui que l'export écrirait. Aucune ligne vide dans la grille ci-dessous : une ligne vide
+  fermerait le bloc HTML et la courbe sortirait de la grille.
 -->
 <div class="hm-hero-grille">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse">
 <p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 947 000 à 888 000 ventes sur douze mois, selon le modèle du site.</span></span></p>
-<div class="hm-actions">
-  <a class="hm-btn hm-btn--onband-primary" href="/previsions">D'où vient ce chiffre →</a>
-  <a class="hm-btn hm-btn--onband" href="/synthese">Voir tout le marché</a>
-</div>
+<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient ce chiffre →</a></p>
 </div>
 <details class="hm-reponse-pourquoi"><summary>Ce que ce chiffre suppose</summary>
 <p>Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
@@ -67,30 +57,15 @@ ${courbeBandeau}
 
 </div>
 
-<!--
-  LA PREUVE — une ligne sous le bandeau, réécrite à chaque publication entre les marqueurs
-  hm:erreur par web/export/accueil.py (ne pas l'éditer à la main). Elle porte l'erreur à
-  l'horizon du VERDICT, dit qu'elle vient de prévisions rétro-simulées et cite l'erreur
-  naïve à côté : seul, le chiffre du modèle laisserait croire qu'il bat la référence à tous
-  les horizons.
--->
-<!-- hm:erreur:début — régénéré par web/export/accueil.py -->
-<p class="hm-preuve"><span class="n">5,9 %</span> <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,4 % pour une prévision naïve.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
-<!-- hm:erreur:fin -->
-
 ```js
 // --- La courbe du bandeau -------------------------------------------------------------
-// La réponse du titre, dessinée : les ventes réalisées depuis 2023, puis la prévision du
-// modèle jusqu'au mois du verdict, avec sa fourchette. Un APERÇU, comme les autres blocs
-// dynamiques de la page : si elle ne s'affiche pas, le chiffre à côté dit déjà tout, et
-// c'est lui que lisent les robots. Couleurs : jeton `bandeau` de theme.json (la rampe des
-// séries manque de contraste sur ce fond). La trajectoire vient de synthese.json, que la
-// page charge déjà — pas de previsions.json, trois fois plus lourd, sur la page d'entrée.
+// La réponse du titre, dessinée : les ventes réalisées depuis 2018, puis la prévision du
+// modèle jusqu'au mois du verdict, avec sa fourchette, sur fond clair (jeton `bandeau` de
+// theme.json, mêmes couleurs que le code des données). Un APERÇU : si elle ne s'affiche
+// pas, le chiffre à côté dit déjà tout, et c'est lui que lisent les robots. La trajectoire
+// vient de synthese.json, que la page charge déjà.
 const TRAJ = data.trajectoire ?? null;
-// Depuis 2023 : assez pour montrer la chute de 2023-24 et la reprise, assez court pour
-// que les mois de prévision occupent une part visible de la largeur (depuis 2019, ils
-// n'en faisaient pas un dixième et la baisse annoncée ne se voyait pas).
-const DEBUT_BANDEAU = "2023-01-01";
+const DEBUT_BANDEAU = "2018-01-01";
 const realiseBandeau = data.chart.rows
   .filter((r) => r.key === "transactions" && r.level_k != null && r.date >= DEBUT_BANDEAU)
   .map((r) => ({date: new Date(r.date), v: r.level_k * 1000}));
@@ -101,29 +76,28 @@ function traceBandeau(w) {
   const cible = prev[prev.length - 1];
   const k = (v) => `${nf0.format(v / 1000)} k`;
   const y0 = realiseBandeau[0].date.getUTCFullYear(), y1 = cible.date.getUTCFullYear();
-  const pas = 1;
-  const annees = d3.range(y0, y1 + 1, pas).map((a) => new Date(Date.UTC(a, 0, 1)));
+  const annees = d3.range(y0, y1 + 1, 2).map((a) => new Date(Date.UTC(a, 0, 1)));
   const survol = [...realiseBandeau.map((d) => ({...d, quoi: "réalisé"})),
                   ...prev.slice(1).map((d) => ({...d, quoi: "prévision"}))];
   return Plot.plot({
-    width: w, height: Math.round(Math.min(250, Math.max(190, w * 0.52))),
-    marginLeft: 46, marginRight: 14, marginTop: 30, marginBottom: 26,
-    style: {color: bandeau.texte, background: "transparent", fontSize: "14px"},
+    width: w, height: Math.round(Math.min(300, Math.max(210, w * 0.56))),
+    marginLeft: 46, marginRight: 64, marginTop: 30, marginBottom: 26,
+    style: {color: bandeau.texte, background: "transparent", fontSize: "13px"},
     x: {label: null, ticks: annees, tickFormat: (d) => String(d.getUTCFullYear()), tickSize: 0},
     y: {label: null, ticks: 4, tickFormat: k, tickSize: 0},
     marks: [
       Plot.gridY({ticks: 4, stroke: bandeau.grille, strokeOpacity: 1}),
-      Plot.areaY(prev, {x: "date", y1: "lo", y2: "hi", fill: bandeau.fourchette, fillOpacity: 0.2}),
-      Plot.lineY(realiseBandeau, {x: "date", y: "v", stroke: bandeau.realise, strokeWidth: 2.2}),
-      Plot.lineY(prev, {x: "date", y: "v", stroke: bandeau.prevision, strokeWidth: 2.6, strokeDasharray: "5,4"}),
-      Plot.dot([der], {x: "date", y: "v", r: 4, fill: bandeau.realise}),
+      Plot.areaY(prev, {x: "date", y1: "lo", y2: "hi", fill: bandeau.fourchette, fillOpacity: 0.14}),
+      Plot.lineY(realiseBandeau, {x: "date", y: "v", stroke: bandeau.realise, strokeWidth: 2.4}),
+      Plot.lineY(prev, {x: "date", y: "v", stroke: bandeau.prevision, strokeWidth: 2.6, strokeDasharray: "6,5"}),
+      Plot.dot([der], {x: "date", y: "v", r: 4.5, fill: bandeau.realise}),
       Plot.dot([cible], {x: "date", y: "v", r: 5, fill: bandeau.prevision}),
-      // Étiquettes à l'encre claire, pas à la couleur de la série : sur la fourchette
-      // orangée, une étiquette orangée disparaissait. Le point coloré porte l'identité.
       Plot.text([der], {x: "date", y: "v", text: (d) => `${k(d.v)} · ${fmtMonthFR(d.date)}`,
         dy: -14, textAnchor: "end", fill: bandeau.realise, fontWeight: 700}),
-      Plot.text([cible], {x: "date", y: "v", text: (d) => `${k(d.v)} · ${fmtMonthFR(d.date)}`,
-        dy: 20, dx: 4, textAnchor: "end", fill: bandeau.realise, fontWeight: 700}),
+      Plot.text([cible], {x: "date", y: "v", text: (d) => k(d.v),
+        dx: 8, textAnchor: "start", fill: bandeau.prevision, fontWeight: 700}),
+      Plot.text([cible], {x: "date", y: "v", text: (d) => fmtMonthFR(d.date),
+        dx: 8, dy: 15, textAnchor: "start", fill: bandeau.texte}),
       Plot.tip(survol, Plot.pointerX({x: "date", y: "v", ...TIP,
         title: (d) => `${periodeFR(d.date)} — ${d.quoi}\n${nf0.format(d.v)} ventes sur douze mois` +
           (d.quoi === "prévision" ? `\nfourchette ${nf0.format(d.lo)} – ${nf0.format(d.hi)}` : "")})),
@@ -131,11 +105,9 @@ function traceBandeau(w) {
 }
 const courbeBandeau = TRAJ && realiseBandeau.length
   ? html`<figure class="hm-hero-courbe">
-      <figcaption class="hm-hero-courbe-titre">Ventes de logements anciens, cumul sur douze mois</figcaption>
       ${resize((w) => traceBandeau(w))}
-      <p class="hm-hero-courbe-legende"><span><span class="trait"></span>réalisé</span>
-        <span><span class="pointille"></span>prévision du modèle et sa fourchette</span>
-        <a href="/previsions">le détail →</a></p>
+      <p class="hm-hero-courbe-legende"><span><span class="trait"></span>ventes réelles, sur 12 mois</span>
+        <span><span class="pointille"></span>prévision et fourchette</span></p>
     </figure>`
   : html`<span></span>`;
 ```
@@ -178,10 +150,10 @@ function retenirDep(d) {
 ```js
 const champDep = Inputs.text({
   label: "Votre département",
-  placeholder: "Nom ou numéro — Rhône, 69…",
+  placeholder: "Nom ou numéro : Rhône, 69, Gironde…",
   datalist: DEPS.map(libelleDep),
   autocomplete: "off",
-  width: 320,
+  width: 420,
 });
 // Le bouton et la touche Entrée font la même chose ; une saisie incomprise ramène au champ.
 function ouvrirDep() {
@@ -204,61 +176,11 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
   onclick=${() => retenirDep(d)}>${texte}</a>`;
 ```
 
-## Ce que vous pouvez faire ici
-
-<!--
-  Des TÂCHES, pas des publics : la navigation reste par échelle (site.config.js), et
-  personne n'a à se ranger dans une case — « par exemple » donne des profils pour que
-  chacun s'y reconnaisse, pas une liste fermée. Ces cartes remplacent le catalogue des
-  onze pages (déjà dans la barre latérale et le pied de page) et « À qui ça sert », qui
-  arrivait en dernier. SIX cartes depuis le 2026-10-20 (les aides publiques) : cinq
-  laissaient une case vide en bout de seconde ligne, sur trois colonnes.
--->
-
-<div class="hm-pages hm-taches">
-  <a class="hm-page-card" href="/previsions">
-    <span class="t">Anticiper votre activité</span>
-    <span class="d">La prévision des ventes anciennes à 12-18 mois et des scénarios à trois leviers.</span>
-    <span class="p">Industriels, négoces, directions commerciales, promoteurs.</span>
-    <span class="go">Voir la prévision →</span>
-  </a>
-  <a class="hm-page-card" href="/non-residentiel">
-    <span class="t">Compter en m²</span>
-    <span class="d">Surfaces autorisées et commencées : entrepôts, bureaux, commerces, industrie — et les logements.</span>
-    <span class="p">Fabricants de matériaux et d'équipements.</span>
-    <span class="go">Voir les surfaces →</span>
-  </a>
-  <a class="hm-page-card" href="/donnees">
-    <span class="t">Tester vos ventes</span>
-    <span class="d">Quel indicateur précède vos ventes, et de combien de mois. Le fichier reste chez vous.</span>
-    <span class="p">Contrôle de gestion, planification.</span>
-    <span class="go">Charger un fichier →</span>
-  </a>
-  <a class="hm-page-card" href="#departement">
-    <span class="t">Lire un marché local</span>
-    <span class="d">Prix, ventes et constructions des 101 départements.</span>
-    <span class="p">Agents, notaires, courtiers, collectivités, particuliers.</span>
-    <span class="go">Trouver un département →</span>
-  </a>
-  <div class="hm-page-card">
-    <span class="t">Reprendre les chiffres</span>
-    <span class="d">Une fiche à imprimer, les séries en CSV et Excel, les sources datées.</span>
-    <span class="p">Journalistes, analystes, comités de direction.</span>
-    <span class="go"><a href="/telecharger">Télécharger →</a> <a href="/fiche">Fiche du mois →</a></span>
-  </div>
-  <a class="hm-page-card" href="/actualites">
-    <span class="t">Suivre les aides publiques</span>
-    <span class="d">PTZ, MaPrimeRénov', DPE : état de chaque mesure et échéances.</span>
-    <span class="p">Promoteurs, artisans, bailleurs.</span>
-    <span class="go">Voir les aides →</span>
-  </a>
-</div>
-
 <div class="hm-dep" id="departement">
-  <p class="hm-dep-titre">Prix, ventes, construction et habitants de votre département —
-  les 101, comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
   <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
     onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
+  <p class="hm-dep-aide">Prix au m², ventes et construction, pour chacun des 101 départements,
+  comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
   ${depMemo
       ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo,
           depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →`
@@ -266,96 +188,38 @@ const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code
     : html`<span></span>`}
 </div>
 
-## Le marché en ce moment
-
 ```js
-// Aperçu, volontairement mince : les pastilles par pilier et une courbe d'accroche. Le
-// détail (chiffres clés, « à retenir », niveaux réels, filtre de période) est sur la
-// Synthèse — le répliquer ici donnerait deux pages à maintenir pour un seul contenu.
-function chip(p) {
-  return etiquetteEtat(p);
-}
+// --- Trois marchés en une ligne : l'ancien, le neuf, le crédit -------------------------
+// Les mêmes chiffres et les mêmes phrases générées que les lignes de la Synthèse
+// (synthese_cadrans.json) : une seule source, deux pages.
+const parCle = Object.fromEntries(cad.cadrans.map((c) => [c.cle, c]));
+const TITRES_CASES = {ancien: "Logement ancien", neuf: "Logement neuf", credit: "Crédit"};
+display(html`<div class="hm-cases">${["ancien", "neuf", "credit"].filter((k) => parCle[k])
+  .map((k) => caseMarche(parCle[k], {titre: TITRES_CASES[k]}))}</div>`);
 ```
 
-<div class="hm-chips">${data.pillars.map(chip)}</div>
-
-<p class="hm-legende-etat">+ vent favorable à l'activité · = stable ou signaux partagés · − vent contraire</p>
-
-```js
-// --- Courbe d'accroche ---------------------------------------------------------------
-// La même courbe croisée que la Synthèse, en base 100, réduite aux douze dernières
-// années (le récent est ce qui décide de rester), sans filtre de période ni bascule de
-// niveaux — ces contrôles appartiennent à la Synthèse.
-//
-// La base 100 et les cumuls 12 mois sont calculés côté Python sur l'historique COMPLET :
-// rogner l'affichage ne rogne aucun calcul.
-const accrocheRows = filterYears(
-  data.chart.rows,
-  [Math.max(data.period.min, data.period.max - 12), data.period.max],
-).map((d) => ({date: d.date, series: d.series, value: d.index_100}))
- .filter((d) => d.value != null);
-```
-
-<div class="hm-accroche">
-  ${multiLine({
-    titre: "Logements autorisés, commencés et vendus, en indice",
-    sousTitre: `Cumul sur 12 mois, base 100 = ${data.chart.base_label} · France`,
-    source: "SIT@DEL (SDES), IGEDD",
-    rows: accrocheRows,
-    meta: data.chart.series_meta,
-    yLabel: "Indice (base 100)",
-    // `width` est la largeur réactive fournie par le framework : le graphique occupe
-    // toute la colonne et suit le redimensionnement de la fenêtre.
-    width: Math.max(320, width - 40),
-    height: 300,
-    baseline: 100,
-    valueFmt: (v) => nf0.format(v),
-  })}
+<div class="hm-deux">
+<div>
+<h2>Pourquoi s'y fier</h2>
+<!-- hm:erreur:début — régénéré par web/export/accueil.py -->
+<p class="hm-preuve"><span class="n">5,9 %</span> <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,4 % pour une prévision naïve.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
+<!-- hm:erreur:fin -->
+<p>Chaque prévision est archivée le jour même, puis comparée au réel, y compris là où elle
+échoue ; mesuré sur les prévisions passées, <!-- hm:bascule — régénéré par web/export/accueil.py -->le modèle fait mieux qu'une prévision naïve dès le premier mois<!-- hm:bascule:fin -->.</p>
 </div>
-
-<div class="hm-meta"><a href="/synthese">Niveaux réels, historique complet et chiffres du
-dernier mois sur la Synthèse</a>.</div>
-
-<div class="hm-meta">Derniers mois publiés — ${data.freshness.join(" · ")}.</div>
-
-## Pourquoi s'y fier
-
-Le Baromètre du Logement suit les permis, les chantiers, les ventes dans
-l'ancien et le crédit, à partir des seules sources publiques, et en tire une prévision des
-ventes à 12-18 mois — archivée le jour même, puis confrontée au réel.
-
-<div class="hm-proof">
-  <div>
-    <h3>Des sources publiques, et rien d'autre</h3>
-    <p>INSEE, SDES (<abbr title="Fichier du SDES qui recense les permis de construire et mises en chantier — voir le vocabulaire sur la page À propos">SIT@DEL</abbr>, <abbr title="Enquête trimestrielle du SDES sur la commercialisation des logements neufs">ECLN</abbr>), <abbr title="Inspection Générale de l'Environnement et du Développement Durable, suivi mensuel des ventes de logements anciens">IGEDD</abbr>, <abbr title="Direction générale des Finances publiques, qui publie les Demandes de valeurs foncières (DVF) : les ventes enregistrées chez le notaire">DGFiP</abbr>, Banque de France, BCE et OCDE. Chaque série est
-    identifiée par sa référence d'origine et récupérée par un script versionné ; les rares
-    repères extérieurs (prévisions de la FNAIM ou de BPCE, veille des aides) sont relevés à
-    la main, sourcés et datés. Aucune donnée n'est achetée. La <a href="/a-propos">méthode</a>,
-    les sources et le code sont ouverts.</p>
-  </div>
-  <div>
-    <h3>Un modèle qu'on peut prendre en défaut</h3>
-    <p>Chaque prévision produite est <a href="/previsions-passees">archivée puis confrontée
-    au réel</a>, y compris là où elle échoue. Mesure des prévisions passées : <!-- hm:bascule — régénéré par web/export/accueil.py -->le modèle fait mieux qu'une prévision naïve dès le premier mois<!-- hm:bascule:fin -->. Le score et l'incertitude sont publiés,
-    pas seulement la courbe.</p>
-  </div>
-  <div>
-    <h3>Tenu à jour tout seul</h3>
-    <p>Un automate relit les sources chaque semaine et ne publie que ce qui a réellement
-    changé. Le site est reconstruit dans la foulée : ce que vous lisez est l'état des
-    données au dernier passage, pas une capture d'un jour.</p>
-  </div>
+<div>
+<h2>D'où viennent les chiffres</h2>
+<p>INSEE, SDES, DGFiP, IGEDD, Banque de France, BCE et OCDE, relus chaque lundi par un
+script versionné. Rien n'est acheté ; les rares repères extérieurs sont relevés à la main,
+sourcés et datés. Tout se <a href="/telecharger">télécharge</a>, et la
+<a href="/a-propos">méthode</a> est publiée.</p>
+</div>
 </div>
 
 <!-- L'ancre « revenir » est celle des liens du flux RSS (scripts/postbuild.mjs) : elle
-     est posée en dur pour survivre au libellé, qui s'appelait « Revenir ». -->
+     est posée en dur pour survivre au libellé. -->
 
 ## <span id="revenir"></span>Ce qui a changé récemment
-
-Chaque lundi, le site relit ses sources et ne republie que ce qui a changé : un nouveau
-mois de données, une prévision qui bouge, une pastille qui change de couleur. Les derniers
-changements sont datés ci-dessous ; ce sont les mêmes que dans le flux RSS, à suivre dans
-un lecteur de flux ou à brancher sur un canal d'équipe.
 
 ```js
 // --- Le journal des changements --------------------------------------------------------
@@ -381,17 +245,15 @@ const prochainLundi = (() => {
 ```
 
 <div class="hm-journal">
-  ${journal.entrees.slice(0, 4).map((e) => html`<div class="hm-journal-entree">
+  ${journal.entrees.slice(0, 3).map((e) => html`<div class="hm-journal-entree">
     <span class="hm-journal-date">${dateFr(e.date)}</span>
     <ul>${e.items.map((i) => html`<li>${i}</li>`)}</ul>
   </div>`)}
 </div>
 
-<div class="hm-meta">Prochain passage : ${prochainLundi}.</div>
-
 <div class="hm-shortcuts">
-  <span class="lead">Suivre :</span>
+  <span class="lead">Prochain passage : ${prochainLundi} · Suivre :</span>
   ${html`<a class="hm-shortcut" href="/flux.xml">Flux RSS</a>`}
-  <a class="hm-shortcut" href="https://www.linkedin.com/in/baptistesoulard1994">L'auteur sur LinkedIn</a>
+  <a class="hm-shortcut" href="/fiche">Fiche du mois</a>
   <a class="hm-shortcut" href="/a-propos#me-contacter">Me contacter</a>
 </div>

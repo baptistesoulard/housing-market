@@ -167,16 +167,13 @@ def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
                      f"modèle du site.</span>")
 
 
-#: Les deux boutons du premier écran, placés juste sous le chiffre : sur téléphone, sous
-#: les paragraphes, ils sortaient de l'écran (audit du 2026-12-13).
-ACTIONS = ('<div class="hm-actions">\n'
-           '  <a class="hm-btn hm-btn--onband-primary" href="/previsions">D\'où vient ce chiffre →</a>\n'
-           '  <a class="hm-btn hm-btn--onband" href="/synthese">Voir tout le marché</a>\n'
-           '</div>')
+#: Le lien du premier écran, juste sous le chiffre (un seul depuis la maquette du
+#: 2026-12-14 : la ligne des marchés, sous la recherche de département, mène au reste).
+ACTIONS = ('<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">'
+           "D'où vient ce chiffre →</a></p>")
 #: Sans projection, il n'y a pas de chiffre à expliquer.
-ACTIONS_SANS_CHIFFRE = ('<div class="hm-actions">\n'
-                        '  <a class="hm-btn hm-btn--onband-primary" href="/synthese">Voir tout le marché</a>\n'
-                        '</div>')
+ACTIONS_SANS_CHIFFRE = ('<p class="hm-actions"><a class="hm-lien-fort" href="/synthese">'
+                        "Voir tout le marché →</a></p>")
 
 
 _MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",

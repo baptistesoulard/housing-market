@@ -147,6 +147,8 @@ def test_le_nombre_de_leviers_annonce_est_celui_de_la_page():
     for chemin in (INDEX, CONFIG):
         texte = chemin.read_text(encoding="utf-8")
         annonces = set(re.findall(r"(\w+) leviers", texte))
+        if chemin == INDEX and not annonces:
+            continue        # l'accueil ne les annonce plus depuis le 2026-12-14
         assert annonces == {_LETTRES[n]}, (
             f"{chemin.name} annonce {annonces} leviers, la page en a {n}")
 
@@ -352,11 +354,11 @@ def test_la_precision_reste_largement_au_dela_de_l_affichage():
 
 
 def test_l_accueil_repond_a_sa_question_sous_le_titre():
-    """Le titre pose une question (« Où en est le marché ? ») : la réponse — projection et
+    """Le titre pose une question (« Où va le marché ? ») : la réponse — projection et
     état du marché — doit suivre le titre dans le HTML statique, avant toute section. Elle
     vivait sur la Synthèse, à un clic, et aucune page n'avait la prévision dans son HTML."""
     src = INDEX.read_text(encoding="utf-8")
-    titre = src.index("# Où en est le marché du logement en France ?")
+    titre = src.index("# Où va le marché du logement en France ?")
     reponse = src.index('<div class="hm-reponse">')
     premiere_section = src.index("\n## ")
     assert titre < reponse < premiere_section
