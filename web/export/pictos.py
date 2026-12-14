@@ -1,0 +1,153 @@
+"""Les quatre pictogrammes de marché, en perspective isométrique (charte d'illustration
+validée le 2026-12-14, journal 05) : arêtes fines à l'encre, faces dans les neutres chauds
+du papier, AUCUNE couleur de donnée.
+
+Ils sont dessinés ici, en coordonnées 3D projetées, et écrits dans
+`web/observable/src/components/pictos.js` (GÉNÉRÉ : ne pas l'éditer, relancer
+`python web/export/pictos.py`). Un test vérifie que le fichier commité est à jour.
+"""
+from __future__ import annotations
+
+import math
+import os
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+PICTOS_JS_PATH = os.path.join(_HERE, "..", "observable", "src", "components", "pictos.js")
+
+INK = "#1F2A3C"; TOP = "#FBF8F2"; GAUCHE = "#EDE6D8"; DROITE = "#DCD2BF"
+S = 5.2; OX = 40; OY = 50
+
+
+def P(x, y, z): return (OX + (x - y) * 0.866 * S, OY + (x + y) * 0.5 * S - z * S)
+def pts(*l): return " ".join(f"{a:.2f},{b:.2f}" for a, b in (P(*p) for p in l))
+def poly(l, fill, sw=1.1): return f'<polygon points="{pts(*l)}" fill="{fill}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"/>'
+def line(a, b, sw=0.8, dash=""):
+    (x1, y1), (x2, y2) = P(*a), P(*b)
+    return f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{INK}" stroke-width="{sw}" stroke-linecap="round"{dash}/>'
+def boite(x, y, z, w, d, h):
+    """Un pavé : faces visibles dessus, gauche (y = y + d), droite (x = x + w)."""
+    return (poly([(x, y + d, z), (x + w, y + d, z), (x + w, y + d, z + h), (x, y + d, z + h)], GAUCHE)
+            + poly([(x + w, y, z), (x + w, y + d, z), (x + w, y + d, z + h), (x + w, y, z + h)], DROITE)
+            + poly([(x, y, z + h), (x + w, y, z + h), (x + w, y + d, z + h), (x, y + d, z + h)], TOP))
+def fenetres_gauche(x, y, z, w, d, h, nx, nz, m=0.35):
+    out = ""; cw = w / nx; ch = h / nz
+    for i in range(nx):
+        for j in range(nz):
+            a = x + i * cw + m * cw; b = x + (i + 1) * cw - m * cw; c = z + j * ch + 0.3 * ch; e = z + (j + 1) * ch - 0.25 * ch
+            out += poly([(a, y + d, c), (b, y + d, c), (b, y + d, e), (a, y + d, e)], "#F7F3EA", 0.6)
+    return out
+def fenetres_droite(x, y, z, w, d, h, ny, nz, m=0.35):
+    out = ""; cw = d / ny; ch = h / nz
+    for i in range(ny):
+        for j in range(nz):
+            a = y + i * cw + m * cw; b = y + (i + 1) * cw - m * cw; c = z + j * ch + 0.3 * ch; e = z + (j + 1) * ch - 0.25 * ch
+            out += poly([(x + w, a, c), (x + w, b, c), (x + w, b, e), (x + w, a, e)], "#EFE8DA", 0.6)
+    return out
+
+
+def ancien():
+    # immeuble à toit mansardé : corps, puis brisis en retrait, lucarnes
+    x,y,w,d,h=-3,-2,6,4,6
+    s=boite(x,y,0,w,d,h)+fenetres_gauche(x,y,0,w,d,h,3,3)+fenetres_droite(x,y,0,w,d,h,2,3)
+    # bandeau d'étage noble
+    s+=line((x,y+d,2),(x+w,y+d,2),0.9)+line((x+w,y,2),(x+w,y+d,2),0.9)
+    # toit mansardé : brisis incliné
+    t=h; r=0.7
+    s+=poly([(x,y+d,t),(x+w,y+d,t),(x+w-r,y+d-r,t+1.6),(x+r,y+d-r,t+1.6)],GAUCHE)
+    s+=poly([(x+w,y,t),(x+w,y+d,t),(x+w-r,y+d-r,t+1.6),(x+w-r,y+r,t+1.6)],DROITE)
+    s+=poly([(x+r,y+r,t+1.6),(x+w-r,y+r,t+1.6),(x+w-r,y+d-r,t+1.6),(x+r,y+d-r,t+1.6)],TOP)
+    # cheminée
+    s+=boite(x+1.2,y+1,t+1.6,0.7,0.7,1.1)
+    return s
+def neuf():
+    s=""
+    x,y,w,d=-3,-1,5,4
+    s+=boite(x,y,0,w,d,3)+fenetres_gauche(x,y,0,w,d,3,3,2)+fenetres_droite(x,y,0,w,d,3,2,2)
+    # étages en structure : poteaux et dalles
+    for z in (3,5):
+        for (a,b) in [((x,y+d),(x+w,y+d)),((x+w,y),(x+w,y+d)),((x,y),(x+w,y)),((x,y),(x,y+d))]:
+            s+=line((a[0],a[1],z+2 if z==5 else z),(b[0],b[1],z+2 if z==5 else z),0.8)
+    for (a,b) in [(x,y+d),(x+w,y+d),(x+w,y),(x+w/2,y+d)]:
+        s+=line((a,b,3),(a,b,7),0.8)
+    s+=line((x,y+d,5),(x+w,y+d,5),0.6)+line((x+w,y,5),(x+w,y+d,5),0.6)
+    # grue : mât, flèche, contre-flèche, câble
+    m=(x+w+1.2,y-0.3)
+    s+=line((m[0],m[1],0),(m[0],m[1],8.6),1.1)
+    s+=line((m[0],m[1]+5.5,8.1),(m[0],m[1]-1.6,8.1),1.0)
+    s+=line((m[0],m[1],8.6),(m[0],m[1]+5.5,8.1),0.5)+line((m[0],m[1],8.6),(m[0],m[1]-1.6,8.1),0.5)
+    s+=line((m[0],m[1]+4.2,8.1),(m[0],m[1]+4.2,6.4),0.5)
+    s+=boite(m[0]-0.4,m[1]-1.9,7.3,0.8,0.9,0.8)
+    return s
+def locaux():
+    x,y,w,d,h=-4.5,-2,9,5,2.2
+    s=boite(x,y,0,w,d,h)
+    # portes de quai sur la face gauche
+    for i in range(3):
+        a=x+1+i*2.6; s+=poly([(a,y+d,0),(a+1.6,y+d,0),(a+1.6,y+d,1.5),(a,y+d,1.5)],"#E4DCCB",0.7)
+        for k in (0.5,1.0): s+=line((a,y+d,k),(a+1.6,y+d,k),0.4)
+    # toiture en sheds, dents perpendiculaires à x
+    n=4; pas=w/n
+    for i in range(n):
+        a=x+i*pas
+        s+=poly([(a,y,h),(a,y+d,h),(a+pas*0.35,y+d,h+1.4),(a+pas*0.35,y,h+1.4)],"#F5EFE3",0.9)
+        s+=poly([(a+pas*0.35,y,h+1.4),(a+pas*0.35,y+d,h+1.4),(a+pas,y+d,h),(a+pas,y,h)],TOP,0.9)
+        s+=poly([(a,y+d,h),(a+pas,y+d,h),(a+pas*0.35,y+d,h+1.4)],GAUCHE,0.9)
+    return s
+def credit():
+    # pile de pièces (cylindres) et une pièce debout : ellipses isométriques
+    import math
+    def piece(cx,cy,z,r=2.6,e=0.55):
+        top=[(cx+r*math.cos(t),cy+r*math.sin(t),z+e) for t in [i*math.pi/18 for i in range(36)]]
+        bas=[(cx+r*math.cos(t),cy+r*math.sin(t),z) for t in [i*math.pi/18 for i in range(36)]]
+        # contour latéral : moitié avant (vue de face = côté x+y positif)
+        av=[i for i in range(36) if math.cos(i*math.pi/18-math.pi/4)>-0.05]
+        cote=[bas[i] for i in sorted(av,key=lambda i:((i*10-45)%360))]
+        s=""
+        side=[top[i] for i in range(36) if math.cos(i*math.pi/18-math.pi/4)>=-0.05]
+        # face latérale approximée : polygone haut+bas
+        arc=[i for i in range(36) if math.cos(i*math.pi/18-math.pi/4)>=0]
+        arc=sorted(arc,key=lambda i:(i*10-315)%360)
+        s+=poly([top[i] for i in arc]+[bas[i] for i in reversed(arc)],DROITE,0.9)
+        s+=poly(top,TOP,0.9)
+        return s
+    s=""
+    for k in range(4): s+=piece(-1.2,1.2,k*0.62)
+    for k in range(2): s+=piece(2.8,-2.4,k*0.62)
+    # signe pour cent gravé sur la pièce du haut
+    z=4*0.62-0.62+0.55
+    import math as _m
+    s+=f'<polygon points="{pts(*[(-1.2+1.7*_m.cos(t*_m.pi/18),1.2+1.7*_m.sin(t*_m.pi/18),z) for t in range(36)])}" fill="none" stroke="{INK}" stroke-width="0.5"/>'
+    return s
+
+PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit}
+LIBELLES = {"ancien": "Logement ancien", "neuf": "Logement neuf",
+            "locaux": "Construction non résidentielle", "credit": "Crédit"}
+
+
+def contenu_js() -> str:
+    lignes = ["// GÉNÉRÉ par web/export/pictos.py : ne pas éditer à la main.",
+              "// Les pictogrammes de marché de la charte d'illustration (journal 05, 2026-12-14).",
+              "const PICTOS = {"]
+    for cle, f in PICTOS.items():
+        lignes.append(f'  {cle}: `{f()}`,')
+    lignes += ["};", "",
+               "/** Un pictogramme de marché en SVG décoratif (aria-hidden), ou null si la clé est inconnue. */",
+               "export function picto(cle, {taille = 56, classe = \"hm-picto\"} = {}) {",
+               "  if (!PICTOS[cle]) return null;",
+               "  const t = document.createElement(\"template\");",
+               "  t.innerHTML = `<svg class=\"${classe}\" viewBox=\"0 0 80 80\" width=\"${taille}\" height=\"${taille}\" aria-hidden=\"true\" focusable=\"false\">${PICTOS[cle]}</svg>`;",
+               "  return t.content.firstChild;",
+               "}", ""]
+    return "\n".join(lignes)
+
+
+def write_pictos_js(path: str = PICTOS_JS_PATH) -> str:
+    txt = contenu_js()
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(txt)
+    return txt
+
+
+if __name__ == "__main__":
+    write_pictos_js()
+    print("pictos.js écrit")

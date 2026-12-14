@@ -36,6 +36,9 @@ const VARS = Object.entries({
   rule: T.ui.rule,
   border: T.ui.border,
   "border-light": T.ui.borderLight,
+  // Le papier des zones illustrées (charte d'illustration du 2026-12-14).
+  papier: T.ui.papier,
+  "papier-bord": T.ui.papierBord,
   "delta-pos": T.delta.positive,
   "delta-neg": T.delta.negative,
   "delta-neutre": T.delta.neutral,
@@ -270,6 +273,11 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }
 .hm-marche { display: grid; grid-template-columns: 12rem 10.5rem minmax(0, 1fr) 14rem; gap: 1.6rem;
   align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--hm-border); }
+.hm-picto { display: block; flex: none; }
+.hm-marche-nom .hm-picto { margin: 0 0 0.35rem -3px; }
+.hm-case-tete { display: flex; align-items: center; gap: 0.6rem; }
+.hm-case .hm-picto { width: 40px; height: 40px; }
+.hm-picto-tete { margin: 0 0 0.2rem -4px; }
 .hm-marche-nom span { display: block; font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.15; }
 .hm-marche-nom a { font-size: var(--fs-note); font-weight: 700; }
 .hm-marche-valeur { font-family: var(--hm-font-serif); font-size: 2rem; line-height: 1.1; white-space: nowrap; }
@@ -337,7 +345,7 @@ details.hm-etape > summary::-webkit-details-marker { display: none; }
 .hm-etape-titre { font-family: var(--hm-font-serif); font-size: 1.35rem; line-height: 1.2; }
 .hm-etape-sous { font-size: var(--fs-note); color: var(--hm-muted); }
 details.hm-etape > p { margin: 0.6rem 0 0.1rem; font-size: 0.95rem; line-height: 1.55; }
-.hm-schema-flux { margin: 0; }
+.hm-schema-flux { margin: 0; background: var(--hm-papier); border: 1px solid var(--hm-papier-bord); border-radius: 8px; padding: 1.2rem 1.2rem 0.8rem; }
 .hm-schema-flux svg { display: block; width: 100%; height: auto; font-family: var(--hm-font-sans); }
 .hm-schema-flux figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.4rem; }
 .hm-serif-svg { font-family: var(--hm-font-serif); }
@@ -782,7 +790,16 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   border-top-color: var(--hm-bandeau-prevision); }
 @media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.9rem; } }
 /* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
-.hm-dep { margin: 0 0 2.4rem; max-width: 40rem; }
+.hm-dep { margin: 0; max-width: 40rem; }
+/* La carte des ventes de l'accueil, sur un panneau papier (charte d'illustration). */
+.hm-dep-panneau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem;
+  align-items: center; background: var(--hm-papier); border: 1px solid var(--hm-papier-bord); border-radius: 8px;
+  padding: 1.8rem 1.8rem 1.2rem; margin: 0 0 2.4rem; }
+.hm-dep-constat { font-family: var(--hm-font-serif); font-size: 1.25rem; line-height: 1.35; margin: 1.6rem 0 0; }
+.hm-dep-carte { margin: 0; max-width: none; }
+.hm-dep-carte figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
+.hm-dep-carte .hm-carte { margin: 0; }
+@media (max-width: 900px) { .hm-dep-panneau { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; } }
 .hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
 .hm-dep-ligne form { margin: 0; flex: 1 1 18rem; }

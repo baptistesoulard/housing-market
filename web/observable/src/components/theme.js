@@ -56,7 +56,9 @@ export const THEME = {
     "rule": "#B7BFCB",
     "greyLine": "#8A94A6",
     "border": "#E3E6EB",
-    "borderLight": "#EDEFF2"
+    "borderLight": "#EDEFF2",
+    "papier": "#F6F3EC",
+    "papierBord": "#E3DED3"
   },
   "font": {
     "sans": "\"Source Sans 3\", \"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif",
@@ -88,9 +90,11 @@ export const THEME = {
       "#4d82b7",
       "#004e90"
     ],
-    "sans_donnee": "#9AA5B1",
+    "sans_donnee": "#C9C2B4",
     "contour": "#FFFFFF",
-    "cadre": "#B0B7C3"
+    "cadre": "#D9D1C1",
+    "socle": "#D6CCB8",
+    "hachures_fond": "#F4F1EA"
   }
 };
 

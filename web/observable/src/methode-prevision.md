@@ -125,20 +125,23 @@ function schemaModele() {
              brut: serie(ls.intentions?.predictor_series ?? []), fmt: (v) => (v < 0 ? "−" : "") + nf0.format(Math.abs(v))},
     chom: {lab: "Chômage", pts: serie(ls.unemployment?.predictor_series ?? macro.chomage), fmt: (v) => `${nf1.format(v)} %`},
   };
+  // Charte d'illustration (2026-12-14) : cartes sur papier à liseré fin, intitulés en
+  // petites capitales, étapes en chiffres serif dans un anneau, délais en italique.
+  const CARTE_FOND = "#FFFDF8";
   const CW = 170, CH = 74, Y = {oat: 0, credit: 118, intent: 214, chom: 310};
   const mini = (pts, x, y, w, h, col) => {
     if (!pts.length) return svg``;
     const xs = d3.scaleTime(d3.extent(pts, (p) => p[0]), [x, x + w]);
     const ys = d3.scaleLinear(d3.extent(pts, (p) => p[1]), [y + h, y]).nice();
     const der = pts.at(-1);
-    return svg`<path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(pts)}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"></path>
-      <circle cx="${xs(der[0])}" cy="${ys(der[1])}" r="3" fill="${col}"></circle>`;
+    return svg`<path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(pts)}" fill="none" stroke="${col}" stroke-width="1.1" stroke-linejoin="round"></path>
+      <circle cx="${xs(der[0])}" cy="${ys(der[1])}" r="2.2" fill="${col}"></circle>`;
   };
   const carte = (k) => {
     const e = E[k], y = Y[k], col = e.gris ? donnees.comparaison : donnees.realise;
     const der = (e.brut ?? e.pts).at(-1);
-    return svg`<rect x="0" y="${y}" width="${CW}" height="${CH}" rx="10" fill="${ui.borderLight}"></rect>
-      <text x="14" y="${y + 22}" font-size="12" fill="${ui.subtle}">${e.lab}</text>
+    return svg`<rect x="0.5" y="${y + 0.5}" width="${CW - 1}" height="${CH - 1}" rx="6" fill="${CARTE_FOND}" stroke="${ui.papierBord}"></rect>
+      <text x="14" y="${y + 21}" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="${ui.subtle}">${e.lab.toUpperCase()}</text>
       <text x="14" y="${y + 56}" font-size="22" class="hm-serif-svg" fill="${donnees.realise}">${der ? e.fmt(der[1]) : "—"}</text>
       ${mini(e.pts, CW - 78, y + 34, 62, 28, col)}`;
   };
@@ -146,8 +149,8 @@ function schemaModele() {
   const NX = 232, NY = Y.intent + CH / 2;
   const liens = [["credit", T.lags.kr], ["intent", T.lags.ki], ["chom", T.lags.kc]].map(([k, lag]) => {
     const y = Y[k] + CH / 2;
-    return svg`<path d="M${CW} ${y} C ${CW + 34} ${y}, ${NX - 40} ${NY}, ${NX - 13} ${NY}" fill="none" stroke="${donnees.realise}" stroke-width="1.5"></path>
-      <text x="${CW + 6}" y="${y + (k === "chom" ? 16 : -7)}" font-size="11" fill="${ui.subtle}">${delai(lag)}</text>`;
+    return svg`<path d="M${CW} ${y} C ${CW + 34} ${y}, ${NX - 40} ${NY}, ${NX - 11} ${NY}" fill="none" stroke="${donnees.realise}" stroke-width="0.9"></path>
+      <text x="${CW + 6}" y="${y + (k === "chom" ? 16 : -7)}" font-size="11.5" font-style="italic" class="hm-serif-svg" fill="${ui.subtle}">${delai(lag)}</text>`;
   });
   // La sortie : ventes sur 12 mois depuis 2019, puis la prévision et sa fourchette.
   const OX = 278, OY = Y.credit, OW = 202, OH = Y.chom + CH - Y.credit;
@@ -163,29 +166,29 @@ function schemaModele() {
                                d3.max([...ventes.map((p) => p[1]), ...tr.map((p) => p[3])])], [cy + ch, cy]).nice();
     const bande = [[der[0], der[1], der[1]], ...tr.map((p) => [p[0], p[2], p[3]])];
     const k = (v) => `${nf0.format(v)} k`;
-    sortie = svg`<text x="${OX + 16}" y="${OY + 24}" font-size="12" fill="${ui.subtle}">Ventes de logements anciens</text>
+    sortie = svg`<text x="${OX + 16}" y="${OY + 24}" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="${ui.subtle}">VENTES DE LOGEMENTS ANCIENS</text>
       <text x="${OX + 16}" y="${OY + 60}" font-size="30" class="hm-serif-svg" fill="${donnees.realise}">${k(der[1])}</text>
       <text x="${OX + 16}" y="${OY + 86}" font-size="15" class="hm-serif-svg" font-style="italic" fill="${donnees.prevision}">→ ${k(fin[1])} en ${V.target_month}</text>
       <path d="${d3.area().x((p) => xs(p[0])).y0((p) => ys(p[1])).y1((p) => ys(p[2]))(bande)}" fill="${donnees.fourchette}" opacity="0.14"></path>
-      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(ventes)}" fill="none" stroke="${donnees.realise}" stroke-width="2"></path>
-      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))([der, ...tr])}" fill="none" stroke="${donnees.prevision}" stroke-width="2.2" stroke-dasharray="4 3"></path>
-      <circle cx="${xs(fin[0])}" cy="${ys(fin[1])}" r="3.5" fill="${donnees.prevision}"></circle>
+      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(ventes)}" fill="none" stroke="${donnees.realise}" stroke-width="1.4" stroke-linejoin="round"></path>
+      <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))([der, ...tr])}" fill="none" stroke="${donnees.prevision}" stroke-width="1.4" stroke-dasharray="4 3"></path>
+      <circle cx="${xs(fin[0])}" cy="${ys(fin[1])}" r="3.5" fill="${CARTE_FOND}" stroke="${donnees.prevision}" stroke-width="1.25"></circle>
       <text x="${cx}" y="${cy + ch + 18}" font-size="11" fill="${ui.subtle}">${T0.getUTCFullYear()}</text>
       <text x="${cx + cw}" y="${cy + ch + 18}" font-size="11" fill="${ui.subtle}" text-anchor="end">${fin[0].getUTCFullYear()}</text>`;
   }
   return html`<figure class="hm-schema-flux">
     <svg viewBox="-2 -2 484 390" role="img" aria-label=${`Schéma du modèle : le taux de l'État conduit le crédit immobilier avec ${delai(R.lag)} de délai ; le crédit, les intentions d'achat et le chômage conduisent les ventes de logements anciens, avec ${delai(T.lags.kr)}, ${delai(T.lags.ki)} et ${delai(T.lags.kc)} de délai.`}>
-      <defs><marker id="hm-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="${donnees.realise}"></path></marker></defs>
+      <defs><marker id="hm-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="${donnees.realise}" stroke-width="1.1"></path></marker></defs>
       ${["oat", "credit", "intent", "chom"].map(carte)}
-      <line x1="${CW / 2}" y1="${CH + 2}" x2="${CW / 2}" y2="${Y.credit - 4}" stroke="${donnees.realise}" stroke-width="1.5" marker-end="url(#hm-fleche)"></line>
-      <circle cx="${CW / 2}" cy="${(CH + Y.credit) / 2}" r="11" fill="${donnees.realise}"></circle>
-      <text x="${CW / 2}" y="${(CH + Y.credit) / 2 + 4}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-      <text x="${CW / 2 + 18}" y="${(CH + Y.credit) / 2 + 4}" font-size="12" fill="${ui.subtle}">${delai(R.lag)} plus tard</text>
+      <line x1="${CW / 2}" y1="${CH}" x2="${CW / 2}" y2="${Y.credit - 3}" stroke="${donnees.realise}" stroke-width="0.9" marker-end="url(#hm-fleche)"></line>
+      <circle cx="${CW / 2}" cy="${(CH + Y.credit) / 2}" r="10" fill="${ui.papier}" stroke="${donnees.realise}" stroke-width="0.9"></circle>
+      <text x="${CW / 2}" y="${(CH + Y.credit) / 2 + 4.5}" font-size="13" class="hm-serif-svg" fill="${donnees.realise}" text-anchor="middle">1</text>
+      <text x="${CW / 2 + 17}" y="${(CH + Y.credit) / 2 + 4}" font-size="12" font-style="italic" class="hm-serif-svg" fill="${ui.subtle}">${delai(R.lag)} plus tard</text>
       ${liens}
-      <circle cx="${NX}" cy="${NY}" r="13" fill="${donnees.realise}"></circle>
-      <text x="${NX}" y="${NY + 4}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-      <line x1="${NX + 13}" y1="${NY}" x2="272" y2="${NY}" stroke="${donnees.realise}" stroke-width="1.5" marker-end="url(#hm-fleche)"></line>
-      <rect x="${OX}" y="${OY}" width="${OW}" height="${OH}" rx="12" fill="#fff" stroke="${donnees.realise}" stroke-width="1.5"></rect>
+      <circle cx="${NX}" cy="${NY}" r="11" fill="${ui.papier}" stroke="${donnees.realise}" stroke-width="0.9"></circle>
+      <text x="${NX}" y="${NY + 4.5}" font-size="13" class="hm-serif-svg" fill="${donnees.realise}" text-anchor="middle">2</text>
+      <line x1="${NX + 11}" y1="${NY}" x2="${OX - 3}" y2="${NY}" stroke="${donnees.realise}" stroke-width="0.9" marker-end="url(#hm-fleche)"></line>
+      <rect x="${OX}" y="${OY}" width="${OW}" height="${OH}" rx="8" fill="${CARTE_FOND}" stroke="${donnees.realise}" stroke-width="1"></rect>
       ${sortie}
     </svg>
     <figcaption>Les vraies séries depuis ${T0.getUTCFullYear()} · les délais sont ceux que le modèle a mesurés</figcaption>

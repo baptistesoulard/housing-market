@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP, Plot} from "./components/hm.js";
+import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP, Plot, picto} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees} from "./components/theme.js";
 const macro = await FileAttachment("./data/macro.json").json();
@@ -19,6 +19,11 @@ const T = macro.titres ?? {};
   (synthese_cadrans.titres_pages), écrans titrés par leur conclusion (redaction_credit), le
   reste replié. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
+
+```js
+// Le pictogramme du marché (charte d'illustration, journal 05) : décoratif.
+display(picto("credit", {taille: 64, classe: "hm-picto hm-picto-tete"}));
+```
 
 # Crédit & conjoncture
 
