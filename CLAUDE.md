@@ -326,8 +326,7 @@ Détail et mesures : journal 06.
   `assets/fonts/`, copiée à `/fonts/` par `postbuild.mjs` (la préversion `dev` ne la sert
   pas et retombe sur la pile système). Ne pas réintroduire Google Fonts ni aucun script
   tiers : c'est la promesse des mentions légales. Seule exception, l'image du compteur.
-- **Ce que le site garde dans le navigateur est déclaré dans les mentions légales** : le
-  dernier département consulté (`hm-departement`), la période de la frise des années
+- **Ce que le site garde dans le navigateur est déclaré dans les mentions légales** : la période de la frise des années
   (`hm.period.v1`) et, seulement si la case est cochée, le fichier de « Confronter vos
   ventes » (`hmCompanySales`). Toute nouvelle clé
   `localStorage` s'y ajoute, et chaque accès reste dans un `try`.

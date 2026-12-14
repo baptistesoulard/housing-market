@@ -118,14 +118,11 @@ const courbeBandeau = TRAJ && realiseBandeau.length
 // de suggestions du navigateur fait le reste. La liste déroulante d'avant s'ouvrait sur
 // « 01 — Ain », et son bouton invitait tout le monde dans l'Ain.
 //
-// Le dernier département choisi (ici, ou en ouvrant sa fiche) est RETENU dans le
-// navigateur — localStorage, jamais envoyé nulle part : au retour, l'accueil propose
-// d'y revenir. Une préférence d'interface, déclarée dans les mentions légales. Toute
-// lecture/écriture est gardée : navigation privée ou stockage bloqué → la page marche
-// sans mémoire.
+// L'accueil ne retient plus le dernier département (retiré le 2026-12-14 pour alléger la
+// page) : la clé qu'il écrivait est effacée chez ceux qui l'avaient encore.
 const annuaireDep = await FileAttachment("./data/departements.json").json();
 const DEPS = annuaireDep.departements;
-const CLE_DEP = "hm-departement";
+try { localStorage.removeItem("hm-departement"); } catch { /* stockage indisponible */ }
 const sansAccent = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
   .replace(/[-'’]/g, " ").replace(/\s+/g, " ").trim();
 const libelleDep = (d) => `${d.code} — ${d.nom}`;
@@ -137,13 +134,6 @@ function trouverDep(saisie) {
   if (exact) return exact;
   const debut = DEPS.filter((d) => sansAccent(d.nom).startsWith(s));
   return s.length >= 3 && debut.length === 1 ? debut[0] : null;
-}
-function depRetenu() {
-  try { return DEPS.find((d) => d.code === localStorage.getItem(CLE_DEP)) ?? null; }
-  catch { return null; }
-}
-function retenirDep(d) {
-  try { localStorage.setItem(CLE_DEP, d.code); } catch { /* stockage indisponible */ }
 }
 ```
 
@@ -159,7 +149,7 @@ const champDep = Inputs.text({
 function ouvrirDep() {
   const champ = champDep.querySelector("input");
   const d = trouverDep(champ.value);
-  if (d) { retenirDep(d); location.href = `/departement/${d.code}`; }
+  if (d) location.href = `/departement/${d.code}`;
   else champ.focus();
 }
 champDep.addEventListener("keydown", (e) => {
@@ -169,23 +159,11 @@ champDep.addEventListener("keydown", (e) => {
 });
 ```
 
-```js
-const depMemo = depRetenu();
-const nf0Dep = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 0});
-const lienDep = (d, texte) => html`<a class="hm-cta" href="/departement/${d.code}"
-  onclick=${() => retenirDep(d)}>${texte}</a>`;
-```
-
 <div class="hm-dep" id="departement">
   <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
     onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
   <p class="hm-dep-aide">Prix au m², ventes et construction, pour chacun des 101 départements,
   comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
-  ${depMemo
-      ? html`<p class="hm-dep-memo">Votre dernier département : ${lienDep(depMemo,
-          depMemo.prix_m2 ? `${depMemo.nom} — ${nf0Dep.format(depMemo.prix_m2)} €/m² →`
-                          : `${depMemo.nom} →`)}</p>`
-    : html`<span></span>`}
 </div>
 
 ```js

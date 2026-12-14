@@ -768,7 +768,6 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 @media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.9rem; } }
 /* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
 .hm-dep { margin: 0 0 2.4rem; max-width: 40rem; }
-.hm-dep .hm-dep-memo { margin: 0.3rem 0 0; font-size: var(--fs-note); }
 .hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
 .hm-dep-ligne form { margin: 0; flex: 1 1 18rem; }

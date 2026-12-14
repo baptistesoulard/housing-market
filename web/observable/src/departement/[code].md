@@ -563,13 +563,6 @@ display(html`<div class="hm-note">
 </div>`);
 ```
 
-```js
-// Le département consulté est RETENU dans le navigateur (localStorage, jamais envoyé) :
-// l'accueil propose d'y revenir à la visite suivante. Gardé : navigation privée ou
-// stockage bloqué, la page n'en dépend pas.
-try { localStorage.setItem("hm-departement", dep.code); } catch { /* indisponible */ }
-```
-
 ## Ce que ces chiffres comptent — et ce qu'ils ne comptent pas
 
 <details class="hm-howto">
