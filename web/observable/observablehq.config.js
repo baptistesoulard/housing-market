@@ -354,7 +354,7 @@ details.hm-etape > summary::-webkit-details-marker { display: none; }
 .hm-etape-titre { font-family: var(--hm-font-serif); font-size: 1.35rem; line-height: 1.2; }
 .hm-etape-sous { font-size: var(--fs-note); color: var(--hm-muted); }
 details.hm-etape > p { margin: 0.6rem 0 0.1rem; font-size: 0.95rem; line-height: 1.55; }
-.hm-schema-flux { margin: 0; background: var(--hm-papier); border: 1px solid var(--hm-papier-bord); border-radius: 8px; padding: 1.2rem 1.2rem 0.8rem; }
+.hm-schema-flux { margin: 0; }
 .hm-schema-flux svg { display: block; width: 100%; height: auto; font-family: var(--hm-font-sans); }
 .hm-schema-flux figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.4rem; }
 .hm-serif-svg { font-family: var(--hm-font-serif); }
@@ -800,15 +800,14 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 @media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.9rem; } }
 /* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
 .hm-dep { margin: 0; max-width: 40rem; }
-/* La carte des ventes de l'accueil, sur un panneau papier (charte d'illustration). */
+/* La carte des ventes de l'accueil, à côté de la recherche, posée sur le fond (charte d'illustration). */
 .hm-dep-panneau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem;
-  align-items: center; background: var(--hm-papier); border: 1px solid var(--hm-papier-bord); border-radius: 8px;
-  padding: 1.8rem 1.8rem 1.2rem; margin: 0 0 2.4rem; }
+  align-items: center; margin: 0 0 2.4rem; }
 .hm-dep-constat { font-family: var(--hm-font-serif); font-size: 1.25rem; line-height: 1.35; margin: 1.6rem 0 0; }
 .hm-dep-carte { margin: 0; max-width: none; }
 .hm-dep-carte figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
 .hm-dep-carte .hm-carte { margin: 0; }
-@media (max-width: 900px) { .hm-dep-panneau { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; } }
+@media (max-width: 900px) { .hm-dep-panneau { grid-template-columns: minmax(0, 1fr); } }
 .hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
 .hm-dep-ligne form { margin: 0; flex: 1 1 18rem; }
