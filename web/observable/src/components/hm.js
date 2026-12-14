@@ -389,7 +389,7 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
 export function marketChart({rows, meta, view, showRaw = true, showMA12 = false, showMA6 = false,
                              active, yLabel, height = 420, width = undefined, filename = null,
                              titre = null, sousTitre = null, source = null, dernier = null,
-                             legende = null, bande = null, prevision = null}) {
+                             legende = null, bande = null, prevision = null, zero = true}) {
   const K = 1000;
   const parsed = rows.map((d) => ({...d, _x: new Date(d.date)}));
   const vis = (d) => !active || active.has(d.series);
@@ -426,9 +426,9 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
   const tipCol = {roll12: "roll12", roll6: "roll6", roll3: "roll3", raw: "raw"}[view];
   const lastLabels = [];
 
-  const line = (data, col, width, dash) => {
+  const line = (data, col, width, dash, opacity = 1) => {
     const d = data.filter((r) => r[col] != null && vis(r)).map((r) => ({...r, v: r[col] / K}));
-    marks.push(Plot.lineY(d.filter((r) => !dashed.has(r.series)), {x: "_x", y: "v", stroke: "series", strokeWidth: width, strokeDasharray: dash}));
+    marks.push(Plot.lineY(d.filter((r) => !dashed.has(r.series)), {x: "_x", y: "v", stroke: "series", strokeWidth: width, strokeDasharray: dash, strokeOpacity: opacity}));
     marks.push(Plot.lineY(d.filter((r) => dashed.has(r.series)), {x: "_x", y: "v", stroke: "series", strokeWidth: width, strokeDasharray: "6,4"}));
     return d;
   };
@@ -441,7 +441,8 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
       const s = tipData.filter((r) => r.series === m.name); if (s.length) lastLabels.push(s[s.length - 1]); }
   } else {
     // Vue brute : ligne mensuelle (± estompée) + moyennes mobiles éventuelles.
-    if (showRaw || (!showMA12 && !showMA6)) tipData = line(parsed, "raw", 1.6, null);
+    // Avec une moyenne mobile, le mensuel brut s'estompe : la tendance se lit d'abord.
+    if (showRaw || (!showMA12 && !showMA6)) tipData = line(parsed, "raw", 1.4, null, showMA12 || showMA6 ? 0.3 : 1);
     if (showMA12) line(parsed.map((r) => ({...r, ma12: r.roll12 == null ? null : r.roll12 / 12})), "ma12", 2.4);
     if (showMA6) line(parsed.map((r) => ({...r, ma6: r.roll6 == null ? null : r.roll6 / 6})), "ma6", 2.4);
     if (!tipData) tipData = parsed.filter((r) => r.raw != null && vis(r)).map((r) => ({...r, v: r.raw / K}));
@@ -460,7 +461,7 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
     // ses colonnes.
     ...(width ? {width} : {}),
     height, marginLeft: 54, marginRight: 74,
-    x: {label: null}, y: {label: yLabel, grid: true, zero: true},
+    x: {label: null}, y: {label: yLabel, grid: true, zero},
     color: {domain: colorDomain, range: colorRange}, marks});
   const exportRows = parsed.filter(vis).map(({_x, ...r}) => r);
   const carte = withCsvExport(plot, exportRows, filename || meta.map((m) => m.name).join(" "));
@@ -469,7 +470,7 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
 }
 
 // --- Comparaison mensuelle par année (barres groupées) -----------------------------
-export function monthlyByYear({rows, valueKey, monthNums, scheme = "YlOrRd", width = undefined,
+export function monthlyByYear({rows, valueKey, monthNums, width = undefined,
                                filename = null, titre = null, sousTitre = null, source = null,
                                dernier = null}) {
   const data = [];
@@ -480,20 +481,33 @@ export function monthlyByYear({rows, valueKey, monthNums, scheme = "YlOrRd", wid
     data.push({year: String(dt.getUTCFullYear()), month: mn, monthName: MONTHS_SHORT[mn - 1], value: v / 1000});
   }
   const order = monthNums.slice().sort((a, b) => a - b).map((m) => MONTHS_SHORT[m - 1]);
+  // Couleur = ancienneté : bleu pâle pour les premières années, bleu franc pour les
+  // récentes, l'année en cours à l'encre. Une rampe se lit sans légende de 26 cases.
+  const annees = [...new Set(data.map((d) => d.year))].sort();
+  const pale = d3.interpolateRgb("#DCE8F3", series.blue);
+  const couleur = (y) => {
+    const i = annees.indexOf(y);
+    return i === annees.length - 1 ? series.ink : pale(annees.length > 2 ? i / (annees.length - 2) : 1);
+  };
+  const legende = annees.length ? html`<div class="hm-legende-annees">
+    <span>${annees[0]}</span>
+    <span class="hm-rampe" style=${`background:linear-gradient(90deg, ${pale(0)}, ${series.blue})`}></span>
+    <span>${annees.at(-2) ?? ""}</span>
+    <span class="hm-carre" style=${`background:${series.ink}`}></span><span>${annees.at(-1)}</span>
+  </div>` : null;
   const plot = Plot.plot({
     ...(width ? {width} : {}),
     height: 360, marginBottom: 42, marginLeft: 54,
     fx: {label: null, domain: order},
     x: {axis: null, type: "band"}, y: {label: "en milliers", grid: true},
-    color: {type: "ordinal", scheme, legend: true, label: "Année"},
     marks: [
-      Plot.barY(data, {fx: "monthName", x: "year", y: "value", fill: "year",
+      Plot.barY(data, {fx: "monthName", x: "year", y: "value", fill: (d) => couleur(d.year),
         tip: {...TIP, format: {fx: false, x: true, y: (v) => `${nf1.format(v)} k`, fill: false}}}),
       Plot.ruleY([0]),
     ],
   });
   const carte = withCsvExport(plot, data, filename || valueKey);
-  return titre ? cadreGraphique({titre, sousTitre, source, children: carte,
+  return titre ? cadreGraphique({titre, sousTitre, source, legende, children: carte,
                          dernier: dernier ?? dernierPoint(rows, {value: valueKey})}) : carte;
 }
 

@@ -361,6 +361,10 @@ details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
 .hm-period--barre .hm-period-fill { background: var(--hm-ink); }
 .hm-period--barre .hm-period-track input[type="range"]::-webkit-slider-thumb { background: #fff; border: 2px solid var(--hm-ink); box-shadow: none; }
 .hm-period--barre .hm-period-track input[type="range"]::-moz-range-thumb { background: #fff; border: 2px solid var(--hm-ink); box-shadow: none; }
+.hm-legende-annees { display: flex; align-items: center; gap: 0.45rem; font-size: var(--fs-note); color: var(--hm-muted);
+  margin: 0.2rem 0 0.4rem; }
+.hm-legende-annees .hm-rampe { display: inline-block; width: 9rem; height: 10px; border-radius: 2px; }
+.hm-legende-annees .hm-carre { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 0.6rem; }
 .hm-period-presets { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .hm-period-presets button { font: inherit; font-size: var(--fs-note); padding: 0.2rem 0.7rem; border-radius: 999px;
   border: 1px solid var(--hm-border); background: #fff; color: var(--hm-ink); cursor: pointer; }

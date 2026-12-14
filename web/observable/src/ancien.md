@@ -125,10 +125,12 @@ const viewA = view(Inputs.radio(
   {value: "roll6", label: "Afficher"}));
 const maA = view(Inputs.checkbox(["Moyenne mobile 12 mois", "Moyenne mobile 6 mois"],
   {label: "Lisser (chiffres mensuels)"}));
+// Le détail en couleur (bleu de la charte) : la tête de page garde l'encre du réalisé.
+const metaBleu = anc.main_series.meta.map((m) => ({...m, color: series.blue}));
 const VUE_LIBELLE = {roll6: "Cumul sur 6 mois glissants", roll3: "Cumul sur 3 mois glissants", raw: "Ventes mensuelles"};
 ```
 
-${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: viewA, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien-" + viewA,
+${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaBleu, view: viewA, zero: false, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien-" + viewA,
   titre: "Ventes de logements anciens en France", sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes`, source: anc.main_series.source})}
 
 </details>
@@ -147,7 +149,7 @@ const monthsA = view(Inputs.checkbox(MONTHS_FULL, {value: defMonthsA, label: "Mo
 ```js
 const monthNumsA = monthsA.map((m) => MONTHS_FULL.indexOf(m) + 1).filter((n) => n > 0);
 display(monthNumsA.length
-  ? monthlyByYear({rows: filterYears(anc.monthly.rows, rangeA), valueKey: "tx", monthNums: monthNumsA, scheme: "Greys", width, filename: "ancien-comparaison-mensuelle",
+  ? monthlyByYear({rows: filterYears(anc.monthly.rows, rangeA), valueKey: "tx", monthNums: monthNumsA, width, filename: "ancien-comparaison-mensuelle",
       titre: "Ventes de logements anciens, même mois d'une année à l'autre", sousTitre: "Ventes mensuelles brutes, en milliers · France", source: "IGEDD"})
   : html`<div class="hm-caption">Sélectionnez au moins un mois.</div>`);
 ```
@@ -222,24 +224,6 @@ function accessChart() {
     sousTitre: `Base 100 = 2015 ; sous 100, moins accessible qu'en 2015 pour la même part du revenu · prêt sur ${term} ans`,
     dernier: rows, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages), OCDE (rapport prix/revenu, inversé) ; calcul du site",
     legende, children: withCsvExport(plot, csv, "ancien-indice-accessibilite")});
-}
-```
-
-</details>
-
-<details>
-<summary>Prix des logements neufs et anciens</summary>
-
-```js
-// Prix neuf vs ancien (conditionnel) — rendu via display() (évite les blocs inline multi-lignes).
-if (px.available && px.new_vs_old.available) {
-  const nvo = px.new_vs_old;
-  display(html`<div class="hm-panels">
-    ${multiLine({rows: filterYears(nvo.levels, rangeA), meta: nvo.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-neuf-vs-ancien-indices",
-      titre: "Prix des logements neufs et anciens", sousTitre: "Indices, base 100 = 2015 · France", source: "INSEE (prix des logements neufs, indices Notaires-INSEE)"})}
-    ${multiLine({rows: filterYears(nvo.yoy, rangeA), meta: nvo.series_meta, yLabel: "%", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "ancien-prix-neuf-vs-ancien-evolution-annuelle",
-      titre: "Évolution annuelle des prix, neuf et ancien", sousTitre: "Variation sur un an, en % · France", source: "INSEE (prix des logements neufs, indices Notaires-INSEE)"})}
-  </div>`);
 }
 ```
 
