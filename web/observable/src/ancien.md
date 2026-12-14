@@ -1,97 +1,142 @@
 ---
 title: Logement ancien
-toc: true
+toc: false
 ---
 
 ```js
-import {kpiCard, cardGrid, marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
-        cadreGraphique, legendStatic, enParagraphes, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
+import {marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
+        cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
-import {series} from "./components/theme.js";
+import {series, donnees, ui} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
+const px = anc.prix;
+const U = anc.une ?? {};
 ```
 
 <!--
   TITRE ET CHAPEAU STATIQUES — rendus au build, pas construits dans le navigateur.
-  Tout le reste de la page est monté en JS à partir du JSON : un robot d'indexation, comme
-  tout aperçu de partage, n'en voit rien. Ces deux blocs sont donc le SEUL texte de la page
-  que lisent Google et LinkedIn. Le titre valait auparavant `${anc.title}`, c'est-à-dire un titre
-  VIDE dans le HTML livré. Ne pas les reconvertir en interpolation.
-  Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
+  Maquette « Quatre pages plus directes », validée le 2026-12-14 (journal 05) : trois écrans,
+  chacun titré par sa CONCLUSION, une phrase générée (redaction_ancien.py) : le volume, avec
+  sa normale et sa prévision ; l'accessibilité, en deux courbes ; les prix. Le reste (vues
+  en cumul 6 et 3 mois, même mois d'une année à l'autre, indices, indice d'accessibilité et
+  repère OCDE, prix du neuf) est replié sous « Aller plus loin ». Le titre de niveau 1,
+  statique, se lit en surtitre. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-# Logement ancien — transactions, prix & accessibilité
+# Logement ancien
 
-L'essentiel des transactions immobilières en France porte sur des logements anciens. Cette
-page en suit le volume, mesuré par l'<abbr title="Inspection Générale de l'Environnement et du Développement Durable, qui publie le suivi mensuel des ventes de logements anciens">IGEDD</abbr> en cumul sur douze mois glissants, puis les prix
-publiés par les Notaires et l'INSEE, et enfin l'accessibilité : combien de mètres carrés un
-ménage peut acheter avec une mensualité qui suit son revenu.
-
-Cette dernière lecture est celle qui décrit le mieux le pouvoir d'achat immobilier, parce
-qu'elle réunit les deux forces qui s'opposent — le prix au m² et le taux du crédit. Un prix
-stable dans un marché où les taux montent est en réalité une perte d'accessibilité, et c'est
-exactement ce qu'un indice de prix seul ne montre pas. La troisième force est le revenu :
-la mensualité de référence suit le revenu disponible par ménage, calculé à partir des
-comptes de l'INSEE, si bien que l'indice compare deux ménages qui consacrent la même part
-de leur revenu au crédit, à des dates différentes. C'est une moyenne nationale : elle ne
-dit rien d'un ménage dont le revenu a progressé moins vite que la moyenne. L'INSEE ne
-publie pas d'indice d'accessibilité ; le repère officiel tracé à côté est celui de l'OCDE,
-qui rapporte les revenus aux prix sans tenir compte du crédit.
-
-
-<details class="hm-howto">
-  <summary>Comment lire cette page</summary>
-  <div class="hm-caption">${enParagraphes(anc.how_to_read)}</div>
-</details>
+<div class="hm-page-une" hidden></div>
 
 ```js
-// Filtre de période : la frise GLOBALE de la barre latérale, partagée par tous les
-// onglets (parité avec le curseur d'années de la barre latérale Streamlit).
-const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max}));
+// Les titres GÉNÉRÉS de la page (ancien.json, `une`). Le premier a été écrit dans le HTML
+// au build (scripts/chapeaux.mjs) pour les robots : on ne le montre qu'une fois.
+if (U.titre) display(html`<p class="hm-une">${U.titre}</p>`);
+if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
+```
+
+<p class="hm-lead-court">L'essentiel des transactions immobilières en France porte sur des
+logements anciens. Cette page en suit le volume, mesuré par l'<abbr title="Inspection Générale de l'Environnement et du Développement Durable, qui publie le suivi mensuel des ventes de logements anciens">IGEDD</abbr>
+en cumul sur douze mois, puis ce qu'un ménage peut acheter avec une mensualité qui suit son
+revenu, et enfin les prix publiés par les Notaires et l'INSEE.</p>
+
+```js
+// La frise de période : partagée par tous les onglets, elle vaut pour tous les graphiques
+// de la page (les titres, eux, lisent le dernier mois publié).
+const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max,
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${anc.period.min}`, null]]}));
 ```
 
 <div id="hm-period-slot"></div>
 
-## Chiffres clés
+```js
+// Le volume : cumul sur 12 mois, normale 2010-19 en bande grise, prévision du site. Le
+// réalisé à l'encre (code des données), quelle que soit la couleur de série du JSON.
+const metaEncre = anc.main_series.meta.map((m) => ({...m, color: donnees.realise}));
+display(marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: "roll12",
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: anc.prevision?.trajet,
+  yLabel: "Milliers de ventes", width, filename: "marche-ancien", height: 400,
+  titre: "Ventes de logements anciens sur douze mois",
+  sousTitre: `En milliers${anc.prevision ? ` · prévision du site en brique jusqu'en ${anc.prevision.target_month}, avec sa fourchette` : ""}`,
+  source: anc.main_series.source}));
+if (anc.prevision) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href=".${anc.prevision.chemin}">Ce qui fait bouger la prévision →</a></p>`);
+```
 
-<div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée.</div>
+```js
+// L'accessibilité en deux courbes : les prix et ce qu'un ménage peut emprunter avec la
+// même part de son revenu (prêt sur 25 ans), base 100 = 2015. L'accolade dit le RAPPORT
+// des deux (l'indice d'accessibilité), celui que porte le titre — pas l'écart en points.
+function courbePrixCapacite(w) {
+  const rows = filterYears(px.capacity["25"], rangeA).map((d) => ({...d, _x: new Date(d.date)}));
+  if (!rows.length) return html`<span></span>`;
+  const der = rows.at(-1);
+  const ecart = Math.round(der.access - 100);
+  const lab = ecart === 0 ? "=" : `${ecart < 0 ? "−" : "+"}${Math.abs(ecart)} %`;
+  const plot = Plot.plot({width: w, height: 300, marginLeft: 40, marginRight: 128, marginTop: 16, marginBottom: 26,
+    x: {label: null}, y: {label: null, grid: true},
+    marks: [
+      Plot.ruleY([100], {stroke: donnees.comparaison, strokeDasharray: "2,4"}),
+      Plot.lineY(rows, {x: "_x", y: "prix", stroke: donnees.realise, strokeWidth: 2.4}),
+      Plot.lineY(rows, {x: "_x", y: "capidx", stroke: series.blue, strokeWidth: 2.4}),
+      Plot.dot([der], {x: "_x", y: "prix", fill: donnees.realise, r: 4}),
+      Plot.dot([der], {x: "_x", y: "capidx", fill: series.blue, r: 4}),
+      Plot.text([der], {x: "_x", y: "prix", text: (d) => `prix ${nf0.format(d.prix)}`, dx: 10, textAnchor: "start",
+        fill: donnees.realise, fontWeight: 700}),
+      Plot.text([der], {x: "_x", y: "capidx", text: (d) => `ce qu'on peut\nemprunter ${nf0.format(d.capidx)}`, dx: 10, dy: 12,
+        textAnchor: "start", fill: series.blue, fontWeight: 700, lineHeight: 1.1}),
+      Plot.ruleX([der], {x: "_x", y1: "prix", y2: "capidx", dx: -9, stroke: ui.subtle}),
+      Plot.text([der], {x: "_x", y: (d) => (d.prix + d.capidx) / 2, text: () => lab, dx: -14, textAnchor: "end",
+        fill: donnees.realise, fontWeight: 700}),
+      Plot.tip(rows, Plot.pointerX({x: "_x", y: "prix", ...TIP,
+        title: (d) => `${periodeFR(d.date, "trimestre")}\nprix : ${nf0.format(d.prix)}\ncapacité d'emprunt : ${nf0.format(d.capidx)}`})),
+    ]});
+  plot.setAttribute("role", "img");
+  plot.setAttribute("aria-label", "Prix des logements anciens et capacité d'emprunt d'un ménage, base 100 en 2015");
+  return withCsvExport(plot, rows.map(({_x, ...d}) => d), "ancien-prix-et-capacite");
+}
+if (px.available && U.accessibilite) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${U.accessibilite.titre}</h2>
+    <p>${U.accessibilite.texte}</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">L'indice d'accessibilité et le repère OCDE →</a></div>
+  <figure>${courbePrixCapacite(Math.min(width, 620))}
+    <figcaption>Base 100 = 2015 · prêt sur 25 ans, mensualité qui suit le revenu · Notaires-INSEE, Banque de France, INSEE</figcaption></figure>
+</section>`);
+```
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#chiffres-cles">la même vue pour le neuf</a><a class="hm-shortcut" href="./carte">prix et ventes dans votre département</a></div>
+```js
+// Les prix : le dernier trimestre face au même trimestre un an plus tôt.
+if (px.available && U.prix) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${U.prix.titre}</h2><p>${U.prix.texte}</p></div>
+  <div class="hm-prix-lignes">${px.kpis.map((k) => html`<div class="hm-prix-ligne"><span>${k.label}</span>
+    <span><b>${k.yoy.replace("-", "−")}</b> <small>${U.prix.comparaison}</small></span></div>`)}</div>
+</section>`);
+```
 
-${cardGrid([anc.kpi], kpiCard)}
+## Aller plus loin
 
-## Courbes d'évolution du marché
+<div class="hm-replis">
 
-
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./neuf#courbes-d-evolution-du-marche">la même vue pour le neuf</a></div>
+<details>
+<summary>Les ventes en cumul sur 6 ou 3 mois, ou mois par mois</summary>
 
 ```js
 const viewA = view(Inputs.radio(
-  new Map([["Cumul sur 12 mois", "roll12"], ["Cumul sur 6 mois", "roll6"],
-           ["Cumul sur 3 mois", "roll3"], ["Chiffres mensuels", "raw"]]),
-  {value: "roll12", label: "Afficher"}));
+  new Map([["Cumul sur 6 mois", "roll6"], ["Cumul sur 3 mois", "roll3"], ["Chiffres mensuels", "raw"]]),
+  {value: "roll6", label: "Afficher"}));
 const maA = view(Inputs.checkbox(["Moyenne mobile 12 mois", "Moyenne mobile 6 mois"],
   {label: "Lisser (chiffres mensuels)"}));
-// Ce que montre la courbe, selon la vue choisie : le sous-titre du graphique.
-const VUE_LIBELLE = {roll12: "Cumul sur 12 mois glissants", roll6: "Cumul sur 6 mois glissants",
-                     roll3: "Cumul sur 3 mois glissants", raw: "Ventes mensuelles"};
+const VUE_LIBELLE = {roll6: "Cumul sur 6 mois glissants", roll3: "Cumul sur 3 mois glissants", raw: "Ventes mensuelles"};
 ```
 
-${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: anc.main_series.meta, view: viewA, bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: anc.prevision?.trajet, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien",
-  titre: anc.prevision && viewA === "roll12" ? "Ventes de logements anciens en France, et leur prévision" : "Ventes de logements anciens en France",
-  sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes${anc.prevision && viewA === "roll12" ? ` · prévision du site en brique pointillée jusqu'en ${anc.prevision.target_month}, fourchette en brique pâle` : ""}`, source: anc.main_series.source})}
+${marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: viewA, showMA12: maA.includes("Moyenne mobile 12 mois"), showMA6: maA.includes("Moyenne mobile 6 mois"), yLabel: "Milliers de ventes", width, filename: "marche-ancien-" + viewA,
+  titre: "Ventes de logements anciens en France", sousTitre: `${VUE_LIBELLE[viewA]}, en milliers de ventes`, source: anc.main_series.source})}
 
-${anc.prevision ? html`<div class="hm-shortcuts"><a class="hm-shortcut" href=".${anc.prevision.chemin}">ce qui fait bouger la prévision, et sa fiabilité</a></div>` : ""}
+</details>
 
-<div class="hm-caption">Pourquoi l'ancien compte pour toute la filière du bâtiment : un logement qui change de main est souvent rénové dans les mois qui suivent — cuisine, isolation, menuiseries, peinture. Le volume des ventes anciennes est l'un des moteurs de la rénovation, et le seul que ce site prévoit.</div>
+<details>
+<summary>Le même mois, d'une année à l'autre</summary>
 
-## Le même mois, d'une année à l'autre
-
-<div class="hm-caption">Cochez un ou plusieurs mois : chacun est comparé à lui-même, année après année. Par
-défaut, les trois derniers mois publiés. Les ventes de l'ancien sont publiées brutes et très saisonnières —
-près de 40 % d'écart entre les mois creux et les mois pleins — et comparer un même mois neutralise cet effet.</div>
-<div class="hm-caption">La page du neuf n'a pas cette vue : les permis et les mises en chantier y sont déjà
-corrigés des variations saisonnières, et elle n'y comparerait que du bruit.</div>
+<div class="hm-caption">Les ventes de l'ancien sont publiées brutes et très saisonnières — près de 40 % d'écart entre les mois creux et les mois pleins : comparer un même mois neutralise cet effet. Par défaut, les trois derniers mois publiés.</div>
 
 ```js
 const lmA = anc.monthly.last_month_num;
@@ -102,22 +147,29 @@ const monthsA = view(Inputs.checkbox(MONTHS_FULL, {value: defMonthsA, label: "Mo
 ```js
 const monthNumsA = monthsA.map((m) => MONTHS_FULL.indexOf(m) + 1).filter((n) => n > 0);
 display(monthNumsA.length
-  ? monthlyByYear({rows: filterYears(anc.monthly.rows, rangeA), valueKey: "tx", monthNums: monthNumsA, scheme: "Greens", width, filename: "ancien-comparaison-mensuelle",
+  ? monthlyByYear({rows: filterYears(anc.monthly.rows, rangeA), valueKey: "tx", monthNums: monthNumsA, scheme: "Greys", width, filename: "ancien-comparaison-mensuelle",
       titre: "Ventes de logements anciens, même mois d'une année à l'autre", sousTitre: "Ventes mensuelles brutes, en milliers · France", source: "IGEDD"})
   : html`<div class="hm-caption">Sélectionnez au moins un mois.</div>`);
 ```
 
-```js
-const px = anc.prix;
-```
+</details>
 
-## Prix des logements & accessibilité
+<details>
+<summary>Les indices de prix et leur évolution sur un an</summary>
 
-<div class="hm-caption">Les prix des logements anciens (indices Notaires-INSEE, base 100 = moyenne 2015, France métropolitaine), puis ce qu'ils laissent acheter : la capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par ménage (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu. L'indice est tracé avec le repère de l'OCDE (revenu ÷ prix, sans le crédit) : l'écart entre les deux courbes est, pour l'essentiel, l'effet des taux.</div>
+<div class="hm-panels">
+  ${px.available ? multiLine({rows: filterYears(px.price_levels, rangeA), meta: px.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-indices",
+    titre: "Prix des logements anciens", sousTitre: "Indices Notaires-INSEE, base 100 = moyenne 2015 · France métropolitaine", source: "Notaires-INSEE"}) : ""}
+  ${px.available ? multiLine({rows: filterYears(px.price_yoy, rangeA), meta: px.series_meta, yLabel: "%", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "ancien-prix-evolution-annuelle",
+    titre: "Évolution annuelle des prix des logements anciens", sousTitre: "Variation sur un an, en % · France métropolitaine", source: "Notaires-INSEE"}) : ""}
+</div>
 
-${px.available ? cardGrid(px.kpis, (k) => kpiCard({label: k.label, value: k.value, yoy: k.yoy, effet: "neutre"})) : html`<div class="hm-caption">Indices de prix indisponibles.</div>`}
+</details>
 
-${px.available ? html`<div class="hm-meta">Dernier point : ${periodeFR(px.last_date + (String(px.last_date).length === 7 ? "-01" : ""), "trimestre")} · base 100 = moyenne 2015 · variation sur un an.</div>` : ""}
+<details>
+<summary>Capacité d'emprunt, revenu et indice d'accessibilité, avec le repère OCDE</summary>
+
+<div class="hm-caption">La capacité d'emprunt d'un ménage dont la mensualité suit le revenu disponible par ménage (INSEE), et l'indice d'accessibilité, qui rapporte cette capacité aux prix. La courbe du revenu montre ce que les revenus ont apporté, l'écart entre elle et la capacité ce que les taux ont pris ou rendu. L'INSEE ne publie pas d'indice d'accessibilité ; le repère tracé à côté est celui de l'OCDE (revenu ÷ prix, sans le crédit) : l'écart entre les deux courbes est, pour l'essentiel, l'effet des taux.</div>
 
 ```js
 const term = px.available ? view(Inputs.radio(new Map([["25 ans", "25"], ["20 ans", "20"]]),
@@ -142,14 +194,7 @@ function ocdeRows() {
 ```
 
 <div class="hm-panels">
-  ${px.available ? multiLine({rows: filterYears(px.price_levels, rangeA), meta: px.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-indices",
-    titre: "Prix des logements anciens", sousTitre: "Indices Notaires-INSEE, base 100 = moyenne 2015 · France métropolitaine", source: "Notaires-INSEE"}) : ""}
-  ${px.available ? multiLine({rows: filterYears(px.price_yoy, rangeA), meta: px.series_meta, yLabel: "%", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "ancien-prix-evolution-annuelle",
-    titre: "Évolution annuelle des prix des logements anciens", sousTitre: "Variation sur un an, en % · France métropolitaine", source: "Notaires-INSEE"}) : ""}
-</div>
-
-<div class="hm-panels">
-  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.green}, {name: "Revenu par ménage", color: series.blue}, {name: "Prix (Ensemble)", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
+  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.blue}, {name: "Revenu par ménage", color: series.green}, {name: "Prix (Ensemble)", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
     titre: "Capacité d'emprunt et prix des logements anciens", sousTitre: `Base 100 = 2015 · mensualité qui suit le revenu, prêt sur ${term} ans`, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site"}) : ""}
   ${px.available ? accessChart() : ""}
 </div>
@@ -180,11 +225,15 @@ function accessChart() {
 }
 ```
 
+</details>
+
+<details>
+<summary>Prix des logements neufs et anciens</summary>
+
 ```js
 // Prix neuf vs ancien (conditionnel) — rendu via display() (évite les blocs inline multi-lignes).
 if (px.available && px.new_vs_old.available) {
   const nvo = px.new_vs_old;
-  display(html`<h3>Prix des logements neufs et anciens</h3>`);
   display(html`<div class="hm-panels">
     ${multiLine({rows: filterYears(nvo.levels, rangeA), meta: nvo.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-neuf-vs-ancien-indices",
       titre: "Prix des logements neufs et anciens", sousTitre: "Indices, base 100 = 2015 · France", source: "INSEE (prix des logements neufs, indices Notaires-INSEE)"})}
@@ -194,5 +243,8 @@ if (px.available && px.new_vs_old.available) {
 }
 ```
 
-<!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>
+</details>
+
+</div>
+
+<div class="hm-meta">Le logement neuf : <a href="./neuf">sa page</a> · votre département : <a href="./carte">la carte</a> · sources et méthode : <a href="/a-propos">À propos</a>.</div>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:12:11+00:00",
+  "generated_at": "2026-12-14T10:36:08+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -88,7 +88,7 @@
           "contenu": "Ventes, prix, capacité d'emprunt, accessibilité et repère prix/revenu de l'OCDE, tels que la page les lit.",
           "producteurs": "IGEDD, INSEE, Banque de France, OCDE",
           "format": "json",
-          "octets": 262747
+          "octets": 263470
         }
       ]
     },

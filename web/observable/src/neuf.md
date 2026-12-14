@@ -85,14 +85,11 @@ ${neuf.segments_m2?.length ? cardGrid(neuf.segments_m2, kpiCard) : ""}
 
 <div class="hm-caption">Chiffres nationaux au dernier mois publié, quelle que soit la période affichée ; les permis et les chantiers portent sur les types de logement cochés en haut de page (${segLabelN}).</div>
 
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#chiffres-cles">la même vue pour l'ancien</a><a class="hm-shortcut" href="./carte">logements commencés dans votre département</a></div>
+<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien">la page de l'ancien</a><a class="hm-shortcut" href="./carte">logements commencés dans votre département</a></div>
 
 ${cardGrid(kpisN, kpiCard)}
 
 ## Courbes d'évolution du marché
-
-
-<div class="hm-shortcuts hm-shortcuts--twin"><a class="hm-shortcut" href="./ancien#courbes-d-evolution-du-marche">la même vue pour l'ancien</a></div>
 
 ```js
 const viewN = view(Inputs.radio(

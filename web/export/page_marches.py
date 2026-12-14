@@ -14,6 +14,7 @@ import pandas as pd
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_TEXT,
                     derniere_date, horodatage, iso_mois, ligne_niveau, lignes, milliers,
                     mois_annee, pct, pt, surface, trimestre_annee)
+import redaction_ancien
 import theme
 from mesures import decomposition_surface, taux_transformation
 from reperes import NEUF_GATE
@@ -486,6 +487,7 @@ def build_ancien(con, frames: dict) -> dict:
             return out
 
         p_kpis = []
+        yoy_num = {}
         for c in cols:
             pts = q.macro_series(con, c, digits=10)
             if len(pts) >= 5:
@@ -493,6 +495,7 @@ def build_ancien(con, frames: dict) -> dict:
                 p_kpis.append({"label": labels[c], "color": colors[c],
                                "value": f"{last:.1f}".replace(".", ","),
                                "yoy": pct((last / prev - 1) * 100)})
+                yoy_num[labels[c]] = (last / prev - 1) * 100
         last_date = q.macro_series(con, "Prix_Ancien_Ensemble")[-1]["date"][:7]
         _pmap = {labels[c].lower(): (c, labels[c]) for c in cols}
         levels = _long(_pmap)
@@ -525,6 +528,23 @@ def build_ancien(con, frames: dict) -> dict:
                 "ocde_revenu_prix": ocde,
                 "series_meta": [{"key": labels[c].lower(), "name": labels[c], "color": colors[c]} for c in cols]}
 
+    # Les titres générés de la page (maquette du 2026-12-14) : faits calculés ici,
+    # phrases rédigées par redaction_ancien, qui ne lit aucune donnée.
+    plateau = ana.plateau_months(roll, "Transactions")
+    niveau = ana.level_context(roll, "Transactions")
+    prevision = _prevision_ancien(con)
+    faits = {"ventes": kpi_tx.get("current_12m"), "plateau": plateau,
+             "yoy_pct": kpi_tx.get("yoy_12m_pct"),
+             "ecart_normale_pct": niveau.get("gap_pct") if niveau else None,
+             "prevision": prevision}
+    if prix.get("available"):
+        dernier = prix["capacity"]["25"][-1]
+        faits["accessibilite"] = {"indice": dernier["access"], "prix": dernier["prix"],
+                                  "capacite": dernier["capidx"]}
+        if "Ensemble" in yoy_num:
+            faits["prix"] = {"date": prix["last_date"], "yoy_ensemble": yoy_num["Ensemble"]}
+    une = redaction_ancien.rediger(faits) if faits["ventes"] else None
+
     return {
         "generated_at": horodatage(),
         "title": "🏠 Marché de l'ancien — transactions, prix & accessibilité",
@@ -546,14 +566,15 @@ def build_ancien(con, frames: dict) -> dict:
         "kpi": _yoy_kpi(kpi_tx, mom_tx, "Ventes de logements anciens, sur 12 mois",
                         tx_month, regime=ana.RAW_TWELVE_MONTHS,
                         level=ana.level_context(roll, "Transactions"),
-                        plateau=ana.plateau_months(roll, "Transactions")),
+                        plateau=plateau),
         "main_series": {"meta": [{"key": "tx", "name": "Transactions Ancien", "color": COLOR_GREEN, "dash": None}],
                         "rows": main_rows, "last_month": tx_month, "source": "Source : IGEDD"},
         "monthly": {"rows": monthly_rows, "last_month_num": last_month_num},
         "prix": prix,
         # La prévision du site prolonge la courbe de la page (2026-12-11) : le même chemin
         # que le verdict (verdict.partage), jusqu'au mois visé, avec sa fourchette.
-        "prevision": _prevision_ancien(con),
+        "prevision": prevision,
+        "une": une,
     }
 
 
@@ -563,7 +584,7 @@ def _prevision_ancien(con) -> dict | None:
     if not v or not v.get("trajet"):
         return None
     return {"target_month": v["target_month"], "trajet": v["trajet"],
-            "chemin": "/previsions"}
+            "change_pct": v.get("change_pct"), "chemin": "/previsions"}
 
 
 def _phrase_decomposition(d, surface_lib):

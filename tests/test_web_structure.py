@@ -43,7 +43,11 @@ _WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 SOCLE = ["Chiffres clés",
          "Courbes d'évolution du marché"]
 
-JUMELLES = {"neuf": "ancien", "ancien": "neuf"}
+# Depuis la maquette du 2026-12-14 (« Quatre pages plus directes », journal 05), l'ancien a
+# quitté le socle : trois écrans titrés par leur conclusion, le reste replié. Le neuf le
+# garde tant qu'il n'a pas suivi (docs/idees.md) ; les renvois croisés de section à section
+# ont disparu avec lui.
+PAGES_A_SOCLE = ["neuf"]
 
 
 def _composant(nom):
@@ -60,12 +64,6 @@ def _page(nom):
 def _titres(nom):
     """Les titres de niveau 2, dans l'ordre du fichier."""
     return [t.strip() for t in re.findall(r"^## (.+)$", _page(nom), re.M)]
-
-
-def _renvois(nom):
-    """Les renvois vers la section jumelle : [(page cible, ancre), …]."""
-    return re.findall(r'hm-shortcuts--twin"><a class="hm-shortcut" href="\./([^#"]+)#([^"]+)"',
-                      _page(nom))
 
 
 def _ancre(titre):
@@ -95,7 +93,7 @@ def test_l_ancre_reproduit_le_build():
     assert _ancre("📐 En m² : ce que voient les matériaux") == "en-m-ce-que-voient-les-materiaux"
 
 
-@pytest.mark.parametrize("page", sorted(JUMELLES))
+@pytest.mark.parametrize("page", PAGES_A_SOCLE)
 def test_le_socle_commun_est_en_tete_et_dans_le_meme_ordre(page):
     """Les trois sections partagées ouvrent la page, dans l'ordre convenu.
 
@@ -104,31 +102,6 @@ def test_le_socle_commun_est_en_tete_et_dans_le_meme_ordre(page):
     socle côté neuf — d'où son déplacement après le socle."""
     assert _titres(page)[:len(SOCLE)] == SOCLE, (
         f"{page}.md : socle commun attendu {SOCLE}, trouvé {_titres(page)[:len(SOCLE)]}")
-
-
-@pytest.mark.parametrize("page", sorted(JUMELLES))
-def test_chaque_section_du_socle_renvoie_a_sa_jumelle(page):
-    renvois = _renvois(page)
-    assert len(renvois) == len(SOCLE), (
-        f"{page}.md : {len(renvois)} renvoi(s) jumeau(x), {len(SOCLE)} attendu(s)")
-    cibles = {c for c, _ in renvois}
-    assert cibles == {JUMELLES[page]}, f"{page}.md renvoie vers {cibles}"
-    assert [a for _, a in renvois] == [_ancre(t) for t in SOCLE], (
-        f"{page}.md : les ancres visées ne suivent pas le socle — {renvois}")
-
-
-@pytest.mark.parametrize("page", sorted(JUMELLES))
-def test_les_ancres_visees_existent_dans_la_page_cible(page):
-    """Le test qui compte : un fragment mort ne fait échouer aucun build.
-
-    Le lecteur atterrit alors en haut de la page cible, sans rien qui signale que le
-    renvoi promettait mieux."""
-    cible = JUMELLES[page]
-    disponibles = {_ancre(t) for t in _titres(cible)}
-    for _, ancre in _renvois(page):
-        assert ancre in disponibles, (
-            f"{page}.md renvoie vers #{ancre}, absent de {cible}.md "
-            f"(ancres disponibles : {sorted(disponibles)})")
 
 
 # L'accueil a des sections et PAS de sommaire, délibérément : c'est une page

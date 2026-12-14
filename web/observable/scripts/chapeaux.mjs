@@ -31,8 +31,10 @@ const dernierMois = (k) => /Dernier mois \(([^)]+)\)/.exec((k.subs ?? []).join("
 
 const CHAPEAUX = {
   "/synthese": (lire) => {
-    const S = lire("synthese");
-    return S?.resume ? `<p data-double><strong>${esc(S.resume)}</strong></p>` +
+    // Le titre généré de la page (synthese_cadrans.json) et le résumé, pour les robots ;
+    // la page, elle, affiche le titre et retire ce paragraphe ([data-double]).
+    const S = lire("synthese"), C = lire("synthese_cadrans");
+    return S?.resume ? `<p data-double>${C?.titre ? `<strong>${esc(C.titre)}</strong> ` : ""}${esc(S.resume)}</p>` +
       pied(S, `Dernier mois publié par les sources : ${esc(S.dernier_mois)}.`) : null;
   },
   "/previsions": (lire) => {
@@ -50,7 +52,12 @@ const CHAPEAUX = {
     const d = lire("ancien");
     if (!d?.kpi) return null;
     const m = dernierMois(d.kpi);
-    return liste([d.kpi]) + pied(d, m ? `Ventes connues jusqu'à ${esc(m)}.` : "");
+    // Le titre et le sous-titre générés (ancien.json, « une ») pour les robots ; la page les
+    // affiche elle-même et retire ce paragraphe ([data-double]).
+    const tete = d.une?.titre
+      ? `<p data-double><strong>${esc(d.une.titre)}</strong>${d.une.sous_titre ? ` ${esc(d.une.sous_titre)}` : ""}</p>`
+      : liste([d.kpi]);
+    return tete + pied(d, m ? `Ventes connues jusqu'à ${esc(m)}.` : "");
   },
   "/macro": (lire) => {
     const d = lire("macro")?.cartes;
