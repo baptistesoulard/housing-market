@@ -350,9 +350,20 @@ details.hm-detail > summary { cursor: pointer; display: flex; flex-direction: co
 details.hm-detail > summary .t { font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.2; }
 details.hm-detail > summary .d { font-size: var(--fs-note); color: var(--hm-muted); }
 details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
-.hm-period-presets { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+#hm-period-slot:has(.hm-period--barre) { max-width: var(--hm-measure); }
+.hm-period--barre { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.25rem;
+  padding: 0.75rem 1rem; background: var(--hm-surface); border-radius: 4px; }
+.hm-period--barre .hm-period-label { margin: 0; font-weight: 700; }
+.hm-period--barre .hm-period-ligne { flex: 1; min-width: 17rem; display: flex; align-items: center; gap: 0.75rem; }
+.hm-period--barre .hm-period-track { flex: 1; }
+.hm-period--barre .hm-period-val { position: static; transform: none; color: var(--hm-ink); font-weight: 400;
+  font-variant-numeric: tabular-nums; }
+.hm-period--barre .hm-period-fill { background: var(--hm-ink); }
+.hm-period--barre .hm-period-track input[type="range"]::-webkit-slider-thumb { background: #fff; border: 2px solid var(--hm-ink); box-shadow: none; }
+.hm-period--barre .hm-period-track input[type="range"]::-moz-range-thumb { background: #fff; border: 2px solid var(--hm-ink); box-shadow: none; }
+.hm-period-presets { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .hm-period-presets button { font: inherit; font-size: var(--fs-note); padding: 0.2rem 0.7rem; border-radius: 999px;
-  border: 1px solid var(--hm-border); background: transparent; color: var(--hm-ink); cursor: pointer; }
+  border: 1px solid var(--hm-border); background: #fff; color: var(--hm-ink); cursor: pointer; }
 .hm-period-presets button[aria-pressed="true"] { background: var(--hm-ink); border-color: var(--hm-ink); color: #fff; }
 .hm-chips { margin: 0.4rem 0 0.3rem; }
 /* Renvois de bas de bloc (page Synthèse) : de vrais liens vers les pages de détail,

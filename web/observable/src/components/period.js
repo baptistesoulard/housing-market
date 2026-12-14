@@ -72,8 +72,15 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
     });
     return b;
   });
-  const node = html`<div class="hm-period">
-    ${boutons.length ? html`<div class="hm-period-presets">${boutons}</div>` : ""}
+  // Avec raccourcis, la frise est une BARRE (maquette du 2026-12-14) : « Période », les
+  // raccourcis, puis première année, rail, dernière année sur une seule ligne.
+  const node = boutons.length
+    ? html`<div class="hm-period hm-period--barre">
+    <span class="hm-period-label">Période</span>
+    <div class="hm-period-presets">${boutons}</div>
+    <div class="hm-period-ligne">${loTxt}<div class="hm-period-track"><div class="hm-period-rail"></div>${fill}${lo}${hi}</div>${hiTxt}</div>
+  </div>`
+    : html`<div class="hm-period">
     <div class="hm-period-label">${label}</div>
     <div class="hm-period-values">${loTxt}${hiTxt}</div>
     <div class="hm-period-track"><div class="hm-period-rail"></div>${fill}${lo}${hi}</div>
