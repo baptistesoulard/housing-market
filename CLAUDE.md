@@ -83,6 +83,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
+| `pictos.py` | les quatre pictogrammes de marché, dessinés en isométrie ; GÉNÈRE `components/pictos.js` (testé à jour) |
 
 Règles :
 
@@ -341,6 +342,11 @@ Détail et mesures : journal 06.
   vert et rouge. Prose ≤ 42 rem, figures et grilles 64 rem. Étiquettes à coins de 4 px,
   pilules réservées aux actions ; trois encadrés (à retenir, note, attention), sans liseré.
   **Tout changement visuel passe d'abord par une maquette** (Claude Design) que Baptiste valide.
+- **La charte d'illustration (validée le 2026-12-14, journal 05)** : des images faites de nos
+  données, jamais d'ambiance ; encre, brique (prévision seule) et neutres chauds du papier
+  (`ui.papier`) pour les dessins, le bleu pour les données seulement. Les pictogrammes de
+  marché sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
+  l'éditer). On s'inspire de la mise en scène de Liais, jamais de ses dessins.
 - **Les pages n'importent jamais `npm:`** : tout passe par `src/components/hm.js`, qui pose
   aussi la **locale française de d3** (graduations « 1 000 », mois « janv. »). Vignettes :
   `{...TIP}` en option de marque, jamais en CSS. `multiLine` pose sa légende dès deux

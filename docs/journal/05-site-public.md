@@ -1389,3 +1389,32 @@ Le logo est redessiné (maquette de trois variantes, « A · Affiné » choisie)
 trait plus fin, angles nets, maison à l'encre et seule la tendance en brique ; la favicon
 passe l'encre au clair sur un onglet sombre.
 
+
+## 2026-12-14 — Charte d'illustration : pictogrammes, carte de l'accueil, schéma, escalier
+
+Baptiste trouvait que Liais comble ses pages avec des illustrations de qualité ; une charte
+d'illustration a été maquettée puis validée (https://claude.ai/artifact/EPSZrZDyMHqaK9qTLbrpUd).
+Principe : des images faites de nos données, ou de purs repères dessinés, jamais d'image
+d'ambiance. Encre et brique suffisent aux dessins, avec les neutres chauds du papier
+(`ui.papier`) ; le bleu ne sert qu'aux données (une hausse, la moitié d'une carte d'écart),
+et la palette divergente de la carte reste la nôtre (validée le 2026-12-07, pas celle de
+Liais ; sa teinte la plus foncée côté baisse est voisine de la brique, réserve notée).
+- Quatre pictogrammes isométriques (immeuble mansardé, chantier et grue, entrepôt à sheds,
+  piles de pièces), dessinés en Python (`web/export/pictos.py`) et écrits dans
+  `components/pictos.js` (généré, testé à jour). Ils marquent les lignes de la Synthèse, les
+  cases de l'accueil et le haut des quatre pages de marché. Une première version au trait a
+  été jugée trop simple : Baptiste voulait « plus design et premium ».
+- La carte de l'accueil : évolution des ventes sur un an par département, sur un panneau
+  papier à côté de la recherche, en classes à SEUILS FIXES (1, 5 et 12 %) plutôt qu'en
+  échelle continue au 95e centile : 44 départements tombaient sinon dans le gris, lu comme
+  « pas de données ». Le gris ne dit que « stable ». Baptiste a demandé si une légende non
+  linéaire était acceptable : oui, ce sont des classes, convention des cartes à classes.
+  Toutes les cartes de départements prennent le socle décalé et des hachures plus claires.
+- Méthode : une vue éclatée en couches a été proposée puis retirée (trop proche de Liais),
+  ainsi que deux autres illustrations (« décalage », « machine ») ; Baptiste a préféré garder
+  le schéma existant, affiné (cartes papier à liseré, étapes en serif dans un anneau, délais
+  en italique, traits fins).
+- Prévision : « d'où vient ce mouvement » devient un escalier, du dernier chiffre au mois
+  visé, une marche par cause. Il rend visible qu'un indicateur dont le délai est plus court
+  que l'horizon (intentions, chômage) n'apporte « rien » au mouvement : reporté à plat au-delà
+  de son dernier point, il fixe le niveau mais ne bouge pas la projection. La légende le dit.
