@@ -356,11 +356,18 @@ Détail et mesures : journal 06.
 - **Accent grave dans un littéral gabarit** (le CSS de `observablehq.config.js`, un
   commentaire HTML dans une cellule) : il referme la chaîne. Ne jamais citer un
   identifiant entre accents graves à ces endroits.
-- **Neuf et ancien ne sont plus jumelles** (2026-12-14) : l'Ancien suit la maquette
-  « Quatre pages plus directes » — titre et sous-titre GÉNÉRÉS (`redaction_ancien`), frise
-  avec raccourcis 5 ans / 10 ans / tout, un écran par conclusion (volume, accessibilité,
-  prix), le reste replié sous « Aller plus loin ». Le neuf garde le socle commun
-  (`PAGES_A_SOCLE`) jusqu'à sa propre maquette. Sur le neuf, les résidences gérées sont un segment À PART du collectif
+- **Le format des pages de marché et de prévision** (maquette « Quatre pages plus directes »,
+  validée le 2026-12-14, étendue à la demande de Baptiste) : le `# titre` statique se lit en
+  surtitre (`<div class="hm-page-une" hidden>`), le titre et le sous-titre sont GÉNÉRÉS
+  (`.hm-une`, `.hm-sous-une` ; pour les robots, `pageUne` dans `chapeaux.mjs`), un chapeau
+  statique court (`.hm-lead-court`), la frise avec préréglages (`presets`, `defaut` pour un
+  premier passage), un graphique de tête, puis un ÉCRAN par conclusion (`section.hm-ecran` :
+  titre généré à gauche, figure à droite) et le reste replié sous « Aller plus loin »
+  (`.hm-replis`). Les titres d'écran viennent de modules de rédaction purs, testés sur des
+  faits fabriqués (`redaction_ancien`, `redaction_neuf`, `redaction_locaux`,
+  `redaction_credit`, `synthese_cadrans.titres_pages`), ou du JS de la page quand ils ne
+  lisent que son JSON (Prévision, Le modèle face au réel). Espace insécable avant « % » et
+  « : » dans tout titre généré. Le socle commun neuf/ancien n'existe plus. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
 - **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
   le 2026-12-14, journal 05) : un titre GÉNÉRÉ (générique si un marché manque, jamais à

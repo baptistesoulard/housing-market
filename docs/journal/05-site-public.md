@@ -1358,3 +1358,19 @@ maquette de quatre pages, commentée point par point puis validée, a été cod�
 
 Neuf et ancien ne sont plus jumelles : le neuf attend sa maquette. Aucune mesure d'usage :
 choix de conception.
+
+## 2026-12-14 — Le format de l'Ancien étendu aux autres onglets
+
+À la demande de Baptiste (« aligne les autres onglets avec ce nouveau format »), Neuf, Non
+résidentiel, Crédit, Prévision, Le modèle face au réel et Prévisions comparées passent au
+format de l'Ancien : titre généré, écrans par conclusion, replis. Validation sur captures
+d'`apercu-rendu.yml` plutôt que par une maquette, Baptiste ayant demandé l'alignement sur un
+format déjà validé. Les titres d'écran du neuf, des locaux et du crédit viennent de trois
+modules de rédaction purs (seuils de stabilité : ±3 pt pour le taux de transformation, ±10 %
+pour le délai d'écoulement, ±2 % pour les destinations). Le socle commun neuf/ancien et son
+test sont retirés : les deux pages ne sont plus jumelles. Au passage : la zone « le modèle
+fait moins bien » de « Le modèle face au réel » se dessinait à l'horizon 1 alors que le
+modèle bat la naïve dès le premier mois, et le chapeau statique y affirmait encore qu'il ne
+la battait pas partout ; les deux sont corrigés (le titre d'écran est généré). Le nom du site
+passe en serif, comme les titres, à la question de Baptiste ; le sous-titre reste en sans.
+

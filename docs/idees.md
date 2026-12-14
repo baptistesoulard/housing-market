@@ -15,8 +15,8 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 *(ajouter ici ; trier à la séance suivante)*
 
-- **Page Neuf sur le modèle de l'Ancien** — 2026-12-14 : titres générés, un écran par
-  conclusion, le reste replié. Maquette à valider d'abord (le neuf n'a pas de prévision).
+- **`new_vs_old` dans `ancien.json`** — 2026-12-14 : plus affiché depuis le retrait de la
+  section neuf de la page Ancien ; à retirer dans une régénération délibérée.
 - **Champs devenus inutiles dans `synthese_cadrans.json`** — 2026-12-14 : `carte` (chaleur)
   et la courbe de prévision ne s'affichent plus ; les retirer dans une régénération délibérée.
 - **Image de partage (`og-image`)** — 2026-12-14 : à refaire avec le nouveau titre de
