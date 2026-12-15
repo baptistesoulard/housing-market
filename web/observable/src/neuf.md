@@ -450,7 +450,7 @@ if (TR) display(html`<details class="hm-howto">
   d'autorisations réparties sur plusieurs mois antérieurs : le ratio n'est donc pas un taux
   de conversion projet par projet, mais un indicateur de régime. Décaler les permis de quelques
   mois n'y change rien : testé de 0 à 18 mois, le rapport est le plus stable, et le lien le
-  plus fort, sans décalage. Ses grands écarts (rebond après le creux de 2020, repli récent)
+  plus fort, sans décalage. Ses grands écarts
   sont ceux du cycle, pas un taux d'abandon. Il peut dépasser 100 %
   quand un stock d'autorisations anciennes se débloque, et une autorisation abandonnée
   n'est jamais retirée de la série. Il se lit en tendance et par rapport à sa moyenne, pas
