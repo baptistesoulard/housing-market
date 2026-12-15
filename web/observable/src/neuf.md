@@ -107,17 +107,17 @@ const courbeTransformation = (w) => cadreGraphique({
   sousTitre: "Mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois, en % · France",
   dernier: dernierPoint(TR.rows, {value: "taux"}), source: "SIT@DEL (SDES) ; calcul du site",
   children: withCsvExport(Plot.plot({
-  width: w, height: 300, marginLeft: 52, marginBottom: 34,
+  width: w, height: 300, marginLeft: 52, marginRight: 84, marginBottom: 34,
   x: {type: "utc", label: null},
   y: {label: "Chantiers ÷ permis (%)", grid: true, zero: false,
       tickFormat: (v) => nf0.format(v) + " %"},
   marks: [
     Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
-    // Étiquette posée là où la courbe est loin sous la moyenne (2022-2025), au-dessus du
-    // trait : à gauche elle chevauchait la courbe, qui croise la moyenne presque partout.
-    Plot.text([{x: new Date("2022-07-01"), y: TR.moyenne}],
+    // Étiquette dans la marge de droite, à hauteur du trait : la courbe croise la moyenne
+    // presque partout, aucun emplacement dans le cadre ne reste libre (vérifié sur capture).
+    Plot.text([{x: new Date(TR.rows[TR.rows.length - 1].date), y: TR.moyenne}],
               {x: "x", y: "y", text: () => `moyenne ${TR.ref_label}\n${nf1.format(TR.moyenne)} %`,
-               dy: -8, textAnchor: "start", lineAnchor: "bottom", fill: ui.subtle, fontSize: 14}),
+               dx: 12, textAnchor: "start", lineAnchor: "middle", fill: ui.subtle, fontSize: 13}),
     Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
                          stroke: series.violet, strokeWidth: 2}),
     Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
