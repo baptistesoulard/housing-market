@@ -73,3 +73,22 @@ def test_llms_txt_liste_les_pages(tmp_path):
 def test_la_page_404_existe():
     """Sans 404.html, Cloudflare Pages sert l'accueil en 200 à toute adresse fausse."""
     assert os.path.exists(WEB / "src" / "404.md")
+
+
+def test_entete_des_pages_au_chapeau_court_place_fraicheur_et_liens_autour_du_chapeau(tmp_path):
+    """Maquette du 2026-12-15 : étiquettes de fraîcheur AVANT le chapeau court, liens « Voir aussi »
+    en pastilles APRÈS ; une seconde passe ne duplique rien."""
+    html0 = _HTML.replace("<!-- note de travail -->", '<p class="hm-lead-court">Chapeau court.</p>')
+    (tmp_path / "neuf.html").write_text(html0, encoding="utf-8")
+    for _ in range(2):
+        out = subprocess.run([NODE, str(WEB / "scripts" / "postbuild.mjs"), str(tmp_path)],
+                             capture_output=True, text=True, encoding="utf-8", timeout=120)
+        assert out.returncode == 0, out.stderr
+        html = (tmp_path / "neuf.html").read_text(encoding="utf-8")
+        assert html.count('class="hm-fraicheur"') == html.count('class="hm-suite"') == 1
+        assert html.count('class="hm-chapeau-chiffre"') == 1
+        assert html.index("hm-chapeau-chiffre") < html.index("hm-fraicheur") < html.index("hm-lead-court") \
+            < html.index("hm-suite")
+        assert "Mis à jour le" in html and "Voir aussi" in html
+        assert "<!--:5f3a:-->" in html
+        assert "Voir aussi :" not in html

@@ -52,7 +52,7 @@ import {existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
-import {lecteur, chapeauNational, tableauComparatif, chiffresDep, voisinsDep, llmsTxt,
+import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, chiffresDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
 import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
 
@@ -252,14 +252,28 @@ if (existsSync(carteJson) && existsSync(cartePage)) {
 //     le retrait des commentaires de travail (voir scripts/chapeaux.mjs).
 const lire = lecteur(ROOT);
 const BLOC_RE = /\s*<div class="hm-chapeau-chiffre">[\s\S]*?<!-- hm:chapeau:fin --><\/div>/g;
+const FRAICHEUR_RE = /\s*<p class="hm-fraicheur">[\s\S]*?<\/p><!-- hm:fraicheur:fin -->/g;
+const SUITE_RE = /\s*<nav class="hm-suite"[^>]*>[\s\S]*?<\/nav><!-- hm:suite:fin -->/g;
+const LEAD_RE = /<p class="hm-lead-court"[^>]*>[\s\S]*?<\/p>/;
+const H1_RE = /<h1[^>]*>[\s\S]*?<\/h1>/;
 let nationaux = 0;
 for (const chemin of PAGES_CHIFFREES) {
   const file = join(DIST, `${chemin.slice(1)}.html`);
-  const corps = chapeauNational(chemin, lire);
-  if (!corps || !existsSync(file)) continue;
+  if (!existsSync(file)) continue;
   const html = await readFile(file, "utf-8");
-  const apres = html.replace(BLOC_RE, "").replace(/<h1[^>]*>[\s\S]*?<\/h1>/,
-    (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${corps}<!-- hm:chapeau:fin --></div>`);
+  const net = html.replace(BLOC_RE, "").replace(FRAICHEUR_RE, "").replace(SUITE_RE, "");
+  const entete = LEAD_RE.test(net) ? chapeauEntete(chemin, lire) : null;
+  let apres;
+  if (entete) {
+    // Format « titre, sous-titre, chapeau court » : les étiquettes de fraîcheur avant le chapeau,
+    // les liens « Voir aussi » après ; le paragraphe pour les robots reste sous le surtitre.
+    apres = net.replace(H1_RE, (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${entete.donnees}<!-- hm:chapeau:fin --></div>`)
+      .replace(LEAD_RE, (lead) => `${entete.fraicheur}<!-- hm:fraicheur:fin -->\n${lead}\n${entete.suite}<!-- hm:suite:fin -->`);
+  } else {
+    const corps = chapeauNational(chemin, lire);
+    if (!corps) continue;
+    apres = net.replace(H1_RE, (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${corps}<!-- hm:chapeau:fin --></div>`);
+  }
   if (apres !== html) { await writeFile(file, apres); nationaux++; }
 }
 console.log(`postbuild: ${nationaux} chapeau(x) chiffré(s) sur les pages nationales`);

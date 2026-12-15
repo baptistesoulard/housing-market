@@ -268,15 +268,29 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 /* Synthèse (maquette « Quatre pages plus directes », 2026-12-14) : le titre statique en
    surtitre, la phrase générée en titre, une ligne par marché, le signal du mois, la carte
    de la prévision. */
-#observablehq-main:has(> .hm-page-une) > h1 { font-family: var(--hm-font-sans); font-size: var(--fs-note);
-  font-weight: 600; letter-spacing: 0.02em; color: var(--hm-muted); margin-bottom: 0.4rem; }
+#observablehq-main:has(> .hm-page-une) > h1 { font-family: var(--hm-font-sans); font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hm-muted);
+  margin: 0 0 0.8rem; min-height: 32px; display: flex; align-items: center; }
+/* Entête (maquette du 2026-12-15) : le pictogramme réduit à côté du surtitre, qui dit l'échelle. */
+#observablehq-main:has(.hm-picto-tete) > h1::after { content: " · France entière"; white-space: pre; }
+.observablehq:has(> .hm-picto-tete) { float: left; margin: 0 0.6rem 0 0; }
+.hm-picto-tete { width: 32px; height: 32px; }
+.hm-une { clear: both; }
 .hm-une { font-family: var(--hm-font-serif); font-size: 2.75rem; font-weight: 500; line-height: 1.1;
   letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.9rem; max-width: 52rem; }
 #observablehq-main .hm-une { max-width: 52rem; }
 /* Un titre généré long (le verdict de la prévision) : un cran plus petit, surtout sur téléphone. */
 .hm-une--long { font-size: 2.2rem; }
-@media (max-width: 640px) { .hm-une { font-size: 2.1rem; } .hm-une--long { font-size: 1.7rem; } }
+@media (max-width: 640px) { .hm-une { font-size: 1.7rem; } .hm-une--long { font-size: 1.55rem; } }
 .hm-lead-court { font-size: var(--fs-note); color: var(--hm-muted); line-height: 1.55; }
+/* Fraîcheur (deux étiquettes à coins de 4 px) avant le chapeau, « Voir aussi » en pastilles après. */
+.hm-fraicheur { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.hm-fraicheur span { font-size: 0.78rem; line-height: 1.3; color: var(--hm-muted); background: var(--hm-surface);
+  border-radius: 4px; padding: 0.15rem 0.5rem; }
+.hm-suite { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
+.hm-suite a { font-size: 0.85rem; border: 1px solid var(--hm-border); border-radius: 999px;
+  padding: 0.15rem 0.7rem; text-decoration: none; }
+.hm-suite a:hover, .hm-suite a:focus-visible { text-decoration: underline; }
 .hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--hm-accent-text); margin: 0 0 0.4rem; }
 .hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }

@@ -1431,3 +1431,14 @@ blanche pleine largeur, à la façon des bandes alternées de Liais (idée de Ba
 froids (filets, jauges, bande de normale 2010-19) passent en gris chauds, validé. Les cadres
 autour de la carte de l'accueil et du schéma de la Méthode sont retirés à sa demande : posées
 sur le fond, l'une et l'autre se lisent sans encart.
+
+## 2026-12-15 — Entête de page plus direct
+
+Sur téléphone (capture de Baptiste), la phrase-réponse ne commençait qu'après un surtitre, une
+phrase de date et cinq liens soulignés : près de la moitié de l'écran. Maquette validée
+(« go ») : le pictogramme réduit (32 px) à côté d'un surtitre en petites capitales qui dit
+l'échelle (« · France entière », ajouté en CSS aux seules pages de marché) ; le titre généré
+un cran plus petit sur téléphone (1,7 rem) ; la fraîcheur en deux étiquettes (données
+jusqu'à…, mis à jour le…) avant le chapeau court ; « Voir aussi » en pastilles courtes après
+lui. Le paragraphe pour les robots (`[data-double]`) reste sous le surtitre ; les pages sans
+chapeau court gardent l'ancien bloc unique. Jugé sur captures de préversion.

@@ -26,7 +26,9 @@ export function lecteur(root) {
 const kpi = (k) => `${esc(bas(k.label))} : <strong>${esc(k.value)}</strong>` +
   (k.delta ? ` (${esc(k.delta)})` : "");
 const liste = (kpis) => `<ul>${kpis.map((k) => `<li>${kpi(k)}</li>`).join("")}</ul>`;
-const pied = (d, extra) => `<p class="hm-caption">${extra ? `${extra} ` : ""}Mise à jour du ${jour(d.generated_at)}.</p>`;
+const jourCourt = (iso) => new Date(iso).toLocaleDateString("fr-FR",
+  {day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris"});
+const pied = (maj, jusqua) => `<p class="hm-caption">${jusqua ? `${jusqua}. ` : ""}Mise à jour du ${jour(maj)}.</p>`;
 const dernierMois = (k) => /Dernier mois \(([^)]+)\)/.exec((k.subs ?? []).join(" | "))?.[1];
 
 // Le titre et le sous-titre générés d'une page de marché (synthese_cadrans.json, `pages`),
@@ -42,19 +44,20 @@ const CHAPEAUX = {
     // Le titre généré de la page (synthese_cadrans.json) et le résumé, pour les robots ;
     // la page, elle, affiche le titre et retire ce paragraphe ([data-double]).
     const S = lire("synthese"), C = lire("synthese_cadrans");
-    return S?.resume ? `<p data-double>${C?.titre ? `<strong>${esc(C.titre)}</strong> ` : ""}${esc(S.resume)}</p>` +
-      pied(S, `Dernier mois publié par les sources : ${esc(S.dernier_mois)}.`) : null;
+    return S?.resume ? {corps: `<p data-double>${C?.titre ? `<strong>${esc(C.titre)}</strong> ` : ""}${esc(S.resume)}</p>`,
+      jusqua: `Dernier mois publié par les sources : ${esc(S.dernier_mois)}`, maj: S.generated_at} : null;
   },
   "/previsions": (lire) => {
     const P = lire("previsions"), V = P?.verdict;
-    return V ? `<p data-double><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${milliers(V.lo)} à ` +
-      `${milliers(V.hi)} ventes.</p>` + pied(lire("synthese")) : null;
+    return V ? {corps: `<p data-double><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${milliers(V.lo)} à ` +
+      `${milliers(V.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
   },
   "/neuf": (lire) => {
     const d = lire("neuf");
     if (!d?.kpis?.length) return null;
     const m = dernierMois(d.kpis[0]);
-    return pageUne(lire, "neuf", d.kpis) + pied(d, m ? `Permis et chantiers connus jusqu'à ${esc(m)}.` : "");
+    return {corps: pageUne(lire, "neuf", d.kpis), jusqua: m ? `Permis et chantiers connus jusqu'à ${esc(m)}` : "",
+      maj: d.generated_at};
   },
   "/ancien": (lire) => {
     const d = lire("ancien");
@@ -65,16 +68,17 @@ const CHAPEAUX = {
     const tete = d.une?.titre
       ? `<p data-double><strong>${esc(d.une.titre)}</strong>${d.une.sous_titre ? ` ${esc(d.une.sous_titre)}` : ""}</p>`
       : liste([d.kpi]);
-    return tete + pied(d, m ? `Ventes connues jusqu'à ${esc(m)}.` : "");
+    return {corps: tete, jusqua: m ? `Ventes connues jusqu'à ${esc(m)}` : "", maj: d.generated_at};
   },
   "/macro": (lire) => {
     const d = lire("macro")?.cartes;
-    return d?.cartes?.length ? pageUne(lire, "credit", d.cartes.slice(0, 2)) + pied(lire("macro")) : null;
+    return d?.cartes?.length ? {corps: pageUne(lire, "credit", d.cartes.slice(0, 2)), jusqua: "",
+      maj: lire("macro").generated_at} : null;
   },
   "/non-residentiel": (lire) => {
     const d = lire("locaux");
-    return d?.kpis?.length ? pageUne(lire, "locaux", d.kpis.slice(0, 2)) +
-      pied(d, d.last_month ? `Données connues jusqu'à ${esc(d.last_month)}.` : "") : null;
+    return d?.kpis?.length ? {corps: pageUne(lire, "locaux", d.kpis.slice(0, 2)),
+      jusqua: d.last_month ? `Données connues jusqu'à ${esc(d.last_month)}` : "", maj: d.generated_at} : null;
   },
   // « /actualites » : chapeau retiré tant que la page est en construction (en-attente/).
 };
@@ -87,9 +91,28 @@ const suite = (chemin) => `<p>Voir aussi : ` + SUITE.filter((p) => p !== chemin)
 
 export const PAGES_CHIFFREES = Object.keys(CHAPEAUX);
 
+// Libellés courts des liens « Voir aussi », en pastilles sous le chapeau (maquette du 2026-12-15).
+const SUITE_COURT = {"/synthese": "Synthèse", "/previsions": "Prévision", "/macro": "Crédit",
+  "/telecharger": "Données", "/fiche": "Fiche du mois"};
+
+/** Le chapeau d'une page nationale en un seul bloc, sous le titre (pages sans chapeau court). */
 export function chapeauNational(chemin, lire) {
-  const corps = CHAPEAUX[chemin]?.(lire);
-  return corps ? corps + suite(chemin) : null;
+  const e = CHAPEAUX[chemin]?.(lire);
+  return e ? e.corps + pied(e.maj, e.jusqua) + suite(chemin) : null;
+}
+
+/** Le même chapeau en trois pièces, pour les pages au format « titre, sous-titre, chapeau court » :
+ *  `donnees` (paragraphe pour les robots, retiré par la page), `fraicheur` (deux étiquettes, avant le
+ *  chapeau court) et `suite` (pastilles de liens, après lui). */
+export function chapeauEntete(chemin, lire) {
+  const e = CHAPEAUX[chemin]?.(lire);
+  if (!e) return null;
+  const puces = [e.jusqua, `Mis à jour le ${jourCourt(e.maj)}`].filter(Boolean)
+    .map((t) => `<span>${t}</span>`).join("");
+  const liens = SUITE.filter((p) => p !== chemin)
+    .map((p) => `<a href="${p}">${esc(SUITE_COURT[p])}</a>`).join("");
+  return {donnees: e.corps, fraicheur: `<p class="hm-fraicheur">${puces}</p>`,
+    suite: `<nav class="hm-suite" aria-label="Voir aussi">${liens}</nav>`};
 }
 
 /** Le tableau de la page « Prévisions comparées » : les repères de reperes.py (portés par

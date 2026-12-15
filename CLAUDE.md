@@ -371,7 +371,9 @@ Détail et mesures : journal 06.
   validée le 2026-12-14, étendue à la demande de Baptiste) : le `# titre` statique se lit en
   surtitre (`<div class="hm-page-une" hidden>`), le titre et le sous-titre sont GÉNÉRÉS
   (`.hm-une`, `.hm-sous-une` ; pour les robots, `pageUne` dans `chapeaux.mjs`), un chapeau
-  statique court (`.hm-lead-court`), la frise avec préréglages (`presets`, `defaut` pour un
+  statique court (`.hm-lead-court`, encadré par deux blocs posés au build : les étiquettes de
+  fraîcheur `.hm-fraicheur` avant, les pastilles « Voir aussi » `.hm-suite` après, `chapeaux.mjs`
+  `chapeauEntete`), la frise avec préréglages (`presets`, `defaut` pour un
   premier passage), un graphique de tête, puis un ÉCRAN par conclusion (`section.hm-ecran` :
   titre généré à gauche, figure à droite) et le reste replié sous « Aller plus loin »
   (`.hm-replis`). Les titres d'écran viennent de modules de rédaction purs, testés sur des
