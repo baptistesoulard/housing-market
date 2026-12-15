@@ -107,7 +107,7 @@ const courbeTransformation = (w) => cadreGraphique({
   sousTitre: "Mises en chantier sur 12 mois ÷ logements autorisés sur 12 mois, en % · France",
   dernier: dernierPoint(TR.rows, {value: "taux"}), source: "SIT@DEL (SDES) ; calcul du site",
   children: withCsvExport(Plot.plot({
-  width: w, height: 300, marginLeft: 52, marginRight: 84, marginBottom: 34,
+  width: w, height: 300, marginLeft: 52, marginRight: 118, marginBottom: 34,
   x: {type: "utc", label: null},
   y: {label: "Chantiers ÷ permis (%)", grid: true, zero: false,
       tickFormat: (v) => nf0.format(v) + " %"},
