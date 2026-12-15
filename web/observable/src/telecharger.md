@@ -23,6 +23,12 @@ const publie = new Date(cat.generated_at).toLocaleDateString("fr-FR",
   {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris"});
 ```
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("telecharger", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Télécharger les données
 
 <!--

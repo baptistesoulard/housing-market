@@ -1,4 +1,4 @@
-"""Les quatre pictogrammes de marché, en perspective isométrique (charte d'illustration
+"""Les pictogrammes (quatre marchés, puis cinq pages), en perspective isométrique (charte d'illustration
 validée le 2026-12-14, journal 05) : arêtes fines à l'encre, faces dans les neutres chauds
 du papier, AUCUNE couleur de donnée.
 
@@ -119,9 +119,55 @@ def credit():
     s+=f'<polygon points="{pts(*[(-1.2+1.7*_m.cos(t*_m.pi/18),1.2+1.7*_m.sin(t*_m.pi/18),z) for t in range(36)])}" fill="none" stroke="{INK}" stroke-width="0.5"/>'
     return s
 
-PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit}
+# Pictogrammes des autres pages (2026-12-15) : la brique n'y sert qu'au PRÉVU, en pointillé.
+BRIQUE = "#B5472F"
+DASH = ' stroke-dasharray="2.2 1.6"'
+def fil(l, sw=0.9):
+    return f'<polygon points="{pts(*l)}" fill="none" stroke="{BRIQUE}" stroke-width="{sw}" stroke-linejoin="round"{DASH}/>'
+def fantome(x, y, z, w, d, h):
+    return (fil([(x, y + d, z), (x + w, y + d, z), (x + w, y + d, z + h), (x, y + d, z + h)])
+            + fil([(x + w, y, z), (x + w, y + d, z), (x + w, y + d, z + h), (x + w, y, z + h)])
+            + fil([(x, y, z + h), (x + w, y, z + h), (x + w, y + d, z + h), (x, y + d, z + h)]))
+def synthese():
+    s = boite(-5, -5, -0.6, 10, 10, 0.6)
+    for (x, y, h) in [(-4, -4, 2.2), (0.6, -4, 4.4), (-4, 0.6, 3.2), (0.6, 0.6, 1.6)]:
+        s += boite(x, y, 0, 3.4, 3.4, h)
+    return s
+def previsions():
+    s = ""
+    hs = [2.0, 3.2, 4.4]; fut = [4.0, 3.0]
+    for i in range(5):
+        k = (i - 2) * 1.75
+        if i < 3: s += boite(k - 0.75, -k - 0.75, 0, 1.5, 1.5, hs[i])
+        else: s += fantome(k - 0.75, -k - 0.75, 0, 1.5, 1.5, fut[i - 3])
+    return s
+def passees():
+    s = ""
+    for i, (h, g) in enumerate([(2.4, 3.1), (3.6, 2.9), (3.0, 3.5)]):
+        k = (i - 1) * 2.7
+        s += boite(k - 1, -k - 1, 0, 2, 2, h) + fantome(k - 1, -k - 1, 0, 2, 2, g)
+    return s
+def carte():
+    s = boite(-5, -5, -0.5, 10, 10, 0.5)
+    hs = [[0.4, 0.8, 1.4], [0.9, 0.3, 1.0], [1.5, 0.6, 0.35]]
+    for i in range(3):
+        for j in range(3):
+            s += boite(-4.5 + i * 3.05, -4.5 + j * 3.05, 0, 2.8, 2.8, hs[j][i])
+    return s
+def telecharger():
+    s = boite(-5, -3.5, 0, 10, 7, 1.3)
+    s += poly([(-4, -2.5, 1.3), (4, -2.5, 1.3), (4, 2.5, 1.3), (-4, 2.5, 1.3)], GAUCHE, 0.8)
+    s += boite(-2.5, -2, 3.2, 5, 4, 0.25)
+    s += line((0, 0, 8.5), (0, 0, 5.2), 1.1) + line((0, 0, 5.2), (-1.3, 1.3, 6.5), 1.1) + line((0, 0, 5.2), (1.3, -1.3, 6.5), 1.1)
+    return s
+
+PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit,
+          "synthese": synthese, "previsions": previsions, "passees": passees, "carte": carte,
+          "telecharger": telecharger}
 LIBELLES = {"ancien": "Logement ancien", "neuf": "Logement neuf",
-            "locaux": "Construction non résidentielle", "credit": "Crédit"}
+            "locaux": "Construction non résidentielle", "credit": "Crédit",
+            "synthese": "Synthèse", "previsions": "Prévision", "passees": "Le modèle face au réel",
+            "carte": "Carte des départements", "telecharger": "Télécharger les données"}
 
 
 def contenu_js() -> str:

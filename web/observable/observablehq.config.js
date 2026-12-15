@@ -272,9 +272,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hm-muted);
   margin: 0 0 0.8rem; min-height: 32px; line-height: 1.35; padding-top: 0.35rem; }
 /* Entête (maquette du 2026-12-15) : le pictogramme réduit à côté du surtitre, qui dit l'échelle. */
-#observablehq-main:has(.hm-picto-tete) > h1::after { content: " · France entière"; white-space: nowrap; }
-.observablehq:has(> .hm-picto-tete) { float: left; margin: 0 0.6rem 0 0; }
-.hm-picto-tete { width: 32px; height: 32px; }
+#observablehq-main:has(.hm-picto-tete:not(.hm-picto-page)) > h1::after { content: " · France entière"; white-space: nowrap; }
+#observablehq-main:has(> .hm-page-une) .observablehq:has(> .hm-picto-tete) { float: left; margin: 0 0.6rem 0 0; }
+#observablehq-main:has(> .hm-page-une) .hm-picto-tete { width: 32px; height: 32px; }
 .hm-une { clear: both; }
 .hm-une { font-family: var(--hm-font-serif); font-size: 2.75rem; font-weight: 500; line-height: 1.1;
   letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.9rem; max-width: 52rem; }

@@ -17,6 +17,12 @@ const data = await FileAttachment("./data/carte.json").json();
   aucun chiffre, aucun état »).
 -->
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("carte", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Carte des départements
 
 Les départements côte à côte : ce que coûte un mètre carré, comment les prix ont bougé,

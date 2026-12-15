@@ -86,6 +86,12 @@ const depuis = (rows, field = "date") => {
 };
 ```
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Méthode de la prévision
 
 <!--

@@ -1442,3 +1442,11 @@ un cran plus petit sur téléphone (1,7 rem) ; la fraîcheur en deux étiquettes
 jusqu'à…, mis à jour le…) avant le chapeau court ; « Voir aussi » en pastilles courtes après
 lui. Le paragraphe pour les robots (`[data-double]`) reste sous le surtitre ; les pages sans
 chapeau court gardent l'ancien bloc unique. Jugé sur captures de préversion.
+
+Même jour, à la suite : cinq pictogrammes de plus dans le même style (maquette validée,
+« go ») — Synthèse (quatre blocs sur un socle), Prévision (colonnes pleines puis deux colonnes
+en pointillé brique), Le modèle face au réel (colonnes réalisées doublées du contour prévu),
+Carte (damier en relief), Télécharger (plateau, feuille, flèche) ; Méthode reprend celui de
+Prévision. « · France entière » n'est ajouté au surtitre que pour les quatre marchés
+(`.hm-picto-page` l'exclut). Sur les pages sans `hm-page-une` (Carte, Télécharger, Méthode),
+le pictogramme reste au-dessus du titre, à 64 px.

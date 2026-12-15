@@ -103,6 +103,12 @@ const dernierMois = data.available ? data.health.transactions_last_month : null;
 const moisObserve = dernierMois ? moisIso(dernierMois) : "—";
 ```
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Prévision des ventes
 
 <!--

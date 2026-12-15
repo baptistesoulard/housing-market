@@ -46,6 +46,12 @@ function courbeCredit(C, w = 420) {
   Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("synthese", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Synthèse du marché
 
 <div class="hm-page-une" hidden></div>

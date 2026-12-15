@@ -47,6 +47,12 @@ const encours = (A.current?.points ?? []).map((p) => ({...p, date: d(p.date)}));
   que la page fait. Voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("passees", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Le modèle face au réel
 
 <div class="hm-page-une" hidden></div>

@@ -344,8 +344,9 @@ Détail et mesures : journal 06.
   **Tout changement visuel passe d'abord par une maquette** (Claude Design) que Baptiste valide.
 - **La charte d'illustration (validée le 2026-12-14, journal 05)** : des images faites de nos
   données, jamais d'ambiance ; encre, brique (prévision seule) et neutres chauds du papier
-  (`ui.papier`) pour les dessins, le bleu pour les données seulement. Les pictogrammes de
-  marché sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
+  (`ui.papier`) pour les dessins, le bleu pour les données seulement. Les pictogrammes
+  (quatre marchés, plus Synthèse, Prévision, Le modèle face au réel, Carte, Télécharger ; la brique
+  n'y sert qu'au PRÉVU, en pointillé) sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
   l'éditer). On s'inspire de la mise en scène de Liais, jamais de ses dessins.
 - **Le site est sur fond crème** (`brand.bg`, validé le 2026-12-14 sur captures, journal 05) :
   barre latérale un cran plus soutenue (`brand.surface`), « Aller plus loin » sur une bande
