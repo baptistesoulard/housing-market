@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:35:07+00:00",
+  "generated_at": "2026-12-15T00:19:54+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -176,7 +176,7 @@
     "status": "down",
     "pastille": "−",
     "titre": "Le crédit devrait renchérir : 4,15 % en mai 2027, contre 3,23 % aujourd'hui",
-    "texte": "L'OAT 10 ans, que le crédit suit avec environ 7 mois de retard, est à 4,89 % (+1,4 pt sur un an) ; le crédit est à 3,23 % (+0,2 pt sur un an). L'écart entre les deux, -1,7 pt, est le plus bas de la série, qui commence en 2003. Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le crédit à 4,15 % en mai 2027. Le crédit pèse sur les ventes anciennes avec environ 10 mois de décalage : l'effet commence vers septembre 2027, après le mois visé par la prévision (juin 2027).",
+    "texte": "L'OAT 10 ans, que le crédit suit avec environ 7 mois de retard, est à 4,81 % (+1,4 pt sur un an) ; le crédit est à 3,23 % (+0,2 pt sur un an). L'écart entre les deux, -1,7 pt, est le plus bas de la série, qui commence en 2003. Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le crédit à 4,15 % en mai 2027. Le crédit pèse sur les ventes anciennes avec environ 10 mois de décalage : l'effet commence vers septembre 2027, après le mois visé par la prévision (juin 2027).",
     "courbe": {
       "credit": [
         {
@@ -932,6 +932,10 @@
         {
           "date": "2026-10-01",
           "v": 4.89
+        },
+        {
+          "date": "2026-11-01",
+          "v": 4.81
         }
       ],
       "projete": [

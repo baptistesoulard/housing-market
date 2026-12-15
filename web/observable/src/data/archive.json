@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:37:31+00:00",
+  "generated_at": "2026-12-15T00:19:57+00:00",
   "title": "🎯 Prévisions passées — ce que nous annoncions",
   "caption": "Toutes les prévisions de transactions produites par le modèle, face à ce qui s'est réellement passé. Une prévision publiée sans son historique n'est qu'une opinion : cette page est là pour qu'on puisse nous prendre en défaut.",
   "how_to_read": "Deux natures de prévisions cohabitent ici et ne se valent pas.\n\nLes prévisions PUBLIÉES ont été enregistrées le jour même, avant que la suite ne soit connue — personne ne peut les retoucher.\n\nLes prévisions RÉTRO-SIMULÉES ont été recalculées après coup en tronquant les données au mois visé : elles montrent que la méthode tenait, pas que nous l'avions annoncé. Elles sont là parce qu'il aurait fallu attendre un an avant d'avoir quoi que ce soit à montrer, et elles restent séparées partout. Leur limite : les chiffres de ventes sont révisés, donc une rétro-simulation voit des données un peu meilleures que celles de l'époque.",
@@ -103,7 +103,7 @@
   ],
   "kinds": {
     "archive": {
-      "n_rows": 198,
+      "n_rows": 216,
       "n_vintages": 5,
       "n_evaluated": 10,
       "first_vintage": "2026-06-01",
@@ -17189,133 +17189,133 @@
   "current": {
     "vintage": "2026-10-01",
     "vintage_label": "octobre 2026",
-    "run_date": "2026-12-07",
+    "run_date": "2026-12-15",
     "r2": 0.913,
     "points": [
       {
         "date": "2026-11-01",
-        "predicted": 954432,
-        "lo": 912666,
-        "hi": 986448,
+        "predicted": 942301,
+        "lo": 926812,
+        "hi": 954407,
         "assured": false
       },
       {
         "date": "2026-12-01",
-        "predicted": 930832,
-        "lo": 881022,
-        "hi": 970420,
+        "predicted": 936764,
+        "lo": 908195,
+        "hi": 956262,
         "assured": false
       },
       {
         "date": "2027-01-01",
-        "predicted": 924731,
-        "lo": 867329,
-        "hi": 975126,
+        "predicted": 930207,
+        "lo": 884358,
+        "hi": 958861,
         "assured": false
       },
       {
         "date": "2027-02-01",
-        "predicted": 917715,
-        "lo": 854185,
-        "hi": 967077,
+        "predicted": 924516,
+        "lo": 861728,
+        "hi": 962335,
         "assured": false
       },
       {
         "date": "2027-03-01",
-        "predicted": 912530,
-        "lo": 841032,
-        "hi": 968778,
+        "predicted": 915281,
+        "lo": 847453,
+        "hi": 961244,
         "assured": false
       },
       {
         "date": "2027-04-01",
-        "predicted": 900937,
-        "lo": 819290,
-        "hi": 954948,
+        "predicted": 905324,
+        "lo": 828269,
+        "hi": 959313,
         "assured": false
       },
       {
         "date": "2027-05-01",
-        "predicted": 893006,
-        "lo": 809617,
-        "hi": 959218,
+        "predicted": 896715,
+        "lo": 810457,
+        "hi": 961403,
         "assured": false
       },
       {
         "date": "2027-06-01",
-        "predicted": 885075,
-        "lo": 804729,
-        "hi": 960969,
+        "predicted": 888453,
+        "lo": 805168,
+        "hi": 963022,
         "assured": false
       },
       {
         "date": "2027-07-01",
-        "predicted": 879890,
-        "lo": 799118,
-        "hi": 962694,
+        "predicted": 881204,
+        "lo": 799334,
+        "hi": 963040,
         "assured": false
       },
       {
         "date": "2027-08-01",
         "predicted": 870128,
-        "lo": 785776,
-        "hi": 953563,
+        "lo": 785819,
+        "hi": 953534,
         "assured": false
       },
       {
         "date": "2027-09-01",
         "predicted": 870128,
-        "lo": 781585,
-        "hi": 948926,
+        "lo": 781629,
+        "hi": 948518,
         "assured": false
       },
       {
         "date": "2027-10-01",
         "predicted": 870128,
-        "lo": 782529,
-        "hi": 948784,
+        "lo": 782630,
+        "hi": 948582,
         "assured": false
       },
       {
         "date": "2027-11-01",
         "predicted": 870128,
-        "lo": 774525,
-        "hi": 954254,
+        "lo": 774577,
+        "hi": 953762,
         "assured": false
       },
       {
         "date": "2027-12-01",
         "predicted": 870128,
-        "lo": 768521,
-        "hi": 963146,
+        "lo": 768546,
+        "hi": 962954,
         "assured": false
       },
       {
         "date": "2028-01-01",
         "predicted": 870128,
-        "lo": 764289,
-        "hi": 967510,
+        "lo": 764427,
+        "hi": 967261,
         "assured": false
       },
       {
         "date": "2028-02-01",
         "predicted": 870128,
-        "lo": 761490,
-        "hi": 967031,
+        "lo": 762121,
+        "hi": 966350,
         "assured": false
       },
       {
         "date": "2028-03-01",
         "predicted": 870128,
-        "lo": 758901,
-        "hi": 971174,
+        "lo": 759219,
+        "hi": 971024,
         "assured": false
       },
       {
         "date": "2028-04-01",
         "predicted": 870128,
-        "lo": 754155,
-        "hi": 979091,
+        "lo": 754755,
+        "hi": 978676,
         "assured": false
       }
     ]

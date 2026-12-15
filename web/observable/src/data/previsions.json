@@ -10778,7 +10778,7 @@
     }
   },
   "scenario_baseline": {
-    "oat": 4.89,
+    "oat": 4.81,
     "euribor": 2.7874762,
     "rate_now": 3.23,
     "intentions": -84.0,
@@ -10977,8 +10977,8 @@
   ],
   "crossover_horizon": 1,
   "regime": {
-    "oat_mouvement_pt": 1.45,
-    "oat_percentile": 93,
+    "oat_mouvement_pt": 1.37,
+    "oat_percentile": 92,
     "kind": "inter",
     "label": "taux en mouvement modéré",
     "mouvement_pt": 0.24,

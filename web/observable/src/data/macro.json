@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T11:38:51+00:00",
+  "generated_at": "2026-12-15T00:19:55+00:00",
   "titres": {
     "volume": "156 Md€ de crédits nouveaux sur un an : un volume stable.",
     "intentions": "Les intentions d'achat sont 0,3 écart-type sous leur moyenne de long terme."
@@ -17,7 +17,7 @@
       },
       {
         "label": "OAT 10 ans",
-        "value": "4,89 %",
+        "value": "4,81 %",
         "effet": "inverse",
         "delta": "+1,4 pt sur un an",
         "subs": [
@@ -807,6 +807,10 @@
         {
           "date": "2026-10-01",
           "v": 4.89
+        },
+        {
+          "date": "2026-11-01",
+          "v": 4.81
         }
       ],
       "projete": [
@@ -6627,6 +6631,11 @@
         "date": "2026-10-01",
         "series": "OAT 10 ans",
         "value": 4.89
+      },
+      {
+        "date": "2026-11-01",
+        "series": "OAT 10 ans",
+        "value": 4.81
       }
     ],
     "meta": [

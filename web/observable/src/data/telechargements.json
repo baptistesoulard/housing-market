@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:35:26+00:00",
+  "generated_at": "2026-12-15T00:20:08+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -136,7 +136,7 @@
           "contenu": "Mensuel : taux du crédit immobilier, Euribor, OAT 10 ans, confiance des ménages, intentions d'achat, chômage, prix des logements, revenu par ménage, repère prix/revenu de l'OCDE.",
           "producteurs": "INSEE, Banque de France, BCE, OCDE",
           "format": "csv",
-          "octets": 29114,
+          "octets": 29118,
           "colonnes": [
             "Date",
             "Insee_Confiance_Menages",
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 269743
+          "octets": 269917
         }
       ]
     },
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 239408
+          "octets": 239481
         }
       ]
     },
@@ -208,7 +208,7 @@
           "contenu": "Chaque prévision, horizon par horizon : publiée le jour même (kind = archive, jamais réécrite) ou rétro-simulée (retro), avec la prévision naïve à côté. Le réalisé n'y est pas : il se lit dans ventes_ancien.csv.",
           "producteurs": "modèle du site",
           "format": "csv",
-          "octets": 451557,
+          "octets": 453672,
           "colonnes": [
             "run_date",
             "kind",
@@ -227,8 +227,8 @@
             "lag_intentions",
             "lag_unemployment"
           ],
-          "lignes": 4050,
-          "dernier": "2026-12-07"
+          "lignes": 4068,
+          "dernier": "2026-12-15"
         },
         {
           "nom": "archive_holt_winters.csv",
