@@ -288,9 +288,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-fraicheur span { font-size: 0.78rem; line-height: 1.3; color: var(--hm-muted); background: var(--hm-surface);
   border-radius: 4px; padding: 0.15rem 0.5rem; }
 .hm-suite { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
-.hm-suite a { font-size: 0.85rem; border: 1px solid var(--hm-border); border-radius: 999px;
+#observablehq-main .hm-suite a { font-size: 0.85rem; border: 1px solid var(--hm-border); border-radius: 999px;
   padding: 0.15rem 0.7rem; text-decoration: none; }
-.hm-suite a:hover, .hm-suite a:focus-visible { text-decoration: underline; }
+#observablehq-main .hm-suite a:hover, #observablehq-main .hm-suite a:focus-visible { text-decoration: underline; }
 .hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--hm-accent-text); margin: 0 0 0.4rem; }
 .hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }
