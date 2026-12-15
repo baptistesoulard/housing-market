@@ -1,0 +1,16 @@
+[
+ {
+  "page": "/neuf",
+  "format": "bureau",
+  "capture": "neuf-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/neuf",
+  "format": "mobile",
+  "capture": "neuf-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
