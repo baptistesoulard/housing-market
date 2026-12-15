@@ -225,6 +225,10 @@ if (couvert) display(ventesNat.length
       y: {label: "Ventes retenues dans le département", grid: true, zero: true,
           tickFormat: (v) => nf0.format(v)},
       marks: [
+        // Un axisY explicite supprime l'axe implicite : celui de gauche se pose donc à la main.
+        Plot.axisY({anchor: "left", label: "Ventes retenues dans le département",
+                    tickFormat: (v) => nf0.format(v)}),
+        Plot.gridY(),
         Plot.axisY({anchor: "right", label: "France entière", labelAnchor: "top",
                     tickFormat: (v) => nf0.format(Math.round(v / kNat / 1000)) + " k",
                     stroke: donnees.comparaison, color: ui.subtle}),
