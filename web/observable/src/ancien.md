@@ -77,21 +77,23 @@ function courbePrixCapacite(w) {
   const der = rows.at(-1);
   const ecart = Math.round(der.access - 100);
   const lab = ecart === 0 ? "=" : `${ecart < 0 ? "−" : "+"}${Math.abs(ecart)} %`;
-  const plot = Plot.plot({width: w, height: 300, marginLeft: 40, marginRight: 128, marginTop: 16, marginBottom: 26,
+  const mil = (der.prix + der.capidx) / 2, bx = 11;
+  const plot = Plot.plot({width: w, height: 300, marginLeft: 34, marginRight: 112, marginTop: 16, marginBottom: 26,
     x: {label: null}, y: {label: null, grid: true},
     marks: [
-      Plot.ruleY([100], {stroke: donnees.comparaison, strokeDasharray: "2,4"}),
-      Plot.lineY(rows, {x: "_x", y: "prix", stroke: donnees.realise, strokeWidth: 2.4}),
-      Plot.lineY(rows, {x: "_x", y: "capidx", stroke: series.blue, strokeWidth: 2.4}),
-      Plot.dot([der], {x: "_x", y: "prix", fill: donnees.realise, r: 4}),
-      Plot.dot([der], {x: "_x", y: "capidx", fill: series.blue, r: 4}),
-      Plot.text([der], {x: "_x", y: "prix", text: (d) => `prix ${nf0.format(d.prix)}`, dx: 10, textAnchor: "start",
-        fill: donnees.realise, fontWeight: 700}),
-      Plot.text([der], {x: "_x", y: "capidx", text: (d) => `ce qu'on peut\nemprunter ${nf0.format(d.capidx)}`, dx: 10, dy: 12,
-        textAnchor: "start", fill: series.blue, fontWeight: 700, lineHeight: 1.1}),
-      Plot.ruleX([der], {x: "_x", y1: "prix", y2: "capidx", dx: -9, stroke: ui.subtle}),
-      Plot.text([der], {x: "_x", y: (d) => (d.prix + d.capidx) / 2, text: () => lab, dx: -14, textAnchor: "end",
-        fill: donnees.realise, fontWeight: 700}),
+      Plot.ruleY([100], {stroke: "#B9B3A6", strokeDasharray: "1.5,4"}),
+      Plot.lineY(rows, {x: "_x", y: "prix", stroke: donnees.realise, strokeWidth: 2}),
+      Plot.lineY(rows, {x: "_x", y: "capidx", stroke: series.blue, strokeWidth: 1.5}),
+      Plot.dot([der], {x: "_x", y: "prix", fill: donnees.realise, r: 3.5}),
+      Plot.dot([der], {x: "_x", y: "capidx", fill: series.blue, r: 3.5}),
+      // Accolade fine à droite des deux points finaux ; les trois libellés forment une colonne
+      // (prix, écart, capacité) : le chiffre du titre n'est plus posé sur les courbes.
+      Plot.ruleX([der], {x: "_x", y1: "prix", y2: "capidx", dx: bx, stroke: "#9AA3B2"}),
+      Plot.text([der], {x: "_x", y: () => mil, text: (d) => `prix ${nf0.format(d.prix)}`, dx: bx + 7, dy: -17,
+        textAnchor: "start", fill: donnees.realise}),
+      Plot.text([der], {x: "_x", y: () => mil, text: () => lab, dx: bx + 7, textAnchor: "start", fill: "#6B7280", fontSize: 13}),
+      Plot.text([der], {x: "_x", y: () => mil, text: (d) => `capacité ${nf0.format(d.capidx)}`, dx: bx + 7, dy: 17,
+        textAnchor: "start", fill: series.blue}),
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "prix", ...TIP,
         title: (d) => `${periodeFR(d.date, "trimestre")}\nprix : ${nf0.format(d.prix)}\ncapacité d'emprunt : ${nf0.format(d.capidx)}`})),
     ]});
@@ -214,10 +216,10 @@ function accessChart() {
     marks: [
       Plot.areaY(rows, {x: "_x", y: "value", fill: series.ink, fillOpacity: 0.1}),
       Plot.lineY(ocde, {x: "_x", y: "value", stroke: series.blue, strokeWidth: 1.6, strokeDasharray: "5,3"}),
-      Plot.lineY(rows, {x: "_x", y: "value", stroke: series.ink, strokeWidth: 2.2}),
+      Plot.lineY(rows, {x: "_x", y: "value", stroke: series.ink, strokeWidth: 2}),
       Plot.ruleY([100], {stroke: "grey", strokeDasharray: "4,4"}),
       Plot.text([{x: rows.at(-1)._x, y: 100}], {x: "x", y: "y", text: () => "niveau 2015", dy: -8, fill: "grey"}),
-      Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.ink, fontWeight: 700, textAnchor: "start"}),
+      Plot.text([rows.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.ink, fontWeight: 400, textAnchor: "start"}),
       ocde.length ? Plot.text([ocde.at(-1)], {x: "_x", y: "value", text: (d) => nf0.format(d.value), dx: 8, fill: series.blue, textAnchor: "start"}) : null,
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "value", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\nIndice du site : ${nf0.format(d.value)}`})),
     ]});

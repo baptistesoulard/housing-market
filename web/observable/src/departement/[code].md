@@ -230,7 +230,7 @@ if (couvert) display(ventesNat.length
                     stroke: donnees.comparaison, color: ui.subtle}),
         Plot.lineY(ventesNat, {x: "date", y: (d) => d.value * kNat, stroke: donnees.comparaison,
                                strokeWidth: 2, strokeDasharray: "5 3"}),
-        Plot.lineY(ventesDep, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.4}),
+        Plot.lineY(ventesDep, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2}),
         Plot.dot(ventesDep.slice(-1), {x: "date", y: "value", fill: donnees.realise, r: 4,
                                        stroke: "white", strokeWidth: 2}),
         Plot.crosshairX(ventesDep, {x: "date", y: "value", color: ui.subtle}),

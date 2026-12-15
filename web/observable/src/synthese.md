@@ -23,13 +23,13 @@ function courbeCredit(C, w = 420) {
     x: {label: null, ticks: 4}, y: {label: null, grid: true, tickFormat: (v) => v + " %"},
     marks: [
       Plot.lineY(oat, {x: "date", y: "v", stroke: donnees.comparaison, strokeWidth: 1.4}),
-      Plot.lineY(obs, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
+      Plot.lineY(obs, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
       Plot.lineY(proj, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5,3"}),
-      Plot.text(proj.slice(-1), {x: "date", y: "v", text: (d) => d.v.toFixed(2).replace(".", ",") + " %", dx: 6, textAnchor: "start", fill: donnees.prevision, fontWeight: 700}),
+      Plot.text(proj.slice(-1), {x: "date", y: "v", text: (d) => d.v.toFixed(2).replace(".", ",") + " %", dx: 6, textAnchor: "start", fill: donnees.prevision, fontWeight: 400}),
       Plot.dot(obs.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 4}),
       Plot.dot(proj.slice(-1), {x: "date", y: "v", fill: donnees.prevision, r: 4}),
-      Plot.text(obs.slice(-1), {x: "date", y: "v", text: (d) => d.v.toFixed(2).replace(".", ",") + " %", dy: 16, fill: donnees.realise, fontWeight: 700}),
-      Plot.text(obs.slice(0, 1), {x: "date", y: "v", text: () => "crédit immobilier", dy: -10, textAnchor: "start", fill: donnees.realise, fontWeight: 700}),
+      Plot.text(obs.slice(-1), {x: "date", y: "v", text: (d) => d.v.toFixed(2).replace(".", ",") + " %", dy: 16, fill: donnees.realise, fontWeight: 400}),
+      Plot.text(obs.slice(0, 1), {x: "date", y: "v", text: () => "crédit immobilier", dy: -10, textAnchor: "start", fill: donnees.realise, fontWeight: 400}),
       Plot.text(oat.slice(-1), {x: "date", y: "v", text: () => "OAT 10 ans", dy: -10, textAnchor: "end", fill: donnees.comparaison}),
     ]});
 }

@@ -335,14 +335,14 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
       splitAt ? Plot.ruleX([new Date(splitAt.date)], {stroke: ui.subtle, strokeDasharray: "3,3"}) : null,
       splitAt ? Plot.text([{d: new Date(splitAt.date)}], {x: "d", frameAnchor: "top", dy: 4, dx: 4,
         text: () => splitAt.label, fill: ui.subtle, textAnchor: "start", fontSize: 14}) : null,
-      Plot.lineY(shown.filter((d) => !dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4}),
-      Plot.lineY(shown.filter((d) => dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2.4, strokeDasharray: "6,4"}),
+      Plot.lineY(shown.filter((d) => !dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2}),
+      Plot.lineY(shown.filter((d) => dashed.has(d.series)), {x: "_x", y: "value", stroke: "series", strokeWidth: 2, strokeDasharray: "6,4"}),
       // Étiquette déplacée pour ne pas en chevaucher une autre : un trait la relie au bout
       // de SA courbe, sinon elle se lirait comme la valeur de la voisine.
       lastLabels ? Plot.link(etiquettes.filter((d) => d._deplacee), {x1: "_x", x2: "_x", y1: "value", y2: "_yl",
         dx: 4, stroke: couleurDe, strokeWidth: 1}) : null,
       lastLabels ? Plot.text(etiquettes, {x: "_x", y: "_yl", text: (d) => fmt(d.value),
-        fill: couleurDe, dx: 8, textAnchor: "start", fontWeight: 700}) : null,
+        fill: couleurDe, dx: 8, textAnchor: "start", fontWeight: 400}) : null,
       Plot.dot(shown, Plot.pointer({x: "_x", y: "value", stroke: "series", r: 4, fill: "white", strokeWidth: 2})),
       Plot.tip(shown, Plot.pointer({x: "_x", y: "value", stroke: "series", ...TIP,
         title: (d) => `${d.series}\n${fmtMonthFR(d._x)}\n${fmt(d.value)}${tipUnit}`})),
@@ -418,9 +418,9 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
       const pts = [{_x: der._x, v: der.roll12 / K, lo: der.roll12 / K, hi: der.roll12 / K},
                    ...prevision.map((p) => ({_x: new Date(p.date), v: p.predicted / K, lo: p.lo / K, hi: p.hi / K}))];
       marks.push(Plot.areaY(pts, {x: "_x", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}));
-      marks.push(Plot.lineY(pts, {x: "_x", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "6,4"}));
+      marks.push(Plot.lineY(pts, {x: "_x", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "6,4"}));
       marks.push(Plot.text(pts.slice(-1), {x: "_x", y: "v", text: (d) => nf0.format(d.v), dx: 8, textAnchor: "start",
-        fill: donnees.prevision, fontWeight: 700}));
+        fill: donnees.prevision, fontWeight: 400}));
       marks.push(Plot.tip(pts.slice(1), Plot.pointer({x: "_x", y: "v", ...TIP,
         title: (d) => `Prévision du site\n${fmtMonthFR(d._x)}\n${nf0.format(d.v)} k (fourchette ${nf0.format(d.lo)} – ${nf0.format(d.hi)} k)`})));
     }
@@ -438,21 +438,21 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
   let tipData;
   if (view === "roll12" || view === "roll6" || view === "roll3") {
     const col = tipCol;
-    tipData = line(parsed, col, 3);
+    tipData = line(parsed, col, 2);
     for (const m of meta) { if (active && !active.has(m.name)) continue;
       const s = tipData.filter((r) => r.series === m.name); if (s.length) lastLabels.push(s[s.length - 1]); }
   } else {
     // Vue brute : ligne mensuelle (± estompée) + moyennes mobiles éventuelles.
     // Avec une moyenne mobile, le mensuel brut s'estompe : la tendance se lit d'abord.
     if (showRaw || (!showMA12 && !showMA6)) tipData = line(parsed, "raw", 1.4, null, showMA12 || showMA6 ? 0.3 : 1);
-    if (showMA12) line(parsed.map((r) => ({...r, ma12: r.roll12 == null ? null : r.roll12 / 12})), "ma12", 2.4);
-    if (showMA6) line(parsed.map((r) => ({...r, ma6: r.roll6 == null ? null : r.roll6 / 6})), "ma6", 2.4);
+    if (showMA12) line(parsed.map((r) => ({...r, ma12: r.roll12 == null ? null : r.roll12 / 12})), "ma12", 2);
+    if (showMA6) line(parsed.map((r) => ({...r, ma6: r.roll6 == null ? null : r.roll6 / 6})), "ma6", 2);
     if (!tipData) tipData = parsed.filter((r) => r.raw != null && vis(r)).map((r) => ({...r, v: r.raw / K}));
     for (const m of meta) { if (active && !active.has(m.name)) continue;
       const s = tipData.filter((r) => r.series === m.name); if (s.length) lastLabels.push(s[s.length - 1]); }
   }
   marks.push(Plot.text(lastLabels, {x: "_x", y: "v", text: (d) => `${nf0.format(d.v)}`,
-    fill: (d) => (meta.find((m) => m.name === d.series) || {}).color, dx: 8, textAnchor: "start", fontWeight: 700}));
+    fill: (d) => (meta.find((m) => m.name === d.series) || {}).color, dx: 8, textAnchor: "start", fontWeight: 400}));
   marks.push(Plot.dot(tipData, Plot.pointer({x: "_x", y: "v", stroke: "series", r: 4, fill: "white", strokeWidth: 2})));
   marks.push(Plot.tip(tipData, Plot.pointer({x: "_x", y: "v", stroke: "series", ...TIP,
     title: (d) => `${d.series}\n${fmtMonthFR(d._x)}\n${nf0.format(d.v)} k`})));

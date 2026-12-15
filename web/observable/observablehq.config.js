@@ -952,6 +952,12 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
    Graduations à 12 px au lieu des 10 px de Plot (un attribut de présentation, que la
    moindre règle CSS surpasse), dans la police du site. */
 #observablehq-main svg[class^="plot"] { font-family: var(--sans-serif); font-size: 14px; }
+/* Allègement des graphiques (maquette validée le 2026-12-15) : plus de tirets devant les
+   graduations ni sous les années, chiffres d'axe en gris et un cran plus petits, quadrillage
+   plus clair. Visé sur les attributs aria-label de Plot, valable pour tous les graphiques. */
+#observablehq-main svg[class^="plot"] g[aria-label$="-axis tick"] { display: none; }
+#observablehq-main svg[class^="plot"] g[aria-label$="-axis tick label"] { fill: #6B7280; font-size: 13px; }
+#observablehq-main svg[class^="plot"] g[aria-label$="-grid"] { stroke: #ECE8DF; stroke-opacity: 1; }
 /* Champs de formulaire des Inputs d'Observable : 40 px de haut au lieu de ~21 px, une
    cible qu'on atteint au doigt. Cases, boutons radio et curseurs gardent leur taille. */
 #observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {

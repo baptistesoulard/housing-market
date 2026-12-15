@@ -425,18 +425,18 @@ const tauxPlot = () => {
     y: {label: "Taux (%)", grid: true, zero: false, tickFormat: (v) => nf1.format(v) + " %"},
     marks: [
       Plot.lineY(rows, {x: (d) => new Date(d.date), y: "modelled", stroke: series.blue,
-                        strokeWidth: 2.2, strokeDasharray: "6 4"}),
+                        strokeWidth: 2, strokeDasharray: "6 4"}),
       Plot.lineY(rows, {x: (d) => new Date(d.date), y: "observed", stroke: donnees.realise,
-                        strokeWidth: 2.4}),
+                        strokeWidth: 2}),
       proj.length ? Plot.lineY(proj, {x: (d) => new Date(d.date), y: "value",
-                                      stroke: donnees.prevision, strokeWidth: 2.4,
+                                      stroke: donnees.prevision, strokeWidth: 2,
                                       strokeDasharray: "3 3"}) : null,
       proj.length ? Plot.dot(proj.slice(-1), {x: (d) => new Date(d.date), y: "value",
                                               fill: donnees.prevision, r: 4.5, stroke: "white",
                                               strokeWidth: 2}) : null,
       proj.length ? Plot.text(proj.slice(-1), {x: (d) => new Date(d.date), y: "value",
                     text: (d) => " " + nf1.format(d.value) + " %", fill: donnees.prevision,
-                    textAnchor: "start", dx: 6, dy: -10, fontWeight: 700}) : null,
+                    textAnchor: "start", dx: 6, dy: -10, fontWeight: 400}) : null,
       // LE REPÈRE ANALYSTE, posé à sa date. Un point isolé et non un prolongement de
       // courbe : son horizon (fin 2027) est bien au-delà du dernier mois que nos taux de
       // marché publiés déterminent (janvier 2027), et tracer un trait entre les deux
@@ -447,13 +447,13 @@ const tauxPlot = () => {
                     fill: series.violet, r: 5, stroke: "white", strokeWidth: 2}) : null,
       B2 && depuis([B2]).length ? Plot.text([B2], {x: (d) => new Date(d.date), y: "valeur",
                     text: (d) => nf1.format(d.valeur) + " %", fill: series.violet,
-                    dy: -12, fontWeight: 700}) : null,
+                    dy: -12, fontWeight: 400}) : null,
       // L'étiquette de fin du RÉEL doit viser le dernier mois RÉELLEMENT observé, pas la
       // dernière ligne : depuis que la courbe brute se prolonge, les derniers points ont
       // un `observed` nul et l'étiquette se serait affichée « NaN % » dans le vide.
       Plot.text(histo(R.series).slice(-1), {x: (d) => new Date(d.date), y: "observed",
                 text: (d) => " " + nf1.format(d.observed) + " %", fill: donnees.realise,
-                textAnchor: "start", dx: 6, dy: 12, fontWeight: 700}),
+                textAnchor: "start", dx: 6, dy: 12, fontWeight: 400}),
       Plot.crosshairX(rows, {x: (d) => new Date(d.date), y: "modelled", color: ui.subtle}),
       Plot.tip(rows, Plot.pointerX({
         x: (d) => new Date(d.date), y: "modelled", ...TIP,

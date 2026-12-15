@@ -195,8 +195,8 @@ if (P && P.available) {
       y: {label: "Ventes sur 12 mois", grid: true, zero: false, tickFormat: (v) => nf0.format(v)},
       marks: [
         Plot.areaY(bande, {x: "date", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}),
-        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
-        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "5 3"}),
+        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5 3"}),
         // Le dernier chiffre publié, nommé : c'est la frontière entre ce qu'on sait et ce
         // que le modèle annonce.
         Plot.ruleX([projete[0]], {x: "date", stroke: ui.subtle, strokeDasharray: "2 3"}),
@@ -206,7 +206,7 @@ if (P && P.available) {
         // retrouve ainsi à sa place.
         Plot.dot(cible, {x: "date", y: "v", r: 4.5, fill: donnees.prevision, stroke: "white", strokeWidth: 2}),
         // Ancrée à GAUCHE du point : à droite, elle sortait du cadre sur téléphone.
-        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 700, fill: donnees.prevision, fontSize: 14,
+        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 400, fill: donnees.prevision, fontSize: 14,
                           stroke: "white", strokeWidth: 4, paintOrder: "stroke",
                           text: (d) => `${V.target_month} : ≈ ${k1(d.v)}`}),
         // Le repère FNAIM : un segment sur décembre, jamais une courbe — leur chiffre est un
@@ -527,11 +527,11 @@ if (sc) {
           domain: [Math.min(...observe.map((d) => d.v), ...projete.map((d) => d.v), sc.scenario) * 0.97,
                    Math.max(...observe.map((d) => d.v), ...projete.map((d) => d.v), sc.scenario) * 1.03]},
       marks: [
-        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2.4}),
-        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "5 3"}),
+        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5 3"}),
         ecart ? Plot.ruleX([{date: fin}], {x: "date", y1: sc.centrale, y2: sc.scenario, stroke: series.gold, strokeWidth: 2}) : null,
         Plot.dot([{date: fin, v: sc.scenario}], {x: "date", y: "v", r: 6, fill: series.gold, stroke: "white", strokeWidth: 2}),
-        Plot.text([{date: fin, v: sc.scenario}], {x: "date", y: "v", dx: 10, textAnchor: "start", fontWeight: 700,
+        Plot.text([{date: fin, v: sc.scenario}], {x: "date", y: "v", dx: 10, textAnchor: "start", fontWeight: 400,
           fill: series.gold, text: (d) => `≈ ${k1(d.v)}`}),
       ].filter(Boolean),
     }),

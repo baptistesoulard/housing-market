@@ -117,7 +117,7 @@ const courbeTransformation = (w) => cadreGraphique({
               {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
                dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 14}),
     Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
-                         stroke: series.violet, strokeWidth: 2.2}),
+                         stroke: series.violet, strokeWidth: 2}),
     Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
                                              fill: series.violet, r: 4.5,
                                              stroke: "white", strokeWidth: 2}),
@@ -148,7 +148,7 @@ function eclnDelai(w) {
   const plot = Plot.plot({...(w ? {width: w} : {}), height: 320, marginLeft: 48, marginRight: 60, y: {label: "Mois", grid: true, zero: true}, x: {label: null},
     marks: [
       Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.ink, fillOpacity: 0.12}),
-      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.ink, strokeWidth: 2.4}),
+      Plot.lineY(rows, {x: "_x", y: "delai_mois", stroke: series.ink, strokeWidth: 2}),
       Plot.ruleY([24], {stroke: "grey", strokeDasharray: "4,4"}),
       Plot.text([{x: rows.at(-1)._x, y: 24}], {x: "x", y: "y", text: () => "≈ 2 ans", dy: -8, fill: "grey"}),
       Plot.tip(rows, Plot.pointerX({x: "_x", y: "delai_mois", ...TIP, title: (d) => `${fmtMonthFR(d._x)}\n${nf0.format(d.delai_mois)} mois`})),
@@ -410,7 +410,7 @@ if (TR && TR.lag_profile.length) display(cadreGraphique({
   // libellé de l'axe Y, rendu par Plot juste au-dessus du cadre au même endroit.
   y: {label: "R² du lien permis → chantiers", grid: true, zero: true, domain: [0, TR.lag_profile[0].r2 * 1.2]},
   marks: [
-    Plot.lineY(TR.lag_profile, {x: "lag", y: "r2", stroke: series.ink, strokeWidth: 2.2}),
+    Plot.lineY(TR.lag_profile, {x: "lag", y: "r2", stroke: series.ink, strokeWidth: 2}),
     Plot.dot(TR.lag_profile.slice(0, 1), {x: "lag", y: "r2", fill: series.ink, r: 5.5}),
     Plot.text(TR.lag_profile.slice(0, 1), {x: "lag", y: "r2", dy: -14, dx: 6,
               text: () => "maximum à 0 mois", fill: series.ink, fontWeight: 600,

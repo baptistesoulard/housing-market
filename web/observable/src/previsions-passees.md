@@ -117,7 +117,7 @@ display(cadreGraphique({
     encours.length ? Plot.line(encours, {x: "date", y: "predicted", stroke: donnees.prevision,
                                          strokeWidth: 2, strokeDasharray: "5 3"}) : null,
     ...spotChoix.flatMap((c) => [
-      Plot.line(c.rows, {x: "date", y: "value", stroke: c.color, strokeWidth: 2.5}),
+      Plot.line(c.rows, {x: "date", y: "value", stroke: c.color, strokeWidth: 2}),
       Plot.dot([c.rows[0]], {x: "date", y: "value", r: 4, fill: c.color,
                              stroke: "white", strokeWidth: 2}),
     ]),
@@ -125,7 +125,7 @@ display(cadreGraphique({
       x: "date", y: "value", ...TIP, title: (r) => `Millésime ${r.nom}\n${fmtMonthFR(r.date)} : ${nf0.format(r.value)}`,
     })) : null,
     // Le réalisé passe DERNIER : il doit rester lisible par-dessus le nuage.
-    Plot.line(reel, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.5}),
+    Plot.line(reel, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2}),
     Plot.dot([dernierReel], {x: "date", y: "value", r: 4.5, fill: donnees.realise,
                              stroke: "white", strokeWidth: 2}),
     Plot.crosshairX(reel, {x: "date", y: "value", color: ui.subtle}),
@@ -225,7 +225,7 @@ function courbeHorizon(w) {
       Plot.dot(parHorizon, {x: "horizon", y: "valeur", fill: "serie", r: 3}),
       // Étiquettes en bout de ligne : l'identité ne repose jamais sur la seule couleur.
       Plot.text(finLignes, {x: "horizon", y: "valeur", text: (r) => ` ${nf1.format(r.valeur)} %`,
-                            fill: "serie", textAnchor: "start", dx: 6, fontWeight: 600}),
+                            fill: "serie", textAnchor: "start", dx: 6, fontWeight: 400}),
       Plot.crosshairX(parHorizon, {x: "horizon", y: "valeur", color: ui.subtle}),
       Plot.tip(parHorizon, Plot.pointerX({
         x: "horizon", y: "valeur", ...TIP,
@@ -499,7 +499,7 @@ if (CMP_TRAJ.length) {
       Plot.line(lignes, {x: "date", y: "value", z: "serie",
                          stroke: (r) => CMP_COULEURS[r.cle], strokeWidth: 2,
                          strokeDasharray: "5 3"}),
-      Plot.line(reelFenetre, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2.5}),
+      Plot.line(reelFenetre, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2}),
       Plot.tip(lignes, Plot.pointer({x: "date", y: "value", ...TIP,
         title: (r) => `${moisFR(r.date.toISOString().slice(0, 10))}\n${r.serie} : ${nf0.format(r.value)}`})),
     ],

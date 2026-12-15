@@ -1450,3 +1450,12 @@ Carte (damier en relief), Télécharger (plateau, feuille, flèche) ; Méthode r
 Prévision. « · France entière » n'est ajouté au surtitre que pour les quatre marchés
 (`.hm-picto-page` l'exclut). Sur les pages sans `hm-page-une` (Carte, Télécharger, Méthode),
 le pictogramme reste au-dessus du titre, à 64 px.
+
+## 2026-12-15 — Graphiques allégés (maquette validée par Baptiste)
+
+Courbes à 2 px (1,5 px pour la capacité d'emprunt de l'accessibilité, qui passe derrière le
+prix), étiquettes de fin en graisse normale, axes sans tirets (CSS global sur les
+`aria-label` de Plot, `observablehq.config.js`), chiffres d'axe gris à 13 px, quadrillage
+`#ECE8DF`. Sur l'accessibilité, « −4 % » sort des courbes : accolade à droite des points
+finaux, colonne prix / écart / capacité. Rendu non vérifié en session (pas de build local) :
+à relire sur une branche `site/**`.
