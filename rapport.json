@@ -1,0 +1,16 @@
+[
+ {
+  "page": "/departement/74",
+  "format": "bureau",
+  "capture": "departement_74-bureau.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ },
+ {
+  "page": "/departement/74",
+  "format": "mobile",
+  "capture": "departement_74-mobile.png",
+  "cellules_en_echec": 0,
+  "erreurs": []
+ }
+]
