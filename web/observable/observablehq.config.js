@@ -270,9 +270,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
    de la prévision. */
 #observablehq-main:has(> .hm-page-une) > h1 { font-family: var(--hm-font-sans); font-size: 0.78rem;
   font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hm-muted);
-  margin: 0 0 0.8rem; min-height: 32px; display: flex; align-items: center; }
+  margin: 0 0 0.8rem; min-height: 32px; line-height: 1.35; padding-top: 0.35rem; }
 /* Entête (maquette du 2026-12-15) : le pictogramme réduit à côté du surtitre, qui dit l'échelle. */
-#observablehq-main:has(.hm-picto-tete) > h1::after { content: " · France entière"; white-space: pre; }
+#observablehq-main:has(.hm-picto-tete) > h1::after { content: " · France entière"; white-space: nowrap; }
 .observablehq:has(> .hm-picto-tete) { float: left; margin: 0 0.6rem 0 0; }
 .hm-picto-tete { width: 32px; height: 32px; }
 .hm-une { clear: both; }
