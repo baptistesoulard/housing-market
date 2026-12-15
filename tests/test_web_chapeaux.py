@@ -79,6 +79,8 @@ def test_entete_des_pages_au_chapeau_court_place_fraicheur_et_liens_autour_du_ch
     """Maquette du 2026-12-15 : étiquettes de fraîcheur AVANT le chapeau court, liens « Voir aussi »
     en pastilles APRÈS ; une seconde passe ne duplique rien."""
     html0 = _HTML.replace("<!-- note de travail -->", '<p class="hm-lead-court">Chapeau court.</p>')
+    # Le code des cellules est recopié avant <main> : un chapeau court y figure aussi (cas du neuf).
+    html0 = html0.replace("</head>", '<script>html`<p class="hm-lead-court">dans le code</p>`</script></head>')
     (tmp_path / "neuf.html").write_text(html0, encoding="utf-8")
     for _ in range(2):
         out = subprocess.run([NODE, str(WEB / "scripts" / "postbuild.mjs"), str(tmp_path)],
@@ -92,3 +94,4 @@ def test_entete_des_pages_au_chapeau_court_place_fraicheur_et_liens_autour_du_ch
         assert "Mis à jour le" in html and "Voir aussi" in html
         assert "<!--:5f3a:-->" in html
         assert "Voir aussi :" not in html
+        assert html.index("hm-fraicheur") > html.index("<main")

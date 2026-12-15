@@ -262,13 +262,20 @@ for (const chemin of PAGES_CHIFFREES) {
   if (!existsSync(file)) continue;
   const html = await readFile(file, "utf-8");
   const net = html.replace(BLOC_RE, "").replace(FRAICHEUR_RE, "").replace(SUITE_RE, "");
-  const entete = LEAD_RE.test(net) ? chapeauEntete(chemin, lire) : null;
+  // Le code des cellules est recopié dans le HTML (un `<p class="hm-lead-court">` peut s'y trouver,
+  // avant `<main>`) : le chapeau court se cherche dans `<main>` seulement.
+  const debutMain = net.search(/<main[\s>]/);
+  const dansMain = debutMain >= 0 && LEAD_RE.test(net.slice(debutMain));
+  const entete = dansMain ? chapeauEntete(chemin, lire) : null;
   let apres;
   if (entete) {
     // Format « titre, sous-titre, chapeau court » : les étiquettes de fraîcheur avant le chapeau,
     // les liens « Voir aussi » après ; le paragraphe pour les robots reste sous le surtitre.
-    apres = net.replace(H1_RE, (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${entete.donnees}<!-- hm:chapeau:fin --></div>`)
+    const tete = net.slice(0, debutMain);
+    const main = net.slice(debutMain)
+      .replace(H1_RE, (h1) => `${h1}\n<div class="hm-chapeau-chiffre">${entete.donnees}<!-- hm:chapeau:fin --></div>`)
       .replace(LEAD_RE, (lead) => `${entete.fraicheur}<!-- hm:fraicheur:fin -->\n${lead}\n${entete.suite}<!-- hm:suite:fin -->`);
+    apres = tete + main;
   } else {
     const corps = chapeauNational(chemin, lire);
     if (!corps) continue;
