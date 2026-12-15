@@ -1459,3 +1459,15 @@ prix), étiquettes de fin en graisse normale, axes sans tirets (CSS global sur l
 `#ECE8DF`. Sur l'accessibilité, « −4 % » sort des courbes : accolade à droite des points
 finaux, colonne prix / écart / capacité. Rendu non vérifié en session (pas de build local) :
 à relire sur une branche `site/**`.
+
+## 2026-12-15 — Chantiers rapportés aux permis : décaler les permis ? Non (mesuré)
+
+Question de Baptiste : le ratio 12 mois / 12 mois a-t-il un sens avec le délai permis → chantier ?
+Mesure sur SIT@DEL France 2002-2026 (permis décalés de 0 à 18 mois) : le lien avec les chantiers
+sur 12 mois est le plus fort à 0 mois (corrélation en niveau 0,95 ; 0,75 à 9 mois ; 0,34 à
+18 mois ; idem sur 2010-19) et la dispersion du ratio est minimale à 0 (écart-type 4,8 pts ;
+9,4 pts à 9 mois). Cohérent avec le profil R² déjà publié sur la page Neuf. Le ratio décalé est
+donc REFUSÉ ; le ratio reste un indicateur de régime. Extrêmes : 98 % en mars 2021 (rebond
+après le creux Covid), 69 % en octobre 2025. Corrigé : étiquette « moyenne 2010-19 » déplacée
+(chevauchait la courbe) et un paragraphe de « Limites » sur le décalage. Rendu non vérifié
+en session : à relire via une branche `site/**`.

@@ -113,9 +113,11 @@ const courbeTransformation = (w) => cadreGraphique({
       tickFormat: (v) => nf0.format(v) + " %"},
   marks: [
     Plot.ruleY([TR.moyenne], {stroke: ui.subtle, strokeDasharray: "4 3"}),
-    Plot.text([{x: new Date(TR.rows[0].date), y: TR.moyenne}],
-              {x: "x", y: "y", text: () => `moyenne ${TR.ref_label} ${nf1.format(TR.moyenne)} %`,
-               dy: -8, dx: 4, textAnchor: "start", fill: ui.subtle, fontSize: 14}),
+    // Étiquette posée là où la courbe est loin sous la moyenne (2022-2025), au-dessus du
+    // trait : à gauche elle chevauchait la courbe, qui croise la moyenne presque partout.
+    Plot.text([{x: new Date("2022-07-01"), y: TR.moyenne}],
+              {x: "x", y: "y", text: () => `moyenne ${TR.ref_label}\n${nf1.format(TR.moyenne)} %`,
+               dy: -8, textAnchor: "start", lineAnchor: "bottom", fill: ui.subtle, fontSize: 14}),
     Plot.lineY(TR.rows, {x: (d) => new Date(d.date), y: "taux",
                          stroke: series.violet, strokeWidth: 2}),
     Plot.dot([TR.rows[TR.rows.length - 1]], {x: (d) => new Date(d.date), y: "taux",
@@ -446,7 +448,10 @@ if (TR) display(html`<details class="hm-howto">
   <p><b>Limites du taux de transformation lui-même.</b> Il rapporte deux flux mesurés sur
   la même fenêtre de douze mois, alors que les chantiers d'un mois donné proviennent
   d'autorisations réparties sur plusieurs mois antérieurs : le ratio n'est donc pas un taux
-  de conversion projet par projet, mais un indicateur de régime. Il peut dépasser 100 %
+  de conversion projet par projet, mais un indicateur de régime. Décaler les permis de quelques
+  mois n'y change rien : testé de 0 à 18 mois, le rapport est le plus stable, et le lien le
+  plus fort, sans décalage. Ses grands écarts (rebond après le creux de 2020, repli récent)
+  sont ceux du cycle, pas un taux d'abandon. Il peut dépasser 100 %
   quand un stock d'autorisations anciennes se débloque, et une autorisation abandonnée
   n'est jamais retirée de la série. Il se lit en tendance et par rapport à sa moyenne, pas
   comme une probabilité.</p>
