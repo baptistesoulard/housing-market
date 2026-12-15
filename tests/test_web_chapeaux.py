@@ -89,8 +89,9 @@ def test_entete_des_pages_au_chapeau_court_place_fraicheur_et_liens_autour_du_ch
         html = (tmp_path / "neuf.html").read_text(encoding="utf-8")
         assert html.count('class="hm-fraicheur"') == html.count('class="hm-suite"') == 1
         assert html.count('class="hm-chapeau-chiffre"') == 1
-        assert html.index("hm-chapeau-chiffre") < html.index("hm-fraicheur") < html.index("hm-lead-court") \
-            < html.index("hm-suite")
+        main = html[html.index("<main"):]
+        assert main.index("hm-chapeau-chiffre") < main.index("hm-fraicheur") < main.index("hm-lead-court") \
+            < main.index("hm-suite")
         assert "Mis à jour le" in html and "Voir aussi" in html
         assert "<!--:5f3a:-->" in html
         assert "Voir aussi :" not in html
