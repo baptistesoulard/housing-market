@@ -164,6 +164,42 @@ def append_hw(archive: pd.DataFrame, rows: pd.DataFrame) -> tuple[pd.DataFrame, 
     return out.sort_values(["data_vintage", "horizon"]).reset_index(drop=True), True
 
 
+#: Le fondu Holt-Winters → modèle, mesuré le 2026-12-16 (`bench/mesure_fondu_hw.py`, journal
+#: 06) : poids de Holt-Winters `FONDU_W_MAX * max(0, 1 - (h-1)/FONDU_MOIS)`. Gain en rétro
+#: sur les deux moitiés de l'historique, rien de perdu à 13-18 mois. La longueur a été choisie
+#: après avoir vu les résultats : c'est l'archive en direct qui le jugera. NON PUBLIÉ : le
+#: mélange se recalcule à la lecture à partir de deux lignes déjà figées (la première passe du
+#: modèle, la ligne Holt-Winters du millésime) ; il n'a donc pas d'archive propre.
+FONDU_W_MAX = 0.5
+FONDU_MOIS = 12
+
+
+def poids_fondu(horizon) -> np.ndarray:
+    h = np.asarray(horizon, dtype=float)
+    return FONDU_W_MAX * np.clip(1 - (h - 1) / FONDU_MOIS, 0, None)
+
+
+def fondu_hw(modele: pd.DataFrame, hw: pd.DataFrame) -> pd.DataFrame:
+    """Le mélange modèle + Holt-Winters, millésime par millésime, horizon par horizon.
+
+    `modele` : lignes `archive` du modèle publié (on garde la PREMIÈRE passe de chaque
+    millésime, comme `page_archive._premiere_passe`) ; `hw` : l'archive en direct de
+    Holt-Winters. Seuls les millésimes présents des deux côtés sont mélangés. Rend les
+    colonnes de `modele` avec `predicted` remplacé par le mélange et `lo`/`hi` vides (une
+    moyenne de deux trajectoires n'a pas la bande du modèle)."""
+    if modele.empty or hw.empty:
+        return modele.iloc[0:0].copy()
+    premier = modele.groupby("data_vintage")["run_date"].transform("min")
+    m = modele[modele["run_date"] == premier]
+    j = m.merge(hw[["data_vintage", "horizon", "predicted"]].rename(columns={"predicted": "hw"}),
+                on=["data_vintage", "horizon"], how="inner")
+    w = poids_fondu(j["horizon"])
+    j["predicted"] = (1 - w) * j["predicted"] + w * j["hw"]
+    j["lo"] = np.nan
+    j["hi"] = np.nan
+    return j.drop(columns="hw").reset_index(drop=True)
+
+
 # --------------------------------------------------------------------- construction
 def snapshot_rows(projection: dict, model: dict, *, run_date, data_vintage,
                   kind: str = "archive") -> pd.DataFrame:
@@ -530,6 +566,11 @@ def main(argv=None) -> int:
         import queries as q
 
         realized = q.transactions_run_rate(q.open_warehouse())
+        melange = fondu_hw(archive[archive["kind"] == "archive"], read_hw())
+        if len(melange):
+            ev = evaluate(melange, realized)
+            print(f"\n=== fondu Holt-Winters (non publié) — {len(melange)} ligne(s) ===")
+            print(by_horizon(ev).to_string(index=False) if len(ev) else "aucun mois échu")
         for kind in ("archive", "retro"):
             subset = archive[archive["kind"] == kind]
             table = by_horizon(evaluate(subset, realized))

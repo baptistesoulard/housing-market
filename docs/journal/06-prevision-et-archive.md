@@ -1269,3 +1269,41 @@ dit. L'accueil générait « …, et la page le dit » derrière la phrase de ba
 fausse dans le nouveau cas : phrase statique réécrite, contre-épreuve du test corrigée (une
 bascule à 1 mois et à −1 donnaient la même phrase).
 
+
+## 2026-12-16 — Lissage exponentiel et ARIMA face au modèle, et un fondu Holt-Winters suivi en direct
+
+**Question** : un modèle de lissage exponentiel ou un ARIMA fait-il mieux que le modèle
+publié, ou en combinaison ? Mesure sur le protocole du banc d'essai (213 millésimes depuis
+2009, horizons 1-18, cumul 12 mois), contre les lignes `retro` du modèle ACTUEL (avec le
+court terme du 2026-12-12 : les chiffres d'octobre, 3,9 % à 1-3 mois, sont périmés).
+MAPE par bloc 1-3 / 4-6 / 7-12 / 13-18 :
+
+| | 1-3 | 4-6 | 7-12 | 13-18 |
+|---|---|---|---|---|
+| naïve | 2,21 | 4,98 | 8,47 | 11,80 |
+| modèle publié | 2,09 | 4,41 | 6,08 | 7,07 |
+| ETS amorti sur le cumul | 1,58 | 3,84 | 7,92 | 12,69 |
+| Holt-Winters sur flux | 1,36 | 3,34 | 7,00 | 11,39 |
+| SARIMA (1,1,1)(0,1,1)12 sur flux, log | 1,39 | 3,53 | 7,84 | 13,34 |
+| ARIMA(2,1,1) sur le cumul | 2,11 | 4,83 | 8,34 | 11,74 |
+| moyenne 50/50 modèle + Holt-Winters | 1,40 | 2,83 | 4,81 | 8,08 |
+
+Seuls, les lissages gagnent à 1-6 mois et perdent largement au-delà (ils ne voient pas les
+retournements de taux) ; l'ARIMA sur le cumul n'apporte rien. La moyenne 50/50 gagne
+33 / 36 / 21 % sur les trois premiers blocs et perd 14 % à 13-18. XGBoost : déjà refusé
+(2026-10-17).
+
+**Fondu** (`bench/mesure_fondu_hw.py`) : poids de Holt-Winters 0,5 qui s'éteint
+linéairement sur 12 mois. Rétro : 30 / 26 / 12 / 0 % d'erreur évitée contre le modèle ;
+sur les millésimes depuis 2017 seuls 21 / 17 / 5 / 0 %, sur ceux d'avant 2017 36 / 33 / 17 / 0 %.
+La longueur (12) a été choisie après avoir vu les résultats : un fondu sur 18 mois fait
+un peu mieux à 7-12 mais perd 1 % à 13-18 sur la seconde moitié. Pas une preuve.
+
+**Décision (2026-12-16, « go pour 1 »)** : rien n'est publié ni ajouté au modèle. Le mélange
+se recalcule à la lecture (`forecast_archive.fondu_hw`, première passe du modèle +
+ligne Holt-Winters du même millésime, tous deux déjà figés) : pas d'archive propre, donc
+rien à réécrire. `forecast_archive.py --report` en imprime l'erreur par horizon dès que des
+mois sont échus (Holt-Winters est enregistré depuis le millésime de septembre 2026, les
+premiers mois seront jugés au début de 2027). Critère pour l'adopter : passer la porte
+des corrections sans paramètre (aucune plage dégradée, ≥ 5 % évités sur une) sur l'archive en direct. Publier
+le mélange suppose une maquette (nouvelle courbe) et une série `archive` propre.

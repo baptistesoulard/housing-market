@@ -341,3 +341,38 @@ def test_flux_vers_tx12_identique_au_banc_d_essai():
     out = fa.flux_vers_tx12(obs, prev)
     assert out[0] == obs[-11:].sum() + 100
     assert out[17] == 1200
+
+
+# ---------------------------------------------------------------- fondu Holt-Winters
+def _lignes_modele(vintage, run_date, valeur):
+    return pd.DataFrame({
+        "run_date": run_date, "kind": "archive", "data_vintage": vintage,
+        "target_month": "2026-01-01", "horizon": range(1, 19), "predicted": valeur,
+        "lo": valeur - 1, "hi": valeur + 1, "naive": valeur, "sigma": 1.0})
+
+
+def test_poids_du_fondu_s_eteint_avec_l_horizon():
+    w = fa.poids_fondu([1, 7, 13, 18])
+    assert w[0] == pytest.approx(fa.FONDU_W_MAX)
+    assert w[1] == pytest.approx(fa.FONDU_W_MAX * 0.5)
+    assert w[2] == 0 and w[3] == 0          # rien au-delà de 12 mois : le modèle seul
+
+
+def test_fondu_hw_melange_la_premiere_passe_et_laisse_la_bande_vide():
+    modele = pd.concat([_lignes_modele("2026-09-01", "2026-10-01", 1000.0),
+                        _lignes_modele("2026-09-01", "2026-10-08", 5000.0)])  # passe ultérieure
+    hw = pd.DataFrame({"run_date": "2026-10-01", "data_vintage": "2026-09-01",
+                       "target_month": "2026-01-01", "horizon": range(1, 19),
+                       "predicted": 2000})
+    out = fa.fondu_hw(modele, hw)
+    assert len(out) == 18                    # une seule passe gardée
+    assert out.loc[out.horizon == 1, "predicted"].iloc[0] == pytest.approx(1500.0)
+    assert out.loc[out.horizon == 18, "predicted"].iloc[0] == pytest.approx(1000.0)
+    assert out["lo"].isna().all() and out["hi"].isna().all()
+
+
+def test_fondu_hw_ignore_un_millesime_sans_holt_winters():
+    modele = _lignes_modele("2026-06-01", "2026-07-01", 1000.0)
+    hw = pd.DataFrame({"run_date": "x", "data_vintage": "2026-09-01",
+                       "target_month": "2026-01-01", "horizon": [1], "predicted": 1})
+    assert fa.fondu_hw(modele, hw).empty
