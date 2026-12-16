@@ -290,6 +290,13 @@ Détail et mesures : journal 06.
   `data/archive_ventes_neuf.csv` (première passe par millésime, jamais réécrite) ; la
   rétro-simulation se recalcule à l'export et ne se mêle jamais à elle. Sortie
   `neuf_prevision.json`, HORS compteur « n/9 ».
+- **Les MISES EN CHANTIER ont leur prévision depuis le 2026-12-16** (même module, journal 06) :
+  mêmes deux variations plus la croissance des VENTES sur deux trimestres (elles précèdent les
+  chantiers de un à deux trimestres ; les permis, non), moyennée avec Holt-Winters sur la série
+  SIT@DEL trimestrielle ; archive `data/archive_chantiers.csv`, sortie
+  `neuf_chantiers_prevision.json` (hors compteur). Mesurée sur les deux sous-périodes (avant
+  2020 et depuis), le gain tient dans les deux : à la différence des ventes, il ne dépend pas du
+  seul cycle de taux.
 - **Holt-Winters a son archive EN DIRECT** depuis le 2026-12-06
   (`data/archive_holt_winters.csv`, `forecast_archive.holt_winters_rows`, même
   spécification que le banc d'essai) : une prévision par millésime de données, la

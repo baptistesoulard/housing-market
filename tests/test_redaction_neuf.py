@@ -42,3 +42,16 @@ def test_phrase_moteur_signe_du_mouvement_de_l_oat():
     assert "pèse sur les ventes" in R.phrase_moteur(1.37)
     assert "baisse de l'OAT" in R.phrase_moteur(-0.8) and "soutient" in R.phrase_moteur(-0.8)
     assert "stable" in R.phrase_moteur(0.1)
+
+
+def test_chantiers_titre_et_moteur():
+    nb = "\u00a0"
+    assert R.titre_prevision_chantiers(314000, 328000, "fin septembre 2027", "fin septembre 2026") == \
+        f"Environ 328{nb}000 logements commencés sur douze mois à fin septembre 2027, " \
+        f"contre 314{nb}000 à fin septembre 2026."
+    assert "devraient rester proches" in R.titre_prevision_chantiers(314000, 316000, "fin x", "fin y")
+    m = R.phrase_moteur_chantiers(-0.05, 0.7)
+    assert "ont reculé de 5,0\u00a0%" in m and "freinent les chantiers" in m and "pèse sur les chantiers" in m
+    assert "portent les chantiers" in R.phrase_moteur_chantiers(0.04, 0.0)
+    assert "sont stables" in R.phrase_moteur_chantiers(0.0, 0.0)
+    assert "pèse sur les ventes" in R.phrase_moteur(1.0)           # la cible par défaut ne change pas

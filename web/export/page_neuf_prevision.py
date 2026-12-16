@@ -26,6 +26,30 @@ def _fin_de_trimestre(date) -> str:
     return "fin " + mois_annee(pd.Timestamp(date) + pd.DateOffset(months=2))
 
 
+def construire_chantiers(frames: dict) -> dict | None:
+    """La prévision des mises en chantier de logements (même forme que `construire`).
+
+    Le cumul 4T de la série du site (SIT@DEL, CVS-CJO) est LA série modélisée : pas de
+    changement d'échelle. Les ventes (ECLN brut) n'entrent que comme variation."""
+    if not os.path.exists(fn.CHEMIN_NC):
+        return None
+    chant = fn.charger_chantiers()
+    ventes = fn.charger_nc()["Reservations"]
+    base = fn.construire(chant, fn.oat_trimestrielle(), fn.cumul4(chant),
+                         cols=fn.COLS_CHANTIERS, ventes=ventes)
+    if base is None:
+        return None
+    fin = base["prevision"][-1]
+    base["titre"] = redaction_neuf.titre_prevision_chantiers(
+        base["dernier"]["valeur"], fin["pred"], _fin_de_trimestre(fin["date"]),
+        _fin_de_trimestre(base["dernier"]["date"]))
+    base["moteur"] = redaction_neuf.phrase_moteur_chantiers(
+        base["croissance_ventes_2t"], base["variation_oat"])
+    base["fin_label"] = _fin_de_trimestre(fin["date"])
+    base["source"] = "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site"
+    return base
+
+
 def construire(frames: dict) -> dict | None:
     if not os.path.exists(fn.CHEMIN_NC):
         return None

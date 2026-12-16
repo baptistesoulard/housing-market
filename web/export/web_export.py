@@ -131,11 +131,13 @@ def main():
     # La prévision des ventes de logements neufs : dérivée d'une source hors tuple (ECLN brut
     # depuis 1995), hors compteur elle aussi. Sans modèle estimable, pas de fichier : la page
     # n'affiche pas la section.
-    prevision_neuf = page_neuf_prevision.construire(frames)
-    if prevision_neuf is not None:
-        prevision_neuf["period"] = period
-        if ecrire_si_change(os.path.join(DATA_DIR, "neuf_prevision.json"), prevision_neuf):
-            print("[web_export] neuf_prevision.json mis à jour (dérivé, hors compteur)")
+    for nom, construit in (("neuf_prevision", page_neuf_prevision.construire(frames)),
+                           ("neuf_chantiers_prevision",
+                            page_neuf_prevision.construire_chantiers(frames))):
+        if construit is not None:
+            construit["period"] = period
+            if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), construit):
+                print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
     page_departements.build_departements(con)
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :

@@ -102,3 +102,28 @@ def test_le_job_hebdo_enregistre_la_prevision_neuve():
     assert "python forecast_neuf.py --record" in wf
     assert wf.index("run: python fetch_new_sources.py") < wf.index("run: python forecast_neuf.py --record") \
         < wf.index("run: python web/export/web_export.py")
+
+
+def test_chantiers_les_ventes_entrent_et_la_prevision_a_quatre_horizons(donnees):
+    resa, oat = donnees
+    ch = fn.charger_chantiers()
+    assert ch.index.max() <= pd.Timestamp("2099-01-01") and (ch > 0).all()
+    p = fn.prevoir(ch, oat, cols=fn.COLS_CHANTIERS, ventes=resa)
+    assert list(p["horizon"]) == [1, 2, 3, 4]
+    sans = fn.prevoir(ch, oat, cols=("elan", "dr"))
+    assert not np.allclose(p["modele"], sans["modele"])        # la variable des ventes pèse
+    # Pas de regard vers l'avenir, y compris sur les ventes.
+    t = pd.Timestamp("2018-01-01")
+    a = fn.prevoir(ch, oat, t, cols=fn.COLS_CHANTIERS, ventes=resa)
+    b = fn.prevoir(ch[ch.index <= t], oat[oat.index <= t], t, cols=fn.COLS_CHANTIERS,
+                   ventes=resa[resa.index <= t])
+    pd.testing.assert_frame_equal(a, b)
+
+
+def test_chantiers_porte_d_entree_sur_les_trois_plages(donnees):
+    resa, oat = donnees
+    rt = fn.retro(fn.charger_chantiers(), oat, cols=fn.COLS_CHANTIERS, ventes=resa)
+    f = fn.fiabilite(rt)
+    assert all(1 - x["erreur"] / x["erreur_naive"] >= 0.05 for x in f)
+    sp = fn.evite_par_periode(rt)
+    assert all(x["evite"] > 5 for x in sp)       # le gain tient avant ET depuis 2020

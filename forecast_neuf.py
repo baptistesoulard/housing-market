@@ -29,6 +29,11 @@ import pandas as pd
 RACINE = os.path.dirname(os.path.abspath(__file__))
 CHEMIN_NC = os.path.join(RACINE, "data_manual_input", "ecln-nouvelle-construction-brut.csv")
 CHEMIN_MACRO = os.path.join(RACINE, "data", "macro.csv")
+CHEMIN_SITADEL = os.path.join(RACINE, "data", "sitadel.csv")
+ARCHIVE_CHANTIERS_PATH = os.path.join(RACINE, "data", "archive_chantiers.csv")
+#: Le modèle des chantiers ajoute aux deux variations des ventes la croissance des ventes
+#: neuves sur deux trimestres (elles précèdent les chantiers de un à deux trimestres).
+COLS_CHANTIERS = ("elan", "gv2", "dr")
 ARCHIVE_PATH = os.path.join(RACINE, "data", "archive_ventes_neuf.csv")
 COLONNES = ["run_date", "data_vintage", "target_quarter", "horizon", "predicted", "lo", "hi",
             "naive"]
@@ -48,6 +53,16 @@ def charger_nc(path: str = CHEMIN_NC) -> pd.DataFrame:
     return df.astype(float)
 
 
+def charger_chantiers(path: str = CHEMIN_SITADEL) -> pd.Series:
+    """Logements commencés par trimestre (France, tous types, CVS-CJO). Un trimestre auquel
+    manque un mois n'est PAS publié : sa somme serait fausse."""
+    s = pd.read_csv(path, parse_dates=["Date"])
+    s = s[(s["Region"] == "France") & (s["Department"] == "France")]
+    mensuel = s.groupby("Date")["MisesEnChantier"].sum().sort_index()
+    q = mensuel.resample("QS").agg(["sum", "count"])
+    return q.loc[q["count"] == 3, "sum"].astype(float)
+
+
 def oat_trimestrielle(path: str = CHEMIN_MACRO) -> pd.Series:
     """OAT 10 ans, moyenne trimestrielle (les mois publiés du trimestre)."""
     m = pd.read_csv(path, parse_dates=["Date"]).set_index("Date").sort_index()
@@ -63,15 +78,21 @@ def _ols(X: np.ndarray, y: np.ndarray) -> np.ndarray:
     return np.linalg.lstsq(X1, y, rcond=None)[0]
 
 
-def variables(c4: pd.Series, oat: pd.Series) -> pd.DataFrame:
-    """Les deux variations qui portent la prévision (échelle sans unité).
+def variables(c4: pd.Series, oat: pd.Series, ventes: pd.Series | None = None) -> pd.DataFrame:
+    """Les variations qui portent la prévision (échelle sans unité).
 
     `elan` : log du cumul 4T moins sa valeur deux trimestres plus tôt.
-    `dr`   : OAT du trimestre moins l'OAT quatre trimestres plus tôt, en points."""
+    `dr`   : OAT du trimestre moins l'OAT quatre trimestres plus tôt, en points.
+    `gv2`  : (si `ventes`) log du cumul 4T des réservations moins sa valeur deux trimestres
+             plus tôt — les ventes précèdent les chantiers de un à deux trimestres."""
     lc = np.log(c4)
     idx = c4.index.union(oat.index)
     o = oat.reindex(idx)
-    return pd.DataFrame({"elan": (lc - lc.shift(2)).reindex(idx), "dr": o - o.shift(4)})
+    out = pd.DataFrame({"elan": (lc - lc.shift(2)).reindex(idx), "dr": o - o.shift(4)})
+    if ventes is not None:
+        lv = np.log(cumul4(ventes.dropna()))
+        out["gv2"] = (lv - lv.shift(2)).reindex(idx)
+    return out
 
 
 def holt_winters_c4(resa: pd.Series, horizon: int = HORIZON) -> np.ndarray:
@@ -87,7 +108,8 @@ def holt_winters_c4(resa: pd.Series, horizon: int = HORIZON) -> np.ndarray:
     return np.array([serie[i:i + 4].sum() for i in range(horizon)])
 
 
-def prevoir(resa: pd.Series, oat: pd.Series, t=None, horizon: int = HORIZON) -> pd.DataFrame | None:
+def prevoir(resa: pd.Series, oat: pd.Series, t=None, horizon: int = HORIZON,
+            cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> pd.DataFrame | None:
     """Prévision du cumul 4T à t+1..t+horizon trimestres, avec les seules données ≤ t.
 
     Rend un DataFrame [horizon, date, modele, hw, predicted] ou None si l'estimation est
@@ -98,8 +120,10 @@ def prevoir(resa: pd.Series, oat: pd.Series, t=None, horizon: int = HORIZON) -> 
     c4 = cumul4(resa)
     if c4.empty or c4.index.max() != t:
         return None
-    V = variables(c4, oat[oat.index <= t])
-    if t not in V.index or V.loc[t].isna().any():
+    V = variables(c4, oat[oat.index <= t],
+                  None if ventes is None else ventes[ventes.index <= t])
+    cols = list(cols)
+    if t not in V.index or V.loc[t, cols].isna().any():
         return None
     lc = np.log(c4)
     hw = holt_winters_c4(resa, horizon)
@@ -107,20 +131,21 @@ def prevoir(resa: pd.Series, oat: pd.Series, t=None, horizon: int = HORIZON) -> 
     for h in range(1, horizon + 1):
         y = lc.shift(-h) - lc
         connus = y.index[y.index + pd.DateOffset(months=3 * h) <= t]     # issue connue à t
-        D = V[["elan", "dr"]].reindex(connus).join(y.rename("y")).dropna()
+        D = V[cols].reindex(connus).join(y.rename("y")).dropna()
         if len(D) < MIN_ESTIMATION:
             return None
-        b = _ols(D[["elan", "dr"]].values, D["y"].values)
-        modele = float(c4.iloc[-1] * np.exp(b[0] + b[1] * V.loc[t, "elan"] + b[2] * V.loc[t, "dr"]))
+        b = _ols(D[cols].values, D["y"].values)
+        modele = float(c4.iloc[-1] * np.exp(b[0] + float(np.dot(b[1:], V.loc[t, cols].values))))
         lignes.append({"horizon": h, "date": t + pd.DateOffset(months=3 * h),
                        "modele": modele, "hw": float(hw[h - 1]),
                        "predicted": (modele + float(hw[h - 1])) / 2,
-                       "coef_dr": float(b[2])})
+                       "coef_dr": float(b[1 + cols.index("dr")]) if "dr" in cols else 0.0})
     return pd.DataFrame(lignes)
 
 
 def retro(resa: pd.Series, oat: pd.Series, depuis: str = RETRO_DEPUIS,
-          horizon: int = HORIZON) -> pd.DataFrame:
+          horizon: int = HORIZON, cols: tuple = ("elan", "dr"),
+          ventes: pd.Series | None = None) -> pd.DataFrame:
     """Rétro-simulation : un millésime par trimestre, tronqué au millésime, jugé sur le réalisé
     courant. Colonnes : vintage, horizon, predicted, naive, realise. Jamais mêlée aux lignes
     de l'archive en direct (deux natures, CLAUDE.md)."""
@@ -128,7 +153,7 @@ def retro(resa: pd.Series, oat: pd.Series, depuis: str = RETRO_DEPUIS,
     c4 = cumul4(resa)
     lignes = []
     for t in c4.index[c4.index >= pd.Timestamp(depuis)]:
-        p = prevoir(resa, oat, t, horizon)
+        p = prevoir(resa, oat, t, horizon, cols, ventes)
         if p is None:
             continue
         for r in p.itertuples():
@@ -182,16 +207,17 @@ def evite_par_periode(rt: pd.DataFrame, coupure: str = "2020-01-01") -> list[dic
     return out
 
 
-def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series) -> dict | None:
+def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series,
+               cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> dict | None:
     """Tout ce que la page affiche, en unités de la SÉRIE DU SITE.
 
     `site_c4` : cumul 4T des réservations particuliers CVS-CJO du site (ECLN, 2017-).
     La croissance prévue de la nouvelle construction (brute) s'applique à son dernier point.
     Rend None si le modèle ne peut pas être estimé : la page n'affiche alors rien."""
-    p = prevoir(resa_nc, oat)
+    p = prevoir(resa_nc, oat, cols=cols, ventes=ventes)
     if p is None or site_c4.empty:
         return None
-    rt = retro(resa_nc, oat)
+    rt = retro(resa_nc, oat, cols=cols, ventes=ventes)
     if rt.empty:
         return None
     bd = bande(rt)
@@ -206,7 +232,10 @@ def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series) -> dict |
                      "lo": r.predicted * np.exp(lo_off) * k,
                      "hi": r.predicted * np.exp(hi_off) * k})
     oat_q = oat.dropna()
-    dr = float(variables(cumul4(resa_nc.dropna()), oat_q).loc[resa_nc.dropna().index.max(), "dr"])
+    V = variables(cumul4(resa_nc.dropna()), oat_q, ventes)
+    t_der = resa_nc.dropna().index.max()
+    dr = float(V.loc[t_der, "dr"])
+    gv2 = float(V.loc[t_der, "gv2"]) if "gv2" in V else None
     return {
         "dernier": {"date": site_c4.index[-1].strftime("%Y-%m-%d"), "valeur": dernier},
         "historique": [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
@@ -217,6 +246,7 @@ def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series) -> dict |
         "millesimes": int(rt["vintage"].nunique()),
         "depuis": pd.Timestamp(RETRO_DEPUIS).strftime("%Y-%m-%d"),
         "variation_oat": dr,
+        "croissance_ventes_2t": gv2,
         "coef_oat_4t": float(p.loc[p["horizon"] == 4, "coef_dr"].iloc[0]),
         "vintage": resa_nc.dropna().index.max().strftime("%Y-%m-%d"),
     }
@@ -229,10 +259,11 @@ def lire_archive(path: str = ARCHIVE_PATH) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def lignes_du_jour(resa_nc: pd.Series, oat: pd.Series, run_date) -> pd.DataFrame | None:
-    """La prévision du jour, en cumul 4T de la nouvelle construction (l'unité du modèle)."""
-    p = prevoir(resa_nc, oat)
-    rt = retro(resa_nc, oat)
+def lignes_du_jour(resa_nc: pd.Series, oat: pd.Series, run_date,
+                   cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> pd.DataFrame | None:
+    """La prévision du jour, en cumul 4T de la série modélisée (l'unité du modèle)."""
+    p = prevoir(resa_nc, oat, cols=cols, ventes=ventes)
+    rt = retro(resa_nc, oat, cols=cols, ventes=ventes)
     if p is None or rt.empty:
         return None
     bd = bande(rt)
@@ -258,24 +289,39 @@ def ajouter_si_nouveau(archive: pd.DataFrame, lignes: pd.DataFrame) -> tuple[pd.
     return pd.concat([archive, lignes], ignore_index=True), True
 
 
+def _enregistrer(nom: str, lignes, chemin: str) -> None:
+    if lignes is None:
+        print(f"[forecast_neuf] {nom} : modèle non calibrable aujourd'hui, rien d'enregistré")
+        return
+    archive, change = ajouter_si_nouveau(lire_archive(chemin), lignes)
+    if change:
+        archive.to_csv(chemin, index=False)
+        print(f"[forecast_neuf] {nom} : millésime {lignes['data_vintage'].iloc[0]} enregistré")
+    else:
+        print(f"[forecast_neuf] {nom} : millésime déjà enregistré, rien de neuf")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--record", action="store_true", help="enregistre la prévision du jour")
+    ap.add_argument("--record", action="store_true", help="enregistre les prévisions du jour")
     a = ap.parse_args(argv)
     if not a.record:
         ap.print_help()
         return 0
+    # SIT@DEL et la macro sont des CSV DÉRIVÉS : on les rafraîchit (comme forecast_archive
+    # --record) pour ne pas enregistrer la prévision d'une semaine en retard.
+    try:
+        from data_manager import DataManager
+        DataManager().load_or_generate_all()
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[forecast_neuf] rafraîchissement des dérivés impossible ({e}) : copie versionnée")
     resa = charger_nc()["Reservations"]
-    lignes = lignes_du_jour(resa, oat_trimestrielle(), pd.Timestamp.today())
-    if lignes is None:
-        print("[forecast_neuf] modèle non calibrable aujourd'hui : rien enregistré")
-        return 0
-    archive, change = ajouter_si_nouveau(lire_archive(), lignes)
-    if change:
-        archive.to_csv(ARCHIVE_PATH, index=False)
-        print(f"[forecast_neuf] millésime {lignes['data_vintage'].iloc[0]} enregistré")
-    else:
-        print("[forecast_neuf] millésime déjà enregistré : rien de neuf")
+    oat = oat_trimestrielle()
+    today = pd.Timestamp.today()
+    _enregistrer("ventes", lignes_du_jour(resa, oat, today), ARCHIVE_PATH)
+    _enregistrer("chantiers", lignes_du_jour(charger_chantiers(), oat, today,
+                                             cols=COLS_CHANTIERS, ventes=resa),
+                 ARCHIVE_CHANTIERS_PATH)
     return 0
 
 

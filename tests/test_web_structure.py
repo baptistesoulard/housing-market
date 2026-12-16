@@ -272,7 +272,7 @@ def test_la_page_neuf_publie_sa_formule_et_ses_limites():
         "un ratio publié sans son calcul n'est pas vérifiable")
     for attendu, pourquoi in [
         ("lag_profile", "la preuve que les permis n'ont pas d'avance"),
-        ("ne publie pas de prévision", "l'explication du modèle écarté"),
+        ("Pourquoi les permis ne prévoient pas les chantiers", "l'explication du modèle écarté"),
         ("Limites du taux de transformation", "les limites de l'indicateur"),
         ("gate", "le chiffre de la mesure qui a écarté le modèle"),
     ]:

@@ -1395,3 +1395,20 @@ CALCULÉE à chaque export (`evite_par_periode`, 7-12 mois : ~5 % avant 2020, ~3
 lue par la page, pas gelée dans une phrase. Le rendu n'a pas été vérifié sur le site construit
 (build impossible dans le cloud : cdn.jsdelivr.net) : seule la courbe a été rendue isolément avec
 Plot. À vérifier via `apercu-rendu.yml` sur une branche `site/**`.
+
+### Les mises en chantier (2026-12-16, même jour)
+
+Demande : « restons sur les mises en chantier ». Les ventes précèdent les chantiers (corrélation
+des croissances sur un an maximale à +1 trimestre, 0,79 pour collectif + résidences ; les permis
+ont leur maximum à 0). Banc trimestriel, 58 millésimes 2012-T1 → 2026-T2, cible : cumul 4T des
+logements commencés (SIT@DEL). Erreur évitée face à la reconduction, plages 1-3 / 4-6 / 7-12 /
+13-18 mois : Holt-Winters seul 47 / 40 / 26 / 17 % ; **moyenne 50/50 de la régression directe
+{élan, croissance des ventes sur 2 trimestres, variation d'OAT sur un an} et de Holt-Winters :
+46 / 44 / 35 / 31 %**, sens juste 81 / 81 / 78 / 71 %. Par sous-période, à 7-12 mois : avant 2020
++38 % (HW seul +19), depuis 2020 +34 % (HW seul +32). Les ventes seules ajoutent surtout avant
+2020 ; l'OAT surtout depuis ; l'union tient dans les deux, d'où ce choix (11 spécifications
+essayées : réserve de sélection, mais union de deux moteurs identifiés séparément). Publié :
+quatre trimestres. Prévision au 2026-12-16 : ~328 000 logements commencés sur 12 mois à fin
+septembre 2027, contre 314 000 à fin septembre 2026 (fourchette 294 000-362 000). Banc :
+la logique de `forecast_neuf.prevoir(cols=COLS_CHANTIERS, ventes=…)` ; le script exploratoire
+n'est pas versionné (il se reconstruit de `forecast_neuf`).

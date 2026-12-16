@@ -18,6 +18,7 @@ const TR = neuf.transformation ?? null;
 const e = neuf.ecln;
 // Prévision des ventes (forecast_neuf.py) : absente tant que le modèle n'est pas estimable.
 const PV = await FileAttachment("./data/neuf_prevision.json").json().catch(() => null);
+const PC = await FileAttachment("./data/neuf_chantiers_prevision.json").json().catch(() => null);
 ```
 
 <!--
@@ -87,9 +88,29 @@ if (TR) display(html`<section class="hm-ecran">
     <p>Les mises en chantier des douze derniers mois rapportées aux permis de la même période.
     C'est un indicateur de régime, pas une prévision : mesurée, l'avance des permis sur les
     chantiers ne tient pas dans cette série.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi pas de prévision des chantiers →</a></div>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi les permis ne prévoient pas les chantiers →</a></div>
   <figure>${courbeTransformation(Math.min(width, 620))}</figure>
 </section>`);
+```
+
+```js
+// La prévision des mises en chantier : portée par les ventes (qui les précèdent) et par les taux.
+if (PC) display(html`<section class="hm-ecran" id="prevision-chantiers">
+  <div><h2 class="hm-ecran-titre">${PC.titre}</h2>
+    <p>${PC.moteur}</p>
+    <p>C'est une prévision statistique : elle prolonge la saisonnalité et l'inertie des
+    chantiers, et y ajoute ce que disent les ventes de logements neufs, qui les précèdent, et
+    les taux. Les permis, eux, ne les précèdent pas dans cette série.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Comment elle est construite →</a></div>
+  <figure>${courbePrevision(PC, Math.min(width, 620), {
+    titre: "Logements commencés sur douze mois, et prévision",
+    sousTitre: "Mises en chantier, cumul de quatre trimestres · France",
+    yLabel: "Logements commencés sur douze mois", fichier: "neuf-prevision-chantiers", depuis: "2013-01-01"})}</figure>
+</section>`);
+```
+
+```js
+if (PC) display(fiabilitePrevision(PC, "quatre trimestres"));
 ```
 
 ```js
@@ -119,23 +140,26 @@ if (PV) display(html`<section class="hm-ecran" id="prevision-ventes">
 
 ```js
 // Jusqu'où s'y fier : l'erreur de la rétro-simulation face à la reconduction du dernier chiffre.
-if (PV) display(html`<div class="hm-prevision-fiabilite">
+const fiabilitePrevision = (P, unite) => html`<div class="hm-prevision-fiabilite">
   <h3>Jusqu'où s'y fier</h3>
-  <p>Rétro-simulation sur ${nf0.format(PV.millesimes)} trimestres depuis ${PV.depuis.slice(0, 4)} :
-  erreur moyenne sur le cumul de quatre trimestres, face à la simple reconduction du dernier chiffre.</p>
+  <p>Rétro-simulation sur ${nf0.format(P.millesimes)} trimestres depuis ${P.depuis.slice(0, 4)} :
+  erreur moyenne sur le cumul de ${unite}, face à la simple reconduction du dernier chiffre.</p>
   <table class="hm-table">
     <thead><tr><th>Horizon</th><th>Erreur de la prévision</th><th>Erreur de la reconduction</th><th>Bon sens annoncé</th></tr></thead>
-    <tbody>${PV.fiabilite.map((f) => html`<tr><td>${f.plage}</td>
+    <tbody>${P.fiabilite.map((f) => html`<tr><td>${f.plage}</td>
       <td>${nf1.format(f.erreur)}\u00a0%</td><td>${nf1.format(f.erreur_naive)}\u00a0%</td>
       <td>${nf0.format(f.sens)}\u00a0%</td></tr>`)}</tbody>
   </table>
   <div class="hm-note"><p><strong>À lire avant de s'en servir.</strong> La mesure ne contient qu'un seul
-  grand cycle de taux, celui de 2022-2023, et c'est lui qui porte l'essentiel du gain.
-  ${PV.sous_periodes.length === 2 ? html`Sur 7 à 12 mois, la prévision évite ${nf0.format(PV.sous_periodes[0].evite)}\u00a0%
-  de l'erreur de la reconduction ${PV.sous_periodes[0].periode}, et ${nf0.format(PV.sous_periodes[1].evite)}\u00a0%
-  ${PV.sous_periodes[1].periode}.` : ""}
-  Les ventes en bloc aux bailleurs et aux investisseurs institutionnels ne sont pas comprises.</p></div>
-</div>`);
+  grand cycle de taux, celui de 2022-2023. ${P.sous_periodes.length === 2 ? html`Sur 7 à 12 mois, la prévision
+  évite ${nf0.format(P.sous_periodes[0].evite)}\u00a0% de l'erreur de la reconduction ${P.sous_periodes[0].periode},
+  et ${nf0.format(P.sous_periodes[1].evite)}\u00a0% ${P.sous_periodes[1].periode}.` : ""}
+  ${P.avertissement ?? ""}</p></div>
+</div>`;
+```
+
+```js
+if (PV) display(fiabilitePrevision(PV, "quatre trimestres"));
 ```
 
 ```js
@@ -173,26 +197,25 @@ const courbeTransformation = (w) => cadreGraphique({
 ```js
 // Courbe de la prévision : réalisé en encre, prévision en brique pointillée, fourchette pâle,
 // reconduction du dernier chiffre en gris (code des données, charte du 2026-12-07).
-function courbePrevisionVentes(w) {
-  const hist = PV.historique.filter((d) => d.date >= "2021-10-01")
+function courbePrevision(P, w, o) {
+  const hist = P.historique.filter((d) => d.date >= o.depuis)
     .map((d) => ({x: new Date(d.date), v: d.value}));
-  const der = PV.dernier, d0 = new Date(der.date);
-  const prev = PV.prevision.map((d) => ({x: new Date(d.date), pred: d.pred, lo: d.lo, hi: d.hi}));
+  const der = P.dernier, d0 = new Date(der.date);
+  const prev = P.prevision.map((d) => ({x: new Date(d.date), pred: d.pred, lo: d.lo, hi: d.hi}));
   const raccord = [{x: d0, pred: der.valeur, lo: der.valeur, hi: der.valeur}, ...prev];
   const fin = prev[prev.length - 1];
   return cadreGraphique({
-    titre: "Ventes de logements neufs sur quatre trimestres, et prévision",
-    sousTitre: "Réservations aux particuliers, cumul de quatre trimestres · France",
+    titre: o.titre, sousTitre: o.sousTitre,
     legende: legendStatic([
       {name: "Réalisé", color: donnees.realise},
       {name: "Prévision", color: donnees.prevision, dash: true},
       {name: "Fourchette à 80 %", color: donnees.fourchette, shape: "bar"},
       {name: "Reconduction du dernier chiffre", color: donnees.comparaison}]),
-    source: PV.source,
+    source: P.source,
     children: withCsvExport(Plot.plot({
       width: w, height: 320, marginLeft: 52, marginRight: 20, marginBottom: 34,
       x: {type: "utc", label: null},
-      y: {label: "Ventes sur quatre trimestres", grid: true, zero: false,
+      y: {label: o.yLabel, grid: true, zero: false,
           domain: [Math.floor(Math.min(...prev.map((d) => d.lo), ...hist.map((d) => d.v)) / 10000) * 10000,
                    Math.ceil(Math.max(...prev.map((d) => d.hi), ...hist.map((d) => d.v)) / 10000) * 10000],
           tickFormat: (v) => nf0.format(v / 1000) + " k"},
@@ -203,14 +226,18 @@ function courbePrevisionVentes(w) {
         Plot.lineY(raccord, {x: "x", y: "pred", stroke: donnees.prevision, strokeWidth: 2,
                              strokeDasharray: "5 4"}),
         Plot.dot([fin], {x: "x", y: "pred", fill: donnees.prevision, r: 4.5, stroke: "white", strokeWidth: 2}),
-        Plot.text([fin], {x: "x", y: "pred", dy: 24, dx: -6, textAnchor: "end",
-                          text: () => `${PV.fin_label} : ${nf0.format(Math.round(fin.pred / 1000))} k`,
+        Plot.text([fin], {x: "x", y: "pred", dy: fin.pred >= der.valeur ? -14 : 24, dx: -6, textAnchor: "end",
+                          text: () => `${P.fin_label} : ${nf0.format(Math.round(fin.pred / 1000))} k`,
                           fill: donnees.prevision, fontWeight: 600, fontSize: 13}),
         Plot.tip(prev, Plot.pointerX({x: "x", y: "pred", ...TIP,
           title: (d) => `${fmtMonthFR(d.x)}\nprévu : ${nf0.format(Math.round(d.pred / 1000) * 1000)}\nfourchette : ${nf0.format(Math.round(d.lo / 1000) * 1000)} à ${nf0.format(Math.round(d.hi / 1000) * 1000)}`})),
       ],
-    }), PV.prevision.map((d) => ({date: d.date, prevu: Math.round(d.pred), bas: Math.round(d.lo), haut: Math.round(d.hi)})), "neuf-prevision-ventes")});
+    }), P.prevision.map((d) => ({date: d.date, prevu: Math.round(d.pred), bas: Math.round(d.lo), haut: Math.round(d.hi)})), o.fichier)});
 }
+const courbePrevisionVentes = (w) => courbePrevision(PV, w, {
+  titre: "Ventes de logements neufs sur quatre trimestres, et prévision",
+  sousTitre: "Réservations aux particuliers, cumul de quatre trimestres · France",
+  yLabel: "Ventes sur quatre trimestres", fichier: "neuf-prevision-ventes", depuis: "2021-10-01"});
 ```
 
 ```js
@@ -482,6 +509,10 @@ if (PV) display(html`<div class="hm-howto">
   nouvelle construction, soit l'essentiel des réservations. La série corrigée des variations
   saisonnières de cette page ne commence qu'en 2017, trop courte pour estimer quoi que ce soit.
   Les réservations publiées sont celles aux particuliers.</p>
+  ${PC ? html`<p><b>Les chantiers</b> suivent la même méthode, avec une variable de plus : la
+  croissance des ventes sur deux trimestres, puisque les ventes précèdent les chantiers de un à
+  deux trimestres. La série prévue est celle de cette page (SIT@DEL, corrigée des variations
+  saisonnières), sans changement d'échelle.</p>` : ""}
   <p><b>La fourchette</b> est le dixième et le neuvième décile des erreurs passées de la
   rétro-simulation, horizon par horizon. Elle repose sur ${nf0.format(PV.millesimes)} trimestres :
   elle est approximative, surtout aux horizons longs.</p>
@@ -494,7 +525,7 @@ if (PV) display(html`<div class="hm-howto">
 </details>
 
 <details>
-<summary>Pourquoi le site ne publie pas de prévision des chantiers</summary>
+<summary>Pourquoi les permis ne prévoient pas les chantiers</summary>
 
 <div class="hm-formula">
   <b>Chantiers rapportés aux permis</b> =
@@ -563,11 +594,9 @@ if (TR) display(html`<details class="hm-howto">
   quand un stock d'autorisations anciennes se débloque, et une autorisation abandonnée
   n'est jamais retirée de la série. Il se lit en tendance et par rapport à sa moyenne, pas
   comme une probabilité.</p>
-  <p><b>Ce que cette page ne fera pas.</b> Publier une prévision des chantiers tant qu'un
-  modèle n'aura pas battu cette référence naïve hors échantillon. Les ventes de logements
-  neufs, elles, ont la leur, plus haut sur la page. La page
-  <a href="/previsions">Prévision &amp; Scénarios</a> couvre le marché de l'ancien, où le
-  modèle passe ce test à partir de six mois.</p>
+  <p><b>Ce qui prévoit les chantiers à la place.</b> Les ventes de logements neufs, qui les
+  précèdent de un à deux trimestres, et le mouvement des taux, plus haut sur la page. La page
+  <a href="/previsions">Prévision &amp; Scénarios</a> couvre le marché de l'ancien.</p>
 </details>`);
 ```
 

@@ -77,14 +77,47 @@ def titre_prevision(actuel: float, prevu: float, fin_label: str) -> str:
 
 
 @_insecable
-def phrase_moteur(dr: float) -> str:
-    """Ce qui porte la prévision : la variation sur un an de l'OAT 10 ans (±0,25 pt = stable)."""
+def phrase_moteur(dr: float, cible: str = "ventes") -> str:
+    """Ce qui porte la prévision : la variation sur un an de l'OAT 10 ans (±0,25 pt = stable).
+
+    `cible` : « ventes » ou « chantiers » (ce que l'OAT freine ou soutient)."""
     v = _fr(abs(dr), 1)
     if dr >= 0.25:
         return (f"Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an ({v} pt) : "
-                "elle renchérit le crédit et pèse sur les ventes un à quatre trimestres plus tard.")
+                f"elle renchérit le crédit et pèse sur les {cible} un à quatre trimestres plus tard.")
     if dr <= -0.25:
         return (f"Le moteur de la prévision est la baisse de l'OAT 10 ans sur un an ({v} pt) : "
-                "elle allège le crédit et soutient les ventes un à quatre trimestres plus tard.")
+                f"elle allège le crédit et soutient les {cible} un à quatre trimestres plus tard.")
     return ("L'OAT 10 ans est stable sur un an : la prévision prolonge surtout la saisonnalité "
-            "et l'inertie des ventes.")
+            f"et l'inertie des {cible}.")
+
+
+@_insecable
+def titre_prevision_chantiers(actuel: float, prevu: float, fin_label: str,
+                              depuis_label: str) -> str:
+    """Les logements commencés sur douze mois à l'horizon publié, face au dernier trimestre
+    complet (`depuis_label`, « fin septembre 2026 ») : le cumul modélisé est trimestriel, le
+    graphique de tête de la page peut déjà porter un mois de plus."""
+    if abs(prevu / actuel - 1) < 0.02:
+        return (f"Les mises en chantier de logements devraient rester proches de {_k(actuel)} "
+                f"sur douze mois jusqu'à {fin_label}.")
+    return (f"Environ {_k(prevu)} logements commencés sur douze mois à {fin_label}, "
+            f"contre {_k(actuel)} à {depuis_label}.")
+
+
+@_insecable
+def phrase_moteur_chantiers(gv2: float, dr: float) -> str:
+    """Ce qui porte la prévision des chantiers : les ventes (qui les précèdent) puis l'OAT."""
+    v = _fr(abs(gv2) * 100, 1)
+    if gv2 <= -0.02:
+        ventes = (f"Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+                  f"trimestres, ont reculé de {v} % sur deux trimestres : elles freinent les "
+                  "chantiers à venir.")
+    elif gv2 >= 0.02:
+        ventes = (f"Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+                  f"trimestres, ont progressé de {v} % sur deux trimestres : elles portent les "
+                  "chantiers à venir.")
+    else:
+        ventes = ("Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+                  "trimestres, sont stables sur deux trimestres.")
+    return f"{ventes} {phrase_moteur(dr, 'chantiers')}"
