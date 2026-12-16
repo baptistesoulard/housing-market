@@ -837,7 +837,8 @@ def build_ecln_nc():
             continue
         y, q = r["TRIMESTRE"].split("-T")
         d = pd.Timestamp(int(y), (int(q) - 1) * 3 + 1, 1).strftime("%Y-%m-%d")
-        out[d] = {"Date": d, "Reservations": r["RESA"].strip(), "MisesEnVente": r["MEV"].strip()}
+        out[d] = {"Date": d, "Reservations": r["RESA"].strip(), "MisesEnVente": r["MEV"].strip(),
+                  "Encours": r["STOCK"].strip(), "DelaiEcoulement": r["DELAI_ECOUL"].strip()}
     if len(out) < 100:
         raise ValueError("ECLN nouvelle construction brut : série trop courte")
     df = pd.DataFrame([out[d] for d in sorted(out)])
