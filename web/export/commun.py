@@ -193,6 +193,13 @@ def statut_seq(v) -> str:
     return ana._tri(v, ana.SEQ_TOL)
 
 
+def statut_tete(h: dict) -> str:
+    """Statut de la pastille d'un momentum de tête (`ana.headline_momentum`) : l'état
+    CONFIRMÉ sur deux mois quand la série le porte (permis, mises en chantier), sinon la
+    lecture du dernier chiffre seul."""
+    return h.get("status") or statut_seq(h["value"])
+
+
 def arrondi_millier(v) -> int:
     """Arrondi au millier — la précision réelle d'un écart contrefactuel.
 

@@ -14,7 +14,7 @@ import pandas as pd
 
 from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
                     jalons_a_venir, veille_a_jour, ligne_momentum, ligne_niveau, milliers, mois_annee,
-                    pastille, pct, pt, renvoi, statut_annuel, statut_seq, surface)
+                    pastille, pct, pt, renvoi, statut_annuel, statut_seq, statut_tete, surface)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
 from accueil import chiffre_projection, par_les_indicateurs
@@ -794,7 +794,7 @@ def _puces(f: dict, pill_ancien: str, pill_fin: str) -> list:
                 "habituellement")
     # Statut de la puce : les deux VOLUMES du présent. Le stock est un avertissement à
     # l'intérieur de la puce, pas de quoi peindre tout le présent en rouge.
-    _now = {statut_seq(head["mises"]["value"]), pill_ancien}
+    _now = {statut_tete(head["mises"]), pill_ancien}
     st_now = "down" if "down" in _now else ("up" if _now == {"up"} else "flat")
     takeaways.append(f"{pastille(st_now)} **Aujourd'hui** — {anc}. {neu}.")
 
@@ -939,7 +939,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
 
     # ---------------------- Bloc 1 : aujourd'hui ----------------------------------
     cards_act = [
-        {"pastille": pastille(statut_seq(head["mises"]["value"])), "title": "Mises en chantier, sur 12 mois",
+        {"pastille": pastille(statut_tete(head["mises"])), "title": "Mises en chantier, sur 12 mois",
          "value": abrege(k["mises"]["current_12m"]),
          "sub": ligne_momentum(head["mises"], trend_12m=k["mises"]["yoy_12m_pct"]),
          "level": ligne_niveau(niv["mises"])},
@@ -965,7 +965,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
 
     # ------------ Bloc 2 : le carnet — ce qui est déjà autorisé (12-18 mois) ----------
     cards_carnet = [
-        {"pastille": pastille(statut_seq(head["permis"]["value"])), "title": "Permis de construire, sur 12 mois",
+        {"pastille": pastille(statut_tete(head["permis"])), "title": "Permis de construire, sur 12 mois",
          "value": abrege(k["permis"]["current_12m"]),
          "sub": ligne_momentum(head["permis"], trend_12m=k["permis"]["yoy_12m_pct"]),
          "level": ligne_niveau(niv["permis"])},

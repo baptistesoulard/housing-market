@@ -31,9 +31,11 @@ de proposer un chantier, et la met à jour en fin de séance.
 - **Deux tests de téléchargement échouent sous Windows** (`core.autocrlf` : tailles en CRLF)
   — 2026-12-13.
 
-- **Hystérésis des pastilles d'état** — 2026-12-11 (audit industriel). Une pastille peut
-  basculer d'un mois sur l'autre sur un écart minime (le crédit l'a fait). Un seuil
-  d'entrée plus haut que le seuil de sortie stabiliserait la lecture : décision d'auteur.
+- **Confirmation à deux mois : étendre aux autres séries séquentielles** — 2026-12-16.
+  Faite pour les permis et les mises en chantier (pilier Neuf et cartes de la Synthèse) ;
+  restent les m² de logements, les locaux, l'ECLN et les ventes neuves, qui lisent encore le
+  dernier chiffre seul (`statut_seq`). À mesurer série par série avant d'étendre (journal 05).
+
 - **Replier « Pourquoi pas de prévision du neuf »** sur la page Neuf — 2026-12-11. Section
   longue en milieu de page ; la passer en `<details>` est un changement visuel à maquetter.
 - **Publier l'activité de chantier engagée face à la production de matériaux** —

@@ -1471,3 +1471,26 @@ donc REFUSÉ ; le ratio reste un indicateur de régime. Extrêmes : 98 % en mars
 après le creux Covid), 69 % en octobre 2025. Corrigé : étiquette « moyenne 2010-19 » déplacée
 (chevauchait la courbe) et un paragraphe de « Limites » sur le décalage. Rendu non vérifié
 en session : à relire via une branche `site/**`.
+
+## 2026-12-16 — Pastilles Permis et Mises en chantier : confirmation à deux mois
+
+**Constat** (audit industriel du 2026-12-11, « le crédit l'a fait ») : une pastille peut
+basculer d'un mois à l'autre sur un écart minime. Mesuré sur le crédit : la pastille
+annuelle (±0,1 pt sur un an) ne bascule que 10 fois en 94 mois depuis 2019, une hystérésis
+n'y change presque rien (8) : pas de problème. Le problème est le momentum SÉQUENTIEL de
+SIT@DEL (3 mois contre les 3 précédents, ±2 pt) : depuis 2015, 52 bascules pour les permis
+et 58 pour les mises en chantier en 142 mois.
+
+**Mesure** (nombre de bascules, permis / mises) : seuil simple ±2 : 52 / 58 ; ±4 : 57 / 51 ;
+hystérésis entrée 4 sortie 1 : 43 / 42 ; entrée 4 sortie 0 : 41 / 39 ; confirmation
+à deux mois : 30 / 29 ; à trois mois : 14 / 13. L'hystérésis demandée ne retire qu'un
+cinquième des bascules (le momentum saute de 5 pt par mois, plus que la bande) ; la
+confirmation à deux mois en retire 40 à 45 % pour un mois de retard. C'est elle qui est
+adoptée (le demandeur a approuvé le but, pas le mécanisme).
+
+**Règle** : un statut ne change que si le nouvel état est lu deux mois de suite
+(`analysis.etat_confirme`, rejouée sur les 24 derniers mois, sans état stocké).
+`momentum_metrics` la porte (`status_seq`), `headline_momentum` l'expose (`status`),
+`pillar_neuf` et `commun.statut_tete` la lisent. Sur les données du jour rien ne change
+(export 0/9) : permis stables, mises en chantier en hausse dans les deux lectures.
+Non fait : m² de logements, locaux, ECLN, ventes neuves (`docs/idees.md`).

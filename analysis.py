@@ -11,6 +11,7 @@ Les helpers de POST-agrégation (`calculate_kpis`, `momentum_metrics`, `level_co
 `plateau_months`, `pillar_neuf`, `base_100`) restent eux bel et bien appelés au runtime : ils opèrent sur
 les petites frames déjà agrégées que renvoie la couche SQL.
 """
+import numpy as np
 import pandas as pd
 
 def aggregate_sitadel(df_sitadel, types=None):
@@ -138,7 +139,49 @@ def momentum_metrics(df, value_col, date_col="Date"):
         last3, before3 = vals[-3:].sum(), vals[-6:-3].sum()
         if before3 > 0:
             out["last3_seq"] = round((last3 - before3) / before3 * 100.0, 1)
+    out["status_seq"] = _statut_seq_confirme(vals)
     return out
+
+
+# Un statut ne change que si le NOUVEAU état est lu deux mois de suite. Mesuré le 2026-12-16
+# sur les permis et les mises en chantier nationaux depuis 2015 : à ±2 points, la pastille
+# changeait 52 et 58 fois en 142 mois (le 3 mois séquentiel saute de 5 pt par mois) ; une
+# hystérésis seuil d'entrée 4 / de sortie 1 n'en retirait qu'un cinquième (43 et 42), la
+# confirmation à deux mois en retire 40 à 45 % (30 et 29) pour un mois de retard, à trois
+# mois 75 % (14 et 13) pour deux mois de retard. Deux mois : le compromis lisible. Journal 05.
+CONFIRMATION_MOIS = 2
+RELECTURE_MOIS = 24
+
+
+def etat_confirme(valeurs, tol=None, mois=CONFIRMATION_MOIS):
+    """Statut d'une série de pourcentages séquentiels (du plus ancien au plus récent), avec
+    confirmation : on rejoue l'historique, et l'état courant ne change que si le nouvel
+    état est lu `mois` fois de suite. Sans état stocké : même série, même résultat."""
+    tol = SEQ_TOL if tol is None else tol
+    brut = [_tri(v, tol) for v in valeurs]
+    if not brut:
+        return "flat"
+    etat, serie = brut[0], 0
+    for i in range(1, len(brut)):
+        if brut[i] == etat:
+            serie = 0
+            continue
+        serie = serie + 1 if brut[i] == brut[i - 1] else 1
+        if serie >= mois:
+            etat, serie = brut[i], 0
+    return etat
+
+
+def _statut_seq_confirme(vals):
+    """`etat_confirme` sur les `RELECTURE_MOIS` derniers « 3 mois vs 3 précédents »."""
+    vals = np.asarray(vals, dtype=float)
+    n = len(vals)
+    hist = []
+    for fin in range(max(6, n - RELECTURE_MOIS + 1), n + 1):
+        d3, a3 = vals[fin - 3:fin].sum(), vals[fin - 6:fin - 3].sum()
+        if a3 > 0:
+            hist.append(round((d3 - a3) / a3 * 100.0, 1))
+    return etat_confirme(hist) if hist else None
 
 
 # ---------------------------------------------------------------------------------
@@ -180,7 +223,8 @@ def headline_momentum(mom, regime):
     """
     if regime == ADJUSTED_SEQUENTIAL:
         return {"value": mom.get("last3_seq"), "key": "last3_seq",
-                "window": "sur 3 mois vs les 3 précédents"}
+                "window": "sur 3 mois vs les 3 précédents",
+                "status": mom.get("status_seq")}
     return {"value": mom.get("roll12_yoy"), "key": "roll12_yoy",
             "window": "sur 12 mois vs les 12 précédents"}
 
@@ -319,8 +363,8 @@ def pillar_neuf(mom_permis, mom_mises, tol=SEQ_TOL, lang="FR"):
     « flat » : ni vent franchement favorable ni vent franchement contraire — c'est le mot
     qui porte l'information, et la puce « à retenir » qui en donne le mécanisme.
     """
-    amont = _tri(mom_permis.get("last3_seq"), tol)
-    aval = _tri(mom_mises.get("last3_seq"), tol)
+    amont = mom_permis.get("status_seq") or _tri(mom_permis.get("last3_seq"), tol)
+    aval = mom_mises.get("status_seq") or _tri(mom_mises.get("last3_seq"), tol)
     if amont == aval:
         kind = {"up": "reprise", "flat": "stable", "down": "repli"}[amont]
         word = {"reprise": ("en reprise", "recovering"),
