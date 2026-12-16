@@ -69,6 +69,27 @@ display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neu
 ```
 
 ```js
+// Les ventes sous les chantiers, sur leur propre échelle : cumul de quatre trimestres. Deux séries de
+// natures différentes (particuliers, brut, nouvelle construction, depuis 1995 ; tous acquéreurs, CVS,
+// depuis 2018) : la figure le dit, aucune n'est raccordée à l'autre.
+const VL = PV?.ventes_longues ?? null;
+if (VL) {
+  const rowsV = [
+    ...filterYears(VL.particuliers, rangeN).map((d) => ({date: d.date, series: "Particuliers (nouvelle construction)", value: d.value})),
+    ...filterYears(VL.tous, rangeN).map((d) => ({date: d.date, series: "Tous acquéreurs (depuis 2018)", value: d.value})),
+  ];
+  display(multiLine({rows: rowsV,
+    meta: [{name: "Particuliers (nouvelle construction)", color: series.ink},
+           {name: "Tous acquéreurs (depuis 2018)", color: series.blue}],
+    yLabel: "Ventes sur quatre trimestres", valueFmt: (v) => nf0.format(v), width, height: 300,
+    filename: "neuf-ventes-longues", zero: true,
+    titre: "Ventes de logements neufs sur quatre trimestres",
+    sousTitre: "Réservations des promoteurs, en logements · particuliers depuis 1995, tous acquéreurs depuis 2018 · France",
+    source: "SDES, ECLN (particuliers : données brutes ; tous acquéreurs : CVS-CJO)"}));
+}
+```
+
+```js
 // En m² : la conclusion de la décomposition, et la surface commencée de chaque segment.
 const nomSegment = (l) => l.split(",")[0];
 if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran">

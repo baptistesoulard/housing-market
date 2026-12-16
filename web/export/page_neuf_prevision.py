@@ -15,6 +15,7 @@ import sys
 import pandas as pd
 
 from commun import mois_annee
+from page_marches import reservations_totales
 import redaction_neuf
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -50,6 +51,24 @@ def construire_chantiers(frames: dict) -> dict | None:
     return base
 
 
+def ventes_longues(frames: dict) -> dict | None:
+    """Les ventes de logements neufs sur quatre trimestres, pour le graphique sous celui des
+    chantiers : les particuliers (nouvelle construction, ECLN brut, depuis 1995) et, depuis 2018,
+    tous les acquéreurs (particuliers + bailleurs sociaux + institutionnels, série CVS du site).
+    Deux séries de natures différentes : la page le dit."""
+    if not os.path.exists(fn.CHEMIN_NC):
+        return None
+    ecln = frames.get("ecln")
+    if ecln is None or ecln.empty:
+        return None
+    e = ecln.dropna(subset=["Reservations", "Resa_Sociaux", "Resa_Institutionnels"]) \
+        .sort_values("Date").set_index("Date")
+    tous = fn.cumul4(reservations_totales(e)) if len(e) >= 4 else pd.Series(dtype=float)
+    part = fn.cumul4(fn.charger_nc()["Reservations"].dropna())
+    fmt = lambda s: [{"date": d.strftime("%Y-%m-%d"), "value": float(v)} for d, v in s.items()]
+    return {"particuliers": fmt(part[part.index >= "2001-01-01"]), "tous": fmt(tous)}
+
+
 def construire(frames: dict) -> dict | None:
     if not os.path.exists(fn.CHEMIN_NC):
         return None
@@ -68,4 +87,5 @@ def construire(frames: dict) -> dict | None:
     base["moteur"] = redaction_neuf.phrase_moteur(base["variation_oat"])
     base["fin_label"] = _fin_de_trimestre(fin["date"])
     base["source"] = "ECLN (SDES), réservations aux particuliers ; calcul du site"
+    base["ventes_longues"] = ventes_longues(frames)
     return base
