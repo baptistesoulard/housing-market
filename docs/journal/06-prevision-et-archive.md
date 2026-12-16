@@ -1342,3 +1342,40 @@ porte d'entrée. **Contrôle du banc** : sur les ventes anciennes il retrouve le
   (13-18) reste modeste (+3 à +28 %).
 * Limites : données courantes (SIT@DEL révisé) et non les millésimes d'époque ; pas de bande
   calibrée ; un seul paramétrage essayé de chaque famille.
+
+## 2026-12-16 (suite) — Prévoir les VENTES de logements neufs (ECLN) : ce qui marche, ce qui ne tient qu'en partie
+
+Demande reformulée par Baptiste : un modèle (économétrique ou autre) des ventes de logements
+neufs plutôt que des chantiers, en transactions. Cible : réservations ECLN (particuliers),
+cumul 4 trimestres. **Données sourcées** : `data/ecln.csv` ne couvre que 2017+ (39 trimestres),
+trop court. Le fichier DiDo « ventes aux particuliers, données trimestrielles BRUTES »
+(`6a038126-312a-4974-b5a6-c5a1394b4267`) donne la « Nouvelle construction » (~88 % des
+réservations) depuis **1995-T1** (127 trimestres). Hôtes à autoriser côté cloud :
+`data.statistiques.developpement-durable.gouv.fr`, `www.statistiques.developpement-durable.gouv.fr`.
+Bancs : `bench/neuf_ventes_commun.py`, `neuf_ventes_niveau.py`, `neuf_ventes_croissance.py`.
+58 millésimes trimestriels 2012-T1 → 2026-T2, horizons 1-6 trimestres regroupés en 1-3, 4-6,
+7-12, 13-18 mois, troncature au millésime.
+
+* **Régression de niveau (la mécanique de l'ancien) : refusée, encore.** Huit combinaisons (OAT,
+  confiance, chômage, intentions, permis, avec décalages cherchés) : 1,5 à 3 fois l'erreur de la
+  naïve, sens annoncé < 50 %. Les niveaux ne sont pas cointégrés sur cet échantillon.
+* **Prévision directe de la CROISSANCE du cumul 4T**, par horizon, sur des variations : le
+  seul moteur qui tient est **la variation sur un an de l'OAT 10 ans** (signe négatif à partir
+  de 4 trimestres : −0,14 par point à 1 an, −0,20 à 18 mois). Permis, mises en vente, confiance,
+  intentions, chômage, stock/délai : rien (erreur ≥ naïve), seuls ou ajoutés à l'OAT.
+* Meilleure spécification, moyenne 50/50 de {élan sur 2 trimestres + variation d'OAT} et de
+  Holt-Winters (saisonnier amorti, flux trimestriels) : erreur évitée vs naïve **43 / 39 / 22 / 12 %**
+  (1-3 / 4-6 / 7-12 / 13-18 mois), sens juste 72 / 77 / 66 / 54 %. Holt-Winters seul : 29 / 33 / 13 / 6 %.
+  OAT seule : 18 / 18 / 15 / 11 %. Porte du site (≥ 5 % sur ≥ 3 blocs) franchie par chacune.
+* **RÉSERVE MAJEURE, à écrire sur toute page qui publierait ça : le gain vient du seul cycle de
+  taux 2022-23.** 2020-26 : +52 / +48 / +34 / +31 %. 2012-19, où les taux ne bougent presque
+  pas : +29 / +27 / +5 / −14 %, et Holt-Winters seul ne bat pas la naïve (−4 / +23 / −2 / −2).
+  Un épisode de choc de taux dans l'échantillon, pas deux. Même leçon que l'archive de l'ancien :
+  la bande se calibre sur peu d'observations (58 millésimes, couverture 10-90 de 77-79 %).
+* Prévision au 2026-12-16 (nouvelle construction, cumul 4T, dernier point 57 900) : 55 700-59 000
+  à 1T ; **~54 000 à 4T (−7 %)** [fourchette 10-90 : 43 800-62 100] ; ~52 600 à 6T (−9 %). Le
+  mouvement vient de la hausse de l'OAT sur un an (+1,4 pt), pas de l'élan. Appliquée à la série
+  du site (toutes constructions, CVS-CJO), c'est la CROISSANCE qui s'applique, pas le niveau.
+* Limites : OAT trimestrielle moyenne, données brutes non CVS (la saisonnalité est dans
+  Holt-Winters ; le cumul 4T l'annule), SDES révise les derniers trimestres, ventes en bloc aux
+  institutionnels hors champ (2018+, 5 à 25 % du total selon l'année).

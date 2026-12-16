@@ -31,3 +31,4 @@ data/_manifest.json
 
 # Banc d essai TSFM : les prévisions brutes se régénèrent (artefact du job)
 bench/results/previsions.csv
+bench/results/ecln_brut.csv
