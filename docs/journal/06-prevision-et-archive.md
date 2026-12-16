@@ -1307,3 +1307,38 @@ mois sont échus (Holt-Winters est enregistré depuis le millésime de septembre
 premiers mois seront jugés au début de 2027). Critère pour l'adopter : passer la porte
 des corrections sans paramètre (aucune plage dégradée, ≥ 5 % évités sur une) sur l'archive en direct. Publier
 le mélange suppose une maquette (nouvelle courbe) et une série `archive` propre.
+
+## 2026-12-16 — Un modèle macro pour le neuf : refusé ; la statistique pure passe la porte
+
+Demande : « un modèle économétrique pour prévoir le neuf, comme sur l'ancien ». Banc :
+`bench/neuf_benchmark.py` (mécanique de l'ancien : régression de niveau du cumul 12 mois sur
+prédicteurs décalés, décalages cherchés sur l'apprentissage seul, recalage au dernier mois,
+extinction sur 9 mois, prédicteurs reportés à plat) et `bench/neuf_statistique.py`. 201
+millésimes mensuels 2010-01 → 2026-09, troncature au millésime, horizons 1-18, blocs de la
+porte d'entrée. **Contrôle du banc** : sur les ventes anciennes il retrouve les gains publiés
+(MAPE 2,8 / 4,1 / 5,7 / 7,0 avec les trois prédicteurs, taux + chômage seuls 1,8 / 4,1 / 6,4 / 7,8, contre naïve 2,1 / 4,8 / 8,2 / 11,3).
+
+**Cible : mises en chantier de logements, cumul 12 mois (France, SIT@DEL).** MAPE % par bloc 1-3 / 4-6 / 7-12 / 13-18 :
+
+| | 1-3 | 4-6 | 7-12 | 13-18 |
+|---|---|---|---|---|
+| naïve | 1,93 | 4,42 | 7,74 | 11,67 |
+| macro, spécification de l'ancien (taux, intentions, chômage) | 4,23 | 9,10 | 16,04 | 19,32 |
+| macro, 5 autres combinaisons (confiance, OAT, activité du bâtiment, …) | 3,0-4,0 | 7,6-9,9 | 14,1-18,0 | 17,3-21,4 |
+| **Holt-Winters amorti sur les flux mensuels** | **1,05** | **2,69** | **5,86** | **9,70** |
+| lissage amorti du cumul | 1,37 | 3,28 | 6,29 | 10,31 |
+| retour à la moyenne (écart à 5 ans, élan 6 mois) | 1,56 | 3,64 | 7,45 | 13,10 |
+
+* **Aucun modèle macro ne passe, ni près.** Les six combinaisons font DEUX FOIS l'erreur de la
+  naïve, même recalées (le sens annoncé tombe à 40-55 %). Idem sur les m² commencés et sur
+  les permis. Cause probable : les chantiers suivent le carnet de projets et la
+  réglementation, pas le crédit mensuel ; la corrélation de niveau (R² élevé en échantillon)
+  est un effet de tendance commune. Publiable dans `REFUTATIONS` ; ne pas re-tester sans raison neuve.
+* **Holt-Winters sur les flux évite 45 / 39 / 24 / 17 % d'erreur** (m² : 53 / 46 / 31 / 21),
+  sens juste 81 / 83 / 76 / 73 %. Porte franchie sur 4 blocs. Mais le gain vient de la
+  saisonnalité et de l'inertie, pas d'un moteur économique : c'est le « Holt-Winters » déjà
+  archivé en direct pour l'ancien, pas un modèle explicatif. Par sous-période, solide à
+  1-6 mois partout ; à 7-12 mois, −2 % en 2010-13, +16 à +41 % ensuite ; le long terme
+  (13-18) reste modeste (+3 à +28 %).
+* Limites : données courantes (SIT@DEL révisé) et non les millésimes d'époque ; pas de bande
+  calibrée ; un seul paramétrage essayé de chaque famille.
