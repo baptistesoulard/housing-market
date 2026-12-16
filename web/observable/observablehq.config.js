@@ -991,6 +991,14 @@ const tag = (attr, name, content) => `<meta ${attr}="${esc(name)}" content="${es
 
 const LICENCE = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/";
 
+/** Le créateur d'un Dataset : Google exige un objet Person ou Organization avec nom et
+ *  adresse, pas une simple référence `@id` (« Invalid object type for field creator »). On
+ *  garde l'`@id` pour que les moteurs le relient à l'auteur déclaré dans À propos. */
+function createur() {
+  return {"@type": "Person", "@id": SITE.url + AUTHOR.page + "#" + AUTHOR.anchor,
+    name: AUTHOR.name, url: SITE.url + AUTHOR.page};
+}
+
 /** Un nœud Dataset par page du catalogue des téléchargements. */
 function jeuxDeDonnees() {
   const f = join(dirname(fileURLToPath(import.meta.url)), "src", "data", "telechargements.json");
@@ -999,7 +1007,7 @@ function jeuxDeDonnees() {
     "@type": "Dataset", name: `${p.page} — ${SITE.name}`,
     description: p.fichiers.map((x) => x.contenu).join(" ").slice(0, 4900),
     url: SITE.url + "/telecharger", license: LICENCE, isAccessibleForFree: true,
-    creator: {"@id": SITE.url + AUTHOR.page + "#" + AUTHOR.anchor},
+    creator: createur(), spatialCoverage: {"@type": "Place", name: "France"},
     distribution: p.fichiers.map((x) => ({"@type": "DataDownload",
       encodingFormat: x.format === "csv" ? "text/csv" : x.format === "json" ? "application/json" : x.format,
       contentUrl: `${SITE.url}/donnees/${x.nom}`})),
@@ -1072,8 +1080,8 @@ function META({path}) {
       ["Accueil", "/"], ["Carte des départements", "/carte"], [dep.nom, page.path],
     ].map(([name, p], i) => ({"@type": "ListItem", position: i + 1, name, item: SITE.url + p}))});
     ld({"@type": "Dataset", name: dep.title, description: dep.description, url: page.url,
-      inLanguage: SITE.lang, spatialCoverage: {"@type": "AdministrativeArea", name: dep.nom},
-      creator: {"@id": AUTHOR_ID}, license: LICENCE, isAccessibleForFree: true});
+      inLanguage: SITE.lang, spatialCoverage: {"@type": "Place", name: dep.nom},
+      creator: createur(), license: LICENCE, isAccessibleForFree: true});
   }
 
   if (page.path === "/") {
