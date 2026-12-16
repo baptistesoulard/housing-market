@@ -195,7 +195,7 @@ def statut_seq(v) -> str:
 
 def statut_tete(h: dict) -> str:
     """Statut de la pastille d'un momentum de tête (`ana.headline_momentum`) : l'état
-    CONFIRMÉ sur deux mois quand la série le porte (permis, mises en chantier), sinon la
+    CONFIRMÉ sur trois mois quand la série le porte (permis, mises en chantier), sinon la
     lecture du dernier chiffre seul."""
     return h.get("status") or statut_seq(h["value"])
 

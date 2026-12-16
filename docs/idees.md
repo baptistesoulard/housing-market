@@ -32,7 +32,7 @@ de proposer un chantier, et la met à jour en fin de séance.
   — 2026-12-13.
 
 - **Confirmation à deux mois : étendre aux autres séries séquentielles** — 2026-12-16.
-  Faite pour les permis et les mises en chantier (pilier Neuf et cartes de la Synthèse) ;
+  Faite (à trois mois) pour les permis et les mises en chantier (pilier Neuf et cartes de la Synthèse) ;
   restent les m² de logements, les locaux, l'ECLN et les ventes neuves, qui lisent encore le
   dernier chiffre seul (`statut_seq`). À mesurer série par série avant d'étendre (journal 05).
 

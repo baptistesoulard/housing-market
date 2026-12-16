@@ -143,13 +143,14 @@ def momentum_metrics(df, value_col, date_col="Date"):
     return out
 
 
-# Un statut ne change que si le NOUVEAU état est lu deux mois de suite. Mesuré le 2026-12-16
+# Un statut ne change que si le NOUVEL état est lu trois mois de suite (deux au départ, trois
+# depuis la décision de Baptiste du 2026-12-16). Mesuré le 2026-12-16
 # sur les permis et les mises en chantier nationaux depuis 2015 : à ±2 points, la pastille
 # changeait 52 et 58 fois en 142 mois (le 3 mois séquentiel saute de 5 pt par mois) ; une
 # hystérésis seuil d'entrée 4 / de sortie 1 n'en retirait qu'un cinquième (43 et 42), la
-# confirmation à deux mois en retire 40 à 45 % (30 et 29) pour un mois de retard, à trois
-# mois 75 % (14 et 13) pour deux mois de retard. Deux mois : le compromis lisible. Journal 05.
-CONFIRMATION_MOIS = 2
+# confirmation à trois mois en retire 40 à 45 % (30 et 29) pour un mois de retard, à trois
+# mois 75 % (14 et 13) pour deux mois de retard. Trois mois : retenu par Baptiste, au prix de deux mois de retard. Journal 05.
+CONFIRMATION_MOIS = 3
 RELECTURE_MOIS = 24
 
 

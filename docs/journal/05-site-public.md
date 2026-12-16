@@ -1494,3 +1494,8 @@ adoptée (le demandeur a approuvé le but, pas le mécanisme).
 `pillar_neuf` et `commun.statut_tete` la lisent. Sur les données du jour rien ne change
 (export 0/9) : permis stables, mises en chantier en hausse dans les deux lectures.
 Non fait : m² de logements, locaux, ECLN, ventes neuves (`docs/idees.md`).
+
+**Suite le même jour : trois mois, pas deux.** Baptiste retient la confirmation à TROIS mois
+(`CONFIRMATION_MOIS = 3`) : 14 et 13 bascules en 142 mois au lieu de 30 et 29, au prix de
+deux mois de retard sur un vrai changement de sens. Les chiffres ci-dessus restent ceux de
+la mesure ; la règle en vigueur est « lu trois mois de suite ».

@@ -1,17 +1,19 @@
 
 
-# ------------------------------------------------- statut confirmé sur deux mois
-def test_etat_confirme_ne_bascule_pas_sur_un_seul_mois():
+# ------------------------------------------------- statut confirmé sur trois mois
+def test_etat_confirme_ne_bascule_pas_sur_un_ou_deux_mois():
     import analysis as ana
-    assert ana.etat_confirme([0, 0, 5, 0, 0]) == "flat"        # un pic isolé : on ne bouge pas
-    assert ana.etat_confirme([0, 0, 5, 6]) == "up"             # deux mois de suite : on bascule
-    assert ana.etat_confirme([5, 6, 0, 0, 0]) == "flat"
+    assert ana.CONFIRMATION_MOIS == 3
+    assert ana.etat_confirme([0, 0, 5, 0, 0]) == "flat"        # un pic isolé
+    assert ana.etat_confirme([0, 0, 5, 6]) == "flat"           # deux mois ne suffisent pas
+    assert ana.etat_confirme([0, 0, 5, 6, 7]) == "up"          # trois mois de suite
+    assert ana.etat_confirme([5, 6, 7, 0, 0, 0]) == "flat"
 
 
 def test_etat_confirme_un_retour_isole_ne_defait_pas_l_etat():
     import analysis as ana
     assert ana.etat_confirme([5, 6, 7, 0, 8]) == "up"
-    assert ana.etat_confirme([5, 6, 7, 0, -3, -4]) == "down"   # up -> down, confirmé
+    assert ana.etat_confirme([5, 6, 7, 0, -3, -4, -5]) == "down"   # up -> down, confirmé
 
 
 def test_etat_confirme_sans_donnee_est_stable():
