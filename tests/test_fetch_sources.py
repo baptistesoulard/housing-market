@@ -211,7 +211,7 @@ def test_builders_registry_covers_every_source():
         "build_prices",
         "build_neuf_price", "build_revenu", "build_ocde_prix_revenu",
         "build_credit_volume", "build_credit_demand_bls",
-        "build_ecln", "build_renovation", "build_territoires",
+        "build_ecln", "build_ecln_nc", "build_renovation", "build_territoires",
     }
 
 

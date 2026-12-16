@@ -1,0 +1,47 @@
+"""Prévision des ventes de logements neufs (section de la page Neuf) — `neuf_prevision.json`.
+
+Dérivé hors compteur « n/9 » (comme `synthese_cadrans.json`) : il lit une source qui n'est pas
+dans le tuple des frames (ECLN brut, nouvelle construction, 1995-) et n'est PAS un des neuf
+constructeurs nationaux. Le modèle est dans `forecast_neuf.py` (journal 06, 2026-12-16).
+
+Rend None, et n'écrit rien, quand le modèle ne peut pas être estimé ou que la source manque :
+la page n'affiche alors pas la section (jamais de chiffre à moitié vrai).
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+import pandas as pd
+
+from commun import mois_annee
+import redaction_neuf
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import forecast_neuf as fn  # noqa: E402
+
+
+def _fin_de_trimestre(date) -> str:
+    """« fin septembre 2027 » pour le trimestre qui commence le 2027-07-01."""
+    return "fin " + mois_annee(pd.Timestamp(date) + pd.DateOffset(months=2))
+
+
+def construire(frames: dict) -> dict | None:
+    if not os.path.exists(fn.CHEMIN_NC):
+        return None
+    ecln = frames.get("ecln")
+    if ecln is None or ecln.empty:
+        return None
+    site = ecln.dropna(subset=["Reservations"]).sort_values("Date").set_index("Date")["Reservations"]
+    site_c4 = fn.cumul4(site.astype(float))
+    resa_nc = fn.charger_nc()["Reservations"]
+    base = fn.construire(resa_nc, fn.oat_trimestrielle(), site_c4)
+    if base is None:
+        return None
+    fin = base["prevision"][-1]
+    base["titre"] = redaction_neuf.titre_prevision(base["dernier"]["valeur"], fin["pred"],
+                                                   _fin_de_trimestre(fin["date"]))
+    base["moteur"] = redaction_neuf.phrase_moteur(base["variation_oat"])
+    base["fin_label"] = _fin_de_trimestre(fin["date"])
+    base["source"] = "ECLN (SDES), réservations aux particuliers ; calcul du site"
+    return base

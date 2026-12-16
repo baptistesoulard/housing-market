@@ -13,7 +13,8 @@ _NBSP = "\u00a0"
 def _insecable(f):
     def g(*a, **k):
         r = f(*a, **k)
-        return r.replace(" %", _NBSP + "%").replace(" :", _NBSP + ":") if isinstance(r, str) else r
+        return (r.replace(" %", _NBSP + "%").replace(" :", _NBSP + ":").replace(" pt)", _NBSP + "pt)")
+                if isinstance(r, str) else r)
     g.__name__, g.__doc__ = f.__name__, f.__doc__
     return g
 
@@ -55,3 +56,35 @@ def titre_ecoulement(delai: float, moyenne: float) -> str:
     if delai <= moyenne * 0.9:
         return f"Le stock de logements neufs part vite : {d} mois pour l'écouler, contre {m} en moyenne."
     return f"Il faut {d} mois pour vendre le stock de logements neufs, comme en moyenne."
+
+
+def _k(v: float) -> str:
+    """Un effectif arrondi au millier, espaces insécables : « 61 000 »."""
+    return f"{int(round(v / 1000.0)):,}".replace(",", _NBSP) + _NBSP + "000"
+
+
+@_insecable
+def titre_prevision(actuel: float, prevu: float, fin_label: str) -> str:
+    """Les ventes sur quatre trimestres à l'horizon publié, face au niveau d'aujourd'hui.
+
+    Sous ±2 % d'écart, on dit « proches » : un écart plus petit que l'erreur du modèle à
+    cet horizon ne se lit pas comme un mouvement."""
+    if abs(prevu / actuel - 1) < 0.02:
+        return (f"Les ventes de logements neufs devraient rester proches de {_k(actuel)} "
+                f"sur quatre trimestres jusqu'à {fin_label}.")
+    return (f"Environ {_k(prevu)} ventes de logements neufs sur quatre trimestres à {fin_label}, "
+            f"contre {_k(actuel)} aujourd'hui.")
+
+
+@_insecable
+def phrase_moteur(dr: float) -> str:
+    """Ce qui porte la prévision : la variation sur un an de l'OAT 10 ans (±0,25 pt = stable)."""
+    v = _fr(abs(dr), 1)
+    if dr >= 0.25:
+        return (f"Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an ({v} pt) : "
+                "elle renchérit le crédit et pèse sur les ventes un à quatre trimestres plus tard.")
+    if dr <= -0.25:
+        return (f"Le moteur de la prévision est la baisse de l'OAT 10 ans sur un an ({v} pt) : "
+                "elle allège le crédit et soutient les ventes un à quatre trimestres plus tard.")
+    return ("L'OAT 10 ans est stable sur un an : la prévision prolonge surtout la saisonnalité "
+            "et l'inertie des ventes.")

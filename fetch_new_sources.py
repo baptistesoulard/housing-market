@@ -822,6 +822,30 @@ def build_ecln():
                       last=df["Date"].iloc[-1], label="ecln")
 
 
+def build_ecln_nc():
+    """ECLN, ventes aux particuliers, données trimestrielles BRUTES, « Nouvelle construction »,
+    depuis 1995-T1 (127 trimestres). La série CVS-CJO de `build_ecln` ne commence qu'en 2017 :
+    trop courte pour un modèle (journal 06, 2026-12-16). Lue SEULEMENT par `forecast_neuf.py`
+    (pas de dataset du tuple, pas de vue SQL). Brute : le cumul de quatre trimestres annule la
+    saisonnalité. Les trimestres récents se révisent."""
+    url = ("https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/"
+           "datafiles/6a038126-312a-4974-b5a6-c5a1394b4267/csv")
+    rows = list(csv.DictReader(io.StringIO(_get(url).decode("utf-8", "replace")), delimiter=";"))
+    out = {}
+    for r in rows:
+        if r["NATURE_PROJET"] != "Nouvelle construction" or r["TYPE_LGT"] != "Tous logements":
+            continue
+        y, q = r["TRIMESTRE"].split("-T")
+        d = pd.Timestamp(int(y), (int(q) - 1) * 3 + 1, 1).strftime("%Y-%m-%d")
+        out[d] = {"Date": d, "Reservations": r["RESA"].strip(), "MisesEnVente": r["MEV"].strip()}
+    if len(out) < 100:
+        raise ValueError("ECLN nouvelle construction brut : série trop courte")
+    df = pd.DataFrame([out[d] for d in sorted(out)])
+    path = os.path.join(OUT_DIR, "ecln-nouvelle-construction-brut.csv")
+    _write_if_changed(path, df.to_csv(index=False), rows=len(df),
+                      last=df["Date"].iloc[-1], label="ecln_nc")
+
+
 def _write_single_series(series, column, filename, label):
     """Persist a single real series to a [Date, <column>] CSV in data_manual_input."""
     df = series.rename(column).reset_index()
@@ -1290,6 +1314,7 @@ BUILDERS = [
     build_credit_volume,    # production de crédits à l'habitat (MIR)
     build_credit_demand_bls,  # demande de crédits (BLS)
     build_ecln,             # commercialisation des logements neufs
+    build_ecln_nc,          # idem, brut, nouvelle construction, depuis 1995 (modèle des ventes neuves)
     build_renovation,       # activité second œuvre passée / prévue
     build_territoires,      # profil INSEE des departements - CONDITIONNEL : garde par la
                             #   date de mise a jour des jeux Melodi (annuelle)

@@ -36,7 +36,13 @@ de proposer un chantier, et la met à jour en fin de séance.
   restent les m² de logements, les locaux, l'ECLN et les ventes neuves, qui lisent encore le
   dernier chiffre seul (`statut_seq`). À mesurer série par série avant d'étendre (journal 05).
 
-- **Replier « Pourquoi pas de prévision du neuf »** sur la page Neuf — 2026-12-11. Section
+- **Vérifier le rendu de la section « prévision des ventes » de /neuf** — 2026-12-16 : build
+  impossible dans le cloud ; seule la courbe a été rendue isolément. Pousser sur `site/**`
+  (`apercu-rendu.yml`) et regarder bureau et téléphone. À faire aussi : juger l'archive en
+  direct `archive_ventes_neuf.csv` contre la rétro-simulation quand quatre trimestres se sont
+  écoulés ; ajouter la source ECLN brut au tableau de À propos ; étendre aux m² du neuf ?
+  (mesure à faire, journal 06).
+- **Replier « Pourquoi pas de prévision des chantiers »** sur la page Neuf — 2026-12-11. Section
   longue en milieu de page ; la passer en `<details>` est un changement visuel à maquetter.
 - **Publier l'activité de chantier engagée face à la production de matériaux** —
   2026-12-11 (mesures E2-E3, journal 05). m² de logements et de locaux commencés étalés

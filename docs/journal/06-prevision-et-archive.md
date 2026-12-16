@@ -1374,8 +1374,24 @@ Bancs : `bench/neuf_ventes_commun.py`, `neuf_ventes_niveau.py`, `neuf_ventes_cro
   la bande se calibre sur peu d'observations (58 millésimes, couverture 10-90 de 77-79 %).
 * Prévision au 2026-12-16 (nouvelle construction, cumul 4T, dernier point 57 900) : 55 700-59 000
   à 1T ; **~54 000 à 4T (−7 %)** [fourchette 10-90 : 43 800-62 100] ; ~52 600 à 6T (−9 %). Le
-  mouvement vient de la hausse de l'OAT sur un an (+1,4 pt), pas de l'élan. Appliquée à la série
+  mouvement vient de la hausse de l'OAT sur un an (+0,7 pt au 3e trimestre 2026), pas de l'élan. Appliquée à la série
   du site (toutes constructions, CVS-CJO), c'est la CROISSANCE qui s'applique, pas le niveau.
 * Limites : OAT trimestrielle moyenne, données brutes non CVS (la saisonnalité est dans
   Holt-Winters ; le cumul 4T l'annule), SDES révise les derniers trimestres, ventes en bloc aux
   institutionnels hors champ (2018+, 5 à 25 % du total selon l'année).
+
+### Intégration (2026-12-16, branche `claude/project-thread-mepy1d`)
+
+Validée par Baptiste sur maquette (« maquette limitée à 12 mois », puis « ok go »). Horizon publié :
+**quatre trimestres** (au-delà, le gain dépend trop du seul cycle 2022-23). Fichiers :
+`forecast_neuf.py` (modèle, rétro-simulation, bande 10/90 de l'erreur signée, archive en direct
+`data/archive_ventes_neuf.csv`, première prévision de chaque millésime, jamais réécrite),
+`fetch_new_sources.build_ecln_nc` (ECLN brut 1995-), `web/export/page_neuf_prevision.py` →
+`neuf_prevision.json` (HORS compteur « n/9 », qui reste à 0/9), titres dans `redaction_neuf`
+(`titre_prevision`, `phrase_moteur`, testés), section « prévision des ventes » de `neuf.md`.
+La prévision est une CROISSANCE de la nouvelle construction appliquée au dernier cumul 4T de la
+série du site (CVS-CJO, particuliers). La réserve « gain porté par le cycle de taux » est
+CALCULÉE à chaque export (`evite_par_periode`, 7-12 mois : ~5 % avant 2020, ~34 % depuis) et
+lue par la page, pas gelée dans une phrase. Le rendu n'a pas été vérifié sur le site construit
+(build impossible dans le cloud : cdn.jsdelivr.net) : seule la courbe a été rendue isolément avec
+Plot. À vérifier via `apercu-rendu.yml` sur une branche `site/**`.

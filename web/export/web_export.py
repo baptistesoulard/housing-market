@@ -8,6 +8,7 @@ par page, écrire ce qui a changé. Chaque page a son module :
 
     page_synthese.py      Synthèse — faits, puis rédaction
     page_marches.py       Logement neuf, Logement ancien
+    page_neuf_prevision.py  Prévision des ventes neuves (dérivé, hors compteur)
     page_locaux.py        Construction non résidentielle (surfaces de locaux)
     page_contexte.py      Crédit & conjoncture, Actualités & Aides
     page_previsions.py    Prévision & Scénarios
@@ -44,6 +45,7 @@ import page_contexte                            # noqa: E402
 import page_departements                        # noqa: E402
 import page_locaux                              # noqa: E402
 import page_marches                             # noqa: E402
+import page_neuf_prevision                      # noqa: E402
 import page_previsions                          # noqa: E402
 import page_synthese                            # noqa: E402
 import synthese_cadrans                          # noqa: E402
@@ -126,6 +128,14 @@ def main():
     cadrans["period"] = period
     if ecrire_si_change(os.path.join(DATA_DIR, "synthese_cadrans.json"), cadrans):
         print("[web_export] synthese_cadrans.json mis à jour (dérivé, hors compteur)")
+    # La prévision des ventes de logements neufs : dérivée d'une source hors tuple (ECLN brut
+    # depuis 1995), hors compteur elle aussi. Sans modèle estimable, pas de fichier : la page
+    # n'affiche pas la section.
+    prevision_neuf = page_neuf_prevision.construire(frames)
+    if prevision_neuf is not None:
+        prevision_neuf["period"] = period
+        if ecrire_si_change(os.path.join(DATA_DIR, "neuf_prevision.json"), prevision_neuf):
+            print("[web_export] neuf_prevision.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
     page_departements.build_departements(con)
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :

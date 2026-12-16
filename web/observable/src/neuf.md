@@ -16,6 +16,8 @@ const SF = neuf.surfaces ?? null;
 const DCc = SF?.decomposition?.chantiers ?? null;
 const TR = neuf.transformation ?? null;
 const e = neuf.ecln;
+// Prévision des ventes (forecast_neuf.py) : absente tant que le modèle n'est pas estimable.
+const PV = await FileAttachment("./data/neuf_prevision.json").json().catch(() => null);
 ```
 
 <!--
@@ -85,7 +87,7 @@ if (TR) display(html`<section class="hm-ecran">
     <p>Les mises en chantier des douze derniers mois rapportées aux permis de la même période.
     C'est un indicateur de régime, pas une prévision : mesurée, l'avance des permis sur les
     chantiers ne tient pas dans cette série.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi pas de prévision du neuf →</a></div>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi pas de prévision des chantiers →</a></div>
   <figure>${courbeTransformation(Math.min(width, 620))}</figure>
 </section>`);
 ```
@@ -99,6 +101,41 @@ if (e) display(html`<section class="hm-ecran">
     <a class="hm-lien-fort" href="#aller-plus-loin">Stock, réservations et prix →</a></div>
   <figure>${eclnDelai(Math.min(width, 620))}</figure>
 </section>`);
+```
+
+```js
+// La prévision des ventes : cumul de quatre trimestres, fourchette à 80 %, jusqu'où s'y fier.
+// Titre, moteur et chiffres GÉNÉRÉS (neuf_prevision.json) ; le texte autour ne dit aucun chiffre.
+if (PV) display(html`<section class="hm-ecran" id="prevision-ventes">
+  <div><h2 class="hm-ecran-titre">${PV.titre}</h2>
+    <p>${PV.moteur}</p>
+    <p>C'est une prévision statistique, pas un tableau de bord du marché : elle prolonge
+    la saisonnalité et l'inertie des réservations et y ajoute l'effet des taux. Elle ne voit
+    ni une réforme des aides ni un choc qui ne passerait pas par le crédit.</p>
+    <a class="hm-lien-fort" href="#aller-plus-loin">Comment elle est construite →</a></div>
+  <figure>${courbePrevisionVentes(Math.min(width, 620))}</figure>
+</section>`);
+```
+
+```js
+// Jusqu'où s'y fier : l'erreur de la rétro-simulation face à la reconduction du dernier chiffre.
+if (PV) display(html`<div class="hm-prevision-fiabilite">
+  <h3>Jusqu'où s'y fier</h3>
+  <p>Rétro-simulation sur ${nf0.format(PV.millesimes)} trimestres depuis ${PV.depuis.slice(0, 4)} :
+  erreur moyenne sur le cumul de quatre trimestres, face à la simple reconduction du dernier chiffre.</p>
+  <table class="hm-table">
+    <thead><tr><th>Horizon</th><th>Erreur de la prévision</th><th>Erreur de la reconduction</th><th>Bon sens annoncé</th></tr></thead>
+    <tbody>${PV.fiabilite.map((f) => html`<tr><td>${f.plage}</td>
+      <td>${nf1.format(f.erreur)}\u00a0%</td><td>${nf1.format(f.erreur_naive)}\u00a0%</td>
+      <td>${nf0.format(f.sens)}\u00a0%</td></tr>`)}</tbody>
+  </table>
+  <div class="hm-note"><p><strong>À lire avant de s'en servir.</strong> La mesure ne contient qu'un seul
+  grand cycle de taux, celui de 2022-2023, et c'est lui qui porte l'essentiel du gain.
+  ${PV.sous_periodes.length === 2 ? html`Sur 7 à 12 mois, la prévision évite ${nf0.format(PV.sous_periodes[0].evite)}\u00a0%
+  de l'erreur de la reconduction ${PV.sous_periodes[0].periode}, et ${nf0.format(PV.sous_periodes[1].evite)}\u00a0%
+  ${PV.sous_periodes[1].periode}.` : ""}
+  Les ventes en bloc aux bailleurs et aux investisseurs institutionnels ne sont pas comprises.</p></div>
+</div>`);
 ```
 
 ```js
@@ -132,6 +169,49 @@ const courbeTransformation = (w) => cadreGraphique({
 }), TR.rows, "neuf-taux-transformation")});
 ```
 
+
+```js
+// Courbe de la prévision : réalisé en encre, prévision en brique pointillée, fourchette pâle,
+// reconduction du dernier chiffre en gris (code des données, charte du 2026-12-07).
+function courbePrevisionVentes(w) {
+  const hist = PV.historique.filter((d) => d.date >= "2021-10-01")
+    .map((d) => ({x: new Date(d.date), v: d.value}));
+  const der = PV.dernier, d0 = new Date(der.date);
+  const prev = PV.prevision.map((d) => ({x: new Date(d.date), pred: d.pred, lo: d.lo, hi: d.hi}));
+  const raccord = [{x: d0, pred: der.valeur, lo: der.valeur, hi: der.valeur}, ...prev];
+  const fin = prev[prev.length - 1];
+  return cadreGraphique({
+    titre: "Ventes de logements neufs sur quatre trimestres, et prévision",
+    sousTitre: "Réservations aux particuliers, cumul de quatre trimestres · France",
+    legende: legendStatic([
+      {name: "Réalisé", color: donnees.realise},
+      {name: "Prévision", color: donnees.prevision, dash: true},
+      {name: "Fourchette à 80 %", color: donnees.fourchette, shape: "bar"},
+      {name: "Reconduction du dernier chiffre", color: donnees.comparaison}]),
+    source: PV.source,
+    children: withCsvExport(Plot.plot({
+      width: w, height: 320, marginLeft: 52, marginRight: 20, marginBottom: 34,
+      x: {type: "utc", label: null},
+      y: {label: "Ventes sur quatre trimestres", grid: true, zero: false,
+          domain: [Math.floor(Math.min(...prev.map((d) => d.lo), ...hist.map((d) => d.v)) / 10000) * 10000,
+                   Math.ceil(Math.max(...prev.map((d) => d.hi), ...hist.map((d) => d.v)) / 10000) * 10000],
+          tickFormat: (v) => nf0.format(v / 1000) + " k"},
+      marks: [
+        Plot.areaY(raccord, {x: "x", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}),
+        Plot.ruleY([der.valeur], {x1: d0, x2: fin.x, stroke: donnees.comparaison, strokeWidth: 1.5}),
+        Plot.lineY(hist, {x: "x", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+        Plot.lineY(raccord, {x: "x", y: "pred", stroke: donnees.prevision, strokeWidth: 2,
+                             strokeDasharray: "5 4"}),
+        Plot.dot([fin], {x: "x", y: "pred", fill: donnees.prevision, r: 4.5, stroke: "white", strokeWidth: 2}),
+        Plot.text([fin], {x: "x", y: "pred", dy: 24, dx: -6, textAnchor: "end",
+                          text: () => `${PV.fin_label} : ${nf0.format(Math.round(fin.pred / 1000))} k`,
+                          fill: donnees.prevision, fontWeight: 600, fontSize: 13}),
+        Plot.tip(prev, Plot.pointerX({x: "x", y: "pred", ...TIP,
+          title: (d) => `${fmtMonthFR(d.x)}\nprévu : ${nf0.format(Math.round(d.pred / 1000) * 1000)}\nfourchette : ${nf0.format(Math.round(d.lo / 1000) * 1000)} à ${nf0.format(Math.round(d.hi / 1000) * 1000)}`})),
+      ],
+    }), PV.prevision.map((d) => ({date: d.date, prevu: Math.round(d.pred), bas: Math.round(d.lo), haut: Math.round(d.hi)})), "neuf-prevision-ventes")});
+}
+```
 
 ```js
 // Charts ECLN (rendus seulement si les données existent).
@@ -386,7 +466,35 @@ ${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter}
 </details>
 
 <details>
-<summary>Pourquoi le site ne publie pas de prévision du neuf</summary>
+<summary>Comment la prévision des ventes est construite</summary>
+
+<div class="hm-caption">Ce n'est pas le modèle de l'ancien. La régression du niveau des ventes sur le taux de crédit, la confiance ou le chômage, décalés, qui fonctionne pour l'ancien, se trompe davantage que la simple reconduction du dernier chiffre sur le neuf : elle a été mesurée puis écartée.</div>
+
+```js
+if (PV) display(html`<div class="hm-howto">
+  <p><b>Ce qui est retenu.</b> Deux prévisions moyennées à parts égales. La première estime, pour
+  chaque horizon d'un à quatre trimestres, la croissance des ventes sur quatre trimestres à
+  partir de deux variations : l'élan des deux derniers trimestres et l'évolution de l'OAT 10 ans
+  sur un an. La seconde est un Holt-Winters, qui prolonge la tendance (amortie) et la
+  saisonnalité des réservations trimestrielles. Le résultat est une croissance : elle
+  s'applique au dernier chiffre de la série publiée ci-dessus.</p>
+  <p><b>Les données.</b> L'enquête ECLN du SDES, dont la série brute remonte à 1995 pour la
+  nouvelle construction, soit l'essentiel des réservations. La série corrigée des variations
+  saisonnières de cette page ne commence qu'en 2017, trop courte pour estimer quoi que ce soit.
+  Les réservations publiées sont celles aux particuliers.</p>
+  <p><b>La fourchette</b> est le dixième et le neuvième décile des erreurs passées de la
+  rétro-simulation, horizon par horizon. Elle repose sur ${nf0.format(PV.millesimes)} trimestres :
+  elle est approximative, surtout aux horizons longs.</p>
+  <p><b>Rétro-simulation, pas archive en direct.</b> Les erreurs affichées sont celles de
+  prévisions recalculées après coup en ne voyant que les données de leur date. Les prévisions
+  publiées d'ici là sont enregistrées chaque semaine, jamais réécrites, et serviront à juger le
+  modèle en conditions réelles.</p>
+</div>`);
+```
+</details>
+
+<details>
+<summary>Pourquoi le site ne publie pas de prévision des chantiers</summary>
 
 <div class="hm-formula">
   <b>Chantiers rapportés aux permis</b> =
@@ -455,8 +563,9 @@ if (TR) display(html`<details class="hm-howto">
   quand un stock d'autorisations anciennes se débloque, et une autorisation abandonnée
   n'est jamais retirée de la série. Il se lit en tendance et par rapport à sa moyenne, pas
   comme une probabilité.</p>
-  <p><b>Ce que cette page ne fera pas.</b> Publier une prévision du neuf tant qu'un modèle
-  n'aura pas battu cette référence naïve hors échantillon. La page
+  <p><b>Ce que cette page ne fera pas.</b> Publier une prévision des chantiers tant qu'un
+  modèle n'aura pas battu cette référence naïve hors échantillon. Les ventes de logements
+  neufs, elles, ont la leur, plus haut sur la page. La page
   <a href="/previsions">Prévision &amp; Scénarios</a> couvre le marché de l'ancien, où le
   modèle passe ce test à partir de six mois.</p>
 </details>`);

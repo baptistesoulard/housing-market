@@ -70,6 +70,13 @@ jobs:
       - name: Enregistrer la prévision du jour dans l'archive
         run: python forecast_archive.py --record
 
+      # Même régime pour la prévision des ventes de logements neufs (forecast_neuf.py) : la
+      # première prévision de chaque millésime de données est enregistrée, jamais réécrite
+      # (data/archive_ventes_neuf.csv, commité avec le reste de data/). Elle lit la source
+      # que `fetch_new_sources.py` vient d'écrire (data_manual_input/ecln-nouvelle-construction-brut.csv).
+      - name: Enregistrer la prévision des ventes neuves dans l'archive
+        run: python forecast_neuf.py --record
+
       - name: Régénérer les données du front web
         run: python web/export/web_export.py
 

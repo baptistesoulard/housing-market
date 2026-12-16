@@ -1,0 +1,230 @@
+{
+  "dernier": {
+    "date": "2026-07-01",
+    "valeur": 65283.0
+  },
+  "historique": [
+    {
+      "date": "2017-10-01",
+      "value": 136889.0
+    },
+    {
+      "date": "2018-01-01",
+      "value": 136864.0
+    },
+    {
+      "date": "2018-04-01",
+      "value": 139096.0
+    },
+    {
+      "date": "2018-07-01",
+      "value": 137217.0
+    },
+    {
+      "date": "2018-10-01",
+      "value": 137118.0
+    },
+    {
+      "date": "2019-01-01",
+      "value": 138157.0
+    },
+    {
+      "date": "2019-04-01",
+      "value": 138418.0
+    },
+    {
+      "date": "2019-07-01",
+      "value": 139977.0
+    },
+    {
+      "date": "2019-10-01",
+      "value": 140725.0
+    },
+    {
+      "date": "2020-01-01",
+      "value": 134659.0
+    },
+    {
+      "date": "2020-04-01",
+      "value": 121261.0
+    },
+    {
+      "date": "2020-07-01",
+      "value": 117610.0
+    },
+    {
+      "date": "2020-10-01",
+      "value": 110810.0
+    },
+    {
+      "date": "2021-01-01",
+      "value": 117721.0
+    },
+    {
+      "date": "2021-04-01",
+      "value": 128601.0
+    },
+    {
+      "date": "2021-07-01",
+      "value": 127749.0
+    },
+    {
+      "date": "2021-10-01",
+      "value": 130389.0
+    },
+    {
+      "date": "2022-01-01",
+      "value": 128418.0
+    },
+    {
+      "date": "2022-04-01",
+      "value": 125571.0
+    },
+    {
+      "date": "2022-07-01",
+      "value": 121719.0
+    },
+    {
+      "date": "2022-10-01",
+      "value": 113210.0
+    },
+    {
+      "date": "2023-01-01",
+      "value": 100523.0
+    },
+    {
+      "date": "2023-04-01",
+      "value": 89804.0
+    },
+    {
+      "date": "2023-07-01",
+      "value": 79585.0
+    },
+    {
+      "date": "2023-10-01",
+      "value": 72448.0
+    },
+    {
+      "date": "2024-01-01",
+      "value": 67893.0
+    },
+    {
+      "date": "2024-04-01",
+      "value": 66238.0
+    },
+    {
+      "date": "2024-07-01",
+      "value": 67731.0
+    },
+    {
+      "date": "2024-10-01",
+      "value": 69615.0
+    },
+    {
+      "date": "2025-01-01",
+      "value": 69750.0
+    },
+    {
+      "date": "2025-04-01",
+      "value": 68929.0
+    },
+    {
+      "date": "2025-07-01",
+      "value": 67624.0
+    },
+    {
+      "date": "2025-10-01",
+      "value": 65784.0
+    },
+    {
+      "date": "2026-01-01",
+      "value": 66397.0
+    },
+    {
+      "date": "2026-04-01",
+      "value": 66363.0
+    },
+    {
+      "date": "2026-07-01",
+      "value": 65283.0
+    }
+  ],
+  "prevision": [
+    {
+      "date": "2026-10-01",
+      "horizon": 1,
+      "pred": 64542.6006,
+      "lo": 62849.0736,
+      "hi": 66578.168
+    },
+    {
+      "date": "2027-01-01",
+      "horizon": 2,
+      "pred": 63239.4037,
+      "lo": 59352.0319,
+      "hi": 66795.6541
+    },
+    {
+      "date": "2027-04-01",
+      "horizon": 3,
+      "pred": 61763.1931,
+      "lo": 53401.7632,
+      "hi": 69791.3567
+    },
+    {
+      "date": "2027-07-01",
+      "horizon": 4,
+      "pred": 60910.5448,
+      "lo": 49353.0624,
+      "hi": 70100.8235
+    }
+  ],
+  "fiabilite": [
+    {
+      "plage": "1 à 3 mois",
+      "erreur": 2.05299414,
+      "erreur_naive": 3.60775854,
+      "sens": 72.4137931,
+      "n": 58
+    },
+    {
+      "plage": "4 à 6 mois",
+      "erreur": 4.05539527,
+      "erreur_naive": 6.69943853,
+      "sens": 77.1929825,
+      "n": 57
+    },
+    {
+      "plage": "7 à 12 mois",
+      "erreur": 8.56125839,
+      "erreur_naive": 10.9746952,
+      "sens": 65.7657658,
+      "n": 111
+    }
+  ],
+  "sous_periodes": [
+    {
+      "periode": "avant 2020",
+      "evite": 4.52588172,
+      "n": 64
+    },
+    {
+      "periode": "depuis 2020",
+      "evite": 34.4309234,
+      "n": 47
+    }
+  ],
+  "millesimes": 58,
+  "depuis": "2012-01-01",
+  "variation_oat": 0.666666667,
+  "coef_oat_4t": -0.135090968,
+  "vintage": "2026-07-01",
+  "titre": "Environ 61 000 ventes de logements neufs sur quatre trimestres à fin septembre 2027, contre 65 000 aujourd'hui.",
+  "moteur": "Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt) : elle renchérit le crédit et pèse sur les ventes un à quatre trimestres plus tard.",
+  "fin_label": "fin septembre 2027",
+  "source": "ECLN (SDES), réservations aux particuliers ; calcul du site",
+  "period": {
+    "min": 2001,
+    "max": 2026
+  }
+}

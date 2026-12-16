@@ -80,6 +80,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
+| `page_neuf_prevision.py` | la prévision des ventes neuves (`neuf_prevision.json`, hors compteur « n/9 ») : lit `forecast_neuf.py`, titre et moteur générés par `redaction_neuf` |
 | `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
@@ -279,7 +280,16 @@ Détail et mesures : journal 06.
 - **Pas de R² en carte de tête** (résidus autocorrélés) ; les écarts-types Newey-West
   publiés sont une borne basse, pas la mesure de l'incertitude.
 - **Les permis ne précèdent pas les mises en chantier** dans cette série (mesuré puis
-  réfuté) : le site publie un taux de transformation, pas une prévision du neuf.
+  réfuté) : le site publie un taux de transformation, pas une prévision des chantiers.
+- **Les VENTES de logements neufs ont leur prévision** (`forecast_neuf.py`, 2026-12-16,
+  journal 06) : croissance du cumul 4T des réservations ECLN (brut, nouvelle construction,
+  depuis 1995, `build_ecln_nc`), régression directe sur l'élan et la variation d'OAT sur un
+  an, moyennée 50/50 avec Holt-Winters ; quatre trimestres publiés. La régression de niveau de
+  l'ancien y échoue (refusée, journal 06). **Le gain tient au cycle de taux 2022-23** : la
+  page le dit, avec un chiffre calculé (`evite_par_periode`), jamais gelé. Archive en direct
+  `data/archive_ventes_neuf.csv` (première passe par millésime, jamais réécrite) ; la
+  rétro-simulation se recalcule à l'export et ne se mêle jamais à elle. Sortie
+  `neuf_prevision.json`, HORS compteur « n/9 ».
 - **Holt-Winters a son archive EN DIRECT** depuis le 2026-12-06
   (`data/archive_holt_winters.csv`, `forecast_archive.holt_winters_rows`, même
   spécification que le banc d'essai) : une prévision par millésime de données, la

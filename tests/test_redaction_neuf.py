@@ -25,3 +25,20 @@ def test_ecoulement():
         "Il faut 23 mois pour vendre le stock de logements neufs, contre 15 en moyenne."
     assert R.titre_ecoulement(12, 15).startswith("Le stock de logements neufs part vite")
     assert R.titre_ecoulement(15.5, 15).endswith("comme en moyenne.")
+
+
+def test_titre_prevision_baisse_hausse_stable():
+    nb = " "
+    assert R.titre_prevision(65283, 60910, "fin septembre 2027") == \
+        f"Environ 61{nb}000 ventes de logements neufs sur quatre trimestres à fin septembre 2027, " \
+        f"contre 65{nb}000 aujourd'hui."
+    assert R.titre_prevision(65000, 70000, "fin septembre 2027").startswith(f"Environ 70{nb}000")
+    assert R.titre_prevision(65000, 65800, "fin septembre 2027").startswith("Les ventes de logements neufs devraient rester proches")
+
+
+def test_phrase_moteur_signe_du_mouvement_de_l_oat():
+    assert "(1,4\u00a0pt)" in R.phrase_moteur(1.37)
+    assert "hausse de l'OAT" in R.phrase_moteur(1.37)
+    assert "pèse sur les ventes" in R.phrase_moteur(1.37)
+    assert "baisse de l'OAT" in R.phrase_moteur(-0.8) and "soutient" in R.phrase_moteur(-0.8)
+    assert "stable" in R.phrase_moteur(0.1)
