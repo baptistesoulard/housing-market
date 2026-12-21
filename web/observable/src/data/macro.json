@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:19:55+00:00",
+  "generated_at": "2026-12-21T14:04:16+00:00",
   "titres": {
     "volume": "156 Md€ de crédits nouveaux sur un an : un volume stable.",
     "intentions": "Les intentions d'achat sont 0,3 écart-type sous leur moyenne de long terme."
@@ -12347,7 +12347,11 @@
         },
         {
           "date": "2026-11-01",
-          "value": -14.0
+          "value": -14.4
+        },
+        {
+          "date": "2026-12-01",
+          "value": -13.3
         }
       ]
     },
@@ -13597,7 +13601,11 @@
         },
         {
           "date": "2026-11-01",
-          "value": -7.5
+          "value": -8.7
+        },
+        {
+          "date": "2026-12-01",
+          "value": -10.4
         }
       ]
     }

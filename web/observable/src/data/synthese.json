@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:19:54+00:00",
+  "generated_at": "2026-12-21T14:04:16+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -155,7 +155,7 @@
         {
           "pastille": "−",
           "title": "Activité rénovation (second œuvre)",
-          "value": "-14",
+          "value": "-13",
           "sub": "solde d'opinion INSEE — activité en baisse",
           "level": ""
         }
@@ -3464,7 +3464,7 @@
     },
     {
       "titre": "Rénovation : activité du second œuvre",
-      "valeur": "−14",
+      "valeur": "−13",
       "status": "down",
       "pastille": "−",
       "rythme": "solde d'opinion INSEE, activité en baisse",
@@ -4280,7 +4280,11 @@
         },
         {
           "date": "2026-11-01",
-          "v": -14.0
+          "v": -14.4
+        },
+        {
+          "date": "2026-12-01",
+          "v": -13.3
         }
       ],
       "normale": null,
