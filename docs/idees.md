@@ -107,6 +107,10 @@ de proposer un chantier, et la met à jour en fin de séance.
   fin mai. Si l'INSEE renomme le fichier, le revenu par ménage cesse d'avancer (échec de
   source au manifeste) : vérifier le job du lundi début juin 2027.
 
+- **Schéma de flux de Méthode illisible sur téléphone** — 2026-12-22 (audit de design).
+  Textes à 6,4 px : le redessiner en vertical (maquette faite, à valider). Au passage, les
+  titres de l'accueil et de la carte sautent de h1 à h3.
+
 ## Vérifications jamais faites
 
 *(rien en attente)*

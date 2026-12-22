@@ -1745,3 +1745,20 @@ sortir l'adresse de la liste (elle aurait reçu la lettre du mois) et en bloquan
 confirmation d'une réinscription. Le script reporte ces désinscriptions sur la liste avant chaque
 brouillon ; la route lève le blocage, seulement s'il vient d'une désinscription auprès de nos
 expéditeurs (le compte Brevo sert aussi un autre site).
+
+## 2026-12-22 — Audit de design (Impeccable), corrections sans changement de charte
+
+Détecteur d'Impeccable 4.13.20 sur 15 pages, ordinateur et téléphone : aucun dégradé, halo ni
+verre dépoli. Les défauts étaient de lisibilité. Corrigés :
+
+- **Graphiques réduits par le navigateur** : dessinés pour une largeur puis mis à l'échelle, leurs
+  textes tombaient à 6,4-7,4 px sur téléphone. Ils sont dessinés à la largeur de leur colonne
+  (`resize`, ou `largeurEcran(width)` de `hm.js` dans un écran à deux colonnes).
+- **Légende fausse sur la Synthèse** : « pointillé : normale » s'affichait aussi quand la normale
+  sortait du cadre. `sparkMarche` dit désormais où elle est (`data-normale`).
+- **Graphiques sans nom** pour un lecteur d'écran : `cadreGraphique` pose `role` et `aria-label`.
+- Un raccourci de menu vers une ancre ne s'affiche plus comme page active (deux onglets actifs
+  sur la Carte) ; un seul anneau de focus ; indications de saisie plus contrastées.
+
+Restent : le schéma de flux de Méthode (textes à 6,4 px sur téléphone, à redessiner en vertical)
+et des niveaux de titre sautés sur l'accueil et la carte.
