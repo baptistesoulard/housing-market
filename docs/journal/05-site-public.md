@@ -1569,3 +1569,6 @@ Quatre questions de Baptiste après la mise en ligne.
   l'activité passée elle-même. Elle ne justifie pas une prévision de la rénovation.
 - **Pictogramme rénovation** (maison derrière un échafaudage), sur la Synthèse et l'accueil ; les
   quatre autres marchés prennent aussi le leur sur l'accueil.
+- **Premier graphique de l'Ancien** (« oui » de Baptiste, même jour) : sa prévision va aussi à fin
+  2027, lue dans `comparaisons.json` (`bout`) comme l'accueil. Le sous-titre de la page garde le
+  mois du verdict.

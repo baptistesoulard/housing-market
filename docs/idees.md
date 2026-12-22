@@ -68,6 +68,9 @@ de proposer un chantier, et la met à jour en fin de séance.
 
 ## Dette technique, par ordre d'intérêt
 
+- **pytest en parallèle (`-n`)** : les Parquet sont parfois reconstruits pendant qu'un autre test
+  les lit, d'où un échec isolé de `test_queries_parity.py` (vu le 2026-12-22, vert relancé seul).
+  La CI, en série, n'est pas concernée.
 - **Le délai anti-spam du formulaire est déclaré par le client** (`_t`).
   Un script qui poste directement le contourne, et il n'y a pas de limite de débit. Une
   règle de limitation de débit Cloudflare sur `/api/contact` suffit, sans code (à faire

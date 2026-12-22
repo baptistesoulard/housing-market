@@ -9,6 +9,12 @@ import {marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
 import {periodFilter} from "./components/period.js";
 import {series, donnees, ui} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
+const comp = await FileAttachment("./data/comparaisons.json").json();
+// La même prévision que l'accueil, jusqu'à la fin de l'année qui suit le mois du titre (2026-12-22).
+const bout = comp.ancien?.bout;
+const trajet = bout ? comp.ancien.prevision.filter((p) => p.date <= bout.date).map((p) => ({...p, predicted: p.v}))
+  : anc.prevision?.trajet;
+const horizon = bout ? `jusqu'à ${bout.label}` : `jusqu'en ${anc.prevision?.target_month}`;
 const px = anc.prix;
 const U = anc.une ?? {};
 ```
@@ -59,10 +65,10 @@ const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.peri
 // réalisé à l'encre (code des données), quelle que soit la couleur de série du JSON.
 const metaEncre = anc.main_series.meta.map((m) => ({...m, color: donnees.realise}));
 display(marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: "roll12",
-  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: anc.prevision?.trajet,
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: trajet,
   yLabel: "Milliers de ventes", width, filename: "marche-ancien", height: 400,
   titre: "Ventes de logements anciens sur douze mois",
-  sousTitre: `En milliers${anc.prevision ? ` · prévision du site en brique jusqu'en ${anc.prevision.target_month}, avec sa fourchette` : ""}`,
+  sousTitre: `En milliers${trajet ? ` · prévision du site en brique ${horizon}, avec sa fourchette` : ""}`,
   source: anc.main_series.source}));
 if (anc.prevision) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href=".${anc.prevision.chemin}">Ce qui fait bouger la prévision →</a></p>`);
 ```
