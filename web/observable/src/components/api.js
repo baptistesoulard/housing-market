@@ -88,7 +88,8 @@ export function computeScenario(rateCoef, txCoef, base, {oat, chom, intentZ}) {
 // glissements annuels de cumuls sur 12 mois, décalage choisi sur les deux premiers tiers
 // et jugé sur le dernier, profil complet, et le R² que le hasard donnerait (décalages
 // circulaires de l'indicateur). tests/test_web_js_parity.py compare les deux.
-export const CONFRONTER = {maxLag: 18, partTrain: 2 / 3, minTrain: 12, minTest: 6, quantileHasard: 0.95};
+export const CONFRONTER = {maxLag: 18, partTrain: 2 / 3, minTrain: 12, minTest: 6, quantileHasard: 0.95,
+  seuil: 0.3, covid: [2020 * 12 + 2, 2021 * 12 + 5]};
 
 const moisIdx = (iso) => { const [y, m] = String(iso).slice(0, 7).split("-").map(Number); return y * 12 + m - 1; };
 export const moisIso = (k) => `${String(Math.floor(k / 12)).padStart(4, "0")}-${String(k % 12 + 1).padStart(2, "0")}-01`;
@@ -123,6 +124,26 @@ function r2ParDecalage(gd, gs, moisTrain, maxLag) {
   return profil;
 }
 
+/** R² sur `test` de la droite ajustée sur `train` (`forecast._r2_juge`). */
+function r2Juge(x, gs, train, test, lag, sansCovid = false) {
+  const paires = (mois) => mois.filter((m) => x.get(m - lag) != null
+    && !(sansCovid && m >= CONFRONTER.covid[0] && m <= CONFRONTER.covid[1])).map((m) => [x.get(m - lag), gs.get(m)]);
+  const tr = paires(train), te = paires(test);
+  const fit = tr.length >= CONFRONTER.minTrain ? ols1(tr.map((p) => p[0]), tr.map((p) => p[1])) : null;
+  if (!fit || te.length < CONFRONTER.minTest) return null;
+  const my = te.reduce((s, p) => s + p[1], 0) / te.length;
+  let sst = 0, sse = 0;
+  for (const [a, y] of te) { sst += (y - my) ** 2; sse += (y - (fit.a + fit.b * a)) ** 2; }
+  return sst > 0 ? 1 - sse / sst : null;
+}
+
+/** Port de `forecast.tient`. */
+export function tient(f) {
+  if (!f || f.lag < 1 || f.r2_train <= (f.hasard ?? 0)) return false;
+  return [[f.r2_oos, f.naif], [f.r2_oos_sc, f.naif_sc]]
+    .every(([r2, naif]) => r2 != null && naif != null && r2 >= CONFRONTER.seuil && r2 > naif);
+}
+
 /** Le décalage qui relie l'indicateur (cumul 12 mois, `driverRows`) aux ventes mensuelles
  *  du visiteur (`salesRows`), et ce qu'il vaut hors de l'échantillon où il a été choisi. */
 export function confronter(driverRows, salesRows, maxLag = CONFRONTER.maxLag) {
@@ -138,15 +159,9 @@ export function confronter(driverRows, salesRows, maxLag = CONFRONTER.maxLag) {
   for (const [lag, fit] of profil) if (fit && (!best || fit.r2 > best[1].r2)) best = [lag, fit];
   if (!best) return null;
   const [lag, fit] = best;
-  const xs = [], ys = [];
-  for (const m of test) { const x = gd.get(m - lag); if (x != null) { xs.push(x); ys.push(gs.get(m)); } }
-  let r2Oos = null;
-  if (xs.length >= CONFRONTER.minTest) {
-    const my = ys.reduce((a, b) => a + b, 0) / ys.length;
-    let sst = 0, sse = 0;
-    for (let i = 0; i < xs.length; i++) { sst += (ys[i] - my) ** 2; sse += (ys[i] - (fit.a + fit.b * xs[i])) ** 2; }
-    r2Oos = sst > 0 ? 1 - sse / sst : null;
-  }
+  const nTest = test.filter((m) => gd.get(m - lag) != null).length;
+  const r2Oos = r2Juge(gd, gs, train, test, lag);
+  const naifLag = Math.max(lag, 1);
   const dm = [...gd.keys()].sort((a, b) => a - b);
   const dv = dm.map((m) => gd.get(m));
   const n = dv.length, maxima = [];
@@ -158,10 +173,36 @@ export function confronter(driverRows, salesRows, maxLag = CONFRONTER.maxLag) {
   }
   maxima.sort((a, b) => a - b);
   const hasard = maxima.length ? maxima[Math.floor(CONFRONTER.quantileHasard * (maxima.length - 1))] : null;
-  return {lag, a: fit.a, b: fit.b, r2_train: fit.r2, n_train: fit.n, r2_oos: r2Oos, n_test: xs.length,
+  return {lag, a: fit.a, b: fit.b, r2_train: fit.r2, n_train: fit.n, r2_oos: r2Oos, n_test: nTest,
+          r2_oos_sc: r2Juge(gd, gs, train, test, lag, true), naif_lag: naifLag,
+          naif: r2Juge(gs, gs, train, test, naifLag), naif_sc: r2Juge(gs, gs, train, test, naifLag, true),
           hasard, bout_de_grille: lag === maxLag,
           profil: profil.map(([l, f]) => ({lag: l, r2: f ? f.r2 : null})),
           debut_test: test.length ? moisIso(test[0]) : null};
+}
+
+/** Le cumul 12 mois de tous les types de logement (`neuf.json`, `by_type`) : un mois n'est
+ *  rendu que si chaque type l'a. `cle` : "mises" ou "permis". */
+export function sommeTypes(parType, cle) {
+  const series = parType.series.filter((s) => s.key === cle);
+  return parType.dates.map((date, i) => series.every((s) => s.roll12[i] != null)
+    ? {date, value: series.reduce((t, s) => t + s.roll12[i], 0)} : null).filter(Boolean);
+}
+
+/** La prévision des chantiers (trimestrielle : cumul 12 mois à la fin de chaque trimestre,
+ *  `date_fin`) ramenée au mois, en ligne droite depuis le dernier mois observé. */
+export function mensualiserPrevision(observe, prevision) {
+  const dernier = [...observe].reverse().find((r) => r.value != null);
+  if (!dernier) return [];
+  let m0 = moisIdx(dernier.date), v0 = dernier.value;
+  const out = [];
+  for (const p of prevision ?? []) {
+    const m1 = moisIdx(p.date_fin);
+    if (m1 <= m0) continue;
+    for (let m = m0 + 1; m <= m1; m++) out.push({date: moisIso(m), value: v0 + (p.pred - v0) * (m - m0) / (m1 - m0)});
+    m0 = m1; v0 = p.pred;
+  }
+  return out;
 }
 
 /** Le pont vers la prévision nationale : ce que le lien mesuré implique pour les douze mois

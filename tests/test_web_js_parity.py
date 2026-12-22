@@ -55,11 +55,12 @@ def _node(script):
 def _run_js(driver_rows, sales_rows):
     """Appelle `confronter` du front sur les mêmes données, via Node."""
     return _node(f"""
-import {{confronter, ols1, shiftMonths}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
+import {{confronter, tient, ols1, shiftMonths}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
 const driver = {json.dumps(driver_rows)};
 const sales = {json.dumps(sales_rows)};
 process.stdout.write(JSON.stringify({{
   fit: confronter(driver, sales),
+  tient: tient(confronter(driver, sales)),
   shiftCheck: shiftMonths([{{date: "2024-11-01", value: 1}}], 3)[0].date,
   olsCheck: ols1([1,2,3,4,5,6,7,8,9,10], [3,5,7,9,11,13,15,17,19,21])
 }}));
@@ -107,8 +108,11 @@ def test_js_helpers_behave_as_specified():
 def _assert_meme_resultat(py, js):
     assert py is not None and js is not None
     assert js["lag"] == py["lag"]
-    for k in ("r2_train", "a", "b", "r2_oos", "hasard"):
-        assert js[k] == pytest.approx(py[k], abs=1e-9), k
+    for k in ("r2_train", "a", "b", "r2_oos", "r2_oos_sc", "naif", "naif_sc", "hasard"):
+        assert (js[k] is None) == (py[k] is None), k
+        if py[k] is not None:
+            assert js[k] == pytest.approx(py[k], abs=1e-9), k
+    assert js["naif_lag"] == py["naif_lag"]
     assert js["n_train"] == py["n_train"] and js["n_test"] == py["n_test"]
     assert js["bout_de_grille"] == py["bout_de_grille"]
     assert js["debut_test"] == py["debut_test"]
@@ -124,10 +128,23 @@ def test_confronter_matches_python(lag_months):
     """Même décalage, mêmes R² (dans et hors échantillon), même R² du hasard."""
     driver_rows, sales_rows = _synthetic_case(lag_months=lag_months)
     py = _py(driver_rows, sales_rows)
-    js = _run_js(driver_rows, sales_rows)["fit"]
+    got = _run_js(driver_rows, sales_rows)
+    js = got["fit"]
     _assert_meme_resultat(py, js)
+    assert got["tient"] == fc.tient(py)
     assert py["lag"] == lag_months, f"décalage injecté {lag_months}, retrouvé {py['lag']}"
     assert py["r2_oos"] > 0.5 and py["r2_train"] > py["hasard"]
+
+
+def test_un_indicateur_ne_tient_que_s_il_bat_les_ventes_passees():
+    """La règle du 2026-12-22 : avance, hasard battu, assez d'explication et mieux que les
+    ventes elles-mêmes, avec ET sans la crise sanitaire."""
+    bon = {"lag": 5, "r2_train": 0.8, "hasard": 0.3, "r2_oos": 0.6, "r2_oos_sc": 0.6,
+           "naif": 0.3, "naif_sc": 0.5}
+    assert fc.tient(bon)
+    for defaut in ({"lag": 0}, {"r2_train": 0.2}, {"r2_oos": 0.2}, {"r2_oos_sc": 0.29},
+                   {"naif": 0.7}, {"naif_sc": 0.63}, {"r2_oos_sc": None}):
+        assert not fc.tient({**bon, **defaut}), defaut
 
 
 def test_une_serie_sans_lien_ne_bat_pas_le_hasard():
@@ -180,6 +197,22 @@ process.stdout.write(JSON.stringify(pontPrevision({{lag: 6, a: 0.01, b: 1}}, dri
     assert got["source_projetee"] is True
     assert got["croissance"] == pytest.approx(-0.09)
     assert got["cumul_prevu"] == pytest.approx(120 * 0.91)
+
+
+def test_la_prevision_des_chantiers_se_ramene_au_mois():
+    """Le dernier mois observé sert d'ancre ; les trimestres déjà couverts sont ignorés."""
+    got = _node(f"""
+import {{mensualiserPrevision, sommeTypes}} from {json.dumps(pathlib.Path(API_JS).as_uri())};
+process.stdout.write(JSON.stringify({{
+  mois: mensualiserPrevision([{{date: "2026-10-01", value: 100}}],
+    [{{date_fin: "2026-09-01", pred: 1}}, {{date_fin: "2026-12-01", pred: 160}}, {{date_fin: "2027-03-01", pred: 130}}]),
+  somme: sommeTypes({{dates: ["2020-01-01", "2020-02-01"], series: [
+    {{key: "mises", roll12: [1, 2]}}, {{key: "mises", roll12: [10, null]}}, {{key: "permis", roll12: [5, 5]}}]}}, "mises")
+}}));
+""")
+    assert [r["date"] for r in got["mois"]] == [f"2026-{m}-01" for m in (11, 12)] + [f"2027-0{m}-01" for m in (1, 2, 3)]
+    assert [r["value"] for r in got["mois"]] == pytest.approx([130, 160, 150, 140, 130])
+    assert got["somme"] == [{"date": "2020-01-01", "value": 11}]
 
 
 def _run_js_scenario(rate_coef, tx_coef, base, scen):

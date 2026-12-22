@@ -631,6 +631,11 @@ CONFRONTER_PART_TRAIN = 2 / 3
 CONFRONTER_MIN_TRAIN = 12
 CONFRONTER_MIN_TEST = 6
 CONFRONTER_QUANTILE_HASARD = 0.95
+#: Part des évolutions qu'un lien doit expliquer sur la période qu'il n'a pas vue.
+CONFRONTER_SEUIL = 0.3
+#: La crise sanitaire (mars 2020 - juin 2021), en mois de `_mois`. Le lien est jugé avec ET
+#: sans : un seul choc de cette taille suffit à faire ou défaire un R².
+CONFRONTER_COVID = (2020 * 12 + 2, 2021 * 12 + 5)
 
 
 def _mois(date) -> int:
@@ -682,6 +687,32 @@ def _r2_par_decalage(gd, gs, mois_train, max_lag):
     return profil
 
 
+def _r2_juge(x, gs, train, test, lag, sans_covid=False):
+    """R² sur `test` de la droite ajustée sur `train`, au décalage `lag`. `sans_covid`
+    retire la crise sanitaire des deux périodes. None si trop peu de mois."""
+    def paires(mois):
+        return [(x[m - lag], gs[m]) for m in mois if (m - lag) in x
+                and not (sans_covid and CONFRONTER_COVID[0] <= m <= CONFRONTER_COVID[1])]
+    tr, te = paires(train), paires(test)
+    fit = ols1([a for a, _ in tr], [b for _, b in tr]) if len(tr) >= CONFRONTER_MIN_TRAIN else None
+    if fit is None or len(te) < CONFRONTER_MIN_TEST:
+        return None
+    my = sum(y for _, y in te) / len(te)
+    sst = sum((y - my) ** 2 for _, y in te)
+    sse = sum((y - (fit["a"] + fit["b"] * a)) ** 2 for a, y in te)
+    return 1 - sse / sst if sst > 0 else None
+
+
+def tient(fit) -> bool:
+    """Un indicateur n'est retenu que s'il a de l'avance, bat le hasard sur la période de
+    choix, et, sur la période qu'il n'a pas vue, explique assez ET mieux que les ventes du
+    visiteur elles-mêmes décalées d'autant, avec et sans la crise sanitaire."""
+    if not fit or fit["lag"] < 1 or fit["r2_train"] <= (fit["hasard"] or 0):
+        return False
+    return all(r2 is not None and naif is not None and r2 >= CONFRONTER_SEUIL and r2 > naif
+               for r2, naif in ((fit["r2_oos"], fit["naif"]), (fit["r2_oos_sc"], fit["naif_sc"])))
+
+
 def confronter(driver_cumul, ventes_mensuelles, max_lag=CONFRONTER_MAX_LAG):
     """Quel décalage relie l'indicateur (cumul 12 mois) aux ventes d'un visiteur, et ce
     lien tient-il hors de l'échantillon où il a été choisi ?
@@ -702,17 +733,10 @@ def confronter(driver_cumul, ventes_mensuelles, max_lag=CONFRONTER_MAX_LAG):
     if best is None:
         return None
     lag, fit = best
-    xs, ys = [], []
-    for m in test:
-        if (m - lag) in gd:
-            xs.append(gd[m - lag])
-            ys.append(gs[m])
-    r2_oos = None
-    if len(xs) >= CONFRONTER_MIN_TEST:
-        my = sum(ys) / len(ys)
-        sst = sum((y - my) ** 2 for y in ys)
-        sse = sum((y - (fit["a"] + fit["b"] * x)) ** 2 for x, y in zip(xs, ys))
-        r2_oos = 1 - sse / sst if sst > 0 else None
+    n_test = sum(1 for m in test if (m - lag) in gd)
+    r2_oos = _r2_juge(gd, gs, train, test, lag)
+    # Le repère à battre : les ventes elles-mêmes, `lag` mois plus tôt (un mois au moins).
+    naif_lag = max(lag, 1)
 
     # Le hasard : la même recherche, sur l'indicateur décalé circulairement. Il garde sa
     # forme et son autocorrélation, perd son calendrier. Le décalage circulaire part de
@@ -732,7 +756,10 @@ def confronter(driver_cumul, ventes_mensuelles, max_lag=CONFRONTER_MAX_LAG):
     hasard = (maxima[int(CONFRONTER_QUANTILE_HASARD * (len(maxima) - 1))]
               if maxima else None)
     return {"lag": lag, "a": fit["a"], "b": fit["b"], "r2_train": fit["r2"],
-            "n_train": fit["n"], "r2_oos": r2_oos, "n_test": len(xs),
+            "n_train": fit["n"], "r2_oos": r2_oos, "n_test": n_test,
+            "r2_oos_sc": _r2_juge(gd, gs, train, test, lag, True), "naif_lag": naif_lag,
+            "naif": _r2_juge(gs, gs, train, test, naif_lag),
+            "naif_sc": _r2_juge(gs, gs, train, test, naif_lag, True),
             "hasard": hasard, "bout_de_grille": lag == max_lag,
             "profil": [{"lag": l, "r2": (f["r2"] if f else None)} for l, f in profil],
             "debut_test": (f"{test[0] // 12:04d}-{test[0] % 12 + 1:02d}-01" if test else None)}
