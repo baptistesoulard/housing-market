@@ -82,6 +82,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
 | `page_neuf_prevision.py` | la prévision des ventes neuves (`neuf_prevision.json`, hors compteur « n/9 ») : lit `forecast_neuf.py`, titre et moteur générés par `redaction_neuf` |
 | `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
+| `page_comparaisons.py`, `redaction_comparaisons.py` | le Baromètre face aux autres (`comparaisons.json`, hors compteur) : ancien et chantiers, prévision, scénario, repères FFB/BPCE/SAFTI, écart expliqué, fiche du mois ; dessiné par `components/comparaisons.js`. Les phrases ne lisent aucune donnée (`tests/test_redaction_comparaisons.py`) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
 | `pictos.py` | les quatre pictogrammes de marché, dessinés en isométrie ; GÉNÈRE `components/pictos.js` (testé à jour) |
@@ -112,7 +113,7 @@ Règles :
   chose.
 
 - **Pages en attente** (2026-12-13) : `/actualites` (Aides & dispositifs) et `/donnees`
-  (Confronter vos ventes) servent une page générique « en cours de construction » ; leur
+  (Confronter vos ventes) servent, hors menu depuis le 2026-12-22 (`nav: false`), une page générique « en cours de construction » ; leur
   contenu complet est dans `web/observable/en-attente/` (hors build, voir son LISEZMOI), les
   adresses ne changent pas. Les tests de structure ne les couvrent plus tant qu'elles y sont.
 
@@ -335,8 +336,9 @@ Détail et mesures : journal 06.
   le menu** : chaque page qui appelle `periodFilter` porte `<div id="hm-period-slot"></div>`
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil suit les questions du visiteur, pas le plan du site** (maquette « Quatre pages
-  plus directes », validée le 2026-12-14) : la réponse sous le titre (générée) et sa courbe,
-  UN lien, le département, une bande de trois marchés (une phrase chacun), « Pourquoi s'y
+  plus directes », validée le 2026-12-14) : la réponse sous le titre en deux colonnes,
+  l'ancien et le neuf (générées, une courbe et UN lien chacune ; 2026-12-22), une bande des trois
+  autres marchés (une phrase chacun), le département, « Pourquoi s'y
   fier » et « D'où viennent les chiffres » côte à côte, « Ce qui a changé récemment » (ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages ni de cartes de tâches.
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
@@ -406,20 +408,27 @@ Détail et mesures : journal 06.
   lisent que son JSON (Prévision, Le modèle face au réel). Espace insécable avant « % » et
   « : » dans tout titre généré. Le socle commun neuf/ancien n'existe plus. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
-- **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquette validée
-  le 2026-12-14, journal 05) : un titre GÉNÉRÉ (générique si un marché manque, jamais à
-  moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non résidentiel :
-  valeur (avec son unité dessous), phrase générée, position sur une jauge −3..+3 écarts-types
-  de la normale 2010-19 avec la PROJECTION pour l'ancien et le crédit seulement, tendance
-  sur 24 mois. Le neuf s'y lit en VENTES (réservations ECLN tous acquéreurs, cumul de quatre
-  trimestres, 2026-12-14), face à une normale 2018-19 : l'ECLN du site commence en 2017 et
-  les ventes aux bailleurs et institutionnels en 2018 ; ses écarts-types sont ceux de toute la
-  série. Les m² du neuf restent le titre de la page Neuf (cadran interne `neuf_m2`) ; puis le
-  signal du mois et la carte de la prévision. Les piliers et « À retenir » restent
-  dans `synthese.json` (accueil, fiche) sans s'afficher. Le signal crédit vient de
+- **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquettes validées
+  les 2026-12-14 et 2026-12-22, journal 05) : un titre GÉNÉRÉ (générique si un marché manque,
+  jamais à moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non
+  résidentiel, rénovation : valeur (avec son unité dessous), phrase générée, position sur une
+  jauge en écarts-types de la normale 2010-19, tendance sur 24 mois. NOTRE projection est sur la
+  barre (brique), les autres prévisionnistes SOUS elle (carrés gris, avec lien vers la source).
+  Le neuf s'y lit en MISES EN CHANTIER, évolution sur un an, parce que la FFB en prévoit (les
+  ventes suivent dans la phrase) ; la rénovation est un solde d'opinion de l'INSEE, jamais un
+  volume. La jauge du crédit dit « favorable / défavorable à l'activité », pas « bas / haut ».
+  Les m² du neuf restent le titre de la page Neuf (cadran interne `neuf_m2`). Dessous, l'ancien
+  ET le neuf face aux autres prévisions, côte à côte, comme en tête d'accueil. Les piliers et « À
+  retenir » restent dans `synthese.json` sans s'afficher. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
-  tait sous `SIGNAL_CREDIT_PT` d'écart projeté. Le crédit projeté par l'étage 1 n'entre PAS
-  dans la prévision centrale (taux reporté à plat) : chaque page qui le montre le dit.
+  tait sous `SIGNAL_CREDIT_PT` d'écart projeté.
+- **Deux chemins pour l'ancien, une seule prévision** (2026-12-22) : « crédit inchangé » est la
+  prévision centrale, archivée et jugée ; « crédit suivant l'OAT » (`engine.scenario_oat`) est un
+  SCÉNARIO, en points, sans fourchette, jamais appelé prévision, jamais archivé. Partout où il
+  s'affiche, la page le dit.
+- **Un écart avec un autre prévisionniste s'explique et s'additionne** : point de départ plus
+  trajectoire égalent l'écart affiché (testé). Un cumul sur douze mois qui tient peut cacher des
+  mois qui ralentissent : la page Neuf montre aussi le rythme mensuel des chantiers.
 - **`marketChart` porte la normale et la prévision** : `bande` (période de référence en
   gris), `prevision` (trajectoire et fourchette, vue cumul 12 mois seulement, code des
   données). La prévision n'est tracée que sur l'ancien, seul indicateur prévu.
@@ -455,7 +464,8 @@ Détail et mesures : journal 06.
   le 2026-12-07) : le nom servi est dans `telechargements.CATALOGUE`, découplé du fichier
   source. Un champ peut s'ajouter, aucun ne disparaît sans ligne au journal des changements.
   ZIP et XLSX sont fabriqués au build, rien de binaire n'est commité. La fiche du mois
-  (/fiche) ne lit que `synthese.json` et `changements.json`, et n'écrit aucune phrase à elle.
+  (/fiche, une page A4 pour comité de direction) ne lit que `comparaisons.json` et la date de
+  `synthese.json`, et n'écrit aucune phrase à elle.
 - **Le formulaire de contact** : l'adresse de destination n'entre JAMAIS dans le dépôt
   (`CONTACT_TO`, `RESEND_API_KEY` côté Cloudflare) ; sans elles la route répond 503.
 - **/methode-prevision s'ouvre sur l'essentiel, le détail est replié** (maquette du
@@ -476,8 +486,9 @@ Détail et mesures : journal 06.
 - **Rien ne teste le RENDU.** Vérifier sur le site construit (`dist/`). Le panneau
   navigateur intégré, masqué, n'exécute aucune cellule (`document.hidden`) : importer
   alors le module construit (`/_import/components/hm.<hash>.js`) et l'appeler à la main.
-  Sans navigateur (session distante, `cdn.jsdelivr.net` injoignable, donc pas de build
-  local) : pousser sur une branche `site/**` ; `apercu-rendu.yml` construit le site,
+  Dans une session distante, `cdn.jsdelivr.net` est injoignable mais le registre npm ne l'est
+  pas : `scripts/cdn-local.mjs` (mode d'emploi en tête) permet le build local, puis
+  `scripts/apercu.mjs` les captures. À défaut : pousser sur une branche `site/**` ; `apercu-rendu.yml` construit le site,
   capture les pages (`scripts/apercu.mjs`, bureau et téléphone, erreurs de cellules) et
   pousse les PNG sur `apercu/<branche>`, à supprimer après la revue.
 
@@ -521,9 +532,8 @@ Cloudflare n'y lit que `main`). Conséquences :
   Si le robot a commité entre-temps, `git pull --rebase` d'abord.
 - **En fin de séance** : pousser. Un travail resté dans la machine cloud disparaît avec
   elle.
-- **Le rendu ne se vérifie pas dans la session** (pas de navigateur, build souvent
-  impossible) : passer par une branche `site/**` et `apercu-rendu.yml` (section « Le
-  front »).
+- **Le rendu se vérifie dans la session** avec `scripts/cdn-local.mjs` et
+  `scripts/apercu.mjs`, ou par une branche `site/**` et `apercu-rendu.yml` (section « Le front »).
 - **Aucune mémoire hors du dépôt** : ce qu'une session doit savoir pour la suivante va
   dans ce fichier (règles), le journal (pourquoi, mesures) ou `docs/idees.md` (à faire).
 

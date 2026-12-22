@@ -1522,3 +1522,31 @@ et données) corrigés ici, 6 à 10 (visuels) passent par une maquette.
   jugées, à côté des 5,9 % contre 7,4 % rétro-simulés. Ne citer que le second était trompeur.
 - **Titre des chantiers** : le pic (334 000 à fin juin 2027) puis le repli (328 000), et le cumul
   d'octobre déjà publié (320 000), au lieu du seul point d'arrivée.
+
+## 2026-12-22 — Audit, points 6 à 10 : le Baromètre face aux autres
+
+Maquette https://claude.ai/artifact/Nu2BftiZSnNBTsQednec2S, commentée puis validée par Baptiste
+(« go »). Ce qui a été retenu, et pourquoi :
+
+- **La ligne « neuf » de la Synthèse passe des ventes aux mises en chantier** (demande de
+  Baptiste) : c'est l'indicateur que la FFB prévoit, donc celui qu'on peut comparer. Les ventes
+  restent dites dans la phrase. Une cinquième ligne, la rénovation, est un solde d'opinion INSEE.
+- **Ancien et neuf côte à côte**, sur la Synthèse et l'accueil, et non l'un ou l'autre
+  (commentaire de Baptiste). L'ancien reçoit aussi ses repères : BPCE et SAFTI pour 2027.
+- **Deux chemins de crédit pour l'ancien.** Le second applique l'étage 1 aux OAT déjà publiées.
+  Il reste un scénario : rejoué sur le passé, il n'a pas amélioré la prévision (journal 06).
+  À cette date, les deux chemins se confondent jusqu'en août 2027, puis 870 000 contre 786 000
+  ventes en avril 2028.
+- **L'écart de 53 000 chantiers avec la FFB** (328 000 contre 275 000) : 21 000 de point de
+  départ, 32 000 de trajectoire. La base 2026 de la FFB, 306 000, est DÉDUITE de son −10,1 % ;
+  sa note du 1er octobre annonçait 302 000 avec des chiffres arrêtés à juillet.
+- **Le rythme mensuel des chantiers** (question de Baptiste : pourquoi un plateau quand les taux
+  montent ?) : 28 900 par mois au 3e trimestre 2026, 26 900 prévus un an plus tard. Le cumul
+  tient parce que ces mois en remplacent de plus faibles. Montré sur la page Neuf.
+- **La fiche du mois** devient une page de comité de direction ; les entrées du journal des
+  changements n'y sont plus (elles restent sur l'accueil et dans le flux).
+- **Menu** : Aides & dispositifs et Confronter vos ventes en sortent tant que leurs pages sont en
+  construction ; leurs adresses répondent toujours. Carte, Méthode, Télécharger et À propos
+  prennent l'entête des autres pages ; la mise en page « titre à gauche » (2026-12-13) disparaît.
+- **Build local en session distante** : `scripts/cdn-local.mjs` sert les modules de jsdelivr depuis
+  le registre npm. Les captures de cette séance en viennent (aucune cellule en erreur).
