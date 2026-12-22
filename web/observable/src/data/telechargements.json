@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:15:50+00:00",
+  "generated_at": "2026-12-22T09:55:38+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 270086
+          "octets": 270096
         }
       ]
     },

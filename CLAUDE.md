@@ -85,7 +85,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `page_comparaisons.py`, `redaction_comparaisons.py` | le Baromètre face aux autres (`comparaisons.json`, hors compteur) : ancien et chantiers, prévision, scénario, repères FFB/BPCE/SAFTI, écart expliqué, fiche du mois ; dessiné par `components/comparaisons.js`. Les phrases ne lisent aucune donnée (`tests/test_redaction_comparaisons.py`) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
-| `pictos.py` | les quatre pictogrammes de marché, dessinés en isométrie ; GÉNÈRE `components/pictos.js` (testé à jour) |
+| `pictos.py` | les cinq pictogrammes de marché, dessinés en isométrie ; GÉNÈRE `components/pictos.js` (testé à jour) |
 
 Règles :
 
@@ -337,7 +337,8 @@ Détail et mesures : journal 06.
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil suit les questions du visiteur, pas le plan du site** (maquette « Quatre pages
   plus directes », validée le 2026-12-14) : la réponse sous le titre en deux colonnes,
-  l'ancien et le neuf (générées, une courbe et UN lien chacune ; 2026-12-22), une bande des trois
+  l'ancien et le neuf (générées, une courbe et UN lien chacune ; 2026-12-22 ; le titre vise juin,
+  la phrase et la courbe vont jusqu'à fin d'année, `bout`), une bande des trois
   autres marchés (une phrase chacun), le département, « Pourquoi s'y
   fier » et « D'où viennent les chiffres » côte à côte, « Ce qui a changé récemment » (ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages ni de cartes de tâches.
@@ -370,7 +371,7 @@ Détail et mesures : journal 06.
 - **La charte d'illustration (validée le 2026-12-14, journal 05)** : des images faites de nos
   données, jamais d'ambiance ; encre, brique (prévision seule) et neutres chauds du papier
   (`ui.papier`) pour les dessins, le bleu pour les données seulement. Les pictogrammes
-  (quatre marchés, plus Synthèse, Prévision, Le modèle face au réel, Carte, Télécharger ; la brique
+  (cinq marchés, plus Synthèse, Prévision, Le modèle face au réel, Carte, Télécharger ; la brique
   n'y sert qu'au PRÉVU, en pointillé) sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
   l'éditer). On s'inspire de la mise en scène de Liais, jamais de ses dessins.
 - **Le site est sur fond crème** (`brand.bg`, validé le 2026-12-14 sur captures, journal 05) :
@@ -431,7 +432,8 @@ Détail et mesures : journal 06.
   mois qui ralentissent : la page Neuf montre aussi le rythme mensuel des chantiers.
 - **`marketChart` porte la normale et la prévision** : `bande` (période de référence en
   gris), `prevision` (trajectoire et fourchette, vue cumul 12 mois seulement, code des
-  données). La prévision n'est tracée que sur l'ancien, seul indicateur prévu.
+  données). La prévision se trace sur l'ancien et, sur le premier
+  graphique du Neuf, sur les mises en chantier seules (`previsionSerie`) ; les permis ne sont pas prévus.
 - **Dans le neuf, nommer ventes OU chantiers** (« les ventes du neuf reculent », « les chantiers
   repartent ») : ils vont parfois en sens contraire. Une variation d'OAT dit sa date (dernier
   mois, ou moyenne du trimestre). Bornes d'une fourchette de ventes : à la dizaine de milliers.

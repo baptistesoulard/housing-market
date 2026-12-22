@@ -73,6 +73,14 @@ def test_la_phrase_de_la_fiche_oppose_seulement_ce_qui_s_oppose():
     assert "d'août" in R.phrase_fiche("les chantiers repartent", "up", "août 2027", -9, "x")
 
 
+def test_l_accueil_va_jusqu_a_la_fin_de_l_annee():
+    b = {"v": 870_128, "v_oat": 855_950, "label": "fin 2027"}
+    assert R.phrase_accueil_ancien(947_000, 888_453, b).endswith(
+        f"Fin 2027{NB}: environ 870{NB}000 ventes, ou 860{NB}000 si le crédit suit les taux de marché.")
+    assert "même si" in R.phrase_accueil_ancien(947_000, 888_453, {**b, "v_oat": 869_000})
+    assert R.phrase_accueil_ancien(947_000, 888_453, {**b, "v_oat": None}).endswith("ventes.")
+
+
 # ------------------------------------------------------------------ le fichier publié
 @pytest.fixture(scope="module")
 def comp():
@@ -88,6 +96,13 @@ def test_l_ecart_avec_la_ffb_s_additionne(comp):
     assert mille(e["depart"]) + mille(e["trajectoire"]) == mille(e["total"])
     c = comp["chantiers"]
     assert mille(c["fin"]["v"]) - mille(c["reperes"][0]["lo"]) == mille(e["total"])
+
+
+def test_la_courbe_de_l_accueil_depasse_le_mois_du_titre(comp):
+    a, c = comp["ancien"], comp["chantiers"]
+    assert a["bout"]["date"] > a["cible"]["date"]
+    assert a["bout"]["date"] in {p["date"] for p in a["prevision"]}
+    assert c["fin"]["date"] >= c["vise"]["date"]
 
 
 def test_le_scenario_ne_porte_jamais_de_fourchette(comp):

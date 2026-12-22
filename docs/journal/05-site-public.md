@@ -1550,3 +1550,22 @@ Maquette https://claude.ai/artifact/Nu2BftiZSnNBTsQednec2S, commentée puis vali
   prennent l'entête des autres pages ; la mise en page « titre à gauche » (2026-12-13) disparaît.
 - **Build local en session distante** : `scripts/cdn-local.mjs` sert les modules de jsdelivr depuis
   le registre npm. Les captures de cette séance en viennent (aucune cellule en erreur).
+
+## 2026-12-22 — Accueil jusqu'à fin 2027, icône rénovation, prévision sur le graphique du Neuf
+
+Quatre questions de Baptiste après la mise en ligne.
+
+- **Horizon de l'accueil** (« go ») : le titre garde juin 2027, le mois où la fiabilité est mesurée
+  et utile ; la phrase et la courbe vont à la fin de l'année suivante, l'horizon d'un budget. Le
+  −17 % d'avril 2028 (crédit suivant l'OAT) reste sur Prévision. Le neuf s'arrête à fin septembre
+  2027, son dernier trimestre prévu, et ira à décembre avec les ventes du 4e trimestre 2026.
+- **Premier graphique du Neuf** : il ne montrait pas la prévision que l'Ancien montre. C'était un
+  reste du temps où seul l'ancien était prévu, pas un choix. Les chantiers y ont leur trajectoire
+  et leur fourchette ; les permis non, puisque le site ne les prévoit pas.
+- **Second œuvre, « activité prévue »** : la question de l'INSEE porte sur les trois prochains mois,
+  datée du mois de l'enquête ; la courbe s'arrête donc au même mois que l'activité passée. Les
+  séries sont renommées et une note le dit. Mesure du jour (2002-2026, hors 2020-21) : à trois
+  mois, corrélation avec l'activité passée future de 0,917 pour l'activité prévue contre 0,922 pour
+  l'activité passée elle-même. Elle ne justifie pas une prévision de la rénovation.
+- **Pictogramme rénovation** (maison derrière un échafaudage), sur la Synthèse et l'accueil ; les
+  quatre autres marchés prennent aussi le leur sur l'accueil.

@@ -279,7 +279,8 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-picto { display: block; flex: none; }
 .hm-marche-nom .hm-picto { margin: 0 0 0.35rem -3px; }
 .hm-case-tete { display: flex; align-items: center; gap: 0.6rem; }
-.hm-case .hm-picto { width: 40px; height: 40px; }
+.hm-case .hm-picto { width: 40px; height: 40px; margin: 0 0 0.35rem -3px; }
+.hm-reponse-chiffre .hm-picto { margin: 0 0 0.5rem -4px; }
 .hm-picto-tete { margin: 0 0 0.2rem -4px; }
 .hm-marche-nom span { display: block; font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.15; }
 .hm-marche-nom a { font-size: var(--fs-note); font-weight: 700; }
@@ -741,7 +742,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    accueil.py. */
 .hm-hero--band { color: var(--hm-ink); margin: 0 0 1.6rem; padding: 1rem 0 0; }
 .hm-hero--band h1 { font-size: 3.1rem; line-height: 1.04; margin-bottom: 1rem; max-width: 30rem; }
-.hm-lien-fort, .hm-lien-fort:visited { font-weight: 700; color: var(--hm-accent-text); }
+/* [href] : sans lui le thème bat la classe, et un lien était bleu ou brique selon qu'on l'avait ouvert. */
+.hm-lien-fort[href], .hm-lien-fort[href]:visited { font-weight: 700; color: var(--hm-accent-text); }
 @media (max-width: 640px) { .hm-hero--band h1 { font-size: 2.2rem; } }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */

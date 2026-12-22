@@ -280,7 +280,7 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     if projection:
         chiffre, tete = projection
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
-        lignes += _colonne(chiffre, tete, comp.get("accueil_ancien"), "${courbeAncien}",
+        lignes += _colonne(chiffre, tete, comp.get("accueil_ancien"), "Ancien",
                            "D'où vient la prévision des ventes", "/previsions")
     C = comp.get("chantiers")
     if C and comp.get("accueil_neuf"):
@@ -288,7 +288,7 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
         chiffre = "Stable" if round(v["pct"]) == 0 else _signe_pct(v["pct"]).replace("\u00a0", " ")
         tete = (f"{'pour les' if chiffre == 'Stable' else 'de'} logements mis en chantier "
                 f"d'ici {v['mois']}")
-        lignes += _colonne(chiffre, tete, comp["accueil_neuf"], "${courbeNeuf}",
+        lignes += _colonne(chiffre, tete, comp["accueil_neuf"], "Neuf",
                            "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers")
     lignes.append("</div>")
     if not projection:
@@ -308,12 +308,13 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     return "\n".join(lignes)
 
 
-def _colonne(chiffre: str, tete: str, phrase: str | None, courbe: str, lien: str, vers: str) -> list[str]:
+def _colonne(chiffre: str, tete: str, phrase: str | None, marche: str, lien: str, vers: str) -> list[str]:
+    # `${pictoAncien}`, `${courbeAncien}` : cellules de la page, vides sans JavaScript.
     return ['<div class="hm-reponse">',
-            f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
+            f'<p class="hm-reponse-chiffre">${{picto{marche}}}<span class="n">{chiffre}</span> '
             f'<span class="l"><strong>{tete}</strong></span></p>',
             f"<p>{phrase}</p>" if phrase else "",
-            courbe,
+            f"${{courbe{marche}}}",
             f'<p class="hm-actions"><a class="hm-lien-fort" href="{vers}">{lien} →</a></p>',
             "</div>"]
 

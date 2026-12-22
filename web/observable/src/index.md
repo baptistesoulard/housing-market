@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {caseMarche, carteDepartements} from "./components/hm.js";
+import {caseMarche, carteDepartements, picto} from "./components/hm.js";
 import {rechercheDepartement} from "./components/departement.js";
 import {courbeComparee, mille} from "./components/comparaisons.js";
 const data = await FileAttachment("./data/synthese.json").json();
@@ -46,13 +46,13 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-duo">
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong></span></p>
-<p>De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Jusqu'à −17 % en avril 2028 si le crédit suit les taux de marché.</p>
+<p class="hm-reponse-chiffre">${pictoAncien}<span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong></span></p>
+<p>De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Fin 2027 : environ 870 000 ventes, ou 860 000 si le crédit suit les taux de marché.</p>
 ${courbeAncien}
 <p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes →</a></p>
 </div>
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre"><span class="n">+4 %</span> <span class="l"><strong>de logements mis en chantier d'ici juin 2027</strong></span></p>
+<p class="hm-reponse-chiffre">${pictoNeuf}<span class="n">+4 %</span> <span class="l"><strong>de logements mis en chantier d'ici juin 2027</strong></span></p>
 <p>De 320 000 à 334 000 sur douze mois, puis 328 000 à fin septembre 2027. La FFB est plus prudente : 275 000 pour l'année 2027.</p>
 ${courbeNeuf}
 <p class="hm-actions"><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers →</a></p>
@@ -70,16 +70,18 @@ ${courbeNeuf}
 
 ```js
 // --- Les deux courbes de la réponse ----------------------------------------------------
-// Le réalisé depuis 2020 puis la prévision jusqu'au mois visé, l'ancien et le neuf dessinés
-// pareil. Des APERÇUS : le chiffre et la phrase au-dessus disent déjà tout, et c'est eux que
-// lisent les robots. Les autres prévisionnistes sont sur la Synthèse, pas ici.
-const colonne = (D, cible, quoi, dernierDx) => D ? html`<figure class="hm-hero-courbe">
-    ${resize((w) => courbeComparee(D, w, {depuis: "2020-01-01", jusqua: cible.date, scenario: false, reperes: false,
-      dernier: true, dernierDx, fins: [[cible.date, cible.v, mille(cible.v), cible.mois]], aria: `${quoi} sur douze mois, et prévision`}))}
+// Le réalisé depuis 2020 puis la prévision : le mois du titre en chemin, et jusqu'à la fin de
+// l'année pour l'ancien, au dernier trimestre prévu pour le neuf (2026-12-22). Des APERÇUS : le
+// chiffre et la phrase au-dessus disent déjà tout, et c'est eux que lisent les robots. Les autres prévisionnistes sont sur la Synthèse, pas ici.
+const colonne = (D, cible, bout, quoi, o) => D ? html`<figure class="hm-hero-courbe">
+    ${resize((w) => courbeComparee(D, w, {depuis: "2020-01-01", jusqua: bout.date, scenario: false, reperes: false,
+      dernier: true, ...o, jalon: bout.date > cible.date ? [cible.date, cible.v, mille(cible.v), cible.mois] : null,
+      fins: [[bout.date, bout.v, mille(bout.v), bout.label.replace(/^fin (?=\D)/, "")]], aria: `${quoi} sur douze mois, et prévision jusqu'à ${bout.label}`}))}
     <figcaption>${quoi} sur douze mois. En pointillé, la prévision et sa fourchette. L'axe ne part pas de zéro.</figcaption>
   </figure>` : html`<span></span>`;
-const courbeAncien = colonne(comp.ancien, comp.ancien?.cible, "Ventes de logements anciens", 0);
-const courbeNeuf = colonne(comp.chantiers, comp.chantiers?.vise, "Logements mis en chantier", -10);
+const pictoAncien = picto("ancien", {taille: 52}), pictoNeuf = picto("neuf", {taille: 52});
+const courbeAncien = colonne(comp.ancien, comp.ancien?.cible, comp.ancien?.bout, "Ventes de logements anciens", {dernierDx: 0});
+const courbeNeuf = colonne(comp.chantiers, comp.chantiers?.vise, comp.chantiers?.fin, "Logements mis en chantier", {dernierDx: -10, jalonDessus: true});
 ```
 
 ```js

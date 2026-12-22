@@ -65,9 +65,14 @@ const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.pe
 // Le volume : permis et chantiers en cumul sur 12 mois, normale 2010-19 en bande grise.
 display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neuf.main_series.meta, view: "roll12",
   bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements",
+  // La prévision des chantiers, comme celle des ventes sur la page Ancien (2026-12-22) ; les permis
+  // n'en ont pas : le site ne les prévoit pas.
+  prevision: CH?.prevision.map((p) => ({...p, predicted: p.v})), previsionSerie: "Mises en chantier",
   width, filename: "marche-neuf", height: 400,
-  titre: "Logements autorisés et commencés sur douze mois", sousTitre: "En milliers · séries corrigées des variations saisonnières",
+  titre: "Logements autorisés et commencés sur douze mois",
+  sousTitre: `En milliers, corrigés des variations saisonnières${CH ? ` · prévision des chantiers en brique jusqu'à ${CH.fin.label}, avec sa fourchette` : ""}`,
   legende: legendStatic(neuf.main_series.meta), source: neuf.main_series.source + ", séries CVS-CJO"}));
+if (CH) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href="#prevision-chantiers">Ce qui fait bouger la prévision →</a></p>`);
 ```
 
 ```js

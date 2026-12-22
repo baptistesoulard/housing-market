@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:37:37+00:00",
+  "generated_at": "2026-12-22T09:55:01+00:00",
   "titres": {
     "volume": "156 Md€ de crédits nouveaux sur un an : un volume stable.",
     "intentions": "Les intentions d'achat sont 0,3 écart-type sous leur moyenne de long terme."
@@ -11102,7 +11102,7 @@
   },
   "renovation": [
     {
-      "title": "Activité passée — second œuvre",
+      "title": "Activité des trois derniers mois",
       "color": "#1F2A3C",
       "rows": [
         {
@@ -12356,7 +12356,7 @@
       ]
     },
     {
-      "title": "Activité prévue — second œuvre",
+      "title": "Activité prévue pour les trois prochains mois",
       "color": "#388E3C",
       "rows": [
         {

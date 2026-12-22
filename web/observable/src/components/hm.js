@@ -391,7 +391,7 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
 export function marketChart({rows, meta, view, showRaw = true, showMA12 = false, showMA6 = false,
                              active, yLabel, height = 420, width = undefined, filename = null,
                              titre = null, sousTitre = null, source = null, dernier = null,
-                             legende = null, bande = null, prevision = null, zero = true}) {
+                             legende = null, bande = null, prevision = null, previsionSerie = null, zero = true}) {
   const K = 1000;
   const parsed = rows.map((d) => ({...d, _x: new Date(d.date)}));
   const vis = (d) => !active || active.has(d.series);
@@ -412,9 +412,13 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
   // `prevision` : [{date, predicted, lo, hi}] dans l'unité des lignes, tracée seulement en
   // cumul 12 mois (c'est ce que le modèle prévoit) : fourchette en brique pâle, chemin
   // central en brique pointillée, partant du dernier point réalisé (code des données).
+  // `previsionSerie` : la série prévue, quand la figure en porte plusieurs. Une frise qui coupe
+  // les derniers mois retire aussi la prévision : elle ne se raccorde qu'au dernier point publié.
+  let prevue = null;
   if (prevision && prevision.length && view === "roll12") {
-    const der = parsed.filter((r) => r.roll12 != null && vis(r)).at(-1);
-    if (der) {
+    const der = parsed.filter((r) => r.roll12 != null && vis(r) && (!previsionSerie || r.series === previsionSerie)).at(-1);
+    if (der && new Date(prevision[0].date) - der._x < 125 * 864e5) {
+      prevue = der.series;
       const pts = [{_x: der._x, v: der.roll12 / K, lo: der.roll12 / K, hi: der.roll12 / K},
                    ...prevision.map((p) => ({_x: new Date(p.date), v: p.predicted / K, lo: p.lo / K, hi: p.hi / K}))];
       marks.push(Plot.areaY(pts, {x: "_x", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}));
@@ -451,8 +455,11 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
     for (const m of meta) { if (active && !active.has(m.name)) continue;
       const s = tipData.filter((r) => r.series === m.name); if (s.length) lastLabels.push(s[s.length - 1]); }
   }
-  marks.push(Plot.text(lastLabels, {x: "_x", y: "v", text: (d) => `${nf0.format(d.v)}`,
-    fill: (d) => (meta.find((m) => m.name === d.series) || {}).color, dx: 8, textAnchor: "start", fontWeight: 400}));
+  // Le dernier chiffre à droite de sa courbe ; au-dessus quand la prévision occupe la droite.
+  const etiquette = {x: "_x", y: "v", text: (d) => `${nf0.format(d.v)}`,
+    fill: (d) => (meta.find((m) => m.name === d.series) || {}).color, fontWeight: 400};
+  marks.push(Plot.text(lastLabels.filter((d) => d.series !== prevue), {...etiquette, dx: 8, textAnchor: "start"}));
+  marks.push(Plot.text(lastLabels.filter((d) => d.series === prevue), {...etiquette, dy: -13, textAnchor: "end"}));
   marks.push(Plot.dot(tipData, Plot.pointer({x: "_x", y: "v", stroke: "series", r: 4, fill: "white", strokeWidth: 2})));
   marks.push(Plot.tip(tipData, Plot.pointer({x: "_x", y: "v", stroke: "series", ...TIP,
     title: (d) => `${d.series}\n${fmtMonthFR(d._x)}\n${nf0.format(d.v)} k`})));
@@ -813,7 +820,7 @@ export function ligneMarche(c) {
 /** Une case du bandeau de l'accueil : le marché, son niveau, une phrase (maquette du 2026-12-22). */
 export function caseMarche(c) {
   return html`<div class="hm-case">
-    <h3 class="hm-case-titre"><a href=".${c.lien.path}">${c.nom}</a></h3>
+    <h3 class="hm-case-titre">${picto(c.cle, {taille: 40}) ?? ""}<a href=".${c.lien.path}">${c.nom}</a></h3>
     <p class="hm-case-valeur">${c.valeur}${c.note ? html` <small>${c.note}</small>` : ""}</p>
     <p class="hm-case-phrase">${c.projection?.court ?? c.phrase}</p>
   </div>`;

@@ -75,8 +75,8 @@ def build_macro(con, frames: dict) -> dict:
                         {"name": "Perspectives (3 prochains mois)", "color": COLOR_INK, "dash": None}]}
 
     # Rénovation, conditionnel.
-    reno_defs = [("Reno_Activite_Batiment", "Activité passée — second œuvre", COLOR_INK),
-                 ("Reno_Activite_Prevue", "Activité prévue — second œuvre", COLOR_GREEN)]
+    reno_defs = [("Reno_Activite_Batiment", "Activité des trois derniers mois", COLOR_INK),
+                 ("Reno_Activite_Prevue", "Activité prévue pour les trois prochains mois", COLOR_GREEN)]
     reno = [{"title": name, "color": color, "rows": series(col)}
             for col, name, color in reno_defs if col in macro_cols]
 

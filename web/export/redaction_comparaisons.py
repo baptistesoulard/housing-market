@@ -209,13 +209,15 @@ def _de(mois: str) -> str:
     return ("d'" if mois[:1] in "ao" else "de ") + mois
 
 
-def phrase_accueil_ancien(depart: float, cible: float, fin_pct_oat: float | None,
-                          fin_pct: float | None, fin_mois: str) -> str:
-    t = f"De {k(depart)} à {k(cible)} ventes sur douze mois, à taux de crédit inchangé."
-    if fin_pct_oat is not None and fin_pct is not None and abs(fin_pct_oat - fin_pct) >= 2:
-        mot = "Jusqu'à " if abs(fin_pct_oat) > abs(fin_pct) else ""
-        t += f" {mot}{signe(fin_pct_oat)} en {fin_mois} si le crédit suit les taux de marché."
-    return propre(t)
+def phrase_accueil_ancien(depart: float, cible: float, bout: dict) -> str:
+    """Le trajet du titre, puis la fin d'année (`bout` : v, v_oat, label). « environ » : à cette
+    échéance la projection répète sa dernière valeur, c'est un ordre de grandeur."""
+    a, b = k(bout["v"], 10000), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
+    t = (f"De {k(depart)} à {k(cible)} ventes sur douze mois, à taux de crédit inchangé. "
+         f"{bout['label'][0].upper()}{bout['label'][1:]} : environ {a} ventes")
+    if b == a:
+        return propre(t + ", même si le crédit suit les taux de marché.")
+    return propre(t + (f", ou {b} si le crédit suit les taux de marché." if b else "."))
 
 
 def phrase_accueil_neuf(depart: float, cible: float, fin: float, fin_label: str,

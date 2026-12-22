@@ -1370,6 +1370,12 @@
       "v_oat": 785736.978,
       "pct_oat": -17.0288302
     },
+    "bout": {
+      "date": "2027-12-01",
+      "v": 870127.878,
+      "v_oat": 855950.207,
+      "label": "fin 2027"
+    },
     "credit": {
       "actuel": "3,23 %",
       "projete": "4,15 %",
@@ -3011,7 +3017,7 @@
       "ecart_au_milieu_pct": -3.3
     }
   ],
-  "accueil_ancien": "De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Jusqu'à −17 % en avril 2028 si le crédit suit les taux de marché.",
+  "accueil_ancien": "De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Fin 2027 : environ 870 000 ventes, ou 860 000 si le crédit suit les taux de marché.",
   "accueil_neuf": "De 320 000 à 334 000 sur douze mois, puis 328 000 à fin septembre 2027. La FFB est plus prudente : 275 000 pour l'année 2027.",
   "fiche": {
     "phrase": "Les chantiers de logements repartent, mais le crédit devrait peser sur l'ancien à partir de septembre 2027.",

@@ -202,6 +202,10 @@ if (reno.length) display(multiLine({rows: reno.flatMap((r) => filterYears(r.rows
   meta: reno.map((r, i) => ({name: r.title, color: i === 0 ? series.blue : series.green})), yLabel: "Solde d'opinion", yPct: true, valueFmt: (v) => nf0.format(v), width, filename: "macro-renovation-second-oeuvre",
   titre: "Activité des entreprises du second œuvre", sousTitre: "Solde d'opinion ; sous 0, plus d'entreprises signalent une baisse qu'une hausse · France",
   source: "INSEE, enquête mensuelle de conjoncture dans l'industrie du bâtiment (second œuvre)"}));
+if (reno.length > 1) display(html`<div class="hm-caption">Chaque point est daté du mois de l'enquête&nbsp;: la courbe
+  « prévue » s'arrête donc au même mois que l'autre, mais dit ce que les entreprises attendent pour les trois
+  mois suivants. Le site ne publie pas de prévision de la rénovation au-delà&nbsp;; celle de la FFB est dans
+  <a href="./previsions-comparees">Prévisions comparées</a>.</div>`);
 ```
 
 ${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, series: "Indice de Confiance"})), meta: [{name: "Indice de Confiance", color: series.blue}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), width, filename: "macro-confiance-menages",
@@ -211,4 +215,4 @@ ${multiLine({rows: filterYears(macro.confidence, rangeM).map((d) => ({...d, seri
 
 </div>
 
-<div class="hm-meta">La prévision des ventes : <a href="/previsions">Prévision &amp; Scénarios</a> · comment elle utilise ces séries : <a href="/methode-prevision">Méthode</a> · sources : <a href="/a-propos">À propos</a>.</div>
+<div class="hm-meta">La prévision des ventes : <a href="/previsions">Prévision et scénarios</a> · comment elle utilise ces séries : <a href="/methode-prevision">Méthode</a> · sources : <a href="/a-propos">À propos</a>.</div>

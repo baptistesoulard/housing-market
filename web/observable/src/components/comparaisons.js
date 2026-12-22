@@ -18,7 +18,8 @@ const halo = {stroke: brand.bg, strokeWidth: 4, paintOrder: "stroke"};
 
 /** La courbe : réalisé, prévision et fourchette, scénario, segments des autres sur leur année.
  *  `D` est `ancien` ou `chantiers` de comparaisons.json. `o.fins` : [[date, valeur, libellé]…],
- *  les étiquettes de bout de courbe, posées dans la marge de droite. */
+ *  les étiquettes de bout de courbe, posées dans la marge de droite ; `o.jalon`, de même forme : un
+ *  point en chemin. */
 export function courbeComparee(D, w, o = {}) {
   const depuis = o.depuis ?? "2023-01-01", jusqua = o.jusqua ?? null;
   const dedans = (d) => !jusqua || d <= jusqua;
@@ -30,11 +31,18 @@ export function courbeComparee(D, w, o = {}) {
   const seg = reperes.map((r) => ({...r, a: new Date(Date.UTC(r.annee, 0, 1)),
     b: new Date(Date.UTC(r.annee, 11, 31)), v: (r.lo + r.hi) / 2}));
   const fins = (o.fins ?? []).map(([d, v, valeur, libelle]) => ({date: J(d), v, valeur, libelle}));
+  const jalon = o.jalon ? [{date: J(o.jalon[0]), v: o.jalon[1], valeur: o.jalon[2], libelle: o.jalon[3]}] : [];
   const tout = [...hist.map((d) => d.v), ...prev.flatMap((d) => [d.lo, d.hi]), ...scen.map((d) => d.v), ...seg.map((d) => d.v)];
   const lo = Math.min(...tout), hi = Math.max(...tout), marge = (hi - lo) * 0.06;
   const domaine = [Math.max(0, Math.floor((lo - marge) / 10000) * 10000), Math.ceil((hi + marge) / 10000) * 10000];
   const xFin = new Date(Math.max(...[...prev, ...scen].map((d) => +d.date), ...seg.map((d) => +d.b)));
   const court = w < 420;
+  // Sur téléphone, les mois s'abrègent : « septembre 2027 » sortirait de la figure.
+  const mois = (t) => court ? t.replace(/janvier|février|septembre|octobre|novembre|décembre/, (m) => ({janvier: "janv.",
+    février: "févr.", septembre: "sept.", octobre: "oct.", novembre: "nov.", décembre: "déc."})[m]) : t;
+  // L'étiquette du point en chemin : au-dessus, centrée, ou dessous à gauche, où une courbe qui
+  // descend laisse la place. Sur téléphone, le point seul : la page nomme déjà ce mois.
+  const poseJalon = o.jalonDessus ? {dx: 0, textAnchor: "middle"} : {dx: -4, textAnchor: "end"};
   const a0 = hist[0].date.getUTCFullYear(), a1 = xFin.getUTCFullYear();
   const pas = Math.ceil((a1 - a0 + 1) / Math.max(3, Math.floor((w - 140) / 58)));
   // Sur téléphone, le nom seul : avec le chiffre, l'étiquette recouvrirait la courbe.
@@ -67,11 +75,16 @@ export function courbeComparee(D, w, o = {}) {
       o.dernier ? Plot.text([der], {x: "date", y: "v", dy: -32, dx: o.dernierDx ?? 0, textAnchor: o.dernierDx ? "end" : "middle", fill: donnees.realise,
         fontWeight: 600, ...halo, text: () => mille(der.v)}) : null,
       o.dernier ? Plot.text([der], {x: "date", y: "v", dy: -17, dx: o.dernierDx ?? 0, textAnchor: o.dernierDx ? "end" : "middle", fill: ui.muted,
-        ...halo, text: () => fmtMonthFR(der.date)}) : null,
+        ...halo, text: () => mois(fmtMonthFR(der.date))}) : null,
+      // Un point du parcours (le mois du titre), étiqueté au-dessus ou au-dessous de la courbe.
+      Plot.dot(jalon, {x: "date", y: "v", r: 5, fill: donnees.prevision}),
+      Plot.text(court ? [] : jalon, {x: "date", y: "v", ...poseJalon, dy: o.jalonDessus ? -32 : 20, fill: donnees.prevision, fontWeight: 600,
+        fontSize: 14, ...halo, text: "valeur"}),
+      Plot.text(court ? [] : jalon, {x: "date", y: "v", ...poseJalon, dy: o.jalonDessus ? -17 : 35, fill: ui.muted, fontSize: 12, ...halo, text: "libelle"}),
       Plot.dot(fins, {x: "date", y: "v", r: 5, fill: donnees.prevision}),
       Plot.text(fins, {x: "date", y: "v", dx: 9, dy: -2, textAnchor: "start", fill: donnees.prevision, fontWeight: 600,
         fontSize: court ? 13 : 14, text: "valeur"}),
-      Plot.text(fins, {x: "date", y: "v", dx: 9, dy: 13, textAnchor: "start", fill: ui.muted, fontSize: 12, text: "libelle"}),
+      Plot.text(fins, {x: "date", y: "v", dx: 9, dy: 13, textAnchor: "start", fill: ui.muted, fontSize: 12, text: (d) => mois(d.libelle)}),
       Plot.tip(survol, Plot.pointerX({x: "date", y: "v", ...TIP,
         title: (d) => `${fmtMonthFR(d.date)} : ${d.quoi}\n${mille(d.v)} sur douze mois` +
           (d.quoi === "prévision" ? `\nfourchette ${mille(d.lo, 10000)} à ${mille(d.hi, 10000)}` : "")})),

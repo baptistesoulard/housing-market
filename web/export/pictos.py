@@ -1,4 +1,4 @@
-"""Les pictogrammes (quatre marchés, puis cinq pages), en perspective isométrique (charte d'illustration
+"""Les pictogrammes (cinq marchés, puis cinq pages), en perspective isométrique (charte d'illustration
 validée le 2026-12-14, journal 05) : arêtes fines à l'encre, faces dans les neutres chauds
 du papier, AUCUNE couleur de donnée.
 
@@ -119,6 +119,28 @@ def credit():
     s+=f'<polygon points="{pts(*[(-1.2+1.7*_m.cos(t*_m.pi/18),1.2+1.7*_m.sin(t*_m.pi/18),z) for t in range(36)])}" fill="none" stroke="{INK}" stroke-width="0.5"/>'
     return s
 
+def renovation():
+    # maison à deux pans, derrière un échafaudage : le second œuvre se fait sur l'existant
+    s = ""
+    x, y, w, d, h = -3.6, -3, 6, 4.6, 3.6
+    s += boite(x, y, 0, w, d, h) + fenetres_gauche(x, y, 0, w, d, h, 3, 1, 0.28)
+    # porte et pignon sur la face droite, faîtage parallèle à x
+    c, t = y + d / 2, h + 2.6
+    s += poly([(x + w, y, h), (x + w, y + d, h), (x + w, c, t)], DROITE)
+    s += poly([(x + w, c - 0.6, 0), (x + w, c + 0.6, 0), (x + w, c + 0.6, 2.1), (x + w, c - 0.6, 2.1)], "#EFE8DA", 0.7)
+    s += poly([(x - 0.3, y + d + 0.35, h - 0.35), (x + w + 0.3, y + d + 0.35, h - 0.35), (x + w + 0.3, c, t), (x - 0.3, c, t)], TOP)
+    s += boite(x + 1, c - 0.5, t - 0.7, 0.8, 0.8, 1.6)
+    # échafaudage devant la façade : deux planchers, quatre montants, une diagonale, un garde-corps
+    a, b = y + d + 0.9, y + d + 2.1
+    for z in (1.9, 4.1):
+        s += poly([(x, a, z), (x + w, a, z), (x + w, b, z), (x, b, z)], "#F7F3EA", 0.8)
+    for i in range(4):
+        k = x + i * w / 3
+        s += line((k, b, 0), (k, b, 5.4), 1.0)
+    s += line((x, b, 5.2), (x + w, b, 5.2), 0.7) + line((x, b, 0), (x + w / 3, b, 1.9), 0.6)
+    s += line((x + 2 * w / 3, b, 1.9), (x + w, b, 4.1), 0.6)
+    return s
+
 # Pictogrammes des autres pages (2026-12-15) : la brique n'y sert qu'au PRÉVU, en pointillé.
 BRIQUE = "#B5472F"
 DASH = ' stroke-dasharray="2.2 1.6"'
@@ -161,11 +183,12 @@ def telecharger():
     s += line((0, 0, 8.5), (0, 0, 5.2), 1.1) + line((0, 0, 5.2), (-1.3, 1.3, 6.5), 1.1) + line((0, 0, 5.2), (1.3, -1.3, 6.5), 1.1)
     return s
 
-PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit,
+PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit, "renovation": renovation,
           "synthese": synthese, "previsions": previsions, "passees": passees, "carte": carte,
           "telecharger": telecharger}
 LIBELLES = {"ancien": "Logement ancien", "neuf": "Logement neuf",
             "locaux": "Construction non résidentielle", "credit": "Crédit",
+            "renovation": "Rénovation",
             "synthese": "Synthèse", "previsions": "Prévision", "passees": "Le modèle face au réel",
             "carte": "Carte des départements", "telecharger": "Télécharger les données"}
 

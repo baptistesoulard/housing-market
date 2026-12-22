@@ -67,6 +67,10 @@ def _ancien(synthese: dict, previsions: dict) -> dict | None:
                       quand=f"{'au plus tôt en' if lent else 'en'} {mois_annee(chemin['date'])}")
     pct_fin, pct_oat = pct(fin["v"]), None if v_oat is None else pct(v_oat)
     mois_fin = mois_annee(fin["date"])
+    # L'accueil va jusqu'à la fin de l'année (l'échéance d'un budget, et celle des autres
+    # prévisionnistes) : le dernier décembre projeté après le mois du titre, sinon la fin.
+    dec = [p for p in base if p["date"][5:7] == "12" and p["date"] > cible]
+    bout = dec[-1] if dec else fin
     return {
         "historique": hist, "prevision": base, "depart": {"date": hist[-1][0], "v": depart,
                                                          "mois": mois_annee(hist[-1][0])},
@@ -79,6 +83,8 @@ def _ancien(synthese: dict, previsions: dict) -> dict | None:
                   "v_oat": v_cible_oat, "pct_oat": pct(v_cible_oat)},
         "fin": {"date": fin["date"], "mois": mois_fin, "v": fin["v"], "pct": pct_fin,
                 "v_oat": v_oat, "pct_oat": pct_oat},
+        "bout": {"date": bout["date"], "v": bout["v"], "v_oat": oat.get(bout["date"]) if sep is not None else None,
+                 "label": f"fin {bout['date'][:4]}" if dec else mois_fin},
         "credit": credit, "reperes": reperes, "decembre_oat": oat_dec,
         "decalage_credit": int(previsions["transactions"]["lags"]["kr"]),
         "titre_carte": R.titre_ancien(pct_fin, pct_oat, mois_fin),
@@ -224,8 +230,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
     out["comparables"] = [previsions[c] for c in ("benchmark", "benchmark_bpce", "benchmark_safti")
                           if previsions.get(c)]
     if A:
-        out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["cible"]["v"],
-                                                       A["fin"]["pct_oat"], A["fin"]["pct"], A["fin"]["mois"])
+        out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["cible"]["v"], A["bout"])
     if C:
         out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["vise"]["v"], C["fin"]["v"],
                                                     C["fin"]["label"], ffb)
