@@ -219,3 +219,62 @@ def phrase_dernier_mois(valeur: float, mois: str) -> str:
     """Le dernier cumul mensuel publié, quand il va au-delà du trimestre d'où part la
     prévision : le lecteur le voit sur le graphique de tête et doit le retrouver ici."""
     return f"Le dernier mois publié, {mois}, en est déjà à {_k(valeur)}."
+
+
+# --- Chantiers et production de matériaux (maquette validée le 2026-12-22) -----------------
+#: Écart, en points, sous lequel les deux courbes sont dites « au même point ».
+MEME_POINT = 5
+#: Écart au-delà duquel elles étaient franchement séparées (un rattrapage se dit alors).
+ECART_NOTABLE = 10
+
+
+def _sous(v: float) -> str:
+    """« 22 % sous » / « 4 % au-dessus de » ; « au niveau de » quand l'arrondi est nul."""
+    r = round(v)
+    if r == 0:
+        return "au niveau de"
+    return f"{abs(r)} % {'sous' if r < 0 else 'au-dessus de'}"
+
+
+@_insecable
+def titre_materiaux(chantiers: float, materiaux: float, ecart_avant: float) -> str:
+    """Les écarts à 2010-19 des m² commencés et de la production ; `ecart_avant` est la
+    différence chantiers - production douze mois plus tôt."""
+    if abs(chantiers - materiaux) < MEME_POINT:
+        milieu = (chantiers + materiaux) / 2
+        if round(chantiers) * round(materiaux) <= 0:
+            return ("Chantiers et matériaux sont au même point, près de leur niveau des années 2010")
+        verbe = "sont revenus au même point" if abs(ecart_avant) >= ECART_NOTABLE else "sont au même point"
+        return (f"Chantiers et matériaux {verbe}, {_sous(milieu)} les années 2010")
+    return (f"Les chantiers sont {_sous(chantiers)} les années 2010, "
+                 f"la production de matériaux {_sous(materiaux)}")
+
+
+def _mouvement(v: float, monte: str, recule: str, stable: str) -> str:
+    if abs(v) < 2:
+        return stable
+    return f"{monte if v > 0 else recule} de {abs(round(v))} %"
+
+
+@_insecable
+def phrase_materiaux(yoy_chantiers: float, yoy_materiaux: float, chantiers: float,
+                     materiaux: float, ecart_avant: float) -> str:
+    """Les évolutions sur un an, puis le rattrapage quand il a eu lieu."""
+    s = ("Sur un an, les mètres carrés commencés "
+         f"{_mouvement(yoy_chantiers, 'montent', 'reculent', 'sont stables')} et la production de matériaux "
+         f"{_mouvement(yoy_materiaux, 'monte', 'recule', 'est stable')}.")
+    if (ecart_avant <= -ECART_NOTABLE and abs(chantiers - materiaux) < MEME_POINT
+            and yoy_chantiers >= 2):
+        s += " Les chantiers étaient tombés plus bas : ils remontent et ont rejoint la production."
+    return (s)
+
+
+@_insecable
+def fiabilite_materiaux(part_proche: float, depuis: str) -> str:
+    """Ce que vaut le rapprochement : la part des mois où les deux écarts ont été voisins,
+    calculée à l'export."""
+    dix = int(part_proche * 10)
+    return (f"Depuis {depuis}, hors crise sanitaire, les deux courbes ont été à moins de "
+                 f"{ECART_NOTABLE} points l'une de l'autre au moins {dix} mois sur dix. Elles bougent "
+                 "en même temps : les chantiers n'annoncent pas la production. Les travaux publics "
+                 "et les importations ne sont pas comptés.")

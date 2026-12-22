@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:56:31+00:00",
+  "generated_at": "2026-12-22T18:20:42+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -55,7 +55,7 @@
           "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 672931
+          "octets": 702127
         }
       ]
     },
@@ -136,7 +136,7 @@
           "contenu": "Mensuel : taux du crédit immobilier, Euribor, OAT 10 ans, confiance des ménages, intentions d'achat, chômage, prix des logements, revenu par ménage, repère prix/revenu de l'OCDE.",
           "producteurs": "INSEE, Banque de France, BCE, OCDE",
           "format": "csv",
-          "octets": 29163,
+          "octets": 31180,
           "colonnes": [
             "Date",
             "Insee_Confiance_Menages",
@@ -157,7 +157,8 @@
             "Demande_Credit_Realisee",
             "Demande_Credit_Perspectives",
             "Reno_Activite_Batiment",
-            "Reno_Activite_Prevue"
+            "Reno_Activite_Prevue",
+            "IPI_Materiaux"
           ],
           "lignes": 312,
           "dernier": "2026-12-01"

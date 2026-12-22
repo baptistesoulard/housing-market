@@ -214,6 +214,41 @@ def monthly_by_group(con, dataset: str, groups: dict, value_cols, windows=(12,))
     """, params)
 
 
+def chantiers_materiaux(con) -> pd.DataFrame:
+    """Surfaces commencées et production de matériaux, mois par mois, en ÉCART À LA
+    NORMALE 2010-19 (%), sur les seuls mois où les deux existent.
+
+    `Chantiers` : m² de logements (SIT@DEL) et de locaux commencés, cumul 12 mois, face à
+    douze fois leur moyenne mensuelle 2010-19. `Materiaux` : IPI NAF 23, moyenne 3 mois,
+    face à sa moyenne 2010-19. Colonnes : Date, Chantiers, Materiaux."""
+    dest = ", ".join(f"'{t}'" for t in hd.schema.LOCAUX_DESTINATIONS)
+    return frame(con, f"""
+        WITH logements AS (
+            SELECT Date, SUM(SurfaceChantiers) v FROM sitadel GROUP BY Date),
+        locaux_tot AS (
+            SELECT Date, SUM(SurfaceChantiers) v FROM locaux
+            WHERE Niveau = 'Destination' AND Type IN ({dest}) GROUP BY Date),
+        m2 AS (
+            SELECT Date, logements.v + locaux_tot.v AS v
+            FROM logements JOIN locaux_tot USING (Date)),
+        cumul AS (
+            SELECT Date, SUM(v) OVER w AS v, COUNT(v) OVER w AS n FROM m2
+            WINDOW w AS (ORDER BY Date ROWS BETWEEN 11 PRECEDING AND CURRENT ROW)),
+        ipi AS (
+            SELECT Date, AVG("IPI_Materiaux") OVER w AS v, COUNT("IPI_Materiaux") OVER w AS n,
+                   "IPI_Materiaux" AS brut
+            FROM macro WHERE "IPI_Materiaux" IS NOT NULL
+            WINDOW w AS (ORDER BY Date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)),
+        norme AS (
+            SELECT (SELECT AVG(v) * 12 FROM m2 WHERE year(Date) BETWEEN 2010 AND 2019) AS m2,
+                   (SELECT AVG(brut) FROM ipi WHERE year(Date) BETWEEN 2010 AND 2019) AS ipi)
+        SELECT c.Date, (c.v / norme.m2 - 1) * 100 AS Chantiers,
+               (i.v / norme.ipi - 1) * 100 AS Materiaux
+        FROM cumul c JOIN ipi i USING (Date), norme
+        WHERE c.n = 12 AND i.n = 3 ORDER BY c.Date
+    """)
+
+
 def transactions_run_rate(con) -> pd.Series:
     """Série « ventes sur un an » : cumul glissant 12 mois des transactions nationales,
     indexée par Date et nommée `tx12`.

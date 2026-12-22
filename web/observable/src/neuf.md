@@ -126,6 +126,42 @@ if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran hm-ec
 ```
 
 ```js
+// Les m² commencés face à la production de matériaux (maquette validée le 2026-12-22) : deux
+// RÉALISÉS en écart à la moyenne 2010-19, encre et bleu. Titre, phrase et réserve GÉNÉRÉS.
+const MAT = neuf.materiaux ?? null;
+if (MAT) {
+  const meta = [{name: "Mètres carrés commencés, logements et locaux", color: donnees.realise},
+                {name: "Production de matériaux (ciment, béton, plâtre, terre cuite, verre)", color: series.blue}];
+  const pts = MAT.rows.map((r) => ({...r, d: new Date(r.date)}));
+  const signe = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
+  const fin = pts[pts.length - 1];
+  const plot = Plot.plot({width: Math.min(width, 620), height: 320, marginLeft: 46,
+    x: {type: "utc", label: null}, y: {label: null, grid: true, tickFormat: signe},
+    marks: [
+      Plot.rectY([{x1: new Date("2020-03-01"), x2: new Date("2021-07-01")}],
+        {x1: "x1", x2: "x2", y1: Math.min(...pts.map((p) => Math.min(p.chantiers, p.materiaux))),
+         y2: Math.max(...pts.map((p) => Math.max(p.chantiers, p.materiaux))), fill: ui.borderLight}),
+      Plot.ruleY([0], {stroke: donnees.comparaison, strokeWidth: 1.5}),
+      Plot.lineY(pts, {x: "d", y: "materiaux", stroke: series.blue, strokeWidth: 2}),
+      Plot.lineY(pts, {x: "d", y: "chantiers", stroke: donnees.realise, strokeWidth: 2}),
+      Plot.dot([fin], {x: "d", y: "materiaux", fill: series.blue, r: 3.5}),
+      Plot.dot([fin], {x: "d", y: "chantiers", fill: donnees.realise, r: 3.5}),
+      Plot.tip(pts, Plot.pointerX({x: "d", y: "chantiers", ...TIP,
+        title: (p) => `${fmtMonthFR(p.d)}\nChantiers : ${signe(p.chantiers)}\nMatériaux : ${signe(p.materiaux)}`}))
+    ]});
+  display(html`<section class="hm-ecran hm-ecran--bordure" id="materiaux">
+    <div><h2 class="hm-ecran-titre">${MAT.titre}</h2>
+      <p>${MAT.phrase}</p>
+      <p class="hm-lead-court">${MAT.fiabilite}</p></div>
+    <div>${cadreGraphique({titre: "Écart à la moyenne 2010-19",
+      sousTitre: `Chantiers : surfaces des douze derniers mois · production : moyenne des trois derniers mois · données à ${MAT.jusqua} · en beige, la crise sanitaire`,
+      legende: legendStatic(meta), source: "SDES (Sit@del) ; INSEE, indice de production industrielle (NAF 23), CVS-CJO",
+      children: withCsvExport(plot, MAT.rows, "neuf-chantiers-et-materiaux")})}</div>
+  </section>`);
+}
+```
+
+```js
 // Les ventes : leur prévision et le stock qui les freine, en un seul écran. Titres GÉNÉRÉS
 // (neuf_prevision.json, redaction_neuf) ; le texte autour ne dit aucun chiffre.
 const phraseErreur = (P) => { const f = P.fiabilite.find((x) => x.plage.startsWith("7")); return f ? html`<p><strong>${nf1.format(f.erreur)}&nbsp;%

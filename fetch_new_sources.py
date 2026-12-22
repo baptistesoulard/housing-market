@@ -894,6 +894,14 @@ def build_renovation():
     # A clean national monthly time series is not straightforward via API — deferred.
 
 
+def build_ipi_materiaux():
+    """Production de matériaux de construction : indice de production industrielle de
+    l'INSEE, division NAF 23 (ciment, béton, plâtre, terre cuite, verre), CVS-CJO, base
+    2021, idbank 010767862. Mensuel ; confronté aux m² commencés sur la page Neuf."""
+    _write_single_series(_fetch_bdm("010767862"), "IPI_Materiaux",
+                         "ipi-materiaux.csv", "ipi-materiaux")
+
+
 # Every real source file, one builder each. Failure-isolated: an API being down skips
 # that source (the app keeps serving the previous CSV) and the rest refresh.
 # --- DVF : prix au m2 par departement (fenetre glissante officielle) -----------------
@@ -1317,6 +1325,7 @@ BUILDERS = [
     build_ecln,             # commercialisation des logements neufs
     build_ecln_nc,          # idem, brut, nouvelle construction, depuis 1995 (modèle des ventes neuves)
     build_renovation,       # activité second œuvre passée / prévue
+    build_ipi_materiaux,    # production de matériaux (IPI NAF 23)
     build_territoires,      # profil INSEE des departements - CONDITIONNEL : garde par la
                             #   date de mise a jour des jeux Melodi (annuelle)
 ]

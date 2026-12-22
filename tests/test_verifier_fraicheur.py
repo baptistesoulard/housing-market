@@ -39,3 +39,14 @@ def test_le_depot_courant_est_frais_aujourd_hui_de_cette_session():
     # jusqu'au 2e trimestre 2026 ; le 30 novembre servait de date avant, quand geo-dvf
     # s'arrêtait à fin 2025 et que le seuil DVF signalait à raison un an de retard).
     assert vf.verifier(racine, dt.date(2026, 12, 7)) == []
+
+
+def test_une_colonne_figee_dans_un_fichier_frais_est_signalee(tmp_path):
+    """macro.csv avance chaque mois par ses autres colonnes : la série d'à côté peut
+    s'arrêter sans que la date du fichier le dise."""
+    (tmp_path / "macro.csv").write_text(
+        "Date,IPI_Materiaux\n2026-01-01,80\n2026-10-01,\n", encoding="utf-8")
+    cible = {("macro.csv", "IPI_Materiaux"): 5}
+    pb = vf.verifier(str(tmp_path), dt.date(2026, 12, 1), seuils={}, colonnes=cible)
+    assert pb and "2026-01" in pb[0]
+    assert not vf.verifier(str(tmp_path), dt.date(2026, 5, 1), seuils={}, colonnes=cible)

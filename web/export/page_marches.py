@@ -123,6 +123,39 @@ def _regions(con) -> dict | None:
 REGIONS_REPLIEES = {"Corse", "Guadeloupe", "Guyane", "La Réunion", "Martinique", "Mayotte"}
 
 
+#: Début du graphique « chantiers et production de matériaux », et début de la période sur
+#: laquelle la proximité des deux courbes est comptée (avant mi-2009, les chantiers montaient
+#: bien plus haut que la production : bench/mesure_materiaux.py, journal 05).
+MATERIAUX_DEBUT = "2003-01-01"
+MATERIAUX_PROCHE_DEPUIS = ("2009-07-01", "mi-2009")
+_COVID = ("2020-03-01", "2021-06-01")
+
+
+def _materiaux(con) -> dict | None:
+    """m² commencés et production de matériaux en écart à 2010-19, et ce qu'on en dit."""
+    df = q.chantiers_materiaux(con)
+    df["Date"] = pd.to_datetime(df["Date"])
+    df = df.set_index("Date")
+    if len(df) < 25:
+        return None
+    d, avant = df.iloc[-1], df.iloc[-13]
+    ch, mat = float(d["Chantiers"]), float(d["Materiaux"])
+    yoy = lambda col: ((100 + float(d[col])) / (100 + float(avant[col])) - 1) * 100
+    ecart_avant = float(avant["Chantiers"] - avant["Materiaux"])
+    j = df[MATERIAUX_PROCHE_DEPUIS[0]:]
+    j = j[(j.index < _COVID[0]) | (j.index > _COVID[1])]
+    part = float(((j["Chantiers"] - j["Materiaux"]).abs() < redaction_neuf.ECART_NOTABLE).mean())
+    courbe = df[MATERIAUX_DEBUT:]
+    return {
+        "titre": redaction_neuf.titre_materiaux(ch, mat, ecart_avant),
+        "phrase": redaction_neuf.phrase_materiaux(yoy("Chantiers"), yoy("Materiaux"), ch, mat, ecart_avant),
+        "fiabilite": redaction_neuf.fiabilite_materiaux(part, MATERIAUX_PROCHE_DEPUIS[1]),
+        "jusqua": mois_annee(df.index[-1]),
+        "rows": [{"date": i.strftime("%Y-%m-%d"), "chantiers": round(float(r.Chantiers), 1),
+                  "materiaux": round(float(r.Materiaux), 1)} for i, r in courbe.iterrows()],
+    }
+
+
 def build_neuf(con, frames: dict) -> dict:
     df_ecln = frames["ecln"]
 
@@ -354,6 +387,7 @@ def build_neuf(con, frames: dict) -> dict:
         "indiv_collectif": iv,
         "ecln": ecln,
         "transformation": _transformation(con),
+        "materiaux": _materiaux(con),
         "surfaces": _surfaces(con),
         "segments_m2": _segments_m2(con),
         "regions": _regions(con),

@@ -422,6 +422,9 @@ Détail et mesures : journal 06.
   lisent que son JSON (Prévision, Le modèle face au réel). Espace insécable avant « % » et
   « : » dans tout titre généré. Le socle commun neuf/ancien n'existe plus. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
+- **Chantiers et production de matériaux** (page Neuf, maquette du 2026-12-22, journal 05) : deux
+  réalisés en écart à la moyenne 2010-19 (m² 12 mois, IPI NAF 23 sur 3 mois), jamais présentés
+  comme une avance : ils bougent ensemble. Titre et phrases dans `redaction_neuf`.
 - **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquettes validées
   les 2026-12-14 et 2026-12-22, journal 05) : un titre GÉNÉRÉ (générique si un marché manque,
   jamais à moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non

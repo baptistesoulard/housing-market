@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:53:02+00:00",
+  "generated_at": "2026-12-22T18:15:06+00:00",
   "title": "🏗️ Marché du neuf — de l'autorisation à la vente",
   "caption": "Le tunnel du logement neuf au niveau national : permis de construire et mises en chantier (SIT@DEL), dynamique individuel vs collectif, puis commercialisation des logements neufs (ECLN).",
   "how_to_read": "Les permis et les mises en chantier (SIT@DEL) sont publiés corrigés des variations saisonnières : leur rythme récent se lit donc sur les 3 derniers mois comparés aux 3 précédents, jamais aux mêmes mois d'un an plus tôt.\n\nLe cumul sur 12 mois donne le niveau annuel courant ; la vue mensuelle montre le mois réel, beaucoup plus heurté.\n\nLa maison individuelle pure demande nettement plus de travaux de second œuvre par logement que l'immeuble collectif : sa dynamique est isolée plus bas.\n\nCôté commercialisation (ECLN), le délai d'écoulement est le meilleur signal de tension : il monte quand le stock ne part plus.",
@@ -28106,6 +28106,1444 @@
       "direction": 0.52
     },
     "titre": "Les chantiers valent 86 % des permis, comme en moyenne sur 2010-19."
+  },
+  "materiaux": {
+    "titre": "Chantiers et matériaux sont revenus au même point, 22 % sous les années 2010",
+    "phrase": "Sur un an, les mètres carrés commencés montent de 13 % et la production de matériaux recule de 6 %. Les chantiers étaient tombés plus bas : ils remontent et ont rejoint la production.",
+    "fiabilite": "Depuis mi-2009, hors crise sanitaire, les deux courbes ont été à moins de 10 points l'une de l'autre au moins 9 mois sur dix. Elles bougent en même temps : les chantiers n'annoncent pas la production. Les travaux publics et les importations ne sont pas comptés.",
+    "jusqua": "octobre 2026",
+    "rows": [
+      {
+        "date": "2003-01-01",
+        "chantiers": 18.6,
+        "materiaux": 16.2
+      },
+      {
+        "date": "2003-02-01",
+        "chantiers": 19.1,
+        "materiaux": 15.8
+      },
+      {
+        "date": "2003-03-01",
+        "chantiers": 19.6,
+        "materiaux": 16.9
+      },
+      {
+        "date": "2003-04-01",
+        "chantiers": 19.8,
+        "materiaux": 18.7
+      },
+      {
+        "date": "2003-05-01",
+        "chantiers": 19.6,
+        "materiaux": 18.4
+      },
+      {
+        "date": "2003-06-01",
+        "chantiers": 20.2,
+        "materiaux": 16.6
+      },
+      {
+        "date": "2003-07-01",
+        "chantiers": 20.6,
+        "materiaux": 16.5
+      },
+      {
+        "date": "2003-08-01",
+        "chantiers": 20.8,
+        "materiaux": 16.7
+      },
+      {
+        "date": "2003-09-01",
+        "chantiers": 21.4,
+        "materiaux": 17.9
+      },
+      {
+        "date": "2003-10-01",
+        "chantiers": 21.5,
+        "materiaux": 19.1
+      },
+      {
+        "date": "2003-11-01",
+        "chantiers": 22.2,
+        "materiaux": 20.5
+      },
+      {
+        "date": "2003-12-01",
+        "chantiers": 22.7,
+        "materiaux": 21.3
+      },
+      {
+        "date": "2004-01-01",
+        "chantiers": 24.5,
+        "materiaux": 21.2
+      },
+      {
+        "date": "2004-02-01",
+        "chantiers": 24.9,
+        "materiaux": 21.3
+      },
+      {
+        "date": "2004-03-01",
+        "chantiers": 25.6,
+        "materiaux": 21.4
+      },
+      {
+        "date": "2004-04-01",
+        "chantiers": 26.8,
+        "materiaux": 21.6
+      },
+      {
+        "date": "2004-05-01",
+        "chantiers": 27.9,
+        "materiaux": 21.3
+      },
+      {
+        "date": "2004-06-01",
+        "chantiers": 28.6,
+        "materiaux": 21.4
+      },
+      {
+        "date": "2004-07-01",
+        "chantiers": 28.9,
+        "materiaux": 21.3
+      },
+      {
+        "date": "2004-08-01",
+        "chantiers": 29.8,
+        "materiaux": 21.1
+      },
+      {
+        "date": "2004-09-01",
+        "chantiers": 30.5,
+        "materiaux": 22.2
+      },
+      {
+        "date": "2004-10-01",
+        "chantiers": 31.7,
+        "materiaux": 22.5
+      },
+      {
+        "date": "2004-11-01",
+        "chantiers": 31.9,
+        "materiaux": 23.1
+      },
+      {
+        "date": "2004-12-01",
+        "chantiers": 31.9,
+        "materiaux": 22.7
+      },
+      {
+        "date": "2005-01-01",
+        "chantiers": 31.9,
+        "materiaux": 24.4
+      },
+      {
+        "date": "2005-02-01",
+        "chantiers": 32.0,
+        "materiaux": 24.1
+      },
+      {
+        "date": "2005-03-01",
+        "chantiers": 31.9,
+        "materiaux": 22.3
+      },
+      {
+        "date": "2005-04-01",
+        "chantiers": 32.0,
+        "materiaux": 20.9
+      },
+      {
+        "date": "2005-05-01",
+        "chantiers": 33.4,
+        "materiaux": 21.5
+      },
+      {
+        "date": "2005-06-01",
+        "chantiers": 33.3,
+        "materiaux": 23.1
+      },
+      {
+        "date": "2005-07-01",
+        "chantiers": 34.6,
+        "materiaux": 22.7
+      },
+      {
+        "date": "2005-08-01",
+        "chantiers": 34.7,
+        "materiaux": 22.7
+      },
+      {
+        "date": "2005-09-01",
+        "chantiers": 35.2,
+        "materiaux": 22.1
+      },
+      {
+        "date": "2005-10-01",
+        "chantiers": 35.6,
+        "materiaux": 21.7
+      },
+      {
+        "date": "2005-11-01",
+        "chantiers": 36.6,
+        "materiaux": 22.1
+      },
+      {
+        "date": "2005-12-01",
+        "chantiers": 38.8,
+        "materiaux": 23.6
+      },
+      {
+        "date": "2006-01-01",
+        "chantiers": 40.1,
+        "materiaux": 25.2
+      },
+      {
+        "date": "2006-02-01",
+        "chantiers": 41.1,
+        "materiaux": 25.1
+      },
+      {
+        "date": "2006-03-01",
+        "chantiers": 42.8,
+        "materiaux": 24.8
+      },
+      {
+        "date": "2006-04-01",
+        "chantiers": 43.7,
+        "materiaux": 24.8
+      },
+      {
+        "date": "2006-05-01",
+        "chantiers": 44.0,
+        "materiaux": 26.8
+      },
+      {
+        "date": "2006-06-01",
+        "chantiers": 45.6,
+        "materiaux": 28.2
+      },
+      {
+        "date": "2006-07-01",
+        "chantiers": 45.0,
+        "materiaux": 27.5
+      },
+      {
+        "date": "2006-08-01",
+        "chantiers": 46.0,
+        "materiaux": 26.3
+      },
+      {
+        "date": "2006-09-01",
+        "chantiers": 46.6,
+        "materiaux": 24.8
+      },
+      {
+        "date": "2006-10-01",
+        "chantiers": 47.0,
+        "materiaux": 25.4
+      },
+      {
+        "date": "2006-11-01",
+        "chantiers": 47.8,
+        "materiaux": 25.6
+      },
+      {
+        "date": "2006-12-01",
+        "chantiers": 47.0,
+        "materiaux": 27.8
+      },
+      {
+        "date": "2007-01-01",
+        "chantiers": 46.4,
+        "materiaux": 28.1
+      },
+      {
+        "date": "2007-02-01",
+        "chantiers": 47.1,
+        "materiaux": 29.1
+      },
+      {
+        "date": "2007-03-01",
+        "chantiers": 48.1,
+        "materiaux": 28.8
+      },
+      {
+        "date": "2007-04-01",
+        "chantiers": 48.0,
+        "materiaux": 29.4
+      },
+      {
+        "date": "2007-05-01",
+        "chantiers": 49.1,
+        "materiaux": 29.5
+      },
+      {
+        "date": "2007-06-01",
+        "chantiers": 49.6,
+        "materiaux": 28.9
+      },
+      {
+        "date": "2007-07-01",
+        "chantiers": 51.5,
+        "materiaux": 29.4
+      },
+      {
+        "date": "2007-08-01",
+        "chantiers": 51.2,
+        "materiaux": 29.2
+      },
+      {
+        "date": "2007-09-01",
+        "chantiers": 51.7,
+        "materiaux": 29.2
+      },
+      {
+        "date": "2007-10-01",
+        "chantiers": 52.8,
+        "materiaux": 29.2
+      },
+      {
+        "date": "2007-11-01",
+        "chantiers": 51.8,
+        "materiaux": 29.0
+      },
+      {
+        "date": "2007-12-01",
+        "chantiers": 50.7,
+        "materiaux": 29.7
+      },
+      {
+        "date": "2008-01-01",
+        "chantiers": 50.6,
+        "materiaux": 31.3
+      },
+      {
+        "date": "2008-02-01",
+        "chantiers": 49.2,
+        "materiaux": 32.1
+      },
+      {
+        "date": "2008-03-01",
+        "chantiers": 46.8,
+        "materiaux": 30.2
+      },
+      {
+        "date": "2008-04-01",
+        "chantiers": 44.7,
+        "materiaux": 27.7
+      },
+      {
+        "date": "2008-05-01",
+        "chantiers": 43.1,
+        "materiaux": 24.2
+      },
+      {
+        "date": "2008-06-01",
+        "chantiers": 41.4,
+        "materiaux": 23.0
+      },
+      {
+        "date": "2008-07-01",
+        "chantiers": 39.1,
+        "materiaux": 22.1
+      },
+      {
+        "date": "2008-08-01",
+        "chantiers": 37.2,
+        "materiaux": 20.8
+      },
+      {
+        "date": "2008-09-01",
+        "chantiers": 33.9,
+        "materiaux": 20.1
+      },
+      {
+        "date": "2008-10-01",
+        "chantiers": 30.1,
+        "materiaux": 18.5
+      },
+      {
+        "date": "2008-11-01",
+        "chantiers": 28.3,
+        "materiaux": 16.8
+      },
+      {
+        "date": "2008-12-01",
+        "chantiers": 25.3,
+        "materiaux": 12.3
+      },
+      {
+        "date": "2009-01-01",
+        "chantiers": 21.4,
+        "materiaux": 7.4
+      },
+      {
+        "date": "2009-02-01",
+        "chantiers": 18.9,
+        "materiaux": 4.6
+      },
+      {
+        "date": "2009-03-01",
+        "chantiers": 14.0,
+        "materiaux": 2.9
+      },
+      {
+        "date": "2009-04-01",
+        "chantiers": 11.3,
+        "materiaux": 0.2
+      },
+      {
+        "date": "2009-05-01",
+        "chantiers": 6.9,
+        "materiaux": -2.1
+      },
+      {
+        "date": "2009-06-01",
+        "chantiers": 2.8,
+        "materiaux": -2.7
+      },
+      {
+        "date": "2009-07-01",
+        "chantiers": 1.0,
+        "materiaux": -1.8
+      },
+      {
+        "date": "2009-08-01",
+        "chantiers": 0.9,
+        "materiaux": -1.5
+      },
+      {
+        "date": "2009-09-01",
+        "chantiers": 2.3,
+        "materiaux": -1.3
+      },
+      {
+        "date": "2009-10-01",
+        "chantiers": 0.7,
+        "materiaux": -1.3
+      },
+      {
+        "date": "2009-11-01",
+        "chantiers": -0.3,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2009-12-01",
+        "chantiers": -0.7,
+        "materiaux": -2.0
+      },
+      {
+        "date": "2010-01-01",
+        "chantiers": -1.6,
+        "materiaux": -3.0
+      },
+      {
+        "date": "2010-02-01",
+        "chantiers": -3.4,
+        "materiaux": -3.1
+      },
+      {
+        "date": "2010-03-01",
+        "chantiers": 0.0,
+        "materiaux": -1.0
+      },
+      {
+        "date": "2010-04-01",
+        "chantiers": 1.6,
+        "materiaux": 1.9
+      },
+      {
+        "date": "2010-05-01",
+        "chantiers": 2.6,
+        "materiaux": 3.7
+      },
+      {
+        "date": "2010-06-01",
+        "chantiers": 3.0,
+        "materiaux": 4.8
+      },
+      {
+        "date": "2010-07-01",
+        "chantiers": 2.7,
+        "materiaux": 4.1
+      },
+      {
+        "date": "2010-08-01",
+        "chantiers": 0.8,
+        "materiaux": 5.0
+      },
+      {
+        "date": "2010-09-01",
+        "chantiers": -1.8,
+        "materiaux": 5.2
+      },
+      {
+        "date": "2010-10-01",
+        "chantiers": 0.1,
+        "materiaux": 6.5
+      },
+      {
+        "date": "2010-11-01",
+        "chantiers": -0.2,
+        "materiaux": 5.4
+      },
+      {
+        "date": "2010-12-01",
+        "chantiers": 1.2,
+        "materiaux": 2.8
+      },
+      {
+        "date": "2011-01-01",
+        "chantiers": 2.7,
+        "materiaux": 8.3
+      },
+      {
+        "date": "2011-02-01",
+        "chantiers": 5.7,
+        "materiaux": 12.4
+      },
+      {
+        "date": "2011-03-01",
+        "chantiers": 5.2,
+        "materiaux": 18.3
+      },
+      {
+        "date": "2011-04-01",
+        "chantiers": 5.9,
+        "materiaux": 15.2
+      },
+      {
+        "date": "2011-05-01",
+        "chantiers": 6.8,
+        "materiaux": 15.9
+      },
+      {
+        "date": "2011-06-01",
+        "chantiers": 6.8,
+        "materiaux": 14.2
+      },
+      {
+        "date": "2011-07-01",
+        "chantiers": 6.7,
+        "materiaux": 12.9
+      },
+      {
+        "date": "2011-08-01",
+        "chantiers": 8.4,
+        "materiaux": 11.4
+      },
+      {
+        "date": "2011-09-01",
+        "chantiers": 8.8,
+        "materiaux": 11.5
+      },
+      {
+        "date": "2011-10-01",
+        "chantiers": 8.3,
+        "materiaux": 11.5
+      },
+      {
+        "date": "2011-11-01",
+        "chantiers": 9.9,
+        "materiaux": 10.8
+      },
+      {
+        "date": "2011-12-01",
+        "chantiers": 11.4,
+        "materiaux": 10.7
+      },
+      {
+        "date": "2012-01-01",
+        "chantiers": 11.4,
+        "materiaux": 9.4
+      },
+      {
+        "date": "2012-02-01",
+        "chantiers": 9.9,
+        "materiaux": 1.8
+      },
+      {
+        "date": "2012-03-01",
+        "chantiers": 9.2,
+        "materiaux": 1.1
+      },
+      {
+        "date": "2012-04-01",
+        "chantiers": 7.3,
+        "materiaux": -0.3
+      },
+      {
+        "date": "2012-05-01",
+        "chantiers": 5.5,
+        "materiaux": 3.6
+      },
+      {
+        "date": "2012-06-01",
+        "chantiers": 5.9,
+        "materiaux": 2.2
+      },
+      {
+        "date": "2012-07-01",
+        "chantiers": 5.3,
+        "materiaux": 2.6
+      },
+      {
+        "date": "2012-08-01",
+        "chantiers": 3.5,
+        "materiaux": 3.0
+      },
+      {
+        "date": "2012-09-01",
+        "chantiers": 2.8,
+        "materiaux": 2.6
+      },
+      {
+        "date": "2012-10-01",
+        "chantiers": 2.3,
+        "materiaux": 1.6
+      },
+      {
+        "date": "2012-11-01",
+        "chantiers": 0.4,
+        "materiaux": 0.7
+      },
+      {
+        "date": "2012-12-01",
+        "chantiers": -1.5,
+        "materiaux": -1.0
+      },
+      {
+        "date": "2013-01-01",
+        "chantiers": -2.2,
+        "materiaux": -4.8
+      },
+      {
+        "date": "2013-02-01",
+        "chantiers": -2.4,
+        "materiaux": -5.5
+      },
+      {
+        "date": "2013-03-01",
+        "chantiers": -1.7,
+        "materiaux": -5.6
+      },
+      {
+        "date": "2013-04-01",
+        "chantiers": -0.7,
+        "materiaux": -1.5
+      },
+      {
+        "date": "2013-05-01",
+        "chantiers": 1.1,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2013-06-01",
+        "chantiers": 1.9,
+        "materiaux": 1.4
+      },
+      {
+        "date": "2013-07-01",
+        "chantiers": 2.1,
+        "materiaux": 2.1
+      },
+      {
+        "date": "2013-08-01",
+        "chantiers": 2.1,
+        "materiaux": 2.5
+      },
+      {
+        "date": "2013-09-01",
+        "chantiers": 2.4,
+        "materiaux": 2.3
+      },
+      {
+        "date": "2013-10-01",
+        "chantiers": 2.2,
+        "materiaux": 1.8
+      },
+      {
+        "date": "2013-11-01",
+        "chantiers": 1.8,
+        "materiaux": 1.7
+      },
+      {
+        "date": "2013-12-01",
+        "chantiers": 1.1,
+        "materiaux": 1.9
+      },
+      {
+        "date": "2014-01-01",
+        "chantiers": 1.0,
+        "materiaux": -0.1
+      },
+      {
+        "date": "2014-02-01",
+        "chantiers": 0.4,
+        "materiaux": 0.4
+      },
+      {
+        "date": "2014-03-01",
+        "chantiers": -0.5,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2014-04-01",
+        "chantiers": -1.6,
+        "materiaux": -0.0
+      },
+      {
+        "date": "2014-05-01",
+        "chantiers": -3.7,
+        "materiaux": -2.1
+      },
+      {
+        "date": "2014-06-01",
+        "chantiers": -4.6,
+        "materiaux": -3.0
+      },
+      {
+        "date": "2014-07-01",
+        "chantiers": -4.6,
+        "materiaux": -3.6
+      },
+      {
+        "date": "2014-08-01",
+        "chantiers": -5.1,
+        "materiaux": -4.5
+      },
+      {
+        "date": "2014-09-01",
+        "chantiers": -5.6,
+        "materiaux": -5.3
+      },
+      {
+        "date": "2014-10-01",
+        "chantiers": -6.4,
+        "materiaux": -6.0
+      },
+      {
+        "date": "2014-11-01",
+        "chantiers": -6.4,
+        "materiaux": -6.5
+      },
+      {
+        "date": "2014-12-01",
+        "chantiers": -7.5,
+        "materiaux": -7.1
+      },
+      {
+        "date": "2015-01-01",
+        "chantiers": -7.8,
+        "materiaux": -7.2
+      },
+      {
+        "date": "2015-02-01",
+        "chantiers": -8.5,
+        "materiaux": -7.3
+      },
+      {
+        "date": "2015-03-01",
+        "chantiers": -9.6,
+        "materiaux": -7.5
+      },
+      {
+        "date": "2015-04-01",
+        "chantiers": -10.1,
+        "materiaux": -8.3
+      },
+      {
+        "date": "2015-05-01",
+        "chantiers": -10.8,
+        "materiaux": -8.2
+      },
+      {
+        "date": "2015-06-01",
+        "chantiers": -11.0,
+        "materiaux": -8.3
+      },
+      {
+        "date": "2015-07-01",
+        "chantiers": -11.9,
+        "materiaux": -8.7
+      },
+      {
+        "date": "2015-08-01",
+        "chantiers": -12.1,
+        "materiaux": -9.3
+      },
+      {
+        "date": "2015-09-01",
+        "chantiers": -11.7,
+        "materiaux": -9.3
+      },
+      {
+        "date": "2015-10-01",
+        "chantiers": -11.9,
+        "materiaux": -8.2
+      },
+      {
+        "date": "2015-11-01",
+        "chantiers": -11.7,
+        "materiaux": -6.5
+      },
+      {
+        "date": "2015-12-01",
+        "chantiers": -11.4,
+        "materiaux": -5.9
+      },
+      {
+        "date": "2016-01-01",
+        "chantiers": -10.8,
+        "materiaux": -5.0
+      },
+      {
+        "date": "2016-02-01",
+        "chantiers": -10.2,
+        "materiaux": -5.8
+      },
+      {
+        "date": "2016-03-01",
+        "chantiers": -9.8,
+        "materiaux": -6.9
+      },
+      {
+        "date": "2016-04-01",
+        "chantiers": -9.2,
+        "materiaux": -8.6
+      },
+      {
+        "date": "2016-05-01",
+        "chantiers": -7.2,
+        "materiaux": -8.6
+      },
+      {
+        "date": "2016-06-01",
+        "chantiers": -7.0,
+        "materiaux": -7.8
+      },
+      {
+        "date": "2016-07-01",
+        "chantiers": -7.8,
+        "materiaux": -7.7
+      },
+      {
+        "date": "2016-08-01",
+        "chantiers": -7.2,
+        "materiaux": -6.1
+      },
+      {
+        "date": "2016-09-01",
+        "chantiers": -7.4,
+        "materiaux": -5.8
+      },
+      {
+        "date": "2016-10-01",
+        "chantiers": -6.1,
+        "materiaux": -5.3
+      },
+      {
+        "date": "2016-11-01",
+        "chantiers": -6.5,
+        "materiaux": -5.5
+      },
+      {
+        "date": "2016-12-01",
+        "chantiers": -5.0,
+        "materiaux": -4.5
+      },
+      {
+        "date": "2017-01-01",
+        "chantiers": -5.0,
+        "materiaux": -6.0
+      },
+      {
+        "date": "2017-02-01",
+        "chantiers": -4.2,
+        "materiaux": -5.2
+      },
+      {
+        "date": "2017-03-01",
+        "chantiers": -2.6,
+        "materiaux": -4.2
+      },
+      {
+        "date": "2017-04-01",
+        "chantiers": -1.4,
+        "materiaux": -0.7
+      },
+      {
+        "date": "2017-05-01",
+        "chantiers": -2.0,
+        "materiaux": 0.3
+      },
+      {
+        "date": "2017-06-01",
+        "chantiers": -1.2,
+        "materiaux": -0.2
+      },
+      {
+        "date": "2017-07-01",
+        "chantiers": -0.0,
+        "materiaux": -0.0
+      },
+      {
+        "date": "2017-08-01",
+        "chantiers": 1.4,
+        "materiaux": -0.1
+      },
+      {
+        "date": "2017-09-01",
+        "chantiers": 3.0,
+        "materiaux": 0.4
+      },
+      {
+        "date": "2017-10-01",
+        "chantiers": 3.4,
+        "materiaux": 1.2
+      },
+      {
+        "date": "2017-11-01",
+        "chantiers": 4.9,
+        "materiaux": 2.6
+      },
+      {
+        "date": "2017-12-01",
+        "chantiers": 5.4,
+        "materiaux": 2.8
+      },
+      {
+        "date": "2018-01-01",
+        "chantiers": 5.7,
+        "materiaux": 1.5
+      },
+      {
+        "date": "2018-02-01",
+        "chantiers": 6.1,
+        "materiaux": -2.2
+      },
+      {
+        "date": "2018-03-01",
+        "chantiers": 5.8,
+        "materiaux": -3.2
+      },
+      {
+        "date": "2018-04-01",
+        "chantiers": 5.0,
+        "materiaux": -2.4
+      },
+      {
+        "date": "2018-05-01",
+        "chantiers": 6.2,
+        "materiaux": -0.7
+      },
+      {
+        "date": "2018-06-01",
+        "chantiers": 5.8,
+        "materiaux": 0.7
+      },
+      {
+        "date": "2018-07-01",
+        "chantiers": 6.8,
+        "materiaux": 1.0
+      },
+      {
+        "date": "2018-08-01",
+        "chantiers": 4.7,
+        "materiaux": 2.5
+      },
+      {
+        "date": "2018-09-01",
+        "chantiers": 3.2,
+        "materiaux": 2.7
+      },
+      {
+        "date": "2018-10-01",
+        "chantiers": 3.9,
+        "materiaux": 2.8
+      },
+      {
+        "date": "2018-11-01",
+        "chantiers": 3.2,
+        "materiaux": 1.4
+      },
+      {
+        "date": "2018-12-01",
+        "chantiers": 2.4,
+        "materiaux": 1.3
+      },
+      {
+        "date": "2019-01-01",
+        "chantiers": 3.1,
+        "materiaux": 0.7
+      },
+      {
+        "date": "2019-02-01",
+        "chantiers": 2.6,
+        "materiaux": 1.9
+      },
+      {
+        "date": "2019-03-01",
+        "chantiers": 2.5,
+        "materiaux": 1.9
+      },
+      {
+        "date": "2019-04-01",
+        "chantiers": 2.7,
+        "materiaux": 2.1
+      },
+      {
+        "date": "2019-05-01",
+        "chantiers": 1.9,
+        "materiaux": 1.5
+      },
+      {
+        "date": "2019-06-01",
+        "chantiers": 2.0,
+        "materiaux": 0.5
+      },
+      {
+        "date": "2019-07-01",
+        "chantiers": 2.5,
+        "materiaux": 0.5
+      },
+      {
+        "date": "2019-08-01",
+        "chantiers": 2.6,
+        "materiaux": -0.8
+      },
+      {
+        "date": "2019-09-01",
+        "chantiers": 3.6,
+        "materiaux": -0.1
+      },
+      {
+        "date": "2019-10-01",
+        "chantiers": 2.7,
+        "materiaux": -0.3
+      },
+      {
+        "date": "2019-11-01",
+        "chantiers": 4.1,
+        "materiaux": 0.3
+      },
+      {
+        "date": "2019-12-01",
+        "chantiers": 4.0,
+        "materiaux": -1.9
+      },
+      {
+        "date": "2020-01-01",
+        "chantiers": 3.9,
+        "materiaux": -1.8
+      },
+      {
+        "date": "2020-02-01",
+        "chantiers": 4.6,
+        "materiaux": -1.1
+      },
+      {
+        "date": "2020-03-01",
+        "chantiers": 1.3,
+        "materiaux": -12.2
+      },
+      {
+        "date": "2020-04-01",
+        "chantiers": -2.5,
+        "materiaux": -31.5
+      },
+      {
+        "date": "2020-05-01",
+        "chantiers": -4.6,
+        "materiaux": -38.3
+      },
+      {
+        "date": "2020-06-01",
+        "chantiers": -4.2,
+        "materiaux": -27.1
+      },
+      {
+        "date": "2020-07-01",
+        "chantiers": -5.1,
+        "materiaux": -8.2
+      },
+      {
+        "date": "2020-08-01",
+        "chantiers": -3.4,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2020-09-01",
+        "chantiers": -4.2,
+        "materiaux": 0.7
+      },
+      {
+        "date": "2020-10-01",
+        "chantiers": -4.0,
+        "materiaux": -0.2
+      },
+      {
+        "date": "2020-11-01",
+        "chantiers": -5.1,
+        "materiaux": -0.7
+      },
+      {
+        "date": "2020-12-01",
+        "chantiers": -5.2,
+        "materiaux": -1.1
+      },
+      {
+        "date": "2021-01-01",
+        "chantiers": -6.9,
+        "materiaux": -0.1
+      },
+      {
+        "date": "2021-02-01",
+        "chantiers": -7.5,
+        "materiaux": -2.0
+      },
+      {
+        "date": "2021-03-01",
+        "chantiers": -4.2,
+        "materiaux": -1.4
+      },
+      {
+        "date": "2021-04-01",
+        "chantiers": 0.2,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2021-05-01",
+        "chantiers": 3.0,
+        "materiaux": 0.4
+      },
+      {
+        "date": "2021-06-01",
+        "chantiers": 2.1,
+        "materiaux": 0.8
+      },
+      {
+        "date": "2021-07-01",
+        "chantiers": 1.8,
+        "materiaux": 0.2
+      },
+      {
+        "date": "2021-08-01",
+        "chantiers": 2.2,
+        "materiaux": -0.5
+      },
+      {
+        "date": "2021-09-01",
+        "chantiers": 3.1,
+        "materiaux": -0.6
+      },
+      {
+        "date": "2021-10-01",
+        "chantiers": 3.1,
+        "materiaux": -0.0
+      },
+      {
+        "date": "2021-11-01",
+        "chantiers": 3.2,
+        "materiaux": 1.3
+      },
+      {
+        "date": "2021-12-01",
+        "chantiers": 3.6,
+        "materiaux": 1.1
+      },
+      {
+        "date": "2022-01-01",
+        "chantiers": 5.6,
+        "materiaux": 1.5
+      },
+      {
+        "date": "2022-02-01",
+        "chantiers": 6.0,
+        "materiaux": 1.0
+      },
+      {
+        "date": "2022-03-01",
+        "chantiers": 6.3,
+        "materiaux": 1.7
+      },
+      {
+        "date": "2022-04-01",
+        "chantiers": 7.7,
+        "materiaux": -0.3
+      },
+      {
+        "date": "2022-05-01",
+        "chantiers": 7.4,
+        "materiaux": -0.7
+      },
+      {
+        "date": "2022-06-01",
+        "chantiers": 8.0,
+        "materiaux": -1.8
+      },
+      {
+        "date": "2022-07-01",
+        "chantiers": 7.5,
+        "materiaux": -2.4
+      },
+      {
+        "date": "2022-08-01",
+        "chantiers": 6.5,
+        "materiaux": -2.7
+      },
+      {
+        "date": "2022-09-01",
+        "chantiers": 5.4,
+        "materiaux": -2.7
+      },
+      {
+        "date": "2022-10-01",
+        "chantiers": 4.4,
+        "materiaux": -1.6
+      },
+      {
+        "date": "2022-11-01",
+        "chantiers": 3.4,
+        "materiaux": -1.5
+      },
+      {
+        "date": "2022-12-01",
+        "chantiers": 2.7,
+        "materiaux": -2.7
+      },
+      {
+        "date": "2023-01-01",
+        "chantiers": 0.9,
+        "materiaux": -3.7
+      },
+      {
+        "date": "2023-02-01",
+        "chantiers": -0.7,
+        "materiaux": -5.1
+      },
+      {
+        "date": "2023-03-01",
+        "chantiers": -2.2,
+        "materiaux": -5.9
+      },
+      {
+        "date": "2023-04-01",
+        "chantiers": -5.4,
+        "materiaux": -6.9
+      },
+      {
+        "date": "2023-05-01",
+        "chantiers": -7.8,
+        "materiaux": -6.0
+      },
+      {
+        "date": "2023-06-01",
+        "chantiers": -9.3,
+        "materiaux": -6.0
+      },
+      {
+        "date": "2023-07-01",
+        "chantiers": -10.6,
+        "materiaux": -6.5
+      },
+      {
+        "date": "2023-08-01",
+        "chantiers": -12.9,
+        "materiaux": -7.9
+      },
+      {
+        "date": "2023-09-01",
+        "chantiers": -14.3,
+        "materiaux": -8.4
+      },
+      {
+        "date": "2023-10-01",
+        "chantiers": -15.7,
+        "materiaux": -9.8
+      },
+      {
+        "date": "2023-11-01",
+        "chantiers": -16.7,
+        "materiaux": -11.9
+      },
+      {
+        "date": "2023-12-01",
+        "chantiers": -18.8,
+        "materiaux": -12.6
+      },
+      {
+        "date": "2024-01-01",
+        "chantiers": -20.7,
+        "materiaux": -13.7
+      },
+      {
+        "date": "2024-02-01",
+        "chantiers": -21.3,
+        "materiaux": -13.0
+      },
+      {
+        "date": "2024-03-01",
+        "chantiers": -22.9,
+        "materiaux": -13.9
+      },
+      {
+        "date": "2024-04-01",
+        "chantiers": -24.2,
+        "materiaux": -13.1
+      },
+      {
+        "date": "2024-05-01",
+        "chantiers": -24.6,
+        "materiaux": -14.9
+      },
+      {
+        "date": "2024-06-01",
+        "chantiers": -26.1,
+        "materiaux": -15.3
+      },
+      {
+        "date": "2024-07-01",
+        "chantiers": -26.3,
+        "materiaux": -16.6
+      },
+      {
+        "date": "2024-08-01",
+        "chantiers": -27.1,
+        "materiaux": -17.1
+      },
+      {
+        "date": "2024-09-01",
+        "chantiers": -28.1,
+        "materiaux": -18.7
+      },
+      {
+        "date": "2024-10-01",
+        "chantiers": -28.7,
+        "materiaux": -19.3
+      },
+      {
+        "date": "2024-11-01",
+        "chantiers": -30.1,
+        "materiaux": -19.5
+      },
+      {
+        "date": "2024-12-01",
+        "chantiers": -30.4,
+        "materiaux": -19.4
+      },
+      {
+        "date": "2025-01-01",
+        "chantiers": -29.7,
+        "materiaux": -19.8
+      },
+      {
+        "date": "2025-02-01",
+        "chantiers": -30.8,
+        "materiaux": -19.3
+      },
+      {
+        "date": "2025-03-01",
+        "chantiers": -31.0,
+        "materiaux": -19.0
+      },
+      {
+        "date": "2025-04-01",
+        "chantiers": -31.2,
+        "materiaux": -18.6
+      },
+      {
+        "date": "2025-05-01",
+        "chantiers": -31.9,
+        "materiaux": -19.5
+      },
+      {
+        "date": "2025-06-01",
+        "chantiers": -31.8,
+        "materiaux": -19.6
+      },
+      {
+        "date": "2025-07-01",
+        "chantiers": -31.8,
+        "materiaux": -18.9
+      },
+      {
+        "date": "2025-08-01",
+        "chantiers": -31.8,
+        "materiaux": -17.8
+      },
+      {
+        "date": "2025-09-01",
+        "chantiers": -31.0,
+        "materiaux": -17.4
+      },
+      {
+        "date": "2025-10-01",
+        "chantiers": -30.8,
+        "materiaux": -17.6
+      },
+      {
+        "date": "2025-11-01",
+        "chantiers": -30.3,
+        "materiaux": -17.9
+      },
+      {
+        "date": "2025-12-01",
+        "chantiers": -29.3,
+        "materiaux": -18.3
+      },
+      {
+        "date": "2026-01-01",
+        "chantiers": -29.2,
+        "materiaux": -18.3
+      },
+      {
+        "date": "2026-02-01",
+        "chantiers": -29.0,
+        "materiaux": -19.3
+      },
+      {
+        "date": "2026-03-01",
+        "chantiers": -27.6,
+        "materiaux": -19.6
+      },
+      {
+        "date": "2026-04-01",
+        "chantiers": -26.4,
+        "materiaux": -20.4
+      },
+      {
+        "date": "2026-05-01",
+        "chantiers": -25.9,
+        "materiaux": -20.5
+      },
+      {
+        "date": "2026-06-01",
+        "chantiers": -25.2,
+        "materiaux": -21.2
+      },
+      {
+        "date": "2026-07-01",
+        "chantiers": -24.6,
+        "materiaux": -22.2
+      },
+      {
+        "date": "2026-08-01",
+        "chantiers": -23.1,
+        "materiaux": -23.4
+      },
+      {
+        "date": "2026-09-01",
+        "chantiers": -22.5,
+        "materiaux": -23.2
+      },
+      {
+        "date": "2026-10-01",
+        "chantiers": -21.6,
+        "materiaux": -22.6
+      }
+    ]
   },
   "surfaces": {
     "kpis": [

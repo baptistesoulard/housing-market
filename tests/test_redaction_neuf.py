@@ -98,3 +98,22 @@ def test_l_oat_publiee_depuis_se_dit_avec_son_effet():
     assert R.phrase_oat_recente(0.8, 0.1, 328_000, 327_000, "octobre 2026", "x") == ""
     assert "plus basse" in R.phrase_oat_recente(-0.2, -0.9, 328_000, 334_000, "octobre 2026", "x")
     assert "même chiffre" in R.phrase_oat_recente(1.0, 0.3, 328_100, 328_050, "octobre 2026", "x")
+
+
+def test_materiaux_au_meme_point_dit_le_rattrapage():
+    titre = R.titre_materiaux(-21.6, -22.6, -13.0)
+    assert titre.replace("\u00a0", " ") == ("Chantiers et matériaux sont revenus au même point, "
+                                            "22 % sous les années 2010")
+    phrase = R.phrase_materiaux(12.8, -6.1, -21.6, -22.6, -13.0)
+    assert "ont rejoint la production" in phrase
+
+
+def test_materiaux_separes_nomme_chacun_sans_rattrapage():
+    titre = R.titre_materiaux(-31.0, -18.0, 0.0)
+    assert "Les chantiers sont 31" in titre and "matériaux 18" in titre
+    assert "rejoint" not in R.phrase_materiaux(-8.0, -6.0, -31.0, -18.0, -2.0)
+    assert "au-dessus" in R.titre_materiaux(12.0, -4.0, 0.0)
+
+
+def test_materiaux_reserve_suit_la_part_mesuree():
+    assert "au moins 8 mois sur dix" in R.fiabilite_materiaux(0.87, "mi-2009")

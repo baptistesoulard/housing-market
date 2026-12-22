@@ -1693,3 +1693,22 @@ commencer ; un envoi par mois, après la mise à jour des chiffres ; brouillon r
 main ; double confirmation ; aucun suivi individuel (recommandation CNIL sur les pixels, mars
 2026) ; le score en direct reste en pied, même défavorable. Elle fait revenir, elle n'amène pas
 de nouveaux lecteurs : à juger sur le nombre d'inscrits.
+
+## 2026-12-22 — Chantiers face à la production de matériaux, sur la page Neuf
+
+Maquette https://claude.ai/artifact/Y7JikWF2Mtggv1fCBsrRuD ; Baptiste choisit « Écart à la
+moyenne 2010-19 » contre l'évolution sur un an.
+
+- **Ce qui est tracé** : m² commencés (logements et locaux, cumul 12 mois) et IPI NAF 23
+  (moyenne 3 mois), chacun en écart à sa moyenne 2010-19. À octobre 2026 : −22 % et −23 %,
+  alors que sur un an les m² montent de 13 % et la production recule de 6 %. La divergence
+  est un rattrapage : les m² étaient tombés plus bas (−31 % un an plus tôt, contre −18 %).
+- **Ce que ce n'est pas** : une avance. Le lien est contemporain (mesures E2 du 2026-12-11)
+  et SIT@DEL ne paraît qu'environ une semaine avant l'IPI. Un niveau commun décrit, il ne
+  prouve pas un lien : le lien a été mesuré sur les évolutions sur un an.
+- **Proximité** : depuis mi-2009, hors crise sanitaire, moins de 10 points d'écart environ
+  neuf mois sur dix (part recalculée à chaque export). Avant, les m² montaient bien plus haut
+  que la production : le graphique part de 2003 pour le montrer.
+- **Collecte** : `build_ipi_materiaux`, colonne `IPI_Materiaux` de `macro`, amorcée avec le
+  relevé du 2026-12-11 (`bench/results/ipi_naf23.csv`). `verifier_fraicheur.py` surveille la
+  colonne : `macro.csv` avance par ses autres séries.

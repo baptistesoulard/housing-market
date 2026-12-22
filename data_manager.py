@@ -141,6 +141,9 @@ CREDIT_DEMAND_BLS_CSV = os.path.join("data_manual_input", "credit-demand-bls.csv
 #     signal (planned activity).
 RENO_ACTIVITE_CSV = os.path.join("data_manual_input", "reno-activite-batiment.csv")
 RENO_PREVUE_CSV = os.path.join("data_manual_input", "reno-activite-prevue.csv")
+# Indice de production industrielle des matériaux de construction (INSEE, NAF 23,
+# idbank 010767862, CVS-CJO, base 2021), mensuel.
+IPI_MATERIAUX_CSV = os.path.join("data_manual_input", "ipi-materiaux.csv")
 # --- Commercialisation des logements neufs (ECLN, SDES) — national quarterly CVS-CJO
 # "ventes aux particuliers": réservations, mises en vente, annulations, encours, délai
 # d'écoulement (en trimestres) et prix au m² du collectif. Its own dataset (data/ecln.csv).
@@ -185,6 +188,7 @@ _MACRO_OPTIONAL = [
     # Renovation pillar (NaN until fetch_new_sources.py produces the CSVs).
     (RENO_ACTIVITE_CSV, "Reno_Activite_Batiment"),
     (RENO_PREVUE_CSV, "Reno_Activite_Prevue"),
+    (IPI_MATERIAUX_CSV, "IPI_Materiaux"),
 ]
 
 

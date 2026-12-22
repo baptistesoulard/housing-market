@@ -68,6 +68,8 @@ MACRO_VALUE_COLUMNS = [
     #                             (idbank 001586886) — a leading signal (planned activity).
     "Reno_Activite_Batiment",
     "Reno_Activite_Prevue",
+    # Production de matériaux de construction (IPI NAF 23, CVS-CJO, base 2021).
+    "IPI_Materiaux",
 ]
 
 _COUNT = lambda title: Column(int, Check.ge(0), nullable=False, coerce=True, title=title)

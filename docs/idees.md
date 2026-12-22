@@ -38,14 +38,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   direct `archive_ventes_neuf.csv` contre la rétro-simulation quand quatre trimestres se sont
   écoulés ; ajouter la source ECLN brut au tableau de À propos ; étendre aux m² du neuf ?
   (mesure à faire, journal 06).
-- **Publier l'activité de chantier engagée face à la production de matériaux** —
-  2026-12-11 (mesures E2-E3, journal 05). m² de logements et de locaux commencés étalés
-  sur 9 à 12 mois : contemporains de l'IPI NAF 23, R² jugé hors période ≈ 0,5, contre 0,34
-  pour les seuls logements. Depuis l'été 2026 les deux divergent comme une seule fois
-  depuis 2002 (début 2012). Demande : collecter l'IPI au job du lundi (`_fetch_bdm`,
-  idbank 010767862, l'INSEE est joignable depuis GitHub) et une maquette (page Neuf ou
-  Synthèse). Décision d'auteur.
-
 - **Charte : le point gris de « stable » trop proche du bleu** — 2026-12-07. Au validateur,
   ΔE 10,6 en vision normale (plancher 15) ; `status.flat.dot` → #3D4757 passerait à 18,2.
   Changement visuel : à valider par Baptiste. Restent aussi les emoji des champs `title`
