@@ -157,7 +157,8 @@ def _page(titre: str, preheader: str, interieur: str) -> str:
 </td></tr></table></td></tr></table></body></html>"""
 
 
-def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsubscribe }}") -> str:
+def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsubscribe }}",
+                mot: str = "") -> str:
     rangs = []
     for m in f["marches"]:
         avant = (f'<div style="font-size:14px;color:{MUT}">{_e(m["avant"])} un mois plus tôt</div>'
@@ -201,6 +202,7 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td>{_marque(base_images)}</td>'
         f'<td align="right" style="font-size:14px;color:{MUT}">La lettre de {mois(f["jour"])}</td></tr></table>'
         f'<div style="border-top:2px solid {INK};margin-top:10px"></div>'
+        + (f'<p style="margin:16px 0 0">{_e(mot)}</p>' if mot else "") +
         f'<h1 style="margin:18px 0 0;font-family:{SERIF};font-size:26px;line-height:1.2">{_e(f["titre"])}</h1>'
         f'<div style="width:104px;height:6px;background:{BRIQUE};margin-top:14px;font-size:0;line-height:0">&nbsp;</div>'
         + _h2("Ce qui a bougé ce mois-ci")
@@ -214,6 +216,10 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
         f'<p style="margin:8px 0 0">Vous recevez cette lettre parce que vous vous êtes inscrit sur '
         f'barometre-logement.com. <a href="{desinscription}" style="color:{LIEN}">Se désinscrire</a></p></div>')
     return _page(objet(f), apercu_texte(f), interieur)
+
+
+#: En tête de l'e-mail de bienvenue, qui est la lettre du mois.
+MOT_BIENVENUE = "Bienvenue. Votre inscription est confirmée : voici la lettre du mois."
 
 
 def confirmation_html() -> str:

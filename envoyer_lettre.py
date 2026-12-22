@@ -3,7 +3,11 @@ brouillon et s'en envoie un essai ; l'envoi se décide dans Brevo, après lectur
 
     python envoyer_lettre.py --apercu DOSSIER   # écrit les fichiers, sans réseau
     python envoyer_lettre.py --modele           # crée le modèle de confirmation (une fois)
-    python envoyer_lettre.py --brouillon        # brouillon du mois + essai
+    python envoyer_lettre.py --bienvenue        # met à jour le modèle de bienvenue
+    python envoyer_lettre.py --brouillon        # bienvenue à jour, brouillon du mois + essai
+
+L'e-mail de bienvenue part d'une automatisation réglée dans Brevo (contact ajouté à la
+liste) ; ce script ne fait que tenir son modèle aux chiffres du mois.
 
 Variables : BREVO_API_KEY, BREVO_LIST_ID, LETTRE_EXPEDITEUR (adresse validée chez Brevo),
 LETTRE_TEST (votre adresse, pour l'essai). Sans BREVO_API_KEY, rien n'est fait.
@@ -24,11 +28,13 @@ API = "https://api.brevo.com/v3"
 NOM_EXPEDITEUR = "Baromètre du Logement"
 #: « Rien de neuf, pas d'e-mail » : des données publiées depuis moins de tant de jours.
 FRAICHEUR_JOURS = 35
+#: Le nom par lequel le modèle de bienvenue se retrouve chez Brevo : ne pas le changer.
+MODELE_BIENVENUE = "Lettre : bienvenue"
 
 
-def appel(chemin: str, corps: dict | None = None) -> dict:
+def appel(chemin: str, corps: dict | None = None, methode: str | None = None) -> dict:
     req = urllib.request.Request(
-        API + chemin, data=None if corps is None else json.dumps(corps).encode(),
+        API + chemin, data=None if corps is None else json.dumps(corps).encode(), method=methode,
         headers={"api-key": os.environ["BREVO_API_KEY"], "content-type": "application/json",
                  "accept": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -70,7 +76,23 @@ def modele() -> None:
     print(f"BREVO_TEMPLATE_ID = {r['id']}")
 
 
+def bienvenue() -> None:
+    """Crée ou rafraîchit le modèle de l'e-mail de bienvenue : la lettre du mois, précédée d'un mot."""
+    f = L.faits()
+    corps = {"templateName": MODELE_BIENVENUE, "sender": expediteur(), "isActive": True,
+             "subject": "Bienvenue au Baromètre du Logement",
+             "htmlContent": L.lettre_html(f, mot=L.MOT_BIENVENUE)}
+    modeles = appel("/smtp/templates?limit=100&sort=desc").get("templates") or []
+    existant = next((m["id"] for m in modeles if m["name"] == MODELE_BIENVENUE), None)
+    if existant:
+        appel(f"/smtp/templates/{existant}", corps, "PUT")
+    else:
+        existant = appel("/smtp/templates", corps)["id"]
+    print(f"Modèle de bienvenue n° {existant} aux chiffres du mois.")
+
+
 def brouillon(jour: dt.date) -> None:
+    bienvenue()
     if not du_neuf(jour):
         print("Rien de neuf depuis un mois : pas de lettre.")
         return
@@ -94,6 +116,7 @@ def main(argv: list[str] | None = None) -> None:
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--apercu", metavar="DOSSIER")
     g.add_argument("--modele", action="store_true")
+    g.add_argument("--bienvenue", action="store_true")
     g.add_argument("--brouillon", action="store_true")
     p.add_argument("--images", default=L.SITE, help="adresse des images (aperçu seulement)")
     a = p.parse_args(argv)
@@ -103,6 +126,8 @@ def main(argv: list[str] | None = None) -> None:
         print("BREVO_API_KEY absente : la lettre n'est pas configurée, rien à faire.")
     elif a.modele:
         modele()
+    elif a.bienvenue:
+        bienvenue()
     else:
         brouillon(dt.date.today())
 

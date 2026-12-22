@@ -49,7 +49,8 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
   le SEO et l'API sont sautés) et le build du site, à chaque poussée. Ne bloque pas Cloudflare :
   il dit si le dernier commit est cassé. Lire l'onglet Actions avant de croire un `main` sain.
 - **Lettre mensuelle** (`.github/workflows/lettre.yml`, premier lundi du mois) : `envoyer_lettre.py`
-  prépare un BROUILLON chez Brevo et un essai à l'auteur ; rien ne part aux abonnés sans son clic.
+  prépare un BROUILLON chez Brevo et un essai à l'auteur, et tient
+  le modèle « Lettre : bienvenue » (envoyé par une automatisation Brevo) aux chiffres du mois ; rien ne part aux abonnés sans son clic.
   `web/export/lettre.py` range ce que le site publie (comme la fiche), sans phrase à elle sur les
   chiffres et sans dépendance. Inscription : `functions/api/lettre.js` (double confirmation) et
   `components/lettre.js`, masqué tant que la route n'est pas configurée. Images en PNG dans

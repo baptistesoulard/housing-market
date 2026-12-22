@@ -63,8 +63,8 @@ def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
         monkeypatch.setenv(cle, v)
     envoyer_lettre.brouillon(dt.date(2027, 1, 4))
     chemins = [c for c, _ in appels]
-    assert chemins[1:] == ["/emailCampaigns", "/emailCampaigns/7/sendTest"]
-    assert "scheduledAt" not in appels[1][1]
+    assert [c for c in chemins if c.startswith("/emailCampaigns")][1:] == ["/emailCampaigns", "/emailCampaigns/7/sendTest"]
+    assert not any("scheduledAt" in (corps or {}) for _, corps in appels)
     assert not any("sendNow" in c for c in chemins)
 
 
@@ -94,3 +94,21 @@ assert.equal(appels[0].contactPixelTrackingConsent, false);
 """, encoding="utf-8")
     r = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
+
+
+@pytest.mark.parametrize("deja", [False, True])
+def test_le_modele_de_bienvenue_se_cree_une_fois_puis_se_met_a_jour(monkeypatch, deja):
+    appels = []
+
+    def faux(chemin, corps=None, methode=None):
+        appels.append((chemin, corps, methode))
+        if corps is None:
+            return {"templates": [{"id": 9, "name": envoyer_lettre.MODELE_BIENVENUE}] if deja else []}
+        return {"id": 9}
+
+    monkeypatch.setenv("LETTRE_EXPEDITEUR", "expediteur")
+    monkeypatch.setattr(envoyer_lettre, "appel", faux)
+    envoyer_lettre.bienvenue()
+    chemin, corps, methode = appels[-1]
+    assert (chemin, methode) == (("/smtp/templates/9", "PUT") if deja else ("/smtp/templates", None))
+    assert L.MOT_BIENVENUE in corps["htmlContent"] and "{{ unsubscribe }}" in corps["htmlContent"]

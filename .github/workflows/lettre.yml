@@ -10,7 +10,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [brouillon, modele]
+        options: [brouillon, modele, bienvenue]
         default: brouillon
 
 permissions:
@@ -38,11 +38,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Brouillon ou modèle chez Brevo
+      - name: Brouillon ou modèles chez Brevo
         if: steps.jour.outputs.ok == 'oui'
         run: python envoyer_lettre.py --${{ inputs.action || 'brouillon' }}
       - name: Post LinkedIn et son image
-        if: steps.jour.outputs.ok == 'oui' && inputs.action != 'modele'
+        if: steps.jour.outputs.ok == 'oui' && (inputs.action || 'brouillon') == 'brouillon'
         run: |
           python envoyer_lettre.py --apercu lettre-du-mois
           pip install --quiet playwright && playwright install --with-deps chromium >/dev/null
@@ -52,7 +52,7 @@ jobs:
               g.goto(pathlib.Path('lettre-du-mois/linkedin.html').resolve().as_uri(), wait_until='networkidle')
               g.screenshot(path='lettre-du-mois/linkedin.png', full_page=True); b.close()"
           { echo '### Post LinkedIn'; echo '```'; cat lettre-du-mois/linkedin.txt; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - if: steps.jour.outputs.ok == 'oui' && inputs.action != 'modele'
+      - if: steps.jour.outputs.ok == 'oui' && (inputs.action || 'brouillon') == 'brouillon'
         uses: actions/upload-artifact@v4
         with:
           name: lettre-du-mois
