@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:19:57+00:00",
+  "generated_at": "2026-12-22T08:36:10+00:00",
   "title": "🎯 Prévisions passées — ce que nous annoncions",
   "caption": "Toutes les prévisions de transactions produites par le modèle, face à ce qui s'est réellement passé. Une prévision publiée sans son historique n'est qu'une opinion : cette page est là pour qu'on puisse nous prendre en défaut.",
   "how_to_read": "Deux natures de prévisions cohabitent ici et ne se valent pas.\n\nLes prévisions PUBLIÉES ont été enregistrées le jour même, avant que la suite ne soit connue — personne ne peut les retoucher.\n\nLes prévisions RÉTRO-SIMULÉES ont été recalculées après coup en tronquant les données au mois visé : elles montrent que la méthode tenait, pas que nous l'avions annoncé. Elles sont là parce qu'il aurait fallu attendre un an avant d'avoir quoi que ce soit à montrer, et elles restent séparées partout. Leur limite : les chiffres de ventes sont révisés, donc une rétro-simulation voit des données un peu meilleures que celles de l'époque.",
@@ -19388,7 +19388,7 @@
     "mape_hw": 0.8,
     "mape_modele": 3.84,
     "mape_naive": 0.42,
-    "phrase": "Depuis le 6 décembre 2026, Holt-Winters est aussi enregistré en direct, à chaque nouveau mois de ventes, à côté du modèle publié (2 millésimes archivés). Sur les 1 mois déjà jugés, son erreur moyenne est de 0,8 %, contre 3,8 % pour le modèle publié et 0,4 % pour la prévision naïve, sur les mêmes mois. C'est encore trop peu pour conclure : ce compteur ne sert qu'à ce que la preuve s'accumule."
+    "phrase": "Depuis le 6 décembre 2026, Holt-Winters est aussi enregistré en direct, à chaque nouveau mois de ventes, à côté du modèle publié (2 millésimes archivés). Sur le seul mois déjà jugé, son erreur moyenne est de 0,8 %, contre 3,8 % pour le modèle publié et 0,4 % pour la prévision naïve. C'est encore trop peu pour conclure : ce compteur ne sert qu'à ce que la preuve s'accumule."
   },
   "period": {
     "min": 2001,

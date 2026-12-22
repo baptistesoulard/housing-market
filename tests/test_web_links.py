@@ -113,6 +113,15 @@ def test_l_erreur_de_l_accueil_dit_qu_elle_est_retro_simulee():
     assert "rétro-simulées" in legende and premier in legende
 
 
+def test_l_accueil_cite_le_score_en_direct_quand_il_existe():
+    """Le score rétro-simulé, plus flatteur, ne paraît pas seul : les prévisions publiées ont
+    leur phrase, contre la même référence naïve. Et rien sous cinq échéances jugées."""
+    kind = lambda n, m, v: {"horizons": [{"horizon": 1, "n": n, "mape": m, "naive_mape": v}]}
+    assert "moins bien que cette référence : 3,8 % d'erreur, contre 0,4 %" in accueil.score_direct(kind(10, 3.8, .4))
+    assert "aussi mieux" in accueil.score_direct(kind(10, .3, .4))
+    assert accueil.score_direct(kind(4, 3.8, .4)) == "" == accueil.score_direct(None)
+
+
 def test_la_bascule_annoncee_sur_l_accueil_est_celle_de_l_archive():
     crossover = _json(ARCHIVE)["crossover_horizon"]
     src = " ".join(INDEX.read_text(encoding="utf-8").split())

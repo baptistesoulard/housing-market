@@ -12,8 +12,8 @@ comparent. Les cumuls 12 mois ne sont pas des observations indépendantes : l'é
 est une ÉCHELLE de lecture, pas une probabilité, et la page ne le dit pas autrement.
 
 Le crédit se lit en EFFET sur l'activité (un taux au-dessus de sa normale freine) : son
-aiguille et ses cases sont inversées, son chiffre ne l'est pas. Il n'y a de prévision que
-pour l'ancien, seul marché où le modèle a passé la porte d'entrée (journal 06).
+aiguille et ses cases sont inversées, son chiffre ne l'est pas. Il n'y a ici de prévision
+que pour l'ancien ; celles du neuf (ventes et chantiers) vivent sur la page Neuf (journal 06).
 """
 from __future__ import annotations
 
@@ -111,9 +111,9 @@ def _clause_credit(c: dict) -> str:
     if p:
         delta = p["valeur"] - c["dernier"]
         if delta >= 0.1:
-            return "le crédit va renchérir"
+            return "le crédit devrait renchérir"
         if delta <= -0.1:
-            return "le crédit va baisser"
+            return "le crédit devrait baisser"
     an = c.get("variation_an")
     if an is None or abs(an) < 0.1:
         return "le crédit est stable"
@@ -125,19 +125,21 @@ def _clause_ancien(c: dict) -> str:
                                                                           "l'ancien plafonne")
 
 
-def _clause_neuf(c: dict) -> str:
+def _clause_neuf(c: dict, quoi: str = "les ventes du neuf") -> str:
+    """Ventes ou chantiers : le sujet est NOMMÉ. Les deux peuvent aller en sens contraire, et
+    « le neuf recule » (Synthèse) contredisait « le neuf repart » (page Neuf)."""
     st, z = c.get("status"), c.get("z_niveau", 0)
     if st == "up":
-        return "le neuf repart de très bas" if z <= -2 else "le neuf repart"
+        return f"{quoi} repartent de très bas" if z <= -2 else f"{quoi} repartent"
     if st == "down":
-        return "le neuf recule encore" if z <= -1.2 else "le neuf recule"
-    return "le neuf reste au plus bas" if z <= -2 else "le neuf stagne"
+        return f"{quoi} reculent encore" if z <= -1.2 else f"{quoi} reculent"
+    return f"{quoi} restent au plus bas" if z <= -2 else f"{quoi} stagnent"
 
 
 def titre(cadrans: list[dict]) -> str:
     """Le titre de la Synthèse : une proposition par marché, dans l'ordre des lignes.
 
-    « Le crédit va renchérir, l'ancien plafonne, et le neuf repart de très bas. » Titre
+    « Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf reculent encore. » Titre
     générique si un des trois marchés manque : jamais un titre à moitié vrai.
     """
     par = {c["cle"]: c for c in cadrans}
@@ -165,7 +167,7 @@ def titres_pages(cadrans: list[dict]) -> dict:
     if "neuf_m2" in par:
         c = par["neuf_m2"]
         out["neuf"] = {"titre": f"{c['valeur']} de logements commencés sur un an : "
-                                f"{_clause_neuf(c)}.", "sous_titre": c["phrase"]}
+                                f"{_clause_neuf(c, 'les chantiers')}.", "sous_titre": c["phrase"]}
     if "locaux" in par:
         c = par["locaux"]
         out["locaux"] = {"titre": f"{c['valeur']} de locaux commencés sur un an : "
@@ -316,11 +318,13 @@ def construire(synthese: dict, macro: dict) -> dict:
     if projete:
         fin_p = projete[-1]
         mu_c, sd_c = _normale(credit)
+        # Un chemin plus rapide que tout ce que le crédit a connu : le niveau, pas la date.
+        quand = "au plus tôt en" if synthese["signal"].get("date_incertaine") else "en"
         par["credit"]["projection"] = {
             "z": (fin_p["v"] - mu_c) / sd_c, "valeur": fin_p["v"], "mois": _mois_long(fin_p["date"]),
-            "texte": f"projection : {_fr(fin_p['v'], 2)} % en {_mois_long(fin_p['date'])} "
+            "texte": f"projection : {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])} "
                      "(hors prévision des ventes)",
-            "court": f"Attendu à {_fr(fin_p['v'], 2)} % en {_mois_long(fin_p['date'])}."}
+            "court": f"Attendu vers {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])}."}
     # Ordre de lecture validé le 2026-12-14 : crédit, ancien, neuf, non résidentiel.
     cadrans = [par[k] for k in ("credit", "ancien", "neuf", "locaux") if k in par]
 

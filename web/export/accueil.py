@@ -75,7 +75,7 @@ def episode_perdant(episodes: list | None) -> dict | None:
 
 
 def bandeau_erreur(verdict: dict | None, depuis: str | None,
-                   episodes: list | None = None) -> str | None:
+                   episodes: list | None = None, direct: dict | None = None) -> str | None:
     """La ligne de preuve sous le bandeau : l'erreur à l'horizon du VERDICT, pas à un rang de millésime.
 
     C'est le même horizon que la prévision publiée sur la Synthèse et sur « Prévision &
@@ -101,8 +101,30 @@ def bandeau_erreur(verdict: dict | None, depuis: str | None,
         f'<span class="d">d\'erreur moyenne pour une échéance comme '
         f'{verdict["target_month"]} (<abbr title="recalculées après coup en tronquant les '
         f'données au mois visé">prévisions rétro-simulées</abbr>{periode}) ; '
-        f"{_pct(rel['naive_mape'])} pour une prévision naïve{_suite_episode(episodes)}.</span> "
+        f"{_pct(rel['naive_mape'])} pour une prévision naïve{_suite_episode(episodes)}."
+        f"{score_direct(direct)}</span> "
         '<a href="/previsions-passees">Le modèle face au réel</a></p>')
+
+
+#: En deçà, l'archive en direct ne porte pas même une moyenne.
+DIRECT_MIN = 5
+
+
+def score_direct(kind: dict | None) -> str:
+    """Le score des prévisions PUBLIÉES, à côté du score rétro-simulé (audit du 2026-12-21) :
+    ne citer que le second, meilleur, quand le premier existe serait le taire. Les deux
+    natures ne s'additionnent jamais, chacune a sa phrase. Vide sous DIRECT_MIN échéances."""
+    hs = (kind or {}).get("horizons") or []
+    n = sum(h["n"] for h in hs)
+    if n < DIRECT_MIN:
+        return ""
+    mod = sum(h["n"] * h["mape"] for h in hs) / n
+    nai = sum(h["n"] * h["naive_mape"] for h in hs) / n
+    juge = ("il fait pour l'instant moins bien que cette référence" if mod > nai else
+            "il fait aussi mieux que cette référence" if mod < nai else "il fait jeu égal avec elle")
+    loin = max(h["horizon"] for h in hs)
+    return (f" Sur les {n} échéances déjà jugées depuis la publication en direct (à {loin} mois "
+            f"au plus), {juge} : {_pct(mod)} d'erreur, contre {_pct(nai)}.")
 
 
 def _suite_episode(episodes: list | None) -> str:
@@ -301,7 +323,8 @@ def rendu(previsions: dict, archive: dict, synthese: dict | None = None) -> dict
     return {
         "erreur": bandeau_erreur((previsions or {}).get("verdict"),
                                  premier[:4] if premier else None,
-                                 (archive or {}).get("episodes")),
+                                 (archive or {}).get("episodes"),
+                                 ((archive or {}).get("kinds") or {}).get("archive")),
         "bascule": phrase_bascule((archive or {}).get("crossover_horizon")),
         "reponse": bloc_reponse(previsions, synthese or {}),
     }

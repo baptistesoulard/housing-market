@@ -1494,3 +1494,31 @@ adoptée (le demandeur a approuvé le but, pas le mécanisme).
 `pillar_neuf` et `commun.statut_tete` la lisent. Sur les données du jour rien ne change
 (export 0/9) : permis stables, mises en chantier en hausse dans les deux lectures.
 Non fait : m² de logements, locaux, ECLN, ventes neuves (`docs/idees.md`).
+
+## 2026-12-22 — Audit « vu par un dirigeant du bâtiment » : corrections 1 à 5
+
+Audit du 2026-12-21 sur le site en ligne, « go 1 à 10 » de Baptiste : les points 1 à 5 (textes
+et données) corrigés ici, 6 à 10 (visuels) passent par une maquette.
+
+- **Textes cassés.** « 1,5\u00a0% » s'affichait en toutes lettres sur /neuf (un gabarit `html`
+  lit les chaînes brutes) et « Invalid Date » sur /previsions-comparees (`pied` recevait le
+  payload au lieu de sa date). Deux gardes : `test_aucun_echappement_ne_s_affiche_dans_un_gabarit_html`
+  et `test_aucune_valeur_cassee_dans_le_html_ecrit_au_build`.
+- **« La seule prévision du site »** : faux depuis le 2026-12-16 (ventes et chantiers du neuf).
+  Retiré de la Synthèse ; la ligne du neuf renvoie à sa prévision.
+- **Contradictions.** La Synthèse titrait « le neuf recule » (ventes) et la page Neuf « le neuf
+  repart » (chantiers) : chaque clause nomme son sujet. Deux niveaux de ventes aux particuliers
+  sur la même page (série CVS du site, série brute du modèle) : seule la seconde reste, celle de
+  l'archive publiée. La hausse de l'OAT valait 1,4 pt ici (dernier mois) et 0,7 pt là (moyenne du
+  3e trimestre) : chacune porte sa date. Fourchettes à la dizaine de milliers partout. « À
+  12-18 mois » retiré : au-delà de dix mois la trajectoire se répète. Journal des changements :
+  « neutre » au lieu de « stable », et deux lignes de novembre récrites sans leurs signes
+  (le fait publié ne change pas).
+- **Date du crédit.** L'étage 1 traduit l'OAT au pas de son décalage : +0,66 pt entre mars et mai
+  2027, quand la plus forte variation observée en deux mois depuis 2003 est de 0,36 pt. Le niveau
+  reste, la date devient « au plus tôt en » (règle calculée, `date_incertaine`). « Va renchérir »
+  devient « devrait renchérir ».
+- **Score en direct sur l'accueil** : 3,8 % d'erreur contre 0,4 % pour la naïve, sur dix échéances
+  jugées, à côté des 5,9 % contre 7,4 % rétro-simulés. Ne citer que le second était trompeur.
+- **Titre des chantiers** : le pic (334 000 à fin juin 2027) puis le repli (328 000), et le cumul
+  d'octobre déjà publié (320 000), au lieu du seul point d'arrivée.

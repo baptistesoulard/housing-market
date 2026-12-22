@@ -270,6 +270,17 @@ def test_signal_credit_dit_le_sens_et_le_mois_de_l_effet():
     assert baisse["status"] == "up" and "baisser" in baisse["titre"]
 
 
+def test_signal_credit_un_chemin_plus_rapide_que_le_record_ne_date_pas():
+    rapide = {**_credit(4.15), "oat_date": pd.Timestamp("2026-11-01"), "vitesse_projetee": 0.66,
+              "vitesse_max": 0.36, "date_incertaine": True}
+    s = ps.rediger(_faits(credit_engage=rapide, verdict=_verdict_lag()))["signal"]
+    assert "au plus tôt en mai 2027" in s["titre"] and s["date_incertaine"] is True
+    assert "0,7 pt en deux mois" in s["texte"] and "0,4 pt depuis 2003" in s["texte"]
+    assert "en novembre 2026 (+1,4 pt" in s["texte"] or "en novembre 2026 (+1,5 pt" in s["texte"]
+    lent = ps.rediger(_faits(credit_engage=_credit(4.15), verdict=_verdict_lag()))["signal"]
+    assert "au plus tôt" not in lent["titre"] and "Retenez" not in lent["texte"]
+
+
 def test_mix_accorde_et_porte_le_sens_par_le_mot():
     mix = [{"type": "Maison Individuelle Pure", "gap_pct": -43.3, "ref_label": "2010-19", "m2_par_logement": 113},
            {"type": "Logement en Résidence", "gap_pct": 78.5, "ref_label": "2010-19", "m2_par_logement": 48},

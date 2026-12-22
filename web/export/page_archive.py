@@ -175,9 +175,9 @@ def _holt_winters_direct(archive: pd.DataFrame, realized: pd.Series,
     f = lambda v: f"{v:.1f} %".replace(".", ",")
     out.update({"mape_hw": round(e_hw, 2), "mape_modele": round(e_mod, 2),
                 "mape_naive": round(e_nv, 2)})
-    out["phrase"] = (debut + f" Sur les {n} mois déjà jugés, son erreur moyenne est de "
+    out["phrase"] = (debut + f" Sur {'le seul' if n == 1 else f'les {n}'} mois déjà jugé{'s' if n > 1 else ''}, son erreur moyenne est de "
                      f"{f(e_hw)}, contre {f(e_mod)} pour le modèle publié et {f(e_nv)} pour "
-                     f"la prévision naïve, sur les mêmes mois. C'est encore trop peu pour "
+                     f"la prévision naïve{', sur les mêmes mois' if n > 1 else ''}. C'est encore trop peu pour "
                      f"conclure : ce compteur ne sert qu'à ce que la preuve s'accumule.")
     return out
 

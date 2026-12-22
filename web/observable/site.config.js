@@ -231,7 +231,7 @@ export const NAV = [
   {name: "Prévision & Scénarios", path: "/previsions", section: "prevision",
    // Repli : l'année visée par le verdict est ajoutée au build (titrePrevision, plus bas).
    seoTitle: "Prévision immobilière : ventes et scénarios",
-   description: "Prévision des transactions de logements à 12-18 mois : le verdict, sa " +
+   description: "Prévision des ventes de logements pour les mois à venir : le verdict, sa " +
      "fourchette, jusqu'où s'y fier, et des scénarios à trois leviers."},
   // Les repères extérieurs (FNAIM, BPCE) face au modèle : la requête « prévision
   // immobilière » + année. Tableau écrit au build (scripts/chapeaux.mjs).

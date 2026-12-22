@@ -26,9 +26,9 @@ def _cadrans(credit_proj=4.15, ancien="flat", neuf="up", z_neuf=-2.5):
 
 def test_titre_suit_les_faits():
     assert S.titre(_cadrans()) == \
-        "Le crédit va renchérir, l'ancien plafonne, et le neuf repart de très bas."
+        "Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf repartent de très bas."
     assert S.titre(_cadrans(credit_proj=3.5, ancien="up", neuf="down", z_neuf=-0.5)) == \
-        "Le crédit va baisser, l'ancien progresse, et le neuf recule."
+        "Le crédit devrait baisser, l'ancien progresse, et les ventes du neuf reculent."
     assert S.titre(_cadrans(credit_proj=None)).startswith("Le crédit renchérit")
 
 
@@ -44,5 +44,6 @@ def test_le_titre_de_la_page_neuf_reste_en_m2():
     ventes = {"cle": "neuf", "valeur": "117 000", "status": "down", "z_niveau": -2.5,
               "phrase": "En baisse."}
     out = S.titres_pages([m2, ventes])
-    assert out["neuf"]["titre"].startswith("24,2 M m² de logements commencés")
+    assert out["neuf"]["titre"] == ("24,2 M m² de logements commencés sur un an\u00a0: "
+                                    "les chantiers repartent de très bas.")
     assert "neuf" not in S.titres_pages([ventes])

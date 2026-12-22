@@ -790,6 +790,7 @@ export function ligneMarche(c) {
     <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
     <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
       ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
+                     : c.cle === "neuf" ? html`<p class="hm-marche-proj hm-marche-proj--sans"><a href="./neuf#prevision-chantiers">prévision sur la page Logement neuf</a></p>`
                      : html`<p class="hm-marche-proj hm-marche-proj--sans">pas de prévision publiée</p>`}</div>
     <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 derniers mois · pointillé : normale ${c.ref_label ?? "2010-19"}</span></div>
   </div>`;

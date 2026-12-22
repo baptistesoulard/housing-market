@@ -28,7 +28,9 @@ from commun import milliers
 #: Nombre d'entrées datées conservées (une par publication qui a changé quelque chose).
 GARDER = 30
 
-_PASTILLE = {"up": "vent favorable", "flat": "stable", "down": "vent contraire"}
+#: « neutre » et non « stable » : le pilier du neuf l'est aussi quand les chantiers montent
+#: sans les permis, et « chantiers en hausse (→ stable) » se contredisait.
+_PASTILLE = {"up": "vent favorable", "flat": "neutre", "down": "vent contraire"}
 
 
 def _fraicheur(synth: dict | None) -> dict:

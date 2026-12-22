@@ -66,8 +66,8 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 <p class="hm-lead-court">Les marchés que suivent les fournisseurs du bâtiment, chacun placé
 face à sa normale avec sa tendance sur deux ans : le crédit, les ventes de logements anciens,
 les ventes de logements neufs, et les locaux non résidentiels en mètres carrés commencés,
-l'unité de qui fournit les chantiers. Puis le signal du mois et la seule prévision du site,
-celle des ventes anciennes.</p>
+l'unité de qui fournit les chantiers. Puis le signal du mois et la prévision des ventes
+anciennes ; celle du neuf est sur sa page.</p>
 
 ```js
 // Une ligne par marché, dans l'ordre validé : crédit, ancien, neuf, non résidentiel.
@@ -88,12 +88,13 @@ if (S) display(html`<section class="hm-signal-mois">
 ```
 
 ```js
-// La prévision : la seule du site, en une carte qui renvoie à sa page.
+// La prévision des ventes anciennes, en une carte qui renvoie à sa page.
 const T = data.trajectoire;
-const mil = (v) => Math.round(v / 1000) * 1000;
+// Bornes à la dizaine de milliers, comme sur la page Prévision.
+const mil = (v) => Math.round(v / 10000) * 10000;
 if (T?.chiffre) display(html`<a class="hm-carte-prevision" href="./previsions">
   <span><span class="t">Ventes anciennes : <em>${T.chiffre} d'ici ${T.target_month}</em></span>
-    <span class="d">La seule prévision du site. Fourchette de ${mil(T.lo).toLocaleString("fr-FR")}
+    <span class="d">Fourchette de ${mil(T.lo).toLocaleString("fr-FR")}
     à ${mil(T.hi).toLocaleString("fr-FR")} ventes sur douze mois.</span></span>
   <span class="go">Voir la prévision →</span></a>`);
 ```

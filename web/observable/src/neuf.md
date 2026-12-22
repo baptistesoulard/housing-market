@@ -118,7 +118,7 @@ if (TR) display(html`<section class="hm-ecran">
 // La prévision des mises en chantier : portée par les ventes (qui les précèdent) et par les taux.
 if (PC) display(html`<section class="hm-ecran" id="prevision-chantiers">
   <div><h2 class="hm-ecran-titre">${PC.titre}</h2>
-    <p>${PC.moteur}</p>
+    <p>${PC.moteur}${PC.dernier_mois ? ` ${PC.dernier_mois}` : ""}</p>
     <p>C'est une prévision statistique : elle prolonge la saisonnalité et l'inertie des
     chantiers, et y ajoute ce que disent les ventes de logements neufs, qui les précèdent, et
     les taux. Les permis, eux, ne les précèdent pas dans cette série.</p>
@@ -168,13 +168,13 @@ const fiabilitePrevision = (P, unite) => html`<div class="hm-prevision-fiabilite
   <table class="hm-table">
     <thead><tr><th>Horizon</th><th>Erreur de la prévision</th><th>Erreur de la reconduction</th><th>Bon sens annoncé</th></tr></thead>
     <tbody>${P.fiabilite.map((f) => html`<tr><td>${f.plage}</td>
-      <td>${nf1.format(f.erreur)}\u00a0%</td><td>${nf1.format(f.erreur_naive)}\u00a0%</td>
-      <td>${nf0.format(f.sens)}\u00a0%</td></tr>`)}</tbody>
+      <td>${nf1.format(f.erreur)}&nbsp;%</td><td>${nf1.format(f.erreur_naive)}&nbsp;%</td>
+      <td>${nf0.format(f.sens)}&nbsp;%</td></tr>`)}</tbody>
   </table>
   <div class="hm-note"><p><strong>À lire avant de s'en servir.</strong> La mesure ne contient qu'un seul
   grand cycle de taux, celui de 2022-2023. ${P.sous_periodes.length === 2 ? html`Sur 7 à 12 mois, la prévision
-  évite ${nf0.format(P.sous_periodes[0].evite)}\u00a0% de l'erreur de la reconduction ${P.sous_periodes[0].periode},
-  et ${nf0.format(P.sous_periodes[1].evite)}\u00a0% ${P.sous_periodes[1].periode}.` : ""}
+  évite ${nf0.format(P.sous_periodes[0].evite)}&nbsp;% de l'erreur de la reconduction ${P.sous_periodes[0].periode},
+  et ${nf0.format(P.sous_periodes[1].evite)}&nbsp;% ${P.sous_periodes[1].periode}.` : ""}
   ${P.avertissement ?? ""}</p></div>
 </div>`;
 ```
@@ -257,7 +257,7 @@ function courbePrevision(P, w, o) {
 }
 const courbePrevisionVentes = (w) => courbePrevision(PV, w, {
   titre: "Ventes de logements neufs sur quatre trimestres, et prévision",
-  sousTitre: "Réservations aux particuliers, cumul de quatre trimestres · France",
+  sousTitre: "Réservations aux particuliers, nouvelle construction, cumul de quatre trimestres · France",
   yLabel: "Ventes sur quatre trimestres", fichier: "neuf-prevision-ventes", depuis: "2021-10-01"});
 ```
 

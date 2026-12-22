@@ -30,10 +30,10 @@ def test_ecoulement():
 def test_titre_prevision_baisse_hausse_stable():
     nb = " "
     assert R.titre_prevision(65283, 60910, "fin septembre 2027") == \
-        f"Environ 61{nb}000 ventes de logements neufs sur quatre trimestres à fin septembre 2027, " \
+        f"Environ 61{nb}000 ventes de logements neufs aux particuliers sur quatre trimestres à fin septembre 2027, " \
         f"contre 65{nb}000 aujourd'hui."
     assert R.titre_prevision(65000, 70000, "fin septembre 2027").startswith(f"Environ 70{nb}000")
-    assert R.titre_prevision(65000, 65800, "fin septembre 2027").startswith("Les ventes de logements neufs devraient rester proches")
+    assert R.titre_prevision(65000, 65800, "fin septembre 2027").startswith("Les ventes de logements neufs aux particuliers devraient rester proches")
 
 
 def test_phrase_moteur_signe_du_mouvement_de_l_oat():
@@ -55,3 +55,21 @@ def test_chantiers_titre_et_moteur():
     assert "portent les chantiers" in R.phrase_moteur_chantiers(0.04, 0.0)
     assert "sont stables" in R.phrase_moteur_chantiers(0.0, 0.0)
     assert "pèse sur les ventes" in R.phrase_moteur(1.0)           # la cible par défaut ne change pas
+
+
+def test_chantiers_le_titre_dit_le_pic_puis_le_repli():
+    """Le seul point d'arrivée laisserait croire à une montée continue (audit, 2026-12-21)."""
+    nb = "\u00a0"
+    t = R.titre_prevision_chantiers(314000, 328000, "fin septembre 2027", "fin septembre 2026",
+                                    pic=(334000, "fin juin 2027"))
+    assert t == (f"Les logements commencés sur douze mois monteraient à environ 334{nb}000 à fin juin "
+                 f"2027, contre 314{nb}000 à fin septembre 2026, puis reviendraient vers 328{nb}000 "
+                 "à fin septembre 2027.")
+    # Contre-épreuve : pic au dernier point, ou repli d'un cheveu, le titre reste simple.
+    for pic in ((328000, "fin septembre 2027"), (329000, "fin juin 2027")):
+        assert R.titre_prevision_chantiers(314000, 328000, "fin x", "fin y", pic=pic).startswith("Environ 328")
+
+
+def test_l_oat_du_moteur_est_datee():
+    """0,7 pt (moyenne du trimestre) et 1,4 pt (dernier mois) cohabitent sur le site."""
+    assert "(0,7\u00a0pt en moyenne au 3e trimestre 2026)" in R.phrase_moteur(0.67, trimestre="3e trimestre 2026")

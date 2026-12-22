@@ -6,6 +6,7 @@ Sans eux, un robot qui n'exécute pas de JavaScript ne lit aucun chiffre sur le 
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 
@@ -96,3 +97,14 @@ def test_entete_des_pages_au_chapeau_court_place_fraicheur_et_liens_autour_du_ch
         assert "<!--:5f3a:-->" in html
         assert "Voir aussi :" not in html
         assert html.index("hm-fraicheur") > html.index("<main")
+
+
+def test_aucune_valeur_cassee_dans_le_html_ecrit_au_build(tmp_path):
+    """« Mise à jour du Invalid Date » a été publié sur /previsions-comparees : un champ
+    absent ne casse pas le build, il s'écrit."""
+    nationales = [p.stem for p in (WEB / "src").glob("*.md")]
+    for nom, html in _build(tmp_path, *nationales).items():
+        # `>` et espaces : la valeur affichée, pas un nom de variable d'un script.
+        visible = re.sub(r"<script.*?</script>|<[^>]+>", " ", html, flags=re.S)
+        for casse in ("Invalid Date", "undefined", "NaN", "[object Object]", "\\u00a0"):
+            assert casse not in visible, f"{nom} : « {casse} »"

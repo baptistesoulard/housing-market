@@ -12,7 +12,7 @@ contradictoires. Une mesure datée va au journal.
 ## Le projet en une page
 
 Site public **barometre-logement.com** (« Baromètre du Logement ») : conjoncture du
-logement en France, prévision des ventes anciennes à 12-18 mois, archive des prévisions
+logement en France, prévision des ventes anciennes et du neuf, archive des prévisions
 face au réel, 101 pages départementales, et la construction non résidentielle en m² (un
 des publics fabrique des matériaux : il compte en m², pas en logements). Tout vient de
 sources publiques.
@@ -155,6 +155,11 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   sont lues dans le jeu brut (`from_raw_dgfip`) ; un trimestre de ce complément sous 60 %
   des ventes du même trimestre un an plus tôt est écarté (millésime incomplet). La
   publication DGFiP entre dans l'empreinte. `verifier_fraicheur.py` surveille `dvf.csv`.
+- **Un trimestre départemental incomplet n'entre pas dans `dvf.csv`**
+  (`dvf_clean.sans_trimestres_incomplets`, appelé par `ensure_dvf`, journal 07) : ventes sous
+  55 % de la médiane du même trimestre des années voisines. Conséquences : la fiche et la carte
+  lisent le dernier trimestre COMPLET, les courbes s'interrompent, et une somme nationale n'est
+  rendue que si 90 % des départements y sont.
 
 - **Le Parquet est le chemin de lecture, le CSV la copie versionnée et le repli.**
   `warehouse.resolve()` ne retient un Parquet que s'il est au moins aussi récent que son
@@ -289,7 +294,8 @@ Détail et mesures : journal 06.
   page le dit, avec un chiffre calculé (`evite_par_periode`), jamais gelé. Archive en direct
   `data/archive_ventes_neuf.csv` (première passe par millésime, jamais réécrite) ; la
   rétro-simulation se recalcule à l'export et ne se mêle jamais à elle. Sortie
-  `neuf_prevision.json`, HORS compteur « n/9 ».
+  `neuf_prevision.json`, HORS compteur « n/9 ». Une seule série de ventes aux particuliers sur la
+  page : celle du modèle et de son archive (brut, nouvelle construction).
 - **Les MISES EN CHANTIER ont leur prévision depuis le 2026-12-16** (même module, journal 06) :
   mêmes deux variations plus la croissance des VENTES sur deux trimestres (elles précèdent les
   chantiers de un à deux trimestres ; les permis, non), moyennée avec Holt-Winters sur la série
@@ -417,6 +423,15 @@ Détail et mesures : journal 06.
 - **`marketChart` porte la normale et la prévision** : `bande` (période de référence en
   gris), `prevision` (trajectoire et fourchette, vue cumul 12 mois seulement, code des
   données). La prévision n'est tracée que sur l'ancien, seul indicateur prévu.
+- **Dans le neuf, nommer ventes OU chantiers** (« les ventes du neuf reculent », « les chantiers
+  repartent ») : ils vont parfois en sens contraire. Une variation d'OAT dit sa date (dernier
+  mois, ou moyenne du trimestre). Bornes d'une fourchette de ventes : à la dizaine de milliers.
+- **Le crédit projeté se dit « au plus tôt en »** quand son chemin est plus rapide que tout ce
+  que la série a connu (`credit_engage.date_incertaine`) : le niveau tient, pas le mois.
+- **Le score en direct accompagne le score rétro-simulé sur l'accueil** (`accueil.score_direct`),
+  jamais additionnés.
+- **Dans un gabarit `html`, pas de `\u00a0` dans le texte** : il s'affiche tel quel ; écrire
+  `&nbsp;` (testé, comme « Invalid Date », `undefined` et `NaN` dans le HTML écrit au build).
 - **Pages départementales** : une route paramétrée (`src/departement/[code].md`) ;
   `FileAttachment` n'y marche pas (vérifié), les données sont copiées par `postbuild.mjs` à
   `/data/departements/<code>.json` et lues par `fetch()`. Budget 10 Ko par fichier, écrits

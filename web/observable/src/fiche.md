@@ -40,6 +40,7 @@ for (const item of J.entrees.filter((e) => e.date >= depuis).flatMap((e) => e.it
 }
 const recents = [...parSujet.values()];
 const k = (v) => nf0.format(Math.round(v / 1000) * 1000);
+const k10 = (v) => nf0.format(Math.round(v / 10000) * 10000);   // bornes d'une fourchette
 ```
 
 # Fiche du mois
@@ -98,7 +99,7 @@ display(html`<article class="hm-fiche">
       <h3>La prévision</h3>
       <p class="chiffre"><span class="n">${signe}</span> <span>de ventes anciennes d'ici ${T.target_month}</span></p>
       <p>De ${k(T.from_value)} à ${k(T.predicted)} ventes sur douze mois. Fourchette probable :
-        de ${k(T.lo)} à ${k(T.hi)} (8 cas sur 10).</p>
+        de ${k10(T.lo)} à ${k10(T.hi)} (8 cas sur 10).</p>
       ${T.deux_lectures ? html`<p>${T.deux_lectures}</p>` : ""}
       ${T.reliability ? html`<p class="meta">Fiabilité : bon sens annoncé
         ${nf0.format(T.reliability.direction * 100)} % du temps à cette échéance, sur

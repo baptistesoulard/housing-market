@@ -143,7 +143,8 @@ def _cartes_credit(con, macro_cols, credit) -> dict | None:
                  + ([f"le plus bas de la série (depuis {ce['ecart_depuis']})"]
                     if ce["ecart_plus_bas_avant"] is None else
                     [f"plus bas qu'à tout moment depuis {mois_annee(ce['ecart_plus_bas_avant'])}"])},
-        {"label": f"Crédit projeté, {mois_annee(ce['projete_date'])}", "value": _taux(ce["projete"]),
+        {"label": ("Crédit projeté, " + ("au plus tôt " if ce["date_incertaine"] else "")
+                   + mois_annee(ce["projete_date"])), "value": _taux(ce["projete"]),
          "effet": "inverse", "delta": pt(ce["projete"] - ce["now"]) + " vs aujourd'hui",
          "subs": ["par le modèle de taux du site, appliqué aux seules OAT déjà publiées"],
          "projection": True},

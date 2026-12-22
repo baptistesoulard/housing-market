@@ -3,7 +3,7 @@
 Site d'analyse du marché du logement en France, publié sur
 **[barometre-logement.com](https://barometre-logement.com)**. Il met en regard la
 construction neuve, les ventes dans l'ancien, les prix et les conditions de financement,
-en tire une prévision des transactions à 12-18 mois, et publie l'historique de ses
+en tire une prévision des transactions pour les mois à venir, et publie l'historique de ses
 prévisions face au réel. Chaque série vient d'un organisme public ; rien n'est saisi à la
 main, rien n'est acheté.
 

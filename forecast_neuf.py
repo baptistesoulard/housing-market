@@ -209,10 +209,10 @@ def evite_par_periode(rt: pd.DataFrame, coupure: str = "2020-01-01") -> list[dic
 
 def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series,
                cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> dict | None:
-    """Tout ce que la page affiche, en unités de la SÉRIE DU SITE.
+    """Tout ce que la page affiche, en unités de `site_c4`, le cumul 4T affiché.
 
-    `site_c4` : cumul 4T des réservations particuliers CVS-CJO du site (ECLN, 2017-).
-    La croissance prévue de la nouvelle construction (brute) s'applique à son dernier point.
+    La croissance prévue s'applique à son dernier point. Les deux appelants y passent la série
+    modélisée elle-même (depuis le 2026-12-22 pour les ventes) : le facteur vaut alors 1.
     Rend None si le modèle ne peut pas être estimé : la page n'affiche alors rien."""
     p = prevoir(resa_nc, oat, cols=cols, ventes=ventes)
     if p is None or site_c4.empty:

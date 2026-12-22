@@ -72,7 +72,7 @@ const html = `<!doctype html><meta charset="utf-8">
 <div>
   <h1>Où en est le marché du logement en France&nbsp;?</h1>
   <div class="rule"></div>
-  <div class="sub">Neuf, ancien, prix, financement — et la prévision des transactions à 12-18 mois.</div>
+  <div class="sub">Neuf, ancien, prix, financement — et la prévision des transactions.</div>
 </div>
 <div class="foot">
   <div class="src">Données publiques : INSEE · SDES · IGEDD · DGFiP · Banque de France · BCE · OCDE<br>

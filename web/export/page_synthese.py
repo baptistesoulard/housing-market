@@ -342,6 +342,16 @@ def credit_engage(con, macro_cols) -> dict | None:
         WHERE Date >= DATE '2019-01-01'
           AND (Credit_Logement_Taux_Interet IS NOT NULL OR OAT_10ans IS NOT NULL)
         ORDER BY Date""")
+    # La plus forte variation sur deux mois : ce que le crédit a déjà fait, et ce que le chemin
+    # projeté lui demande. L'étage 1 traduit l'OAT au pas de son décalage, sans frein ; les
+    # barèmes, eux, n'ont jamais suivi aussi vite. Au-delà du record, la DATE ne vaut plus rien.
+    vu = q.frame(con, """
+        SELECT Date, Credit_Logement_Taux_Interet AS c FROM macro
+        WHERE Credit_Logement_Taux_Interet IS NOT NULL ORDER BY Date""")["c"].astype(float)
+    chemin = pd.Series([float(vu.iloc[-1])] + [float(p["rate"]) for p in proj])
+    vitesse_max = float(vu.diff(2).abs().max())
+    vitesse_projetee = float(chemin.diff(2).abs().max())
+    d_oat = q.scalar(con, "SELECT MAX(Date) FROM macro WHERE OAT_10ans IS NOT NULL")
     avant = ec.iloc[:-1]
     plus_bas = avant[avant["e"] < ecart]
     return {"now": c_now, "sur_un_an": None if c_prev is None else c_now - c_prev,
@@ -353,6 +363,9 @@ def credit_engage(con, macro_cols) -> dict | None:
                                      else pd.Timestamp(plus_bas["Date"].iloc[-1])),
             "ecart_depuis": int(pd.Timestamp(ec["Date"].iloc[0]).year),
             "lag": int(rm["lag"]),
+            "oat_date": pd.Timestamp(d_oat),
+            "vitesse_max": vitesse_max, "vitesse_projetee": vitesse_projetee,
+            "date_incertaine": vitesse_projetee > vitesse_max,
             "projete": float(proj[-1]["rate"]),
             "projete_date": pd.Timestamp(proj[-1]["date"]),
             "premier_mois": pd.Timestamp(proj[0]["date"]),
@@ -494,6 +507,10 @@ def _taux(v) -> str:
     return f"{v:.2f} %".replace(".", ",")
 
 
+def _un(v) -> str:
+    return f"{v:.1f}".replace(".", ",")
+
+
 def _ajoute_mois(d, n):
     return pd.Timestamp(d) + pd.DateOffset(months=int(n))
 
@@ -520,12 +537,16 @@ def _signal(f: dict) -> dict | None:
     if abs(mouvement) < SIGNAL_CREDIT_PT:
         return None
     monte = mouvement > 0
-    titre = (f"Le crédit devrait {'renchérir' if monte else 'baisser'} : "
-             f"{_taux(ce['projete'])} en {mois_annee(ce['projete_date'])}, "
+    # Chemin plus rapide que le record de la série : le niveau tient, le mois non.
+    vite = bool(ce.get("date_incertaine"))
+    quand = f"{'au plus tôt en' if vite else 'en'} {mois_annee(ce['projete_date'])}"
+    titre = (f"Le crédit devrait {'renchérir' if monte else 'baisser'} : vers "
+             f"{_taux(ce['projete'])}, {quand}, "
              f"contre {_taux(ce['now'])} aujourd'hui")
     texte = (f"L'OAT 10 ans, que le crédit suit avec environ {ce['lag']} mois de retard, "
              f"est à {_taux(ce['oat'])}")
     if ce["oat_sur_un_an"] is not None:
+        texte += (f" en {mois_annee(ce['oat_date'])}" if ce.get("oat_date") is not None else "")
         texte += f" ({pt(ce['oat_sur_un_an'])} sur un an)"
     texte += f" ; le crédit est à {_taux(ce['now'])}"
     if ce["sur_un_an"] is not None:
@@ -536,6 +557,10 @@ def _signal(f: dict) -> dict | None:
                   f"qui commence en {ce['ecart_depuis']}. ")
     texte += ("Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le "
               f"crédit à {_taux(ce['projete'])} en {mois_annee(ce['projete_date'])}.")
+    if vite:
+        texte += (f" Retenez le niveau, pas le mois : ce chemin suppose un mouvement de "
+                  f"{_un(ce['vitesse_projetee'])} pt en deux mois, quand la série n'a jamais "
+                  f"dépassé {_un(ce['vitesse_max'])} pt depuis {ce['ecart_depuis']}.")
     lag_tx, v = _lag_credit_ventes(f), f.get("verdict")
     if lag_tx:
         effet = _ajoute_mois(ce["premier_mois"], lag_tx)
@@ -545,7 +570,7 @@ def _signal(f: dict) -> dict | None:
             texte += f", après le mois visé par la prévision ({v['target_month']})"
         texte += "."
     return {"status": "down" if monte else "up", "pastille": pastille("down" if monte else "up"),
-            "titre": titre, "texte": texte, "courbe": ce.get("courbe"),
+            "titre": titre, "texte": texte, "date_incertaine": vite, "courbe": ce.get("courbe"),
             "lien": renvoi("Crédit & conjoncture", "/macro")}
 
 
@@ -1006,7 +1031,8 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         r_sub = "toutes durées confondues · sur un an : " + (pt(dr) if dr is not None else "—")
         ce = f.get("credit_engage")
         if ce and abs(ce["projete"] - taux["now"]) >= SIGNAL_CREDIT_PT:
-            r_sub += (f" · projeté {_taux(ce['projete'])} en {mois_annee(ce['projete_date'])} "
+            r_sub += (f" · projeté vers {_taux(ce['projete'])}, "
+                      f"{'au plus tôt ' if ce.get('date_incertaine') else ''}en {mois_annee(ce['projete_date'])}, "
                       "par les OAT déjà publiées")
         cards_fin.append({"pastille": pastille(_statut_taux(dr)), "title": "Taux de crédit habitat",
                           "value": f"{taux['now']:.2f} %".replace(".", ","), "sub": r_sub})

@@ -13,7 +13,7 @@ _NBSP = "\u00a0"
 def _insecable(f):
     def g(*a, **k):
         r = f(*a, **k)
-        return (r.replace(" %", _NBSP + "%").replace(" :", _NBSP + ":").replace(" pt)", _NBSP + "pt)")
+        return (r.replace(" %", _NBSP + "%").replace(" :", _NBSP + ":").replace(" pt)", _NBSP + "pt)").replace(" pt en", _NBSP + "pt en")
                 if isinstance(r, str) else r)
     g.__name__, g.__doc__ = f.__name__, f.__doc__
     return g
@@ -70,23 +70,25 @@ def titre_prevision(actuel: float, prevu: float, fin_label: str) -> str:
     Sous ±2 % d'écart, on dit « proches » : un écart plus petit que l'erreur du modèle à
     cet horizon ne se lit pas comme un mouvement."""
     if abs(prevu / actuel - 1) < 0.02:
-        return (f"Les ventes de logements neufs devraient rester proches de {_k(actuel)} "
+        return (f"Les ventes de logements neufs aux particuliers devraient rester proches de {_k(actuel)} "
                 f"sur quatre trimestres jusqu'à {fin_label}.")
-    return (f"Environ {_k(prevu)} ventes de logements neufs sur quatre trimestres à {fin_label}, "
+    return (f"Environ {_k(prevu)} ventes de logements neufs aux particuliers sur quatre trimestres à {fin_label}, "
             f"contre {_k(actuel)} aujourd'hui.")
 
 
 @_insecable
-def phrase_moteur(dr: float, cible: str = "ventes") -> str:
+def phrase_moteur(dr: float, cible: str = "ventes", trimestre: str | None = None) -> str:
     """Ce qui porte la prévision : la variation sur un an de l'OAT 10 ans (±0,25 pt = stable).
 
-    `cible` : « ventes » ou « chantiers » (ce que l'OAT freine ou soutient)."""
-    v = _fr(abs(dr), 1)
+    `cible` : « ventes » ou « chantiers » (ce que l'OAT freine ou soutient). `trimestre`
+    (« 3e trimestre 2026 ») date la mesure : c'est une moyenne trimestrielle, qui n'est pas
+    l'écart du dernier mois publié sur la page Crédit."""
+    v = f"{_fr(abs(dr), 1)} pt" + (f" en moyenne au {trimestre}" if trimestre else "")
     if dr >= 0.25:
-        return (f"Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an ({v} pt) : "
+        return (f"Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an ({v}) : "
                 f"elle renchérit le crédit et pèse sur les {cible} un à quatre trimestres plus tard.")
     if dr <= -0.25:
-        return (f"Le moteur de la prévision est la baisse de l'OAT 10 ans sur un an ({v} pt) : "
+        return (f"Le moteur de la prévision est la baisse de l'OAT 10 ans sur un an ({v}) : "
                 f"elle allège le crédit et soutient les {cible} un à quatre trimestres plus tard.")
     return ("L'OAT 10 ans est stable sur un an : la prévision prolonge surtout la saisonnalité "
             f"et l'inertie des {cible}.")
@@ -94,10 +96,18 @@ def phrase_moteur(dr: float, cible: str = "ventes") -> str:
 
 @_insecable
 def titre_prevision_chantiers(actuel: float, prevu: float, fin_label: str,
-                              depuis_label: str) -> str:
+                              depuis_label: str, pic: tuple[float, str] | None = None) -> str:
     """Les logements commencés sur douze mois à l'horizon publié, face au dernier trimestre
     complet (`depuis_label`, « fin septembre 2026 ») : le cumul modélisé est trimestriel, le
-    graphique de tête de la page peut déjà porter un mois de plus."""
+    graphique de tête de la page peut déjà porter un mois de plus.
+
+    `pic` : (niveau, « fin juin 2027 ») du plus haut de la trajectoire. S'il précède la fin et
+    la dépasse d'au moins 1 %, le titre dit la hausse PUIS le repli : le seul point d'arrivée
+    laisserait croire à une montée continue."""
+    if pic and pic[0] >= prevu * 1.01 and pic[0] >= actuel * 1.02:
+        return (f"Les logements commencés sur douze mois monteraient à environ {_k(pic[0])} "
+                f"à {pic[1]}, contre {_k(actuel)} à {depuis_label}, puis reviendraient vers "
+                f"{_k(prevu)} à {fin_label}.")
     if abs(prevu / actuel - 1) < 0.02:
         return (f"Les mises en chantier de logements devraient rester proches de {_k(actuel)} "
                 f"sur douze mois jusqu'à {fin_label}.")
@@ -106,18 +116,25 @@ def titre_prevision_chantiers(actuel: float, prevu: float, fin_label: str,
 
 
 @_insecable
-def phrase_moteur_chantiers(gv2: float, dr: float) -> str:
+def phrase_moteur_chantiers(gv2: float, dr: float, trimestre: str | None = None) -> str:
     """Ce qui porte la prévision des chantiers : les ventes (qui les précèdent) puis l'OAT."""
     v = _fr(abs(gv2) * 100, 1)
     if gv2 <= -0.02:
-        ventes = (f"Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+        ventes = (f"Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux "
                   f"trimestres, ont reculé de {v} % sur deux trimestres : elles freinent les "
                   "chantiers à venir.")
     elif gv2 >= 0.02:
-        ventes = (f"Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+        ventes = (f"Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux "
                   f"trimestres, ont progressé de {v} % sur deux trimestres : elles portent les "
                   "chantiers à venir.")
     else:
-        ventes = ("Les ventes de logements neufs, qui précèdent les chantiers d'un à deux "
+        ventes = ("Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux "
                   "trimestres, sont stables sur deux trimestres.")
-    return f"{ventes} {phrase_moteur(dr, 'chantiers')}"
+    return f"{ventes} {phrase_moteur(dr, 'chantiers', trimestre)}"
+
+
+@_insecable
+def phrase_dernier_mois(valeur: float, mois: str) -> str:
+    """Le dernier cumul mensuel publié, quand il va au-delà du trimestre d'où part la
+    prévision : le lecteur le voit sur le graphique de tête et doit le retrouver ici."""
+    return f"Le dernier mois publié, {mois}, en est déjà à {_k(valeur)}."

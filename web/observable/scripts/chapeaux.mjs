@@ -11,6 +11,8 @@ import {SITE, NAV} from "../site.config.js";
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const nf0 = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 0});
 const milliers = (v) => nf0.format(Math.round(v / 1000) * 1000);
+/** Les bornes d'une fourchette, partout à la dizaine de milliers (comme sur /previsions). */
+const dizaines = (v) => nf0.format(Math.round(v / 10000) * 10000);
 const jour = (iso) => new Date(iso).toLocaleDateString("fr-FR",
   {day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris"});
 // Un sigle (« OAT ») garde sa capitale.
@@ -49,8 +51,8 @@ const CHAPEAUX = {
   },
   "/previsions": (lire) => {
     const P = lire("previsions"), V = P?.verdict;
-    return V ? {corps: `<p data-double><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${milliers(V.lo)} à ` +
-      `${milliers(V.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
+    return V ? {corps: `<p data-double><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ` +
+      `${dizaines(V.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
   },
   "/neuf": (lire) => {
     const d = lire("neuf");
@@ -130,7 +132,7 @@ export function tableauComparatif(lire) {
     (b.scenario ? `<p>Hypothèses de ce scénario : ${esc(b.scenario)}.</p>` : ""));
   const taux = lire("macro")?.cartes?.cartes?.filter((c) => c.projection || c.label === "Taux du crédit habitat") ?? [];
   return [
-    `<p><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${milliers(V.lo)} à ${milliers(V.hi)} ventes.</p>`,
+    `<p><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ${dizaines(V.hi)} ventes.</p>`,
     `<h2>Ventes de logements anciens</h2>`,
     `<div style="overflow-x:auto"><table><thead><tr><th>Année</th><th>Qui</th><th>Leur prévision</th>` +
       `<th>Modèle du site, en décembre de l'année</th></tr></thead><tbody>${lignes.join("")}</tbody></table></div>`,
@@ -143,7 +145,7 @@ export function tableauComparatif(lire) {
     `<h2>Ce que dit chaque source</h2>`,
     ...notes,
     `<p>Les erreurs passées du modèle sont publiées : <a href="/previsions-passees">le modèle face au réel</a>.</p>`,
-    pied(lire("synthese")),
+    pied(lire("synthese").generated_at),
   ].join("\n");
 }
 

@@ -8,10 +8,10 @@
     2.0
   ],
   "ref_label": "2010-19",
-  "titre": "Le crédit va renchérir, l'ancien plafonne, et le neuf recule encore.",
+  "titre": "Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf reculent encore.",
   "pages": {
     "neuf": {
-      "titre": "24,2 M m² de logements commencés sur un an : le neuf repart de très bas.",
+      "titre": "24,2 M m² de logements commencés sur un an : les chantiers repartent de très bas.",
       "sous_titre": "En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19."
     },
     "locaux": {
@@ -19,8 +19,8 @@
       "sous_titre": "En hausse (+4,1 % sur 12 mois), mais 15 % sous la normale 2010-19."
     },
     "credit": {
-      "titre": "Le crédit immobilier est à 3,23 % et va renchérir.",
-      "sous_titre": "0,6 pt au-dessus de la normale 2010-19 : il freine l'activité. Attendu à 4,15 % en mai 2027."
+      "titre": "Le crédit immobilier est à 3,23 % et devrait renchérir.",
+      "sous_titre": "0,6 pt au-dessus de la normale 2010-19 : il freine l'activité. Attendu vers 4,15 %, au plus tôt en mai 2027."
     }
   },
   "cadrans": [
@@ -150,8 +150,8 @@
         "z": 1.64682561,
         "valeur": 4.15207106,
         "mois": "mai 2027",
-        "texte": "projection : 4,15 % en mai 2027 (hors prévision des ventes)",
-        "court": "Attendu à 4,15 % en mai 2027."
+        "texte": "projection : 4,15 %, au plus tôt en mai 2027 (hors prévision des ventes)",
+        "court": "Attendu vers 4,15 %, au plus tôt en mai 2027."
       }
     },
     {

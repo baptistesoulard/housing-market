@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:04:16+00:00",
+  "generated_at": "2026-12-22T08:37:36+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -115,7 +115,7 @@
           "pastille": "−",
           "title": "Taux de crédit habitat",
           "value": "3,23 %",
-          "sub": "toutes durées confondues · sur un an : +0,2 pt · projeté 4,15 % en mai 2027 par les OAT déjà publiées"
+          "sub": "toutes durées confondues · sur un an : +0,2 pt · projeté vers 4,15 %, au plus tôt en mai 2027, par les OAT déjà publiées"
         },
         {
           "pastille": "−",
@@ -175,8 +175,9 @@
   "signal": {
     "status": "down",
     "pastille": "−",
-    "titre": "Le crédit devrait renchérir : 4,15 % en mai 2027, contre 3,23 % aujourd'hui",
-    "texte": "L'OAT 10 ans, que le crédit suit avec environ 7 mois de retard, est à 4,81 % (+1,4 pt sur un an) ; le crédit est à 3,23 % (+0,2 pt sur un an). L'écart entre les deux, -1,7 pt, est le plus bas de la série, qui commence en 2003. Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le crédit à 4,15 % en mai 2027. Le crédit pèse sur les ventes anciennes avec environ 10 mois de décalage : l'effet commence vers septembre 2027, après le mois visé par la prévision (juin 2027).",
+    "titre": "Le crédit devrait renchérir : vers 4,15 %, au plus tôt en mai 2027, contre 3,23 % aujourd'hui",
+    "texte": "L'OAT 10 ans, que le crédit suit avec environ 7 mois de retard, est à 4,81 % en novembre 2026 (+1,4 pt sur un an) ; le crédit est à 3,23 % (+0,2 pt sur un an). L'écart entre les deux, -1,7 pt, est le plus bas de la série, qui commence en 2003. Le modèle de taux du site, appliqué aux seules OAT déjà publiées, mène le crédit à 4,15 % en mai 2027. Retenez le niveau, pas le mois : ce chemin suppose un mouvement de 0,7 pt en deux mois, quand la série n'a jamais dépassé 0,4 pt depuis 2003. Le crédit pèse sur les ventes anciennes avec environ 10 mois de décalage : l'effet commence vers septembre 2027, après le mois visé par la prévision (juin 2027).",
+    "date_incertaine": true,
     "courbe": {
       "credit": [
         {

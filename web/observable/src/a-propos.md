@@ -25,7 +25,7 @@ Le Baromètre du Logement est un observatoire indépendant du marché immobilier
 il rassemble
 les séries publiques qui décrivent la construction neuve, les ventes dans l'ancien, les
 prix et le crédit, les met à la même échelle de temps, et en tire une prévision des
-transactions à 12-18 mois.
+transactions pour les mois qui viennent.
 
 </div>
 

@@ -14,7 +14,7 @@ import sys
 
 import pandas as pd
 
-from commun import mois_annee
+from commun import mois_annee, trimestre_annee
 from page_marches import reservations_totales
 import redaction_neuf
 
@@ -25,6 +25,17 @@ import forecast_neuf as fn  # noqa: E402
 def _fin_de_trimestre(date) -> str:
     """« fin septembre 2027 » pour le trimestre qui commence le 2027-07-01."""
     return "fin " + mois_annee(pd.Timestamp(date) + pd.DateOffset(months=2))
+
+
+def _dernier_mois(frames: dict, trimestre) -> str | None:
+    """Le cumul 12 mois du dernier mois SIT@DEL, s'il dépasse le trimestre de départ."""
+    sit = frames.get("sitadel")
+    if sit is None or sit.empty:
+        return None
+    m = sit.groupby("Date")["MisesEnChantier"].sum().sort_index()
+    if pd.Timestamp(m.index[-1]) <= pd.Timestamp(trimestre) + pd.DateOffset(months=2):
+        return None
+    return redaction_neuf.phrase_dernier_mois(float(m.iloc[-12:].sum()), mois_annee(m.index[-1]))
 
 
 def construire_chantiers(frames: dict) -> dict | None:
@@ -41,11 +52,14 @@ def construire_chantiers(frames: dict) -> dict | None:
     if base is None:
         return None
     fin = base["prevision"][-1]
+    pic = max(base["prevision"], key=lambda p: p["pred"])
     base["titre"] = redaction_neuf.titre_prevision_chantiers(
         base["dernier"]["valeur"], fin["pred"], _fin_de_trimestre(fin["date"]),
-        _fin_de_trimestre(base["dernier"]["date"]))
+        _fin_de_trimestre(base["dernier"]["date"]),
+        pic=(pic["pred"], _fin_de_trimestre(pic["date"])))
     base["moteur"] = redaction_neuf.phrase_moteur_chantiers(
-        base["croissance_ventes_2t"], base["variation_oat"])
+        base["croissance_ventes_2t"], base["variation_oat"], trimestre_annee(base["vintage"]))
+    base["dernier_mois"] = _dernier_mois(frames, base["dernier"]["date"])
     base["fin_label"] = _fin_de_trimestre(fin["date"])
     base["source"] = "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site"
     return base
@@ -72,20 +86,19 @@ def ventes_longues(frames: dict) -> dict | None:
 def construire(frames: dict) -> dict | None:
     if not os.path.exists(fn.CHEMIN_NC):
         return None
-    ecln = frames.get("ecln")
-    if ecln is None or ecln.empty:
-        return None
-    site = ecln.dropna(subset=["Reservations"]).sort_values("Date").set_index("Date")["Reservations"]
-    site_c4 = fn.cumul4(site.astype(float))
+    # UNE seule série de ventes aux particuliers sur la page : celle du modèle, de son archive
+    # et du graphique long (nouvelle construction, brut). Appliquer la croissance à la série
+    # CVS du site affichait un second niveau, plus haut, pour la même chose (audit, 2026-12-22).
     resa_nc = fn.charger_nc()["Reservations"]
-    base = fn.construire(resa_nc, fn.oat_trimestrielle(), site_c4)
+    base = fn.construire(resa_nc, fn.oat_trimestrielle(), fn.cumul4(resa_nc.dropna()))
     if base is None:
         return None
     fin = base["prevision"][-1]
     base["titre"] = redaction_neuf.titre_prevision(base["dernier"]["valeur"], fin["pred"],
                                                    _fin_de_trimestre(fin["date"]))
-    base["moteur"] = redaction_neuf.phrase_moteur(base["variation_oat"])
+    base["moteur"] = redaction_neuf.phrase_moteur(
+        base["variation_oat"], trimestre=trimestre_annee(base["vintage"]))
     base["fin_label"] = _fin_de_trimestre(fin["date"])
-    base["source"] = "ECLN (SDES), réservations aux particuliers ; calcul du site"
+    base["source"] = "ECLN (SDES), réservations aux particuliers, nouvelle construction, données brutes ; calcul du site"
     base["ventes_longues"] = ventes_longues(frames)
     return base

@@ -559,3 +559,59 @@ def test_une_entree_reactive_n_est_pas_lue_dans_sa_propre_cellule(nom):
             assert not re.search(rf"(?<![\w.]){var}\b", reste), (
                 f"{nom}.md : « {var} » est lu dans la cellule qui le définit — il y vaut "
                 "le générateur, pas la valeur. Le définir dans une cellule à part.")
+
+
+# --- Un échappement JS dans le texte d'un gabarit html`…` s'affiche tel quel --------------
+def _texte_des_gabarits_html(src):
+    """Les morceaux de TEXTE des gabarits html`…` et svg`…` (hors interpolations ${…}).
+
+    Ces balises lisent les chaînes BRUTES : « \\u00a0 » y reste six caractères à l'écran,
+    alors que la même écriture est juste dans une chaîne ordinaire, y compris dans ${…}."""
+    morceaux, pile, i, debut = [], [], 0, 0
+    while i < len(src):
+        c = src[i]
+        if pile and pile[-1][0] == "gabarit":
+            if c == "\\":
+                i += 2
+                continue
+            if c == "`" or src.startswith("${", i):
+                if pile[-1][1]:
+                    morceaux.append(src[debut:i])
+                if c == "`":
+                    pile.pop()
+                    debut = i + 1
+                else:
+                    pile.append(["code", 0])
+                    i += 1
+        elif c == "`":
+            pile.append(["gabarit", bool(re.search(r"\b(?:html|svg)$", src[max(0, i - 6):i]))])
+            debut = i + 1
+        elif pile and c == "{":
+            pile[-1][1] += 1
+        elif pile and c == "}":
+            if pile[-1][1] == 0:
+                pile.pop()
+                debut = i + 1
+            else:
+                pile[-1][1] -= 1
+        i += 1
+    return morceaux
+
+
+def test_aucun_echappement_ne_s_affiche_dans_un_gabarit_html():
+    """« 1,5\\u00a0% » s'est affiché en toutes lettres sur /neuf (audit du 2026-12-21)."""
+    sources = {n: "\n".join(re.findall(r"```js[^\n]*\n(.*?)```", open(n, encoding="utf-8").read(), re.S))
+               for n in glob.glob(os.path.join(_WEB, "**", "*.md"), recursive=True)}
+    sources.update({n: open(n, encoding="utf-8").read()
+                    for n in glob.glob(os.path.join(_WEB, "components", "*.js"))})
+    fautes = [(os.path.basename(n), m.strip()[:60]) for n, s in sources.items()
+              for m in _texte_des_gabarits_html(s) if re.search(r"\\u[0-9a-fA-F]{4}", m)]
+    assert not fautes, f"écrire &nbsp; (ou l'interpoler) : {fautes}"
+
+
+def test_contre_epreuve_l_echappement_est_vu_la_ou_il_faut():
+    vu = lambda s: any("\\u00a0" in m for m in _texte_des_gabarits_html(s))
+    assert vu("html`<td>${f(x)}\\u00a0%</td>`")
+    assert vu("html`<p>${a ? html`b\\u00a0c` : \"\"}</p>`")
+    assert not vu("html`<td>${x + \"\\u00a0%\"}</td>`")
+    assert not vu("const s = `${x}\\u00a0%`;")
