@@ -11,6 +11,8 @@ import redaction_credit
 from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
                     jour_mois_annee, mois_annee, pct, pt)
 
+from reperes import BENCHMARK_BPCE, BENCHMARK_SAFTI, BENCHMARK_TAUX
+
 import actualites as actu                       # noqa: E402
 import queries as q                             # noqa: E402
 
@@ -89,11 +91,13 @@ def build_macro(con, frames: dict) -> dict:
     if intentions:
         titres["intentions"] = redaction_credit.titre_intentions(intentions[-1]["value"])
 
+    cartes = _cartes_credit(con, macro_cols, credit)
     return {
         "generated_at": horodatage(),
         "titres": titres,
         # Cartes de tête et chemin du crédit déjà engagé par l'OAT (2026-12-11).
-        "cartes": _cartes_credit(con, macro_cols, credit),
+        "cartes": cartes,
+        "autres_taux": _autres_taux(cartes),
         "title": "🏦 Contexte Macroéconomique et Financement",
         "caption": ("Indicateurs de contexte macroéconomique et de conditions de financement : confiance "
                     "des ménages (INSEE), taux du crédit habitat (BdF/BCE), Euribor 3 mois et OAT 10 ans "
@@ -121,6 +125,40 @@ def build_macro(con, frames: dict) -> dict:
 
 def _taux(v) -> str:
     return f"{v:.2f} %".replace(".", ",")
+
+
+def _autres_taux(cartes: dict | None) -> dict | None:
+    """Les taux de crédit attendus par d'autres prévisionnistes (`reperes.py`, saisis à la main),
+    à côté de la projection du site (maquette du 2026-12-22). Un repère dont l'échéance est passée
+    s'efface ; None s'il n'en reste aucun."""
+    courbe = (cartes or {}).get("courbe") or {}
+    credit = courbe.get("credit") or []
+    if not credit:
+        return None
+    dernier = credit[-1]
+    autres = []
+    for b in (BENCHMARK_BPCE, BENCHMARK_SAFTI, BENCHMARK_TAUX):
+        t = b["taux"]
+        if t["fin"] <= dernier["date"]:
+            continue
+        observe = b.get("observe") or []
+        commun = next((o for o in observe if o["date"] == dernier["date"]), None)
+        autres.append({"court": b["court"], "url": b["url"], **t, "publie_le": jour_mois_annee(b["publie_le"]),
+                       "observe": observe[-1]["valeur"] if observe else None,
+                       "observe_mois": mois_annee(observe[-1]["date"]) if observe else None,
+                       "observe_commun": commun and commun["valeur"],
+                       "observe_commun_date": commun and commun["date"]})
+    if not autres:
+        return None
+    autres.sort(key=lambda a: -a["valeur"])
+    annee = int(max(a["fin"] for a in autres)[:4])
+    projete = courbe.get("projete") or []
+    notre = {p["date"]: p["v"] for p in credit}
+    return {"lignes": autres, "mois": mois_annee(dernier["date"]),
+            "phrase": redaction_credit.phrase_autres(autres, annee),
+            "titre": redaction_credit.titre_autres(dernier["v"], projete[-1]["v"] if projete else None,
+                                                   autres, annee),
+            "note": redaction_credit.note_autres(autres, notre, mois_annee(dernier["date"]))}
 
 
 def _cartes_credit(con, macro_cols, credit) -> dict | None:

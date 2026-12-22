@@ -1635,3 +1635,23 @@ passent par une maquette.
 - **Textes** : parts du recul en pourcentage quand la fraction simple tombe à plus de 3 points,
   journal sans « vent favorable → neutre », dates en toutes lettres, liste des prévisions passées
   repliée, description de l'accueil pour Google.
+
+## 2026-12-22 — Troisième audit du jour : points 6 à 8, sur maquette
+
+Maquette validée par Baptiste (« Oui go »), avec un choix : le prix reste dans le titre Google et la
+description des fiches départementales.
+
+- **« −8 à −10 % »** : l'accueil, la fiche du mois et Prévision titraient « −8 % », puis l'autre chemin
+  de crédit en second. Les deux tiennent maintenant dans le chiffre ; la fourchette (770 000 à
+  960 000) et la fiabilité du sens (8 fois sur 10) passent en toutes lettres sous le titre.
+- **Fiches départementales** : elles ouvraient sur le prix, quand le public visé suit les volumes.
+  Titre généré sur les chantiers, quatre cases (chantiers, permis, ventes, locaux), quatre écrans,
+  dix replis. Le texte est écrit au build par le module que la page importe : pas de seconde
+  rédaction. `ventes_an` et les médianes de `departements.json` (`reperes`) sont nouveaux.
+- **Cas à part** : Mayotte n'a pas de « normale » 2010-19 (ses locaux ne sont comptés que depuis 2015,
+  la moyenne affichée jusqu'ici comptait des zéros) ; le Tarn et la Martinique n'ont pas de cumul
+  annuel des ventes, un trimestre y étant incomplet, et la page le dit. Le sélecteur propose
+  désormais les quatre départements hors DVF, qui affichaient « Ain » par défaut.
+- **Page Crédit** : notre 4,15 % (au plus tôt en mai 2027) à côté de BPCE (4,25 %, 3e trimestre),
+  SAFTI (environ 4 %, mi-2027) et Crédit Logement (3,85 % en moyenne sur 2027). Le taux de Crédit
+  Logement est déjà 0,25 pt au-dessus du nôtre au même mois : une note le dit.

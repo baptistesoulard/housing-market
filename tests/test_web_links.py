@@ -371,9 +371,9 @@ def test_l_accueil_repond_a_sa_question_sous_le_titre():
     reponse = src.index('<div class="hm-reponse">')
     premiere_section = src.index("\n## ")
     assert titre < reponse < premiere_section
-    verdict = _json(PREVISIONS)["verdict"]
-    if verdict:
-        assert verdict["target_month"] in src[reponse:premiere_section]
+    bout = _json(PREVISIONS.with_name("comparaisons.json"))["ancien"]["bout"]
+    tete = src[reponse:premiere_section].replace("\u00a0", " ")
+    assert bout["label"] in tete and bout["couple"].replace("\u00a0", " ") in tete
 
 
 def test_la_projection_de_l_accueil_dit_son_sens_et_son_horizon_lecteur():

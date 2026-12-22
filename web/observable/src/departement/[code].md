@@ -39,15 +39,30 @@ toc: false
   Chaque branche « rien à afficher » passe par if (condition) display(...), jamais par
   un display(condition ? html vide : X) : un gabarit vide affiche littéralement "null"
   (voir l'invariant du même nom dans CLAUDE.md).
+
+  FORMAT (maquette du 2026-12-22, journal 05) : celui des pages nationales. Le titre, le
+  sous-titre et les quatre cases sont écrits dans le HTML au build (scripts/postbuild.mjs), par
+  le même module que les écrans (components/redaction-departement.js). L'activité d'abord, le
+  prix ensuite, le détail replié ; le prix reste dans le <title>, la description et le surtitre,
+  parce que c'est ce que cherchent les visiteurs venus de Google.
 -->
 
 # Prix de l'immobilier par département
 
-<div class="hm-caption">France métropolitaine et d'outre-mer · d'après les ventes réellement enregistrées chez le notaire (<abbr title="Demandes de Valeurs Foncières : fichier de la DGFiP recensant les ventes immobilières réellement enregistrées">DVF</abbr>, DGFiP), les permis de construire (SIT@DEL, SDES) et le recensement (INSEE)</div>
+<div class="hm-page-une" hidden></div>
+<section class="hm-dep-entete"></section>
+
+<p class="hm-lead-court">Les logements et les locaux qui se construisent dans le département, les
+ventes et les prix des logements anciens, comparés à leur niveau habituel et au reste du pays. Tout
+vient de fichiers publics : les permis de construire et les mises en chantier du ministère du
+Logement (<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>),
+les ventes enregistrées par le fisc (<abbr title="Demandes de Valeurs Foncières : fichier de la DGFiP recensant les ventes immobilières réellement enregistrées">DVF</abbr>)
+et le recensement de l'INSEE.</p>
 
 ```js
 import {multiLine, cardGrid, kpiCard, withCsvExport, legendStatic, formatMesure, cadreGraphique,
         periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP} from "../components/hm.js";
+import {ecransFiche, cumulVentes, normaleLocaux, NORMALE} from "../components/redaction-departement.js";
 import {series, donnees, ui} from "../components/theme.js";
 ```
 
@@ -77,8 +92,66 @@ const couvert = dep.couvert === true;
 ```
 
 ```js
-// Le cas « non couvert » arrête la page ici. Quatre départements sont concernés et ils
-// n'ont pas à recevoir des graphiques vides, qui passeraient pour une panne du site.
+// Le sélecteur est sur CHAQUE page départementale : c'est le chemin naturel du visiteur
+// qui arrive par un moteur de recherche sur un département voisin du sien.
+const choix = view(Inputs.select(
+  annuaire.departements.map((d) => d.code),
+  {label: "Département", value: dep.code,
+   format: (c) => `${c} — ${annuaire.departements.find((x) => x.code === c).nom}`}));
+```
+
+```js
+if (choix !== dep.code) display(html`<a class="hm-cta" href="/departement/${choix}">
+  Voir ${annuaire.departements.find((d) => d.code === choix).nom} →</a>`);
+```
+
+<section class="hm-dep-cases"></section>
+
+```js
+// Les titres et les textes des écrans : GÉNÉRÉS, une branche par situation.
+const E = ecransFiche(dep, annuaire);
+// « au-dessus » ne se coupe pas en bout de ligne (les polices du site n'ont pas le tiret insécable).
+const insecable = (t) => t.split(/(au-dessus)/).map((m) => m === "au-dessus" ? html`<span style="white-space:nowrap">${m}</span>` : m);
+const ecran = (e, lien, figure) => html`<section class="hm-ecran hm-ecran--bordure">
+  <div><h2 class="hm-ecran-titre">${insecable(e.titre)}</h2><p>${e.texte}</p>
+    <a class="hm-lien-fort" href=${lien.vers}>${lien.nom} →</a></div>
+  <figure>${figure}</figure></section>`;
+const W = Math.min(width, 620);
+
+// Une barre par année civile, puis les douze derniers mois en encre ; la moyenne 2010-19 en pointillé.
+function barresAnnees({annees, valeurs, dernier, normale, titre, sousTitre, date, source, unite, fmt, fichier}) {
+  // Les années sans rien avant le début de la source (Mayotte) ne sont pas des années à zéro.
+  const debut = Math.max(0, valeurs.findIndex((v) => v > 0));
+  annees = annees.slice(debut); valeurs = valeurs.slice(debut);
+  const DER = "12 mois", rows = [...annees.map((a, i) => ({a: String(a), v: valeurs[i]})), {a: DER, v: dernier}];
+  const plot = Plot.plot({width: W, height: 300, marginLeft: 52, marginTop: 24,
+    x: {type: "band", label: null, domain: rows.map((d) => d.a), tickSize: 0,
+      tickFormat: (a) => a === DER ? a : +a % 5 === 0 && annees.at(-1) - a > 1 ? a : ""},
+    y: {label: null, grid: true, tickFormat: fmt, ticks: 5},
+    marks: [
+      Plot.barY(rows, {x: "a", y: "v", fill: (d) => d.a === DER ? donnees.realise : donnees.comparaison, fillOpacity: (d) => d.a === DER ? 1 : 0.55,
+        insetLeft: 0.5, insetRight: 0.5, tip: {...TIP}, title: (d) => `${d.a === DER ? `Douze mois jusqu'à ${date}` : d.a}\n${fmt(d.v)} ${unite}`}),
+      normale ? Plot.ruleY([normale], {stroke: ui.ink, strokeDasharray: "2,3"}) : null,
+      Plot.text(rows.slice(-1), {x: "a", y: "v", text: (d) => fmt(d.v), dy: -8, dx: 14, textAnchor: "end", fontWeight: 600, fill: donnees.realise, stroke: "var(--hm-bg)", strokeWidth: 4}),
+      Plot.ruleY([0]),
+    ]});
+  return cadreGraphique({titre, sousTitre, dernier: date, source,
+    children: withCsvExport(plot, rows.map((d) => ({periode: d.a, valeur: d.v})), fichier)});
+}
+```
+
+```js
+if (E.logements) display(ecran(E.logements, {vers: "/carte?mesure=log_evol", nom: "Tous les départements sur la carte"}, barresAnnees({
+  annees: dep.logements.annuel.annees, valeurs: dep.logements.annuel.ind.map((v, i) => v + dep.logements.annuel.coll[i]),
+  dernier: dep.logements.com[0], normale: dep.logements.com[2], date: fmtMonthFR(new Date(dep.logements.date)),
+  titre: `Logements commencés : ${dep.nom}`, sousTitre: `Par an, puis sur les douze derniers mois · en pointillé, la moyenne ${NORMALE} · données brutes`,
+  source: "SIT@DEL (SDES), date réelle estimée", unite: "logements commencés", fmt: (v) => nf0.format(v),
+  fichier: `departement-${dep.code}-logements-commences`})));
+```
+
+```js
+// Quatre départements ne sont pas couverts par DVF : les écrans des ventes et du prix laissent
+// la place à l'explication, pas à des graphiques vides qui passeraient pour une panne du site.
 if (!couvert) display(html`<div class="hm-absence">
   <div class="hm-absence-titre">Aucune donnée de prix pour ${dep.nom}</div>
   <p>${dep.absence}</p>
@@ -89,19 +162,91 @@ if (!couvert) display(html`<div class="hm-absence">
 ```
 
 ```js
-if (couvert) display(cardGrid([
-  {label: `Prix médian au m² · ${trimestre(dep.dernier.Ensemble.date)}`,
-   value: euro(dep.dernier.Ensemble.prix_m2),
-   delta: pct(dep.evolution.un_an) + " sur un an", effet: "neutre",
-   subs: [`${nf0.format(dep.dernier.Ensemble.ventes)} ventes ce trimestre`]},
-  {label: "Prix médian d'un logement", value: euro(dep.dernier.Ensemble.prix),
-   subs: ["toutes surfaces confondues"]},
-  {label: "Sur cinq ans", value: pct(dep.evolution.cinq_ans),
-   subs: ["évolution du prix au m²"]},
-], kpiCard));
+// Un trimestre incomplet dans les quatre derniers : pas de cumul annuel, et la page le dit.
+if (couvert && !E.ventes) display(html`<div class="hm-note"><p>Les ventes sur un an ne sont pas
+  données pour ${dep.nom} : l'un des quatre derniers trimestres est incomplet dans le fichier du
+  fisc. Les trimestres connus sont plus bas, sous « Les ventes, trimestre par trimestre ».</p></div>`);
 ```
 
-## Combien de m² votre capacité d'emprunt achète-t-elle ici ?
+```js
+if (E.ventes) {
+  const pts = cumulVentes(dep.ensemble).map((d) => ({date: new Date(d.date), v: d.v}));
+  const plot = Plot.plot({width: W, height: 300, marginLeft: 52, marginRight: 58, marginTop: 24, x: {type: "utc", label: null},
+    y: {label: null, grid: true, nice: true, ticks: 5, tickFormat: (v) => nf0.format(v)},
+    marks: [Plot.lineY(pts, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
+      Plot.text(pts.slice(-1), {x: "date", y: "v", text: (d) => nf0.format(d.v), dx: 7, textAnchor: "start", fontWeight: 600, fill: donnees.realise}),
+      Plot.tip(pts.filter((d) => d.v != null), Plot.pointerX({x: "date", y: "v", ...TIP,
+        title: (d) => `Quatre trimestres jusqu'au ${periodeFR(d.date, "trimestre")}\n${nf0.format(d.v)} ventes`}))]});
+  display(ecran(E.ventes, {vers: "/previsions", nom: "La prévision nationale des ventes"}, cadreGraphique({
+    titre: `Ventes de logements anciens : ${dep.nom}`,
+    sousTitre: "Sur quatre trimestres · l'axe ne part pas de zéro · courbe interrompue là où la source est incomplète",
+    dernier: trimestre(dep.dernier.Ensemble.date), source: "DVF (DGFiP) ; calcul du site",
+    children: withCsvExport(plot, pts.map((d) => ({date: d.date.toISOString().slice(0, 10), ventes_4_trimestres: d.v})), `departement-${dep.code}-ventes-annuelles`)})));
+}
+```
+
+```js
+if (E.locaux) display(ecran(E.locaux, {vers: "/non-residentiel", nom: "Le non résidentiel en France"}, barresAnnees({
+  annees: dep.locaux.annuel.annees, valeurs: dep.locaux.annuel.com.map((v) => v / 1000),
+  dernier: dep.locaux.com[0] / 1000, normale: normaleLocaux(dep) == null ? null : normaleLocaux(dep) / 1000, date: fmtMonthFR(new Date(dep.locaux.date)),
+  titre: `Locaux non résidentiels commencés : ${dep.nom}`, sousTitre: `En milliers de m² par an, puis sur les douze derniers mois${normaleLocaux(dep) == null ? "" : ` · en pointillé, la moyenne ${NORMALE}`}`,
+  source: "SIT@DEL (SDES), date de prise en compte", unite: "milliers de m² commencés", fmt: (v) => nf0.format(v),
+  fichier: `departement-${dep.code}-locaux-commences`})));
+```
+
+```js
+// Le prix au m², face au département médian (écran du prix).
+function courbePrix(w) { return multiLine({
+  rows: [
+    ...avecTrous(dep.ensemble.dates.map((d, i) => ({date: d, value: dep.ensemble.prix_m2[i], series: dep.nom}))),
+    ...annuaire.national.dates.map((d, i) => ({date: d, value: annuaire.national.prix_m2[i],
+                                               series: "Département médian (France)"}))
+  ],
+  meta: [{name: dep.nom, color: donnees.realise},
+         {name: "Département médian (France)", color: donnees.comparaison, dash: true}],
+  yLabel: "Prix médian au m² (€)", valueFmt: (v) => euro(v), width: w,
+  filename: "departement-" + dep.code + "-prix-m2",
+  titre: `Prix médian au m² des logements anciens : ${dep.nom} et département médian`,
+  sousTitre: "Par trimestre, en euros ; maisons et appartements confondus",
+  source: "DVF (DGFiP) ; calcul du site"
+}); }
+```
+
+```js
+// Un trimestre incomplet n'est pas dans les données : une ligne vide y interrompt la courbe,
+// au lieu d'un trait droit qui inventerait les trimestres manquants.
+function avecTrous(rows) {
+  const out = [];
+  for (const r of rows) {
+    const p = out[out.length - 1];
+    if (p) {
+      const t = new Date(p.date);
+      t.setUTCMonth(t.getUTCMonth() + 3);
+      if (t < new Date(r.date)) out.push({...p, date: p.date instanceof Date ? t : t.toISOString().slice(0, 10), value: null});
+    }
+    out.push(r);
+  }
+  return out;
+}
+```
+
+```js
+if (E.prix) display(ecran(E.prix, {vers: "/ancien", nom: "Les prix en France"}, courbePrix(W)));
+```
+
+## Aller plus loin
+
+<div class="hm-replis">
+
+<details>
+<summary>Le département en un paragraphe</summary>
+
+<p class="hm-chapeau-dep"></p>
+
+</details>
+
+<details data-dvf>
+<summary>Combien de m² votre capacité d'emprunt achète-t-elle ici ?</summary>
 
 ```js
 // LE chiffre de la page. Il croise la capacité d'emprunt nationale (calculée sur le taux
@@ -130,49 +275,10 @@ nationale tirée des comptes de l'INSEE, faute de série de revenus par départe
 chaque trimestre.
 </div>
 
-## Le prix au m², trimestre par trimestre
+</details>
 
-```js
-if (couvert) display(multiLine({
-  rows: [
-    ...avecTrous(dep.ensemble.dates.map((d, i) => ({date: d, value: dep.ensemble.prix_m2[i], series: dep.nom}))),
-    ...annuaire.national.dates.map((d, i) => ({date: d, value: annuaire.national.prix_m2[i],
-                                               series: "Département médian (France)"}))
-  ],
-  meta: [{name: dep.nom, color: donnees.realise},
-         {name: "Département médian (France)", color: donnees.comparaison, dash: true}],
-  yLabel: "Prix médian au m² (€)", valueFmt: (v) => euro(v), width,
-  filename: "departement-" + dep.code + "-prix-m2",
-  titre: `Prix médian au m² des logements anciens : ${dep.nom} et département médian`,
-  sousTitre: "Par trimestre, en euros ; maisons et appartements confondus",
-  source: "DVF (DGFiP) ; calcul du site"
-}));
-```
-
-<div class="hm-caption">
-La courbe de référence est le <b>département médian</b>, pas le prix moyen français : la
-moitié des départements sont au-dessus, la moitié en dessous. Une moyenne nationale serait
-écrasée par l'Île-de-France et ne dirait rien d'utile ici. Là où la courbe s'interrompt, la
-source n'a livré qu'une partie des ventes du trimestre : il n'est pas affiché.
-</div>
-
-```js
-// Un trimestre incomplet n'est pas dans les données : une ligne vide y interrompt la courbe,
-// au lieu d'un trait droit qui inventerait les trimestres manquants.
-function avecTrous(rows) {
-  const out = [];
-  for (const r of rows) {
-    const p = out[out.length - 1];
-    if (p) {
-      const t = new Date(p.date);
-      t.setUTCMonth(t.getUTCMonth() + 3);
-      if (t < new Date(r.date)) out.push({...p, date: p.date instanceof Date ? t : t.toISOString().slice(0, 10), value: null});
-    }
-    out.push(r);
-  }
-  return out;
-}
-```
+<details data-dvf>
+<summary>Maisons et appartements : le prix de chacun</summary>
 
 ```js
 // Maisons et appartements séparés : dans un département rural la médiane « ensemble » est
@@ -182,10 +288,6 @@ const parType = !couvert ? [] : ["maison", "appartement"]
   .filter((k) => dep[k])
   .flatMap((k) => avecTrous(dep[k].dates.map((d, i) => ({
     date: d, value: dep[k].prix_m2[i], series: k === "maison" ? "Maisons" : "Appartements"}))));
-```
-
-```js
-if (parType.length) display(html`<h2>Maisons et appartements</h2>`);
 ```
 
 ```js
@@ -200,7 +302,17 @@ if (parType.length) display(multiLine({
 }));
 ```
 
-## Combien de ventes ? Le marché est-il bloqué ?
+<div class="hm-caption">
+La courbe de référence est le <b>département médian</b>, pas le prix moyen français : la
+moitié des départements sont au-dessus, la moitié en dessous. Une moyenne nationale serait
+écrasée par l'Île-de-France et ne dirait rien d'utile ici. Là où la courbe s'interrompt, la
+source n'a livré qu'une partie des ventes du trimestre : il n'est pas affiché.
+</div>
+
+</details>
+
+<details data-dvf>
+<summary>Les ventes, trimestre par trimestre, face à la France</summary>
 
 ```js
 // DEUX AXES, et c'est la seule façon honnête de superposer ces deux séries : un
@@ -292,18 +404,16 @@ plus de cent cinquante mille — et seules les <b>formes</b> se comparent. Un d�
 local quand le pays tient, ou l'inverse, est ce qu'il faut y chercher.
 </div>
 
-## Les logements qui se construisent ici
+</details>
 
-<details class="hm-howto">
-  <summary>D'où viennent ces chiffres, et comment les lire</summary>
-  <div class="hm-caption">
-Les logements autorisés et mis en chantier dans le département, maisons individuelles et
+<details>
+<summary>Logements : maisons, collectif et permis, année par année</summary>
+
+<div class="hm-caption">Les logements autorisés et mis en chantier dans le département, maisons individuelles et
 immeubles séparés, publiés par le SDES à partir des permis de construire (<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>) :
 la déclinaison locale de la page <a href="/neuf">Logement neuf</a>. Les séries
 départementales sont publiées brutes — sans correction saisonnière —, d'où une lecture sur
-douze mois cumulés, comparée aux douze mois d'avant et au niveau moyen de 2010-2019.
-</div>
-</details>
+douze mois cumulés, comparée aux douze mois d'avant et au niveau moyen de 2010-2019.</div>
 
 ```js
 // Le bloc vient des mêmes fonctions que la carte (mesures.logements_indicateurs) : le
@@ -389,20 +499,18 @@ if (!LG) display(html`<div class="hm-caption">Le SDES ne publie pas de série d�
   des logements autorisés et commencés pour ${dep.nom}.</div>`);
 ```
 
-## Ce qui se construit ici, hors logement
+</details>
 
-<details class="hm-howto">
-  <summary>D'où viennent ces chiffres, et comment les lire</summary>
-  <div class="hm-caption">
-Entrepôts, usines, bâtiments agricoles, commerces, bureaux, écoles et hôpitaux : les
+<details>
+<summary>Locaux : commerces, entrepôts, équipements publics</summary>
+
+<div class="hm-caption">Entrepôts, usines, bâtiments agricoles, commerces, bureaux, écoles et hôpitaux : les
 surfaces de locaux autorisées et mises en chantier dans le département, publiées par le
 SDES à partir des autorisations d'urbanisme (<abbr title="Fichier du SDES qui recense les permis de construire et les mises en chantier">SIT@DEL</abbr>).
 Ce sont des données brutes, datées du jour où l'administration enregistre la déclaration,
 et un département compte assez peu de grands chantiers pour qu'un seul — une plateforme
 logistique, une usine — fasse varier son chiffre du simple au double d'une année sur
-l'autre. Le niveau se lit donc sur plusieurs années, et par rapport au pays.
-</div>
-</details>
+l'autre. Le niveau se lit donc sur plusieurs années, et par rapport au pays.</div>
 
 ```js
 // Le bloc vient du même calcul que la carte (mesures.locaux_indicateurs) : le chiffre
@@ -423,14 +531,14 @@ const ecart = (a, b) => (a == null || !b) ? null : (a / b - 1) * 100;
 if (LO) display(cardGrid([
   {label: `Locaux mis en chantier · 12 mois jusqu'à ${fmtMonthFR(new Date(LO.date))}`,
    value: surface(LO.com[0]),
-   delta: ecart(LO.com[0], LO.com[2]) == null ? null
+   delta: normaleLocaux(dep) == null ? null
      : `${variation(ecart(LO.com[0], LO.com[2]))} vs moyenne ${LF?.ref_label ?? "2010-19"}`,
    subs: [ecart(LO.com[0], LO.com[1]) == null ? null
             : `${variation(ecart(LO.com[0], LO.com[1]))} vs les 12 mois précédents`,
           LO.hab != null ? `${nf0.format(LO.hab)} m² pour 1 000 habitants${LF?.hab != null ? ` · France : ${nf0.format(LF.hab)} m²` : ""}` : null,
           LO.p_hab != null ? position(LO.p_hab) : null]},
   {label: "Locaux autorisés · 12 mois", value: surface(LO.aut[0]),
-   delta: ecart(LO.aut[0], LO.aut[2]) == null ? null
+   delta: normaleLocaux(dep) == null || !LO.aut[2] ? null
      : `${variation(ecart(LO.aut[0], LO.aut[2]))} vs moyenne ${LF?.ref_label ?? "2010-19"}`,
    subs: [ecart(LO.aut[0], LO.aut[1]) == null ? null
             : `${variation(ecart(LO.aut[0], LO.aut[1]))} vs les 12 mois précédents`,
@@ -488,20 +596,18 @@ if (!LO) display(html`<div class="hm-caption">Les surfaces de locaux ne sont pas
   pour ce département.</div>`);
 ```
 
-## Qui habite ici, et qui arrive ?
+</details>
 
-<details class="hm-howto">
-  <summary>Ce que ces repères disent, et ce qu'ils ne disent pas</summary>
-  <div class="hm-caption">
-Le prix d'un logement dépend de qui l'occupe et de qui voudrait l'occuper. Les repères
+<details>
+<summary>Qui habite ici, et qui arrive</summary>
+
+<div class="hm-caption">Le prix d'un logement dépend de qui l'occupe et de qui voudrait l'occuper. Les repères
 ci-dessous décrivent le département tel que le <abbr title="Recensement de la population : enquête annuelle de l'INSEE, dont chaque millésime agrège cinq années de collecte">recensement</abbr>
 le voit : l'âge de ses propriétaires — un parc détenu par des ménages âgés se transmettra
 dans les quinze ans qui viennent —, la forme de son parc, la vacance, et les mouvements de
 population, qui disent si l'on vient s'y installer ou si l'on en part. Chaque repère est
 situé parmi les départements couverts : c'est la position qui parle, plus que la valeur.
-Ils décrivent, ils ne prévoient pas.
-</div>
-</details>
+Ils décrivent, ils ne prévoient pas.</div>
 
 ```js
 // Le profil est DESCRIPTIF, et c'est mesuré : la porte qui aurait autorisé un classement
@@ -567,7 +673,10 @@ if (!dep.profil) display(html`<div class="hm-caption">Le recensement de la popul
   aucun profil n'est publié pour ce département.</div>`);
 ```
 
-## Et à l'échelle de la France ?
+</details>
+
+<details>
+<summary>Et à l'échelle de la France ?</summary>
 
 Le site ne fait pas de prévision par département. Il en publie une pour la France entière,
 dont chaque erreur passée est archivée : c'est le contexte national dans lequel lire les
@@ -585,11 +694,12 @@ display(html`<div class="hm-note">
 </div>`);
 ```
 
-## Ce que ces chiffres comptent — et ce qu'ils ne comptent pas
+</details>
 
-<details class="hm-howto">
-  <summary>La méthode, en clair</summary>
-  <div class="hm-caption">
+<details>
+<summary>Ce que ces chiffres comptent, et ce qu'ils ne comptent pas</summary>
+
+<div class="hm-caption">
 
 **D'où viennent les données.** DVF (Demandes de valeurs foncières), publié par la
 DGFiP sous licence ouverte : ce sont les ventes réellement enregistrées, pas des
@@ -620,8 +730,7 @@ rien du prix d'un bien précis.
 l'historique plus ancien a été reconstitué depuis des millésimes archivés, avec une
 méthode dont l'écart mesuré sur la médiane est inférieur à 0,2 %.
 
-  </div>
-</details>
+</div>
 
 ```js
 if (couvert) display(html`<div class="hm-caption">
@@ -629,18 +738,15 @@ if (couvert) display(html`<div class="hm-caption">
   <a href="/a-propos">méthode et limites</a></div>`);
 ```
 
-## Voir un autre département
+</details>
+
+<details class="hm-voisins">
+<summary>Les départements de la même région</summary>
+</details>
+
+</div>
 
 ```js
-// Le sélecteur est sur CHAQUE page départementale : c'est le chemin naturel du visiteur
-// qui arrive par un moteur de recherche sur un département voisin du sien.
-const choix = view(Inputs.select(
-  annuaire.departements.filter((d) => d.couvert).map((d) => d.code),
-  {label: "Département", value: dep.code,
-   format: (c) => `${c} — ${annuaire.departements.find((x) => x.code === c).nom}`}));
-```
-
-```js
-if (choix !== dep.code) display(html`<a class="hm-cta" href="/departement/${choix}">
-  Voir ${annuaire.departements.find((d) => d.code === choix).nom} →</a>`);
+// Sans DVF, ces trois replis n'auraient rien à montrer.
+if (!couvert) for (const d of document.querySelectorAll("details[data-dvf]")) d.remove();
 ```

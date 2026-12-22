@@ -149,7 +149,7 @@ def main():
         if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), derive):
             print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
-    page_departements.build_departements(con)
+    page_departements.build_departements(con, payloads["carte"])
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :
     # ce n'est pas un JSON du front mais du Markdown complété sur place, et le compteur
     # « n/9 » vaut par sa capacité d'alerte sur une divergence de calcul (voir CLAUDE.md).

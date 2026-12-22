@@ -7,6 +7,7 @@
 import {existsSync, readFileSync} from "node:fs";
 import {join} from "node:path";
 import {SITE, NAV} from "../site.config.js";
+import {titreFiche, sousTitreFiche, casesFiche} from "../src/components/redaction-departement.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const nf0 = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 0});
@@ -50,10 +51,10 @@ const CHAPEAUX = {
       jusqua: `Dernier mois publié par les sources : ${esc(S.dernier_mois)}`, maj: S.generated_at} : null;
   },
   "/previsions": (lire) => {
-    const P = lire("previsions"), V = P?.verdict, une = lire("comparaisons")?.ancien?.titre_page;
+    const P = lire("previsions"), V = P?.verdict, A = lire("comparaisons")?.ancien, une = A?.titre_page;
     const F = V?.fin_annee ?? V;
-    return V ? {corps: `<p data-double><strong>${esc(une ?? V.sentence)}</strong> Fourchette probable : de ${dizaines(F.lo)} à ` +
-      `${dizaines(F.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
+    return V ? {corps: `<p data-double><strong>${esc(une ?? V.sentence)}</strong> ` +
+      `${esc(A?.sous_titre_page ?? `Fourchette probable : de ${dizaines(F.lo)} à ${dizaines(F.hi)} ventes.`)}</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
   },
   "/neuf": (lire) => {
     const d = lire("neuf");
@@ -75,7 +76,8 @@ const CHAPEAUX = {
   },
   "/macro": (lire) => {
     const d = lire("macro")?.cartes;
-    return d?.cartes?.length ? {corps: pageUne(lire, "credit", d.cartes.slice(0, 2)), jusqua: "",
+    return d?.cartes?.length ? {corps: pageUne(lire, "credit", d.cartes.slice(0, 2))
+      .replace(/<\/p>$/, () => `${lire("macro").autres_taux ? ` ${esc(lire("macro").autres_taux.phrase)}` : ""}</p>`), jusqua: "",
       maj: lire("macro").generated_at} : null;
   },
   "/non-residentiel": (lire) => {
@@ -169,14 +171,17 @@ export function tableauComparatif(lire) {
   ].join("\n");
 }
 
-/** La construction d'un département, en tête de sa page (ce que cherche un professionnel). */
-export function chiffresDep(dep) {
-  const cases = [];
-  // Les prix ne sont pas répétés ici : les cartes de la page les montrent juste dessous.
-  if (dep.logements?.com) cases.push([nf0.format(dep.logements.com[0]), "logements mis en chantier en 12 mois"]);
-  if (dep.locaux?.com) cases.push([`${milliers(dep.locaux.com[0])} m²`, "de locaux mis en chantier en 12 mois"]);
-  return cases.length ? `<ul class="hm-chiffres-dep">${cases.map(([v, l]) =>
-    `<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>` : null;
+/** Le titre et le sous-titre générés d'une fiche départementale. */
+export function enteteDep(dep) {
+  const titre = titreFiche(dep), sous = sousTitreFiche(dep);
+  return titre ? `<p class="hm-une">${esc(titre).replace("au-dessus", '<span style="white-space:nowrap">au-dessus</span>')}</p>${sous ? `<p class="hm-sous-une">${esc(sous)}</p>` : ""}` : "";
+}
+
+/** Les cases de tête d'une fiche : chantiers, permis, ventes, locaux. */
+export function casesDep(dep, annuaire) {
+  return `<div class="hm-cases">${casesFiche(dep, annuaire?.reperes).map((c) => `<div class="hm-case">` +
+    `<h2 class="hm-case-titre">${esc(c.nom)}</h2><p class="hm-case-valeur">${esc(c.valeur)} <small>${esc(c.note)}</small></p>` +
+    `<p class="hm-case-phrase">${esc(c.phrase)}</p></div>`).join("")}</div>`;
 }
 
 /** Les départements de la même région, comparés au prix : des liens statiques, les seuls
@@ -185,11 +190,11 @@ export function voisinsDep(dep, annuaire) {
   const autres = (annuaire?.departements ?? []).filter((d) => d.region === dep.region && d.code !== dep.code);
   const items = autres.map((d) => `<li><a href="/departement/${d.code}">${esc(d.nom)} (${d.code})</a>` +
     (d.prix_m2 ? ` : ${nf0.format(d.prix_m2)} €/m²` : "") + `</li>`);
-  return `<section class="hm-voisins"><h2>Les départements de la même région</h2>` +
+  return `<details class="hm-voisins">\n<summary>Les départements de la même région</summary>` +
     (items.length ? `<p>Prix médian au m² des logements anciens, ${esc(dep.region)} :</p><ul>${items.join("")}</ul>` : "") +
     `<p>À l'échelle de la France : <a href="/synthese">la synthèse du marché</a>, ` +
     `<a href="/macro">le crédit et la conjoncture</a>, <a href="/telecharger">les données à télécharger</a> ` +
-    `et <a href="/fiche">la fiche du mois</a>.</p></section>`;
+    `et <a href="/fiche">la fiche du mois</a>.</p>\n</details>`;
 }
 
 /** llms.txt : le plan du site pour les assistants, depuis NAV. */

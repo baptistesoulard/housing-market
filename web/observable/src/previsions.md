@@ -122,8 +122,8 @@ if (V) {
   document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
   const une = A?.titre_page ?? V.sentence;
   display(html`<p class=${une.length > 90 ? "hm-une hm-une--long" : "hm-une"}>${une}</p>`);
-  display(html`<p class="hm-sous-une">Fourchette probable : de ${k10(E.lo)} à ${k10(E.hi)}
-    ventes ${A?.bout.quand ?? ""}, huit fois sur dix.${EP_PERD
+  display(html`<p class="hm-sous-une">${A?.sous_titre_page ?? html`Fourchette probable : de ${k10(E.lo)} à ${k10(E.hi)}
+    ventes, huit fois sur dix.`}${EP_PERD
     ? html` Mais dans l'épisode en cours, il fait moins bien qu'une prévision naïve.` : ""}</p>`);
 } else if (!data.available) display(html`<div class="hm-api-offline">
   <div class="hm-api-offline-title">Modèle non calibré à la dernière publication</div>

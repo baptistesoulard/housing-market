@@ -181,7 +181,19 @@ def _verifier_budget(chemin, code):
     return taille
 
 
-def build_departements(con) -> int:
+def _reperes_carte(carte: dict | None):
+    """(ligne d'un département, repères du pays) lus dans la carte : la fiche dit les mêmes ventes
+    par habitant, la même évolution et les mêmes médianes que la couleur du département là-bas."""
+    if not carte:
+        return {}, {}
+    cles = [m["key"] for m in carte["indicateurs"]]
+    par = {d["code"]: dict(zip(cles, d["v"])) for d in carte["departements"]}
+    refs = {m["key"]: m["ref"] for m in carte["indicateurs"]
+            if m["key"] in ("log_evol", "evol_ventes", "ventes_hab", "m2_accessibles")}
+    return par, refs
+
+
+def build_departements(con, carte: dict | None = None) -> int:
     """Écrit l'index + un fichier par département. Renvoie le nombre de fichiers modifiés.
 
     Volontairement HORS de `_BUILDERS` : le compteur « n/8 fichier(s) modifié(s) » des
@@ -249,6 +261,9 @@ def build_departements(con) -> int:
             "date": next(iter(terr_lg.values()))["date"], "ref_label": "2010-19",
             **ind_lg["france"]}
 
+    par_carte, index["reperes"] = _reperes_carte(carte)
+    annuelles = {r["code"]: r for r in q.dvf_ventes_annuelles(con)}
+
     modifies, total = 0, 0
     for code in codes:
         payload = build_departement(
@@ -256,6 +271,11 @@ def build_departements(con) -> int:
             locaux=_locaux(con, code, terr.get(code), ind["par_code"].get(code), rangs.get(code)),
             logements=_logements(con, code, terr_lg.get(code), ind_lg["par_code"].get(code),
                                  rangs_lg.get(code)))
+        # Les ventes de quatre trimestres, et celles des quatre précédents : la case de tête.
+        an = annuelles.get(code)
+        if payload["couvert"] and an and an.get("ventes"):
+            payload["ventes_an"] = {"n": an["ventes"], "prec": an.get("ventes_prec"),
+                                    "hab": par_carte.get(code, {}).get("ventes_hab")}
         payload["generated_at"] = horodatage()
         chemin = os.path.join(DEPARTEMENTS_DIR, f"{code}.json")
         if ecrire_si_change(chemin, payload, compact=True):

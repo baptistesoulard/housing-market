@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:55:01+00:00",
+  "generated_at": "2026-12-22T14:02:59+00:00",
   "titres": {
     "volume": "156 Md€ de crédits nouveaux sur un an : un volume stable.",
     "intentions": "Les intentions d'achat sont 0,3 écart-type sous leur moyenne de long terme."
@@ -845,6 +845,60 @@
       ]
     },
     "lag": 7
+  },
+  "autres_taux": {
+    "lignes": [
+      {
+        "court": "BPCE",
+        "url": "https://newsroom.groupebpce.fr/actualites/les-rendez-vous-de-l-immobilier-de-bpce-l-observatoire-le-logement-en-france-entre-tendances-nationales-et-realites-locales-91d0e-7b707.html",
+        "valeur": 4.25,
+        "debut": "2027-07-01",
+        "fin": "2027-09-01",
+        "quand": "3e trimestre 2027",
+        "mesure": "Crédit à l'habitat",
+        "note": "suppose l'OAT proche de 5 % et deux hausses de la BCE",
+        "publie_le": "1er décembre 2026",
+        "observe": null,
+        "observe_mois": null,
+        "observe_commun": null,
+        "observe_commun_date": null
+      },
+      {
+        "court": "SAFTI",
+        "url": "https://monimmeuble.com/actualite/marche-immobilier-safti-prevoit-900-000-transactions-en-2027",
+        "valeur": 4.0,
+        "environ": true,
+        "debut": "2027-06-01",
+        "fin": "2027-06-01",
+        "quand": "mi-2027",
+        "mesure": "Crédits sur 20 ans",
+        "note": "relevé dans la presse",
+        "publie_le": "2 novembre 2026",
+        "observe": null,
+        "observe_mois": null,
+        "observe_commun": null,
+        "observe_commun_date": null
+      },
+      {
+        "court": "Crédit Logement",
+        "url": "https://www.trouver-un-logement-neuf.com/immobilier-infos/acheter-en-2027-encore-plus-difficile-11527.html",
+        "valeur": 3.85,
+        "debut": "2027-01-01",
+        "fin": "2027-12-01",
+        "quand": "en moyenne sur 2027, pointes vers 4 %",
+        "mesure": "Prêts garantis, hors assurance",
+        "note": "relevé dans la presse",
+        "publie_le": "15 octobre 2026",
+        "observe": 3.66,
+        "observe_mois": "novembre 2026",
+        "observe_commun": 3.48,
+        "observe_commun_date": "2026-10-01"
+      }
+    ],
+    "mois": "octobre 2026",
+    "phrase": "Les autres prévisionnistes le voient entre 3,85 et 4,25 % en 2027.",
+    "titre": "Tous attendent un crédit plus cher en 2027.",
+    "note": "Ces taux ne mesurent pas la même chose : celui de Crédit Logement est déjà au-dessus du nôtre en octobre 2026 (3,48 % contre 3,23 %). On compare donc les directions, pas les niveaux au dixième."
   },
   "title": "🏦 Contexte Macroéconomique et Financement",
   "caption": "Indicateurs de contexte macroéconomique et de conditions de financement : confiance des ménages (INSEE), taux du crédit habitat (BdF/BCE), Euribor 3 mois et OAT 10 ans (BCE), intentions d'achat de logement et taux de chômage BIT (INSEE).",

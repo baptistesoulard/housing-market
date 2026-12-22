@@ -1378,6 +1378,8 @@
       "hi": 962954,
       "v_oat": 855950.207,
       "pct_oat": -9.61455052,
+      "couple": "−8 à −10 %",
+      "sens": 0.805,
       "label": "fin 2027",
       "quand": "fin 2027"
     },
@@ -1398,6 +1400,14 @@
         "publie_le": "2026-12-01",
         "court": "BPCE",
         "hypothese": "crédit à 4,25 %",
+        "taux": {
+          "valeur": 4.25,
+          "debut": "2027-07-01",
+          "fin": "2027-09-01",
+          "quand": "3e trimestre 2027",
+          "mesure": "Crédit à l'habitat",
+          "note": "suppose l'OAT proche de 5 % et deux hausses de la BCE"
+        },
         "scenario": "deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % au T3 2027",
         "note": "Scénario publié le 1er décembre 2026, un chiffre unique sans fourchette. Il ne précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois : notre valeur de décembre 2027 est la dernière projetée, reportée à plat.",
         "date": "2027-12-01",
@@ -1415,6 +1425,15 @@
         "publie_le": "2026-11-02",
         "releve_le": "2026-12-22",
         "hypothese": "crédit sur 20 ans vers 4 %",
+        "taux": {
+          "valeur": 4.0,
+          "environ": true,
+          "debut": "2027-06-01",
+          "fin": "2027-06-01",
+          "quand": "mi-2027",
+          "mesure": "Crédits sur 20 ans",
+          "note": "relevé dans la presse"
+        },
         "scenario": "taux moyen sur 20 ans autour de 4 % à la mi-2027",
         "note": "Prévision d'un réseau de mandataires, présentée le 2 novembre 2026 et relevée dans la presse professionnelle : 900 000 ventes en 2027, en recul de 2 %, soit une base d'environ 920 000 en 2026. Un chiffre unique, sans fourchette.",
         "date": "2027-12-01",
@@ -1427,7 +1446,8 @@
     "decalage_credit": 10,
     "titre_carte": "Les ventes reculent, de 8 à 10 % d'ici fin 2027 selon le crédit.",
     "texte_carte": "BPCE suppose un crédit à 4,25 % ; SAFTI suppose un crédit sur 20 ans vers 4 %. Notre prévision garde le crédit à 3,23 %. S'il suivait l'OAT, elle finirait 2027 vers 860 000, entre les deux.",
-    "titre_page": "Les ventes anciennes devraient reculer de 8 % d'ici fin 2027, de 10 % si le crédit suit les taux de marché.",
+    "titre_page": "Les ventes anciennes devraient reculer de 8 à 10 % d'ici fin 2027, selon le taux du crédit.",
+    "sous_titre_page": "Fourchette probable : de 770 000 à 960 000 ventes, huit fois sur dix, contre 947 000 aujourd'hui. Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.",
     "phrase_fiabilite": "À une échéance comme fin 2027, le modèle rejoué sur le passé s'est trompé de 6,6 % en moyenne, contre 11,2 % pour une prévision naïve, qui reconduit le dernier chiffre. À celle de juin 2027 : 5,9 %, contre 7,4 %.",
     "risque": {
       "titre": "Le risque, après 2027",
@@ -3040,6 +3060,14 @@
       "publie_le": "2026-12-01",
       "court": "BPCE",
       "hypothese": "crédit à 4,25 %",
+      "taux": {
+        "valeur": 4.25,
+        "debut": "2027-07-01",
+        "fin": "2027-09-01",
+        "quand": "3e trimestre 2027",
+        "mesure": "Crédit à l'habitat",
+        "note": "suppose l'OAT proche de 5 % et deux hausses de la BCE"
+      },
       "scenario": "deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % au T3 2027",
       "note": "Scénario publié le 1er décembre 2026, un chiffre unique sans fourchette. Il ne précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois : notre valeur de décembre 2027 est la dernière projetée, reportée à plat.",
       "date": "2027-12-01",
@@ -3058,6 +3086,15 @@
       "publie_le": "2026-11-02",
       "releve_le": "2026-12-22",
       "hypothese": "crédit sur 20 ans vers 4 %",
+      "taux": {
+        "valeur": 4.0,
+        "environ": true,
+        "debut": "2027-06-01",
+        "fin": "2027-06-01",
+        "quand": "mi-2027",
+        "mesure": "Crédits sur 20 ans",
+        "note": "relevé dans la presse"
+      },
       "scenario": "taux moyen sur 20 ans autour de 4 % à la mi-2027",
       "note": "Prévision d'un réseau de mandataires, présentée le 2 novembre 2026 et relevée dans la presse professionnelle : 900 000 ventes en 2027, en recul de 2 %, soit une base d'environ 920 000 en 2026. Un chiffre unique, sans fourchette.",
       "date": "2027-12-01",
@@ -3067,7 +3104,7 @@
       "notre_scenario": 855950.207
     }
   ],
-  "accueil_ancien": "À taux de crédit inchangé (3,23 %). <strong>−10 % s'il suit les taux de marché.</strong> De 947 000 ventes sur douze mois à 870 000, ou 860 000. Dès juin 2027 : 888 000.",
+  "accueil_ancien": "Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.",
   "accueil_neuf": "De 320 000 à 328 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
   "cases": [
     {
@@ -3133,7 +3170,7 @@
         "valeur": "947 000",
         "note": "ventes sur un an",
         "ecart": "+16 %",
-        "ensuite": "870 000 fin 2027"
+        "ensuite": "−8 à −10 % d'ici fin 2027, soit 870 000 ou 860 000 ; de 770 000 à 960 000, huit fois sur dix"
       },
       {
         "nom": "Neuf",

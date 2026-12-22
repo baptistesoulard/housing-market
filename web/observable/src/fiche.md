@@ -48,7 +48,7 @@ display(html`<article class="hm-fiche">
   <table class="hm-fiche-table"><thead><tr><th>Marché</th><th>Niveau</th><th>Face à la normale</th><th>Et ensuite</th></tr></thead>
     <tbody>${F.lignes.map((l) => html`<tr><th scope="row">${l.nom}</th><td><b>${l.valeur}</b><small>${l.note}</small></td>
       <td>${l.ecart}</td><td>${l.ensuite}</td></tr>`)}</tbody></table>
-  ${A && A.bout.v_oat != null ? html`<section><h3>Deux scénarios pour les ventes anciennes ${A.bout.quand}</h3>
+  ${A && A.bout.v_oat != null ? html`<section><h3>Ventes anciennes ${A.bout.quand}&nbsp;: ${A.bout.couple}, selon le crédit</h3>
     <div class="hm-fiche-scenarios">${scenario("Crédit inchangé", A.bout.pct, mille(A.bout.v))}
       ${scenario("Crédit suivant l'OAT publiée", A.bout.pct_oat, `≈ ${mille(A.bout.v_oat, 10000)}`)}</div></section>` : ""}
   ${F.surveiller.length ? html`<section><h3>${["", "Un point", "Deux points", "Trois points"][F.surveiller.length] ?? "Points"} à surveiller</h3>

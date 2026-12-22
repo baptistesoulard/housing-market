@@ -72,6 +72,9 @@ BENCHMARK_BPCE = {
     "publie_le": "2026-12-01",
     "court": "BPCE",
     "hypothese": "crédit à 4,25 %",
+    # Le taux supposé, pour la page Crédit (`page_contexte._autres_taux`).
+    "taux": {"valeur": 4.25, "debut": "2027-07-01", "fin": "2027-09-01", "quand": "3e trimestre 2027",
+             "mesure": "Crédit à l'habitat", "note": "suppose l'OAT proche de 5 % et deux hausses de la BCE"},
     "scenario": ("deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), "
                  "OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % "
                  "au T3 2027"),
@@ -95,6 +98,8 @@ BENCHMARK_SAFTI = {
     "publie_le": "2026-11-02",
     "releve_le": "2026-12-22",
     "hypothese": "crédit sur 20 ans vers 4 %",
+    "taux": {"valeur": 4.0, "environ": True, "debut": "2027-06-01", "fin": "2027-06-01",
+             "quand": "mi-2027", "mesure": "Crédits sur 20 ans", "note": "relevé dans la presse"},
     "scenario": "taux moyen sur 20 ans autour de 4 % à la mi-2027",
     "note": ("Prévision d'un réseau de mandataires, présentée le 2 novembre 2026 et relevée dans "
              "la presse professionnelle : 900 000 ventes en 2027, en recul de 2 %, soit une base "
@@ -405,6 +410,9 @@ BENCHMARK_TAUX = {
     "valeur": 3.85,
     "publie_le": "2026-10-15",
     "releve_le": "2026-12-22",
+    "taux": {"valeur": 3.85, "debut": "2027-01-01", "fin": "2027-12-01",
+             "quand": "en moyenne sur 2027, pointes vers 4 %",
+             "mesure": "Prêts garantis, hors assurance", "note": "relevé dans la presse"},
     "observe": [{"date": "2026-10-01", "valeur": 3.48}, {"date": "2026-11-01", "valeur": 3.66}],
     "observe_url": "https://lobservatoire.creditlogement.fr/publications/analyse-marche-immobilier-novembre-2026",
     "note": ("Avec des pointes proches de 4 % au printemps et à l'été. L'Observatoire ne mesure pas "

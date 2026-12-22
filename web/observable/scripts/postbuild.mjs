@@ -32,8 +32,8 @@
 //      éviter. Le <h1> compte double : un titre interpolé (# ${dep.nom}) ne rendrait
 //      qu'un <h1> vide tant que le JS n'a pas tourné (le défaut déjà corrigé ailleurs
 //      sur le site, voir « Texte statique » dans CLAUDE.md) — la page écrit donc un
-//      texte générique statique, réécrit ici avec le nom réel du département. Et un
-//      CHAPEAU CHIFFRÉ (prix médian, évolutions, ventes, m² accessibles), écrit depuis
+//      texte générique statique, réécrit ici avec le nom réel du département. Et le TITRE
+//      GÉNÉRÉ, les cases de tête et un CHAPEAU CHIFFRÉ (replié sous « Aller plus loin »), depuis
 //      le JSON du département : sans lui, ces 101 pages n'ont AUCUN chiffre dans leur
 //      HTML — tout arrive par fetch() — et un moteur de rendu qui abandonne un import
 //      n'indexe qu'un titre et un message d'erreur (constaté le 2026-09-19).
@@ -52,7 +52,7 @@ import {existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
-import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, chiffresDep, voisinsDep, llmsTxt,
+import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, enteteDep, casesDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
 import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
 
@@ -189,7 +189,6 @@ if (existsSync(depSrc)) {
 //    partiel sur un dist/ traité), jamais empilé.
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const H1_GENERIQUE = "Prix de l'immobilier par département";
-const CHAPEAU_RE = /\s*<p class="hm-chapeau-dep">[\s\S]*?<\/p>/g;
 let titresDep = 0, chapeauxDep = 0;
 const annuaireDep = lecteur(ROOT)("departements");
 for (const file of pages) {
@@ -204,28 +203,21 @@ for (const file of pages) {
   patchedDep = patchedDep.replace(
     new RegExp(`(<h1[^>]*>(?:<a[^>]*>)?)${H1_GENERIQUE}((?:</a>)?</h1>)`),
     `$1${esc(meta.h1)}$2`);
-  // Le chapeau chiffré, juste sous l'accroche statique qui suit le <h1>. Sans JSON
-  // (export non lancé), rien n'est écrit : la page reste ce qu'elle était.
+  // Le titre généré, les cases, le paragraphe chiffré et les voisins, chacun dans l'emplacement
+  // que la page lui réserve : REMPLACÉS à chaque passe, jamais empilés. Sans JSON (export non
+  // lancé), rien n'est écrit : la page reste ce qu'elle était.
   const jsonDep = join(depSrc, `${rel.split("/").pop()}.json`);
   if (existsSync(jsonDep)) {
-    const texte = depChapeau(JSON.parse(await readFile(jsonDep, "utf-8")));
-    if (texte) {
-      patchedDep = patchedDep.replace(CHAPEAU_RE, "");
-      const avant = patchedDep;
-      patchedDep = patchedDep.replace(
-        /(<h1[^>]*>[\s\S]*?<\/h1>\s*<div class="hm-caption">[\s\S]*?<\/div>)/,
-        `$1\n<p class="hm-chapeau-dep">${esc(texte)}</p>`);
-      if (patchedDep !== avant) chapeauxDep++;
-      else console.warn(`postbuild: ${rel} — accroche introuvable, chapeau chiffré non posé`);
-    }
-    // Les chiffres clés en tête, les voisins en pied : remplacés, jamais empilés.
     const dep = JSON.parse(await readFile(jsonDep, "utf-8"));
-    patchedDep = patchedDep.replace(/\s*<ul class="hm-chiffres-dep">[\s\S]*?<\/ul>/g, "")
-      .replace(/\s*<section class="hm-voisins">[\s\S]*?<\/section>/g, "");
-    const chiffres = chiffresDep(dep);
-    if (chiffres) patchedDep = patchedDep.replace(/<p class="hm-chapeau-dep">[\s\S]*?<\/p>/,
-      (p) => `${p}\n${chiffres}`);
-    if (annuaireDep) patchedDep = patchedDep.replace(/<\/main>/, () => `${voisinsDep(dep, annuaireDep)}\n</main>`);
+    const poser = (motif, contenu, quoi) => {
+      if (!motif.test(patchedDep)) return console.warn(`postbuild: ${rel} — emplacement introuvable : ${quoi}`);
+      patchedDep = patchedDep.replace(motif, () => contenu);
+    };
+    poser(/<section class="hm-dep-entete">[\s\S]*?<\/section>/, `<section class="hm-dep-entete">${enteteDep(dep)}</section>`, "titre");
+    poser(/<section class="hm-dep-cases">[\s\S]*?<\/section>/, `<section class="hm-dep-cases">${casesDep(dep, annuaireDep)}</section>`, "cases");
+    const texte = depChapeau(dep);
+    if (texte) { poser(/<p class="hm-chapeau-dep">[\s\S]*?<\/p>/, `<p class="hm-chapeau-dep">${esc(texte)}</p>`, "chapeau chiffré"); chapeauxDep++; }
+    if (annuaireDep) poser(/<details class="hm-voisins">[\s\S]*?<\/details>/, voisinsDep(dep, annuaireDep), "voisins");
   }
   if (patchedDep !== html) { await writeFile(file, patchedDep); titresDep++; }
 }

@@ -46,8 +46,8 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-duo">
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre">${pictoAncien}<span class="n">−8 %</span> <span class="l"><strong>de ventes de logements anciens d'ici fin 2027</strong></span></p>
-<p>À taux de crédit inchangé (3,23 %). <strong>−10 % s'il suit les taux de marché.</strong> De 947 000 ventes sur douze mois à 870 000, ou 860 000. Dès juin 2027 : 888 000.</p>
+<p class="hm-reponse-chiffre">${pictoAncien}<span class="n">−8 à −10 %</span> <span class="l"><strong>de ventes de logements anciens d'ici fin 2027</strong></span></p>
+<p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.</p>
 ${courbeAncien}
 <p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes →</a></p>
 </div>

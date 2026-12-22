@@ -846,11 +846,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-reponse-pourquoi summary { cursor: pointer; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
-.hm-chiffres-dep { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem;
-  list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
-.hm-chiffres-dep li { border: 1px solid var(--hm-border); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0; }
-.hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
-.hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-dep-entete, .hm-dep-cases { margin: 0; }
+.hm-dep-cases .hm-cases { margin-top: 1.4rem; }
 /* La courbe de la prévision, à côté de la réponse. Couleurs : jeton bandeau de theme.json. */
 /* Titre, phrase, courbe et lien des deux colonnes tombent sur les mêmes lignes. */
 @container (min-width: 761px) { .hm-duo > .hm-reponse { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }

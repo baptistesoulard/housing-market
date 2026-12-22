@@ -58,6 +58,8 @@ def fin_ancien(previsions: dict) -> dict | None:
     return {"date": F["target_date"], "v": base[F["target_date"]], "pct": F["change_pct"],
             "lo": F["lo"], "hi": F["hi"], "v_oat": v_oat,
             "pct_oat": None if v_oat is None else (v_oat / depart - 1) * 100,
+            "couple": R.couple(F["change_pct"], None if v_oat is None else (v_oat / depart - 1) * 100),
+            "sens": (F.get("reliability") or {}).get("direction"),
             "label": label, "quand": label if label.startswith("fin ") else f"en {label}"}
 
 
@@ -110,6 +112,7 @@ def _ancien(synthese: dict, previsions: dict) -> dict | None:
         "titre_carte": R.titre_ancien(bout["pct"], bout["pct_oat"], bout["label"]),
         "texte_carte": R.texte_ancien(credit["actuel"], reperes, oat_dec),
         "titre_page": R.titre_prevision(bout["pct"], bout["label"], bout["pct_oat"]),
+        "sous_titre_page": R.sous_titre_prevision(depart, bout),
         "phrase_fiabilite": rel_fin and R.phrase_fiabilite(bout["label"], rel_fin, V["target_month"], rel),
         # Avril 2028 ne se lit plus que sur la page Prévision : c'est un risque, pas une échéance.
         "risque": (None if v_oat is None or fin["date"] <= bout["date"] else
@@ -317,8 +320,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
                                  and b["annee"] == A["reperes"][0]["annee"] else None)}
         for b in (previsions.get(c) for c in ("benchmark", "benchmark_bpce", "benchmark_safti")) if b]
     if A:
-        out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["cible"], A["bout"],
-                                                        A["credit"]["actuel"])
+        out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["bout"], A["credit"]["actuel"])
     if C:
         out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["fin"]["v"], ffb)
     # ---- la fiche pour comité de direction ---------------------------------------------
@@ -336,6 +338,8 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
         if not c:
             continue
         ensuite = (c.get("projection") or {}).get("fiche") or ""
+        if cle == "ancien" and A:
+            ensuite = R.fiche_ancien(A["bout"])
         if cle == "neuf" and ffb:
             ensuite += f" ; {ffb['court']} : {R.k(ffb['lo'])} pour {ffb['annee']}"
         if cle == "neuf_m2":

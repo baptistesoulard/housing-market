@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:37:38+00:00",
+  "generated_at": "2026-12-22T14:03:25+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 270096
+          "octets": 272316
         }
       ]
     },
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 244218
+          "octets": 244933
         },
         {
           "nom": "synthese.json",

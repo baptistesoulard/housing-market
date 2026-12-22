@@ -129,11 +129,11 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
 - **Les seules exceptions sont GÉNÉRÉES** et ne s'éditent jamais à la main : le tableau des
   sources d'À propos (`sources_table.py`), les passages chiffrés de l'accueil — la
   réponse sous le titre (projection, état du marché, dernier mois publié), l'erreur du
-  modèle et l'horizon de bascule — (`accueil.py`), le chapeau chiffré des 101
-  pages départementales et le tableau des départements de la page carte
+  modèle et l'horizon de bascule — (`accueil.py`), le titre, les cases et
+  le paragraphe chiffré des 101 pages départementales et le tableau des départements de la page carte
   (`scripts/postbuild.mjs`, à chaque build), et les textes de `scripts/chapeaux.mjs` :
-  chapeaux chiffrés des pages nationales, tableau de /previsions-comparees, chiffres de
-  construction et voisins des fiches, `llms.txt`. Les marqueurs `hm:*` délimitent ce qui est
+  chapeaux chiffrés des pages nationales, tableau de /previsions-comparees, titre,
+  cases et voisins des fiches, `llms.txt`. Les marqueurs `hm:*` délimitent ce qui est
   réécrit.
 - **Ne jamais retirer un commentaire `<!--:empreinte:-->` du HTML construit** : c'est
   l'emplacement d'une cellule, la page sort vide et rien ne le signale au build.
@@ -431,7 +431,9 @@ Détail et mesures : journal 06.
 - **Deux chemins pour l'ancien, une seule prévision** (2026-12-22) : « crédit inchangé » est la
   prévision centrale, archivée et jugée ; « crédit suivant l'OAT » (`engine.scenario_oat`) est un
   SCÉNARIO, en points, sans fourchette, jamais appelé prévision, jamais archivé. Partout où il
-  s'affiche, la page le dit.
+  s'affiche, la page le dit. Les TITRES donnent les deux en un chiffre (« −8 à −10 % »,
+  `redaction_comparaisons.couple`), la phrase dessous dit lequel est lequel, puis la fourchette et
+  ce que vaut le sens annoncé.
 - **Face à qui suppose un crédit plus cher, montrer aussi notre scénario** (rond creux,
   `notre_scenario`), jamais à la place de la prévision. Et l'OAT publiée après le trimestre d'où
   part la prévision du neuf se dit avec son effet (`forecast_neuf.sensibilite_oat`) : un calcul,
@@ -439,6 +441,9 @@ Détail et mesures : journal 06.
 - **Un écart avec un autre prévisionniste s'explique et s'additionne** : point de départ plus
   trajectoire égalent l'écart affiché (testé). Un cumul sur douze mois qui tient peut cacher des
   mois qui ralentissent : la page Neuf montre aussi le rythme mensuel des chantiers.
+- **La page Crédit situe notre taux projeté face à BPCE, SAFTI et Crédit Logement**
+  (`macro.json`, `autres_taux`, repères datés de `reperes.py`) : en gris, avec leur source ; ces
+  taux ne mesurent pas la même chose, la page le dit et compare les directions, pas les dixièmes.
 - **`marketChart` porte la normale et la prévision** : `bande` (période de référence en
   gris), `prevision` (trajectoire et fourchette, vue cumul 12 mois seulement, code des
   données). La prévision se trace sur l'ancien et, sur le premier
@@ -452,6 +457,11 @@ Détail et mesures : journal 06.
   jamais additionnés.
 - **Dans un gabarit `html`, pas de `\u00a0` dans le texte** : il s'affiche tel quel ; écrire
   `&nbsp;` (testé, comme « Invalid Date », `undefined` et `NaN` dans le HTML écrit au build).
+- **Le format des fiches départementales** (maquette du 2026-12-22, journal 05) : l'activité
+  d'abord, le prix ensuite ; titre, sous-titre et quatre cases écrits au build, quatre écrans, le
+  reste replié. Toutes leurs phrases viennent de `components/redaction-departement.js` (module pur,
+  partagé par la page et `postbuild.mjs`, `tests/test_redaction_departement.py`). Le `<title>`, la
+  description et le surtitre gardent le PRIX : c'est ce que cherche Google (choix de Baptiste).
 - **Pages départementales** : une route paramétrée (`src/departement/[code].md`) ;
   `FileAttachment` n'y marche pas (vérifié), les données sont copiées par `postbuild.mjs` à
   `/data/departements/<code>.json` et lues par `fetch()`. Budget 10 Ko par fichier, écrits

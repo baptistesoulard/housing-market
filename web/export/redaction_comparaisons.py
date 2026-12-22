@@ -72,23 +72,58 @@ def texte_ancien(credit: str, reperes: list[dict], oat_dec: float | None) -> str
     return propre(" ".join(morceaux))
 
 
+def couple(pct: float, pct_oat: float | None) -> str:
+    """Les deux chemins de crédit en un seul chiffre : « −8 à −10 % ». Un seul nombre s'ils
+    s'arrondissent pareil ou s'il n'y a qu'un chemin."""
+    a = round(pct)
+    b = a if pct_oat is None else round(pct_oat)
+    if a == b:
+        return signe(a)
+    x, y = sorted((a, b)) if a * b < 0 else sorted((a, b), key=abs)
+    return f"{signe(x)[:-2] if x else '0'} à {signe(y)}"
+
+
 def titre_prevision(pct: float, quand: str, pct_oat: float | None) -> str:
     """Le titre de la page Prévision : les deux chemins de crédit à la même échéance.
 
-    « Les ventes anciennes devraient reculer de 8 % d'ici fin 2027, de 10 % si le crédit suit les
-    taux de marché. » Le second n'est écrit que s'il ne s'arrondit pas au même chiffre."""
+    « Les ventes anciennes devraient reculer de 8 à 10 % d'ici fin 2027, selon le taux du
+    crédit. » (maquette du 2026-12-22 : un seul chiffre au dixième masquait l'incertitude)."""
     a = round(pct)
     b = a if pct_oat is None else round(pct_oat)
-    si = "si le crédit suit les taux de marché"
-    if a == 0:
-        tete = f"Les ventes anciennes devraient rester stables d'ici {quand}"
-        suite = "" if b == 0 else f", {'reculer' if b < 0 else 'progresser'} de {abs(b)} % {si}"
-    else:
-        tete = f"Les ventes anciennes devraient {'reculer' if a < 0 else 'progresser'} de {abs(a)} % d'ici {quand}"
-        suite = ("" if b == a else f", rester stables {si}" if b == 0 else
-                 f", de {abs(b)} % {si}" if (a < 0) == (b < 0) else
-                 f", {'reculer' if b < 0 else 'progresser'} de {abs(b)} % {si}")
-    return propre(f"{tete}{suite}.")
+    tete = "Les ventes anciennes devraient "
+    if a == b:
+        return propre(tete + (f"rester stables d'ici {quand}." if a == 0 else
+                              f"{'reculer' if a < 0 else 'progresser'} de {abs(a)} % d'ici {quand}."))
+    lo, hi = sorted((abs(a), abs(b)))
+    if a * b > 0:
+        return propre(f"{tete}{'reculer' if a < 0 else 'progresser'} de {lo}{_NBSP}à{_NBSP}{hi} % d'ici {quand}, "
+                      "selon le taux du crédit.")
+    if a * b == 0:
+        return propre(f"{tete}rester stables ou {'reculer' if a + b < 0 else 'progresser'} de {hi} % "
+                      f"d'ici {quand}, selon le taux du crédit.")
+    return propre(f"Les ventes anciennes iraient de {signe(min(a, b))} à {signe(max(a, b))} "
+                  f"d'ici {quand}, selon le taux du crédit.")
+
+
+def _confiance(depart: float, bout: dict) -> str:
+    """Ce que vaut le sens annoncé : la fourchette contient-elle le niveau d'aujourd'hui, et
+    combien de fois sur dix le modèle rejoué sur le passé a-t-il donné le bon sens ? Vide si les
+    deux chemins de crédit ne vont pas dans le même sens."""
+    a = round(bout["pct"])
+    b = a if bout["pct_oat"] is None else round(bout["pct_oat"])
+    if bout.get("sens") is None or a * b <= 0:
+        return ""
+    # Arrondi vers le bas : 0,79 ne se dit pas « 8 fois sur 10 ».
+    fois = f"à cette échéance, le modèle annonce le bon sens {int(bout['sens'] * 10 + 1e-9)} fois sur 10."
+    if bout["lo"] <= depart <= bout["hi"]:
+        nom = ("Le recul" if a < 0 else "La hausse")
+        return f" {nom} est probable, pas {'acquis' if a < 0 else 'acquise'} : {fois}"
+    return f" {fois[0].upper()}{fois[1:]}"
+
+
+def sous_titre_prevision(depart: float, bout: dict) -> str:
+    return propre(f"Fourchette probable : de {k(bout['lo'], 10000)} à {k(bout['hi'], 10000)} ventes, "
+                  f"huit fois sur dix, contre {k(depart)} aujourd'hui." + _confiance(depart, bout))
 
 
 # ------------------------------------------------------------------ les mises en chantier
@@ -221,20 +256,26 @@ def _de(mois: str) -> str:
     return ("d'" if mois[:1] in "ao" else "de ") + mois
 
 
-def phrase_accueil_ancien(depart: float, cible: dict, bout: dict, credit: str) -> str:
-    """Sous le titre de l'accueil : l'hypothèse de crédit et l'autre chemin d'abord (audit du
-    2026-12-22 : elle décidait du chiffre et se lisait en dernier), puis les niveaux, puis le
-    mois du verdict. `bout` : v, v_oat, pct, pct_oat, quand ; `cible` : v, mois."""
-    t = f"À taux de crédit inchangé ({credit})."
-    if bout["v_oat"] is not None:
-        t += (f" <strong>{signe(bout['pct_oat'])} s'il suit les taux de marché.</strong>"
-              if round(bout["pct_oat"]) != round(bout["pct"]) else
-              " Le chiffre est le même s'il suit les taux de marché.")
+def phrase_accueil_ancien(depart: float, bout: dict, credit: str) -> str:
+    """Sous le titre de l'accueil : les niveaux et l'hypothèse de crédit qui les sépare, puis la
+    fourchette et ce que vaut le sens annoncé (maquette du 2026-12-22). `bout` : v, v_oat, pct,
+    pct_oat, lo, hi, sens."""
     a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
-    t += f" De {k(depart)} ventes sur douze mois à {a}{f', ou {b}' if b and b != a else ''}."
-    if cible["date"] < bout["date"]:
-        t += f" Dès {cible['mois']} : {k(cible['v'])}."
-    return propre(t)
+    t = f"Le modèle du site : {a} ventes sur douze mois si le crédit reste à {credit}"
+    if b is not None and round(bout["pct_oat"]) != round(bout["pct"]):
+        t += f", {b} s'il suit les taux de marché"
+    t += f", contre {k(depart)} aujourd'hui."
+    t += (f" <strong>L'incertitude est plus large : de {k(bout['lo'], 10000)} à "
+          f"{k(bout['hi'], 10000)}, huit fois sur dix.</strong>")
+    return propre(t + _confiance(depart, bout))
+
+
+def fiche_ancien(bout: dict) -> str:
+    """La colonne « Et ensuite » de la fiche : l'évolution, les niveaux, la fourchette."""
+    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
+    niveaux = f"{a} ou {b}" if b and round(bout["pct_oat"]) != round(bout["pct"]) else a
+    return propre(f"{couple(bout['pct'], bout['pct_oat'])} d'ici {bout['label']}, soit {niveaux} ; de "
+                  f"{k(bout['lo'], 10000)} à {k(bout['hi'], 10000)}, huit fois sur dix")
 
 
 def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None) -> str:

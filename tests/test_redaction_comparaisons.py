@@ -26,14 +26,32 @@ def test_le_titre_de_l_ancien_couvre_les_deux_chemins():
 
 def test_le_titre_de_la_prevision_ne_parle_du_credit_que_s_il_change_quelque_chose():
     assert R.titre_prevision(-8.1, "fin 2027", -9.6) == (
-        f"Les ventes anciennes devraient reculer de 8{NB}% d'ici fin 2027, de 10{NB}% si le crédit "
-        "suit les taux de marché.")
+        f"Les ventes anciennes devraient reculer de 8{NB}à{NB}10{NB}% d'ici fin 2027, selon le taux du crédit.")
     for oat in (None, -8.3):
         assert R.titre_prevision(-8.1, "fin 2027", oat) == \
             f"Les ventes anciennes devraient reculer de 8{NB}% d'ici fin 2027."
-    assert f"progresser de 4{NB}% d'ici fin 2027, reculer de 3{NB}% si" in R.titre_prevision(4, "fin 2027", -3)
+    assert f"iraient de −3{NB}% à +4{NB}% d'ici" in R.titre_prevision(4, "fin 2027", -3)
     assert "rester stables d'ici fin 2027." in R.titre_prevision(0.3, "fin 2027", None)
-    assert f"rester stables d'ici fin 2027, reculer de 2{NB}% si" in R.titre_prevision(0.3, "fin 2027", -2)
+    assert f"rester stables ou reculer de 2{NB}% d'ici" in R.titre_prevision(0.3, "fin 2027", -2)
+
+
+def test_les_deux_chemins_de_credit_en_un_chiffre():
+    assert R.couple(-8.1, -9.6) == f"−8 à −10{NB}%"
+    assert R.couple(-8.1, None) == R.couple(-8.1, -8.4) == f"−8{NB}%"
+    assert R.couple(4, -3) == f"−3 à +4{NB}%"
+    assert R.couple(0.2, -2) == f"0 à −2{NB}%"
+
+
+def test_le_sens_annonce_dit_ce_qu_il_vaut():
+    """« Probable, pas acquis » seulement si la fourchette contient le niveau d'aujourd'hui, et
+    un taux de bon sens s'arrondit vers le bas."""
+    b = {"pct": -8.1, "pct_oat": -9.6, "lo": 770_000, "hi": 960_000, "sens": 0.79}
+    t = R.sous_titre_prevision(947_000, b)
+    assert "Le recul est probable, pas acquis" in t and "le bon sens 7 fois sur 10" in t
+    assert "pas acquis" not in R.sous_titre_prevision(980_000, b)
+    assert "bon sens" not in R.sous_titre_prevision(947_000, {**b, "pct_oat": 2.0})
+    assert "La hausse est probable, pas acquise" in R.sous_titre_prevision(
+        900_000, {**b, "pct": 4, "pct_oat": 3})
 
 
 def test_le_titre_des_chantiers_dit_l_accord_comme_le_desaccord():
@@ -77,14 +95,17 @@ def test_la_phrase_de_la_fiche_oppose_seulement_ce_qui_s_oppose():
 
 
 def test_l_accueil_dit_l_hypothese_de_credit_avant_les_niveaux():
-    b = {"date": "2027-12-01", "v": 870_128, "pct": -8.1, "v_oat": 855_950, "pct_oat": -9.6}
-    c = {"date": "2027-06-01", "v": 888_453, "mois": "juin 2027"}
-    assert R.phrase_accueil_ancien(947_000, c, b, "3,23 %") == (
-        f"À taux de crédit inchangé (3,23{NB}%). <strong>−10{NB}% s'il suit les taux de marché.</strong> "
-        f"De 947{NB}000 ventes sur douze mois à 870{NB}000, ou 860{NB}000. Dès juin 2027{NB}: 888{NB}000.")
-    assert "le même" in R.phrase_accueil_ancien(947_000, c, {**b, "v_oat": 869_000, "pct_oat": -8.2}, "3 %")
-    seul = R.phrase_accueil_ancien(947_000, c, {**b, "v_oat": None, "pct_oat": None}, "3 %")
-    assert "taux de marché" not in seul and ", ou" not in seul
+    b = {"v": 870_128, "pct": -8.1, "v_oat": 855_950, "pct_oat": -9.6, "lo": 770_000, "hi": 960_000,
+         "sens": 0.8, "label": "fin 2027"}
+    t = R.phrase_accueil_ancien(947_000, b, "3,23 %")
+    assert t.startswith(
+        f"Le modèle du site{NB}: 870{NB}000 ventes sur douze mois si le crédit reste à 3,23{NB}%, "
+        f"860{NB}000 s'il suit les taux de marché, contre 947{NB}000 aujourd'hui.")
+    assert f"de 770{NB}000 à 960{NB}000, huit fois sur dix.</strong>" in t
+    for seul in ({**b, "v_oat": None, "pct_oat": None}, {**b, "v_oat": 869_000, "pct_oat": -8.2}):
+        assert "taux de marché" not in R.phrase_accueil_ancien(947_000, seul, "3 %")
+        assert " ou " not in R.fiche_ancien(seul)
+    assert R.fiche_ancien(b).startswith(f"−8 à −10{NB}% d'ici fin 2027, soit 870{NB}000 ou 860{NB}000")
 
 
 def test_l_accueil_du_neuf_dit_la_limite_et_la_ffb():
@@ -143,7 +164,7 @@ def test_le_meme_horizon_partout(comp):
     for t in (a["titre_carte"], a["titre_page"]):
         assert a["bout"]["label"] in t and a["fin"]["mois"] not in t
     ancien = next(x for x in comp["fiche"]["lignes"] if x["nom"] == "Ancien")
-    assert ancien["ensuite"].endswith(a["bout"]["quand"])
+    assert a["bout"]["label"] in ancien["ensuite"] and a["bout"]["couple"] in ancien["ensuite"]
     assert a["bout"]["date"] in {p["date"] for p in a["prevision"]}
     assert c["fin"]["date"] >= c["vise"]["date"]
 

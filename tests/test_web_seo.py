@@ -293,8 +293,10 @@ _DEP_HTML = ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<title>x<
              '<body><main id="observablehq-main">\n'
              '<h1 id="t" tabindex="-1"><a class="observablehq-header-anchor" href="#t">'
              "Prix de l'immobilier par département</a></h1>\n"
-             '<div class="hm-caption">France métropolitaine et d\'outre-mer · DVF</div>\n'
-             '<h2>Suite</h2></main></body>\n</html>\n')
+             '<section class="hm-dep-entete"></section>\n<p class="hm-lead-court">Fixe.</p>\n'
+             '<section class="hm-dep-cases"></section>\n<h2>Aller plus loin</h2>\n'
+             '<p class="hm-chapeau-dep"></p>\n<details class="hm-voisins"></details>\n'
+             '</main></body>\n</html>\n')
 
 
 def _dist_departemental(tmp_path, *codes):
@@ -332,9 +334,11 @@ def test_postbuild_ecrit_les_chiffres_du_departement_dans_son_html(tmp_path):
     assert f"Au recensement de {dep['profil']['millesime']}" in texte
     assert f"{str(age['v']).replace('.', ',')} % des résidences principales" in texte, texte
     assert "solde migratoire" in texte
-    # Sous l'accroche, avant la première section : c'est là qu'un extrait de résultat
-    # de recherche va chercher son texte.
-    assert html.index('class="hm-caption"') < html.index("hm-chapeau-dep") < html.index("<h2>")
+    # Le titre et les cases d'abord (l'activité), le paragraphe chiffré dans son repli.
+    assert html.index('class="hm-une"') < html.index('class="hm-case"') < html.index("hm-chapeau-dep")
+    assert f'<p class="hm-une">{dep["nom"]}' in html and html.count('class="hm-case"') == 4
+    # Google garde le prix : c'est ce que cherchent les visiteurs de ces pages.
+    assert "prix" in re.search(r"<title>(.*?)</title>", html).group(1).lower()
 
 
 def test_postbuild_explique_l_absence_de_donnees_au_lieu_de_se_taire(tmp_path):
@@ -359,6 +363,8 @@ def test_le_chapeau_chiffre_est_remplace_et_jamais_empile(tmp_path):
                    capture_output=True, text=True, encoding="utf-8", timeout=120, check=True)
     html, chapeaux = _chapeau(tmp_path, "48")
     assert len(chapeaux) == 1 and html.count("hm-chapeau-dep") == 1
+    assert html.count('class="hm-une"') == 1 and html.count('class="hm-case"') == 4
+    assert html.count('class="hm-voisins"') == 1
 
 
 def test_chaque_page_porte_la_garde_de_rechargement(heads):

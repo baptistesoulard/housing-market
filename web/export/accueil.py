@@ -305,6 +305,11 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     projection = chiffre_projection(verdict)
     if projection:
         chiffre, tete = projection
+        # Les deux chemins de crédit en un seul chiffre (« −8 à −10 % »), s'il y en a deux.
+        bout = (comp.get("ancien") or {}).get("bout") or {}
+        if " à " in bout.get("couple", ""):
+            chiffre = bout["couple"].replace("\u00a0", " ")
+            tete = f"de ventes de logements anciens d'ici {bout['label']}"
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
         lignes += _colonne(chiffre, tete, comp.get("accueil_ancien"), "Ancien",
                            "D'où vient la prévision des ventes", "/previsions")
