@@ -282,6 +282,13 @@ def part_expliquee(verdict: dict | None) -> str:
     return f" {phrase}" if phrase else ""
 
 
+def _echeance(verdict: dict | None) -> dict | None:
+    """Le verdict à l'échéance que l'accueil met en titre : la fin de l'année (`fin_annee`, mêmes
+    champs), depuis le 2026-12-22. Le chiffre, son explication et son erreur se lisent à la même
+    échéance."""
+    return (verdict or {}).get("fin_annee") or verdict
+
+
 def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = None) -> str | None:
     """La réponse sous le titre, en deux colonnes (maquette du 2026-12-22) : l'ancien et le neuf,
     chacun avec son chiffre, sa phrase, sa courbe et un lien ; puis, repliés, ce que le chiffre
@@ -292,7 +299,7 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     resume = (synthese or {}).get("resume")
     if not resume:
         return None
-    verdict = (previsions or {}).get("verdict")
+    verdict = _echeance((previsions or {}).get("verdict"))
     comp = comparaisons or {}
     lignes = ['<div class="hm-duo">']
     projection = chiffre_projection(verdict)
@@ -303,13 +310,18 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
                            "D'où vient la prévision des ventes", "/previsions")
     C = comp.get("chantiers")
     if C and comp.get("accueil_neuf"):
-        v = C["vise"]
+        v = C["fin"]      # au plus loin que porte la prévision des chantiers
         chiffre = "Stable" if round(v["pct"]) == 0 else _signe_pct(v["pct"]).replace("\u00a0", " ")
         tete = (f"{'pour les' if chiffre == 'Stable' else 'de'} logements mis en chantier "
                 f"d'ici {v['mois']}")
         lignes += _colonne(chiffre, tete, comp["accueil_neuf"], "Neuf",
                            "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers")
     lignes.append("</div>")
+    if projection and C:
+        creux = ("; rond creux, le scénario où le crédit suit les taux de marché"
+                 if ((comp.get("ancien") or {}).get("bout") or {}).get("v_oat") is not None else "")
+        lignes.append('<p class="hm-duo-note">Sur douze mois. En pointillé, la prévision et sa fourchette'
+                      f"{' ' + creux if creux else ''}. Les axes ne partent pas de zéro.</p>")
     if not projection:
         lignes.append(ACTIONS_SANS_CHIFFRE)
     explication = part_expliquee(verdict).strip()
@@ -344,7 +356,7 @@ def rendu(previsions: dict, archive: dict, synthese: dict | None = None,
     retro = ((archive or {}).get("kinds") or {}).get("retro") or {}
     premier = retro.get("first_vintage")
     return {
-        "erreur": bandeau_erreur((previsions or {}).get("verdict"),
+        "erreur": bandeau_erreur(_echeance((previsions or {}).get("verdict")),
                                  premier[:4] if premier else None,
                                  (archive or {}).get("episodes"),
                                  ((archive or {}).get("kinds") or {}).get("archive")),

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:25:55+00:00",
+  "generated_at": "2026-12-22T10:53:02+00:00",
   "title": "🏗️ Marché du neuf — de l'autorisation à la vente",
   "caption": "Le tunnel du logement neuf au niveau national : permis de construire et mises en chantier (SIT@DEL), dynamique individuel vs collectif, puis commercialisation des logements neufs (ECLN).",
   "how_to_read": "Les permis et les mises en chantier (SIT@DEL) sont publiés corrigés des variations saisonnières : leur rythme récent se lit donc sur les 3 derniers mois comparés aux 3 précédents, jamais aux mêmes mois d'un an plus tôt.\n\nLe cumul sur 12 mois donne le niveau annuel courant ; la vue mensuelle montre le mois réel, beaucoup plus heurté.\n\nLa maison individuelle pure demande nettement plus de travaux de second œuvre par logement que l'immeuble collectif : sa dynamique est isolée plus bas.\n\nCôté commercialisation (ECLN), le délai d'écoulement est le meilleur signal de tension : il monte quand le stock ne part plus.",
@@ -28150,6 +28150,7 @@
         "taille": "-3,5 pt",
         "ref_label": "2010-19",
         "phrase": "Par rapport à la moyenne 2010-19, la surface mise en chantier recule de 26,4 %. Trois effets s'y additionnent exactement : le nombre de logements (−16,7 pt), leur répartition entre les types (−6,2 pt) et la surface de chaque type (−3,5 pt). L'effet de répartition vient d'abord de la maison individuelle pure, le type le plus grand : 33 % des logements en 2010-19, 24 % sur les douze derniers mois.",
+        "courte": "Sur les 26 % de surface perdus face à 2010-19, 17 points viennent du nombre de logements, le reste de leur type et de leur taille.",
         "valeurs": {
           "total": -26.44,
           "volume": -16.68,
@@ -28199,6 +28200,7 @@
         "taille": "-6,0 pt",
         "ref_label": "2010-19",
         "phrase": "Par rapport à la moyenne 2010-19, la surface autorisée recule de 28,2 %. Trois effets s'y additionnent exactement : le nombre de logements (−17,6 pt), leur répartition entre les types (−4,7 pt) et la surface de chaque type (−6,0 pt). L'effet de répartition vient d'abord de la maison individuelle pure, le type le plus grand : 31 % des logements en 2010-19, 26 % sur les douze derniers mois.",
+        "courte": "Sur les 28 % de surface perdus face à 2010-19, 18 points viennent du nombre de logements, le reste de leur type et de leur taille.",
         "valeurs": {
           "total": -28.21,
           "volume": -17.57,
@@ -29769,6 +29771,133 @@
       ]
     }
   ],
+  "regions": {
+    "titre": "Les chantiers progressent sur un an dans 16 régions sur 17.",
+    "phrase": "Une seule recule : le Centre-Val de Loire. Mais une seule dépasse sa normale 2010-19 : la Bretagne.",
+    "jusqua": "octobre 2026",
+    "source": "SIT@DEL (SDES), données brutes",
+    "lignes": [
+      {
+        "nom": "Île-de-France",
+        "n": 56872,
+        "evol": 34.4,
+        "ecart": -9.4,
+        "replie": false
+      },
+      {
+        "nom": "Auvergne-Rhône-Alpes",
+        "n": 40820,
+        "evol": 31.3,
+        "ecart": -22.9,
+        "replie": false
+      },
+      {
+        "nom": "Nouvelle-Aquitaine",
+        "n": 32707,
+        "evol": 24.5,
+        "ecart": -16.9,
+        "replie": false
+      },
+      {
+        "nom": "Occitanie",
+        "n": 31795,
+        "evol": 21.5,
+        "ecart": -27.0,
+        "replie": false
+      },
+      {
+        "nom": "Bretagne",
+        "n": 25281,
+        "evol": 24.9,
+        "ecart": 15.8,
+        "replie": false
+      },
+      {
+        "nom": "Pays de la Loire",
+        "n": 22214,
+        "evol": 16.5,
+        "ecart": -11.1,
+        "replie": false
+      },
+      {
+        "nom": "Provence-Alpes-Côte d'Azur",
+        "n": 22170,
+        "evol": 15.6,
+        "ecart": -30.2,
+        "replie": false
+      },
+      {
+        "nom": "Grand Est",
+        "n": 20803,
+        "evol": 12.9,
+        "ecart": -15.7,
+        "replie": false
+      },
+      {
+        "nom": "Hauts-de-France",
+        "n": 19994,
+        "evol": 7.5,
+        "ecart": -18.0,
+        "replie": false
+      },
+      {
+        "nom": "Normandie",
+        "n": 13754,
+        "evol": 23.8,
+        "ecart": -15.3,
+        "replie": false
+      },
+      {
+        "nom": "Bourgogne-Franche-Comté",
+        "n": 8394,
+        "evol": 30.4,
+        "ecart": -23.8,
+        "replie": false
+      },
+      {
+        "nom": "Centre-Val de Loire",
+        "n": 7725,
+        "evol": -11.8,
+        "ecart": -30.7,
+        "replie": false
+      },
+      {
+        "nom": "La Réunion",
+        "n": 5785,
+        "evol": 1.5,
+        "ecart": -16.6,
+        "replie": true
+      },
+      {
+        "nom": "Guadeloupe",
+        "n": 2540,
+        "evol": 35.7,
+        "ecart": -13.1,
+        "replie": true
+      },
+      {
+        "nom": "Martinique",
+        "n": 2295,
+        "evol": 34.4,
+        "ecart": -9.0,
+        "replie": true
+      },
+      {
+        "nom": "Corse",
+        "n": 2264,
+        "evol": 6.5,
+        "ecart": -43.6,
+        "replie": true
+      },
+      {
+        "nom": "Guyane",
+        "n": 1178,
+        "evol": 4.0,
+        "ecart": -33.0,
+        "replie": true
+      }
+    ]
+  },
   "period": {
     "min": 2001,
     "max": 2026

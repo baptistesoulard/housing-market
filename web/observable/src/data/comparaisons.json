@@ -1373,8 +1373,13 @@
     "bout": {
       "date": "2027-12-01",
       "v": 870127.878,
+      "pct": -8.1,
+      "lo": 768546,
+      "hi": 962954,
       "v_oat": 855950.207,
-      "label": "fin 2027"
+      "pct_oat": -9.61455052,
+      "label": "fin 2027",
+      "quand": "fin 2027"
     },
     "credit": {
       "actuel": "3,23 %",
@@ -1420,9 +1425,14 @@
     ],
     "decembre_oat": 855950.207,
     "decalage_credit": 10,
-    "titre_carte": "Les ventes reculent, de 8 à 17 % d'ici avril 2028 selon le crédit.",
+    "titre_carte": "Les ventes reculent, de 8 à 10 % d'ici fin 2027 selon le crédit.",
     "texte_carte": "BPCE suppose un crédit à 4,25 % ; SAFTI suppose un crédit sur 20 ans vers 4 %. Notre prévision garde le crédit à 3,23 %. S'il suivait l'OAT, elle finirait 2027 vers 860 000, entre les deux.",
-    "titre_page": "Les ventes anciennes devraient reculer de 6 % d'ici juin 2027, et davantage ensuite si le crédit suit les taux de marché."
+    "titre_page": "Les ventes anciennes devraient reculer de 8 % d'ici fin 2027, de 10 % si le crédit suit les taux de marché.",
+    "phrase_fiabilite": "À une échéance comme fin 2027, le modèle rejoué sur le passé s'est trompé de 6,6 % en moyenne, contre 11,2 % pour une prévision naïve, qui reconduit le dernier chiffre. À celle de juin 2027 : 5,9 %, contre 7,4 %.",
+    "risque": {
+      "titre": "Le risque, après 2027",
+      "texte": "L'essentiel d'un crédit plus cher se verrait après 2027, à cause du décalage entre les taux et les ventes : les deux chemins se séparent en septembre 2027. S'il suit l'OAT, les ventes tomberaient vers 790 000 en avril 2028, soit −17 %."
+    }
   },
   "chantiers": {
     "historique": [
@@ -2611,7 +2621,9 @@
       "v": 328228.208,
       "lo": 294151.872,
       "hi": 362118.596,
-      "label": "fin septembre 2027"
+      "label": "fin septembre 2027",
+      "mois": "septembre 2027",
+      "pct": 2.70933057
     },
     "vise": {
       "date": "2027-06-01",
@@ -2650,12 +2662,14 @@
             "nom": "Non résidentiel neuf",
             "cle": "locaux",
             "evolution_pct": -4.0,
+            "detail": "et un peu plus de 19 M m² commencés",
             "ici": "Surfaces commencées, sans prévision"
           },
           {
             "nom": "Amélioration et entretien",
             "cle": "renovation",
             "evolution_pct": -1.9,
+            "detail": "dont −2,6 % pour la rénovation énergétique",
             "ici": "Solde d'opinion INSEE, sans prévision"
           },
           {
@@ -2674,6 +2688,24 @@
       "modele": 5.47268821,
       "naive": 8.4782682
     },
+    "blocs": [
+      {
+        "titre": "Un palier autour de 330 000",
+        "texte": "334 000 à fin juin 2027, puis 328 000 à fin septembre 2027. L'OAT, montée depuis, ramènerait ce chiffre à 322 000 environ."
+      },
+      {
+        "titre": "Le rythme ralentit déjà",
+        "texte": "28 900 logements commencés par mois au 3e trimestre 2026, 26 900 prévus au 3e trimestre 2027.",
+        "lien": "La courbe mois par mois",
+        "vers": "#rythme-mensuel"
+      },
+      {
+        "titre": "Jusqu'où s'y fier",
+        "texte": "5,5 % d'erreur moyenne à cette échéance, contre 8,5 % en reconduisant le dernier chiffre. La FFB attend 275 000.",
+        "lien": "Pourquoi cet écart",
+        "vers": "./previsions-comparees#ecart-ffb"
+      }
+    ],
     "mensuel": [
       {
         "date": "2015-01-01",
@@ -2962,6 +2994,7 @@
         "nom": "Non résidentiel neuf",
         "cle": "locaux",
         "evolution_pct": -4.0,
+        "detail": "et un peu plus de 19 M m² commencés",
         "ici": "Surfaces commencées, sans prévision",
         "evolution": "−4 %"
       },
@@ -2969,6 +3002,7 @@
         "nom": "Amélioration et entretien",
         "cle": "renovation",
         "evolution_pct": -1.9,
+        "detail": "dont −2,6 % pour la rénovation énergétique",
         "ici": "Solde d'opinion INSEE, sans prévision",
         "evolution": "−1,9 %"
       },
@@ -3033,15 +3067,64 @@
       "notre_scenario": 855950.207
     }
   ],
-  "accueil_ancien": "De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Fin 2027 : environ 870 000 ventes, ou 860 000 si le crédit suit les taux de marché.",
-  "accueil_neuf": "De 320 000 à 334 000 sur douze mois, puis 328 000 à fin septembre 2027. La FFB est plus prudente : 275 000 pour l'année 2027.",
+  "accueil_ancien": "À taux de crédit inchangé (3,23 %). <strong>−10 % s'il suit les taux de marché.</strong> De 947 000 ventes sur douze mois à 870 000, ou 860 000. Dès juin 2027 : 888 000.",
+  "accueil_neuf": "De 320 000 à 328 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
+  "cases": [
+    {
+      "cle": "prix",
+      "picto": "ancien",
+      "nom": "Prix de l'ancien",
+      "valeur": "−1,1 %",
+      "note": "sur un an, 3e trimestre 2026",
+      "phrase": "Appartements −1,0 %, maisons −1,2 %. 6,4 % sous le sommet du 4e trimestre 2022.",
+      "lien": {
+        "path": "/ancien"
+      }
+    },
+    {
+      "cle": "credit",
+      "picto": "credit",
+      "nom": "Crédit",
+      "note": "taux moyen, toutes durées",
+      "valeur": "3,23 %",
+      "phrase": "Attendu vers 4,15 %, au plus tôt en mai 2027.",
+      "lien": {
+        "label": "Crédit et conjoncture",
+        "path": "/macro"
+      }
+    },
+    {
+      "cle": "locaux",
+      "picto": "locaux",
+      "nom": "Non résidentiel",
+      "note": "de locaux commencés sur un an",
+      "valeur": "21,1 M m²",
+      "phrase": "15 % sous la normale 2010-19. La FFB attend −4 % d'activité en 2027.",
+      "lien": {
+        "label": "Non résidentiel",
+        "path": "/non-residentiel"
+      }
+    },
+    {
+      "cle": "renovation",
+      "picto": "renovation",
+      "nom": "Rénovation",
+      "note": "solde d'opinion, second œuvre",
+      "valeur": "−13",
+      "phrase": "En moyenne sur 2010-19 : −8. La FFB attend −1,9 % d'activité en 2027.",
+      "lien": {
+        "label": "Crédit et conjoncture",
+        "path": "/macro"
+      }
+    }
+  ],
   "fiche": {
     "phrase": "Les chantiers de logements repartent, mais le crédit devrait peser sur l'ancien, et davantage à partir de septembre 2027 s'il suit les taux de marché.",
     "lignes": [
       {
         "nom": "Crédit",
         "valeur": "3,23 %",
-        "note": "taux moyen, toutes durées",
+        "note": "taux moyen",
         "ecart": "+0,6 pt",
         "ensuite": "vers 4,15 %, au plus tôt en mai 2027"
       },
@@ -3050,26 +3133,33 @@
         "valeur": "947 000",
         "note": "ventes sur un an",
         "ecart": "+16 %",
-        "ensuite": "888 000 en juin 2027"
+        "ensuite": "870 000 fin 2027"
       },
       {
         "nom": "Neuf",
         "valeur": "320 000",
-        "note": "logements commencés sur un an",
+        "note": "chantiers sur un an",
         "ecart": "−16 %",
         "ensuite": "328 000 à fin septembre 2027 ; FFB : 275 000 pour 2027"
       },
       {
+        "nom": "Neuf, en m²",
+        "valeur": "24,2 M m²",
+        "note": "commencés sur un an",
+        "ecart": "−26 %",
+        "ensuite": "+11,9 % sur 3 mois ; pas de prévision en m²"
+      },
+      {
         "nom": "Non résidentiel",
         "valeur": "21,1 M m²",
-        "note": "de locaux commencés sur un an",
+        "note": "commencés sur un an",
         "ecart": "−15 %",
         "ensuite": "activité −4 % en 2027 selon la FFB"
       },
       {
         "nom": "Rénovation",
         "valeur": "−13",
-        "note": "solde d'opinion, second œuvre",
+        "note": "solde d'opinion",
         "ecart": "−8 en moyenne",
         "ensuite": "activité −1,9 % en 2027 selon la FFB"
       }

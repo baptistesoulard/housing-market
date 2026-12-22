@@ -73,6 +73,53 @@ def _verdict_horizon(projection: dict) -> int | None:
     return max(HORIZON_MIN, min(rang, plafond))
 
 
+#: En deçà de cette variation (en %), la projection se dit « stable » : l'erreur du modèle à
+#: six mois est plusieurs fois plus grande.
+SEUIL_STABLE = 1.5
+
+
+def _sens(change: float) -> str:
+    return "stable" if abs(change) < SEUIL_STABLE else "hausse" if change > 0 else "baisse"
+
+
+def _fiabilite(horizons: pd.DataFrame, horizon: int) -> dict | None:
+    """L'erreur rétro-simulée à CET horizon, compté depuis le dernier mois de données."""
+    row = horizons[horizons["horizon"] == horizon]
+    return None if row.empty else {
+        "horizon": horizon,
+        "direction": round(float(row["direction"].iloc[0]), 3),
+        "mape": round(float(row["mape"].iloc[0]), 2),
+        "naive_mape": round(float(row["naive_mape"].iloc[0]), 2),
+        "n": int(row["n"].iloc[0]),
+    }
+
+
+def rang_fin_annee(series: list[dict], horizon: int) -> tuple[int, str]:
+    """(rang, libellé) de l'échéance que les pages mettent en titre : le dernier décembre projeté
+    après le mois du verdict (« fin 2027 »), sinon la fin de la projection.
+
+    L'échéance d'un budget, et celle des autres prévisionnistes : validé par Baptiste le
+    2026-12-22 (journal 05). Elle n'a pas été choisie pour sa fiabilité, qui est meilleure face à
+    la naïve mais plus basse dans l'absolu : la page Prévision publie les deux."""
+    dec = [i for i, s in enumerate(series, 1) if i > horizon and pd.Timestamp(s["date"]).month == 12]
+    rang = dec[-1] if dec else len(series)
+    d = pd.Timestamp(series[rang - 1]["date"])
+    return rang, f"fin {d.year}" if dec else f"{MOIS_FR[d.month - 1]} {d.year}"
+
+
+def _fin_annee(series: list[dict], horizon: int, base: float, horizons: pd.DataFrame) -> dict:
+    """Le même verdict, à la fin de l'année : mêmes champs, `target_month` = « fin 2027 »."""
+    rang, label = rang_fin_annee(series, horizon)
+    s = series[rang - 1]
+    change = (s["predicted"] / base - 1) * 100
+    return {"horizon": rang, "target_month": label,
+            "target_date": pd.Timestamp(s["date"]).strftime("%Y-%m-%d"),
+            "direction": _sens(change), "change_pct": round(change, 1),
+            "from_value": int(round(base)), "predicted": int(round(s["predicted"])),
+            "lo": int(round(s["lo"])), "hi": int(round(s["hi"])),
+            "reliability": _fiabilite(horizons, rang), "pourquoi": engine.decomposition(rang)}
+
+
 def _verdict(projection: dict, con) -> dict | None:
     """La phrase que la page ne disait pas : où va le marché, et à quel point s'y fier.
 
@@ -97,25 +144,16 @@ def _verdict(projection: dict, con) -> dict | None:
 
     horizons = fa.by_horizon(fa.evaluate(
         fa.read().query("kind == 'retro'"), q.transactions_run_rate(con)))
-    row = horizons[horizons["horizon"] == horizon]
-    reliability = None if row.empty else {
-        "horizon": horizon,
-        "direction": round(float(row["direction"].iloc[0]), 3),
-        "mape": round(float(row["mape"].iloc[0]), 2),
-        "naive_mape": round(float(row["naive_mape"].iloc[0]), 2),
-        "n": int(row["n"].iloc[0]),
-    }
+    reliability = _fiabilite(horizons, horizon)
 
     # Le seuil de 1,5 % n'est pas cosmétique : l'erreur du modèle à six mois est de
     # l'ordre de 5,7 %, donc annoncer une variation plus petite que ça reviendrait à
     # commenter son propre bruit. En deçà, le verdict dit « stable » — et c'est une
     # information, pas une dérobade.
-    if abs(change) < 1.5:
-        sens, phrase = "stable", "devrait rester à peu près stable"
-    elif change > 0:
-        sens, phrase = "hausse", f"devrait progresser d'environ {abs(change):.0f} %"
-    else:
-        sens, phrase = "baisse", f"devrait reculer d'environ {abs(change):.0f} %"
+    sens = _sens(change)
+    phrase = {"stable": "devrait rester à peu près stable",
+              "hausse": f"devrait progresser d'environ {abs(change):.0f} %",
+              "baisse": f"devrait reculer d'environ {abs(change):.0f} %"}[sens]
 
     target = pd.Timestamp(point["date"])
     mois_cible = f"{MOIS_FR[target.month - 1]} {target.year}"
@@ -165,6 +203,8 @@ def _verdict(projection: dict, con) -> dict | None:
     # Les deux chiffres en une phrase (indicateurs seuls, puis avec la résorption) : lue
     # telle quelle par la page Prévision, reprise par l'accueil et la Synthèse.
     v["deux_lectures"] = deux_lectures(v)
+    # L'échéance des titres (accueil, Synthèse, Prévision, fiche) : la fin de l'année.
+    v["fin_annee"] = _fin_annee(series, horizon, base, horizons)
     return v
 
 

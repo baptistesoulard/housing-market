@@ -11000,7 +11000,88 @@
         "hi": 963022
       }
     ],
-    "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé."
+    "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.",
+    "fin_annee": {
+      "horizon": 14,
+      "target_month": "fin 2027",
+      "target_date": "2027-12-01",
+      "direction": "baisse",
+      "change_pct": -8.1,
+      "from_value": 947000,
+      "predicted": 870128,
+      "lo": 768546,
+      "hi": 962954,
+      "reliability": {
+        "horizon": 14,
+        "direction": 0.805,
+        "mape": 6.64,
+        "naive_mape": 11.15,
+        "n": 200
+      },
+      "pourquoi": {
+        "horizon": 14,
+        "depuis": {
+          "mois": "2026-10-01",
+          "valeur": 947000.0
+        },
+        "cible": {
+          "mois": "2027-12-01",
+          "valeur": 870127.878
+        },
+        "entrees": [
+          {
+            "cle": "kr",
+            "label": "taux de crédit",
+            "lag": 10,
+            "de": {
+              "mois": "2025-12-01",
+              "valeur": 2.99
+            },
+            "a": {
+              "mois": "2026-10-01",
+              "valeur": 3.23,
+              "reporte": true
+            },
+            "effet": -21965.5694
+          },
+          {
+            "cle": "ki",
+            "label": "intentions d'achat",
+            "lag": 2,
+            "de": {
+              "mois": "2026-08-01",
+              "valeur": -84.0
+            },
+            "a": {
+              "mois": "2026-11-01",
+              "valeur": -84.0,
+              "reporte": true
+            },
+            "effet": 0.0
+          },
+          {
+            "cle": "kc",
+            "label": "taux de chômage",
+            "lag": 0,
+            "de": {
+              "mois": "2026-07-01",
+              "valeur": 8.2
+            },
+            "a": {
+              "mois": "2026-07-01",
+              "valeur": 8.2,
+              "reporte": true
+            },
+            "effet": -0.0
+          }
+        ],
+        "ecart_actuel": 54906.5529,
+        "ecart_restant": 0.0,
+        "resorption": -54906.5529,
+        "part_court_terme": 0.0,
+        "ecart_depuis": "2025-06-01"
+      }
+    }
   },
   "benchmark": {
     "source": "FNAIM",

@@ -74,7 +74,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `page_archive.py` (suite) | aussi la comparaison des modèles de « Le modèle face au réel », lue dans l'instantané `data/comparaison_modeles.csv` |
 | `commun.py` | mise en forme FR (`pct`, `pt`, `milliers`, `abrege`, `mois_annee`), palette, chemins |
 | `mesures.py` | faits calculés une fois (stock neuf, taux de transformation, décomposition volume/mix/taille des m²) |
-| `verdict.py` | verdict du modèle et sa fiabilité, partagés par Synthèse, Prévision et accueil |
+| `verdict.py` | verdict du modèle, sa fiabilité et l'échéance des titres (`fin_annee`), partagés par Synthèse, Prévision et accueil |
 | `reperes.py` | **tout ce que rien ne régénère** : repères saisis à la main et mesures datées (relevés depuis moins de six mois, testé) |
 | `ecriture.py` | point d'écriture unique : arrondi à 9 chiffres significatifs, garde de contenu |
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
@@ -280,7 +280,12 @@ Détail et mesures : journal 06.
 - **Le régime se lit sur le CRÉDIT, pas sur l'OAT** (mesuré le 2026-12-06, journal 06 :
   l'OAT distingue bien moins les périodes où le modèle réussit) ; le mouvement de l'OAT est
   publié À CÔTÉ, comme ce que le crédit va faire.
-- **Le verdict vise un mois à six mois du LECTEUR** (`verdict.MOIS_DEVANT`), borné par
+- **Les titres visent la FIN DE L'ANNÉE SUIVANTE** (`verdict.fin_annee`, « fin 2027 » ; choix de
+  Baptiste, 2026-12-22, journal 05) : la même échéance sur l'accueil, la Synthèse, la fiche et
+  Prévision, avec SA fiabilité à côté ; c'est l'horizon d'un budget, pas un choix de fiabilité.
+  Le mois plus lointain de la projection ne se lit que sur /previsions. Le neuf s'arrête à son
+  dernier trimestre prévu et le nomme.
+- **Le verdict du modèle vise un mois à six mois du LECTEUR** (`verdict.MOIS_DEVANT`), borné par
   `HORIZON_MIN` (plancher gardé même depuis que la naïve est battue partout) et par `informative_months` (au-delà, la
   trajectoire se répète). Allonger l'horizon flatte la fiabilité : ce n'est jamais un motif.
 - **Pas de R² en carte de tête** (résidus autocorrélés) ; les écarts-types Newey-West
@@ -337,9 +342,9 @@ Détail et mesures : journal 06.
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil suit les questions du visiteur, pas le plan du site** (maquette « Quatre pages
   plus directes », validée le 2026-12-14) : la réponse sous le titre en deux colonnes,
-  l'ancien et le neuf (générées, une courbe et UN lien chacune ; 2026-12-22 ; le titre vise juin,
-  la phrase et la courbe vont jusqu'à fin d'année, `bout`), une bande des trois
-  autres marchés (une phrase chacun), le département, « Pourquoi s'y
+  l'ancien et le neuf (générées, une courbe et UN lien chacune ; seul le chiffre PRÉVU du titre est en
+  brique ; l'hypothèse de crédit et la FFB dans la phrase), quatre cases (prix de l'ancien,
+  crédit, non résidentiel, rénovation : `comparaisons.json`, `cases`), le département, « Pourquoi s'y
   fier » et « D'où viennent les chiffres » côte à côte, « Ce qui a changé récemment » (ancre
   `#revenir`, visée par le flux). Pas de catalogue des pages ni de cartes de tâches.
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
@@ -456,6 +461,13 @@ Détail et mesures : journal 06.
   locaux, qui ne dépendent pas de DVF. Les
   repères partagés avec la carte (par habitant, rang) viennent des MÊMES fonctions
   (`mesures.locaux_indicateurs`, `mesures.percentiles`). Pas de prévision régionalisée.
+- **La carte s'ouvre en trois boutons** (ventes, mises en chantier, prix), le catalogue derrière
+  « Tous les indicateurs » ; `?mesure=<clé>` en vise un. L'évolution des chantiers par territoire
+  est sur données BRUTES : son total France n'est pas celui, corrigé, de la page Neuf (dit sur la
+  carte). La page Neuf compte les régions avec la même mesure, sans classement.
+- **Un lien vers une section repliée l'ouvre** (`ouvrirRepliVise`) : l'ancre va sur le `<details>`
+  ou dans son contenu statique, jamais dans un `display()`.
+- **La fiche du mois tient sur UNE page A4** : après tout ajout, l'imprimer en PDF et compter.
 - **Carte des départements** (`carte.md`, `page_carte.py`, `carteDepartements` et
   `nuageDepartements` dans `hm.js`) : elle DÉCRIT, elle ne classe pas — pas de score, pas
   de « gagnants » (la porte Territoires a été manquée, journal 07 ; la page le montre).
@@ -487,7 +499,8 @@ Détail et mesures : journal 06.
   régime, comparaison des modèles et idées écartées de l'autre. Sur /previsions : chiffres
   arrondis, UNE seule mesure de fiabilité (plus, quand le modèle y perd, l'avertissement
   généré sur l'épisode en cours), aucun terme de statisticien. Une explication
-  nouvelle va sur la page Méthode. L'indicateur de tête vise le mois du VERDICT, et les
+  nouvelle va sur la page Méthode. L'indicateur de tête vise l'échéance des titres
+  (`verdict.fin_annee`), et les
   scénarios s'ajoutent à la prévision centrale, jamais au niveau d'aujourd'hui.
 - **Rien ne teste le RENDU.** Vérifier sur le site construit (`dist/`). Le panneau
   navigateur intégré, masqué, n'exécute aucune cellule (`document.hidden`) : importer

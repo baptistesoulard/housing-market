@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:26:25+00:00",
+  "generated_at": "2026-12-22T10:53:39+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -55,7 +55,7 @@
           "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 669951
+          "octets": 672931
         }
       ]
     },
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 241306
+          "octets": 243276
         },
         {
           "nom": "synthese.json",
@@ -402,7 +402,7 @@
           "contenu": "Les indicateurs comparés par la carte.",
           "producteurs": "DGFiP, SDES, INSEE",
           "format": "json",
-          "octets": 96912
+          "octets": 102898
         }
       ]
     }

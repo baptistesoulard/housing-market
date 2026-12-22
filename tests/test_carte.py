@@ -113,6 +113,18 @@ def test_carte_json_couvre_les_101_departements_et_suit_son_catalogue():
         assert m["periode"] and m["source"] and m["ref_libelle"], m["key"]
 
 
+def test_l_evolution_des_chantiers_est_celle_des_fiches():
+    """La carte et la fiche d'un département disent le même nombre de logements commencés."""
+    carte = _json(CARTE)
+    i = [m["key"] for m in carte["indicateurs"]].index("log_evol")
+    m = carte["indicateurs"][i]
+    assert m["echelle"] == "divergente" and m["ref_libelle"] == "France" and m["seuils"] == sorted(m["seuils"])
+    renseignes = [d for d in carte["departements"] if d["v"][i] is not None]
+    assert len(renseignes) == m["n"] and all(d["logements"] > 0 for d in renseignes)
+    page = (DATA.parent / "neuf.md").read_text(encoding="utf-8")
+    assert f"?mesure={m['key']}" in page, "le lien de la page Neuf vise une mesure du catalogue"
+
+
 def test_les_departements_hors_dvf_n_ont_aucune_mesure_dvf():
     """Hachurés sur la carte, « hors DVF » dans le tableau — jamais un zéro."""
     carte = _json(CARTE)

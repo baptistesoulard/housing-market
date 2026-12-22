@@ -48,9 +48,9 @@ display(html`<article class="hm-fiche">
   <table class="hm-fiche-table"><thead><tr><th>Marché</th><th>Niveau</th><th>Face à la normale</th><th>Et ensuite</th></tr></thead>
     <tbody>${F.lignes.map((l) => html`<tr><th scope="row">${l.nom}</th><td><b>${l.valeur}</b><small>${l.note}</small></td>
       <td>${l.ecart}</td><td>${l.ensuite}</td></tr>`)}</tbody></table>
-  ${A?.scenario.length ? html`<section><h3>Deux scénarios pour les ventes anciennes en ${A.fin.mois}</h3>
-    <div class="hm-fiche-scenarios">${scenario("Crédit inchangé", A.fin.pct, mille(A.fin.v))}
-      ${scenario("Crédit suivant l'OAT publiée", A.fin.pct_oat, `≈ ${mille(A.fin.v_oat, 10000)}`)}</div></section>` : ""}
+  ${A && A.bout.v_oat != null ? html`<section><h3>Deux scénarios pour les ventes anciennes ${A.bout.quand}</h3>
+    <div class="hm-fiche-scenarios">${scenario("Crédit inchangé", A.bout.pct, mille(A.bout.v))}
+      ${scenario("Crédit suivant l'OAT publiée", A.bout.pct_oat, `≈ ${mille(A.bout.v_oat, 10000)}`)}</div></section>` : ""}
   ${F.surveiller.length ? html`<section><h3>${["", "Un point", "Deux points", "Trois points"][F.surveiller.length] ?? "Points"} à surveiller</h3>
     <ol>${F.surveiller.map((p) => html`<li><strong>${p.titre}</strong> ${p.texte}</li>`)}</ol></section>` : ""}
   <footer class="hm-fiche-pied">Sources&nbsp;: Banque de France, IGEDD, SDES, INSEE, FFB. ${F.score ?? ""}
@@ -75,7 +75,7 @@ display(html`<article class="hm-fiche">
   border-bottom: 1px solid var(--hm-border); }
 .hm-fiche-table thead th { color: var(--hm-muted); font-weight: 600; }
 .hm-fiche-table td b { display: block; font-family: var(--hm-font-serif); font-size: 1.35rem; font-weight: 600; white-space: nowrap; }
-.hm-fiche-table td small { color: var(--hm-muted); font-size: 0.875rem; }
+.hm-fiche-table td small { white-space: nowrap; color: var(--hm-muted); font-size: 0.875rem; }
 .hm-fiche-scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .hm-fiche-scenarios .hm-face-carte { padding: 0.8rem 1.1rem; }
 .hm-fiche-scenarios .n { font-family: var(--hm-font-serif); font-size: 1.8rem; font-weight: 600; color: var(--hm-accent-text); }
@@ -101,6 +101,10 @@ display(html`<article class="hm-fiche">
   #observablehq-sidebar, #observablehq-sidebar-toggle, #observablehq-header, #observablehq-footer,
   #observablehq-toc, .hm-fiche-ecran, .hm-barre, h1, .hm-skip { display: none !important; }
   #observablehq-center { margin: 0 !important; padding: 0 !important; }
-  .hm-fiche { border: 0; padding: 0; max-width: none; margin: 0; gap: 18px; }
+  .hm-fiche { border: 0; padding: 0; max-width: none; margin: 0; gap: 13px; }
+  /* Six marchés, deux scénarios et le pied tiennent sur UNE page A4. */
+  .hm-fiche-table th, .hm-fiche-table td { padding: 0.35rem 0.8rem 0.35rem 0; }
+  .hm-fiche-table td small { display: block; line-height: 1.2; }
+  .hm-fiche-pied { padding-top: 6px; }
 }
 </style>

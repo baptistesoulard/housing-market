@@ -30,10 +30,25 @@ def test_ecoulement():
 def test_titre_prevision_baisse_hausse_stable():
     nb = " "
     assert R.titre_prevision(65283, 60910, "fin septembre 2027") == \
-        f"Environ 61{nb}000 ventes de logements neufs aux particuliers sur quatre trimestres à fin septembre 2027, " \
+        f"Les ventes aux particuliers reculeraient{nb}: 61{nb}000 attendues à fin septembre 2027, " \
         f"contre 65{nb}000 aujourd'hui."
-    assert R.titre_prevision(65000, 70000, "fin septembre 2027").startswith(f"Environ 70{nb}000")
-    assert R.titre_prevision(65000, 65800, "fin septembre 2027").startswith("Les ventes de logements neufs aux particuliers devraient rester proches")
+    assert R.titre_prevision(65000, 70000, "fin septembre 2027").startswith(f"Les ventes aux particuliers progresseraient{nb}: 70{nb}000")
+    assert R.titre_prevision(65000, 65800, "fin septembre 2027").startswith("Les ventes aux particuliers devraient rester proches")
+
+
+def test_les_regions_se_comptent_dans_le_sens_le_plus_repandu():
+    assert R.titre_regions([("A", 5), ("B", 3), ("C", -1)]) == "Les chantiers progressent sur un an dans 2 régions sur 3."
+    assert R.titre_regions([("A", -5), ("B", -3), ("C", 1)]) == "Les chantiers reculent sur un an dans 2 régions sur 3."
+    assert R.titre_regions([("A", 5)]).endswith("dans toutes les régions.")
+    t = R.phrase_regions([("Bretagne", 5, 2), ("Occitanie", 4, -9), ("Corse", -3, -20)])
+    assert t.startswith("Une seule recule") and "Mais une seule dépasse sa normale 2010-19" in t
+    t = R.phrase_regions([("Bretagne", -5, -2), ("Occitanie", -4, -9)])
+    assert "Mais" not in t and t.endswith("Aucune ne dépasse sa normale 2010-19.")
+
+
+def test_la_phrase_de_surface_se_tait_quand_les_effets_se_contrarient():
+    assert R.phrase_surface(-26, -17, "2010-19").startswith("Sur les 26\u00a0% de surface perdus")
+    assert R.phrase_surface(-5, 3, "2010-19") is None and R.phrase_surface(-5, -8, "2010-19") is None
 
 
 def test_phrase_moteur_signe_du_mouvement_de_l_oat():

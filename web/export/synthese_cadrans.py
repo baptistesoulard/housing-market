@@ -81,6 +81,13 @@ def _normale(serie: dict[str, float]) -> tuple[float, float]:
     return statistics.mean(ref), statistics.pstdev(ref)
 
 
+def _ecart_affiche(niveau: str) -> str | None:
+    """« 26 % sous la normale 2010-19 » → « −26 % » : l'écart de la fiche est celui de la phrase,
+    pas un second calcul (moyenne des cumuls, pas celle de `level_context`) qui disait −27 %."""
+    m = re.match(r"(\d+) % (sous|au-dessus)", niveau or "")
+    return m and f"{'−' if m[2] == 'sous' else '+'}{m[1]} %"
+
+
 def _tendance(serie: dict[str, float]) -> list[list]:
     return [[d, serie[d]] for d in sorted(serie)[-(NB_MOIS_TENDANCE + 1):]]
 
@@ -244,7 +251,8 @@ def _autre(r: dict, mu: float, sd: float, texte: str) -> dict:
 
 
 def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
-               reperes_ancien: list | None = None, repere_neuf: dict | None = None) -> dict:
+               reperes_ancien: list | None = None, repere_neuf: dict | None = None,
+               fin_ancien: dict | None = None) -> dict:
     marches = synthese["marches"]
     ventes = _serie((p["date"], p["v"]) for p in marches[2]["spark"])
     fin = max(ventes)
@@ -275,7 +283,8 @@ def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
                         "status": m.get("status"),
                         "phrase": phrase_marche(m.get("status"), m["rythme"], m["niveau"]),
                         "ecart_types": _ecarts_types(z),
-                        "ecart_court": _signe((serie[max(serie)] / mu - 1) * 100, 0, " %"),
+                        "ecart_court": _ecart_affiche(m["niveau"])
+                                       or _signe((serie[max(serie)] / mu - 1) * 100, 0, " %"),
                         "tendance": _tendance(serie), "normale": mu,
                         "lien": {"label": label, "path": path}})
     # ---- le neuf en MISES EN CHANTIER (cumul 12 mois), les ventes dans la phrase ---------
@@ -359,13 +368,17 @@ def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
 
     # ---- les projections posées sur les lignes de marché (ancien et crédit seulement) ---
     par = {c["cle"]: c for c in cadrans}
-    if prevision:
+    if fin_ancien:
+        # À la fin de l'année, l'échéance des titres et celle des autres prévisionnistes
+        # (2026-12-22) ; l'autre chemin de crédit dans le texte, jamais sur la jauge.
         mu_a, sd_a = _normale(_serie((p["date"], p["v"]) for p in marches[2]["spark"]))
+        F = fin_ancien
+        niveau = f"{milliers(round(F['v'], -3))} {F['quand']}"
+        autre = ("" if F["v_oat"] is None else
+                 f", {milliers(round(F['v_oat'], -4))} s'il suit les taux de marché")
         par["ancien"]["projection"] = {
-            "z": (prevision["valeur"] - mu_a) / sd_a, "mois": prevision["mois"],
-            "texte": f"Baromètre\u00a0: {milliers(round(prevision['valeur']) * 1000)} en "
-                     f"{prevision['mois']}, à taux de crédit inchangé",
-            "fiche": f"{milliers(round(prevision['valeur']) * 1000)} en {prevision['mois']}"}
+            "z": (F["v"] / 1000 - mu_a) / sd_a, "mois": F["label"],
+            "texte": f"Baromètre\u00a0: {niveau} à taux de crédit inchangé{autre}", "fiche": niveau}
         par["ancien"]["autres"] = [
             _autre(r, mu_a, sd_a, f"{milliers(r['lo'])} en {r['annee']}"
                    + (f", {r['hypothese']}" if r.get("hypothese") else ""))
@@ -395,6 +408,15 @@ def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
     # Ordre de lecture validé le 2026-12-14 (la rénovation, cinquième, le 2026-12-22).
     cadrans = [par[k] for k in ("credit", "ancien", "neuf", "locaux", "renovation") if k in par]
     par["locaux"]["pied"] = "Le Baromètre ne publie pas de prévision sur ce marché."
+    # Ce que la FFB attend de l'ACTIVITÉ (un volume de travaux) : dit sous la jauge, sans point
+    # dessus, parce que ce n'est ni notre série ni son unité.
+    for x in (repere_neuf or {}).get("marches", []):
+        if x.get("cle") in par:
+            evo = _signe(x["evolution_pct"], 0 if x["evolution_pct"] == int(x["evolution_pct"]) else 1, " %")
+            par[x["cle"]]["autres"] = [{
+                "court": repere_neuf["court"], "url": repere_neuf["url"], "annee": repere_neuf["annee"],
+                "texte": (f"activité {evo} en {repere_neuf['annee']}"
+                          + (f", {x['detail']}" if x.get("detail") else "")).replace(" %", "\u00a0%")}]
 
     # ---- la carte : ce que les cadrans ne montrent pas ---------------------------------
     lignes = [
@@ -409,5 +431,7 @@ def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
                lambda v: _signe(v, 0, ""), colonnes),
     ]
     return {"bornes_z": list(BORNES_Z), "ref_label": f"{REF[0]}-{str(REF[1])[2:]}",
-            "titre": titre(cadrans), "pages": titres_pages(list(par.values())), "cadrans": cadrans, "prevision": prevision, "courbe": courbe, "horizon": horizon,
+            "titre": titre(cadrans), "pages": titres_pages(list(par.values())), "cadrans": cadrans,
+            # Hors des lignes affichées : la fiche du mois le reprend (2026-12-22).
+            "neuf_m2": par.get("neuf_m2"), "prevision": prevision, "courbe": courbe, "horizon": horizon,
             "carte": {"colonnes": [_mois(d) for d in colonnes], "lignes": lignes}}

@@ -6,10 +6,10 @@ toc: false
 ```js
 import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
         filterYears, sumByType, withCsvExport, cadreGraphique, dernierPoint,
-        nf0, nf1, fmtMonthFR, TIP, Plot, picto} from "./components/hm.js";
+        nf0, nf1, fmtMonthFR, TIP, Plot, picto, svg, ouvrirRepliVise} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
-import {series, ui, donnees} from "./components/theme.js";
-import {courbeComparee, finsChantiers, legendeComparee, rythmeMensuel, mille} from "./components/comparaisons.js";
+import {series, ui, donnees, carte} from "./components/theme.js";
+import {rythmeMensuel, mille} from "./components/comparaisons.js";
 const neuf = await FileAttachment("./data/neuf.json").json();
 const cad = await FileAttachment("./data/synthese_cadrans.json").json();
 const U = cad.pages?.neuf ?? {};
@@ -61,48 +61,64 @@ const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.pe
 
 <div id="hm-period-slot"></div>
 
+<div id="prevision-chantiers"></div>
+
 ```js
-// Le volume : permis et chantiers en cumul sur 12 mois, normale 2010-19 en bande grise.
+// UN graphique de tête (maquette du 2026-12-22) : permis et chantiers en cumul sur 12 mois, normale
+// 2010-19 en bande grise, prévision des chantiers et sa fourchette, chiffre de la FFB sur son année.
+// Les permis n'ont pas de prévision : le site ne les prévoit pas.
+const FFB = CH?.reperes[0] ?? null;
 display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neuf.main_series.meta, view: "roll12",
-  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements",
-  // La prévision des chantiers, comme celle des ventes sur la page Ancien (2026-12-22) ; les permis
-  // n'en ont pas : le site ne les prévoit pas.
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements", zero: false,
   prevision: CH?.prevision.map((p) => ({...p, predicted: p.v})), previsionSerie: "Mises en chantier",
+  previsionFin: CH?.fin.mois.replace("septembre", "sept.").replace("décembre", "déc."),
+  reperes: FFB ? [{court: FFB.court, annee: FFB.annee, v: FFB.lo}] : [],
   width, filename: "marche-neuf", height: 400,
-  titre: "Logements autorisés et commencés sur douze mois",
-  sousTitre: `En milliers, corrigés des variations saisonnières${CH ? ` · prévision des chantiers en brique jusqu'à ${CH.fin.label}, avec sa fourchette` : ""}`,
-  legende: legendStatic(neuf.main_series.meta), source: neuf.main_series.source + ", séries CVS-CJO"}));
-if (CH) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href="#prevision-chantiers">Ce qui fait bouger la prévision →</a></p>`);
+  titre: `Logements autorisés et commencés sur douze mois${CH ? ", et prévision des chantiers" : ""}`,
+  sousTitre: "En milliers, corrigés des variations saisonnières · l'axe ne part pas de zéro",
+  legende: legendStatic([...neuf.main_series.meta, ...(CH ? [{name: "Prévision des chantiers et sa fourchette", color: donnees.prevision, dash: true}] : [])]),
+  source: neuf.main_series.source + ", séries CVS-CJO"}));
 ```
 
 ```js
-// Les ventes sous les chantiers, sur leur propre échelle : cumul de quatre trimestres. Deux séries de
-// natures différentes (particuliers, brut, nouvelle construction, depuis 1995 ; tous acquéreurs, CVS,
-// depuis 2018) : la figure le dit, aucune n'est raccordée à l'autre.
-const VL = PV?.ventes_longues ?? null;
-if (VL) {
-  const rowsV = [
-    ...filterYears(VL.particuliers, rangeN).map((d) => ({date: d.date, series: "Particuliers (nouvelle construction)", value: d.value})),
-    ...filterYears(VL.tous, rangeN).map((d) => ({date: d.date, series: "Tous acquéreurs (depuis 2018)", value: d.value})),
-  ];
-  display(multiLine({rows: rowsV,
-    meta: [{name: "Particuliers (nouvelle construction)", color: series.ink},
-           {name: "Tous acquéreurs (depuis 2018)", color: series.blue}],
-    yLabel: "Ventes sur quatre trimestres", valueFmt: (v) => nf0.format(v), width, height: 300,
-    filename: "neuf-ventes-longues", zero: true,
-    titre: "Ventes de logements neufs sur quatre trimestres",
-    sousTitre: "Réservations des promoteurs, en logements · particuliers depuis 1995, tous acquéreurs depuis 2018 · France",
-    source: "SDES, ECLN (particuliers : données brutes ; tous acquéreurs : CVS-CJO)"}));
+// Trois blocs courts : où mène la prévision, le rythme derrière le cumul, jusqu'où s'y fier.
+// Titres et phrases GÉNÉRÉS (redaction_comparaisons.blocs_neuf).
+if (CH) display(html`<div class="hm-trois">${CH.blocs.map((b) => html`<section><h2>${b.titre}</h2><p>${b.texte}</p>
+  ${b.lien ? html`<a class="hm-lien-fort" href=${b.vers}>${b.lien} →</a>` : ""}</section>`)}</div>`);
+```
+
+```js
+// Où les chantiers repartent : les régions, du plus gros volume au plus petit. Les cumuls
+// départementaux additionnés, bruts ; un tableau, pas un classement de « gagnants ».
+const REG = neuf.regions ?? null;
+const pctR = (v) => { const r = Math.round(v); return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r)}\u00a0%`; };
+if (REG) {
+  const ech = Math.max(...REG.lignes.map((r) => Math.abs(r.evol)), 1), L = 84, neg = Math.min(0, ...REG.lignes.map((r) => r.evol));
+  const x = (v) => (v - neg) / (ech - neg) * L;
+  const barre = (v) => svg`<svg width=${L + 2} height="10" aria-hidden="true"><line x1=${x(0)} x2=${x(0)} y1="0" y2="10" stroke=${ui.subtle}></line>
+    <rect x=${Math.min(x(0), x(v))} y="1" width=${Math.abs(x(v) - x(0))} height="8" fill=${v < 0 ? carte.divergente[1] : carte.divergente[5]}></rect></svg>`;
+  const table = (lignes) => html`<table class="hm-regions"><thead><tr><th>Région</th><th>Logements commencés</th><th class="barre"></th><th>Sur un an</th><th>Face à 2010-19</th></tr></thead>
+    <tbody>${lignes.map((r) => html`<tr><th scope="row">${r.nom}</th><td>${mille(r.n, 100)}</td><td class="barre">${barre(r.evol)}</td>
+      <td class="evol">${pctR(r.evol)}</td><td>${pctR(r.ecart)}</td></tr>`)}</tbody></table>`;
+  const replies = REG.lignes.filter((r) => r.replie);
+  display(html`<section class="hm-ecran hm-ecran--bordure hm-ecran--haut" id="regions">
+    <div><h2 class="hm-ecran-titre">${REG.titre}</h2>
+      <p>${REG.phrase}</p>
+      <p class="hm-lead-court">Douze mois jusqu'à ${REG.jusqua} · ${REG.source}. Le total peut donc différer un peu du chiffre national corrigé.</p>
+      <a class="hm-lien-fort" href="/carte?mesure=log_evol">La carte par département →</a></div>
+    <div>${table(REG.lignes.filter((r) => !r.replie))}
+      ${replies.length ? html`<details><summary>Corse et outre-mer</summary>${table(replies)}</details>` : ""}</div>
+  </section>`);
 }
 ```
 
 ```js
 // En m² : la conclusion de la décomposition, et la surface commencée de chaque segment.
 const nomSegment = (l) => l.split(",")[0];
-if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran">
+if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran hm-ecran--bordure">
   <div><h2 class="hm-ecran-titre">${DCc.titre}</h2>
-    <p>${DCc.phrase}</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Le calcul : volume, mélange, taille →</a></div>
+    <p>${DCc.courte ?? DCc.phrase}</p>
+    <a class="hm-lien-fort" href="#calcul-m2">Le calcul : volume, mélange, taille →</a></div>
   <div class="hm-prix-lignes">${neuf.segments_m2.map((k) => html`<div class="hm-prix-ligne"><span>${nomSegment(k.label)}</span>
     <span><b>${k.value}</b> <small>${k.delta.replace("-", "−")}</small></span></div>`)}
     <p class="hm-lead-court">m² commencés sur douze mois, et leur évolution sur un an.</p></div>
@@ -110,73 +126,15 @@ if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran">
 ```
 
 ```js
-// Du permis au chantier : le taux de transformation, face à sa moyenne.
-if (TR) display(html`<section class="hm-ecran">
-  <div><h2 class="hm-ecran-titre">${TR.titre}</h2>
-    <p>Les mises en chantier des douze derniers mois rapportées aux permis de la même période.
-    C'est un indicateur de régime, pas une prévision : mesurée, l'avance des permis sur les
-    chantiers ne tient pas dans cette série.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Pourquoi les permis ne prévoient pas les chantiers →</a></div>
-  <figure>${courbeTransformation(Math.min(width, 620))}</figure>
-</section>`);
-```
-
-<div id="prevision-chantiers"></div>
-
-```js
-// La prévision des mises en chantier : portée par les ventes (qui les précèdent) et par les taux.
-// Une seule phrase d'erreur ici ; les tableaux de fiabilité sont sous « Aller plus loin ».
-const phraseErreur = (P) => { const f = P.fiabilite.find((x) => x.plage.startsWith("7")); return f ? html`<p><strong>À cette
-  échéance, l'erreur moyenne est de ${nf1.format(f.erreur)}&nbsp;%</strong>, contre ${nf1.format(f.erreur_naive)}&nbsp;% en
-  reconduisant le dernier chiffre.</p>` : ""; };
-const FFB = CH?.reperes[0] ?? null;
-if (PC && CH) display(html`<section class="hm-ecran">
-  <div><h2 class="hm-ecran-titre">${PC.titre}</h2>
-    <p>${PC.moteur}${PC.dernier_mois ? ` ${PC.dernier_mois}` : ""}</p>
-    ${PC.oat_recente ? html`<p>${PC.oat_recente}</p>` : ""}
-    ${phraseErreur(PC)}
-    ${FFB ? html`<p>La <a href=${FFB.url}>${FFB.court}</a> attend ${mille(FFB.lo)} pour l'année ${FFB.annee}.
-      <a href="./previsions-comparees">Pourquoi cet écart</a></p>` : ""}
-    <a class="hm-lien-fort" href="#aller-plus-loin">Jusqu'où s'y fier, comment elle est construite →</a></div>
-  <figure>${resize((w) => courbeComparee(CH, w, {depuis: "2019-01-01", height: 330, repereDessous: true, fins: finsChantiers(CH),
-      fichier: "neuf-prevision-chantiers", aria: "Logements commencés sur douze mois, prévision du Baromètre et chiffre de la FFB"}))}
-    ${legendeComparee({reperes: Boolean(FFB)})}
-    <figcaption>Logements commencés, cumul de douze mois · ${PC.source}</figcaption></figure>
-</section>`);
-```
-
-```js
-// Le rythme MENSUEL derrière le cumul (demande de Baptiste, 2026-12-22) : un plateau sur douze
-// mois peut cacher des mois qui ralentissent déjà.
-if (CH?.mensuel?.length) display(html`<section class="hm-ecran" id="rythme-mensuel">
-  <div><h2 class="hm-ecran-titre">${CH.phrase_mensuel.split(". ")[0].replace(/\.$/, "")}.</h2>
-    <p>${CH.phrase_mensuel.split(". ").slice(1).join(". ")} La prévision porte sur le cumul&nbsp;; le
-    rythme de chaque trimestre s'en déduit, il est donc moins sûr que le cumul lui-même.</p></div>
-  <figure>${resize((w) => rythmeMensuel(CH, w))}
-    <figcaption>Logements commencés par mois, moyenne du trimestre · SIT@DEL (SDES), CVS-CJO ; calcul du site</figcaption></figure>
-</section>`);
-```
-
-```js
-// La commercialisation (ECLN) : le délai d'écoulement du stock, face à sa moyenne.
-if (e) display(html`<section class="hm-ecran">
-  <div><h2 class="hm-ecran-titre">${e.titre}</h2>
-    <p>Le temps qu'il faudrait pour vendre le stock des promoteurs au rythme actuel des
-    réservations. Un stock qui ne part plus retarde le lancement des programmes suivants.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Stock, réservations et prix →</a></div>
-  <figure>${eclnDelai(Math.min(width, 620))}</figure>
-</section>`);
-```
-
-```js
-// La prévision des ventes : cumul de quatre trimestres, fourchette à 80 %.
-// Titre, moteur et chiffres GÉNÉRÉS (neuf_prevision.json) ; le texte autour ne dit aucun chiffre.
-if (PV) display(html`<section class="hm-ecran" id="prevision-ventes">
+// Les ventes : leur prévision et le stock qui les freine, en un seul écran. Titres GÉNÉRÉS
+// (neuf_prevision.json, redaction_neuf) ; le texte autour ne dit aucun chiffre.
+const phraseErreur = (P) => { const f = P.fiabilite.find((x) => x.plage.startsWith("7")); return f ? html`<p><strong>${nf1.format(f.erreur)}&nbsp;%
+  d'erreur moyenne</strong> à cette échéance, contre ${nf1.format(f.erreur_naive)}&nbsp;% en reconduisant le dernier chiffre.</p>` : ""; };
+if (PV) display(html`<section class="hm-ecran hm-ecran--bordure" id="prevision-ventes">
   <div><h2 class="hm-ecran-titre">${PV.titre}</h2>
-    <p>${PV.moteur}</p>
-    ${PV.oat_recente ? html`<p>${PV.oat_recente}</p>` : ""}
+    ${e ? html`<p>${e.titre} Un stock qui ne part plus retarde le lancement des programmes suivants.</p>` : ""}
     ${phraseErreur(PV)}
-    <a class="hm-lien-fort" href="#aller-plus-loin">Jusqu'où s'y fier, comment elle est construite →</a></div>
+    <a class="hm-lien-fort" href="#commercialisation">Stock, réservations et prix →</a></div>
   <figure>${courbePrevisionVentes(Math.min(width, 620))}</figure>
 </section>`);
 ```
@@ -256,7 +214,7 @@ function courbePrevision(P, w, o) {
 const courbePrevisionVentes = (w) => courbePrevision(PV, w, {
   titre: "Ventes de logements neufs sur quatre trimestres, et prévision",
   sousTitre: "Réservations aux particuliers, nouvelle construction, cumul de quatre trimestres · France",
-  yLabel: "Ventes sur quatre trimestres", fichier: "neuf-prevision-ventes", depuis: "2021-10-01"});
+  yLabel: "Ventes sur quatre trimestres", fichier: "neuf-prevision-ventes", depuis: "2015-01-01"});
 ```
 
 ```js
@@ -306,9 +264,49 @@ function eclnPrix() {
 ```
 
 
+```js
+// Les liens de la page mènent à des sections repliées : l'adresse les ouvre.
+ouvrirRepliVise(invalidation);
+```
+
 ## Aller plus loin
 
 <div class="hm-replis">
+
+<details id="rythme-mensuel">
+<summary>Le rythme mensuel des chantiers</summary>
+
+```js
+// Un plateau sur douze mois peut cacher des mois qui ralentissent déjà (question de Baptiste, 2026-12-22).
+if (CH?.mensuel?.length) display(html`<div><p>${CH.phrase_mensuel} La prévision porte sur le cumul&nbsp;; le
+  rythme de chaque trimestre s'en déduit, il est donc moins sûr que le cumul lui-même.</p>
+  <figure>${resize((w) => rythmeMensuel(CH, w))}
+    <figcaption>Logements commencés par mois, moyenne du trimestre · SIT@DEL (SDES), CVS-CJO ; calcul du site</figcaption></figure></div>`);
+```
+
+</details>
+
+<details>
+<summary>Ce qui fait bouger ces deux prévisions</summary>
+
+```js
+if (PC) display(html`<div><p><strong>Les chantiers.</strong> ${PC.titre} ${PC.moteur}${PC.dernier_mois ? ` ${PC.dernier_mois}` : ""} ${PC.oat_recente ?? ""}</p></div>`);
+if (PV) display(html`<div><p><strong>Les ventes.</strong> ${PV.moteur} ${PV.oat_recente ?? ""}</p></div>`);
+```
+
+</details>
+
+<details>
+<summary>Les chantiers rapportés aux permis</summary>
+
+```js
+// Le taux de transformation, face à sa moyenne.
+if (TR) display(html`<div><p><strong>${TR.titre}</strong> Les mises en chantier des douze derniers mois rapportées aux
+  permis de la même période&nbsp;: un indicateur de régime, pas une prévision. Mesurée, l'avance des permis sur les
+  chantiers ne tient pas dans cette série (voir plus bas).</p>${courbeTransformation(Math.min(width, 900))}</div>`);
+```
+
+</details>
 
 <details>
 <summary>Les courbes en cumul sur 6 ou 3 mois, ou mois par mois, par type de logement</summary>
@@ -391,6 +389,8 @@ ${ivSection()}
 
 <details>
 <summary>Logements et m², et le calcul volume, mélange, taille</summary>
+
+<div id="calcul-m2"></div>
 
 <div class="hm-caption">Un fabricant de matériaux vend au mètre carré, pas au logement. Les deux unités ne bougent pas ensemble : quand la construction glisse de la maison vers l'immeuble et les résidences, le nombre de logements résiste mieux que la surface. Tous types de logement, quelle que soit la sélection plus haut.</div>
 
@@ -496,7 +496,9 @@ if (DC) display(sfTypes());
 </details>
 
 <details>
-<summary>La commercialisation : stock, réservations par acquéreur et prix</summary>
+<summary>Délai d'écoulement du stock, réservations par acquéreur, prix, et les ventes depuis 1995</summary>
+
+<div id="commercialisation"></div>
 
 ${e ? cardGrid(e.kpis, (k) => kpiCard({label: k.label, value: k.value, subs: k.subs})) : ""}
 
@@ -505,7 +507,25 @@ ${e ? cardGrid(e.kpis, (k) => kpiCard({label: k.label, value: k.value, subs: k.s
   ${e ? eclnCat() : ""}
 </div>
 
+${e ? eclnDelai(Math.min(width, 900)) : ""}
+
 ${e ? eclnPrix() : ""}
+
+```js
+// Deux séries de natures différentes (particuliers, brut, nouvelle construction, depuis 1995 ; tous
+// acquéreurs, CVS, depuis 2018) : la figure le dit, aucune n'est raccordée à l'autre.
+const VL = PV?.ventes_longues ?? null;
+if (VL) display(multiLine({rows: [
+    ...filterYears(VL.particuliers, rangeN).map((d) => ({date: d.date, series: "Particuliers (nouvelle construction)", value: d.value})),
+    ...filterYears(VL.tous, rangeN).map((d) => ({date: d.date, series: "Tous acquéreurs (depuis 2018)", value: d.value}))],
+  meta: [{name: "Particuliers (nouvelle construction)", color: series.ink},
+         {name: "Tous acquéreurs (depuis 2018)", color: series.blue}],
+  yLabel: "Ventes sur quatre trimestres", valueFmt: (v) => nf0.format(v), width, height: 300,
+  filename: "neuf-ventes-longues", zero: true,
+  titre: "Ventes de logements neufs sur quatre trimestres",
+  sousTitre: "Réservations des promoteurs, en logements · particuliers depuis 1995, tous acquéreurs depuis 2018 · France",
+  source: "SDES, ECLN (particuliers : données brutes ; tous acquéreurs : CVS-CJO)"}));
+```
 
 ${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter} · Source : SDES — ECLN (CVS-CJO).</div>` : ""}
 
@@ -513,6 +533,8 @@ ${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter}
 
 <details>
 <summary>Jusqu'où se fier à ces deux prévisions</summary>
+
+<div id="fiabilite-neuf"></div>
 
 ```js
 // L'erreur de la rétro-simulation face à la reconduction du dernier chiffre, chantiers et ventes

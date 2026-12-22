@@ -4,7 +4,7 @@ toc: true
 ---
 
 ```js
-import {carteDepartements, nuageDepartements, formatMesure, cadreGraphique} from "./components/hm.js";
+import {carteDepartements, nf0, nuageDepartements, formatMesure, cadreGraphique} from "./components/hm.js";
 const geo = await FileAttachment("./data/departements-geo.json").json();
 import {rechercheDepartement} from "./components/departement.js";
 const data = await FileAttachment("./data/carte.json").json();
@@ -30,14 +30,14 @@ display(picto("carte", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-pag
 <div class="hm-page-une" hidden></div>
 
 ```js
-// Le titre GÉNÉRÉ depuis carte.json : la même phrase est écrite au build pour les robots
-// (scripts/chapeaux.mjs), et retirée ici.
-const iVentes = data.indicateurs.findIndex((m) => m.key === "evol_ventes");
-const ventes = data.departements.map((d) => d.v[iVentes]).filter((v) => v != null);
-if (ventes.length) {
-  display(html`<p class="hm-une">Les ventes progressent sur un an dans ${ventes.filter((v) => v > 0).length} départements sur ${ventes.length}.</p>`);
-  document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
-}
+// Le titre GÉNÉRÉ depuis carte.json, pour la mesure affichée : celui des ventes est écrit au build
+// pour les robots (scripts/chapeaux.mjs), et retiré ici.
+const SUJETS = {evol_ventes: "Les ventes", log_evol: "Les mises en chantier"};
+const renseignees = data.departements.map((d) => d.v[RANG_MESURE.get(mesure.key)]).filter((v) => v != null);
+display(html`<p class="hm-une">${SUJETS[mesure.key] && renseignees.length
+  ? `${SUJETS[mesure.key]} progressent sur un an dans ${renseignees.filter((v) => v > 0).length} départements sur ${renseignees.length}.`
+  : `${mesure.label}, par département.`}</p>`);
+document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
 <p class="hm-lead-court">Les départements côte à côte : ce que coûte un mètre carré, comment les
@@ -58,15 +58,57 @@ function valeursDe(m) {
     {nom: d.nom, couvert: d.couvert, v: d.v[i], p: d.p[i]}]));
 }
 
+const parCle = (k) => MESURES.find((m) => m.key === k);
+// Une adresse peut viser une mesure (« /carte?mesure=log_evol », lien de la page Neuf).
+const demandee = parCle(new URL(location.href).searchParams.get("mesure"));
 const mesureInput = Inputs.select(MESURES, {label: "Mesure affichée",
-  format: (m) => m.label, value: MESURES[iVentes] ?? MESURES[0]});
+  format: (m) => m.label, value: demandee ?? parCle("evol_ventes") ?? MESURES[0]});
+
+// Trois mesures en un geste, le catalogue derrière « Tous les indicateurs » (maquette du
+// 2026-12-22). Les boutons écrivent dans la liste, qui reste la source de vérité.
+const DIRECTS = [["Ventes anciennes", "evol_ventes"], ["Mises en chantier", "log_evol"], ["Prix", "prix_m2"]]
+  .filter(([, k]) => parCle(k));
+const boutons = DIRECTS.map(([nom, k]) => Object.assign(html`<button type="button">${nom}</button>`, {onclick: () => {
+  mesureInput.value = parCle(k); mesureInput.dispatchEvent(new Event("input", {bubbles: true})); montrerListe(false); }}));
+const tous = Object.assign(html`<button type="button">Tous les indicateurs</button>`, {onclick: () => montrerListe(true)});
+function montrerListe(ouverte) {
+  mesureInput.hidden = !ouverte;
+  const k = mesureInput.value.key;
+  boutons.forEach((b, i) => b.setAttribute("aria-pressed", String(!ouverte && DIRECTS[i][1] === k)));
+  tous.setAttribute("aria-pressed", String(ouverte));
+}
+montrerListe(!DIRECTS.some(([, k]) => k === mesureInput.value.key));
+```
+
+```js
 const mesure = Generators.input(mesureInput);
 ```
+
+<div class="hm-montrer" role="group" aria-label="Mesure affichée sur la carte">Montrer ${boutons} ${tous}</div>
 
 <div class="hm-carte-choix" id="votre-departement">${mesureInput}${rechercheDepartement(annuaireDep.departements)}</div>
 
 ```js
 const fmtMesure = formatMesure(mesure.unite);
+// Le panneau : la France, puis le département survolé, avec le nombre derrière la variation.
+const PETIT = 1000;   // logements commencés par an : dessous, un seul programme fait la variation
+const panneau = html`<div class="hm-carte-repere" aria-live="polite"></div>`;
+const valeurDe = (d, k) => d.v[RANG_MESURE.get(k)];
+function montrerDep(code) {
+  const d = data.departements.find((x) => x.code === code), v = d && valeurDe(d, mesure.key);
+  panneau.replaceChildren(...(d ? html`<div><h3>${d.nom}</h3>
+    <p class="n">${v == null ? "non renseigné" : fmtMesure(v)}</p>
+    <p>${mesure.label}${mesure.ref != null ? ` (${mesure.ref_libelle} : ${fmtMesure(mesure.ref)})` : ""}</p>
+    ${mesure.key === "log_evol" && d.logements != null ? html`<p><b>${nf0.format(d.logements)}</b> logements commencés sur douze
+      mois${valeurDe(d, "log_ecart") == null ? "" : `, ${fmtMesure(Math.round(valeurDe(d, "log_ecart")))} face à 2010-19`}.</p>
+      ${d.logements < PETIT ? html`<p>Moins de ${nf0.format(PETIT)} logements par an&nbsp;: un seul programme suffit à faire bouger ce chiffre.</p>` : ""}` : ""}
+    <p><a href=${`/departement/${d.code}`}>Voir la fiche →</a></p></div>`
+  : html`<div>${mesure.ref != null ? html`<h3>France</h3><p class="n">${fmtMesure(mesure.ref)}</p>
+      <p>${mesure.ref_libelle === "France" ? "valeur nationale" : mesure.ref_libelle}</p>` : ""}
+    <p>Passez sur un département pour lire son chiffre&nbsp;; un clic ouvre sa fiche.</p>
+    ${mesure.note ? html`<p>Note&nbsp;: ${mesure.note}.</p>` : ""}</div>`).childNodes);
+}
+montrerDep(null);
 // Une carte n'a pas de « dernier point » au sens d'une courbe : sa date, c'est la période
 // de la mesure, qui va donc dans le sous-titre — avec le repère et le nombre de
 // départements renseignés, pour qu'une capture de la carte se lise seule.
@@ -74,18 +116,16 @@ display(cadreGraphique({
   titre: `${mesure.label}, par département`,
   sousTitre: `${mesure.periode}${mesure.ref != null ? ` · ${mesure.ref_libelle} : ${fmtMesure(mesure.ref)}` : ""} · ${mesure.n} départements renseignés`,
   source: `${mesure.source} ; fond de carte Etalab (IGN Admin Express), Licence ouverte 2.0`,
-  children: html`<div class="hm-carte-duo">${carteDepartements({geo, valeurs: valeursDe(mesure), mesure, width: width > 860 ? Math.min(width - 270, 680) : width})}
-    ${mesure.ref != null ? html`<div class="hm-carte-repere"><h3>France</h3><p class="n">${fmtMesure(mesure.ref)}</p>
-      <p>${mesure.ref_libelle === "France" ? "valeur nationale" : mesure.ref_libelle}</p>
-      <p>Choisissez un département sur la carte ou dans le champ de recherche pour lire sa fiche.</p>
-      ${mesure.note ? html`<p>Note&nbsp;: ${mesure.note}.</p>` : ""}</div>` : ""}</div>`}));
-if (mesure.note && mesure.ref == null) display(html`<div class="hm-meta">Note : ${mesure.note}.</div>`);
+  children: html`<div class="hm-carte-duo">${carteDepartements({geo, valeurs: valeursDe(mesure), mesure, seuils: mesure.seuils ?? null,
+      // Le dernier département lu reste au panneau : son lien doit pouvoir s'atteindre.
+      survol: (code) => { if (code) montrerDep(code); }, width: width > 860 ? Math.min(width - 270, 680) : width})}
+    ${panneau}</div>`}));
 ```
 
 <div class="hm-caption">
 Une teinte unique, du clair au foncé, pour une grandeur : chaque classe regroupe à peu près
 autant de départements. Deux teintes de part et d'autre d'un gris pour une évolution : brique en
-baisse, bleu en hausse, gris autour de zéro. Aucune couleur ne dit « bien » ou « mal ». Les
+baisse, bleu en hausse, gris quand presque rien ne bouge. Aucune couleur ne dit « bien » ou « mal ». Les
 départements sans valeur sont hachurés. L'outre-mer est en encarts, hors échelle, et Paris et la
 petite couronne sont agrandis au nord-est.
 </div>

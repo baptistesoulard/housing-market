@@ -277,10 +277,10 @@
         "path": "/ancien"
       },
       "projection": {
-        "z": 0.596226762,
-        "mois": "juin 2027",
-        "texte": "Baromètre : 888 000 en juin 2027, à taux de crédit inchangé",
-        "fiche": "888 000 en juin 2027"
+        "z": 0.440167338,
+        "mois": "fin 2027",
+        "texte": "Baromètre : 870 000 fin 2027 à taux de crédit inchangé, 860 000 s'il suit les taux de marché",
+        "fiche": "870 000 fin 2027"
       },
       "autres": [
         {
@@ -556,7 +556,15 @@
         "label": "Non résidentiel",
         "path": "/non-residentiel"
       },
-      "pied": "Le Baromètre ne publie pas de prévision sur ce marché."
+      "pied": "Le Baromètre ne publie pas de prévision sur ce marché.",
+      "autres": [
+        {
+          "court": "FFB",
+          "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
+          "annee": 2027,
+          "texte": "activité −4 % en 2027, et un peu plus de 19 M m² commencés"
+        }
+      ]
     },
     {
       "cle": "renovation",
@@ -678,9 +686,138 @@
       "lien": {
         "label": "Crédit et conjoncture",
         "path": "/macro"
-      }
+      },
+      "autres": [
+        {
+          "court": "FFB",
+          "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
+          "annee": 2027,
+          "texte": "activité −1,9 % en 2027, dont −2,6 % pour la rénovation énergétique"
+        }
+      ]
     }
   ],
+  "neuf_m2": {
+    "cle": "neuf_m2",
+    "nom": "Logement neuf",
+    "note": "de logements commencés sur un an",
+    "valeur": "24,2 M m²",
+    "rythme": "+11,9 % sur 3 mois vs les 3 précédents",
+    "niveau": "26 % sous la normale 2010-19",
+    "z": -2.83064278,
+    "z_niveau": -2.83064278,
+    "status": "up",
+    "phrase": "En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19.",
+    "ecart_types": "−2,8 écarts-types",
+    "ecart_court": "−26 %",
+    "tendance": [
+      [
+        "2024-10-01",
+        21.03
+      ],
+      [
+        "2024-11-01",
+        20.869
+      ],
+      [
+        "2024-12-01",
+        20.657
+      ],
+      [
+        "2025-01-01",
+        20.591
+      ],
+      [
+        "2025-02-01",
+        20.438
+      ],
+      [
+        "2025-03-01",
+        20.299
+      ],
+      [
+        "2025-04-01",
+        20.158
+      ],
+      [
+        "2025-05-01",
+        19.76
+      ],
+      [
+        "2025-06-01",
+        19.836
+      ],
+      [
+        "2025-07-01",
+        19.843
+      ],
+      [
+        "2025-08-01",
+        19.5
+      ],
+      [
+        "2025-09-01",
+        19.628
+      ],
+      [
+        "2025-10-01",
+        19.691
+      ],
+      [
+        "2025-11-01",
+        19.751
+      ],
+      [
+        "2025-12-01",
+        19.985
+      ],
+      [
+        "2026-01-01",
+        20.213
+      ],
+      [
+        "2026-02-01",
+        20.424
+      ],
+      [
+        "2026-03-01",
+        20.999
+      ],
+      [
+        "2026-04-01",
+        21.37
+      ],
+      [
+        "2026-05-01",
+        21.754
+      ],
+      [
+        "2026-06-01",
+        21.978
+      ],
+      [
+        "2026-07-01",
+        22.395
+      ],
+      [
+        "2026-08-01",
+        23.387
+      ],
+      [
+        "2026-09-01",
+        23.802
+      ],
+      [
+        "2026-10-01",
+        24.182
+      ]
+    ],
+    "normale": 32.9033417,
+    "lien": {
+      "label": "Logement neuf",
+      "path": "/neuf"
+    }
+  },
   "prevision": {
     "date": "2027-06-01",
     "mois": "juin 2027",

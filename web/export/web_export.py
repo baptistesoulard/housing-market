@@ -140,9 +140,10 @@ def main():
     cadrans = synthese_cadrans.construire(
         payloads["synthese"], payloads["macro"], chantiers,
         page_comparaisons.reperes_ancien(payloads["previsions"]),
-        page_comparaisons.repere_neuf_vivant(chantiers))
+        page_comparaisons.repere_neuf_vivant(chantiers),
+        page_comparaisons.fin_ancien(payloads["previsions"]))
     comparaisons = page_comparaisons.construire(payloads["synthese"], payloads["previsions"],
-                                                chantiers, cadrans, payloads["archive"])
+                                                chantiers, cadrans, payloads["archive"], payloads["ancien"])
     for nom, derive in (("synthese_cadrans", cadrans), ("comparaisons", comparaisons)):
         derive["period"] = period
         if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), derive):

@@ -335,12 +335,12 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-cle--point-nous, .hm-cle--point-autre { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--hm-bandeau-prevision); }
 .hm-cle--point-scenario { width: 11px; height: 11px; border: 2px solid var(--hm-bandeau-prevision); border-radius: 50%; background: transparent; }
 .hm-cle--point-autre { background: var(--hm-grey-line, #8A94A6); }
-.hm-chiffres-scenario { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .hm-chiffres-scenario .n { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.1; color: var(--hm-accent-text);
   margin: 0 0 0.2rem; white-space: nowrap; }
 .hm-chiffres-scenario p { margin: 0; }
 .hm-deux-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; align-items: start; margin: 1rem 0 2rem; }
-.hm-deux-notes > p, .hm-deux-notes .hm-note, .hm-deux-notes .hm-note p { margin: 0; }
+#observablehq-main .hm-deux-notes h3 { font-family: var(--hm-font-serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; }
+.hm-deux-notes > p, .hm-deux-notes > div > p, .hm-deux-notes .hm-note, .hm-deux-notes .hm-note p { margin: 0; }
 .hm-comparaison { margin: 0 0 2.4rem; }
 .hm-points { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0.6rem 0 1rem; }
 .hm-ecart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.6rem 2.4rem; margin: 0 0 2.8rem; }
@@ -352,10 +352,17 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-carte-choix { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1.6rem; margin: 0.6rem 0 1.4rem; scroll-margin-top: 5rem; }
 .hm-carte-choix form { margin: 0; flex-direction: column; align-items: stretch; gap: 0.3rem; }
 .hm-carte-choix > form { flex: 0 1 20rem; }
+.hm-carte-choix > form[hidden] { display: none; }
 .hm-carte-choix > form > * { width: 100%; }
 .hm-carte-choix label, .hm-dep-ligne label { width: auto; white-space: nowrap; }
 .hm-carte-choix label { font-weight: 700; font-size: var(--fs-texte); }
 .hm-carte-choix .hm-dep-ligne { flex: 1 1 22rem; max-width: 30rem; }
+/* Les mesures les plus lues en un geste, le catalogue complet derrière le dernier bouton. */
+.hm-montrer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; font-weight: 700; }
+.hm-montrer button { font: inherit; font-weight: 400; color: var(--hm-ink); background: var(--hm-papier); border: 1px solid var(--hm-papier-bord);
+  border-radius: 999px; padding: 0.45rem 1.05rem; cursor: pointer; }
+.hm-montrer button:hover, .hm-montrer button:focus-visible { border-color: var(--hm-accent); }
+.hm-montrer button[aria-pressed="true"] { background: var(--hm-ink); border-color: var(--hm-ink); color: var(--hm-bg); }
 .hm-carte-duo { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: flex-start; }
 .hm-carte-repere { flex: 1 1 13rem; max-width: 18rem; font-size: var(--fs-note); color: var(--hm-muted); }
 #observablehq-main .hm-carte-repere h3 { font-family: var(--hm-font-serif); font-size: 1.25rem; margin: 0 0 0.3rem; color: var(--hm-ink); }
@@ -367,6 +374,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-lien-sous { margin: 0.4rem 0 2.2rem; }
 .hm-ecran { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.2rem 3rem;
   align-items: center; margin: 0 0 2.6rem; max-width: var(--hm-measure); }
+.hm-ecran--haut { align-items: start; }
 .hm-ecran--bordure { border-top: 1px solid var(--hm-border); padding-top: 1.8rem; }
 .hm-ecran > div > p { font-size: var(--fs-texte); line-height: 1.55; margin: 0 0 0.8rem; }
 .hm-ecran figure { margin: 0; }
@@ -376,11 +384,26 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
   line-height: 1.15; margin: 0 0 0.7rem; text-wrap: balance; }
 .hm-ecran-texte { font-size: var(--fs-texte); line-height: 1.6; margin: 0; }
 @media (max-width: 900px) { .hm-ecran { grid-template-columns: minmax(0, 1fr); } }
+/* Trois blocs courts sous un graphique (page Neuf, maquette du 2026-12-22). */
+.hm-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem 2.4rem; margin: 0.6rem 0 2.4rem; }
+#observablehq-main .hm-trois h2 { font-family: var(--hm-font-serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; padding: 0; border: 0; }
+.hm-trois p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.4rem; }
+@media (max-width: 900px) { .hm-trois { grid-template-columns: minmax(0, 1fr); } }
+/* Le tableau des régions : un nombre par colonne, une barre pour l'évolution. */
+.hm-regions { width: 100%; max-width: none; border-collapse: collapse; margin: 0; font-size: var(--fs-note); }
+.hm-regions th, .hm-regions td { padding: 0.5rem 0 0.5rem 0.8rem; text-align: right; border-bottom: 1px solid var(--hm-border); white-space: nowrap; }
+.hm-regions th:first-child { padding-left: 0; text-align: left; font-weight: 400; white-space: normal; }
+.hm-regions thead th { font-weight: 600; color: var(--hm-muted); white-space: normal; vertical-align: bottom; }
+.hm-regions td.evol { font-weight: 700; }
+.hm-regions svg { display: block; margin-left: auto; }
+.hm-ecran details { margin-top: 0.8rem; }
+@media (max-width: 640px) { .hm-regions .barre { display: none; }
+  .hm-prix-ligne > span:last-child { text-align: right; } .hm-prix-ligne small { display: block; } }
 .hm-prix-lignes { border-top: 1px solid var(--hm-ink); }
 .hm-prix-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   padding: 0.75rem 0; border-bottom: 1px solid var(--hm-border); }
 .hm-prix-ligne b { font-family: var(--hm-font-serif); font-size: 1.5rem; font-weight: 500; }
-.hm-prix-ligne small { font-size: 0.75rem; color: var(--hm-muted); }
+.hm-prix-ligne small { white-space: nowrap; font-size: 0.75rem; color: var(--hm-muted); }
 .hm-replis { border-top: 1px solid var(--hm-border); margin: 0 0 2rem; max-width: var(--hm-measure); }
 .hm-replis > details { border-bottom: 1px solid var(--hm-border); padding: 0.85rem 0; }
 .hm-replis > details > summary { cursor: pointer; font-weight: 600; color: var(--hm-ink); }
@@ -806,13 +829,15 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 3rem; margin: 0.4rem 0 1rem;
   border-top: 1px solid var(--hm-ink); padding-top: 1.2rem; }
 @container (max-width: 760px) { .hm-duo { grid-template-columns: minmax(0, 1fr); } }
+.hm-duo-note { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 1rem; max-width: none; }
 .hm-reponse { margin: 0; min-width: 0; }
 .hm-reponse p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
 .hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; }
 .hm-reponse-chiffre .n { margin-right: 0.08em; white-space: nowrap; }
 .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-family: var(--hm-font-serif);
-  font-style: italic; font-weight: 500; color: var(--hm-accent-text); font-size: 2.3rem;
-  line-height: 1.12; letter-spacing: -0.01em; }
+  font-weight: 600; color: var(--hm-ink); font-size: 2rem; line-height: 1.18; letter-spacing: -0.01em; }
+/* La brique au chiffre PRÉVU seulement : le reste du titre est du texte (maquette du 2026-12-22). */
+.hm-reponse-chiffre .n { color: var(--hm-accent-text); }
 .hm-reponse-chiffre .l .s { display: block; margin-top: 0.8rem; font-size: 1.125rem;
   line-height: 1.5; color: var(--hm-ink); }
 .hm-reponse .hm-actions { margin: 0; }
@@ -839,7 +864,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
   width: 1.4rem; height: 0; border-top: 2.5px solid var(--hm-bandeau-realise); }
 .hm-hero-courbe-legende .pointille { border-top-style: dashed;
   border-top-color: var(--hm-bandeau-prevision); }
-@media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.9rem; } }
+@media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.7rem; } }
 /* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
 .hm-dep { margin: 0; max-width: 40rem; }
 /* La carte des ventes de l'accueil, à côté de la recherche, posée sur le fond (charte d'illustration). */
@@ -859,11 +884,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-dep-bouton { font: 600 var(--fs-texte) var(--hm-font-sans); background: var(--hm-accent-text); color: var(--hm-bg);
   border: 0; border-radius: 999px; padding: 0.6rem 1.3rem; cursor: pointer; }
 .hm-dep-bouton:hover, .hm-dep-bouton:focus-visible { background: var(--hm-ink); }
-/* Trois marchés en une ligne (accueil) : une case par marché, filet d'encre au-dessus. */
-.hm-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  border-top: 1px solid var(--hm-ink); margin: 0 0 2.4rem; }
-.hm-case { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.3rem 1.2rem 0; }
-.hm-case + .hm-case { padding-left: 1.3rem; border-left: 1px solid var(--hm-border); }
+/* Quatre cases (accueil) : le prix de l'ancien et trois marchés, un filet d'encre chacune ;
+   deux par deux sur téléphone. */
+.hm-cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1.8rem; margin: 0 0 2.4rem; }
+.hm-case { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 0 0.4rem; border-top: 1px solid var(--hm-ink); }
 .hm-case p { margin: 0; }
 #observablehq-main .hm-case-titre { margin: 0; }
 .hm-case-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
@@ -872,8 +896,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-case-phrase { font-size: var(--fs-note); line-height: 1.45; min-height: 2.9em; }
 .hm-case svg { display: block; max-width: 100%; height: auto; }
 .hm-case a { font-size: var(--fs-note); font-weight: 700; margin-top: auto; }
-@media (max-width: 640px) { .hm-case + .hm-case { padding-left: 0; border-left: 0;
-  border-top: 1px solid var(--hm-border); } }
+@media (max-width: 900px) { .hm-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-case-valeur { font-size: 1.7rem; } }
 /* Pourquoi s'y fier / D'où viennent les chiffres : deux colonnes. */
 .hm-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem 3rem;
   border-top: 1px solid var(--hm-border); padding-top: 0.6rem; }

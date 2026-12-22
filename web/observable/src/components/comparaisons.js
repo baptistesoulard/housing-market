@@ -18,25 +18,31 @@ const halo = {stroke: brand.bg, strokeWidth: 4, paintOrder: "stroke"};
 
 /** La courbe : réalisé, prévision et fourchette, scénario, segments des autres sur leur année.
  *  `D` est `ancien` ou `chantiers` de comparaisons.json. `o.fins` : [[date, valeur, libellé]…],
- *  les étiquettes de bout de courbe, posées dans la marge de droite ; `o.jalon`, de même forme : un
- *  point en chemin. */
+ *  les étiquettes de bout de courbe, posées dans la marge de droite (un cinquième élément vrai : le
+ *  bout d'un SCÉNARIO, rond creux) ; `o.jalon`, de même forme : un point en chemin. `o.repereMarge` :
+ *  le chiffre des autres dans la marge de droite, comme les bouts de courbe. */
 export function courbeComparee(D, w, o = {}) {
   const depuis = o.depuis ?? "2023-01-01", jusqua = o.jusqua ?? null;
   const dedans = (d) => !jusqua || d <= jusqua;
   const hist = D.historique.filter(([d]) => d >= depuis).map(([d, v]) => ({date: J(d), v}));
   const der = {date: J(D.depart.date), v: D.depart.v, lo: D.depart.v, hi: D.depart.v};
   const prev = [der, ...D.prevision.filter((p) => dedans(p.date)).map((p) => ({...p, date: J(p.date)}))];
-  const scen = o.scenario === false ? [] : (D.scenario ?? []).map(([d, v]) => ({date: J(d), v}));
+  const scen = o.scenario === false ? [] : (D.scenario ?? []).filter(([d]) => dedans(d)).map(([d, v]) => ({date: J(d), v}));
   const reperes = o.reperes === false ? [] : (D.reperes ?? []);
   const seg = reperes.map((r) => ({...r, a: new Date(Date.UTC(r.annee, 0, 1)),
     b: new Date(Date.UTC(r.annee, 11, 31)), v: (r.lo + r.hi) / 2}));
-  const fins = (o.fins ?? []).map(([d, v, valeur, libelle]) => ({date: J(d), v, valeur, libelle}));
+  const fins = (o.fins ?? []).map(([d, v, valeur, libelle, creux]) => ({date: J(d), v, valeur, libelle, creux}));
   const jalon = o.jalon ? [{date: J(o.jalon[0]), v: o.jalon[1], valeur: o.jalon[2], libelle: o.jalon[3]}] : [];
   const tout = [...hist.map((d) => d.v), ...prev.flatMap((d) => [d.lo, d.hi]), ...scen.map((d) => d.v), ...seg.map((d) => d.v)];
   const lo = Math.min(...tout), hi = Math.max(...tout), marge = (hi - lo) * 0.06;
   const domaine = [Math.max(0, Math.floor((lo - marge) / 10000) * 10000), Math.ceil((hi + marge) / 10000) * 10000];
   const xFin = new Date(Math.max(...[...prev, ...scen].map((d) => +d.date), ...seg.map((d) => +d.b)));
-  const court = w < 420;
+  const court = w < 420, hauteur = o.height ?? Math.round(Math.min(330, Math.max(230, w * 0.6)));
+  // Deux bouts trop proches (870 000 et 860 000) : la seconde étiquette descend d'autant.
+  const pxParUnite = (hauteur - 46) / (domaine[1] - domaine[0]);
+  const [haut, bas] = [...fins].sort((a, b) => b.v - a.v);
+  if (bas) { const m = Math.max(0, 34 - (haut.v - bas.v) * pxParUnite); haut.dy = -m * 0.3; bas.dy = m * 0.7; }
+  const texteFin = (d, dy, opt) => Plot.text([d], {x: "date", y: "v", dx: 9, dy: dy + (d.dy ?? 0), textAnchor: "start", ...opt});
   // Sur téléphone, les mois s'abrègent : « septembre 2027 » sortirait de la figure.
   const mois = (t) => court ? t.replace(/janvier|février|septembre|octobre|novembre|décembre/, (m) => ({janvier: "janv.",
     février: "févr.", septembre: "sept.", octobre: "oct.", novembre: "nov.", décembre: "déc."})[m]) : t;
@@ -52,7 +58,7 @@ export function courbeComparee(D, w, o = {}) {
   const survol = [...hist.map((d) => ({...d, quoi: "réalisé"})), ...prev.slice(1).map((d) => ({...d, quoi: "prévision"})),
                   ...scen.slice(1).map((d) => ({...d, quoi: "scénario, crédit suivant l'OAT"}))];
   const plot = Plot.plot({
-    width: w, height: o.height ?? Math.round(Math.min(330, Math.max(230, w * 0.6))),
+    width: w, height: hauteur,
     marginLeft: 48, marginRight: fins.length ? (court ? 82 : 112) : 16, marginTop: 18, marginBottom: 28,
     style: {background: "transparent", fontSize: "13px", overflow: "visible"},
     x: {type: "utc", label: null, domain: [hist[0].date, xFin], ticks: annees, tickFormat: (d) => String(d.getUTCFullYear()), tickSize: 0},
@@ -66,7 +72,10 @@ export function courbeComparee(D, w, o = {}) {
       scen.length ? Plot.lineY(scen, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2.4, strokeDasharray: "1.5 4", strokeLinecap: "round"}) : null,
       // Les repères : à gauche de leur segment sur l'ancien (la courbe passe au-dessus), dessous
       // sur le neuf (elle remonte à gauche).
-      o.repereDessous
+      o.repereMarge ? seg.map((r) => [
+          texteFin({date: r.b, v: r.v}, -2, {dx: 9, fill: ui.subtle, fontWeight: 600, fontSize: court ? 13 : 14, text: () => mille(r.v)}),
+          texteFin({date: r.b, v: r.v}, 13, {dx: 9, fill: ui.muted, fontSize: 12, text: () => `${r.court}, ${r.annee}`})])
+        : o.repereDessous
         ? Plot.text(seg, {x: "b", y: "v", dy: 15, textAnchor: "end", fill: ui.subtle, fontWeight: 600, ...halo,
             text: nomRepere})
         : Plot.text(seg, {x: "a", y: "v", dx: -8, textAnchor: "end", fill: ui.subtle, fontWeight: 600, ...halo,
@@ -81,10 +90,11 @@ export function courbeComparee(D, w, o = {}) {
       Plot.text(court ? [] : jalon, {x: "date", y: "v", ...poseJalon, dy: o.jalonDessus ? -32 : 20, fill: donnees.prevision, fontWeight: 600,
         fontSize: 14, ...halo, text: "valeur"}),
       Plot.text(court ? [] : jalon, {x: "date", y: "v", ...poseJalon, dy: o.jalonDessus ? -17 : 35, fill: ui.muted, fontSize: 12, ...halo, text: "libelle"}),
-      Plot.dot(fins, {x: "date", y: "v", r: 5, fill: donnees.prevision}),
-      Plot.text(fins, {x: "date", y: "v", dx: 9, dy: -2, textAnchor: "start", fill: donnees.prevision, fontWeight: 600,
-        fontSize: court ? 13 : 14, text: "valeur"}),
-      Plot.text(fins, {x: "date", y: "v", dx: 9, dy: 13, textAnchor: "start", fill: ui.muted, fontSize: 12, text: (d) => mois(d.libelle)}),
+      // Le scénario d'abord : la prévision centrale reste dessus.
+      [...fins].sort((a, b) => (b.creux ? 1 : 0) - (a.creux ? 1 : 0)).map((d) => [
+        Plot.dot([d], {x: "date", y: "v", r: 5, fill: d.creux ? brand.bg : donnees.prevision, stroke: donnees.prevision, strokeWidth: d.creux ? 2 : 0}),
+        texteFin(d, -2, {fill: donnees.prevision, fontWeight: 600, fontSize: court ? 13 : 14, text: "valeur"}),
+        texteFin(d, 13, {fill: ui.muted, fontSize: 12, text: () => mois(d.libelle)})]),
       Plot.tip(survol, Plot.pointerX({x: "date", y: "v", ...TIP,
         title: (d) => `${fmtMonthFR(d.date)} : ${d.quoi}\n${mille(d.v)} sur douze mois` +
           (d.quoi === "prévision" ? `\nfourchette ${mille(d.lo, 10000)} à ${mille(d.hi, 10000)}` : "")})),
@@ -97,11 +107,12 @@ export function courbeComparee(D, w, o = {}) {
   return o.fichier ? withCsvExport(plot, lignes, o.fichier) : plot;
 }
 
-/** Les deux bouts de l'ancien : la prévision centrale et, s'il s'en sépare, le scénario. */
+/** Les deux bouts de l'ancien, à l'échéance des titres (« fin 2027 », `bout`) : la prévision centrale
+ *  et, s'il s'en sépare, le scénario. La fin de la projection ne se lit que sur la page Prévision. */
 export const finsAncien = (A) => [
-  [A.fin.date, A.fin.v, mille(A.fin.v), "crédit inchangé"],
-  ...(A.scenario.length ? [[A.fin.date, A.fin.v_oat, `≈${NB}${mille(A.fin.v_oat, 10000)}`, "suivant l'OAT"]] : [])];
-export const finsChantiers = (C) => [[C.fin.date, C.fin.v, mille(C.fin.v), C.fin.label.replace(/^fin /, "")]];
+  [A.bout.date, A.bout.v, mille(A.bout.v), "crédit inchangé"],
+  ...(A.bout.v_oat == null ? [] : [[A.bout.date, A.bout.v_oat, `≈${NB}${mille(A.bout.v_oat, 10000)}`, "s'il suit l'OAT", true]])];
+export const finsChantiers = (C) => [[C.fin.date, C.fin.v, mille(C.fin.v), C.fin.mois]];
 
 /** La légende commune, sous une ou deux courbes. */
 export function legendeComparee({scenario = false, reperes = true} = {}) {

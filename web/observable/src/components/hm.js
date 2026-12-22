@@ -391,7 +391,8 @@ export function multiLine({rows, meta, yLabel, active = null, height = 360, valu
 export function marketChart({rows, meta, view, showRaw = true, showMA12 = false, showMA6 = false,
                              active, yLabel, height = 420, width = undefined, filename = null,
                              titre = null, sousTitre = null, source = null, dernier = null,
-                             legende = null, bande = null, prevision = null, previsionSerie = null, zero = true}) {
+                             legende = null, bande = null, prevision = null, previsionSerie = null, previsionFin = null,
+                             reperes = [], zero = true}) {
   const K = 1000;
   const parsed = rows.map((d) => ({...d, _x: new Date(d.date)}));
   const vis = (d) => !active || active.has(d.series);
@@ -424,7 +425,17 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
       marks.push(Plot.areaY(pts, {x: "_x", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}));
       marks.push(Plot.lineY(pts, {x: "_x", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "6,4"}));
       marks.push(Plot.text(pts.slice(-1), {x: "_x", y: "v", text: (d) => nf0.format(d.v), dx: 8, textAnchor: "start",
-        fill: donnees.prevision, fontWeight: 400}));
+        fill: donnees.prevision, fontWeight: previsionFin ? 600 : 400}));
+      // `previsionFin` : le mois où elle s'arrête ; `reperes` : le chiffre d'un autre
+      // prévisionniste, segment gris sur son année ({court, annee, v}, 2026-12-22).
+      if (previsionFin) marks.push(Plot.text(pts.slice(-1), {x: "_x", y: "v", text: () => previsionFin, dx: 8, dy: 14,
+        textAnchor: "start", fill: ui.muted, fontSize: 12}));
+      for (const r of reperes) {
+        const s = [{a: new Date(Date.UTC(r.annee, 0, 1)), b: new Date(Date.UTC(r.annee, 11, 31)), v: r.v / K}];
+        marks.push(Plot.ruleY(s, {x1: "a", x2: "b", y: "v", stroke: donnees.comparaison, strokeWidth: 3}));
+        marks.push(Plot.text(s, {x: "b", y: "v", text: (d) => nf0.format(d.v), dx: 8, textAnchor: "start", fill: ui.subtle, fontWeight: 600}));
+        marks.push(Plot.text(s, {x: "b", y: "v", text: () => `${r.court}, ${r.annee}`, dx: 8, dy: 14, textAnchor: "start", fill: ui.muted, fontSize: 12}));
+      }
       marks.push(Plot.tip(pts.slice(1), Plot.pointer({x: "_x", y: "v", ...TIP,
         title: (d) => `Prévision du site\n${fmtMonthFR(d._x)}\n${nf0.format(d.v)} k (fourchette ${nf0.format(d.lo)} – ${nf0.format(d.hi)} k)`})));
     }
@@ -608,7 +619,7 @@ export function positionRang(p) {
  * le pivot du divergent, c'est-à-dire avec « zéro ».
  */
 export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = null,
-                                   etiquettesEncarts = true,
+                                   etiquettesEncarts = true, survol = null,
                                    href = (code) => `/departement/${code}`}) {
   const fmt = formatMesure(mesure.unite);
   const val = (f) => valeurs.get(f.properties.code) ?? {};
@@ -677,6 +688,8 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
     ],
   });
   plot.insertBefore(hachures(motif), plot.firstChild);
+  // Le département sous le pointeur ou le doigt : `survol(code)`, ou `survol(null)` en sortant.
+  if (survol) plot.addEventListener("input", () => survol(plot.value?.properties?.code ?? null));
   const legende = Plot.legend({color: echelle, label: mesure.label, tickFormat: fmt,
                                width: Math.min(420, width), ticks: 5,
                                ...(seuils ? {tickSize: 0} : {})});
@@ -688,6 +701,28 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
     <div class="hm-carte-legende">${legende}${temoin}</div>
     ${plot}
   </div>`;
+}
+
+/** Ouvre le repli qui contient l'ancre de l'adresse : un lien vers une section repliée ne mènerait
+ *  sinon nulle part. À appeler dans une cellule, avec `invalidation`. */
+export function ouvrirRepliVise(invalidation) {
+  const ouvrir = () => {
+    const id = decodeURIComponent(location.hash.slice(1)), cible = id ? document.getElementById(id) : null;
+    if (!cible) return;
+    let ouvert = false;
+    for (let d = cible.closest("details"); d; d = d.parentElement?.closest("details")) if (!d.open) d.open = ouvert = true;
+    if (!ouvert) return;
+    // Les graphiques du dessus se dessinent encore et repoussent la cible : on s'y replace tant
+    // que la page grandit, deux secondes au plus, et jamais après un geste du lecteur.
+    const suivi = new ResizeObserver(() => cible.scrollIntoView());
+    const fin = () => suivi.disconnect();
+    suivi.observe(document.body);
+    for (const geste of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(geste, fin, {once: true, passive: true});
+    setTimeout(fin, 2000);
+  };
+  ouvrir();
+  addEventListener("hashchange", ouvrir);
+  invalidation.then(() => removeEventListener("hashchange", ouvrir));
 }
 
 // Le motif des départements sans valeur : des hachures, et non un aplat gris.
@@ -770,7 +805,8 @@ export function sparkMarche(c, {width = 220, height = 50} = {}) {
  *  données), les autres prévisionnistes SOUS elle (carrés gris) — jamais au même rang. */
 export function positionNormale(c) {
   const W = 400, X = (v) => 12 + (Math.max(-3.6, Math.min(3.6, v)) + 3.6) / 7.2 * (W - 24);
-  const z = c.z_niveau, p = c.projection, autres = c.autres ?? [], g = donnees.comparaison;
+  // Un repère sans position (l'activité qu'attend la FFB) se dit en texte, pas sur la jauge.
+  const z = c.z_niveau, p = c.projection, autres = (c.autres ?? []).filter((r) => r.z != null), g = donnees.comparaison;
   // Une étiquette centrée sur un point proche d'un bord sortirait du dessin.
   const ancre = (x) => x < 55 ? "start" : x > W - 55 ? "end" : "middle";
   let proj = svg``, dessous = svg``;
@@ -817,11 +853,11 @@ export function ligneMarche(c) {
   </div>`;
 }
 
-/** Une case du bandeau de l'accueil : le marché, son niveau, une phrase (maquette du 2026-12-22). */
+/** Une case du bandeau de l'accueil (comparaisons.json, `cases`) : le marché, son niveau, une phrase. */
 export function caseMarche(c) {
   return html`<div class="hm-case">
-    <h3 class="hm-case-titre">${picto(c.cle, {taille: 40}) ?? ""}<a href=".${c.lien.path}">${c.nom}</a></h3>
+    <h3 class="hm-case-titre">${picto(c.picto, {taille: 40}) ?? ""}<a href=".${c.lien.path}">${c.nom}</a></h3>
     <p class="hm-case-valeur">${c.valeur}${c.note ? html` <small>${c.note}</small>` : ""}</p>
-    <p class="hm-case-phrase">${c.projection?.court ?? c.phrase}</p>
+    <p class="hm-case-phrase">${c.phrase}</p>
   </div>`;
 }

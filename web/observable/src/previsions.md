@@ -27,7 +27,10 @@ const P = data.available ? data.projection : null;
 const V = data.available ? data.verdict : null;
 // Les deux chemins (crédit inchangé, crédit suivant l'OAT) et leur titre : page_comparaisons.py.
 const A = (await FileAttachment("./data/comparaisons.json").json()).ancien;
-const W = V?.pourquoi ?? null;
+// L'échéance des titres : la fin de l'année (`verdict.fin_annee`, 2026-12-22). Le mois du verdict,
+// à six mois du lecteur, reste dit comme une étape.
+const E = V?.fin_annee ?? V;
+const W = E?.pourquoi ?? null;
 const ARCHIVE = await FileAttachment("./data/archive.json").json();
 // Les ventes OBSERVÉES jusqu'au dernier chiffre publié. La série du modèle (T.series)
 // s'arrête au dernier mois AJUSTÉ — celui où les trois indicateurs sont connus, quelques
@@ -82,15 +85,6 @@ const plusMois = (iso, n) => {
   t.setUTCMonth(t.getUTCMonth() + n);
   return t;
 };
-// « 75 % » se dit « 3 fois sur 4 » : c'est ainsi qu'un lecteur retient une fiabilité.
-// Seulement quand la fraction simple tombe juste (à 2 points près) ; sinon le pourcentage.
-function frequence(p) {
-  for (const d of [2, 3, 4, 5, 10]) {
-    const n = Math.round(p * d);
-    if (n > 0 && n < d && Math.abs(n / d - p) <= 0.02) return `${n} fois sur ${d}`;
-  }
-  return `${nf0.format(p * 100)} % du temps`;
-}
 // Une part dite en mots (« un tiers », « la moitié ») quand elle tombe près d'une fraction
 // simple ; sinon en pourcentage arrondi.
 function partEnMots(p) {
@@ -128,8 +122,8 @@ if (V) {
   document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
   const une = A?.titre_page ?? V.sentence;
   display(html`<p class=${une.length > 90 ? "hm-une hm-une--long" : "hm-une"}>${une}</p>`);
-  display(html`<p class="hm-sous-une">Fourchette probable : de ${k10(V.lo)} à ${k10(V.hi)}
-    ventes, huit fois sur dix.${EP_PERD
+  display(html`<p class="hm-sous-une">Fourchette probable : de ${k10(E.lo)} à ${k10(E.hi)}
+    ventes ${A?.bout.quand ?? ""}, huit fois sur dix.${EP_PERD
     ? html` Mais dans l'épisode en cours, il fait moins bien qu'une prévision naïve.` : ""}</p>`);
 } else if (!data.available) display(html`<div class="hm-api-offline">
   <div class="hm-api-offline-title">Modèle non calibré à la dernière publication</div>
@@ -149,16 +143,14 @@ La fabrication du chiffre est sur la page <a href="/methode-prevision">Méthode<
 // Les deux scénarios de crédit, côte à côte : la prévision centrale et ce que donnerait un crédit
 // qui suit l'OAT déjà publiée. Sans second chemin (l'étage 1 n'éloigne pas le crédit), une case.
 const pct0 = (v) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r); };
-const chiffreCase = (v, n, quand) => html`<div><p class="n">${pct0(v)}&nbsp;%</p><p>${n} en ${quand}</p></div>`;
+const chiffreCase = (v, n, quand) => html`<div><p class="n">${pct0(v)}&nbsp;%</p><p>${n} ventes ${quand}</p></div>`;
 if (A) display(html`<div class="hm-face-grille hm-scenarios-tete">
   <section class="hm-face-carte"><h2>Si le crédit reste à ${A.credit.actuel}</h2>
     <p class="hm-face-sur">La prévision centrale du Baromètre</p>
-    <div class="hm-chiffres-scenario">${chiffreCase(A.cible.pct, k1(A.cible.v), A.cible.mois)}
-      ${chiffreCase(A.fin.pct, k1(A.fin.v), A.fin.mois)}</div></section>
-  ${A.scenario.length ? html`<section class="hm-face-carte"><h2>S'il suit l'OAT déjà publiée</h2>
-    <p class="hm-face-sur">Crédit vers ${A.credit.projete}, ${A.credit.quand}</p>
-    <div class="hm-chiffres-scenario">${chiffreCase(A.cible.pct_oat, k1(A.cible.v_oat), A.cible.mois)}
-      ${chiffreCase(A.fin.pct_oat, `≈ ${k10(A.fin.v_oat)}`, A.fin.mois)}</div></section>` : ""}
+    <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct, k1(A.bout.v), A.bout.quand)}</div></section>
+  ${A.bout.v_oat != null ? html`<section class="hm-face-carte"><h2>S'il suit l'OAT déjà publiée</h2>
+    <p class="hm-face-sur">Un scénario : crédit vers ${A.credit.projete}, ${A.credit.quand}</p>
+    <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct_oat, `≈ ${k10(A.bout.v_oat)}`, A.bout.quand)}</div></section>` : ""}
 </div>`);
 ```
 
@@ -180,19 +172,20 @@ if (A) {
   const reel = REALISE.map((r) => [r.date.toISOString().slice(0, 10), r.v]);
   display(cadreGraphique({
     titre: "Ventes de logements anciens sur douze mois",
-    sousTitre: "La fourchette est celle de la prévision centrale : 8 cas sur 10 · France",
+    sousTitre: `${A.cible.date < A.bout.date ? `Dès ${A.cible.mois} : ${k1(A.cible.v)} ventes. ` : ""}La fourchette est celle de la prévision centrale : 8 cas sur 10 · France`,
     dernier: `${moisObserve} (observé)`, legende: legendeComparee({scenario: A.scenario.length > 0, reperes: false}),
     source: "IGEDD ; projection du modèle du site (taux de crédit, intentions d'achat, chômage)",
-    children: courbeComparee({...A, historique: reel}, width, {depuis, reperes: false, dernier: true, height: 400,
+    children: courbeComparee({...A, historique: reel}, width, {depuis, jusqua: A.bout.date, reperes: false, dernier: true, height: 400,
       fins: finsAncien(A), fichier: "previsions-projection",
       aria: "Ventes de logements anciens sur douze mois, prévision centrale et scénario où le crédit suit l'OAT"}),
   }));
-  if (A.scenario.length) display(html`<div class="hm-deux-notes">
-    <p>Jusqu'en ${A.commun_jusque}, les deux chemins se confondent&nbsp;: le crédit agit sur les ventes
-    avec environ ${A.decalage_credit} mois de décalage, et les taux qui comptent sont déjà connus.</p>
-    <div class="hm-note"><p>Le second chemin est un scénario, pas une seconde prévision. Rejoué sur le
-    passé, ajouter le crédit projeté n'a pas rendu la prévision plus juste&nbsp;: il reste donc à part,
-    sans fourchette.</p></div></div>`);
+  // La fin de la projection ne se lit qu'ici, et comme un risque (page_comparaisons, `risque`).
+  display(html`<div class="hm-deux-notes">
+    ${A.phrase_fiabilite ? html`<div><h3>Jusqu'où s'y fier</h3><p>${A.phrase_fiabilite}</p></div>` : ""}
+    ${A.risque?.texte ? html`<div class="hm-note"><h3>${A.risque.titre}</h3><p>${A.risque.texte}</p></div>` : ""}</div>`);
+  if (A.bout.v_oat != null) display(html`<p class="hm-caption">Le second chemin est un scénario, pas une seconde prévision&nbsp;:
+    rejoué sur le passé, ajouter le crédit projeté n'a pas rendu la prévision plus juste. Il reste donc à
+    part, sans fourchette.</p>`);
 }
 ```
 
@@ -222,7 +215,7 @@ const mouvement = W ? W.cible.valeur - W.depuis.valeur : null;
 // pas de sens. Le détail facteur par facteur est replié sous « Aller plus loin ».
 const DE = {kr: "du taux du crédit immobilier", ki: "des intentions d'achat", kc: "du chômage"};
 function titrePourquoi() {
-  if (Math.abs(mouvement) < SEUIL) return `D'ici ${V.target_month}, la projection ne bouge presque pas.`;
+  if (Math.abs(mouvement) < SEUIL) return `D'ici ${E.target_month}, la projection ne bouge presque pas.`;
   const sens = mouvement < 0 ? "Le recul" : "La hausse";
   const premier = [...CONTRIB].sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0];
   return premier.cle === "ecart"
@@ -237,7 +230,7 @@ function phraseCle() {
   const sens = mouvement < 0 ? "recul" : "hausse";
   return memeSens && Math.abs(mouvement) >= SEUIL && moteurs.length && Math.abs(W.resorption) >= SEUIL
     ? html` ${partEnMots(entrees / mouvement).replace(/^./, (c) => c.toUpperCase())} de ce ${sens}
-      vient ${moteurs.join(" et ")} ; ${viennent(partEnMots(W.resorption / mouvement))} de ce que le
+      vient ${moteurs.join(" et ")}&nbsp;; ${viennent(partEnMots(W.resorption / mouvement))} de ce que le
       marché, aujourd'hui ${W.ecart_actuel > 0 ? "au-dessus" : "au-dessous"} de ce que ses moteurs
       expliquent, s'en rapproche.` : "";
 }
@@ -258,7 +251,7 @@ function graphiqueDecomposition(w) {
                niveau: cur + d.v, v1: nul ? "rien" : signe(d.v), l: coupe(d.nom)});
     cur += d.v;
   }
-  cols.push({t: "arr", lo: null, hi: arr, v1: `≈\u00a0${k1(arr)}`, l: [V.target_month, "projection"]});
+  cols.push({t: "arr", lo: null, hi: arr, v1: `≈\u00a0${k1(arr)}`, l: [E.target_month, "projection"]});
   const niveaux = cols.flatMap((c) => [c.lo, c.hi]).filter((v) => v != null);
   const etendue = d3.max(niveaux) - d3.min(niveaux) || 1;
   const bas = d3.min(niveaux) - etendue * 0.9, haut = d3.max(niveaux) + etendue * 0.15;
@@ -283,13 +276,13 @@ function graphiqueDecomposition(w) {
       ${c.l.map((t, j) => svg`<text x=${cx} y=${Y0 + 17 + j * 13} text-anchor="middle" font-size=${court ? 9.5 : 10.5} fill=${ui.subtle}>${t}</text>`)}`;
   });
   const plot = svg`<svg viewBox=${`0 0 ${w} ${H}`} width=${w} style="max-width:100%;height:auto" role="img"
-      aria-label=${`Du dernier chiffre publié à ${V.target_month} : ${cols.map((c) => `${c.l.join(" ")} ${c.v1}`).join(" ; ")}`}>
+      aria-label=${`Du dernier chiffre publié à ${E.target_month} : ${cols.map((c) => `${c.l.join(" ")} ${c.v1}`).join(" ; ")}`}>
     <line x1="0" y1=${Y0} x2=${w} y2=${Y0} stroke=${donnees.realise} stroke-width="1"></line>
     <path d=${`M3 ${Y0 - 5} l6 -4 M3 ${Y0 + 1} l6 -4`} stroke=${donnees.realise} stroke-width="0.8"></path>
     ${marques}</svg>`;
   return withCsvExport(plot, [{facteur: "Dernier chiffre", ventes: Math.round(dep)},
     ...pas.map(({nom, v}) => ({facteur: nom, ventes: Math.round(v)})),
-    {facteur: `Projection ${V.target_month}`, ventes: Math.round(arr)}], "previsions-decomposition");
+    {facteur: `Projection ${E.target_month}`, ventes: Math.round(arr)}], "previsions-decomposition");
 }
 // Un libellé sur deux lignes, coupé au mot le plus proche du milieu.
 function coupe(t) {
@@ -304,12 +297,12 @@ function coupe(t) {
 }
 if (W) display(html`<section class="hm-ecran">
   <div><h2 class="hm-ecran-titre">${titrePourquoi()}</h2>
-    <p>Entre ${moisIso(W.depuis.mois)} et ${V.target_month}, la projection passe de
+    <p>Entre ${moisIso(W.depuis.mois)} et ${E.target_month}, la projection passe de
     ${k1(W.depuis.valeur)} à ${k1(W.cible.valeur)} ventes sur douze mois, soit
     <b>${signe(mouvement)}</b>.${phraseCle()}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Le mouvement, facteur par facteur →</a></div>
   <figure>${resize((w) => graphiqueDecomposition(Math.min(w, 620)))}
-    <figcaption>Du dernier chiffre publié au mois visé, en ventes sur douze mois ; une marche plate : l'indicateur ne bouge pas d'ici là, le modèle le reporte à plat · IGEDD, Banque de France, INSEE ; modèle du site</figcaption></figure>
+    <figcaption>Du dernier chiffre publié à l'échéance annoncée, en ventes sur douze mois ; une marche plate : l'indicateur ne bouge pas d'ici là, le modèle le reporte à plat · IGEDD, Banque de France, INSEE ; modèle du site</figcaption></figure>
 </section>`);
 ```
 
@@ -328,20 +321,19 @@ if (P && P.available && data.crossover_horizon) {
               texte: `s'en tenir à ${k1(P.last_observed)} ventes`} : null,
     h1 >= h0 ? {cls: "modele", n: h1 - h0 + 1, de: mois(h0), a: mois(h1),
               titre: "Le modèle apporte une vraie information",
-              texte: V && V.horizon >= h0 && V.horizon <= h1 ? `dont l'échéance annoncée : ${V.target_month}` : ""} : null,
+              texte: E.horizon >= h0 && E.horizon <= h1 ? `dont l'échéance annoncée : ${E.target_month}` : ""} : null,
     hN > h1 ? {cls: "niveau", n: hN - h1, de: mois(h1 + 1), a: mois(hN),
               titre: "Un ordre de grandeur",
-              texte: `la courbe se fige vers ${k1(P.end_value)} ventes`} : null,
+              texte: `la courbe se fige vers ${k1(P.end_value)} ventes${E.horizon > h1 ? `, dont l'échéance annoncée : ${E.target_month}` : ""}`} : null,
   ].filter(Boolean);
   const titre = h1 >= h0
     ? `Le modèle apporte une vraie information ${h0 === h1 ? `pour ${moisLong(h0)}` : `de ${moisLong(h0)} à ${moisLong(h1)}`}.`
     : "Sur cette projection, le dernier chiffre connu fait aussi bien que le modèle.";
   display(html`<section class="hm-ecran">
     <div><h2 class="hm-ecran-titre">${titre}</h2>
-      <p>${V?.reliability ? html`Pour une échéance comme ${V.target_month}, le modèle a annoncé
-      le bon sens du marché <b>${frequence(V.reliability.direction)}</b>. ` : ""}Plus tôt, un
-      cumul de douze mois bouge peu et le dernier chiffre connu suffit ; plus tard, les
-      indicateurs ne sont pas encore publiés et la courbe ne donne qu'un ordre de grandeur.</p>
+      <p>${h0 > 1 ? html`Plus tôt, un cumul de douze mois bouge peu et le dernier chiffre connu suffit. ` : ""}Plus
+      tard, les indicateurs ne sont pas encore publiés&nbsp;: la courbe garde sa dernière valeur et ne donne
+      qu'un ordre de grandeur${E.horizon > h1 ? `, ${E.target_month} compris` : ""}.</p>
       <a class="hm-lien-fort" href="/previsions-passees">Nos prévisions passées, face au réel →</a></div>
     <figure><div class="hm-frise hm-frise--colonne" role="img" aria-label=${zones.map((z) => `${z.de} à ${z.a} : ${z.titre}`).join(" ; ")}>
       ${zones.map((z) => html`<div class="hm-frise-zone hm-frise-zone--${z.cls}" style=${{flexGrow: z.n}}>
@@ -550,7 +542,7 @@ if (W) {
       ${k1(Math.abs(g))} ventes ${g > 0 ? "au-dessus" : "au-dessous"}</b> de ce que ces trois
       indicateurs expliquent. Le modèle suppose que cet écart se réduit :
       ${W.resorption < 0 ? `environ ${k1(-W.resorption)} ventes en moins` : `environ ${k1(W.resorption)} ventes en plus`}
-      d'ici ${V.target_month}. C'est la part la plus fragile de la prévision : un marché peut
+      d'ici ${E.target_month}. C'est la part la plus fragile de la prévision : un marché peut
       rester longtemps ${g > 0 ? "au-dessus" : "au-dessous"} de ce niveau.</li>` : ""}
   </ul>`);
 }

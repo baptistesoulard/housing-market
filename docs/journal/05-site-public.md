@@ -1592,3 +1592,23 @@ Même grille que le matin (« go 1 à 10 »). Les points 6 à 10, visuels, passe
   reprise » du 7 tenait à un effet de base, voir l'entrée du 2026-12-09).
 - **Curseur du crédit** au centième : il partait de 3,25 quand la page titrait 3,23.
 - **Image de partage** : titre actuel, polices du site embarquées, donc la même sur toute machine.
+
+## 2026-12-22 — Second audit du jour : points 6 à 10, sur maquette
+
+Maquette « fin 2027 » validée par Baptiste (« Go », en réponse à la question sur l'échéance).
+
+- **Une seule échéance, fin 2027** : l'accueil titrait juin 2027, la fiche septembre, Prévision
+  avril 2028. Les titres visent maintenant le dernier décembre projeté (`verdict.fin_annee`),
+  l'horizon d'un budget et celui de la FFB, de BPCE et de SAFTI. Fiabilité rétro-simulée à cette
+  échéance : 6,6 % d'erreur contre 11,2 % pour la naïve ; à celle du verdict, 5,9 %. L'erreur
+  est plus grande : la page publie les deux. Avril 2028 ne reste que sur Prévision.
+- **Accueil** : l'hypothèse de crédit et son effet passent dans la phrase de tête, la FFB sur le
+  graphique du neuf. Les cases sont quatre : le prix de l'ancien y entre (question de Baptiste :
+  d'autres sites le mettent en tête), en petit, parce que le site parle de volumes.
+- **Synthèse et fiche** : la FFB en regard du non résidentiel et de la rénovation (sans position
+  sur la jauge, son chiffre étant une évolution d'activité), une ligne de m² de logements neufs.
+- **Carte** : mises en chantier sur douze mois contre les douze précédents, en un bouton. Données
+  brutes, d'où un total France différent de la page Neuf, dit en note.
+- **Neuf raccourcie** : un seul graphique de tête, trois blocs (ce qui est prévu, le rythme qui
+  ralentit, la FFB), les régions, les m², les ventes ; le reste replié avec ses ancres.
+- **Fiche en PDF** : la ligne ajoutée la faisait passer à deux pages, l'impression est resserrée.

@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 from commun import horodatage, mois_annee, trimestre_annee
-from mesures import locaux_indicateurs, logements_indicateurs, percentiles as _percentiles
+from mesures import (evolution, locaux_indicateurs, logements_commences, logements_indicateurs,
+                     percentiles as _percentiles)
 from page_departements import DUREE_REF_ANS, MENSUALITE_REF
 
 import departements                             # noqa: E402
@@ -60,7 +61,8 @@ INDICATEURS = [
      "unite": "decimal", "echelle": "sequentielle", "source": "DVF (DGFiP) et recensement (INSEE)"},
     {"key": "evol_ventes", "groupe": "Prix et ventes",
      "label": "Évolution des ventes sur un an",
-     "unite": "pct_signe", "echelle": "divergente", "source": "DVF (DGFiP)"},
+     "unite": "pct_signe", "echelle": "divergente", "source": "DVF (DGFiP)",
+     "seuils": [-12, -5, -1, 1, 5, 12]},
     # --- Habitants (recensement INSEE, mêmes libellés que les pages départementales) ------
     {"key": "part_rp_65", "groupe": "Habitants et logements",
      "label": "Résidences principales détenues par un ménage de 65 ans ou plus",
@@ -88,6 +90,12 @@ INDICATEURS = [
     # même raison que les locaux ; la part de l'individuel dit QUEL neuf se construit — un
     # département de maisons et un département d'immeubles n'occupent pas les mêmes
     # métiers. Référence 2010-19, celle des pages nationales du logement.
+    {"key": "log_evol", "groupe": "Logements neufs",
+     "label": "Logements mis en chantier, évolution sur un an",
+     "unite": "pct_signe", "echelle": "divergente", "source": "SIT@DEL (SDES), données brutes",
+     # Des classes FIXES, comme celles des ventes : le gris ne dit que « stable ».
+     "seuils": [-20, -10, -2, 2, 15, 30],
+     "note": "un gros programme suffit à faire bouger un petit département"},
     {"key": "log_hab", "groupe": "Logements neufs",
      "label": "Logements mis en chantier sur 12 mois, pour 1 000 habitants",
      "unite": "decimal", "echelle": "sequentielle", "source": "SIT@DEL (SDES) et recensement (INSEE)"},
@@ -118,14 +126,14 @@ INDICATEURS = [
 #: mesures.locaux_indicateurs) et non le département médian.
 _LOCAUX = {"loc_hab": "hab", "loc_ecart": "ecart", "ent_hab": "ent_hab"}
 #: Les mesures « logements neufs », même régime (mesures.logements_indicateurs).
-_LOGEMENTS = {"log_hab": "hab", "log_ecart": "ecart", "log_ind": "ind"}
+_LOGEMENTS = {"log_evol": "evol", "log_hab": "hab", "log_ecart": "ecart", "log_ind": "ind"}
 #: Les mesures tirées de DVF.
 _DVF = {"prix_m2", "evol_1an", "evol_5ans", "m2_accessibles", "ventes_hab", "evol_ventes"}
 _PROFIL = {"part_rp_65", "part_65", "part_maisons", "taux_vacance", "taux_arrivee",
            "solde_migratoire", "niveau_vie"}
 
 
-def _vues(con) -> set:
+def vues(con) -> set:
     """Les datasets présents dans l'entrepôt : une mesure dont la source manque (fichier
     jamais collecté) laisse la carte hachurée plutôt que de casser l'export."""
     return {r[0] for r in q._cur(con).execute(
@@ -183,7 +191,7 @@ def build_carte(con, frames: dict) -> dict:
     # Les locaux : trois repères par département, calculés par la même fonction que pour
     # les pages départementales (un chiffre, un calcul), référence FRANCE.
     habitants = {c: (pop.get(c) or {}).get("Population") for c in codes}
-    terr_locaux = q.locaux_territoires(con) if "locaux_departements" in _vues(con) else []
+    terr_locaux = q.locaux_territoires(con) if "locaux_departements" in vues(con) else []
     loc = locaux_indicateurs(terr_locaux, habitants)
     for k, champ in _LOCAUX.items():
         for c in codes:
@@ -191,12 +199,19 @@ def build_carte(con, frames: dict) -> dict:
         france[k] = loc["france"].get(champ)
     date_locaux = terr_locaux[0]["date"] if terr_locaux else None
 
-    terr_lg = q.logements_territoires(con) if "logements_departements" in _vues(con) else []
+    terr_lg = q.logements_territoires(con) if "logements_departements" in vues(con) else []
     lg = logements_indicateurs(terr_lg, habitants)
+    # L'évolution sur un an est propre à la carte : les fiches ont leur courbe.
+    for t in terr_lg:
+        lg["par_code"][t["code"]]["evol"] = evolution(logements_commences(t),
+                                                       logements_commences(t, "prec"))
+    lg["france"]["evol"] = evolution(
+        *(sum(logements_commences(t, s) or 0 for t in terr_lg) for s in ("12m", "prec")))
     for k, champ in _LOGEMENTS.items():
         for c in codes:
             val[k][c] = (lg["par_code"].get(c) or {}).get(champ)
         france[k] = lg["france"].get(champ)
+    commences = {t["code"]: logements_commences(t) for t in terr_lg}
     date_lg = terr_lg[0]["date"] if terr_lg else None
 
     # Référence des mesures DVF : le département MÉDIAN, jamais une moyenne que
@@ -235,6 +250,7 @@ def build_carte(con, frames: dict) -> dict:
             periode = f"prix du {periode_dvf}, taux de crédit du dernier mois publié"
         elif k in _LOGEMENTS:
             periode = (f"douze mois jusqu'à {mois_annee(date_lg)}"
+                       + (" contre les douze précédents" if k == "log_evol" else "")
                        + (" ; population du recensement " + str(millesime)
                           if k == "log_hab" and millesime else "")
                        if date_lg else None)
@@ -259,6 +275,9 @@ def build_carte(con, frames: dict) -> dict:
     for c in codes:
         lignes.append({
             "code": c, "nom": departements.nom(c), "couvert": couverts[c],
+            # Le nombre derrière l'évolution : une forte hausse sur quelques centaines de
+            # logements ne se lit pas comme la même hausse sur dix mille.
+            "logements": commences.get(c),
             "v": [val[ind["key"]].get(c) for ind in INDICATEURS],
             "p": [pcts[ind["key"]].get(c) for ind in INDICATEURS]})
 

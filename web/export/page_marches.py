@@ -17,7 +17,9 @@ from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TERRACOTTA, COLOR_
 import redaction_ancien
 import redaction_neuf
 import theme
-from mesures import decomposition_surface, taux_transformation
+from mesures import (decomposition_surface, evolution, logements_commences,
+                     taux_transformation)
+from page_carte import vues
 from reperes import NEUF_GATE
 
 import analysis as ana                          # noqa: E402
@@ -89,6 +91,36 @@ def reservations_totales(ecln):
     autres = ecln[["Resa_Sociaux", "Resa_Institutionnels"]].fillna(0).sum(axis=1) \
         if {"Resa_Sociaux", "Resa_Institutionnels"} <= set(ecln.columns) else 0
     return ecln["Reservations"].astype(float) + autres
+
+
+def _regions(con) -> dict | None:
+    """Les mises en chantier par région : un dirigeant ne vend pas « en France » (audit du
+    2026-12-22, point 8). Cumuls bruts des départements, exacts (`queries._cumuls_territoires`) ;
+    l'écart à 2010-19 a la définition des pages nationales."""
+    if "logements_departements" not in vues(con):
+        return None
+    lignes = []
+    for t in q.logements_territoires(con, "region"):
+        n = logements_commences(t)
+        evol, ecart = evolution(n, logements_commences(t, "prec")), evolution(n, logements_commences(t, "ref"))
+        if n is None or evol is None or ecart is None:
+            continue
+        lignes.append({"nom": t["code"], "n": int(n), "evol": evol, "ecart": ecart,
+                       # Des volumes de quelques milliers : repliés sous le tableau.
+                       "replie": t["code"] in REGIONS_REPLIEES, "date": t["date"]})
+    if not lignes:
+        return None
+    lignes.sort(key=lambda x: -x["n"])
+    jusqua = mois_annee(lignes[0].pop("date"))
+    for x in lignes[1:]:
+        x.pop("date")
+    return {"titre": redaction_neuf.titre_regions([(x["nom"], x["evol"]) for x in lignes]),
+            "phrase": redaction_neuf.phrase_regions([(x["nom"], x["evol"], x["ecart"]) for x in lignes]),
+            "jusqua": jusqua, "source": "SIT@DEL (SDES), données brutes", "lignes": lignes}
+
+
+#: Corse et outre-mer : des volumes où un programme fait la variation.
+REGIONS_REPLIEES = {"Corse", "Guadeloupe", "Guyane", "La Réunion", "Martinique", "Mayotte"}
 
 
 def build_neuf(con, frames: dict) -> dict:
@@ -324,6 +356,7 @@ def build_neuf(con, frames: dict) -> dict:
         "transformation": _transformation(con),
         "surfaces": _surfaces(con),
         "segments_m2": _segments_m2(con),
+        "regions": _regions(con),
     }
 
 
@@ -432,6 +465,8 @@ def _surfaces(con) -> dict:
                 "total": pct(d["total"]), "volume": pt(d["volume"]), "mix": pt(d["mix"]),
                 "taille": pt(d["taille"]), "ref_label": d["ref_label"],
                 "phrase": _phrase_decomposition(d, surface_lib),
+                # En tête de page ; la phrase longue et ses parts sont repliées avec le calcul.
+                "courte": redaction_neuf.phrase_surface(d["total"], d["volume"], d["ref_label"]),
                 "valeurs": {k: round(d[k], 2) for k in ("total", "volume", "mix", "taille")},
                 "types": [{**t, "label": _libelle_type(t["type"]),
                            **{k: round(t[k], 1) for k in

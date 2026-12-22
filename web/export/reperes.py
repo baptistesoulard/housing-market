@@ -126,8 +126,10 @@ BENCHMARK_FFB = {
     "marches": [
         {"nom": "Logement neuf", "evolution_pct": 1.0, "ici": "Prévision des chantiers et des ventes"},
         {"nom": "Non résidentiel neuf", "cle": "locaux", "evolution_pct": -4.0,
+         "detail": "et un peu plus de 19 M m² commencés",
          "ici": "Surfaces commencées, sans prévision"},
         {"nom": "Amélioration et entretien", "cle": "renovation", "evolution_pct": -1.9,
+         "detail": "dont −2,6 % pour la rénovation énergétique",
          "ici": "Solde d'opinion INSEE, sans prévision"},
         {"nom": "Ensemble du bâtiment", "evolution_pct": -1.6, "ici": "Pas d'équivalent sur le site"}],
     # Relevé dans le même communiqué : pourquoi l'activité du neuf monte quand les ouvertures baissent.

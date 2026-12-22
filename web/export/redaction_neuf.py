@@ -37,6 +37,17 @@ def titre_surface(mix: float, taille: float, m2_recent: float, m2_ref: float) ->
 
 
 @_insecable
+def phrase_surface(total: float, volume: float, ref_label: str) -> str | None:
+    """« Sur les 26 % de surface perdus face à 2010-19, 17 points viennent du nombre de
+    logements… » None quand les effets tirent en sens contraire : la phrase longue le dit."""
+    if round(total) == 0 or volume * total <= 0 or abs(volume) > abs(total):
+        return None
+    mot = "perdus" if total < 0 else "gagnés"
+    return (f"Sur les {_fr(abs(total))} % de surface {mot} face à {ref_label}, {_fr(abs(volume))} points "
+            "viennent du nombre de logements, le reste de leur type et de leur taille.")
+
+
+@_insecable
 def titre_transformation(actuel: float, moyenne: float, ref_label: str) -> str:
     """Les chantiers rapportés aux permis, face à leur moyenne de référence (±3 pt)."""
     a, m = _fr(actuel), _fr(moyenne)
@@ -65,15 +76,67 @@ def _k(v: float) -> str:
 
 @_insecable
 def titre_prevision(actuel: float, prevu: float, fin_label: str) -> str:
-    """Les ventes sur quatre trimestres à l'horizon publié, face au niveau d'aujourd'hui.
+    """Les ventes aux particuliers sur quatre trimestres à l'horizon publié, face à aujourd'hui.
 
     Sous ±2 % d'écart, on dit « proches » : un écart plus petit que l'erreur du modèle à
     cet horizon ne se lit pas comme un mouvement."""
     if abs(prevu / actuel - 1) < 0.02:
-        return (f"Les ventes de logements neufs aux particuliers devraient rester proches de {_k(actuel)} "
-                f"sur quatre trimestres jusqu'à {fin_label}.")
-    return (f"Environ {_k(prevu)} ventes de logements neufs aux particuliers sur quatre trimestres à {fin_label}, "
-            f"contre {_k(actuel)} aujourd'hui.")
+        return f"Les ventes aux particuliers devraient rester proches de {_k(actuel)} jusqu'à {fin_label}."
+    sens = "reculeraient" if prevu < actuel else "progresseraient"
+    return (f"Les ventes aux particuliers {sens} : {_k(prevu)} attendues à {fin_label}, contre "
+            f"{_k(actuel)} aujourd'hui.")
+
+
+#: L'article de chaque région, pour les nommer dans une phrase.
+_ARTICLES = {"Bourgogne-Franche-Comté": "la ", "Bretagne": "la ", "Centre-Val de Loire": "le ",
+             "Corse": "la ", "Grand Est": "le ", "Guadeloupe": "la ", "Guyane": "la ",
+             "Hauts-de-France": "les ", "Martinique": "la ", "Normandie": "la ",
+             "Nouvelle-Aquitaine": "la ", "Occitanie": "l'", "Pays de la Loire": "les ",
+             "Provence-Alpes-Côte d'Azur": "", "Île-de-France": "l'", "Auvergne-Rhône-Alpes": "",
+             "La Réunion": "", "Mayotte": ""}
+_LETTRES = ("aucune", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf")
+
+
+def _noms(regions: list[str]) -> str:
+    n = [_ARTICLES.get(r, "") + r for r in regions]
+    return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " et " + n[-1]
+
+
+@_insecable
+def titre_regions(evolutions: list[tuple[str, float]]) -> str:
+    """« Les chantiers progressent sur un an dans 16 régions sur 17. » On compte le sens le plus
+    répandu : un titre « progressent dans 3 régions sur 17 » cacherait un recul général."""
+    n, haut = len(evolutions), sum(e > 0 for _, e in evolutions)
+    bas = sum(e < 0 for _, e in evolutions)
+    verbe, k = ("progressent", haut) if haut >= bas else ("reculent", bas)
+    if k == n:
+        return f"Les chantiers {verbe} sur un an dans toutes les régions."
+    return f"Les chantiers {verbe} sur un an dans {k} régions sur {n}."
+
+
+@_insecable
+def phrase_regions(lignes: list[tuple[str, float, float]]) -> str:
+    """Les exceptions, nommées jusqu'à trois ; puis qui dépasse sa normale 2010-19.
+    `lignes` : (nom, évolution sur un an, écart à 2010-19), en %."""
+    haut, bas = [n for n, e, _ in lignes if e > 0], [n for n, e, _ in lignes if e < 0]
+    rares, mot = (bas, "recule") if len(haut) >= len(bas) else (haut, "progresse")
+    t = ""
+    if len(rares) == 1:
+        t = f"Une seule {mot} : {_noms(rares)}. "
+    elif 2 <= len(rares) <= 3:
+        t = f"{_LETTRES[len(rares)].capitalize()} {mot}nt : {_noms(rares)}. "
+    au_dessus = [n for n, _, x in lignes if x > 0]
+    # « Mais » : seulement quand une hausse générale laisse presque tout le monde sous la normale.
+    lien = "Mais " if len(haut) >= len(bas) and len(au_dessus) <= 3 else ""
+    if not au_dessus:
+        s = "aucune ne dépasse sa normale 2010-19."
+    elif len(au_dessus) == 1:
+        s = f"une seule dépasse sa normale 2010-19 : {_noms(au_dessus)}."
+    elif len(au_dessus) <= 3:
+        s = f"{_LETTRES[len(au_dessus)]} seulement dépassent leur normale 2010-19 : {_noms(au_dessus)}."
+    else:
+        s = f"{len(au_dessus)} dépassent leur normale 2010-19."
+    return t + (lien + s if lien else s[0].upper() + s[1:])
 
 
 @_insecable

@@ -38,7 +38,7 @@ def liste(noms: list[str]) -> str:
 
 # ------------------------------------------------------------------- les ventes anciennes
 def titre_ancien(pct_base: float, pct_oat: float | None, mois: str) -> str:
-    """Le titre de la carte « ancien » : les deux chemins en fin de projection."""
+    """Le titre de la carte « ancien » : les deux chemins à l'échéance des titres (« fin 2027 »)."""
     a = round(pct_base)
     b = a if pct_oat is None else round(pct_oat)
     lo, hi = sorted((abs(a), abs(b)))
@@ -72,22 +72,22 @@ def texte_ancien(credit: str, reperes: list[dict], oat_dec: float | None) -> str
     return propre(" ".join(morceaux))
 
 
-def titre_prevision(direction: str, pct: float, mois: str, ecart_final: float | None) -> str:
-    """Le titre de la page Prévision : le verdict, puis ce que changerait un crédit qui suit
-    l'OAT (`ecart_final` : points de % entre les deux chemins en fin de projection)."""
-    if direction == "stable" or round(pct) == 0:
-        tete = f"Les ventes anciennes devraient rester stables d'ici {mois}"
+def titre_prevision(pct: float, quand: str, pct_oat: float | None) -> str:
+    """Le titre de la page Prévision : les deux chemins de crédit à la même échéance.
+
+    « Les ventes anciennes devraient reculer de 8 % d'ici fin 2027, de 10 % si le crédit suit les
+    taux de marché. » Le second n'est écrit que s'il ne s'arrondit pas au même chiffre."""
+    a = round(pct)
+    b = a if pct_oat is None else round(pct_oat)
+    si = "si le crédit suit les taux de marché"
+    if a == 0:
+        tete = f"Les ventes anciennes devraient rester stables d'ici {quand}"
+        suite = "" if b == 0 else f", {'reculer' if b < 0 else 'progresser'} de {abs(b)} % {si}"
     else:
-        tete = (f"Les ventes anciennes devraient {'reculer' if pct < 0 else 'progresser'} de "
-                f"{fr(pct)} % d'ici {mois}")
-    if ecart_final is None or abs(ecart_final) < 2:
-        suite = ""
-    elif ecart_final < 0:
-        suite = (", et davantage ensuite si le crédit suit les taux de marché" if pct < 0
-                 and direction != "stable" else ", avec un repli ensuite si le crédit suit les taux de marché")
-    else:
-        suite = (", et moins ensuite si le crédit suit les taux de marché" if pct < 0
-                 and direction != "stable" else ", et davantage ensuite si le crédit suit les taux de marché")
+        tete = f"Les ventes anciennes devraient {'reculer' if a < 0 else 'progresser'} de {abs(a)} % d'ici {quand}"
+        suite = ("" if b == a else f", rester stables {si}" if b == 0 else
+                 f", de {abs(b)} % {si}" if (a < 0) == (b < 0) else
+                 f", {'reculer' if b < 0 else 'progresser'} de {abs(b)} % {si}")
     return propre(f"{tete}{suite}.")
 
 
@@ -221,24 +221,107 @@ def _de(mois: str) -> str:
     return ("d'" if mois[:1] in "ao" else "de ") + mois
 
 
-def phrase_accueil_ancien(depart: float, cible: float, bout: dict) -> str:
-    """Le trajet du titre, puis la fin d'année (`bout` : v, v_oat, label). « environ » : à cette
-    échéance la projection répète sa dernière valeur, c'est un ordre de grandeur."""
-    a, b = k(bout["v"], 10000), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
-    t = (f"De {k(depart)} à {k(cible)} ventes sur douze mois, à taux de crédit inchangé. "
-         f"{bout['label'][0].upper()}{bout['label'][1:]} : environ {a} ventes")
-    if b == a:
-        return propre(t + ", même si le crédit suit les taux de marché.")
-    return propre(t + (f", ou {b} si le crédit suit les taux de marché." if b else "."))
+def phrase_accueil_ancien(depart: float, cible: dict, bout: dict, credit: str) -> str:
+    """Sous le titre de l'accueil : l'hypothèse de crédit et l'autre chemin d'abord (audit du
+    2026-12-22 : elle décidait du chiffre et se lisait en dernier), puis les niveaux, puis le
+    mois du verdict. `bout` : v, v_oat, pct, pct_oat, quand ; `cible` : v, mois."""
+    t = f"À taux de crédit inchangé ({credit})."
+    if bout["v_oat"] is not None:
+        t += (f" <strong>{signe(bout['pct_oat'])} s'il suit les taux de marché.</strong>"
+              if round(bout["pct_oat"]) != round(bout["pct"]) else
+              " Le chiffre est le même s'il suit les taux de marché.")
+    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
+    t += f" De {k(depart)} ventes sur douze mois à {a}{f', ou {b}' if b and b != a else ''}."
+    if cible["date"] < bout["date"]:
+        t += f" Dès {cible['mois']} : {k(cible['v'])}."
+    return propre(t)
 
 
-def phrase_accueil_neuf(depart: float, cible: float, fin: float, fin_label: str,
-                        repere: dict | None) -> str:
-    t = f"De {k(depart)} à {k(cible)} sur douze mois"
-    t += f", puis {k(fin)} à {fin_label}." if round(fin / 1000) != round(cible / 1000) else "."
+def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None) -> str:
+    """Le trajet, la limite de la prévision, puis le chiffre de la fédération s'il existe."""
+    t = f"De {k(depart)} à {k(fin)} sur douze mois, au plus loin que porte cette prévision."
     if repere:
-        r = repere["lo"] / fin - 1
-        mot = ("est plus prudente" if r < -0.02 else "est plus optimiste" if r > 0.02 else
-               "attend à peu près autant")
-        t += f" La {repere['court']} {mot} : {k(repere['lo'])} pour l'année {repere['annee']}."
+        t += (f" <strong>La {repere['court']} attend {_mouvement(repere['evolution_pct'])} : "
+              f"{k(repere['lo'])} pour l'année {repere['annee']}.</strong>")
+    return propre(t)
+
+
+# ------------------------------------------------------------------- les cases de l'accueil
+def phrase_prix(appartements: float | None, maisons: float | None, ecart_sommet: float,
+                sommet: str) -> str:
+    """Sous le prix : ses deux moitiés, puis sa distance au plus haut (`sommet` : « 4e trimestre
+    2022 »)."""
+    t = ""
+    if appartements is not None and maisons is not None:
+        t = f"Appartements {signe(appartements, 1)}, maisons {signe(maisons, 1)}. "
+    if ecart_sommet > -0.05:
+        return propre(t + "Au plus haut de la série.")
+    return propre(f"{t}{fr(ecart_sommet, 1)} % sous le sommet du {sommet}.")
+
+
+def phrase_case(niveau: str, autre: str | None, evolution: str | None, annee: int | None) -> str:
+    """Le niveau face à la normale, puis l'activité qu'attend la fédération."""
+    t = f"{niveau[:1].upper()}{niveau[1:]}."
+    if autre and evolution:
+        t += f" La {autre} attend {evolution} d'activité en {annee}."
+    return propre(t)
+
+
+# ------------------------------------------------------- les trois blocs de la page Neuf
+def blocs_neuf(fin: dict, vise: dict, avec_oat: float | None, mensuel: dict, erreur: dict,
+               pct: float, autre: dict | None) -> list[dict]:
+    """Sous le premier graphique du neuf : où il mène, son rythme, jusqu'où s'y fier. `fin` et
+    `vise` : v, label ; `mensuel` : depart, fin, trim_depart, trim_fin ; `avec_oat` : le même
+    calcul avec l'OAT publiée depuis (None si elle n'y change rien)."""
+    m = _mouvement(pct)
+    rond = k(fin["v"], 10000)
+    titre = {"un palier": f"Un palier autour de {rond}", "une hausse": f"Une hausse, vers {rond}",
+             "un recul": f"Un recul, vers {rond}", "une rechute": f"Une rechute, vers {rond}"}[m]
+    if vise["label"] != fin["label"] and round(vise["v"] / 1000) != round(fin["v"] / 1000):
+        t = f"{k(vise['v'])} à {vise['label']}, puis {k(fin['v'])} à {fin['label']}."
+    else:
+        t = f"{k(fin['v'])} logements commencés sur douze mois à {fin['label']}."
+    if avec_oat is not None:
+        sens = "montée depuis, ramènerait" if avec_oat < fin["v"] else "descendue depuis, porterait"
+        t += f" L'OAT, {sens} ce chiffre à {k(avec_oat)} environ."
+    a, b = mensuel["depart"], mensuel["fin"]
+    rythme = ("Le rythme ralentit déjà" if b < a * 0.98 else "Le rythme accélère" if b > a * 1.02
+              else "Le rythme tient")
+    e = (f"{fr(erreur['modele'], 1)} % d'erreur moyenne à cette échéance, contre "
+         f"{fr(erreur['naive'], 1)} % en reconduisant le dernier chiffre.")
+    if autre:
+        e += f" La {autre['court']} attend {k(autre['lo'])}."
+    return [
+        {"titre": propre(titre), "texte": propre(t)},
+        {"titre": rythme, "texte": propre(
+            f"{k(a, 100)} logements commencés par mois au {mensuel['trim_depart']}, {k(b, 100)} "
+            f"prévus au {mensuel['trim_fin']}."),
+         "lien": "La courbe mois par mois", "vers": "#rythme-mensuel"},
+        {"titre": "Jusqu'où s'y fier", "texte": propre(e),
+         **({"lien": "Pourquoi cet écart", "vers": "./previsions-comparees#ecart-ffb"} if autre else
+            {"lien": "Le détail par échéance", "vers": "#fiabilite-neuf"})}]
+
+
+# ------------------------------------------------------------------- la page Prévision
+def risque_apres(annee: str, separation: str, v_oat: float, pct_oat: float, mois: str,
+                 pct_base: float) -> str | None:
+    """Ce que l'échéance du titre ne montre pas : l'écart entre les deux chemins continue de se
+    creuser après elle. None s'il reste sous deux points."""
+    if abs(pct_oat - pct_base) < 2:
+        return None
+    pire = pct_oat < pct_base
+    return propre(
+        f"L'essentiel d'un crédit plus {'cher' if pire else 'bas'} se verrait après {annee}, à cause du "
+        f"décalage entre les taux et les ventes : les deux chemins se séparent en {separation}. S'il "
+        f"suit l'OAT, les ventes {'tomberaient' if pire else 'iraient'} vers {k(v_oat, 10000)} en {mois}, "
+        f"soit {signe(pct_oat)}.")
+
+
+def phrase_fiabilite(quand: str, rel: dict, mois: str, rel_mois: dict | None) -> str:
+    t = (f"À une échéance comme {quand}, le modèle rejoué sur le passé s'est trompé de "
+         f"{fr(rel['mape'], 1)} % en moyenne, contre {fr(rel['naive_mape'], 1)} % pour une prévision "
+         "naïve, qui reconduit le dernier chiffre.")
+    if rel_mois:
+        t += (f" À celle {_de(mois)} : {fr(rel_mois['mape'], 1)} %, contre "
+              f"{fr(rel_mois['naive_mape'], 1)} %.")
     return propre(t)

@@ -51,8 +51,9 @@ const CHAPEAUX = {
   },
   "/previsions": (lire) => {
     const P = lire("previsions"), V = P?.verdict, une = lire("comparaisons")?.ancien?.titre_page;
-    return V ? {corps: `<p data-double><strong>${esc(une ?? V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ` +
-      `${dizaines(V.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
+    const F = V?.fin_annee ?? V;
+    return V ? {corps: `<p data-double><strong>${esc(une ?? V.sentence)}</strong> Fourchette probable : de ${dizaines(F.lo)} à ` +
+      `${dizaines(F.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
   },
   "/neuf": (lire) => {
     const d = lire("neuf");

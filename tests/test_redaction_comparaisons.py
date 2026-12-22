@@ -25,12 +25,15 @@ def test_le_titre_de_l_ancien_couvre_les_deux_chemins():
 
 
 def test_le_titre_de_la_prevision_ne_parle_du_credit_que_s_il_change_quelque_chose():
-    assert R.titre_prevision("baisse", -6.2, "juin 2027", -9).endswith(
-        "et davantage ensuite si le crédit suit les taux de marché.")
-    assert R.titre_prevision("baisse", -6.2, "juin 2027", -1) == \
-        f"Les ventes anciennes devraient reculer de 6{NB}% d'ici juin 2027."
-    assert "avec un repli ensuite" in R.titre_prevision("hausse", 4, "juin 2027", -9)
-    assert "rester stables" in R.titre_prevision("stable", 0.3, "juin 2027", None)
+    assert R.titre_prevision(-8.1, "fin 2027", -9.6) == (
+        f"Les ventes anciennes devraient reculer de 8{NB}% d'ici fin 2027, de 10{NB}% si le crédit "
+        "suit les taux de marché.")
+    for oat in (None, -8.3):
+        assert R.titre_prevision(-8.1, "fin 2027", oat) == \
+            f"Les ventes anciennes devraient reculer de 8{NB}% d'ici fin 2027."
+    assert f"progresser de 4{NB}% d'ici fin 2027, reculer de 3{NB}% si" in R.titre_prevision(4, "fin 2027", -3)
+    assert "rester stables d'ici fin 2027." in R.titre_prevision(0.3, "fin 2027", None)
+    assert f"rester stables d'ici fin 2027, reculer de 2{NB}% si" in R.titre_prevision(0.3, "fin 2027", -2)
 
 
 def test_le_titre_des_chantiers_dit_l_accord_comme_le_desaccord():
@@ -73,12 +76,47 @@ def test_la_phrase_de_la_fiche_oppose_seulement_ce_qui_s_oppose():
     assert "d'août" in R.phrase_fiche("les chantiers repartent", "up", "août 2027", -9, "x")
 
 
-def test_l_accueil_va_jusqu_a_la_fin_de_l_annee():
-    b = {"v": 870_128, "v_oat": 855_950, "label": "fin 2027"}
-    assert R.phrase_accueil_ancien(947_000, 888_453, b).endswith(
-        f"Fin 2027{NB}: environ 870{NB}000 ventes, ou 860{NB}000 si le crédit suit les taux de marché.")
-    assert "même si" in R.phrase_accueil_ancien(947_000, 888_453, {**b, "v_oat": 869_000})
-    assert R.phrase_accueil_ancien(947_000, 888_453, {**b, "v_oat": None}).endswith("ventes.")
+def test_l_accueil_dit_l_hypothese_de_credit_avant_les_niveaux():
+    b = {"date": "2027-12-01", "v": 870_128, "pct": -8.1, "v_oat": 855_950, "pct_oat": -9.6}
+    c = {"date": "2027-06-01", "v": 888_453, "mois": "juin 2027"}
+    assert R.phrase_accueil_ancien(947_000, c, b, "3,23 %") == (
+        f"À taux de crédit inchangé (3,23{NB}%). <strong>−10{NB}% s'il suit les taux de marché.</strong> "
+        f"De 947{NB}000 ventes sur douze mois à 870{NB}000, ou 860{NB}000. Dès juin 2027{NB}: 888{NB}000.")
+    assert "le même" in R.phrase_accueil_ancien(947_000, c, {**b, "v_oat": 869_000, "pct_oat": -8.2}, "3 %")
+    seul = R.phrase_accueil_ancien(947_000, c, {**b, "v_oat": None, "pct_oat": None}, "3 %")
+    assert "taux de marché" not in seul and ", ou" not in seul
+
+
+def test_l_accueil_du_neuf_dit_la_limite_et_la_ffb():
+    ffb = {"court": "FFB", "lo": 275_000, "evolution_pct": -10.1, "annee": 2027}
+    assert R.phrase_accueil_neuf(320_000, 328_000, ffb).endswith(
+        f"<strong>La FFB attend une rechute{NB}: 275{NB}000 pour l'année 2027.</strong>")
+    assert "FFB" not in R.phrase_accueil_neuf(320_000, 328_000, None)
+
+
+def test_les_cases_de_l_accueil():
+    assert R.phrase_prix(-1.0, -1.2, -6.4, "4e trimestre 2022") == (
+        f"Appartements −1,0{NB}%, maisons −1,2{NB}%. 6,4{NB}% sous le sommet du 4e trimestre 2022.")
+    assert R.phrase_prix(None, None, 0, "x") == "Au plus haut de la série."
+    assert R.phrase_case("15 % sous la normale", None, None, None) == f"15{NB}% sous la normale."
+
+
+def test_les_trois_blocs_du_neuf_suivent_les_faits():
+    f, v = {"v": 328_000, "label": "fin septembre 2027"}, {"v": 334_000, "label": "fin juin 2027"}
+    m = {"depart": 28_900, "fin": 26_900, "trim_depart": "a", "trim_fin": "b"}
+    e = {"modele": 5.5, "naive": 8.5}
+    a, b, c = R.blocs_neuf(f, v, 322_000, m, e, 2.7, {"court": "FFB", "lo": 275_000})
+    assert a["titre"].startswith("Un palier") and "ramènerait" in a["texte"]
+    assert b["titre"] == "Le rythme ralentit déjà" and "FFB" in c["texte"]
+    a, b, c = R.blocs_neuf(f, f, 340_000, {**m, "fin": 28_900}, e, 9, None)
+    assert a["titre"].startswith("Une hausse") and "porterait" in a["texte"]
+    assert b["titre"] == "Le rythme tient" and c["vers"] == "#fiabilite-neuf"
+
+
+def test_le_risque_apres_l_echeance_ne_se_dit_que_s_il_existe():
+    assert R.risque_apres("2027", "septembre 2027", 860_000, -9, "avril 2028", -8.1) is None
+    t = R.risque_apres("2027", "septembre 2027", 785_700, -17, "avril 2028", -8.1)
+    assert "tomberaient" in t and "en avril 2028" in t
 
 
 # ------------------------------------------------------------------ le fichier publié
@@ -98,9 +136,14 @@ def test_l_ecart_avec_la_ffb_s_additionne(comp):
     assert mille(c["fin"]["v"]) - mille(c["reperes"][0]["lo"]) == mille(e["total"])
 
 
-def test_la_courbe_de_l_accueil_depasse_le_mois_du_titre(comp):
+def test_le_meme_horizon_partout(comp):
+    """Le titre de l'accueil, de la Synthèse, de Prévision et la fiche visent la même échéance."""
     a, c = comp["ancien"], comp["chantiers"]
-    assert a["bout"]["date"] > a["cible"]["date"]
+    assert a["bout"]["date"] >= a["cible"]["date"]
+    for t in (a["titre_carte"], a["titre_page"]):
+        assert a["bout"]["label"] in t and a["fin"]["mois"] not in t
+    ancien = next(x for x in comp["fiche"]["lignes"] if x["nom"] == "Ancien")
+    assert ancien["ensuite"].endswith(a["bout"]["quand"])
     assert a["bout"]["date"] in {p["date"] for p in a["prevision"]}
     assert c["fin"]["date"] >= c["vise"]["date"]
 

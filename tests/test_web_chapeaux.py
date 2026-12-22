@@ -44,7 +44,7 @@ def test_les_pages_nationales_portent_leurs_chiffres_une_seule_fois(tmp_path):
         assert "<!--:5f3a:-->" in html, "l'emplacement d'une cellule : sans lui, la page est vide"
     # Le neuf porte son titre généré (synthese_cadrans.json, `pages`), pas sa liste de chiffres.
     assert _data("synthese_cadrans")["pages"]["neuf"]["titre"].split(" de ")[0] in pages["neuf"]
-    assert _data("previsions")["verdict"]["target_month"] in pages["previsions"]
+    assert _data("previsions")["verdict"]["fin_annee"]["target_month"] in pages["previsions"]
     assert _data("synthese")["dernier_mois"] in pages["synthese"]
 
 

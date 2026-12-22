@@ -55,7 +55,7 @@ if (C) display(html`<section class="hm-face-carte hm-ecart" id="ecart-ffb">
     <div class="hm-ecart-part"><b>${mille(E.trajectoire)}</b><p><strong>La trajectoire.</strong> ${E.texte_trajectoire}</p></div>
     <p class="hm-lead-court">${E.note}</p>`
     : html`<h3>${C.titre_carte}</h3>${avecSources(C.texte_carte, C.reperes)}`}
-    <a class="hm-lien-fort" href="./neuf#prevision-chantiers">Le rythme mois par mois →</a></div>
+    <a class="hm-lien-fort" href="./neuf#rythme-mensuel">Le rythme mois par mois →</a></div>
   <figure>${resize((w) => courbeComparee(C, w, {depuis: "2021-01-01", height: Math.min(400, Math.max(260, w * 0.7)), repereDessous: true,
       fins: finsChantiers(C), fichier: "comparees-chantiers", aria: "Logements commencés sur douze mois : réalisé, prévision du Baromètre et chiffre de la FFB"}))}
     ${legendeComparee()}</figure>

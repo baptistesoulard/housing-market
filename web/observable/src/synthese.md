@@ -62,13 +62,13 @@ if (A || C) display(html`<section class="hm-face">
   <div class="hm-face-grille">
     ${A ? html`<div class="hm-face-carte"><p class="hm-face-sur">Logement ancien, ventes sur un an</p>
       <h3>${A.titre_carte}</h3>
-      ${resize((w) => courbeComparee(A, w, {fins: finsAncien(A), fichier: "synthese-ancien-previsions",
+      ${resize((w) => courbeComparee(A, w, {jusqua: A.bout.date, fins: finsAncien(A), fichier: "synthese-ancien-previsions",
         aria: "Ventes de logements anciens sur douze mois, prévision et scénario du Baromètre, chiffres des autres prévisionnistes"}))}
       ${avecSources(A.texte_carte, A.reperes)}
       <a class="hm-lien-fort" href="./previsions">Voir la prévision des ventes →</a></div>` : ""}
     ${C ? html`<div class="hm-face-carte"><p class="hm-face-sur">Logement neuf, mises en chantier sur un an</p>
       <h3>${C.titre_carte}</h3>
-      ${resize((w) => courbeComparee(C, w, {fins: finsChantiers(C), repereDessous: true, fichier: "synthese-chantiers-previsions",
+      ${resize((w) => courbeComparee(C, w, {fins: finsChantiers(C), repereMarge: true, fichier: "synthese-chantiers-previsions",
         aria: "Logements commencés sur douze mois, prévision du Baromètre et chiffre de la FFB"}))}
       ${avecSources(C.texte_carte, C.reperes)}
       <a class="hm-lien-fort" href="./previsions-comparees">Comparer les prévisions →</a></div>` : ""}

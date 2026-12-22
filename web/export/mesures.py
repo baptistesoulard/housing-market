@@ -166,6 +166,18 @@ def locaux_indicateurs(territoires: list[dict], population: dict) -> dict:
     return {"par_code": par_code, "france": france}
 
 
+def logements_commences(t: dict, suffixe: str = "12m") -> float | None:
+    """Logements mis en chantier d'un territoire, ses deux types additionnés : `12m` (douze
+    derniers mois), `prec` (les douze précédents) ou `ref` (niveau 2010-19)."""
+    a, b = t.get(f"Chantiers_Individuel_{suffixe}"), t.get(f"Chantiers_Collectif_{suffixe}")
+    return None if a is None or b is None else a + b
+
+
+def evolution(recent: float | None, avant: float | None) -> float | None:
+    """Variation en %, None sans base."""
+    return round((recent / avant - 1) * 100, 1) if recent is not None and avant else None
+
+
 def logements_indicateurs(territoires: list[dict], population: dict) -> dict:
     """Les repères « logements neufs » d'un territoire, calculés une fois pour la carte et
     pour les pages départementales : logements mis en chantier sur 12 mois pour 1 000
@@ -180,10 +192,7 @@ def logements_indicateurs(territoires: list[dict], population: dict) -> dict:
 
     Renvoie {"par_code": {code: {...}}, "france": {...}}.
     """
-    def total(t, suffixe):
-        a, b = t.get(f"Chantiers_Individuel_{suffixe}"), t.get(f"Chantiers_Collectif_{suffixe}")
-        return None if a is None or b is None else a + b
-
+    total = logements_commences
     par_code = {}
     som = {"com": 0.0, "pop": 0.0, "com_all": 0.0, "ref_all": 0.0, "ind": 0.0, "com_ind": 0.0}
     for t in territoires:

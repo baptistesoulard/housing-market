@@ -96,10 +96,10 @@ def test_les_passages_chiffres_de_l_accueil_sont_ceux_que_l_export_ecrirait():
 
 
 def test_l_erreur_de_l_accueil_est_celle_du_verdict_et_cite_la_naive():
-    """Le chiffre du bandeau est la fiabilité mesurée À L'HORIZON DU VERDICT — celui de la
-    prévision publiée sur la Synthèse — et il ne se publie jamais sans l'erreur naïve :
+    """Le chiffre du bandeau est la fiabilité mesurée À L'ÉCHÉANCE DES TITRES (fin d'année,
+    `verdict.fin_annee`), la même que la page Prévision, et il ne se publie jamais sans l'erreur naïve :
     seul, il laisserait croire que le modèle bat la référence à tous les horizons."""
-    rel = _json(PREVISIONS)["verdict"]["reliability"]
+    rel = _json(PREVISIONS)["verdict"]["fin_annee"]["reliability"]
     fmt = lambda v: f"{v:.1f} %".replace(".", ",")
     n, legende = next((n, d) for n, d in _chiffres_de_l_accueil() if "erreur moyenne" in d)
     assert n == fmt(rel["mape"])
