@@ -124,12 +124,14 @@ if (!confirmee) {
   .hm-fiche-table th, .hm-fiche-table td:last-child { grid-column: 1 / -1; }
   .hm-fiche-table td:nth-child(3)::before { content: "normale "; color: var(--hm-muted); }
 }
-@page { size: A4; margin: 12mm; }
+/* Marge de page NULLE : le navigateur n'a plus où imprimer sa date et son adresse, qui mangeaient
+   la hauteur et poussaient la dernière ligne sur une 2e page. La marge blanche est celle de la fiche. */
+@page { size: A4; margin: 0; }
 @media print {
   #observablehq-sidebar, #observablehq-sidebar-toggle, #observablehq-header, #observablehq-footer,
   #observablehq-toc, .hm-fiche-ecran, .hm-barre, h1, .hm-skip { display: none !important; }
   #observablehq-center { margin: 0 !important; padding: 0 !important; }
-  .hm-fiche { border: 0; padding: 0; max-width: none; margin: 0; gap: 13px; }
+  .hm-fiche { border: 0; padding: 11mm 13mm 0; max-width: none; margin: 0; gap: 12px; }
   /* La cellule du bloc d'inscription laisse sinon ses marges, et une page blanche. */
   .observablehq:has(> .hm-lettre) { display: none !important; }
   .observablehq:has(> .hm-fiche) { margin: 0 !important; }
