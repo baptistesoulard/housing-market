@@ -56,6 +56,21 @@ def rythme_mensuel(trimestres: pd.Series, prevision: list[dict]) -> list[dict]:
     return out
 
 
+def _oat_recente(base: dict, frames: dict) -> str:
+    """La phrase sur l'OAT publiée depuis le trimestre de départ, ou une chaîne vide."""
+    s = base.get("sensibilite_oat")
+    macro = frames.get("macro")
+    if not s or macro is None or "OAT_10ans" not in macro:
+        return ""
+    fin = base["prevision"][-1]
+    d = macro.dropna(subset=["OAT_10ans"])["Date"]
+    mois = [mois_annee(m) for m in sorted(d[d >= pd.Timestamp(s["trimestre"])])]
+    noms = [m.rsplit(" ", 1)[0] for m in mois[:-1]] + mois[-1:]
+    liste = " et ".join([", ".join(noms[:-1]), noms[-1]]) if len(noms) > 1 else noms[0]
+    return redaction_neuf.phrase_oat_recente(s["variation"], s["ecart"], fin["pred"], s["pred"], liste,
+                                             _fin_de_trimestre(fin["date"]))
+
+
 def construire_chantiers(frames: dict) -> dict | None:
     """La prévision des mises en chantier de logements (même forme que `construire`).
 
@@ -79,6 +94,7 @@ def construire_chantiers(frames: dict) -> dict | None:
         pic=(pic["pred"], _fin_de_trimestre(pic["date"])))
     base["moteur"] = redaction_neuf.phrase_moteur_chantiers(
         base["croissance_ventes_2t"], base["variation_oat"], trimestre_annee(base["vintage"]))
+    base["oat_recente"] = _oat_recente(base, frames)
     base["dernier_mois"] = _dernier_mois(frames, base["dernier"]["date"])
     base["fin_label"] = _fin_de_trimestre(fin["date"])
     base["mensuel"] = rythme_mensuel(chant, base["prevision"])
@@ -124,6 +140,7 @@ def construire(frames: dict) -> dict | None:
                                                    _fin_de_trimestre(fin["date"]))
     base["moteur"] = redaction_neuf.phrase_moteur(
         base["variation_oat"], trimestre=trimestre_annee(base["vintage"]))
+    base["oat_recente"] = _oat_recente(base, frames)
     base["fin_label"] = _fin_de_trimestre(fin["date"])
     base["source"] = "ECLN (SDES), réservations aux particuliers, nouvelle construction, données brutes ; calcul du site"
     base["ventes_longues"] = ventes_longues(frames)

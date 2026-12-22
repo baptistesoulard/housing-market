@@ -19,8 +19,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   section neuf de la page Ancien ; à retirer dans une régénération délibérée.
 - **Champs devenus inutiles dans `synthese_cadrans.json`** — 2026-12-14 : `carte` (chaleur)
   et la courbe de prévision ne s'affichent plus ; les retirer dans une régénération délibérée.
-- **Image de partage (`og-image`)** — 2026-12-14 : à refaire avec le nouveau titre de
-  l'accueil et la serif.
 
 - **Relire Search Console vers février 2027** — 2026-12-13 (audit SEO, journal 05) : /neuf,
   /ancien et les fiches ont changé de titre ; comparer positions et clics à l'export du

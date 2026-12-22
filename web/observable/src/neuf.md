@@ -133,6 +133,7 @@ const FFB = CH?.reperes[0] ?? null;
 if (PC && CH) display(html`<section class="hm-ecran">
   <div><h2 class="hm-ecran-titre">${PC.titre}</h2>
     <p>${PC.moteur}${PC.dernier_mois ? ` ${PC.dernier_mois}` : ""}</p>
+    ${PC.oat_recente ? html`<p>${PC.oat_recente}</p>` : ""}
     ${phraseErreur(PC)}
     ${FFB ? html`<p>La <a href=${FFB.url}>${FFB.court}</a> attend ${mille(FFB.lo)} pour l'année ${FFB.annee}.
       <a href="./previsions-comparees">Pourquoi cet écart</a></p>` : ""}
@@ -173,6 +174,7 @@ if (e) display(html`<section class="hm-ecran">
 if (PV) display(html`<section class="hm-ecran" id="prevision-ventes">
   <div><h2 class="hm-ecran-titre">${PV.titre}</h2>
     <p>${PV.moteur}</p>
+    ${PV.oat_recente ? html`<p>${PV.oat_recente}</p>` : ""}
     ${phraseErreur(PV)}
     <a class="hm-lien-fort" href="#aller-plus-loin">Jusqu'où s'y fier, comment elle est construite →</a></div>
   <figure>${courbePrevisionVentes(Math.min(width, 620))}</figure>

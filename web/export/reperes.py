@@ -128,7 +128,12 @@ BENCHMARK_FFB = {
         {"nom": "Non résidentiel neuf", "cle": "locaux", "evolution_pct": -4.0,
          "ici": "Surfaces commencées, sans prévision"},
         {"nom": "Amélioration et entretien", "cle": "renovation", "evolution_pct": -1.9,
-         "ici": "Solde d'opinion INSEE, sans prévision"}],
+         "ici": "Solde d'opinion INSEE, sans prévision"},
+        {"nom": "Ensemble du bâtiment", "evolution_pct": -1.6, "ici": "Pas d'équivalent sur le site"}],
+    # Relevé dans le même communiqué : pourquoi l'activité du neuf monte quand les ouvertures baissent.
+    "note_activite": ("L'activité du logement neuf progresse en 2027 alors que les mises en chantier "
+                      "reculent, parce que les logements commencés en 2025 et 2026 s'y construisent "
+                      "encore. La FFB attend le décrochage de l'activité en 2028."),
     "note": ("Prévision publiée le 16 décembre 2026 par la Fédération française du bâtiment : "
              "275 000 logements commencés en 2027, en recul de 10,1 %, et 320 000 permis, en recul "
              "de 13,4 %. Un total d'année civile ; le nôtre est un cumul de douze mois glissants, "

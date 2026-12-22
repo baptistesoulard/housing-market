@@ -125,3 +125,16 @@ def test_aucune_phrase_publiee_ne_garde_un_trou(comp):
                 yield from textes(v)
     for t in textes(comp):
         assert "None" not in t and "nan" not in t.split() and "-0" not in t.split(), t
+
+
+def test_la_fiche_ne_retarde_pas_l_effet_du_credit():
+    """Audit du 2026-12-22 : la fiche datait de septembre un effet déjà compté dès juin."""
+    t = R.phrase_fiche("les chantiers repartent", "up", "septembre 2027", -9, "x", deja=-18_000)
+    assert t.endswith("peser sur l'ancien, et davantage à partir de septembre 2027 s'il suit les taux de marché.")
+    assert "davantage" not in R.phrase_fiche("les chantiers repartent", "up", "septembre 2027", -9, "x", deja=-1_000)
+    assert "davantage" not in R.phrase_fiche("les chantiers repartent", "up", "septembre 2027", -9, "x", deja=9_000)
+
+
+def test_le_scenario_ne_se_montre_que_face_a_un_credit_plus_cher(comp):
+    for b in comp["comparables"]:
+        assert b["notre_prevision"] and (b.get("hypothese") or b["notre_scenario"] is None)

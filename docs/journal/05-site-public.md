@@ -1572,3 +1572,23 @@ Quatre questions de Baptiste après la mise en ligne.
 - **Premier graphique de l'Ancien** (« oui » de Baptiste, même jour) : sa prévision va aussi à fin
   2027, lue dans `comparaisons.json` (`bout`) comme l'accueil. Le sous-titre de la page garde le
   mois du verdict.
+
+## 2026-12-22 — Second audit du jour : corrections 1 à 5
+
+Même grille que le matin (« go 1 à 10 »). Les points 6 à 10, visuels, passent par une maquette.
+
+- **Fiche du mois** : son titre datait de septembre 2027 l'effet du crédit, alors que la prévision
+  centrale en compte déjà une part. `separation` est le mois où les deux chemins divergent, pas
+  celui où le crédit commence à peser : la phrase dit « et davantage à partir de … ».
+- **Neuf** : la prévision part du dernier trimestre de ventes (T3), l'OAT a monté depuis
+  (+1,37 pt sur un an en octobre-novembre, contre +0,67). Même équation, cette seule valeur
+  changée : 322 000 chantiers au lieu de 328 000, 52 000 ventes au lieu de 54 000. Dit sous la
+  prévision, sans la remplacer : l'archive garde ce qui a été publié.
+- **Prévisions comparées** : notre scénario (≈ 860 000) en rond creux face à BPCE et SAFTI, qui
+  supposent un crédit plus cher ; l'ensemble du bâtiment (−1,6 %) et l'explication du +1 % du neuf.
+- **« Pourquoi s'y fier »** : « fait mieux dès le premier mois » et « fait moins bien » se
+  suivaient. La phrase dit maintenant laquelle est rejouée sur le passé, laquelle est en direct.
+- **Journal des changements** : la ligne du 9 décembre dit que la lecture a été corrigée (le « en
+  reprise » du 7 tenait à un effet de base, voir l'entrée du 2026-12-09).
+- **Curseur du crédit** au centième : il partait de 3,25 quand la page titrait 3,23.
+- **Image de partage** : titre actuel, polices du site embarquées, donc la même sur toute machine.

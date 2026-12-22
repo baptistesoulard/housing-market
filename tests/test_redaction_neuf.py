@@ -72,3 +72,14 @@ def test_chantiers_le_titre_dit_le_pic_puis_le_repli():
 def test_l_oat_du_moteur_est_datee():
     """0,7 pt (moyenne du trimestre) et 1,4 pt (dernier mois) cohabitent sur le site."""
     assert "(0,7\u00a0pt en moyenne au 3e trimestre 2026)" in R.phrase_moteur(0.67, trimestre="3e trimestre 2026")
+
+
+def test_l_oat_publiee_depuis_se_dit_avec_son_effet():
+    """La prévision part du dernier trimestre de ventes : une hausse plus récente ne doit pas
+    rester tue (audit, 2026-12-22)."""
+    t = R.phrase_oat_recente(1.37, 0.70, 328_228, 322_260, "octobre et novembre 2026", "fin septembre 2027")
+    assert "l'OAT est plus haute" in t and "+1,4\u00a0pt" in t
+    assert "environ 322\u00a0000 à fin septembre 2027, au lieu de 328\u00a0000" in t
+    assert R.phrase_oat_recente(0.8, 0.1, 328_000, 327_000, "octobre 2026", "x") == ""
+    assert "plus basse" in R.phrase_oat_recente(-0.2, -0.9, 328_000, 334_000, "octobre 2026", "x")
+    assert "même chiffre" in R.phrase_oat_recente(1.0, 0.3, 328_100, 328_050, "octobre 2026", "x")

@@ -127,3 +127,18 @@ def test_chantiers_porte_d_entree_sur_les_trois_plages(donnees):
     assert all(1 - x["erreur"] / x["erreur_naive"] >= 0.05 for x in f)
     sp = fn.evite_par_periode(rt)
     assert all(x["evite"] > 5 for x in sp)       # le gain tient avant ET depuis 2020
+
+
+def test_la_sensibilite_ne_change_que_l_oat():
+    """Sans OAT plus récente, rien à dire ; avec, seule la moitié « modèle » bouge, dans le sens
+    du coefficient."""
+    import numpy as np
+    import pandas as pd
+    import forecast_neuf as fn
+    q = pd.date_range("2025-01-01", periods=8, freq="QS")
+    oat = pd.Series([3, 3, 3, 3, 3, 3, 3.5, 4.5], index=q)
+    p = pd.DataFrame([{"horizon": 4, "modele": 100.0, "hw": 120.0, "coef_dr": -0.1}])
+    assert fn.sensibilite_oat(p, oat.iloc[:7], q[6]) is None
+    s = fn.sensibilite_oat(p, oat, q[6])
+    assert abs(s["variation"] - 1.5) < 1e-9 and abs(s["ecart"] - 1.0) < 1e-9
+    assert abs(s["pred"] - (100 * np.exp(-0.1) + 120) / 2) < 1e-9

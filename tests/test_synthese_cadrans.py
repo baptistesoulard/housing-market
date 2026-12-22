@@ -55,7 +55,7 @@ def test_les_ventes_du_neuf_se_disent_apres_les_chantiers():
     spark = [{"date": f"{a}-01-01", "v": v} for a, v in ((2018, 180), (2019, 180), (2026, 117))]
     vn = {"spark": spark, "ref": ["2018", "2019"], "status": "down"}
     assert S.phrase_ventes_neuf(vn, "up") == \
-        " Les ventes, elles, reculent\u00a0: 117 000 sur un an, 35\u00a0% sous 2018-19."
+        " Les ventes, elles, reculent\u00a0: 117\u00a0000 sur un an, 35\u00a0% sous 2018-19."
     assert S.phrase_ventes_neuf(vn, "down").startswith(" Les ventes aussi reculent")
     assert S.phrase_ventes_neuf(None, "up") == ""
 

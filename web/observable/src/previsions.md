@@ -229,6 +229,7 @@ function titrePourquoi() {
     ? `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout d'une hypothèse\u00a0: l'écart du marché à ses moteurs se résorbe.`
     : `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout ${DE[premier.cle]}.`;
 }
+const viennent = (part) => `${part} ${/^(deux|les) /.test(part) ? "viennent" : "vient"}`;
 function phraseCle() {
   const entrees = W.entrees.reduce((a, e) => a + e.effet, 0);
   const memeSens = [entrees, W.resorption].every((v) => Math.abs(v) < SEUIL || Math.sign(v) === Math.sign(mouvement));
@@ -236,7 +237,7 @@ function phraseCle() {
   const sens = mouvement < 0 ? "recul" : "hausse";
   return memeSens && Math.abs(mouvement) >= SEUIL && moteurs.length && Math.abs(W.resorption) >= SEUIL
     ? html` ${partEnMots(entrees / mouvement).replace(/^./, (c) => c.toUpperCase())} de ce ${sens}
-      vient ${moteurs.join(" et ")} ; ${partEnMots(W.resorption / mouvement)} vient de ce que le
+      vient ${moteurs.join(" et ")} ; ${viennent(partEnMots(W.resorption / mouvement))} de ce que le
       marché, aujourd'hui ${W.ecart_actuel > 0 ? "au-dessus" : "au-dessous"} de ce que ses moteurs
       expliquent, s'en rapproche.` : "";
 }
@@ -365,7 +366,7 @@ changement d'aujourd'hui atteigne pleinement les ventes.
 ```js
 const base = data.available ? data.scenario_baseline : null;
 const r1 = (v) => Math.round(v * 10) / 10;
-const r05 = (v) => Math.round(v * 20) / 20;
+const r01 = (v) => Math.round(v * 100) / 100;
 ```
 
 ```js
@@ -381,7 +382,7 @@ const r05 = (v) => Math.round(v * 20) / 20;
 const ENVIES = new Map([["Nettement en baisse", -1], ["En baisse", -0.5], ["Inchangée", 0],
                         ["En hausse", 0.5], ["Nettement en hausse", 1]]);
 const tauxInput = base ? Inputs.range([2, 5], {label: "Taux du crédit immobilier (%)",
-  step: 0.05, value: r05(base.rate_now)}) : null;
+  step: 0.01, value: r01(base.rate_now)}) : null;
 const chomInput = base ? Inputs.range([6.5, 11], {label: "Taux de chômage (%)",
   step: 0.1, value: r1(base.unemployment)}) : null;
 // Une liste déroulante plutôt que cinq boutons radio : sur téléphone, les cinq crans
@@ -396,9 +397,9 @@ const envieInput = base ? Inputs.select(ENVIES, {label: "Envie d'acheter des mé
 // Le dernier mois de taux du crédit que l'étage 1 déduit de l'OAT déjà publiée.
 const OAT_IMPLIQUE = R && R.projected && R.projected.length ? R.projected[R.projected.length - 1] : null;
 const SCENARIOS = base ? [
-  {nom: "Sans changement", taux: r05(base.rate_now), chom: r1(base.unemployment), envie: 0,
+  {nom: "Sans changement", taux: r01(base.rate_now), chom: r1(base.unemployment), envie: 0,
    aide: "Les conditions actuelles, prolongées : le résultat est la prévision centrale."},
-  {nom: "Détente du crédit", taux: r05(base.rate_now - 0.4), chom: r1(base.unemployment), envie: 0.5,
+  {nom: "Détente du crédit", taux: r01(base.rate_now - 0.4), chom: r1(base.unemployment), envie: 0.5,
    aide: "Le taux du crédit baisse de 0,4 point et les ménages reprennent confiance."},
   // Revue du 2026-12-06 : l'étage 1 du modèle donne DÉJÀ le taux du crédit des mois que
   // l'OAT publiée détermine. Ce scénario le pose dans le curseur, seul, sans autre
@@ -406,9 +407,9 @@ const SCENARIOS = base ? [
   // ainsi le taux dans l'étage 2 dégradait l'erreur à 7-12 et 13-18 mois (journal 06,
   // reperes.REFUTATIONS).
   ...(OAT_IMPLIQUE ? [{nom: "Ce que l'OAT publiée implique déjà",
-   taux: Math.min(5, Math.max(2, r05(OAT_IMPLIQUE.rate))), chom: r1(base.unemployment), envie: 0,
+   taux: Math.min(5, Math.max(2, r01(OAT_IMPLIQUE.rate))), chom: r1(base.unemployment), envie: 0,
    aide: `Le taux du crédit rejoint ${OAT_IMPLIQUE.rate.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2})} %, le niveau que l'OAT déjà publiée annonce pour ${moisIso(OAT_IMPLIQUE.date)}, et rien d'autre ne bouge.`}] : []),
-  {nom: "Choc sur l'emploi", taux: r05(base.rate_now), chom: 9.5, envie: -1,
+  {nom: "Choc sur l'emploi", taux: r01(base.rate_now), chom: 9.5, envie: -1,
    aide: "Le chômage monte à 9,5 % et les ménages se retiennent nettement."},
 ] : [];
 function appliquer(sc) {
@@ -444,11 +445,11 @@ const envie = envieInput ? view(envieInput) : null;
 // choisi. Le résultat est l'EFFET du scénario ; il s'ajoute à la prévision centrale de fin
 // de projection. Il s'ajoutait au niveau d'aujourd'hui : le scénario « conditions actuelles
 // prolongées » affichait alors 951 000 ventes sous une courbe qui en annonçait 893 000.
-// Les curseurs partent de valeurs ARRONDIES à leur pas (3,19 % s'affiche 3,20 %) : l'écart
+// Les curseurs partent de valeurs ARRONDIES à leur pas (au centième pour le crédit) : l'écart
 // se mesure donc depuis ce point de départ arrondi, sans quoi « Sans changement » affichait
 // −1 000 ventes (0,01 pt × 91 523), revue du 2026-12-06.
 const sc = base && P && P.available ? (() => {
-  const oat = base.oat + (taux - r05(base.rate_now)) / R.coefficients.oat;
+  const oat = base.oat + (taux - r01(base.rate_now)) / R.coefficients.oat;
   const chomEff = base.unemployment + (chom - r1(base.unemployment));
   const r = computeScenario(R.coefficients, T.coefficients, base,
                             {oat, chom: chomEff, intentZ: base.intentions_z + envie});

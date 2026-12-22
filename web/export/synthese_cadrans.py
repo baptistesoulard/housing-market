@@ -121,7 +121,7 @@ def phrase_ventes_neuf(vn: dict | None, st_chantiers: str | None) -> str:
     ecart = (x / statistics.mean(ref) - 1) * 100
     verbe = {"up": "progressent", "down": "reculent"}.get(vn["status"], "stagnent")
     sujet = "Les ventes aussi" if vn["status"] == st_chantiers else "Les ventes, elles,"
-    return (f" {sujet} {verbe} : {milliers(round(x) * 1000)} sur un an, {abs(ecart):.0f} % "
+    return (f" {sujet} {verbe} : {milliers(round(x) * 1000).replace(' ', chr(160))} sur un an, {abs(ecart):.0f} % "
             f"{'sous' if ecart < 0 else 'au-dessus de'} {vn['ref'][0]}-{vn['ref'][1][2:]}.")\
         .replace(" %", "\u00a0%").replace(" :", "\u00a0:")
 

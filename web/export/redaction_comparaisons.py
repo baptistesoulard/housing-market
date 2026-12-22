@@ -195,14 +195,26 @@ def phrase_mensuel(depart: float, fin: float, trim_depart: str, trim_fin: str,
 
 # ------------------------------------------------------------------- la fiche et l'accueil
 def phrase_fiche(clause_neuf: str, status_neuf: str | None, separation: str | None,
-                 ecart_final: float | None, repli: str) -> str:
-    """La phrase d'ouverture de la fiche : le neuf, puis ce que le crédit ferait à l'ancien."""
+                 ecart_final: float | None, repli: str, deja: float = 0.0) -> str:
+    """La phrase d'ouverture de la fiche : le neuf, puis ce que le crédit ferait à l'ancien.
+
+    `deja` : l'effet du crédit déjà compté dans la prévision centrale, en ventes. `separation`
+    n'est que le mois où les deux chemins se séparent : dire que le crédit pèse « à partir de »
+    ce mois contredirait la page Prévision quand il pèse avant (audit, 2026-12-22)."""
     if not separation or ecart_final is None or abs(ecart_final) < 2:
         return repli
     pese = ecart_final < 0
     lien = "mais" if (status_neuf == "up") == pese else "et"
-    return propre(f"{clause_neuf[0].upper()}{clause_neuf[1:]}, {lien} le crédit devrait "
-                  f"{'peser sur' if pese else 'soutenir'} l'ancien à partir {_de(separation)}.")
+    tete = (f"{clause_neuf[0].upper()}{clause_neuf[1:]}, {lien} le crédit devrait "
+            f"{'peser sur' if pese else 'soutenir'} l'ancien")
+    quand = f"à partir {_de(separation)} s'il suit les taux de marché"
+    if abs(deja) >= SEUIL_DEJA and (deja < 0) == pese:
+        return propre(f"{tete}, et davantage {quand}.")
+    return propre(f"{tete} {quand}.")
+
+
+#: Sous ce nombre de ventes, l'effet du crédit dans la prévision centrale ne se dit pas.
+SEUIL_DEJA = 5_000
 
 
 def _de(mois: str) -> str:

@@ -140,7 +140,7 @@ const enHausse = renseignes.filter((d) => d.v > 0).length;
 <p class="hm-preuve"><span class="n">5,9 %</span> <span class="d">d'erreur moyenne pour une échéance comme juin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 7,4 % pour une prévision naïve. Sur les 10 échéances déjà jugées depuis la publication en direct (à 4 mois au plus), il fait pour l'instant moins bien que cette référence : 3,8 % d'erreur, contre 0,4 %.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
 <!-- hm:erreur:fin -->
 <p>Chaque prévision est archivée le jour même, puis comparée au réel, y compris là où elle
-échoue ; mesuré sur les prévisions passées, <!-- hm:bascule — régénéré par web/export/accueil.py -->le modèle fait mieux qu'une prévision naïve dès le premier mois<!-- hm:bascule:fin -->.</p>
+échoue ; <!-- hm:bascule — régénéré par web/export/accueil.py -->rejoué sur le passé, le modèle bat une prévision naïve dès le premier mois ; en direct, il ne l'a pas encore fait<!-- hm:bascule:fin -->.</p>
 </div>
 <div>
 <h2>D'où viennent les chiffres</h2>

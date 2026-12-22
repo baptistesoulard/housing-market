@@ -427,6 +427,10 @@ Détail et mesures : journal 06.
   prévision centrale, archivée et jugée ; « crédit suivant l'OAT » (`engine.scenario_oat`) est un
   SCÉNARIO, en points, sans fourchette, jamais appelé prévision, jamais archivé. Partout où il
   s'affiche, la page le dit.
+- **Face à qui suppose un crédit plus cher, montrer aussi notre scénario** (rond creux,
+  `notre_scenario`), jamais à la place de la prévision. Et l'OAT publiée après le trimestre d'où
+  part la prévision du neuf se dit avec son effet (`forecast_neuf.sensibilite_oat`) : un calcul,
+  ni archivé ni jugé.
 - **Un écart avec un autre prévisionniste s'explique et s'additionne** : point de départ plus
   trajectoire égalent l'écart affiché (testé). Un cumul sur douze mois qui tient peut cacher des
   mois qui ralentissent : la page Neuf montre aussi le rythme mensuel des chantiers.

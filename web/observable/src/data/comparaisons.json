@@ -2657,8 +2657,14 @@
             "cle": "renovation",
             "evolution_pct": -1.9,
             "ici": "Solde d'opinion INSEE, sans prévision"
+          },
+          {
+            "nom": "Ensemble du bâtiment",
+            "evolution_pct": -1.6,
+            "ici": "Pas d'équivalent sur le site"
           }
         ],
+        "note_activite": "L'activité du logement neuf progresse en 2027 alors que les mises en chantier reculent, parce que les logements commencés en 2025 et 2026 s'y construisent encore. La FFB attend le décrochage de l'activité en 2028.",
         "note": "Prévision publiée le 16 décembre 2026 par la Fédération française du bâtiment : 275 000 logements commencés en 2027, en recul de 10,1 %, et 320 000 permis, en recul de 13,4 %. Un total d'année civile ; le nôtre est un cumul de douze mois glissants, qui s'arrête à quatre trimestres du dernier trimestre complet."
       }
     ],
@@ -2944,6 +2950,7 @@
     "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
     "source": "FFB",
     "publie_le": "16 décembre 2026",
+    "note": "L'activité du logement neuf progresse en 2027 alors que les mises en chantier reculent, parce que les logements commencés en 2025 et 2026 s'y construisent encore. La FFB attend le décrochage de l'activité en 2028.",
     "lignes": [
       {
         "nom": "Logement neuf",
@@ -2964,6 +2971,12 @@
         "evolution_pct": -1.9,
         "ici": "Solde d'opinion INSEE, sans prévision",
         "evolution": "−1,9 %"
+      },
+      {
+        "nom": "Ensemble du bâtiment",
+        "evolution_pct": -1.6,
+        "ici": "Pas d'équivalent sur le site",
+        "evolution": "−1,6 %"
       }
     ]
   },
@@ -2980,7 +2993,8 @@
       "date": "2026-12-01",
       "notre_prevision": 936764,
       "dans_la_fourchette": false,
-      "ecart_au_milieu_pct": 2.9
+      "ecart_au_milieu_pct": 2.9,
+      "notre_scenario": null
     },
     {
       "source": "BPCE L'Observatoire",
@@ -2997,7 +3011,8 @@
       "date": "2027-12-01",
       "notre_prevision": 870128,
       "dans_la_fourchette": false,
-      "ecart_au_milieu_pct": 3.6
+      "ecart_au_milieu_pct": 3.6,
+      "notre_scenario": 855950.207
     },
     {
       "source": "SAFTI",
@@ -3014,13 +3029,14 @@
       "date": "2027-12-01",
       "notre_prevision": 870128,
       "dans_la_fourchette": false,
-      "ecart_au_milieu_pct": -3.3
+      "ecart_au_milieu_pct": -3.3,
+      "notre_scenario": 855950.207
     }
   ],
   "accueil_ancien": "De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Fin 2027 : environ 870 000 ventes, ou 860 000 si le crédit suit les taux de marché.",
   "accueil_neuf": "De 320 000 à 334 000 sur douze mois, puis 328 000 à fin septembre 2027. La FFB est plus prudente : 275 000 pour l'année 2027.",
   "fiche": {
-    "phrase": "Les chantiers de logements repartent, mais le crédit devrait peser sur l'ancien à partir de septembre 2027.",
+    "phrase": "Les chantiers de logements repartent, mais le crédit devrait peser sur l'ancien, et davantage à partir de septembre 2027 s'il suit les taux de marché.",
     "lignes": [
       {
         "nom": "Crédit",

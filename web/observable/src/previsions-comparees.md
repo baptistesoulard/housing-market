@@ -35,7 +35,8 @@ d'une source à l'autre.</p>
 
 ```js
 display(html`<p class="hm-legende-comparee"><span><i class="hm-cle hm-cle--point-autre"></i>autre prévisionniste</span>
-  <span><i class="hm-cle hm-cle--point-nous"></i>Baromètre, échéance la plus proche</span></p>`);
+  <span><i class="hm-cle hm-cle--point-nous"></i>Baromètre, échéance la plus proche</span>
+  ${comp.comparables.some((b) => b.notre_scenario) ? html`<span><i class="hm-cle hm-cle--point-scenario"></i>Baromètre, si le crédit suit l'OAT</span>` : ""}</p>`);
 ```
 
 ```js
@@ -65,7 +66,7 @@ if (C) display(html`<section class="hm-face-carte hm-ecart" id="ecart-ffb">
 if (comp.comparables.length) display(html`<section class="hm-comparaison">
   <h2 class="hm-ecran-titre">Ventes de logements anciens</h2>
   ${resize((w) => pointsCompares(comp.comparables.map((b) => ({nom: `${b.source}, année ${b.annee}`,
-    sous: b.hypothese ?? `relevé le ${jour(b.releve_le)}`, lo: b.lo, hi: b.hi, nous: b.notre_prevision})), w,
+    sous: b.hypothese ?? `relevé le ${jour(b.releve_le)}`, lo: b.lo, hi: b.hi, nous: b.notre_prevision, scenario: b.notre_scenario})), w,
     {aria: comp.comparables.map((b) => `${b.source} ${b.annee} : ${mille(b.lo)}, Baromètre ${mille(b.notre_prevision)}`).join(" ; ")}))}
   ${A ? avecSources(A.texte_carte, A.reperes) : ""}
 </section>`);
@@ -77,6 +78,7 @@ if (M) display(html`<section class="hm-comparaison">
   <h2 class="hm-ecran-titre">Les autres marchés du bâtiment en ${M.annee}, selon la ${M.source}</h2>
   <div class="hm-scroller"><table class="hm-table"><thead><tr><th>Marché</th><th>Activité ${M.annee}, en volume</th><th>Ce que publie le Baromètre</th></tr></thead>
     <tbody>${M.lignes.map((l) => html`<tr><td>${l.nom}</td><td>${l.evolution}</td><td>${l.ici}</td></tr>`)}</tbody></table></div>
+  ${M.note ? html`<p class="hm-lead-court">${M.note}</p>` : ""}
   <p class="hm-lead-court">Source&nbsp;: <a href=${M.url}>${M.source}, ${M.publie_le}</a>.</p>
 </section>`);
 ```

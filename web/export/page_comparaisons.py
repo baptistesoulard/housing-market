@@ -17,6 +17,9 @@ from reperes import BENCHMARK_FFB
 #: En deçà de cet écart (en ventes), les deux chemins de l'ancien se confondent.
 SEUIL_SEPARATION = 5_000
 
+#: La clé du taux de crédit dans la décomposition de la prévision (`engine.decomposition`).
+CLE_CREDIT = "kr"
+
 
 def _iso(d) -> str:
     return pd.Timestamp(d).strftime("%Y-%m-%d")
@@ -184,6 +187,12 @@ def _score(archive: dict | None) -> str | None:
                     "du dernier chiffre.")
 
 
+def _effet_credit(previsions: dict) -> float:
+    """L'effet du taux de crédit dans la prévision centrale, en ventes au mois du verdict."""
+    entrees = (((previsions.get("verdict") or {}).get("pourquoi") or {}).get("entrees")) or []
+    return next((float(e.get("effet") or 0) for e in entrees if e["cle"] == CLE_CREDIT), 0.0)
+
+
 def points_a_surveiller(ancien: dict | None, previsions: dict, dernier_trim_ventes: str | None,
                         ffb: dict | None) -> list[dict]:
     """Ce qui, dans les prochaines publications, trancherait entre les scénarios."""
@@ -223,12 +232,16 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
         annee, (C["fin"]["v"], ffb["lo"]) if C and ffb else None, ffb["court"] if ffb else "",
         ra[0]["notre_prevision"] if ra else None, ra) if annee else "Les prévisions du logement, côte à côte."
     out["marches_ffb"] = ({"annee": ffb["annee"], "url": ffb["url"], "source": ffb["source"],
-                           "publie_le": jour_mois_annee(ffb["publie_le"]),
+                           "publie_le": jour_mois_annee(ffb["publie_le"]), "note": ffb.get("note_activite"),
                            "lignes": [{**x, "evolution": R.signe(x["evolution_pct"],
                                        0 if x["evolution_pct"] == int(x["evolution_pct"]) else 1)}
                                       for x in ffb["marches"]]} if ffb else None)
-    out["comparables"] = [previsions[c] for c in ("benchmark", "benchmark_bpce", "benchmark_safti")
-                          if previsions.get(c)]
+    # Face à qui suppose un crédit plus cher, notre scénario « crédit suivant l'OAT » est le point
+    # comparable : montré en plus de la prévision, jamais à sa place (audit, 2026-12-22).
+    out["comparables"] = [
+        {**b, "notre_scenario": (A["decembre_oat"] if A and b.get("hypothese") and A["reperes"]
+                                 and b["annee"] == A["reperes"][0]["annee"] else None)}
+        for b in (previsions.get(c) for c in ("benchmark", "benchmark_bpce", "benchmark_safti")) if b]
     if A:
         out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["cible"]["v"], A["bout"])
     if C:
@@ -255,7 +268,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
         "phrase": R.phrase_fiche(_clause_neuf(par["neuf"]) if "neuf" in par else "",
                                  par.get("neuf", {}).get("status"), A and A["separation"],
                                  None if not fin or fin["pct_oat"] is None else fin["pct_oat"] - fin["pct"],
-                                 cadrans["titre"]) if "neuf" in par else cadrans["titre"],
+                                 cadrans["titre"], _effet_credit(previsions)) if "neuf" in par else cadrans["titre"],
         "lignes": lignes,
         "surveiller": points_a_surveiller(A, previsions,
                                           (synthese.get("ventes_neuf") or {}).get("spark", [{}])[-1].get("date"),

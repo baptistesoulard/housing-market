@@ -125,8 +125,9 @@ def test_l_accueil_cite_le_score_en_direct_quand_il_existe():
 
 def test_la_bascule_annoncee_sur_l_accueil_est_celle_de_l_archive():
     crossover = _json(ARCHIVE)["crossover_horizon"]
+    perd = accueil.direct_perd(_json(ARCHIVE)["kinds"].get("archive"))
     src = " ".join(INDEX.read_text(encoding="utf-8").split())
-    assert accueil.phrase_bascule(crossover) in src
+    assert accueil.phrase_bascule(crossover, perd) in src
 
 
 def test_contre_epreuve_une_bascule_perimee_serait_detectee():
@@ -136,9 +137,9 @@ def test_contre_epreuve_une_bascule_perimee_serait_detectee():
     # une bascule DIFFÉRENTE de la publiée, et qui donne une autre phrase (1 et moins se
     # disent pareil : « dès le premier mois »)
     autre_h = (crossover or 6) - 2 if (crossover or 6) > 3 else (crossover or 1) + 3
-    autre = accueil.phrase_bascule(autre_h)
     src = " ".join(INDEX.read_text(encoding="utf-8").split())
-    assert autre not in src
+    assert accueil.phrase_bascule(autre_h) not in src
+    assert accueil.phrase_bascule(autre_h, True) not in src
 
 
 # --- Le nombre de leviers du panneau de scénarios ---------------------------------------

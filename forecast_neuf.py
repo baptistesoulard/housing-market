@@ -207,6 +207,27 @@ def evite_par_periode(rt: pd.DataFrame, coupure: str = "2020-01-01") -> list[dic
     return out
 
 
+def sensibilite_oat(p: pd.DataFrame, oat: pd.Series, vintage) -> dict | None:
+    """Ce que donnerait la dernière échéance si l'OAT déjà publiée APRÈS le trimestre d'où part
+    la prévision y entrait : même équation, mêmes coefficients, une seule valeur changée.
+
+    Une lecture de sensibilité, ni archivée ni jugée : la prévision publiée part du dernier
+    trimestre de VENTES connu, et ne voit pas une hausse plus récente (audit, 2026-12-22)."""
+    o = oat.dropna()
+    t = pd.Timestamp(vintage)
+    suite = o[o.index > t]
+    if suite.empty or p is None:
+        return None
+    dr = o - o.reindex(o.index - pd.DateOffset(years=1)).set_axis(o.index)
+    recent = suite.index[-1]
+    if pd.isna(dr.get(recent)) or pd.isna(dr.get(t)):
+        return None
+    f = p.iloc[-1]
+    v = (f["modele"] * np.exp(f["coef_dr"] * (dr[recent] - dr[t])) + f["hw"]) / 2
+    return {"trimestre": recent.strftime("%Y-%m-%d"), "variation": float(dr[recent]),
+            "ecart": float(dr[recent] - dr[t]), "pred": float(v)}
+
+
 def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series,
                cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> dict | None:
     """Tout ce que la page affiche, en unités de `site_c4`, le cumul 4T affiché.
@@ -236,7 +257,11 @@ def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series,
     t_der = resa_nc.dropna().index.max()
     dr = float(V.loc[t_der, "dr"])
     gv2 = float(V.loc[t_der, "gv2"]) if "gv2" in V else None
+    sensible = sensibilite_oat(p, oat_q, t_der)
+    if sensible:
+        sensible["pred"] *= dernier / c4_nc
     return {
+        "sensibilite_oat": sensible,
         "dernier": {"date": site_c4.index[-1].strftime("%Y-%m-%d"), "valeur": dernier},
         "historique": [{"date": d.strftime("%Y-%m-%d"), "value": float(v)}
                        for d, v in site_c4.items()],

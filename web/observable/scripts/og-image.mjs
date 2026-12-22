@@ -16,11 +16,9 @@
 // 1200×630 est le format que LinkedIn, X et Slack recadrent le moins ; le texte reste
 // donc à bonne distance des bords, chaque plateforme rognant un peu différemment.
 //
-// ⚠️ Les polices ne sont PAS embarquées : l'image est rendue avec la meilleure sans-serif
-// installée sur la machine qui exécute ce script. Deux machines peuvent donc produire des
-// vignettes légèrement différentes — sans conséquence, puisque le résultat est versionné,
-// mais c'est la raison pour laquelle on ne régénère pas cette image à chaque build.
-import {mkdir, writeFile} from "node:fs/promises";
+// Les polices sont celles du site (assets/fonts), embarquées dans la page le temps du rendu :
+// l'image est la même sur toutes les machines.
+import {mkdir, readFile, readdir, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {dirname, join} from "node:path";
 import {SITE, THEME as T, MARK_SVG} from "../site.config.js";
@@ -40,8 +38,19 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "assets", "og-image.png");
 const {width, height} = SITE.ogImage;
 
+// Les deux polices du site, en data: URI : setContent n'a pas d'adresse d'où les charger.
+const DOSSIER = join(ROOT, "assets", "fonts");
+const police = async (debut, famille) => {
+  const nom = (await readdir(DOSSIER)).find((f) => f === `${debut}-latin.woff2`);
+  if (!nom) throw new Error(`og-image : aucune police ${debut} dans assets/fonts`);
+  const b64 = (await readFile(join(DOSSIER, nom))).toString("base64");
+  return `@font-face { font-family: "${famille}"; font-weight: 200 900; src: url(data:font/woff2;base64,${b64}) format("woff2"); }`;
+};
+const POLICES = (await Promise.all([police("source-serif-4", "Source Serif 4"), police("source-sans-3", "Source Sans 3")])).join("\n");
+
 const html = `<!doctype html><meta charset="utf-8">
 <style>
+  ${POLICES}
   @page { margin: 0 }
   * { box-sizing: border-box; margin: 0; }
   body { width: ${width}px; height: ${height}px; background: ${T.brand.bg};
@@ -50,11 +59,9 @@ const html = `<!doctype html><meta charset="utf-8">
          justify-content: space-between; padding: 54px 64px 50px; overflow: hidden; }
   .brand { display: flex; align-items: center; gap: 18px; }
   .brand svg { width: 54px; height: 54px; }
-  .brand .n { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
-  /* Les tailles sont calées pour tenir SANS police web : ce script rend avec la
-     sans-serif de la machine, souvent plus large que Source Sans 3. Une valeur ajustée
-     sur la police idéale déborderait ailleurs. */
-  h1 { font-size: 50px; line-height: 1.1; font-weight: 700; letter-spacing: -1.2px;
+  .brand .n { font-family: "Source Serif 4", Georgia, serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; }
+  /* Le titre tient sur deux lignes dans cette serif : le revoir s'il change. */
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 58px; line-height: 1.1; font-weight: 600; letter-spacing: -0.8px;
        max-width: 20ch; }
   .rule { width: 104px; height: 7px; border-radius: 4px; background: ${T.brand.accent};
           margin: 22px 0 20px; }
@@ -70,9 +77,9 @@ const html = `<!doctype html><meta charset="utf-8">
 </style>
 <div class="brand">${MARK_SVG}<span class="n">${SITE.name}</span></div>
 <div>
-  <h1>Où en est le marché du logement en France&nbsp;?</h1>
+  <h1>Où va le marché du logement en France&nbsp;?</h1>
   <div class="rule"></div>
-  <div class="sub">Neuf, ancien, prix, financement — et la prévision des transactions.</div>
+  <div class="sub">Ventes, chantiers, crédit&nbsp;: les volumes d’aujourd’hui et leur prévision.</div>
 </div>
 <div class="foot">
   <div class="src">Données publiques : INSEE · SDES · IGEDD · DGFiP · Banque de France · BCE · OCDE<br>

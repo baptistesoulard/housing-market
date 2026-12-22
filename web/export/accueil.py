@@ -110,16 +110,30 @@ def bandeau_erreur(verdict: dict | None, depuis: str | None,
 DIRECT_MIN = 5
 
 
+def _notes_direct(kind: dict | None) -> tuple[int, float, float] | None:
+    """(échéances jugées, erreur du modèle, erreur de la naïve) de l'archive en direct."""
+    hs = (kind or {}).get("horizons") or []
+    n = sum(h["n"] for h in hs)
+    if n < DIRECT_MIN:
+        return None
+    return n, *(sum(h["n"] * h[c] for h in hs) / n for c in ("mape", "naive_mape"))
+
+
+def direct_perd(kind: dict | None) -> bool:
+    """Les prévisions publiées font-elles, à ce jour, moins bien que la naïve ?"""
+    notes = _notes_direct(kind)
+    return bool(notes) and notes[1] > notes[2]
+
+
 def score_direct(kind: dict | None) -> str:
     """Le score des prévisions PUBLIÉES, à côté du score rétro-simulé (audit du 2026-12-21) :
     ne citer que le second, meilleur, quand le premier existe serait le taire. Les deux
     natures ne s'additionnent jamais, chacune a sa phrase. Vide sous DIRECT_MIN échéances."""
-    hs = (kind or {}).get("horizons") or []
-    n = sum(h["n"] for h in hs)
-    if n < DIRECT_MIN:
+    notes = _notes_direct(kind)
+    if not notes:
         return ""
-    mod = sum(h["n"] * h["mape"] for h in hs) / n
-    nai = sum(h["n"] * h["naive_mape"] for h in hs) / n
+    n, mod, nai = notes
+    hs = kind["horizons"]
     juge = ("il fait pour l'instant moins bien que cette référence" if mod > nai else
             "il fait aussi mieux que cette référence" if mod < nai else "il fait jeu égal avec elle")
     loin = max(h["horizon"] for h in hs)
@@ -135,7 +149,7 @@ def _suite_episode(episodes: list | None) -> str:
     return f" ; mais dans l'épisode en cours ({libelle}), il fait moins bien qu'elle"
 
 
-def phrase_bascule(crossover: int | None) -> str:
+def phrase_bascule(crossover: int | None, perd: bool = False) -> str:
     """Où le modèle perd contre une prévision naïve, compté depuis le dernier chiffre publié.
 
     `crossover` est le premier horizon (en mois après le dernier mois de données) où le
@@ -143,14 +157,19 @@ def phrase_bascule(crossover: int | None) -> str:
     passées ». L'horizon se compte ici depuis le dernier chiffre PUBLIÉ, et la phrase le
     dit : c'est l'autre convention du site, et elle doit se nommer.
     """
+    if perd and crossover is not None:
+        # Les deux scores se lisent l'un sous l'autre : chacun dit d'où il vient (2026-12-22).
+        return ("rejoué sur le passé, le modèle bat une prévision naïve "
+                + ("dès le premier mois" if crossover <= 1 else f"à partir du {crossover}e mois")
+                + " ; en direct, il ne l'a pas encore fait")
     if crossover is None:
-        return "à aucun horizon, le modèle ne fait mieux qu'une prévision naïve"
+        return "sur le passé, à aucun horizon, le modèle ne fait mieux qu'une prévision naïve"
     if crossover <= 1:
-        return "le modèle fait mieux qu'une prévision naïve dès le premier mois"
+        return "sur le passé, le modèle fait mieux qu'une prévision naïve dès le premier mois"
     if crossover == 2:
-        return ("le premier mois qui suit le dernier chiffre publié, le modèle fait moins "
+        return ("sur le passé, le premier mois qui suit le dernier chiffre publié, le modèle fait moins "
                 "bien qu'une prévision naïve")
-    return (f"sur les {en_lettres(crossover - 1)} premiers mois qui suivent le dernier "
+    return (f"sur le passé, dans les {en_lettres(crossover - 1)} premiers mois qui suivent le dernier "
             "chiffre publié, le modèle fait moins bien qu'une prévision naïve")
 
 
@@ -329,7 +348,8 @@ def rendu(previsions: dict, archive: dict, synthese: dict | None = None,
                                  premier[:4] if premier else None,
                                  (archive or {}).get("episodes"),
                                  ((archive or {}).get("kinds") or {}).get("archive")),
-        "bascule": phrase_bascule((archive or {}).get("crossover_horizon")),
+        "bascule": phrase_bascule((archive or {}).get("crossover_horizon"),
+                                  direct_perd(((archive or {}).get("kinds") or {}).get("archive"))),
         "reponse": bloc_reponse(previsions, synthese or {}, comparaisons),
     }
 

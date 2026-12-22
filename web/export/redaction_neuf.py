@@ -133,6 +133,25 @@ def phrase_moteur_chantiers(gv2: float, dr: float, trimestre: str | None = None)
 
 
 @_insecable
+def phrase_oat_recente(variation: float, ecart: float, prevu: float, avec: float, mois: str,
+                       fin_label: str) -> str:
+    """L'OAT publiée depuis le trimestre d'où part la prévision, et ce qu'elle y changerait.
+
+    `variation` : sur un an, en moyenne des `mois` publiés depuis ; `ecart` : par rapport à celle
+    que la prévision utilise. Vide sous 0,25 pt d'écart (le seuil de « stable »)."""
+    if abs(ecart) < 0.25:
+        return ""
+    mouvement = "plus haute" if ecart > 0 else "plus basse"
+    signe = "+" if variation > 0 else "−"
+    t = (f"Depuis, l'OAT est {mouvement} : {signe}{_fr(abs(variation), 1)}{_NBSP}pt sur un an en moyenne "
+         f"en {mois}. ")
+    if round(avec / 1000) == round(prevu / 1000):
+        return t + "Avec cette valeur, le même calcul donnerait à peu près le même chiffre."
+    return t + (f"Avec cette valeur, le même calcul donnerait environ {_k(avec)} à {fin_label}, au lieu "
+                f"de {_k(prevu)}.")
+
+
+@_insecable
 def phrase_dernier_mois(valeur: float, mois: str) -> str:
     """Le dernier cumul mensuel publié, quand il va au-delà du trimestre d'où part la
     prévision : le lecteur le voit sur le graphique de tête et doit le retrouver ici."""

@@ -1,4 +1,10 @@
 {
+  "sensibilite_oat": {
+    "trimestre": "2026-10-01",
+    "variation": 1.37,
+    "ecart": 0.703333333,
+    "pred": 322259.645
+  },
   "dernier": {
     "date": "2026-07-01",
     "valeur": 314276.0
@@ -466,6 +472,7 @@
   "vintage": "2026-07-01",
   "titre": "Les chantiers sur douze mois monteraient à 334 000 à fin juin 2027, puis reviendraient vers 328 000 à fin septembre 2027.",
   "moteur": "Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux trimestres, sont stables sur deux trimestres. Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt en moyenne au 3e trimestre 2026) : elle renchérit le crédit et pèse sur les chantiers un à quatre trimestres plus tard.",
+  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 322 000 à fin septembre 2027, au lieu de 328 000.",
   "dernier_mois": "Le dernier mois publié, octobre 2026, en est déjà à 320 000.",
   "fin_label": "fin septembre 2027",
   "mensuel": [

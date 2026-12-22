@@ -605,8 +605,8 @@ def _phrase_decomposition(d, surface_lib):
     txt = (f"Par rapport à la moyenne {d['ref_label']}, la {surface_lib} {sens} de "
            f"{abs(d['total']):.1f} %".replace(".", ",")
            + f". Trois effets s'y additionnent exactement : le nombre de logements "
-           f"({pt(d['volume'])}), leur répartition entre les types ({pt(d['mix'])}) et "
-           f"la surface de chaque type ({pt(d['taille'])}).")
+           f"({_moins(d['volume'])}), leur répartition entre les types ({_moins(d['mix'])}) et "
+           f"la surface de chaque type ({_moins(d['taille'])}).")
     # Contribution de chaque type à l'effet de mix : (part récente − part de
     # référence) × surface de référence. « D'abord » ne se dit que si la maison
     # individuelle pure porte la contribution la plus négative — vérifié, pas supposé.
@@ -620,6 +620,11 @@ def _phrase_decomposition(d, surface_lib):
                 f"{d['ref_label']}, {pur['part_recent']:.0f} % sur les douze derniers "
                 "mois.")
     return txt
+
+
+def _moins(x: float) -> str:
+    """Une contribution dans une phrase : le vrai signe moins, et rien qui se coupe en fin de ligne."""
+    return pt(x).replace("-", "−").replace(" ", "\u00a0")
 
 
 def _transformation(con) -> dict:

@@ -333,6 +333,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-cle--scenario { border-top: 3px dotted var(--hm-bandeau-prevision); }
 .hm-cle--autre { border-top-color: var(--hm-grey-line, #8A94A6); }
 .hm-cle--point-nous, .hm-cle--point-autre { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--hm-bandeau-prevision); }
+.hm-cle--point-scenario { width: 11px; height: 11px; border: 2px solid var(--hm-bandeau-prevision); border-radius: 50%; background: transparent; }
 .hm-cle--point-autre { background: var(--hm-grey-line, #8A94A6); }
 .hm-chiffres-scenario { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .hm-chiffres-scenario .n { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.1; color: var(--hm-accent-text);

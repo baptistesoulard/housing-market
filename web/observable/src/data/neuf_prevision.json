@@ -1,4 +1,10 @@
 {
+  "sensibilite_oat": {
+    "trimestre": "2026-10-01",
+    "variation": 1.37,
+    "ecart": 0.703333333,
+    "pred": 51656.9712
+  },
   "dernier": {
     "date": "2026-07-01",
     "valeur": 57871.0
@@ -574,6 +580,7 @@
   "vintage": "2026-07-01",
   "titre": "Environ 54 000 ventes de logements neufs aux particuliers sur quatre trimestres à fin septembre 2027, contre 58 000 aujourd'hui.",
   "moteur": "Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt en moyenne au 3e trimestre 2026) : elle renchérit le crédit et pèse sur les ventes un à quatre trimestres plus tard.",
+  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 52 000 à fin septembre 2027, au lieu de 54 000.",
   "fin_label": "fin septembre 2027",
   "source": "ECLN (SDES), réservations aux particuliers, nouvelle construction, données brutes ; calcul du site",
   "ventes_longues": {
