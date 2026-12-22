@@ -1762,3 +1762,12 @@ verre dépoli. Les défauts étaient de lisibilité. Corrigés :
 
 Restent : le schéma de flux de Méthode (textes à 6,4 px sur téléphone, à redessiner en vertical)
 et des niveaux de titre sautés sur l'accueil et la carte.
+
+## 2026-12-22 — À propos allégée, le contact sur sa page
+
+Demande : « je trouve aussi la page à propos et me contacter trop lourde ». Maquette validée.
+À propos ne montre plus que le titre, un paragraphe, l'auteur et cinq replis (sources, méthode,
+limites, sigles, fabrication). Le formulaire passe à `/contact`, perd le champ « sujet » et son
+paragraphe légal (le détail est dans les mentions légales). Les deux entrées du menu visaient la
+même page et se surlignaient ensemble. L'ancre `/a-propos#me-contacter` reste, sur le lien
+« Écrivez-moi ».

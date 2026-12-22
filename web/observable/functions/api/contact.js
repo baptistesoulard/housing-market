@@ -29,7 +29,7 @@
  * formulaire qui remercie sans rien envoyer.
  */
 
-const LIMITES = {nom: 120, email: 200, sujet: 80, message: 5000};
+const LIMITES = {nom: 120, email: 200, message: 5000};
 const MESSAGE_MIN = 10;
 
 // Un formulaire public reçoit du spam de robots en quelques jours. Deux gardes sans
@@ -89,7 +89,6 @@ export async function onRequest({request, env}) {
 
   const nom = texte(corps.nom, LIMITES.nom);
   const email = texte(corps.email, LIMITES.email);
-  const sujet = texte(corps.sujet, LIMITES.sujet) || "Message";
   const message = texte(corps.message, LIMITES.message);
 
   if (!nom || !emailPlausible(email) || message.length < MESSAGE_MIN) {
@@ -110,8 +109,8 @@ export async function onRequest({request, env}) {
       // reply_to porte l'adresse du visiteur : répondre depuis sa boîte suffit, sans
       // recopier une adresse à la main.
       reply_to: email,
-      subject: `[Baromètre du Logement] ${sujet} — ${nom}`,
-      text: `${message}\n\n—\nDe : ${nom} <${email}>\nSujet : ${sujet}\nEnvoyé depuis la page À propos du Baromètre du Logement.\n`,
+      subject: `[Baromètre du Logement] Message — ${nom}`,
+      text: `${message}\n\n—\nDe : ${nom} <${email}>\nEnvoyé depuis la page Me contacter du Baromètre du Logement.\n`,
     }),
   });
 

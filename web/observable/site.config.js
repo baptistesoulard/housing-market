@@ -265,6 +265,12 @@ export const NAV = [
    seoTitle: "À propos — Baptiste Soulard",
    description: "Baptiste Soulard publie ce baromètre du marché du logement : " +
      "sources publiques, méthode, limites et calculs reproductibles."},
+  // Sa propre page (maquette du 2026-12-22) : quand elle était une section d'À propos, les
+  // deux entrées du menu se surlignaient ensemble.
+  {name: "Me contacter", path: "/contact", section: "site",
+   seoTitle: "Contacter l'auteur du Baromètre du Logement",
+   description: "Signaler une erreur, poser une question sur la méthode ou proposer une " +
+     "source : le formulaire de contact du Baromètre du Logement."},
   // Hors barre latérale (nav: false) mais servie et indexée : une page de mentions
   // légales se cherche en pied de page, pas dans une navigation de contenu.
   // Pas de `seoTitle` : le gabarit ajoute déjà « | Baromètre du Logement », et un
@@ -297,7 +303,6 @@ export const SECTIONS = [
 // ses propres liens). Ils ne sont pas des pages : ni sitemap, ni description, donc hors de NAV.
 export const RACCOURCIS = {
   departements: {avant: [{name: "Trouver mon département", path: "/carte#votre-departement"}]},
-  site: {apres: [{name: "Me contacter", path: "/a-propos#me-contacter"}]},
 };
 
 /** Les onglets groupés : [{key, name, pages: [entrée NAV, …]}, …], sans section vide. */

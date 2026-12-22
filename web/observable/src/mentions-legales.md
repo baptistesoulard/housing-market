@@ -25,7 +25,7 @@ message ne devrait pas avoir à déchiffrer un paragraphe pour le découvrir.
 **Baptiste Soulard**, éditeur du site à titre personnel, également directeur de la
 publication.
 
-Le contact se fait par le [formulaire de la page À propos](/a-propos#me-contacter). Aucune
+Le contact se fait par le [formulaire de contact](/contact). Aucune
 adresse électronique n'est écrite sur le site ni dans son dépôt : une adresse publiée en
 clair est moissonnée par les robots, et le formulaire remplit exactement le même office
 sans ce coût.
@@ -87,7 +87,7 @@ Vider les données du site dans votre navigateur efface les deux.
 
 ### Le formulaire de contact
 
-Il recueille quatre champs : nom, adresse de courriel, sujet et message. Ils servent à une
+Il recueille trois champs : nom, adresse de courriel et message. Ils servent à une
 seule chose — vous répondre — et le message part parce que vous l'avez décidé.
 
 Deux prestataires interviennent dans cet acheminement, et il faut les nommer plutôt que de

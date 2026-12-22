@@ -196,5 +196,5 @@ const prochainLundi = (() => {
   <span class="lead">Prochain passage : ${prochainLundi} · Suivre :</span>
   ${html`<a class="hm-shortcut" href="/flux.xml">Flux RSS</a>`}
   <a class="hm-shortcut" href="/fiche">Fiche du mois</a>
-  <a class="hm-shortcut" href="/a-propos#me-contacter">Me contacter</a>
+  <a class="hm-shortcut" href="/contact">Me contacter</a>
 </div>

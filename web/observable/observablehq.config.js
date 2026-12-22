@@ -844,8 +844,8 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-btn:hover, .hm-btn:focus-visible { border-color: var(--hm-accent); color: var(--hm-accent-text); background: var(--hm-bg); }
 .hm-btn--primary:hover, .hm-btn--primary:focus-visible { background: var(--hm-ink); border-color: var(--hm-ink);
   color: var(--hm-bg); }
-/* --- Le formulaire de contact (page À propos) -------------------------------------
-   Aucune bibliothèque de formulaire : quatre champs empilés, à la largeur de la colonne.
+/* --- Le formulaire de contact (page Me contacter) -----------------------------------
+   Aucune bibliothèque de formulaire : trois champs empilés, à la largeur de la colonne.
    Trois points qui ne sont pas cosmétiques :
    1. .hm-hp est le pot de miel. Il est caché par position absolue et non par
       display:none ni visibility:hidden — les robots à moitié sérieux sautent ces deux
@@ -862,7 +862,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-field-note { font-weight: 400; color: var(--hm-ink); }
 .hm-form input, .hm-form select, .hm-form textarea { font: inherit; font-size: var(--fs-texte);
   color: var(--hm-ink); background: var(--hm-surface); border: 1px solid var(--hm-border);
-  border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; }
+  border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; box-sizing: border-box; }
 .hm-form textarea { resize: vertical; min-height: 7rem; line-height: 1.55; }
 .hm-form input:focus-visible, .hm-form select:focus-visible, .hm-form textarea:focus-visible {
   border-color: var(--hm-accent); outline: 2px solid var(--hm-blue); outline-offset: 1px; }
@@ -1069,7 +1069,7 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
 #observablehq-main svg[class^="plot"] g[aria-label$="-grid"] { stroke: #ECE8DF; stroke-opacity: 1; }
 /* Champs de formulaire des Inputs d'Observable : 40 px de haut au lieu de ~21 px, une
    cible qu'on atteint au doigt. Cases, boutons radio et curseurs gardent leur taille. */
-#observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {
+#observablehq-main form:not(.hm-form) :is(select, input[type="text"], input[type="search"], input[type="number"]) {
   min-height: 40px; box-sizing: border-box; font: inherit; font-size: var(--fs-texte); color: var(--hm-ink);
   padding: 0 0.6rem; border: 1px solid var(--hm-rule); border-radius: 8px; background: var(--hm-bg); }
 #observablehq-main form input::placeholder { color: var(--hm-muted); opacity: 1; }
@@ -1319,7 +1319,7 @@ const FOOTER = `<nav class="hm-footer-plan" aria-label="Toutes les pages">
 <nav>
   <a href="/">Accueil</a>
   <a href="/a-propos#d-ou-viennent-les-donnees">Sources & fraîcheur</a>
-  <a href="/a-propos#me-contacter">Me contacter</a>
+  <a href="/contact">Me contacter</a>
   <a href="/mentions-legales">Mentions légales</a>
   <a href="${SITE.repo}">Code source</a>
 </nav>

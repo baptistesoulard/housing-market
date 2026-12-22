@@ -1,4 +1,4 @@
-"""Le formulaire de contact de la page « À propos ».
+"""Le formulaire de contact de la page « Me contacter ».
 
 Deux choses seulement sont vérifiées ici, et ce sont les deux qui échouent en SILENCE.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
-PAGE = RACINE / "web" / "observable" / "src" / "a-propos.md"
+PAGE = RACINE / "web" / "observable" / "src" / "contact.md"
 FONCTION = RACINE / "web" / "observable" / "functions" / "api" / "contact.js"
 
 # Les manifestes npm portent les adresses des auteurs de dépendances et des chaînes
@@ -82,10 +82,10 @@ def test_le_formulaire_est_ecrit_en_html_statique():
     # disparaîtrait avec elle.
     debut_formulaire = page.index('<form class="hm-form"')
     assert '<h2' not in page[debut_formulaire:], "le formulaire doit clore la page"
-    assert "## Me contacter" in page, "la section doit avoir un titre Markdown (sommaire)"
+    assert "# Me contacter" in page, "la page doit avoir son titre"
 
 
-@pytest.mark.parametrize("champ", ["nom", "email", "sujet", "message"])
+@pytest.mark.parametrize("champ", ["nom", "email", "message"])
 def test_chaque_champ_attendu_est_present_et_etiquete(champ):
     page = PAGE.read_text(encoding="utf-8")
     assert f'name="{champ}"' in page, f"champ « {champ} » absent du formulaire"

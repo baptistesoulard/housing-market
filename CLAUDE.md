@@ -514,6 +514,10 @@ Détail et mesures : journal 06.
   ZIP et XLSX sont fabriqués au build, rien de binaire n'est commité. La fiche du mois
   (/fiche, une page A4 pour comité de direction) ne lit que `comparaisons.json` et la date de
   `synthese.json`, et n'écrit aucune phrase à elle.
+- **À propos tient sur un écran, le contact a sa page** (maquette du 2026-12-22, journal 05) :
+  à `/a-propos`, le titre, qui écrit, puis cinq replis (`ouvrirRepliVise` ouvre celui qu'une ancre
+  vise) ; le formulaire est à `/contact`. Deux entrées du menu ne visent jamais la même page
+  (elles se surlignent ensemble).
 - **Le formulaire de contact** : l'adresse de destination n'entre JAMAIS dans le dépôt
   (`CONTACT_TO`, `RESEND_API_KEY` côté Cloudflare) ; sans elles la route répond 503.
 - **/methode-prevision s'ouvre sur l'essentiel, le détail est replié** (maquette du

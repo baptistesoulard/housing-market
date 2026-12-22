@@ -132,14 +132,14 @@ chaque rafraîchissement des données déclenche automatiquement un rebuild du s
 
 ## Le formulaire de contact (`functions/api/contact.js`)
 
-La page « À propos » se termine par un formulaire — nom, courriel, sujet, message. C'est
+La page « Me contacter » (`/contact`) porte un formulaire : nom, courriel, message. C'est
 le **seul bout de code serveur du site** : `web/observable/functions/api/contact.js`, une
 *Cloudflare Pages Function*, que Cloudflare exécute automatiquement parce qu'elle se
 trouve dans `functions/` à la racine du projet (`web/observable`, cf. ci-dessus). Le reste
 de `dist/` est du HTML servi depuis un CDN, sans processus derrière.
 
 Ce n'est **pas** l'API Flask de `api/`, qui expose des calculs et n'est pas hébergée. Les
-deux n'ont rien à voir ; cette fonction ne calcule rien, elle valide quatre champs et
+deux n'ont rien à voir ; cette fonction ne calcule rien, elle valide trois champs et
 relaie vers un service d'envoi.
 
 Trois variables d'environnement, à poser dans Settings → Environment variables :
