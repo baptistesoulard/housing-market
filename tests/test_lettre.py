@@ -53,7 +53,7 @@ def test_sans_cle_le_script_ne_fait_rien(monkeypatch, capsys):
 def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
     appels = []
 
-    def faux(chemin, corps=None):
+    def faux(chemin, corps=None, methode=None):
         appels.append((chemin, corps))
         if chemin.startswith("/smtp/blockedContacts"):
             return {"contacts": [{"email": "parti@example.com", "senderEmail": "a@b.fr", "reason": {"code": "unsubscribedViaEmail"}},
@@ -70,6 +70,27 @@ def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
     assert not any("scheduledAt" in (corps or {}) for _, corps in appels)
     assert not any("sendNow" in c for c in chemins)
     assert ("/contacts/lists/3/contacts/remove", {"emails": ["parti@example.com"]}) in appels
+
+
+@pytest.mark.parametrize("statut, ecrits", [("draft", ["/emailCampaigns/7", "/emailCampaigns/7/sendTest"]),
+                                            ("sent", [])])
+def test_une_relance_reecrit_le_brouillon_jamais_une_lettre_partie(monkeypatch, statut, ecrits):
+    jour, appels = dt.date(2027, 1, 4), []
+    nom = envoyer_lettre.nom_campagne(jour)
+
+    def faux(chemin, corps=None, methode=None):
+        appels.append(chemin)
+        if chemin.startswith("/emailCampaigns?"):
+            return {"campaigns": [{"id": 7, "name": nom, "status": statut}]}
+        return {"contacts": []} if chemin.startswith("/smtp/blockedContacts") else {}
+
+    monkeypatch.setattr(envoyer_lettre, "appel", faux)
+    monkeypatch.setattr(envoyer_lettre, "bienvenue", lambda: None)
+    monkeypatch.setattr(envoyer_lettre, "du_neuf", lambda j: True)
+    for cle, v in [("BREVO_LIST_ID", "3"), ("LETTRE_EXPEDITEUR", "a@b.fr"), ("LETTRE_TEST", "moi@example.com")]:
+        monkeypatch.setenv(cle, v)
+    envoyer_lettre.brouillon(jour)
+    assert [c for c in appels if c.startswith("/emailCampaigns") and "?" not in c] == ecrits
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node absent")

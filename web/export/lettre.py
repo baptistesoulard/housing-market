@@ -65,7 +65,9 @@ def faits() -> dict:
     if bout:
         precedente = prevision_precedente(bout["date"], jour - dt.timedelta(days=RECUL_JOURS))
     return {"jour": jour, "titre": cadrans["titre"], "phrase": fiche["phrase"], "tuiles": fiche["tuiles"],
-            "aussi": [{"nom": nom, "phrase": par[cle]["phrase"], "valeur": par[cle]["valeur"]}
+            "aussi": [{"cle": cle, "nom": nom, "phrase": par[cle]["phrase"], "valeur": par[cle]["valeur"],
+                       # Un solde d'opinion ne se comprend pas sans son nom.
+                       "unite": "solde d'opinion des entreprises" if cle == "renovation" else ""}
                       for cle, nom in (("locaux", "Non résidentiel"), ("renovation", "Rénovation")) if cle in par],
             "barres": barres(ancien), "bout": bout, "precedente": precedente,
             "surveiller": fiche["surveiller"], "score": fiche.get("score")}
@@ -95,8 +97,8 @@ def objet(f: dict) -> str:
 
 
 def apercu_texte(f: dict) -> str:
-    b = f["bout"]
-    return f"Ventes anciennes : {nombre(b['v'])} attendues {b['quand']}." if b else f["titre"]
+    t = next((t for t in f["tuiles"] if t["cle"] == "ancien"), None)
+    return f"Ventes anciennes : {t['prevu']} {t['prevu_note']}." if t else f["titre"]
 
 
 def phrase_prevision(f: dict) -> str:
@@ -105,11 +107,11 @@ def phrase_prevision(f: dict) -> str:
     if p is None:
         return ""
     if nombre(p) == nombre(b["v"]):
-        return "Inchangée par rapport au mois dernier."
-    sens = "En hausse" if b["v"] > p else "En baisse"
+        return "Notre prévision n'a pas bougé depuis le mois dernier."
+    sens = "est en hausse" if b["v"] > p else "est en baisse"
     if abs(b["v"] / p - 1) < 0.01:
-        sens = "Presque inchangée"
-    return f"{sens} : {nombre(p)} il y a un mois."
+        sens = "a peu bougé"
+    return f"Notre prévision {sens} : elle était de {nombre(p)} il y a un mois."
 
 
 def _e(s) -> str:
@@ -174,12 +176,15 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
     """Trois chiffres, les ventes en barres, le reste en deux lignes (maquette v2, 2026-12-22)."""
     rangs = "".join(
         f'<tr><td width="150" valign="top" style="padding:12px 12px 12px 0;border-bottom:1px solid {BORD}">'
-        f'<div style="font-family:{SERIF};font-size:28px;font-weight:600;white-space:nowrap">{_e(t["valeur"])}</div>'
+        f'{_image(t["cle"], 40, base_images)}<div style="font-family:{SERIF};font-size:28px;font-weight:600;white-space:nowrap">{_e(t["valeur"])}</div>'
         f'<div style="font-size:13px;color:{MUT}">{_e(t["unite"])}</div></td>'
         f'<td valign="top" style="padding:12px 0;border-bottom:1px solid {BORD}">'
         f'<div style="font-weight:700">{_e(t["nom"])}</div><div>{_e(t["contexte"])} '
         f'<span style="color:{ACC};font-weight:700">{"Vers " if t["cle"] == "credit" else ""}'
-        f'{_e(t["prevu"])} {_e(t["prevu_note"])}.</span></div></td></tr>'
+        f'{_e(t["prevu"])} {_e(t["prevu_note"])}.</span>'
+        # La note du crédit redit la fin du contexte.
+        + (f' {_e(t["note"])}.' if t["note"] and t["cle"] != "credit" else "")
+        + '</div></td></tr>'
         for t in f["tuiles"])
 
     b, graphique = f["bout"], ""
@@ -196,9 +201,11 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
 
     aussi = ""
     if f["aussi"]:
-        aussi = _h2("Et aussi") + "".join(
-            f'<p style="margin:0;padding:8px 0;border-bottom:1px solid {BORD}"><strong>{_e(x["nom"])} : '
-            f'{_e(x["valeur"])}.</strong> {_e(x["phrase"])}</p>' for x in f["aussi"])
+        aussi = _h2("Et aussi") + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + "".join(
+            f'<tr><td width="44" valign="top" style="padding:8px 10px 8px 0;border-bottom:1px solid {BORD}">'
+            f'{_image(x["cle"], 34, base_images)}</td><td style="padding:8px 0;border-bottom:1px solid {BORD}">'
+            f'<strong>{_e(x["nom"])} : {_e(x["valeur"])}{", " + _e(x["unite"]) if x["unite"] else ""}.</strong> '
+            f'{_e(x["phrase"])}</td></tr>' for x in f["aussi"]) + "</table>"
 
     surveiller = ""
     if f["surveiller"]:

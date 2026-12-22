@@ -123,17 +123,23 @@ def brouillon(jour: dt.date) -> None:
         return
     nom = nom_campagne(jour)
     existantes = appel("/emailCampaigns?limit=50&sort=desc&excludeHtmlContent=true").get("campaigns") or []
-    if any(c["name"] == nom for c in existantes):
-        print(f"« {nom} » existe déjà chez Brevo : rien à faire.")
+    deja = next((c for c in existantes if c["name"] == nom), None)
+    if deja and deja.get("status") != "draft":
+        print(f"« {nom} » est déjà partie ou programmée : rien à faire.")
         return
     f = L.faits()
-    cid = appel("/emailCampaigns", {
-        "name": nom, "subject": L.objet(f), "previewText": L.apercu_texte(f), "sender": expediteur(),
-        "htmlContent": L.lettre_html(f),
-        "recipients": {"listIds": [int(os.environ["BREVO_LIST_ID"])]}})["id"]
+    corps = {"name": nom, "subject": L.objet(f), "previewText": L.apercu_texte(f), "sender": expediteur(),
+             "htmlContent": L.lettre_html(f),
+             "recipients": {"listIds": [int(os.environ["BREVO_LIST_ID"])]}}
+    # Un brouillon pas encore envoyé suit la lettre : la relance le réécrit au lieu d'en laisser un vieux.
+    if deja:
+        cid = deja["id"]
+        appel(f"/emailCampaigns/{cid}", corps, "PUT")
+    else:
+        cid = appel("/emailCampaigns", corps)["id"]
     if os.environ.get("LETTRE_TEST"):
         appel(f"/emailCampaigns/{cid}/sendTest", {"emailTo": [os.environ["LETTRE_TEST"]]})
-    print(f"Brouillon « {nom} » créé : à relire puis envoyer dans Brevo.")
+    print(f"Brouillon « {nom} » {'mis à jour' if deja else 'créé'} : à relire puis envoyer dans Brevo.")
 
 
 def main(argv: list[str] | None = None) -> None:

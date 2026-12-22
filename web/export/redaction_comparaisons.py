@@ -299,9 +299,15 @@ def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict
     if ancien and "ancien" in cadrans:
         b = ancien["bout"]
         autre = b["v_oat"] is not None and round(b["pct_oat"]) != round(b["pct"])
-        tuile("ancien", "Ventes anciennes", a_fin(ancien["depart"]), k(b["v"]),
-              f"attendues {b['quand']} ({signe(b['pct'])})",
-              f"{k(b['v_oat'], 10000)} si le crédit suit les taux de marché" if autre else "")
+        # Les deux chemins de crédit en une fourchette, comme les titres du site ; la note dit
+        # lequel est lequel.
+        prevu, note = k(b["v"]), ""
+        if autre:
+            avec = k(b["v_oat"], 10000)
+            prevu = " à ".join(sorted((prevu, avec)))
+            note = f"{avec} si le crédit suit les taux de marché, {k(b['v'])} s'il ne bouge pas"
+        tuile("ancien", "Ventes anciennes", a_fin(ancien["depart"]), prevu,
+              f"attendues {b['quand']} ({couple(b['pct'], b['pct_oat'] if autre else None)})", note)
     if chantiers and "neuf" in cadrans:
         fin = chantiers["fin"]
         tuile("neuf", "Logements commencés", a_fin(chantiers["depart"]), k(fin["v"]), f"attendus à {fin['label']}",

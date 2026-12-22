@@ -494,6 +494,6 @@ ancre morte que par un avertissement (« broken link »), sans échouer.
 4. Cloudflare Pages → Settings → Environment variables : `BREVO_API_KEY` (secret),
    `BREVO_LIST_ID`, `BREVO_TEMPLATE_ID`, puis redéployer. Le formulaire apparaît alors.
 5. E-mail de bienvenue : Actions → « Lettre mensuelle », action `bienvenue` (crée le modèle
-   « Lettre : bienvenue », que chaque brouillon mensuel rafraîchit ensuite). Puis Brevo →
+   « Lettre : bienvenue », que chaque brouillon mensuel rafraîchit ensuite ; relancer le job réécrit le brouillon non envoyé, retouches faites dans Brevo comprises). Puis Brevo →
    Automatisations : déclencheur « contact ajouté à la liste » (la liste des abonnés), action
    « envoyer un e-mail » avec ce modèle, sans délai ni suivi ; activer.

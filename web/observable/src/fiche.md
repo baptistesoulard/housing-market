@@ -51,7 +51,7 @@ méthode.</p>
 
 ```js
 import {courbeFiche} from "./components/courbe-fiche.js";
-const tuile = (t) => html`<div class="hm-fiche-tuile"><div class="nom">${t.nom}</div>
+const tuile = (t) => html`<div class="hm-fiche-tuile"><div class="nom">${picto(t.cle, {taille: 30})}<span>${t.nom}</span></div>
   <div class="v">${t.valeur}</div><div class="u">${t.unite}</div>
   <div class="prevu"><b>${t.prevu}</b><div class="u">${t.prevu_note}</div></div>
   <div class="detail">${t.note}</div></div>`;
@@ -72,7 +72,7 @@ display(html`<article class="hm-fiche">
     <p class="hm-fiche-legende"><i class="reel"></i> réalisé <i class="prevu"></i> notre prévision <span>zone pâle&nbsp;: huit fois sur dix</span> <i class="normale"></i> moyenne 2010-19</p>
   </div>
   <section><h3>Les autres marchés</h3>
-    <table class="hm-fiche-table"><tbody>${autres.map((l) => html`<tr><th scope="row">${l.nom}</th><td><b>${l.valeur}</b><small>${l.note}</small></td>
+    <table class="hm-fiche-table"><tbody>${autres.map((l) => html`<tr><th scope="row"><span class="hm-fiche-marche">${picto(l.cle === "neuf_m2" ? "neuf" : l.cle, {taille: 26})}${l.nom}</span></th><td><b>${l.valeur}</b><small>${l.note}</small></td>
       <td>${ecart(l)}</td><td>${l.ensuite}</td></tr>`)}</tbody></table></section>
   ${F.surveiller.length ? html`<section><h3>À surveiller</h3>
     <ol>${F.surveiller.map((p) => html`<li><strong>${p.titre}</strong> ${p.texte}</li>`)}</ol></section>` : ""}
@@ -108,7 +108,9 @@ if (!confirmee) {
   margin-top: 12px; background: var(--hm-accent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .hm-fiche-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .hm-fiche-tuile { border: 1px solid var(--hm-border); border-radius: 4px; padding: 10px 12px; background: var(--hm-papier); }
-.hm-fiche-tuile .nom { font-weight: 700; font-size: 0.95rem; }
+.hm-fiche-tuile .nom, .hm-fiche-marche { display: flex; align-items: center; gap: 6px; }
+.hm-fiche-marche { white-space: nowrap; }
+.hm-fiche-tuile .nom { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
 .hm-fiche-tuile .v { font-family: var(--hm-font-serif); font-size: 1.85rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .hm-fiche-tuile .u { font-size: 0.8rem; color: var(--hm-muted); }
 .hm-fiche-tuile .prevu { border-top: 1px dashed var(--hm-accent); margin-top: 8px; padding-top: 6px; }

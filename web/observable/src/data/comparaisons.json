@@ -3213,7 +3213,7 @@
         "cle": "renovation",
         "nom": "Rénovation",
         "valeur": "−13",
-        "note": "solde d'opinion",
+        "note": "solde d'opinion des entreprises",
         "ecart": "−8 en moyenne",
         "ensuite": "activité −1,9 % en 2027 selon la FFB"
       }
@@ -3224,9 +3224,9 @@
         "nom": "Ventes anciennes",
         "valeur": "947 000",
         "unite": "sur un an, à fin octobre",
-        "prevu": "870 000",
-        "prevu_note": "attendues fin 2027 (−8 %)",
-        "note": "860 000 si le crédit suit les taux de marché",
+        "prevu": "860 000 à 870 000",
+        "prevu_note": "attendues fin 2027 (−8 à −10 %)",
+        "note": "860 000 si le crédit suit les taux de marché, 870 000 s'il ne bouge pas",
         "contexte": "Au plateau depuis novembre 2025, 16 % au-dessus de la normale 2010-19."
       },
       {

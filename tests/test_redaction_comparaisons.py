@@ -210,6 +210,7 @@ def test_les_tuiles_disent_le_realise_puis_l_attendu():
     ancien = {"depart": {"mois": "octobre 2026"}, "bout": {"v": 870_000, "v_oat": 856_000, "pct": -8.1,
               "pct_oat": -9.6, "quand": "fin 2027"}, "credit": {"projete": "4,15 %", "quand": "en mai 2027"}}
     a, c = R.tuiles(cadrans, ancien, None, None)
-    assert a["prevu_note"] == f"attendues fin 2027 (−8{NB}%)"
+    assert a["prevu_note"] == f"attendues fin 2027 (−8 à −10{NB}%)"
+    assert a["prevu"] == f"860{NB}000 à 870{NB}000" and a["note"].startswith(f"860{NB}000 si le crédit")
     assert a["unite"] == "sur un an, à fin octobre" and a["contexte"] == "Au plateau, au-dessus de la normale."
     assert c["note"] == "Il freine l'activité"

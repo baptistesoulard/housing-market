@@ -339,7 +339,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
     noms = {"ancien": "Ancien", "neuf": "Neuf", "neuf_m2": "Neuf, en m²"}
     # Des notes courtes : six lignes et les scénarios tiennent sur une page A4.
     notes = {"credit": "taux moyen", "neuf": "chantiers sur un an", "neuf_m2": "commencés sur un an",
-             "locaux": "commencés sur un an", "renovation": "solde d'opinion"}
+             "locaux": "commencés sur un an", "renovation": "solde d'opinion des entreprises"}
     if cadrans.get("neuf_m2"):
         par["neuf_m2"] = cadrans["neuf_m2"]
     for cle in ("credit", "ancien", "neuf", "neuf_m2", "locaux", "renovation"):
