@@ -26,9 +26,9 @@ def _cadrans(credit_proj=4.15, ancien="flat", neuf="up", z_neuf=-2.5):
 
 def test_titre_suit_les_faits():
     assert S.titre(_cadrans()) == \
-        "Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf repartent de très bas."
+        "Le crédit devrait renchérir, l'ancien plafonne, et les chantiers de logements repartent de très bas."
     assert S.titre(_cadrans(credit_proj=3.5, ancien="up", neuf="down", z_neuf=-0.5)) == \
-        "Le crédit devrait baisser, l'ancien progresse, et les ventes du neuf reculent."
+        "Le crédit devrait baisser, l'ancien progresse, et les chantiers de logements reculent."
     assert S.titre(_cadrans(credit_proj=None)).startswith("Le crédit renchérit")
 
 
@@ -37,7 +37,7 @@ def test_titre_generique_si_un_marche_manque():
 
 
 def test_le_titre_de_la_page_neuf_reste_en_m2():
-    """La ligne « neuf » de la Synthèse est en ventes (2026-12-14) ; le titre de la page
+    """La ligne « neuf » de la Synthèse compte des logements (2026-12-22) ; le titre de la page
     Neuf, lui, garde les m² commencés (cadran interne `neuf_m2`)."""
     m2 = {"cle": "neuf_m2", "valeur": "24,2 M m²", "status": "up", "z_niveau": -2.5,
           "phrase": "En hausse."}
@@ -47,3 +47,21 @@ def test_le_titre_de_la_page_neuf_reste_en_m2():
     assert out["neuf"]["titre"] == ("24,2 M m² de logements commencés sur un an\u00a0: "
                                     "les chantiers repartent de très bas.")
     assert "neuf" not in S.titres_pages([ventes])
+
+
+def test_les_ventes_du_neuf_se_disent_apres_les_chantiers():
+    """Depuis le 2026-12-22 la ligne est en mises en chantier ; les ventes la suivent, et le
+    « elles » ne s'écrit que si elles vont en sens contraire."""
+    spark = [{"date": f"{a}-01-01", "v": v} for a, v in ((2018, 180), (2019, 180), (2026, 117))]
+    vn = {"spark": spark, "ref": ["2018", "2019"], "status": "down"}
+    assert S.phrase_ventes_neuf(vn, "up") == \
+        " Les ventes, elles, reculent\u00a0: 117 000 sur un an, 35\u00a0% sous 2018-19."
+    assert S.phrase_ventes_neuf(vn, "down").startswith(" Les ventes aussi reculent")
+    assert S.phrase_ventes_neuf(None, "up") == ""
+
+
+def test_la_renovation_se_dit_en_entreprises():
+    assert S.phrase_renovation(-13, -8) == ("Plus d'entreprises signalent une baisse d'activité "
+                                            "qu'une hausse. En moyenne sur 2010-19\u00a0: −8.")
+    assert S.phrase_renovation(0.2, -8).startswith("Autant")
+    assert "une hausse d'activité qu'une baisse" in S.phrase_renovation(6, -8)

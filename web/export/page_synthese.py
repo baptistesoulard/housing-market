@@ -571,7 +571,7 @@ def _signal(f: dict) -> dict | None:
         texte += "."
     return {"status": "down" if monte else "up", "pastille": pastille("down" if monte else "up"),
             "titre": titre, "texte": texte, "date_incertaine": vite, "courbe": ce.get("courbe"),
-            "lien": renvoi("Crédit & conjoncture", "/macro")}
+            "lien": renvoi("Crédit et conjoncture", "/macro")}
 
 
 def _tuile(titre, valeur, status, rythme, niveau, spark, normale=None, ref=None, unite="",
@@ -609,7 +609,7 @@ def _marches(f: dict, pill_ancien: str) -> list:
                           surface(lc["kpi"]["current_12m"]), statut_annuel(h["value"]),
                           f"{pct(h['value'])} {h['window']}", _ecart_normale(lc["niveau"]),
                           lc["spark"], lc["normale"], lc["ref"], "M m²",
-                          lien=renvoi("Construction non résidentielle", "/non-residentiel")))
+                          lien=renvoi("Non résidentiel", "/non-residentiel")))
     vt, k = m.get("ventes"), f["kpi"]["tx"]
     if vt:
         pl = f.get("plateau_tx")
@@ -629,7 +629,7 @@ def _marches(f: dict, pill_ancien: str) -> list:
                           st, f"solde d'opinion INSEE, {mot}",
                           "0 = autant d'entreprises en hausse qu'en baisse ; pas de mesure "
                           "publique en volume", rn["spark"], pivot=0,
-                          lien=renvoi("Crédit & conjoncture", "/macro")))
+                          lien=renvoi("Crédit et conjoncture", "/macro")))
     return out
 
 
@@ -739,7 +739,7 @@ def _horizons(f: dict) -> dict | None:
                             "connu à plat.")
         out.append({"plage": nom, "titre": titre, "texte": " ".join(morceaux)})
     return {"plages": out, "depuis": mois_annee(_ajoute_mois(d0, -1)),
-            "lien": renvoi("Prévision & Scénarios", "/previsions")}
+            "lien": renvoi("Prévision et scénarios", "/previsions")}
 
 
 def _resume(f: dict, pill_ancien: str, pill_fin: str) -> str:
@@ -1094,11 +1094,11 @@ def _blocs(f: dict, pill_ancien: str) -> list:
          "cards": cards_carnet,
          "links": [renvoi("Logement neuf", "/neuf")]},
         {"cle": "financement", "title": "Ce qui pilote la suite — conditions de financement", "cards": cards_fin,
-         "links": [renvoi("Crédit & conjoncture", "/macro"),
+         "links": [renvoi("Crédit et conjoncture", "/macro"),
                    renvoi("Logement ancien", "/ancien")]},
         {"cle": "perspective", "title": "Où va le marché" + (f" — {persp_verdict}" if persp_verdict else ""),
          "cards": cards_persp,
-         "links": [renvoi("Prévision & Scénarios", "/previsions"),
+         "links": [renvoi("Prévision et scénarios", "/previsions"),
                    renvoi("Aides & dispositifs", "/actualites")]},
     ]
 

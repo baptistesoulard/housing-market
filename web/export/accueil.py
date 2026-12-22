@@ -160,39 +160,19 @@ def _milliers(v: float) -> str:
 
 def chiffre_projection(verdict: dict | None) -> tuple[str, str] | None:
     """La projection des ventes en UN chiffre, puis sa légende : (« −5 % », « de ventes de
-    logements anciens d'ici avril 2027, dans six mois : de 951 000 à 902 000… »).
+    logements anciens d'ici avril 2027 »).
 
-    Le chiffre est ce qu'un visiteur retient du premier écran ; il était noyé dans une
-    phrase de soixante mots, en gras parmi le reste (2026-10-20). Le sens est porté par le
-    signe — un vrai signe moins, pas un tiret. L'horizon se compte devant le LECTEUR
-    (« dans six mois »), la convention du verdict, et la légende le nomme.
+    Le chiffre est ce qu'un visiteur retient du premier écran. Le sens est porté par le signe
+    (un vrai signe moins, pas un tiret) ; l'horizon est un mois NOMMÉ.
     """
     if not verdict or verdict.get("direction") not in ("hausse", "baisse", "stable"):
         return None
     mois = f"d'ici {verdict['target_month']}"
-    dans = f"dans {en_lettres(int(verdict['months_ahead']))} mois"
     if verdict["direction"] == "stable":
-        chiffre = "Stable"
-        tete = f"pour les ventes de logements anciens {mois}"
-        trajet = (f" : autour de {_milliers(verdict['predicted'])} ventes sur douze mois"
-                  if verdict.get("predicted") else "")
-    else:
-        signe = "−" if verdict["direction"] == "baisse" else "+"
-        chiffre = f"{signe}{abs(verdict['change_pct']):.0f} %".replace(".", ",")
-        tete = f"de ventes de logements anciens {mois}"
-        trajet = (f" : de {_milliers(verdict['from_value'])} à "
-                  f"{_milliers(verdict['predicted'])} ventes sur douze mois"
-                  if verdict.get("from_value") and verdict.get("predicted") else "")
-    # Deux lignes à l'écran : la tête en gras sous le chiffre, la suite en dessous — qui
-    # continue la phrase, d'où sa minuscule.
-    return chiffre, (f'<strong>{tete}</strong> <span class="s">{dans}{trajet}, selon le '
-                     f"modèle du site.</span>")
+        return "Stable", f"pour les ventes de logements anciens {mois}"
+    return _signe_pct(verdict["change_pct"]).replace("\u00a0", " "), f"de ventes de logements anciens {mois}"
 
 
-#: Le lien du premier écran, juste sous le chiffre (un seul depuis la maquette du
-#: 2026-12-14 : la ligne des marchés, sous la recherche de département, mène au reste).
-ACTIONS = ('<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">'
-           "D'où vient ce chiffre →</a></p>")
 #: Sans projection, il n'y a pas de chiffre à expliquer.
 ACTIONS_SANS_CHIFFRE = ('<p class="hm-actions"><a class="hm-lien-fort" href="/synthese">'
                         "Voir tout le marché →</a></p>")
@@ -283,26 +263,38 @@ def part_expliquee(verdict: dict | None) -> str:
     return f" {phrase}" if phrase else ""
 
 
-def bloc_reponse(previsions: dict, synthese: dict) -> str | None:
-    """La réponse sous le titre : le chiffre de la projection, l'état du marché, le
-    dernier mois publié.
+def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = None) -> str | None:
+    """La réponse sous le titre, en deux colonnes (maquette du 2026-12-22) : l'ancien et le neuf,
+    chacun avec son chiffre, sa phrase, sa courbe et un lien ; puis, repliés, ce que le chiffre
+    suppose, l'état du marché et le dernier mois publié.
 
+    Les `${…}` sont les deux courbes de la page : un APERÇU, le texte dit tout sans elles.
     None si la Synthèse n'a pas de résumé : le passage reste alors tel quel."""
     resume = (synthese or {}).get("resume")
     if not resume:
         return None
-    lignes = ['<div class="hm-reponse">']
-    projection = chiffre_projection((previsions or {}).get("verdict"))
+    verdict = (previsions or {}).get("verdict")
+    comp = comparaisons or {}
+    lignes = ['<div class="hm-duo">']
+    projection = chiffre_projection(verdict)
     if projection:
-        chiffre, legende = projection
-        lignes.append(f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
-                      f'<span class="l">{legende}</span></p>')
-    lignes.append(ACTIONS if projection else ACTIONS_SANS_CHIFFRE)
+        chiffre, tete = projection
+        # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
+        lignes += _colonne(chiffre, tete, comp.get("accueil_ancien"), "${courbeAncien}",
+                           "D'où vient la prévision des ventes", "/previsions")
+    C = comp.get("chantiers")
+    if C and comp.get("accueil_neuf"):
+        v = C["vise"]
+        chiffre = "Stable" if round(v["pct"]) == 0 else _signe_pct(v["pct"]).replace("\u00a0", " ")
+        tete = (f"{'pour les' if chiffre == 'Stable' else 'de'} logements mis en chantier "
+                f"d'ici {v['mois']}")
+        lignes += _colonne(chiffre, tete, comp["accueil_neuf"], "${courbeNeuf}",
+                           "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers")
     lignes.append("</div>")
-    # Dépliable, hors de la colonne de la réponse : présent dans le HTML, sur toute la
-    # largeur du bandeau, sous la courbe.
-    explication = part_expliquee((previsions or {}).get("verdict")).strip()
-    titre = "Ce que ce chiffre suppose" if explication else "Le marché aujourd'hui"
+    if not projection:
+        lignes.append(ACTIONS_SANS_CHIFFRE)
+    explication = part_expliquee(verdict).strip()
+    titre = "Ce que la prévision des ventes suppose" if explication else "Le marché aujourd'hui"
     lignes.append(f'<details class="hm-reponse-pourquoi"><summary>{titre}</summary>')
     if explication:
         lignes.append(f"<p>{explication}</p>")
@@ -316,7 +308,18 @@ def bloc_reponse(previsions: dict, synthese: dict) -> str | None:
     return "\n".join(lignes)
 
 
-def rendu(previsions: dict, archive: dict, synthese: dict | None = None) -> dict:
+def _colonne(chiffre: str, tete: str, phrase: str | None, courbe: str, lien: str, vers: str) -> list[str]:
+    return ['<div class="hm-reponse">',
+            f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
+            f'<span class="l"><strong>{tete}</strong></span></p>',
+            f"<p>{phrase}</p>" if phrase else "",
+            courbe,
+            f'<p class="hm-actions"><a class="hm-lien-fort" href="{vers}">{lien} →</a></p>',
+            "</div>"]
+
+
+def rendu(previsions: dict, archive: dict, synthese: dict | None = None,
+          comparaisons: dict | None = None) -> dict:
     """{marqueur: texte à placer entre ses bornes}, ou None pour un passage à laisser tel quel."""
     retro = ((archive or {}).get("kinds") or {}).get("retro") or {}
     premier = retro.get("first_vintage")
@@ -326,7 +329,7 @@ def rendu(previsions: dict, archive: dict, synthese: dict | None = None) -> dict
                                  (archive or {}).get("episodes"),
                                  ((archive or {}).get("kinds") or {}).get("archive")),
         "bascule": phrase_bascule((archive or {}).get("crossover_horizon")),
-        "reponse": bloc_reponse(previsions, synthese or {}),
+        "reponse": bloc_reponse(previsions, synthese or {}, comparaisons),
     }
 
 
@@ -339,7 +342,7 @@ def _bornes(src: str, cle: str, path: str):
 
 
 def ecrire(previsions: dict, archive: dict, synthese: dict | None = None,
-           path: str = INDEX) -> bool:
+           comparaisons: dict | None = None, path: str = INDEX) -> bool:
     """Réécrit les passages entre leurs marqueurs. True si le fichier a changé.
 
     Même garde que les JSON du front : sans changement, aucun octet n'est touché, donc le
@@ -347,7 +350,7 @@ def ecrire(previsions: dict, archive: dict, synthese: dict | None = None,
     with open(path, encoding="utf-8") as f:
         avant = f.read()
     apres = avant
-    for cle, texte in rendu(previsions, archive, synthese).items():
+    for cle, texte in rendu(previsions, archive, synthese, comparaisons).items():
         if texte is None:
             print(f"[web_export] index.md : pas de valeur pour hm:{cle}, passage laissé tel quel")
             continue

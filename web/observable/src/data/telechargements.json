@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:38:11+00:00",
+  "generated_at": "2026-12-22T09:15:50+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "page": "Construction non résidentielle",
+      "page": "Non résidentiel",
       "chemin": "/non-residentiel",
       "fichiers": [
         {
@@ -117,7 +117,7 @@
         {
           "nom": "locaux.json",
           "source": "web/observable/src/data/locaux.json",
-          "titre": "La page Construction non résidentielle",
+          "titre": "La page Non résidentiel",
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "SDES",
           "format": "json",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "page": "Crédit & conjoncture",
+      "page": "Crédit et conjoncture",
       "chemin": "/macro",
       "fichiers": [
         {
@@ -165,7 +165,7 @@
         {
           "nom": "macro.json",
           "source": "web/observable/src/data/macro.json",
-          "titre": "La page Crédit & conjoncture",
+          "titre": "La page Crédit et conjoncture",
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
@@ -184,7 +184,7 @@
           "contenu": "Projection à dix-huit mois, fourchette, verdict, décomposition du mouvement et scénarios.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 238865
+          "octets": 241306
         },
         {
           "nom": "synthese.json",
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 239785
+          "octets": 239775
         }
       ]
     },

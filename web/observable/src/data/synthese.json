@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:37:36+00:00",
+  "generated_at": "2026-12-22T09:10:36+00:00",
   "title": "🧭 Synthèse — vue d'ensemble du marché",
   "caption": "L'état du marché immobilier en un coup d'œil : tendance par pilier, chiffres clés et implication pour la demande second œuvre.",
   "pillars": [
@@ -132,7 +132,7 @@
       ],
       "links": [
         {
-          "label": "Crédit & conjoncture",
+          "label": "Crédit et conjoncture",
           "path": "/macro"
         },
         {
@@ -162,7 +162,7 @@
       ],
       "links": [
         {
-          "label": "Prévision & Scénarios",
+          "label": "Prévision et scénarios",
           "path": "/previsions"
         },
         {
@@ -971,7 +971,7 @@
       ]
     },
     "lien": {
-      "label": "Crédit & conjoncture",
+      "label": "Crédit et conjoncture",
       "path": "/macro"
     }
   },
@@ -2630,7 +2630,7 @@
       "unite": "M m²",
       "pivot": null,
       "lien": {
-        "label": "Construction non résidentielle",
+        "label": "Non résidentiel",
         "path": "/non-residentiel"
       }
     },
@@ -4293,7 +4293,7 @@
       "unite": "",
       "pivot": 0,
       "lien": {
-        "label": "Crédit & conjoncture",
+        "label": "Crédit et conjoncture",
         "path": "/macro"
       }
     }
@@ -4496,7 +4496,7 @@
     ],
     "depuis": "octobre 2026",
     "lien": {
-      "label": "Prévision & Scénarios",
+      "label": "Prévision et scénarios",
       "path": "/previsions"
     }
   },

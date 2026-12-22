@@ -117,12 +117,13 @@ def test_une_veille_ancienne_ne_nourrit_plus_la_synthese():
     assert not commun.veille_a_jour("2026-10-04", aujourdhui="2026-12-06")
 
 
-#: Les repères extérieurs (FNAIM, BPCE, Crédit Logement) se relèvent deux à quatre fois par
+#: Les repères extérieurs (FNAIM, BPCE, SAFTI, FFB, Crédit Logement) se relèvent deux à quatre fois par
 #: an. Au-delà de six mois, le chiffre affiché à côté du nôtre n'est plus un repère.
 REPERE_MAX_JOURS = 180
 
 
-@pytest.mark.parametrize("nom", ["BENCHMARK_FNAIM", "BENCHMARK_BPCE", "BENCHMARK_TAUX"])
+@pytest.mark.parametrize("nom", ["BENCHMARK_FNAIM", "BENCHMARK_BPCE", "BENCHMARK_SAFTI",
+                                 "BENCHMARK_FFB", "BENCHMARK_TAUX"])
 def test_les_reperes_exterieurs_sont_releves_depuis_moins_de_six_mois(nom):
     releve = getattr(reperes, nom)["releve_le"]
     age = (pd.Timestamp.today().normalize() - pd.Timestamp(releve)).days

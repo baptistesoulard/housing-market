@@ -105,9 +105,8 @@ def titre_prevision_chantiers(actuel: float, prevu: float, fin_label: str,
     la dépasse d'au moins 1 %, le titre dit la hausse PUIS le repli : le seul point d'arrivée
     laisserait croire à une montée continue."""
     if pic and pic[0] >= prevu * 1.01 and pic[0] >= actuel * 1.02:
-        return (f"Les logements commencés sur douze mois monteraient à environ {_k(pic[0])} "
-                f"à {pic[1]}, contre {_k(actuel)} à {depuis_label}, puis reviendraient vers "
-                f"{_k(prevu)} à {fin_label}.")
+        return (f"Les chantiers sur douze mois monteraient à {_k(pic[0])} à {pic[1]}, puis "
+                f"reviendraient vers {_k(prevu)} à {fin_label}.")
     if abs(prevu / actuel - 1) < 0.02:
         return (f"Les mises en chantier de logements devraient rester proches de {_k(actuel)} "
                 f"sur douze mois jusqu'à {fin_label}.")

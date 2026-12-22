@@ -283,6 +283,36 @@ def projection(horizon: int = 18) -> dict:
     }
 
 
+def scenario_oat(horizon: int = 18) -> dict | None:
+    """La même projection, avec le crédit que les OAT DÉJÀ publiées déterminent (étage 1).
+
+    Un SCÉNARIO, pas une seconde prévision : prolonger ainsi le taux dans l'étage 2 a dégradé
+    l'erreur en rétro-simulation (journal 06, `reperes.REFUTATIONS`). Aucune fourchette ne
+    l'accompagne donc, et la prévision centrale garde le dernier taux publié. Même appel à
+    `forecast_path` que `projection`, seul le taux de crédit des mois à venir change."""
+    s = _load()
+    chemin = fc.rate_path(s["macro"], s["rate"]["beta"], s["rate"]["lag"])
+    if chemin.empty:
+        return None
+    m = s["macro"].copy()
+    m["Date"] = pd.to_datetime(m["Date"])
+    m = m.set_index("Date")
+    col = "Credit_Logement_Taux_Interet"
+    for r in chemin.itertuples():
+        if r.Date not in m.index or pd.isna(m.loc[r.Date, col]):
+            m.loc[r.Date, col] = r.taux
+    m = m.sort_index().reset_index()
+    bt = s["tx"]["backtest"]
+    sigma = float(bt["rmse"]) if "rmse" in bt else float(s["tx"]["rmse"])
+    path = fc.forecast_path(m, s["tx12"], s["lags"], s["tx"]["beta"], sigma, horizon=horizon,
+                            anchor=_anchor(s), band=_band(), court=s["court"])
+    if path is None or path.empty:
+        return None
+    fin = chemin.iloc[-1]
+    return {"series": _series(path, "Date", {"predicted": "pred"}),
+            "credit": {"date": _iso(fin["Date"]), "rate": _num(fin["taux"])}}
+
+
 def decomposition(horizon: int) -> dict | None:
     """D'où vient le mouvement projeté entre le dernier mois observé et l'horizon `horizon`.
 

@@ -9,7 +9,8 @@ from __future__ import annotations
 import pandas as pd
 
 from commun import iso_mois
-from reperes import BENCHMARK_BPCE, BENCHMARK_FNAIM, BENCHMARK_TAUX, REFUTATIONS
+from reperes import (BENCHMARK_BPCE, BENCHMARK_FNAIM, BENCHMARK_SAFTI, BENCHMARK_TAUX,
+                     REFUTATIONS)
 from verdict import HORIZON_MIN, blocs_horizon, fiabilite_regime, partage
 
 from api import engine                          # noqa: E402  (moteur de prévision, sans Flask)
@@ -69,6 +70,7 @@ def build_previsions(con, frames: dict) -> dict:
             "rate": engine.rate_model(),
             "transactions": engine.transactions_model(),
             "projection": engine.projection(),
+            "scenario_oat": engine.scenario_oat(),
             "lag_sensitivity": {p: engine.lag_sensitivity(p) for p in engine.LAG_GRIDS},
             "scenario_baseline": engine.scenario_baseline(),
         }
@@ -78,6 +80,7 @@ def build_previsions(con, frames: dict) -> dict:
         payload["verdict"] = partage(con)
         payload["benchmark"] = _benchmark(payload["projection"])
         payload["benchmark_bpce"] = _benchmark(payload["projection"], BENCHMARK_BPCE)
+        payload["benchmark_safti"] = _benchmark(payload["projection"], BENCHMARK_SAFTI)
     if payload["available"]:
         _hb = blocs_horizon(con)
         payload["horizon_blocks"] = _hb["blocks"]

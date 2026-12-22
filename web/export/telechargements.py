@@ -51,20 +51,20 @@ CATALOGUE = [
          "Ventes, prix, capacité d'emprunt, accessibilité et repère prix/revenu de "
          "l'OCDE, tels que la page les lit.", "IGEDD, INSEE, Banque de France, OCDE"),
     ]),
-    ("Construction non résidentielle", "/non-residentiel", [
+    ("Non résidentiel", "/non-residentiel", [
         ("locaux.csv", "data/locaux.csv", "Surfaces de locaux autorisées et commencées",
          "Mensuel, France, en m², par destination et sous-destination (colonne Niveau) : "
          "un total se lit sur les seules destinations.", "SDES (SIT@DEL)"),
         ("locaux.json", "web/observable/src/data/locaux.json",
-         "La page Construction non résidentielle",
+         "La page Non résidentiel",
          "Toutes les séries tracées par la page.", "SDES"),
     ]),
-    ("Crédit & conjoncture", "/macro", [
+    ("Crédit et conjoncture", "/macro", [
         ("macro.csv", "data/macro.csv", "Indicateurs de conjoncture",
          "Mensuel : taux du crédit immobilier, Euribor, OAT 10 ans, confiance des "
          "ménages, intentions d'achat, chômage, prix des logements, revenu par ménage, "
          "repère prix/revenu de l'OCDE.", "INSEE, Banque de France, BCE, OCDE"),
-        ("macro.json", "web/observable/src/data/macro.json", "La page Crédit & conjoncture",
+        ("macro.json", "web/observable/src/data/macro.json", "La page Crédit et conjoncture",
          "Toutes les séries tracées par la page.", "INSEE, Banque de France, BCE"),
     ]),
     ("Prévision", "/previsions", [

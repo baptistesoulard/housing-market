@@ -16,6 +16,7 @@ import pandas as pd
 
 from commun import mois_annee, trimestre_annee
 from page_marches import reservations_totales
+import redaction_comparaisons
 import redaction_neuf
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -38,6 +39,23 @@ def _dernier_mois(frames: dict, trimestre) -> str | None:
     return redaction_neuf.phrase_dernier_mois(float(m.iloc[-12:].sum()), mois_annee(m.index[-1]))
 
 
+def rythme_mensuel(trimestres: pd.Series, prevision: list[dict]) -> list[dict]:
+    """Les logements commencés PAR MOIS (moyenne du trimestre) : réalisé, puis ce qu'implique la
+    prévision. Le modèle prévoit un cumul de quatre trimestres ; le trimestre qui entre est le
+    cumul prévu moins le précédent, plus le trimestre qui sort (question de Baptiste,
+    2026-12-22 : pourquoi un plateau sur douze mois quand les mois ralentissent)."""
+    q = {d: float(v) for d, v in trimestres.dropna().items()}
+    dernier = max(q)
+    cumul = sum(q[dernier - pd.DateOffset(months=3 * i)] for i in range(4))
+    out = [{"date": d.strftime("%Y-%m-%d"), "v": v / 3, "prevu": False} for d, v in sorted(q.items())]
+    for p in prevision:
+        d = pd.Timestamp(p["date"])
+        q[d] = p["pred"] - cumul + q[d - pd.DateOffset(years=1)]
+        cumul = p["pred"]
+        out.append({"date": p["date"], "v": q[d] / 3, "prevu": True})
+    return out
+
+
 def construire_chantiers(frames: dict) -> dict | None:
     """La prévision des mises en chantier de logements (même forme que `construire`).
 
@@ -51,6 +69,8 @@ def construire_chantiers(frames: dict) -> dict | None:
                          cols=fn.COLS_CHANTIERS, ventes=ventes)
     if base is None:
         return None
+    for p in base["prevision"]:     # le trimestre est daté de son début, le cumul finit deux mois après
+        p["date_fin"] = (pd.Timestamp(p["date"]) + pd.DateOffset(months=2)).strftime("%Y-%m-%d")
     fin = base["prevision"][-1]
     pic = max(base["prevision"], key=lambda p: p["pred"])
     base["titre"] = redaction_neuf.titre_prevision_chantiers(
@@ -61,6 +81,12 @@ def construire_chantiers(frames: dict) -> dict | None:
         base["croissance_ventes_2t"], base["variation_oat"], trimestre_annee(base["vintage"]))
     base["dernier_mois"] = _dernier_mois(frames, base["dernier"]["date"])
     base["fin_label"] = _fin_de_trimestre(fin["date"])
+    base["mensuel"] = rythme_mensuel(chant, base["prevision"])
+    depart = [m for m in base["mensuel"] if not m["prevu"]][-1]
+    arrivee = base["mensuel"][-1]
+    base["phrase_mensuel"] = redaction_comparaisons.phrase_mensuel(
+        depart["v"], arrivee["v"], trimestre_annee(depart["date"]), trimestre_annee(arrivee["date"]),
+        cumul_tient=fin["pred"] >= base["dernier"]["valeur"] * 0.98)
     base["source"] = "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site"
     return base
 

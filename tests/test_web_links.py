@@ -85,7 +85,8 @@ def _chiffres_de_l_accueil():
 def test_les_passages_chiffres_de_l_accueil_sont_ceux_que_l_export_ecrirait():
     """Si ce test échoue, ne pas corriger index.md à la main : relancer
     python web/export/web_export.py, qui réécrit les passages entre leurs marqueurs."""
-    attendu = accueil.rendu(_json(PREVISIONS), _json(ARCHIVE), _json(SYNTHESE))
+    attendu = accueil.rendu(_json(PREVISIONS), _json(ARCHIVE), _json(SYNTHESE),
+                           _json(PREVISIONS.with_name("comparaisons.json")))
     assert attendu["reponse"] is not None, "la Synthèse doit fournir le résumé de l'accueil"
     present = accueil.passages_du_fichier(str(INDEX))
     for cle, texte in attendu.items():
@@ -377,14 +378,13 @@ def test_l_accueil_repond_a_sa_question_sous_le_titre():
 
 
 def test_la_projection_de_l_accueil_dit_son_sens_et_son_horizon_lecteur():
-    """Le chiffre porte le sens par son SIGNE (un vrai signe moins), la légende nomme le
-    mois visé et l'horizon compté devant le lecteur."""
+    """Le chiffre porte le sens par son SIGNE (un vrai signe moins), la légende nomme le mois
+    visé. Le trajet est dit par la phrase dessous (`redaction_comparaisons`, 2026-12-22)."""
     v = {"direction": "baisse", "change_pct": -5.9, "target_month": "avril 2027",
          "months_ahead": 6, "from_value": 956_000, "predicted": 899_439}
     chiffre, legende = accueil.chiffre_projection(v)
     assert chiffre == "−6 %"
-    assert "avril 2027" in legende and "dans six mois" in legende
-    assert "de 956 000 à 899 000" in legende
+    assert "ventes" in legende and "avril 2027" in legende
     assert accueil.chiffre_projection({**v, "direction": "hausse", "change_pct": 3.2})[0] == "+3 %"
     assert accueil.chiffre_projection({**v, "direction": "stable"})[0] == "Stable"
     assert accueil.chiffre_projection(None) is None

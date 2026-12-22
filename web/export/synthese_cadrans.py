@@ -11,16 +11,20 @@ normale (2010-19) de SA série, à fréquence mensuelle. L'aiguille et les cases
 comparent. Les cumuls 12 mois ne sont pas des observations indépendantes : l'écart-type
 est une ÉCHELLE de lecture, pas une probabilité, et la page ne le dit pas autrement.
 
-Le crédit se lit en EFFET sur l'activité (un taux au-dessus de sa normale freine) : son
-aiguille et ses cases sont inversées, son chiffre ne l'est pas. Il n'y a ici de prévision
-que pour l'ancien ; celles du neuf (ventes et chantiers) vivent sur la page Neuf (journal 06).
+Le crédit se lit en EFFET sur l'activité (un taux au-dessus de sa normale freine) : les bouts
+de sa jauge le disent (« favorable à l'activité » / « défavorable »).
+
+Depuis le 2026-12-22 (audit, points 6 à 10) : le neuf s'y lit en MISES EN CHANTIER, le seul
+indicateur du neuf que nous prévoyons ET qu'une fédération chiffre (la FFB) ; les ventes sont
+dites dans sa phrase. La rénovation est la cinquième ligne. L'ancien et le neuf portent, sous
+notre projection, les chiffres des autres prévisionnistes (`autres`), sourcés.
 """
 from __future__ import annotations
 
 import re
 import statistics
 
-from commun import milliers, pt
+from commun import milliers, mois_annee, pt
 
 #: Bords des 7 classes de couleur, en écarts-types (le cadran va de -3 à +3).
 BORNES_Z = (-2.0, -1.2, -0.4, 0.4, 1.2, 2.0)
@@ -37,7 +41,7 @@ _CADRANS = (
     # en VENTES, comme l'ancien) ; ils gardent le titre de la page Neuf (`titres_pages`).
     ("neuf_m2", "Logement neuf", "de logements commencés sur un an", 0, ("Logement neuf", "/neuf")),
     ("locaux", "Non résidentiel", "de locaux commencés sur un an", 1,
-     ("Construction non résidentielle", "/non-residentiel")),
+     ("Non résidentiel", "/non-residentiel")),
     ("ancien", "Logement ancien", "ventes sur un an", 2, ("Logement ancien", "/ancien")),
 )
 
@@ -106,6 +110,30 @@ def phrase_marche(status: str | None, rythme: str, niveau: str) -> str:
     return f"{tete}, {'mais ' if contraire else ''}{niveau}.".replace(" %", "\u00a0%")
 
 
+def phrase_ventes_neuf(vn: dict | None, st_chantiers: str | None) -> str:
+    """Les ventes du neuf, dites après les chantiers : « Les ventes, elles, reculent :
+    117 000 sur un an, 35 % sous 2018-19. » Vide sans ECLN tous acquéreurs."""
+    if not vn or not vn.get("spark"):
+        return ""
+    sv = _serie((p["date"], p["v"]) for p in vn["spark"])
+    ref = [v for d, v in sv.items() if vn["ref"][0] <= d[:4] <= vn["ref"][1]]
+    x = sv[max(sv)]
+    ecart = (x / statistics.mean(ref) - 1) * 100
+    verbe = {"up": "progressent", "down": "reculent"}.get(vn["status"], "stagnent")
+    sujet = "Les ventes aussi" if vn["status"] == st_chantiers else "Les ventes, elles,"
+    return (f" {sujet} {verbe} : {milliers(round(x) * 1000)} sur un an, {abs(ecart):.0f} % "
+            f"{'sous' if ecart < 0 else 'au-dessus de'} {vn['ref'][0]}-{vn['ref'][1][2:]}.")\
+        .replace(" %", "\u00a0%").replace(" :", "\u00a0:")
+
+
+def phrase_renovation(v: float, moyenne: float) -> str:
+    """Un solde d'opinion se lit en mots : il compte des entreprises, pas des travaux."""
+    tete = ("Autant d'entreprises signalent une hausse d'activité qu'une baisse." if round(v) == 0
+            else "Plus d'entreprises signalent une baisse d'activité qu'une hausse." if v < 0
+            else "Plus d'entreprises signalent une hausse d'activité qu'une baisse.")
+    return f"{tete} En moyenne sur 2010-19\u00a0: {_signe(moyenne, 0, '')}."
+
+
 def _clause_credit(c: dict) -> str:
     p = c.get("projection")
     if p:
@@ -125,8 +153,8 @@ def _clause_ancien(c: dict) -> str:
                                                                           "l'ancien plafonne")
 
 
-def _clause_neuf(c: dict, quoi: str = "les ventes du neuf") -> str:
-    """Ventes ou chantiers : le sujet est NOMMÉ. Les deux peuvent aller en sens contraire, et
+def _clause_neuf(c: dict, quoi: str = "les chantiers de logements") -> str:
+    """Ventes ou chantiers : le sujet est NOMMÉ (les chantiers, sur la Synthèse). Les deux peuvent aller en sens contraire, et
     « le neuf recule » (Synthèse) contredisait « le neuf repart » (page Neuf)."""
     st, z = c.get("status"), c.get("z_niveau", 0)
     if st == "up":
@@ -139,7 +167,7 @@ def _clause_neuf(c: dict, quoi: str = "les ventes du neuf") -> str:
 def titre(cadrans: list[dict]) -> str:
     """Le titre de la Synthèse : une proposition par marché, dans l'ordre des lignes.
 
-    « Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf reculent encore. » Titre
+    « Le crédit devrait renchérir, l'ancien plafonne, et les chantiers de logements repartent. » Titre
     générique si un des trois marchés manque : jamais un titre à moitié vrai.
     """
     par = {c["cle"]: c for c in cadrans}
@@ -209,7 +237,14 @@ def _ligne(groupe, nom, sous, serie, genre, fmt_dernier, colonnes):
             "date": _mois(dernier), "cellules": cellules}
 
 
-def construire(synthese: dict, macro: dict) -> dict:
+def _autre(r: dict, mu: float, sd: float, texte: str) -> dict:
+    """Le chiffre d'un autre prévisionniste, posé sous la jauge (en milliers comme la série)."""
+    v = (r["lo"] + r["hi"]) / 2 / 1000
+    return {"court": r["court"], "url": r["url"], "annee": r["annee"], "z": (v - mu) / sd, "texte": texte}
+
+
+def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
+               reperes_ancien: list | None = None, repere_neuf: dict | None = None) -> dict:
     marches = synthese["marches"]
     ventes = _serie((p["date"], p["v"]) for p in marches[2]["spark"])
     fin = max(ventes)
@@ -239,31 +274,46 @@ def construire(synthese: dict, macro: dict) -> dict:
                         "rythme": m["rythme"], "niveau": m["niveau"], "z": z, "z_niveau": z,
                         "status": m.get("status"),
                         "phrase": phrase_marche(m.get("status"), m["rythme"], m["niveau"]),
-                        "ecart_types": _ecarts_types(z), "gauche": "très bas",
-                        "droite": "très haut", "tendance": _tendance(serie), "normale": mu,
+                        "ecart_types": _ecarts_types(z),
+                        "ecart_court": _signe((serie[max(serie)] / mu - 1) * 100, 0, " %"),
+                        "tendance": _tendance(serie), "normale": mu,
                         "lien": {"label": label, "path": path}})
-    # ---- le neuf en VENTES (réservations ECLN, tous acquéreurs, cumul 4 trimestres) ------
-    # Normale 2018-19, seules années complètes connues tous acquéreurs avant 2020 ; l'écart
-    # se mesure en écarts-types de TOUTE la série disponible (cinq points de référence n'en
-    # donnent pas un), ce que dit `ref_label`.
-    vn = synthese.get("ventes_neuf")
-    if vn:
-        sv = _serie((p["date"], p["v"]) for p in vn["spark"])
-        ref = [v for d, v in sv.items() if vn["ref"][0] <= d[:4] <= vn["ref"][1]]
-        mu_n, sd_n = statistics.mean(ref), statistics.pstdev(list(sv.values()))
-        x = sv[max(sv)]
+    # ---- le neuf en MISES EN CHANTIER (cumul 12 mois), les ventes dans la phrase ---------
+    mises = niveaux("mises")
+    if mises:
+        mu_n, sd_n = _normale(mises)
+        d_n = max(mises)
+        x = mises[d_n]
+        avant = mises.get(f"{int(d_n[:4]) - 1}{d_n[4:]}")
+        an_n = (x / avant - 1) * 100 if avant else None
+        st = None if an_n is None else "up" if an_n > 2 else "down" if an_n < -2 else "flat"
         ecart = (x / mu_n - 1) * 100
-        ref_label = f"{vn['ref'][0]}-{vn['ref'][1][2:]}"
-        niveau = f"{abs(ecart):.0f} % {'sous' if ecart < 0 else 'au-dessus de'} la normale {ref_label}"
+        niveau = f"{abs(ecart):.0f} % {'sous' if ecart < 0 else 'au-dessus de'} la normale 2010-19"
+        rythme = "" if an_n is None else f"{_signe(an_n, 0, ' %')} sur un an"
         z = (x - mu_n) / sd_n
-        cadrans.append({"cle": "neuf", "nom": "Logement neuf", "note": "ventes sur un an",
-                        "valeur": milliers(round(x) * 1000), "rythme": vn["rythme"], "niveau": niveau,
-                        "z": z, "z_niveau": z, "status": vn["status"],
-                        "phrase": phrase_marche(vn["status"], vn["rythme"], niveau),
-                        "ecart_types": _ecarts_types(z), "gauche": "très bas", "droite": "très haut",
-                        # 24 mois = 9 points trimestriels (le premier ouvre la fenêtre).
-                        "tendance": [[d, sv[d]] for d in sorted(sv)[-9:]], "normale": mu_n,
-                        "ref_label": ref_label, "lien": {"label": "Logement neuf", "path": "/neuf"}})
+        cadrans.append({"cle": "neuf", "nom": "Logement neuf",
+                        "note": "logements commencés sur un an", "valeur": milliers(round(x) * 1000),
+                        "rythme": rythme, "niveau": niveau, "z": z, "z_niveau": z, "status": st,
+                        "phrase": phrase_marche(st, rythme, niveau)
+                                  + phrase_ventes_neuf(synthese.get("ventes_neuf"), st),
+                        "ecart_types": _ecarts_types(z), "ecart_court": _signe(ecart, 0, " %"),
+                        "tendance": _tendance(mises), "normale": mu_n, "mois": _mois_long(d_n),
+                        "lien": {"label": "Logement neuf", "path": "/neuf"}})
+    # ---- la rénovation : un solde d'opinion, pas un volume (rien de public en volume) -----
+    reno = _serie((p["date"], p["v"]) for p in marches[3]["spark"])
+    if reno:
+        mu_r, sd_r = _normale(reno)
+        d_r = max(reno)
+        z = (reno[d_r] - mu_r) / sd_r
+        cadrans.append({"cle": "renovation", "nom": "Rénovation", "note": "solde d'opinion, second œuvre",
+                        "valeur": _signe(reno[d_r], 0, ""), "rythme": "", "niveau": "",
+                        "z": z, "z_niveau": z, "status": marches[3].get("status"),
+                        "phrase": phrase_renovation(reno[d_r], mu_r),
+                        "ecart_types": _ecarts_types(z), "ecart_court": f"{_signe(mu_r, 0, '')} en moyenne",
+                        "pied": f"Enquête INSEE, {_mois_long(d_r)}\u00a0: une opinion d'entreprises, "
+                                "pas un volume de travaux.",
+                        "tendance": _tendance(reno), "normale": mu_r,
+                        "lien": {"label": "Crédit et conjoncture", "path": "/macro"}})
 
     credit = taux("Taux Cr")
     mu, sd = _normale(credit)
@@ -283,8 +333,9 @@ def construire(synthese: dict, macro: dict) -> dict:
         "phrase": (f"{_fr(ecart, 1)} pt {'au-dessus' if ecart > 0 else 'au-dessous'} de la "
                    f"normale {REF[0]}-{str(REF[1])[2:]} : il "
                    f"{'freine' if ecart > 0 else 'porte'} l'activité.").replace(" :", "\u00a0:"),
-        "gauche": "freine", "droite": "porte", "tendance": _tendance(credit), "normale": mu,
-        "lien": {"label": "Crédit & conjoncture", "path": "/macro"}})
+        "ecart_court": _signe(ecart, 1, " pt"),
+        "gauche": "favorable à l'activité", "droite": "défavorable", "tendance": _tendance(credit), "normale": mu,
+        "lien": {"label": "Crédit et conjoncture", "path": "/macro"}})
 
     # ---- la prévision (ancien seulement) et la courbe ----------------------------------
     mu, sd = _normale(ventes)
@@ -312,8 +363,24 @@ def construire(synthese: dict, macro: dict) -> dict:
         mu_a, sd_a = _normale(_serie((p["date"], p["v"]) for p in marches[2]["spark"]))
         par["ancien"]["projection"] = {
             "z": (prevision["valeur"] - mu_a) / sd_a, "mois": prevision["mois"],
-            "texte": f"prévision : {milliers(round(prevision['valeur']) * 1000)} ventes en "
-                     f"{prevision['mois']}"}
+            "texte": f"Baromètre\u00a0: {milliers(round(prevision['valeur']) * 1000)} en "
+                     f"{prevision['mois']}, à taux de crédit inchangé",
+            "fiche": f"{milliers(round(prevision['valeur']) * 1000)} en {prevision['mois']}"}
+        par["ancien"]["autres"] = [
+            _autre(r, mu_a, sd_a, f"{milliers(r['lo'])} en {r['annee']}"
+                   + (f", {r['hypothese']}" if r.get("hypothese") else ""))
+            for r in reperes_ancien or []]
+    if chantiers and "neuf" in par:
+        fin_n = chantiers["prevision"][-1]
+        mu_n, sd_n = _normale(mises)
+        mois_fin = mois_annee(fin_n["date_fin"])
+        par["neuf"]["projection"] = {
+            "z": (fin_n["pred"] / 1000 - mu_n) / sd_n, "mois": mois_fin,
+            "texte": f"Baromètre\u00a0: {milliers(round(fin_n['pred'], -3))} à fin {mois_fin}",
+            "fiche": f"{milliers(round(fin_n['pred'], -3))} à fin {mois_fin}"}
+        if repere_neuf:
+            par["neuf"]["autres"] = [_autre(repere_neuf, mu_n, sd_n,
+                f"{milliers(repere_neuf['lo'])} pour l'année {repere_neuf['annee']}")]
     projete = ((synthese.get("signal") or {}).get("courbe") or {}).get("projete") or []
     if projete:
         fin_p = projete[-1]
@@ -322,11 +389,12 @@ def construire(synthese: dict, macro: dict) -> dict:
         quand = "au plus tôt en" if synthese["signal"].get("date_incertaine") else "en"
         par["credit"]["projection"] = {
             "z": (fin_p["v"] - mu_c) / sd_c, "valeur": fin_p["v"], "mois": _mois_long(fin_p["date"]),
-            "texte": f"projection : {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])} "
-                     "(hors prévision des ventes)",
+            "texte": f"vers {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])}",
+            "fiche": f"vers {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])}",
             "court": f"Attendu vers {_fr(fin_p['v'], 2)} %, {quand} {_mois_long(fin_p['date'])}."}
-    # Ordre de lecture validé le 2026-12-14 : crédit, ancien, neuf, non résidentiel.
-    cadrans = [par[k] for k in ("credit", "ancien", "neuf", "locaux") if k in par]
+    # Ordre de lecture validé le 2026-12-14 (la rénovation, cinquième, le 2026-12-22).
+    cadrans = [par[k] for k in ("credit", "ancien", "neuf", "locaux", "renovation") if k in par]
+    par["locaux"]["pied"] = "Le Baromètre ne publie pas de prévision sur ce marché."
 
     # ---- la carte : ce que les cadrans ne montrent pas ---------------------------------
     lignes = [

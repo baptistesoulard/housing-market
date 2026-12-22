@@ -8,7 +8,7 @@
     2.0
   ],
   "ref_label": "2010-19",
-  "titre": "Le crédit devrait renchérir, l'ancien plafonne, et les ventes du neuf reculent encore.",
+  "titre": "Le crédit devrait renchérir, l'ancien plafonne, et les chantiers de logements repartent.",
   "pages": {
     "neuf": {
       "titre": "24,2 M m² de logements commencés sur un an : les chantiers repartent de très bas.",
@@ -37,8 +37,9 @@
       "dernier": 3.23,
       "variation_an": 0.24,
       "phrase": "0,6 pt au-dessus de la normale 2010-19 : il freine l'activité.",
-      "gauche": "freine",
-      "droite": "porte",
+      "ecart_court": "+0,6 pt",
+      "gauche": "favorable à l'activité",
+      "droite": "défavorable",
       "tendance": [
         [
           "2024-10-01",
@@ -143,14 +144,15 @@
       ],
       "normale": 2.60258333,
       "lien": {
-        "label": "Crédit & conjoncture",
+        "label": "Crédit et conjoncture",
         "path": "/macro"
       },
       "projection": {
         "z": 1.64682561,
         "valeur": 4.15207106,
         "mois": "mai 2027",
-        "texte": "projection : 4,15 %, au plus tôt en mai 2027 (hors prévision des ventes)",
+        "texte": "vers 4,15 %, au plus tôt en mai 2027",
+        "fiche": "vers 4,15 %, au plus tôt en mai 2027",
         "court": "Attendu vers 4,15 %, au plus tôt en mai 2027."
       }
     },
@@ -166,8 +168,7 @@
       "status": "flat",
       "phrase": "Au plateau depuis novembre 2025, 16 % au-dessus de la normale 2010-19.",
       "ecart_types": "+1,1 écart-type",
-      "gauche": "très bas",
-      "droite": "très haut",
+      "ecart_court": "+16 %",
       "tendance": [
         [
           "2024-10-01",
@@ -278,67 +279,162 @@
       "projection": {
         "z": 0.596226762,
         "mois": "juin 2027",
-        "texte": "prévision : 888 000 ventes en juin 2027"
-      }
+        "texte": "Baromètre : 888 000 en juin 2027, à taux de crédit inchangé",
+        "fiche": "888 000 en juin 2027"
+      },
+      "autres": [
+        {
+          "court": "BPCE",
+          "url": "https://newsroom.groupebpce.fr/actualites/les-rendez-vous-de-l-immobilier-de-bpce-l-observatoire-le-logement-en-france-entre-tendances-nationales-et-realites-locales-91d0e-7b707.html",
+          "annee": 2027,
+          "z": 0.183593922,
+          "texte": "840 000 en 2027, crédit à 4,25 %"
+        },
+        {
+          "court": "SAFTI",
+          "url": "https://monimmeuble.com/actualite/marche-immobilier-safti-prevoit-900-000-transactions-en-2027",
+          "annee": 2027,
+          "z": 0.694562704,
+          "texte": "900 000 en 2027, crédit sur 20 ans vers 4 %"
+        }
+      ]
     },
     {
       "cle": "neuf",
       "nom": "Logement neuf",
-      "note": "ventes sur un an",
-      "valeur": "117 000",
-      "rythme": "-7,4 % sur un trimestre",
-      "niveau": "35 % sous la normale 2018-19",
-      "z": -2.57340473,
-      "z_niveau": -2.57340473,
-      "status": "down",
-      "phrase": "En baisse (-7,4 % sur un trimestre), 35 % sous la normale 2018-19.",
-      "ecart_types": "−2,6 écarts-types",
-      "gauche": "très bas",
-      "droite": "très haut",
+      "note": "logements commencés sur un an",
+      "valeur": "320 000",
+      "rythme": "+25 % sur un an",
+      "niveau": "16 % sous la normale 2010-19",
+      "z": -1.9437364,
+      "z_niveau": -1.9437364,
+      "status": "up",
+      "phrase": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an, 35 % sous 2018-19.",
+      "ecart_types": "−1,9 écart-type",
+      "ecart_court": "−16 %",
       "tendance": [
         [
-          "2024-07-01",
-          129.554
+          "2024-10-01",
+          267.19
         ],
         [
-          "2024-10-01",
-          129.443
+          "2024-11-01",
+          266.19
+        ],
+        [
+          "2024-12-01",
+          265.31
         ],
         [
           "2025-01-01",
-          128.36
+          265.75
+        ],
+        [
+          "2025-02-01",
+          264.9
+        ],
+        [
+          "2025-03-01",
+          263.75
         ],
         [
           "2025-04-01",
-          124.866
+          262.15
+        ],
+        [
+          "2025-05-01",
+          256.14
+        ],
+        [
+          "2025-06-01",
+          258.0
         ],
         [
           "2025-07-01",
-          125.651
+          257.91
+        ],
+        [
+          "2025-08-01",
+          253.23
+        ],
+        [
+          "2025-09-01",
+          255.56
         ],
         [
           "2025-10-01",
-          123.843
+          256.42
+        ],
+        [
+          "2025-11-01",
+          257.55
+        ],
+        [
+          "2025-12-01",
+          261.57
         ],
         [
           "2026-01-01",
-          124.023
+          264.85
+        ],
+        [
+          "2026-02-01",
+          266.96
+        ],
+        [
+          "2026-03-01",
+          276.37
         ],
         [
           "2026-04-01",
-          123.176
+          282.22
+        ],
+        [
+          "2026-05-01",
+          288.41
+        ],
+        [
+          "2026-06-01",
+          290.67
         ],
         [
           "2026-07-01",
-          116.794
+          295.81
+        ],
+        [
+          "2026-08-01",
+          308.76
+        ],
+        [
+          "2026-09-01",
+          314.28
+        ],
+        [
+          "2026-10-01",
+          319.57
         ]
       ],
-      "normale": 180.7924,
-      "ref_label": "2018-19",
+      "normale": 382.33075,
+      "mois": "octobre 2026",
       "lien": {
         "label": "Logement neuf",
         "path": "/neuf"
-      }
+      },
+      "projection": {
+        "z": -1.67558675,
+        "mois": "septembre 2027",
+        "texte": "Baromètre : 328 000 à fin septembre 2027",
+        "fiche": "328 000 à fin septembre 2027"
+      },
+      "autres": [
+        {
+          "court": "FFB",
+          "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
+          "annee": 2027,
+          "z": -3.32409485,
+          "texte": "275 000 pour l'année 2027"
+        }
+      ]
     },
     {
       "cle": "locaux",
@@ -352,8 +448,7 @@
       "status": "up",
       "phrase": "En hausse (+4,1 % sur 12 mois), mais 15 % sous la normale 2010-19.",
       "ecart_types": "−2,5 écarts-types",
-      "gauche": "très bas",
-      "droite": "très haut",
+      "ecart_court": "−15 %",
       "tendance": [
         [
           "2024-10-01",
@@ -458,8 +553,131 @@
       ],
       "normale": 24.7517917,
       "lien": {
-        "label": "Construction non résidentielle",
+        "label": "Non résidentiel",
         "path": "/non-residentiel"
+      },
+      "pied": "Le Baromètre ne publie pas de prévision sur ce marché."
+    },
+    {
+      "cle": "renovation",
+      "nom": "Rénovation",
+      "note": "solde d'opinion, second œuvre",
+      "valeur": "−13",
+      "rythme": "",
+      "niveau": "",
+      "z": -0.464763018,
+      "z_niveau": -0.464763018,
+      "status": "down",
+      "phrase": "Plus d'entreprises signalent une baisse d'activité qu'une hausse. En moyenne sur 2010-19 : −8.",
+      "ecart_types": "−0,5 écart-type",
+      "ecart_court": "−8 en moyenne",
+      "pied": "Enquête INSEE, décembre 2026 : une opinion d'entreprises, pas un volume de travaux.",
+      "tendance": [
+        [
+          "2024-12-01",
+          -11.6
+        ],
+        [
+          "2025-01-01",
+          -12.3
+        ],
+        [
+          "2025-02-01",
+          -12.7
+        ],
+        [
+          "2025-03-01",
+          -15.1
+        ],
+        [
+          "2025-04-01",
+          -16.1
+        ],
+        [
+          "2025-05-01",
+          -14.0
+        ],
+        [
+          "2025-06-01",
+          -13.9
+        ],
+        [
+          "2025-07-01",
+          -12.6
+        ],
+        [
+          "2025-08-01",
+          -10.5
+        ],
+        [
+          "2025-09-01",
+          -7.8
+        ],
+        [
+          "2025-10-01",
+          -11.8
+        ],
+        [
+          "2025-11-01",
+          -13.9
+        ],
+        [
+          "2025-12-01",
+          -12.5
+        ],
+        [
+          "2026-01-01",
+          -12.1
+        ],
+        [
+          "2026-02-01",
+          -13.6
+        ],
+        [
+          "2026-03-01",
+          -12.8
+        ],
+        [
+          "2026-04-01",
+          -11.6
+        ],
+        [
+          "2026-05-01",
+          -8.4
+        ],
+        [
+          "2026-06-01",
+          -16.0
+        ],
+        [
+          "2026-07-01",
+          -13.2
+        ],
+        [
+          "2026-08-01",
+          -13.3
+        ],
+        [
+          "2026-09-01",
+          -9.2
+        ],
+        [
+          "2026-10-01",
+          -13.0
+        ],
+        [
+          "2026-11-01",
+          -14.4
+        ],
+        [
+          "2026-12-01",
+          -13.3
+        ]
+      ],
+      "normale": -7.64166667,
+      "lien": {
+        "label": "Crédit et conjoncture",
+        "path": "/macro"
       }
     }
   ],

@@ -8,6 +8,7 @@ par page, écrire ce qui a changé. Chaque page a son module :
 
     page_synthese.py      Synthèse — faits, puis rédaction
     page_marches.py       Logement neuf, Logement ancien
+    page_comparaisons.py  Le Baromètre face aux autres prévisionnistes (dérivé, hors compteur)
     page_neuf_prevision.py  Prévision des ventes neuves (dérivé, hors compteur)
     page_locaux.py        Construction non résidentielle (surfaces de locaux)
     page_contexte.py      Crédit & conjoncture, Actualités & Aides
@@ -45,6 +46,7 @@ import page_contexte                            # noqa: E402
 import page_departements                        # noqa: E402
 import page_locaux                              # noqa: E402
 import page_marches                             # noqa: E402
+import page_comparaisons                        # noqa: E402
 import page_neuf_prevision                      # noqa: E402
 import page_previsions                          # noqa: E402
 import page_synthese                            # noqa: E402
@@ -122,22 +124,29 @@ def main():
             print(f"[web_export] {name}.json inchangé")
     print(f"[web_export] {len(changed)}/{len(_BUILDERS)} fichier(s) modifié(s)"
           + (f" ({', '.join(changed)})" if changed else " — rien de neuf."))
-    # Les cadrans et la carte de chaleur de la Synthèse : dérivés des payloads ci-dessus,
-    # donc hors compteur — il garde son pouvoir d'alerte sur les neuf constructeurs.
-    cadrans = synthese_cadrans.construire(payloads["synthese"], payloads["macro"])
-    cadrans["period"] = period
-    if ecrire_si_change(os.path.join(DATA_DIR, "synthese_cadrans.json"), cadrans):
-        print("[web_export] synthese_cadrans.json mis à jour (dérivé, hors compteur)")
-    # La prévision des ventes de logements neufs : dérivée d'une source hors tuple (ECLN brut
-    # depuis 1995), hors compteur elle aussi. Sans modèle estimable, pas de fichier : la page
-    # n'affiche pas la section.
-    for nom, construit in (("neuf_prevision", page_neuf_prevision.construire(frames)),
-                           ("neuf_chantiers_prevision",
-                            page_neuf_prevision.construire_chantiers(frames))):
+    # La prévision des ventes et des chantiers de logements neufs : dérivée d'une source hors
+    # tuple (ECLN brut depuis 1995), donc hors compteur. Sans modèle estimable, pas de fichier :
+    # les pages n'affichent pas la section.
+    ventes_neuf = page_neuf_prevision.construire(frames)
+    chantiers = page_neuf_prevision.construire_chantiers(frames)
+    for nom, construit in (("neuf_prevision", ventes_neuf), ("neuf_chantiers_prevision", chantiers)):
         if construit is not None:
             construit["period"] = period
             if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), construit):
                 print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
+    # Les cadrans de la Synthèse et la comparaison aux autres prévisionnistes : dérivés des
+    # payloads ci-dessus, donc hors compteur — il garde son pouvoir d'alerte sur les neuf
+    # constructeurs. Après les chantiers, que la Synthèse projette (2026-12-22).
+    cadrans = synthese_cadrans.construire(
+        payloads["synthese"], payloads["macro"], chantiers,
+        page_comparaisons.reperes_ancien(payloads["previsions"]),
+        page_comparaisons.repere_neuf_vivant(chantiers))
+    comparaisons = page_comparaisons.construire(payloads["synthese"], payloads["previsions"],
+                                                chantiers, cadrans, payloads["archive"])
+    for nom, derive in (("synthese_cadrans", cadrans), ("comparaisons", comparaisons)):
+        derive["period"] = period
+        if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), derive):
+            print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
     page_departements.build_departements(con)
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :
@@ -149,7 +158,7 @@ def main():
         print("[web_export] a-propos.md : tableau des sources inchangé")
     # Les deux affirmations chiffrées de l'accueil (erreur du modèle, horizon de bascule),
     # même régime que le tableau des sources : Markdown réécrit entre marqueurs, hors compteur.
-    if accueil.ecrire(payloads["previsions"], payloads["archive"], payloads["synthese"]):
+    if accueil.ecrire(payloads["previsions"], payloads["archive"], payloads["synthese"], comparaisons):
         print("[web_export] index.md : chiffres de l'accueil mis à jour")
     else:
         print("[web_export] index.md : chiffres de l'accueil inchangés")

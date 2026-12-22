@@ -39,6 +39,7 @@ BENCHMARK_FNAIM = {
     "lo": 900_000,
     "hi": 920_000,
     "releve_le": "2026-11-11",
+    "court": "FNAIM",
     "note": ("Prévision annuelle publiée par la FNAIM en juin 2026, dont son président "
              "a confirmé l'atterrissage en novembre (salon RENT, article du 8 novembre, "
              "mis à jour le 11) ; la FNAIM ne chiffre pas 2027 et attend un premier "
@@ -68,6 +69,9 @@ BENCHMARK_BPCE = {
     "lo": 840_000,
     "hi": 840_000,
     "releve_le": "2026-12-06",
+    "publie_le": "2026-12-01",
+    "court": "BPCE",
+    "hypothese": "crédit à 4,25 %",
     "scenario": ("deux hausses de 25 points de base de la BCE (décembre 2026, mars 2027), "
                  "OAT 10 ans proche de 5 % jusqu'en juin 2027, crédit à l'habitat à 4,25 % "
                  "au T3 2027"),
@@ -75,6 +79,60 @@ BENCHMARK_BPCE = {
              "précise pas si c'est une année civile ou douze mois glissants. Notre modèle ne "
              "voit que les taux déjà publiés et ne dit rien d'informatif au-delà de dix mois "
              ": notre valeur de décembre 2027 est la dernière projetée, reportée à plat."),
+}
+
+#: Repère SAFTI (réseau de mandataires) pour 2027 : l'autre chiffre publié sur l'ancien, relevé
+#: dans la presse professionnelle, pas dans un communiqué d'origine. Même régime que BPCE : un
+#: chiffre unique, sans fourchette ni historique d'erreurs publié.
+BENCHMARK_SAFTI = {
+    "source": "SAFTI",
+    "court": "SAFTI",
+    "url": "https://monimmeuble.com/actualite/marche-immobilier-safti-prevoit-900-000-transactions-en-2027",
+    "annee": 2027,
+    "mois_cible": "2027-12-01",
+    "lo": 900_000,
+    "hi": 900_000,
+    "publie_le": "2026-11-02",
+    "releve_le": "2026-12-22",
+    "hypothese": "crédit sur 20 ans vers 4 %",
+    "scenario": "taux moyen sur 20 ans autour de 4 % à la mi-2027",
+    "note": ("Prévision d'un réseau de mandataires, présentée le 2 novembre 2026 et relevée dans "
+             "la presse professionnelle : 900 000 ventes en 2027, en recul de 2 %, soit une base "
+             "d'environ 920 000 en 2026. Un chiffre unique, sans fourchette."),
+}
+
+#: Repère FFB pour 2027 : les mises en chantier de logements, seul indicateur du neuf que le
+#: site prévoit ET qu'une fédération chiffre. `tendance` est l'atterrissage 2026 qu'elle
+#: annonçait le 1er octobre, `marches` ses prévisions d'activité en volume des autres marchés du
+#: bâtiment. Le niveau 2026 dont elle part n'est pas publié avec la prévision : il se déduit de
+#: l'évolution (`evolution_pct`), et la page le dit.
+BENCHMARK_FFB = {
+    "source": "FFB",
+    "court": "FFB",
+    "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
+    "annee": 2027,
+    "lo": 275_000,
+    "hi": 275_000,
+    "evolution_pct": -10.1,
+    "permis": 320_000,
+    "permis_evolution_pct": -13.4,
+    "publie_le": "2026-12-16",
+    "releve_le": "2026-12-22",
+    "raisons": "la hausse des taux, l'attentisme électoral et le recul des permis",
+    "tendance": {
+        "annee": 2026, "valeur": 302_000, "publie_le": "2026-10-01", "arretee_a": "juillet",
+        "url": ("https://www.ffbatiment.fr/actualites-batiment/actualite-ba/"
+                "conjoncture-batiment-septembre-2026")},
+    "marches": [
+        {"nom": "Logement neuf", "evolution_pct": 1.0, "ici": "Prévision des chantiers et des ventes"},
+        {"nom": "Non résidentiel neuf", "cle": "locaux", "evolution_pct": -4.0,
+         "ici": "Surfaces commencées, sans prévision"},
+        {"nom": "Amélioration et entretien", "cle": "renovation", "evolution_pct": -1.9,
+         "ici": "Solde d'opinion INSEE, sans prévision"}],
+    "note": ("Prévision publiée le 16 décembre 2026 par la Fédération française du bâtiment : "
+             "275 000 logements commencés en 2027, en recul de 10,1 %, et 320 000 permis, en recul "
+             "de 13,4 %. Un total d'année civile ; le nôtre est un cumul de douze mois glissants, "
+             "qui s'arrête à quatre trimestres du dernier trimestre complet."),
 }
 
 

@@ -395,28 +395,32 @@
       "horizon": 1,
       "pred": 327385.954,
       "lo": 319873.924,
-      "hi": 337824.573
+      "hi": 337824.573,
+      "date_fin": "2026-12-01"
     },
     {
       "date": "2027-01-01",
       "horizon": 2,
       "pred": 332911.795,
       "lo": 318551.359,
-      "hi": 347325.621
+      "hi": 347325.621,
+      "date_fin": "2027-03-01"
     },
     {
       "date": "2027-04-01",
       "horizon": 3,
       "pred": 334172.457,
       "lo": 311804.121,
-      "hi": 359606.123
+      "hi": 359606.123,
+      "date_fin": "2027-06-01"
     },
     {
       "date": "2027-07-01",
       "horizon": 4,
       "pred": 328228.208,
       "lo": 294151.872,
-      "hi": 362118.596
+      "hi": 362118.596,
+      "date_fin": "2027-09-01"
     }
   ],
   "fiabilite": [
@@ -460,10 +464,528 @@
   "croissance_ventes_2t": -0.0150066701,
   "coef_oat_4t": -0.0557284159,
   "vintage": "2026-07-01",
-  "titre": "Les logements commencés sur douze mois monteraient à environ 334 000 à fin juin 2027, contre 314 000 à fin septembre 2026, puis reviendraient vers 328 000 à fin septembre 2027.",
+  "titre": "Les chantiers sur douze mois monteraient à 334 000 à fin juin 2027, puis reviendraient vers 328 000 à fin septembre 2027.",
   "moteur": "Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux trimestres, sont stables sur deux trimestres. Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt en moyenne au 3e trimestre 2026) : elle renchérit le crédit et pèse sur les chantiers un à quatre trimestres plus tard.",
   "dernier_mois": "Le dernier mois publié, octobre 2026, en est déjà à 320 000.",
   "fin_label": "fin septembre 2027",
+  "mensuel": [
+    {
+      "date": "2002-01-01",
+      "v": 29154.6667,
+      "prevu": false
+    },
+    {
+      "date": "2002-04-01",
+      "v": 28276.3333,
+      "prevu": false
+    },
+    {
+      "date": "2002-07-01",
+      "v": 28493.3333,
+      "prevu": false
+    },
+    {
+      "date": "2002-10-01",
+      "v": 28669.0,
+      "prevu": false
+    },
+    {
+      "date": "2003-01-01",
+      "v": 29716.6667,
+      "prevu": false
+    },
+    {
+      "date": "2003-04-01",
+      "v": 29691.3333,
+      "prevu": false
+    },
+    {
+      "date": "2003-07-01",
+      "v": 30402.6667,
+      "prevu": false
+    },
+    {
+      "date": "2003-10-01",
+      "v": 31234.0,
+      "prevu": false
+    },
+    {
+      "date": "2004-01-01",
+      "v": 33369.6667,
+      "prevu": false
+    },
+    {
+      "date": "2004-04-01",
+      "v": 33903.0,
+      "prevu": false
+    },
+    {
+      "date": "2004-07-01",
+      "v": 34754.3333,
+      "prevu": false
+    },
+    {
+      "date": "2004-10-01",
+      "v": 35925.0,
+      "prevu": false
+    },
+    {
+      "date": "2005-01-01",
+      "v": 37678.3333,
+      "prevu": false
+    },
+    {
+      "date": "2005-04-01",
+      "v": 38474.0,
+      "prevu": false
+    },
+    {
+      "date": "2005-07-01",
+      "v": 39311.0,
+      "prevu": false
+    },
+    {
+      "date": "2005-10-01",
+      "v": 39198.6667,
+      "prevu": false
+    },
+    {
+      "date": "2006-01-01",
+      "v": 40653.0,
+      "prevu": false
+    },
+    {
+      "date": "2006-04-01",
+      "v": 42914.0,
+      "prevu": false
+    },
+    {
+      "date": "2006-07-01",
+      "v": 41209.0,
+      "prevu": false
+    },
+    {
+      "date": "2006-10-01",
+      "v": 40532.0,
+      "prevu": false
+    },
+    {
+      "date": "2007-01-01",
+      "v": 40811.3333,
+      "prevu": false
+    },
+    {
+      "date": "2007-04-01",
+      "v": 41714.3333,
+      "prevu": false
+    },
+    {
+      "date": "2007-07-01",
+      "v": 40795.6667,
+      "prevu": false
+    },
+    {
+      "date": "2007-10-01",
+      "v": 39257.6667,
+      "prevu": false
+    },
+    {
+      "date": "2008-01-01",
+      "v": 38988.6667,
+      "prevu": false
+    },
+    {
+      "date": "2008-04-01",
+      "v": 34766.6667,
+      "prevu": false
+    },
+    {
+      "date": "2008-07-01",
+      "v": 31960.3333,
+      "prevu": false
+    },
+    {
+      "date": "2008-10-01",
+      "v": 27135.0,
+      "prevu": false
+    },
+    {
+      "date": "2009-01-01",
+      "v": 26332.6667,
+      "prevu": false
+    },
+    {
+      "date": "2009-04-01",
+      "v": 28557.0,
+      "prevu": false
+    },
+    {
+      "date": "2009-07-01",
+      "v": 31103.3333,
+      "prevu": false
+    },
+    {
+      "date": "2009-10-01",
+      "v": 29383.0,
+      "prevu": false
+    },
+    {
+      "date": "2010-01-01",
+      "v": 29322.6667,
+      "prevu": false
+    },
+    {
+      "date": "2010-04-01",
+      "v": 32992.3333,
+      "prevu": false
+    },
+    {
+      "date": "2010-07-01",
+      "v": 37238.0,
+      "prevu": false
+    },
+    {
+      "date": "2010-10-01",
+      "v": 37522.3333,
+      "prevu": false
+    },
+    {
+      "date": "2011-01-01",
+      "v": 34218.6667,
+      "prevu": false
+    },
+    {
+      "date": "2011-04-01",
+      "v": 33999.6667,
+      "prevu": false
+    },
+    {
+      "date": "2011-07-01",
+      "v": 35459.0,
+      "prevu": false
+    },
+    {
+      "date": "2011-10-01",
+      "v": 38529.0,
+      "prevu": false
+    },
+    {
+      "date": "2012-01-01",
+      "v": 33866.3333,
+      "prevu": false
+    },
+    {
+      "date": "2012-04-01",
+      "v": 29183.3333,
+      "prevu": false
+    },
+    {
+      "date": "2012-07-01",
+      "v": 30333.6667,
+      "prevu": false
+    },
+    {
+      "date": "2012-10-01",
+      "v": 33107.6667,
+      "prevu": false
+    },
+    {
+      "date": "2013-01-01",
+      "v": 32539.0,
+      "prevu": false
+    },
+    {
+      "date": "2013-04-01",
+      "v": 30846.3333,
+      "prevu": false
+    },
+    {
+      "date": "2013-07-01",
+      "v": 28812.3333,
+      "prevu": false
+    },
+    {
+      "date": "2013-10-01",
+      "v": 27408.0,
+      "prevu": false
+    },
+    {
+      "date": "2014-01-01",
+      "v": 27778.3333,
+      "prevu": false
+    },
+    {
+      "date": "2014-04-01",
+      "v": 28829.6667,
+      "prevu": false
+    },
+    {
+      "date": "2014-07-01",
+      "v": 28323.0,
+      "prevu": false
+    },
+    {
+      "date": "2014-10-01",
+      "v": 27101.0,
+      "prevu": false
+    },
+    {
+      "date": "2015-01-01",
+      "v": 27151.6667,
+      "prevu": false
+    },
+    {
+      "date": "2015-04-01",
+      "v": 26968.0,
+      "prevu": false
+    },
+    {
+      "date": "2015-07-01",
+      "v": 29680.3333,
+      "prevu": false
+    },
+    {
+      "date": "2015-10-01",
+      "v": 29438.0,
+      "prevu": false
+    },
+    {
+      "date": "2016-01-01",
+      "v": 28493.3333,
+      "prevu": false
+    },
+    {
+      "date": "2016-04-01",
+      "v": 31560.0,
+      "prevu": false
+    },
+    {
+      "date": "2016-07-01",
+      "v": 30833.3333,
+      "prevu": false
+    },
+    {
+      "date": "2016-10-01",
+      "v": 32187.0,
+      "prevu": false
+    },
+    {
+      "date": "2017-01-01",
+      "v": 36084.0,
+      "prevu": false
+    },
+    {
+      "date": "2017-04-01",
+      "v": 34864.0,
+      "prevu": false
+    },
+    {
+      "date": "2017-07-01",
+      "v": 35373.6667,
+      "prevu": false
+    },
+    {
+      "date": "2017-10-01",
+      "v": 37615.0,
+      "prevu": false
+    },
+    {
+      "date": "2018-01-01",
+      "v": 32895.6667,
+      "prevu": false
+    },
+    {
+      "date": "2018-04-01",
+      "v": 34744.6667,
+      "prevu": false
+    },
+    {
+      "date": "2018-07-01",
+      "v": 32088.6667,
+      "prevu": false
+    },
+    {
+      "date": "2018-10-01",
+      "v": 33649.3333,
+      "prevu": false
+    },
+    {
+      "date": "2019-01-01",
+      "v": 32290.6667,
+      "prevu": false
+    },
+    {
+      "date": "2019-04-01",
+      "v": 31413.6667,
+      "prevu": false
+    },
+    {
+      "date": "2019-07-01",
+      "v": 30995.0,
+      "prevu": false
+    },
+    {
+      "date": "2019-10-01",
+      "v": 32752.6667,
+      "prevu": false
+    },
+    {
+      "date": "2020-01-01",
+      "v": 30474.6667,
+      "prevu": false
+    },
+    {
+      "date": "2020-04-01",
+      "v": 25602.6667,
+      "prevu": false
+    },
+    {
+      "date": "2020-07-01",
+      "v": 35280.6667,
+      "prevu": false
+    },
+    {
+      "date": "2020-10-01",
+      "v": 32526.3333,
+      "prevu": false
+    },
+    {
+      "date": "2021-01-01",
+      "v": 35722.6667,
+      "prevu": false
+    },
+    {
+      "date": "2021-04-01",
+      "v": 35270.0,
+      "prevu": false
+    },
+    {
+      "date": "2021-07-01",
+      "v": 34971.0,
+      "prevu": false
+    },
+    {
+      "date": "2021-10-01",
+      "v": 35531.6667,
+      "prevu": false
+    },
+    {
+      "date": "2022-01-01",
+      "v": 36041.3333,
+      "prevu": false
+    },
+    {
+      "date": "2022-04-01",
+      "v": 32869.0,
+      "prevu": false
+    },
+    {
+      "date": "2022-07-01",
+      "v": 32720.3333,
+      "prevu": false
+    },
+    {
+      "date": "2022-10-01",
+      "v": 31626.6667,
+      "prevu": false
+    },
+    {
+      "date": "2023-01-01",
+      "v": 28407.6667,
+      "prevu": false
+    },
+    {
+      "date": "2023-04-01",
+      "v": 26534.0,
+      "prevu": false
+    },
+    {
+      "date": "2023-07-01",
+      "v": 23293.3333,
+      "prevu": false
+    },
+    {
+      "date": "2023-10-01",
+      "v": 22864.3333,
+      "prevu": false
+    },
+    {
+      "date": "2024-01-01",
+      "v": 21774.0,
+      "prevu": false
+    },
+    {
+      "date": "2024-04-01",
+      "v": 22741.6667,
+      "prevu": false
+    },
+    {
+      "date": "2024-07-01",
+      "v": 21872.6667,
+      "prevu": false
+    },
+    {
+      "date": "2024-10-01",
+      "v": 22047.6667,
+      "prevu": false
+    },
+    {
+      "date": "2025-01-01",
+      "v": 21253.6667,
+      "prevu": false
+    },
+    {
+      "date": "2025-04-01",
+      "v": 20825.0,
+      "prevu": false
+    },
+    {
+      "date": "2025-07-01",
+      "v": 21059.0,
+      "prevu": false
+    },
+    {
+      "date": "2025-10-01",
+      "v": 24051.0,
+      "prevu": false
+    },
+    {
+      "date": "2026-01-01",
+      "v": 26187.3333,
+      "prevu": false
+    },
+    {
+      "date": "2026-04-01",
+      "v": 25593.3333,
+      "prevu": false
+    },
+    {
+      "date": "2026-07-01",
+      "v": 28927.0,
+      "prevu": false
+    },
+    {
+      "date": "2026-10-01",
+      "v": 28420.9846,
+      "prevu": true
+    },
+    {
+      "date": "2027-01-01",
+      "v": 28029.2803,
+      "prevu": true
+    },
+    {
+      "date": "2027-04-01",
+      "v": 26013.5541,
+      "prevu": true
+    },
+    {
+      "date": "2027-07-01",
+      "v": 26945.5835,
+      "prevu": true
+    }
+  ],
+  "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 900 prévus au 3e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
   "source": "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site",
   "period": {
     "min": 2001,

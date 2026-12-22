@@ -331,6 +331,7 @@ _GLOBAUX = {
     "parseFloat", "parseInt", "isNaN", "NaN", "undefined", "Boolean", "Error", "Symbol",
     "WeakMap", "Infinity", "FormData", "localStorage", "location", "navigator", "Blob",
     "TextDecoder", "AbortController", "setTimeout",
+    "addEventListener", "removeEventListener",
 }
 
 

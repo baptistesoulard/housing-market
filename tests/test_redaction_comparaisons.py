@@ -1,0 +1,112 @@
+"""Les phrases « Baromètre face aux autres » (`redaction_comparaisons`), sur des faits fabriqués,
+et l'arithmétique publiée dans comparaisons.json : un lecteur doit pouvoir la refaire."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "web" / "export"))
+
+import redaction_comparaisons as R  # noqa: E402
+
+DATA = RACINE / "web" / "observable" / "src" / "data"
+NB = "\u00a0"
+
+
+def test_le_titre_de_l_ancien_couvre_les_deux_chemins():
+    assert R.titre_ancien(-8.1, -17.2, "avril 2028") == \
+        f"Les ventes reculent, de 8 à 17{NB}% d'ici avril 2028 selon le crédit."
+    assert R.titre_ancien(-8.1, None, "avril 2028") == f"Les ventes reculent de 8{NB}% d'ici avril 2028."
+    assert R.titre_ancien(3, -5, "avril 2028") == \
+        f"Les ventes iraient de −5{NB}% à +3{NB}% d'ici avril 2028 selon le crédit."
+    assert "stables" in R.titre_ancien(0.2, None, "avril 2028")
+
+
+def test_le_titre_de_la_prevision_ne_parle_du_credit_que_s_il_change_quelque_chose():
+    assert R.titre_prevision("baisse", -6.2, "juin 2027", -9).endswith(
+        "et davantage ensuite si le crédit suit les taux de marché.")
+    assert R.titre_prevision("baisse", -6.2, "juin 2027", -1) == \
+        f"Les ventes anciennes devraient reculer de 6{NB}% d'ici juin 2027."
+    assert "avec un repli ensuite" in R.titre_prevision("hausse", 4, "juin 2027", -9)
+    assert "rester stables" in R.titre_prevision("stable", 0.3, "juin 2027", None)
+
+
+def test_le_titre_des_chantiers_dit_l_accord_comme_le_desaccord():
+    assert R.titre_chantiers(2.5, "FFB", -10.1) == \
+        f"Les chantiers{NB}: le Baromètre voit un palier, la FFB une rechute."
+    assert "voient tous deux" in R.titre_chantiers(-9, "FFB", -10)
+    assert "FFB" not in R.titre_chantiers(5, None, None)
+
+
+def test_le_titre_de_la_page_situe_le_barometre():
+    rep = [{"court": "SAFTI", "lo": 900_000}, {"court": "BPCE", "lo": 840_000}]
+    assert R.titre_comparees(2027, (328, 275), "FFB", 871_000, rep) == (
+        "Pour 2027, le Baromètre est plus haut que la FFB sur les chantiers, et entre BPCE et "
+        "SAFTI sur les ventes anciennes.")
+    assert "plus bas que BPCE et SAFTI" in R.titre_comparees(2027, None, "FFB", 800_000, rep)
+    assert "au même niveau que la FFB" in R.titre_comparees(2027, (277, 275), "FFB", None, [])
+
+
+def test_l_hypothese_de_credit_de_chacun_se_dit():
+    rep = [{"court": "BPCE", "lo": 840_000, "hi": 840_000, "annee": 2027, "hypothese": "crédit à 3,8 %"},
+           {"court": "SAFTI", "lo": 900_000, "hi": 900_000, "annee": 2027}]
+    t = R.texte_ancien("3,23 %", rep, 861_000)
+    assert "BPCE suppose un crédit à 3,8" in t and "entre les deux" in t
+    assert "sous ces chiffres" in R.texte_ancien("3,23 %", rep, 800_000)
+    assert "OAT" not in R.texte_ancien("3,23 %", rep, None)
+
+
+def test_un_cumul_peut_tenir_quand_les_mois_ralentissent():
+    t = R.phrase_mensuel(28_900, 26_900, "3e trimestre 2026", "3e trimestre 2027", True)
+    assert "ralentit déjà" in t and "en remplacent de plus faibles" in t
+    assert "remplacent" not in R.phrase_mensuel(28_900, 26_900, "a", "b", False)
+    assert "accélère" in R.phrase_mensuel(26_900, 28_900, "a", "b", True)
+    assert "tient" in R.phrase_mensuel(28_900, 28_800, "a", "b", True)
+
+
+def test_la_phrase_de_la_fiche_oppose_seulement_ce_qui_s_oppose():
+    assert ", mais le crédit devrait peser" in R.phrase_fiche("les chantiers repartent", "up", "septembre 2027", -9, "x")
+    assert ", et le crédit devrait peser" in R.phrase_fiche("les chantiers reculent", "down", "septembre 2027", -9, "x")
+    assert R.phrase_fiche("les chantiers repartent", "up", None, None, "repli") == "repli"
+    assert "d'août" in R.phrase_fiche("les chantiers repartent", "up", "août 2027", -9, "x")
+
+
+# ------------------------------------------------------------------ le fichier publié
+@pytest.fixture(scope="module")
+def comp():
+    return json.loads((DATA / "comparaisons.json").read_text(encoding="utf-8"))
+
+
+def test_l_ecart_avec_la_ffb_s_additionne(comp):
+    """Les deux parts affichées, arrondies au millier, font le total affiché."""
+    e = (comp.get("chantiers") or {}).get("ecart")
+    if not e:
+        pytest.skip("pas de repère FFB comparable")
+    mille = lambda v: round(v / 1000)
+    assert mille(e["depart"]) + mille(e["trajectoire"]) == mille(e["total"])
+    c = comp["chantiers"]
+    assert mille(c["fin"]["v"]) - mille(c["reperes"][0]["lo"]) == mille(e["total"])
+
+
+def test_le_scenario_ne_porte_jamais_de_fourchette(comp):
+    """Le crédit projeté n'entre pas dans la prévision centrale : le second chemin n'a pas été
+    jugé sur le passé, une fourchette lui en donnerait l'air."""
+    a = comp["ancien"]
+    assert all(len(p) == 2 for p in a["scenario"])
+    assert all(p["lo"] <= p["v"] <= p["hi"] for p in a["prevision"])
+
+
+def test_aucune_phrase_publiee_ne_garde_un_trou(comp):
+    def textes(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, dict):
+            for v in x.values():
+                yield from textes(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from textes(v)
+    for t in textes(comp):
+        assert "None" not in t and "nan" not in t.split() and "-0" not in t.split(), t
