@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "export"))
@@ -91,8 +92,32 @@ def bienvenue() -> None:
     print(f"Modèle de bienvenue n° {existant} aux chiffres du mois.")
 
 
+def retirer_les_desinscrits() -> None:
+    """Le lien de désinscription de l'e-mail de bienvenue bloque l'adresse sans la sortir de la
+    liste : sans ce passage, la lettre du mois lui parviendrait encore."""
+    expediteur_ = os.environ["LETTRE_EXPEDITEUR"]
+    partis, debut = [], 0
+    while True:
+        r = appel(f"/smtp/blockedContacts?limit=100&offset={debut}&senders={expediteur_}").get("contacts") or []
+        partis += [c["email"] for c in r if c.get("senderEmail") == expediteur_
+                   and str((c.get("reason") or {}).get("code", "")).startswith("unsubscribed")]
+        if len(r) < 100:
+            break
+        debut += 100
+    for i in range(0, len(partis), 150):
+        try:
+            appel(f"/contacts/lists/{int(os.environ['BREVO_LIST_ID'])}/contacts/remove",
+                  {"emails": partis[i:i + 150]})
+        except urllib.error.HTTPError as e:
+            if e.code != 400:          # 400 : aucune de ces adresses n'est (plus) dans la liste
+                raise
+    if partis:
+        print(f"{len(partis)} désinscription(s) par e-mail reportée(s) sur la liste.")
+
+
 def brouillon(jour: dt.date) -> None:
     bienvenue()
+    retirer_les_desinscrits()
     if not du_neuf(jour):
         print("Rien de neuf depuis un mois : pas de lettre.")
         return

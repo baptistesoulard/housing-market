@@ -55,6 +55,9 @@ def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
 
     def faux(chemin, corps=None):
         appels.append((chemin, corps))
+        if chemin.startswith("/smtp/blockedContacts"):
+            return {"contacts": [{"email": "parti@example.com", "senderEmail": "a@b.fr", "reason": {"code": "unsubscribedViaEmail"}},
+                                 {"email": "ailleurs@example.com", "senderEmail": "autre@example.com", "reason": {"code": "unsubscribedViaEmail"}}]}
         return {"id": 7} if corps else {"campaigns": []}
 
     monkeypatch.setattr(envoyer_lettre, "appel", faux)
@@ -66,6 +69,7 @@ def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
     assert [c for c in chemins if c.startswith("/emailCampaigns")][1:] == ["/emailCampaigns", "/emailCampaigns/7/sendTest"]
     assert not any("scheduledAt" in (corps or {}) for _, corps in appels)
     assert not any("sendNow" in c for c in chemins)
+    assert ("/contacts/lists/3/contacts/remove", {"emails": ["parti@example.com"]}) in appels
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node absent")
@@ -76,7 +80,13 @@ import assert from "node:assert";
 import {onRequest} from "./lettre.mjs";
 const env = {BREVO_API_KEY: "k", BREVO_LIST_ID: "3", BREVO_TEMPLATE_ID: "5"};
 const appels = [];
-globalThis.fetch = async (u, o) => { appels.push(JSON.parse(o.body)); return new Response("{}", {status: 201}); };
+let bloques = [];
+const gestes = [];
+globalThis.fetch = async (u, o) => {
+  if (String(u).includes("doubleOptin")) { appels.push(JSON.parse(o.body)); return new Response("{}", {status: 201}); }
+  gestes.push(`${o.method ?? "GET"} ${new URL(u).pathname}`);
+  return new Response(JSON.stringify({contacts: bloques}), {status: 200});
+};
 const get = async (e) => (await onRequest({request: new Request("https://x.test/api/lettre"), env: e})).json();
 const post = (corps, e = env) => onRequest({env: e, request: new Request("https://x.test/api/lettre",
   {method: "POST", body: JSON.stringify(corps)})});
@@ -88,6 +98,19 @@ await post({email: "a@b.fr", _t: 5000, _hp: "robot"});
 await post({email: "a@b.fr", _t: 10});
 assert.equal(appels.length, 0);
 assert.equal((await post({email: "a@b.fr", _t: 5000})).status, 200);
+// Désinscrit chez nous : le blocage est levé et l'adresse sort de la liste avant le nouvel envoi.
+const bloque = (senderEmail, code) => ({email: "a@b.fr", senderEmail, reason: {code}});
+const leves = () => gestes.filter((g) => g.startsWith("DELETE")).length;
+bloques = [bloque("lettre" + "@" + "barometre-logement.com", "unsubscribedViaEmail")];
+await post({email: "a@b.fr", _t: 5000});
+assert.equal(leves(), 1);
+assert.ok(gestes.includes("POST /v3/contacts/lists/3/contacts/remove"));
+// Un rebond, ou le blocage d'un autre expéditeur, ne se lève pas.
+for (const autre of [bloque("lettre" + "@" + "barometre-logement.com", "hardBounce"), bloque("autre@example.com", "unsubscribedViaEmail")]) {
+  bloques = [autre];
+  await post({email: "a@b.fr", _t: 5000});
+}
+assert.equal(leves(), 1);
 assert.deepEqual(appels[0].includeListIds, [3]);
 assert.equal(appels[0].redirectionUrl, "https://x.test/fiche?lettre=confirmee");
 assert.equal(appels[0].contactPixelTrackingConsent, false);

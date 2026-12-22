@@ -202,3 +202,14 @@ def test_la_fiche_ne_retarde_pas_l_effet_du_credit():
 def test_le_scenario_ne_se_montre_que_face_a_un_credit_plus_cher(comp):
     for b in comp["comparables"]:
         assert b["notre_prevision"] and (b.get("hypothese") or b["notre_scenario"] is None)
+
+
+def test_les_tuiles_disent_le_realise_puis_l_attendu():
+    cadrans = {"ancien": {"valeur": "947 000", "phrase": "Au plateau, au-dessus de la normale. Suite."},
+               "credit": {"valeur": "3,23 %", "phrase": "0,6 pt au-dessus : il freine l'activité."}}
+    ancien = {"depart": {"mois": "octobre 2026"}, "bout": {"v": 870_000, "v_oat": 856_000, "pct": -8.1,
+              "pct_oat": -9.6, "quand": "fin 2027"}, "credit": {"projete": "4,15 %", "quand": "en mai 2027"}}
+    a, c = R.tuiles(cadrans, ancien, None, None)
+    assert a["prevu_note"] == f"attendues fin 2027 (−8{NB}%)"
+    assert a["unite"] == "sur un an, à fin octobre" and a["contexte"] == "Au plateau, au-dessus de la normale."
+    assert c["note"] == "Il freine l'activité"

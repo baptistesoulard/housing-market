@@ -1727,3 +1727,21 @@ matériaux. L'exemple montre donc un refus, choix assumé. « Tous les logements
 par défaut, et le pont vers la prévision s'étend aux chantiers (prévision trimestrielle ramenée
 au mois en ligne droite). `bench/mesure_materiaux.py` dit retirer la crise « comme Confronter » :
 l'outil ne la retirait pas avant ce jour.
+
+## 2026-12-22 — Fiche et lettre, deuxième version ; désinscription
+
+Demande : « améliore le one pager qui tient en 2 pages sous forme de pdf, et le mail ». Maquette
+validée (« Coder telle quelle »). La fiche : trois tuiles (ancien, chantiers, crédit), deux
+courbes avec la prévision, les autres marchés en petit tableau ; les deux scénarios et les pictos
+en sortent. L'e-mail : la même phrase de titre que la fiche, trois chiffres, les ventes en barres
+HTML (aucune image à fabriquer). Les tuiles sont écrites par `redaction_comparaisons.tuiles`,
+partagées par les deux.
+
+Le débordement venait des en-têtes et pieds de page du navigateur : `@page { margin: 0 }` ne
+leur laisse plus de place, la marge blanche est celle de la fiche.
+
+Désinscription : le lien d'un e-mail d'automatisation bloque l'expéditeur en transactionnel, sans
+sortir l'adresse de la liste (elle aurait reçu la lettre du mois) et en bloquant l'e-mail de
+confirmation d'une réinscription. Le script reporte ces désinscriptions sur la liste avant chaque
+brouillon ; la route lève le blocage, seulement s'il vient d'une désinscription auprès de nos
+expéditeurs (le compte Brevo sert aussi un autre site).

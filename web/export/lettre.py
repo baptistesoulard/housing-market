@@ -28,6 +28,8 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 #: (clé du cadran, nom affiché), dans l'ordre de la lettre.
 MARCHES = [("ancien", "Logement ancien"), ("neuf", "Logement neuf"), ("credit", "Crédit immobilier"),
            ("locaux", "Non résidentiel"), ("renovation", "Rénovation")]
+#: La brique pâle de la prévision, sur les barres.
+PALE = "#F6DDD0"
 #: La comparaison « il y a un mois » : la dernière prévision publiée au moins tant de jours avant.
 RECUL_JOURS = 21
 
@@ -39,17 +41,6 @@ def _json(nom: str) -> dict:
 
 def nombre(v: float, pas: int = 1000) -> str:
     return f"{int(round(v / pas)) * pas:,}".replace(",", "\u00a0")
-
-
-def valeur_cadran(cle: str, v: float) -> str:
-    """Une valeur de la tendance d'un cadran, dans l'unité affichée."""
-    if cle in ("ancien", "neuf"):          # en milliers
-        return nombre(v * 1000)
-    if cle == "credit":
-        return f"{v:.2f}\u00a0%".replace(".", ",")
-    if cle == "locaux":                    # en millions de m²
-        return f"{v:.1f}\u00a0M\u00a0m²".replace(".", ",")
-    return f"{v:.0f}".replace("-", "−")    # solde d'opinion
 
 
 def prevision_precedente(cible: str, avant: dt.date, chemin: str = ARCHIVE) -> float | None:
@@ -66,24 +57,33 @@ def prevision_precedente(cible: str, avant: dt.date, chemin: str = ARCHIVE) -> f
 def faits() -> dict:
     comp, cadrans = _json("comparaisons.json"), _json("synthese_cadrans.json")
     jour = dt.date.fromisoformat(_json("synthese.json")["generated_at"][:10])
-    par = {c["cle"]: c for c in cadrans["cadrans"]}
     fiche = comp["fiche"]
-    lignes = {l["cle"]: l for l in fiche["lignes"]}
-    marches = []
-    for cle, nom in MARCHES:
-        if cle not in par:
-            continue
-        c, tendance = par[cle], par[cle].get("tendance") or []
-        marches.append({"cle": cle, "nom": nom, "valeur": c["valeur"], "unite": lignes[cle]["note"],
-                        "phrase": c["phrase"],
-                        "avant": valeur_cadran(cle, tendance[-2][1]) if len(tendance) > 1 else None})
-    bout = (comp.get("ancien") or {}).get("bout")
+    par = {c["cle"]: c for c in cadrans["cadrans"]}
+    ancien = comp.get("ancien") or {}
+    bout = ancien.get("bout")
     precedente = None
     if bout:
         precedente = prevision_precedente(bout["date"], jour - dt.timedelta(days=RECUL_JOURS))
-    return {"jour": jour, "titre": cadrans["titre"], "marches": marches, "bout": bout,
-            "precedente": precedente, "chantiers": lignes.get("neuf", {}).get("ensuite"),
+    return {"jour": jour, "titre": cadrans["titre"], "phrase": fiche["phrase"], "tuiles": fiche["tuiles"],
+            "aussi": [{"nom": nom, "phrase": par[cle]["phrase"], "valeur": par[cle]["valeur"]}
+                      for cle, nom in (("locaux", "Non résidentiel"), ("renovation", "Rénovation")) if cle in par],
+            "barres": barres(ancien), "bout": bout, "precedente": precedente,
             "surveiller": fiche["surveiller"], "score": fiche.get("score")}
+
+
+def barres(ancien: dict) -> list[dict]:
+    """Les ventes anciennes année par année : les années closes, l'année en cours sur douze mois,
+    puis l'année visée par la prévision."""
+    bout, depart = ancien.get("bout"), ancien.get("depart")
+    if not bout or not depart:
+        return []
+    valeurs = dict((d, v) for d, v in ancien["historique"])
+    en_cours = int(depart["date"][:4])
+    out = [{"nom": str(a), "v": valeurs[f"{a}-12-01"], "prevu": False}
+           for a in range(2019, en_cours) if f"{a}-12-01" in valeurs]
+    out.append({"nom": f"{en_cours}*", "v": depart["v"], "prevu": False, "mois": depart["mois"].rsplit(" ", 1)[0]})
+    out.append({"nom": bout["date"][:4], "v": bout["v"], "prevu": True})
+    return out
 
 
 def mois(jour: dt.date) -> str:
@@ -100,20 +100,16 @@ def apercu_texte(f: dict) -> str:
 
 
 def phrase_prevision(f: dict) -> str:
+    """Ce que la prévision est devenue depuis la lettre d'avant."""
     b, p = f["bout"], f["precedente"]
-    morceaux = []
-    if p is not None:
-        maintenant = nombre(b["v"])
-        if nombre(p) == maintenant:
-            morceaux.append("Inchangée par rapport au mois dernier.")
-        else:
-            sens = "En hausse" if b["v"] > p else "En baisse"
-            if abs(b["v"] / p - 1) < 0.01:
-                sens = "Presque inchangée"
-            morceaux.append(f"{sens} : {nombre(p)} il y a un mois.")
-    if b.get("v_oat") is not None:
-        morceaux.append(f"Si le crédit suit les taux de marché : {nombre(b['v_oat'], 10000)}.")
-    return " ".join(morceaux)
+    if p is None:
+        return ""
+    if nombre(p) == nombre(b["v"]):
+        return "Inchangée par rapport au mois dernier."
+    sens = "En hausse" if b["v"] > p else "En baisse"
+    if abs(b["v"] / p - 1) < 0.01:
+        sens = "Presque inchangée"
+    return f"{sens} : {nombre(p)} il y a un mois."
 
 
 def _e(s) -> str:
@@ -157,44 +153,56 @@ def _page(titre: str, preheader: str, interieur: str) -> str:
 </td></tr></table></td></tr></table></body></html>"""
 
 
+def _graphique(barres: list[dict]) -> str:
+    """Des barres en tableau : aucune image à fabriquer, et toutes les messageries les affichent."""
+    maxi = max(x["v"] for x in barres)
+    hauts, noms = [], []
+    for x in barres:
+        fond = (f"background:{PALE};border:2px dashed {ACC};box-sizing:border-box" if x["prevu"]
+                else f"background:{INK}")
+        hauts.append(
+            f'<td valign="bottom" align="center" style="padding:0 2px">'
+            f'<div style="font-size:12px;font-weight:700;color:{ACC if x["prevu"] else INK}">{round(x["v"] / 1000)}</div>'
+            f'<div style="height:{round(x["v"] / maxi * 120)}px;{fond};font-size:0;line-height:0">&nbsp;</div></td>')
+        noms.append(f'<td align="center" style="padding-top:3px;font-size:12px;color:{MUT}">{x["nom"]}</td>')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">'
+            f'<tr>{"".join(hauts)}</tr><tr>{"".join(noms)}</tr></table>')
+
+
 def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsubscribe }}",
                 mot: str = "") -> str:
-    rangs = []
-    for m in f["marches"]:
-        avant = (f'<div style="font-size:14px;color:{MUT}">{_e(m["avant"])} un mois plus tôt</div>'
-                 if m["avant"] else "")
-        rangs.append(
-            f'<tr><td width="56" valign="top" style="padding:12px 10px 12px 0;border-bottom:1px solid {BORD}">'
-            f'{_image(m["cle"], 48, base_images)}</td>'
-            f'<td width="128" valign="top" style="padding:12px 12px 12px 0;border-bottom:1px solid {BORD}">'
-            f'<div style="font-family:{SERIF};font-size:21px;font-weight:600;white-space:nowrap">{_e(m["valeur"])}</div>'
-            f'<div style="font-size:13px;color:{MUT}">{_e(m["unite"])}</div></td>'
-            f'<td valign="top" style="padding:12px 0;border-bottom:1px solid {BORD}">'
-            f'<div style="font-weight:700">{_e(m["nom"])}</div><div>{_e(m["phrase"])}</div>{avant}</td></tr>')
+    """Trois chiffres, les ventes en barres, le reste en deux lignes (maquette v2, 2026-12-22)."""
+    rangs = "".join(
+        f'<tr><td width="150" valign="top" style="padding:12px 12px 12px 0;border-bottom:1px solid {BORD}">'
+        f'<div style="font-family:{SERIF};font-size:28px;font-weight:600;white-space:nowrap">{_e(t["valeur"])}</div>'
+        f'<div style="font-size:13px;color:{MUT}">{_e(t["unite"])}</div></td>'
+        f'<td valign="top" style="padding:12px 0;border-bottom:1px solid {BORD}">'
+        f'<div style="font-weight:700">{_e(t["nom"])}</div><div>{_e(t["contexte"])} '
+        f'<span style="color:{ACC};font-weight:700">{"Vers " if t["cle"] == "credit" else ""}'
+        f'{_e(t["prevu"])} {_e(t["prevu_note"])}.</span></div></td></tr>'
+        for t in f["tuiles"])
 
-    prevision = ""
-    b = f["bout"]
-    if b:
-        chantiers = (f'<div style="border-top:1px solid {BORD};margin-top:12px;padding-top:12px">'
-                     f'Chantiers : {_e(f["chantiers"])}.</div>') if f["chantiers"] else ""
-        prevision = (
-            _h2("Notre prévision, et ce qu'elle est devenue")
-            + f'<div style="background:#ffffff;border:1px solid {BORD};padding:16px 18px">'
-            f'{_image("previsions", 48, base_images)}'
-            f'<div style="font-size:14px;color:{MUT}">Ventes anciennes à {_e(b["quand"])}, crédit inchangé</div>'
-            f'<div style="font-family:{SERIF};font-size:36px;font-weight:600;color:{ACC}">{nombre(b["v"])}</div>'
-            f'<div>{_e(phrase_prevision(f))}</div>'
-            f'<div style="font-size:14px;color:{MUT};margin-top:6px">Huit fois sur dix, le réel devrait tomber entre '
-            f'{nombre(b["lo"], 10000)} et {nombre(b["hi"], 10000)}.</div>{chantiers}</div>'
+    b, graphique = f["bout"], ""
+    if b and f["barres"]:
+        mois_en_cours = next((x["mois"] for x in f["barres"] if x.get("mois")), "")
+        graphique = (
+            _h2("Les ventes anciennes, année par année")
+            + f'<div style="font-size:13px;color:{MUT};margin-bottom:8px">en milliers · * sur un an à fin '
+              f'{_e(mois_en_cours)} · {f["barres"][-1]["nom"]} : notre prévision</div>'
+            + _graphique(f["barres"])
+            + f'<p style="margin:10px 0 0;font-size:14px">Huit fois sur dix, {f["barres"][-1]["nom"]} devrait '
+              f'finir entre {nombre(b["lo"], 10000)} et {nombre(b["hi"], 10000)}. {_e(phrase_prevision(f))}</p>'
             + _lien("Comprendre la prévision", "/previsions"))
+
+    aussi = ""
+    if f["aussi"]:
+        aussi = _h2("Et aussi") + "".join(
+            f'<p style="margin:0;padding:8px 0;border-bottom:1px solid {BORD}"><strong>{_e(x["nom"])} : '
+            f'{_e(x["valeur"])}.</strong> {_e(x["phrase"])}</p>' for x in f["aussi"])
 
     surveiller = ""
     if f["surveiller"]:
-        # La fiche numérote ses deux scénarios ; la lettre nomme le second par son chiffre.
-        second = (f"les ventes suivent le scénario à {nombre(b['v_oat'], 10000)}"
-                  if b and b.get("v_oat") is not None else "il suit le second scénario")
-        points = "".join(f'<li style="margin-bottom:6px"><strong>{_e(p["titre"])}</strong> '
-                         f'{_e(p["texte"].replace("il suit le second scénario", second))}</li>'
+        points = "".join(f'<li style="margin-bottom:6px"><strong>{_e(p["titre"])}</strong> {_e(p["texte"])}</li>'
                          for p in f["surveiller"])
         surveiller = _h2("À surveiller") + f'<ol style="margin:0;padding-left:20px">{points}</ol>'
 
@@ -203,13 +211,12 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
         f'<td align="right" style="font-size:14px;color:{MUT}">La lettre de {mois(f["jour"])}</td></tr></table>'
         f'<div style="border-top:2px solid {INK};margin-top:10px"></div>'
         + (f'<p style="margin:16px 0 0">{_e(mot)}</p>' if mot else "") +
-        f'<h1 style="margin:18px 0 0;font-family:{SERIF};font-size:26px;line-height:1.2">{_e(f["titre"])}</h1>'
-        f'<div style="width:104px;height:6px;background:{BRIQUE};margin-top:14px;font-size:0;line-height:0">&nbsp;</div>'
-        + _h2("Ce qui a bougé ce mois-ci")
-        + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{"".join(rangs)}</table>'
-        + _lien("Voir la synthèse", "/synthese")
-        + prevision + surveiller
+        f'<h1 style="margin:18px 0 0;font-family:{SERIF};font-size:25px;line-height:1.22">{_e(f["phrase"])}</h1>'
+        f'<div style="width:104px;height:6px;background:{BRIQUE};margin:14px 0;font-size:0;line-height:0">&nbsp;</div>'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rangs}</table>'
+        + graphique + aussi + surveiller
         + f'<p style="margin:22px 0 0">{_bouton("La fiche d’une page, à transmettre", SITE + "/fiche")}</p>'
+        + _lien("Toute la synthèse", "/synthese")
         + f'<div style="border-top:1px solid {BORD};margin-top:24px;padding-top:12px;font-size:13px;color:{MUT}">'
         f'<p style="margin:0">Sources : Banque de France, IGEDD, SDES, INSEE, FFB. {_e(f["score"] or "")} '
         f'Pas un conseil en investissement.</p>'
@@ -235,8 +242,7 @@ def confirmation_html() -> str:
 
 def post_linkedin(f: dict) -> str:
     lignes = [f"Logement, {mois(f['jour'])} : {f['titre'][0].lower()}{f['titre'][1:]}", ""]
-    lignes += [f"• {m['nom']} : {m['valeur']} ({m['unite']})" for m in f["marches"]
-               if m["cle"] in ("ancien", "neuf", "credit")]
+    lignes += [f"• {t['nom']} : {t['valeur']} ({t['unite']})" for t in f["tuiles"]]
     b = f["bout"]
     if b:
         lignes += ["", f"Notre modèle attend {nombre(b['v'])} ventes anciennes {b['quand']} "
@@ -250,7 +256,7 @@ def image_linkedin_html(f: dict, base_images: str = SITE) -> str:
     cases = "".join(
         f'<div style="flex:1">{_image(m["cle"], 96, base_images)}<div style="font-family:{SERIF};font-size:50px;'
         f'font-weight:600;white-space:nowrap">{_e(m["valeur"])}</div><div style="font-size:24px;color:{MUT}">'
-        f'{_e(m["unite"])}</div></div>' for m in f["marches"] if m["cle"] in ("ancien", "neuf", "credit"))
+        f'{_e(m["unite"])}</div></div>' for m in f["tuiles"])
     b = f["bout"]
     bas = (f'<div style="border-top:2px solid {BORD};margin-top:36px;padding-top:24px;font-size:28px">Notre prévision : '
            f'<strong style="color:{ACC}">{nombre(b["v"])} ventes</strong> anciennes {_e(b["quand"])}</div>') if b else ""

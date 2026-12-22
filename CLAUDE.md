@@ -54,7 +54,9 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
   `web/export/lettre.py` range ce que le site publie (comme la fiche), sans phrase à elle sur les
   chiffres et sans dépendance. Inscription : `functions/api/lettre.js` (double confirmation) et
   `components/lettre.js`, masqué tant que la route n'est pas configurée. Images en PNG dans
-  `assets/lettre/`, adresses `/lettre/<nom>.png` à ne jamais changer. Ni suivi individuel des
+  `assets/lettre/`, adresses `/lettre/<nom>.png` à ne jamais changer. La désinscription par le lien
+  de l'e-mail de bienvenue bloque l'envoi sans vider la liste : le script la reporte avant chaque
+  brouillon, et la route la lève pour qui se réinscrit. Ni suivi individuel des
   ouvertures ni des clics (mentions légales). Réglages : `web/README.md`.
 - L'app **Streamlit a été retirée le 2026-09-23** (journal 04). Ne pas la restaurer : le
   site est la seule interface.

@@ -6,6 +6,10 @@
  * POST → {email, _hp, _t} : Brevo envoie l'e-mail de confirmation ; l'adresse n'entre dans
  *        la liste qu'après le clic. Rien n'est gardé ici.
  *
+ * Un désinscrit qui revient : Brevo bloque alors son e-mail de confirmation. La route lève ce
+ * blocage (la désinscription seulement, et pour nos expéditeurs seulement) et le retire de la
+ * liste : il n'y rentre qu'avec le clic.
+ *
  * Variables attendues (Cloudflare Pages → Settings → Environment variables) :
  *   BREVO_API_KEY      (secret)  clé API Brevo
  *   BREVO_LIST_ID                numéro de la liste d'abonnés
@@ -25,6 +29,26 @@ const actif = (env) => Boolean(env.BREVO_API_KEY && Number(env.BREVO_LIST_ID) &&
 /** Validation d'adresse volontairement large : la confirmation est le vrai juge. */
 const emailPlausible = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
+const BREVO = "https://api.brevo.com/v3";
+/** Le domaine de nos expéditeurs : le compte Brevo sert aussi un autre site. */
+const NOTRE_DOMAINE = "@barometre-logement.com";
+
+/**
+ * Lève le blocage laissé par une désinscription. Rien n'est touché si l'adresse est bloquée pour
+ * une autre raison (rebond, plainte) ou par un autre expéditeur que les nôtres.
+ */
+async function rouvrir(email, env) {
+  const entetes = {"api-key": env.BREVO_API_KEY, "content-type": "application/json"};
+  const r = await fetch(`${BREVO}/smtp/blockedContacts?limit=100&sort=desc`, {headers: entetes});
+  if (!r.ok) return;
+  const siens = ((await r.json()).contacts ?? []).filter((c) => c.email?.toLowerCase() === email.toLowerCase());
+  const leNotre = (c) => c.senderEmail?.endsWith(NOTRE_DOMAINE) && c.reason?.code?.startsWith("unsubscribed");
+  if (!siens.length || !siens.every(leNotre)) return;
+  await fetch(`${BREVO}/contacts/lists/${Number(env.BREVO_LIST_ID)}/contacts/remove`,
+    {method: "POST", headers: entetes, body: JSON.stringify({emails: [email]})});
+  await fetch(`${BREVO}/smtp/blockedContacts/${encodeURIComponent(email)}`, {method: "DELETE", headers: entetes});
+}
+
 export async function onRequest({request, env}) {
   if (request.method === "GET") return json({actif: actif(env)});
   if (request.method !== "POST") return json({ok: false, error: "methode"}, 405);
@@ -43,7 +67,10 @@ export async function onRequest({request, env}) {
   const email = typeof corps.email === "string" ? corps.email.trim().slice(0, 200) : "";
   if (!emailPlausible(email)) return json({ok: false, error: "champs"}, 400);
 
-  const envoi = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
+  // Sans cette réponse, l'inscription continue : la levée est un rattrapage, pas une condition.
+  await rouvrir(email, env).catch((e) => console.error("brevo, reouverture", e));
+
+  const envoi = await fetch(`${BREVO}/contacts/doubleOptinConfirmation`, {
     method: "POST",
     headers: {"api-key": env.BREVO_API_KEY, "content-type": "application/json"},
     body: JSON.stringify({

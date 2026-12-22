@@ -279,8 +279,11 @@ def points_a_surveiller(ancien: dict | None, previsions: dict, dernier_trim_vent
         p = proj[-3]
         actuel = previsions["scenario_baseline"]["rate_now"]
         if abs(p["rate"] - actuel) >= 0.15:
+            # Le second scénario se nomme par son chiffre : la fiche n'en montre pas la liste.
+            v_oat = (ancien.get("bout") or {}).get("v_oat")
+            suite = f"les ventes suivent le scénario à {R.k(v_oat, 10000)}" if v_oat else "il suit le second scénario"
             out.append({"titre": f"Le taux de crédit de {mois_annee(p['date'])}.",
-                        "texte": R.propre(f"S'il atteint {R.fr(p['rate'], 2)} %, il suit le second scénario.")})
+                        "texte": R.propre(f"S'il atteint {R.fr(p['rate'], 2)} %, {suite}.")})
     if dernier_trim_ventes:
         suivant = pd.Timestamp(dernier_trim_ventes) + pd.DateOffset(months=3)
         out.append({"titre": f"Les ventes de logements neufs du {trimestre_annee(suivant)}.",
@@ -291,6 +294,12 @@ def points_a_surveiller(ancien: dict | None, previsions: dict, dernier_trim_vent
                     "texte": R.propre(f"La {ffb['court']} en attend {R.k(ffb['permis'])} en {ffb['annee']}, "
                                       f"en {sens} de {R.fr(ffb['permis_evolution_pct'])} %.")})
     return out
+
+
+def _normale(trajet: dict) -> float | None:
+    """La moyenne 2010-19 de la série tracée : la ligne grise des deux courbes de la fiche."""
+    v = [x for d, x in trajet.get("historique") or [] if "2010" <= d < "2020"]
+    return sum(v) / len(v) if v else None
 
 
 def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans: dict,
@@ -357,6 +366,8 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
                                  None if not fin or fin["pct_oat"] is None else fin["pct_oat"] - fin["pct"],
                                  cadrans["titre"], _effet_credit(previsions)) if "neuf" in par else cadrans["titre"],
         "lignes": lignes,
+        "tuiles": R.tuiles(par, A, C, ffb),
+        "normales": {nom: _normale(x) for nom, x in (("ancien", A), ("chantiers", C)) if x},
         "surveiller": points_a_surveiller(A, previsions,
                                           (synthese.get("ventes_neuf") or {}).get("spark", [{}])[-1].get("date"),
                                           ffb),

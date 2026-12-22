@@ -3218,10 +3218,46 @@
         "ensuite": "activité −1,9 % en 2027 selon la FFB"
       }
     ],
+    "tuiles": [
+      {
+        "cle": "ancien",
+        "nom": "Ventes anciennes",
+        "valeur": "947 000",
+        "unite": "sur un an, à fin octobre",
+        "prevu": "870 000",
+        "prevu_note": "attendues fin 2027 (−8 %)",
+        "note": "860 000 si le crédit suit les taux de marché",
+        "contexte": "Au plateau depuis novembre 2025, 16 % au-dessus de la normale 2010-19."
+      },
+      {
+        "cle": "neuf",
+        "nom": "Logements commencés",
+        "valeur": "320 000",
+        "unite": "sur un an, à fin octobre",
+        "prevu": "323 000",
+        "prevu_note": "attendus à fin décembre 2027",
+        "note": "La FFB en attend 275 000 pour 2027",
+        "contexte": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19."
+      },
+      {
+        "cle": "credit",
+        "nom": "Taux de crédit",
+        "valeur": "3,23 %",
+        "unite": "taux moyen",
+        "prevu": "4,15 %",
+        "prevu_note": "au plus tôt en mai 2027",
+        "note": "Il freine l'activité",
+        "contexte": "0,6 pt au-dessus de la normale 2010-19 : il freine l'activité."
+      }
+    ],
+    "normales": {
+      "ancien": 818441.667,
+      "chantiers": 382330.75
+    },
     "surveiller": [
       {
         "titre": "Le taux de crédit de mars 2027.",
-        "texte": "S'il atteint 3,50 %, il suit le second scénario."
+        "texte": "S'il atteint 3,50 %, les ventes suivent le scénario à 860 000."
       },
       {
         "titre": "Les ventes de logements neufs du 4e trimestre 2026.",

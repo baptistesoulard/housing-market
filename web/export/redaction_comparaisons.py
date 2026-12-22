@@ -278,6 +278,43 @@ def fiche_ancien(bout: dict) -> str:
                   f"{k(bout['lo'], 10000)} à {k(bout['hi'], 10000)}, huit fois sur dix")
 
 
+def _phrase_1(texte: str) -> str:
+    """La première phrase d'un cadran de la Synthèse : ce qui a bougé, sans le reste."""
+    return texte if ". " not in texte else texte.split(". ")[0] + "."
+
+
+def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict | None) -> list[dict]:
+    """Les trois chiffres clés de la fiche et de l'e-mail du mois : le réalisé, puis ce que nous
+    attendons. `cadrans` : les lignes de la Synthèse par clé. Une tuile sans ses faits disparaît."""
+    out = []
+
+    def tuile(cle, nom, unite, prevu, prevu_note, note):
+        c = cadrans[cle]
+        out.append({"cle": cle, "nom": nom, "valeur": c["valeur"], "unite": unite, "prevu": propre(prevu),
+                    "prevu_note": propre(prevu_note), "note": propre(note), "contexte": propre(_phrase_1(c["phrase"]))})
+
+    def a_fin(depart):
+        return f"sur un an, à fin {depart['mois'].rsplit(' ', 1)[0]}"
+
+    if ancien and "ancien" in cadrans:
+        b = ancien["bout"]
+        autre = b["v_oat"] is not None and round(b["pct_oat"]) != round(b["pct"])
+        tuile("ancien", "Ventes anciennes", a_fin(ancien["depart"]), k(b["v"]),
+              f"attendues {b['quand']} ({signe(b['pct'])})",
+              f"{k(b['v_oat'], 10000)} si le crédit suit les taux de marché" if autre else "")
+    if chantiers and "neuf" in cadrans:
+        fin = chantiers["fin"]
+        tuile("neuf", "Logements commencés", a_fin(chantiers["depart"]), k(fin["v"]), f"attendus à {fin['label']}",
+              f"La {ffb['court']} en attend {k(ffb['lo'])} pour {ffb['annee']}" if ffb else "")
+    credit = (ancien or {}).get("credit")
+    if credit and "credit" in cadrans:
+        # « … : il freine l'activité. » : la conclusion du cadran, sans la recalculer.
+        verdict = cadrans["credit"]["phrase"].rsplit(":", 1)[-1].strip().rstrip(".")
+        tuile("credit", "Taux de crédit", "taux moyen", credit["projete"], credit["quand"],
+              verdict[:1].upper() + verdict[1:])
+    return out
+
+
 def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None) -> str:
     """Le trajet, la limite de la prévision, puis le chiffre de la fédération s'il existe."""
     t = f"De {k(depart)} à {k(fin)} sur douze mois, au plus loin que porte cette prévision."
