@@ -346,7 +346,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
             ensuite = f"{c['rythme'].split(' vs ')[0]} ; pas de prévision en m²"
         if cle in activite:
             ensuite = f"activité {activite[cle]['evolution']} en {ffb['annee']} selon la {ffb['court']}"
-        lignes.append({"nom": noms.get(cle, c["nom"]), "valeur": c["valeur"],
+        lignes.append({"cle": cle, "nom": noms.get(cle, c["nom"]), "valeur": c["valeur"],
                        "note": notes.get(cle, c["note"]),
                        "ecart": R.propre(c["ecart_court"]), "ensuite": R.propre(ensuite or "—")})
     from synthese_cadrans import _clause_neuf

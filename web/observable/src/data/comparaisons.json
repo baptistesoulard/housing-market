@@ -3159,6 +3159,7 @@
     "phrase": "Les chantiers de logements repartent, mais le crédit devrait peser sur l'ancien, et davantage à partir de septembre 2027 s'il suit les taux de marché.",
     "lignes": [
       {
+        "cle": "credit",
         "nom": "Crédit",
         "valeur": "3,23 %",
         "note": "taux moyen",
@@ -3166,6 +3167,7 @@
         "ensuite": "vers 4,15 %, au plus tôt en mai 2027"
       },
       {
+        "cle": "ancien",
         "nom": "Ancien",
         "valeur": "947 000",
         "note": "ventes sur un an",
@@ -3173,6 +3175,7 @@
         "ensuite": "−8 à −10 % d'ici fin 2027, soit 870 000 ou 860 000 ; de 770 000 à 960 000, huit fois sur dix"
       },
       {
+        "cle": "neuf",
         "nom": "Neuf",
         "valeur": "320 000",
         "note": "chantiers sur un an",
@@ -3180,6 +3183,7 @@
         "ensuite": "328 000 à fin septembre 2027 ; FFB : 275 000 pour 2027"
       },
       {
+        "cle": "neuf_m2",
         "nom": "Neuf, en m²",
         "valeur": "24,2 M m²",
         "note": "commencés sur un an",
@@ -3187,6 +3191,7 @@
         "ensuite": "+11,9 % sur 3 mois ; pas de prévision en m²"
       },
       {
+        "cle": "locaux",
         "nom": "Non résidentiel",
         "valeur": "21,1 M m²",
         "note": "commencés sur un an",
@@ -3194,6 +3199,7 @@
         "ensuite": "activité −4 % en 2027 selon la FFB"
       },
       {
+        "cle": "renovation",
         "nom": "Rénovation",
         "valeur": "−13",
         "note": "solde d'opinion",

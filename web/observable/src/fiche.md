@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {nf0} from "./components/hm.js";
+import {nf0, picto} from "./components/hm.js";
 import {mille} from "./components/comparaisons.js";
 // La fiche RANGE sur une page ce que le site dit déjà (maquette du 2026-12-22) : lignes, points à
 // surveiller et score viennent de comparaisons.json (page_comparaisons.py), aucune phrase ici.
@@ -41,12 +41,13 @@ const scenario = (nom, pct, v) => html`<div class="hm-face-carte"><p>${nom}</p>
   <p><span class="n">${(pct < 0 ? "−" : pct > 0 ? "+" : "") + nf0.format(Math.abs(Math.round(pct)))}&nbsp;%</span> ${v} ventes</p></div>`;
 display(html`<article class="hm-fiche">
   <header class="hm-fiche-tete">
-    <div><div class="sur">Baromètre du Logement, fiche pour comité de direction</div><h2>${moisFr(publie)}</h2></div>
+    <div><div class="hm-fiche-marque">Baromètre du Logement</div>
+      <div class="sur">Fiche pour comité de direction</div><h2>${moisFr(publie)}</h2></div>
     <div class="date">Données publiées <br>au ${jourFr(publie)}</div>
   </header>
   <p class="hm-fiche-phrase">${F.phrase}</p>
   <table class="hm-fiche-table"><thead><tr><th>Marché</th><th>Niveau</th><th>Face à la normale</th><th>Et ensuite</th></tr></thead>
-    <tbody>${F.lignes.map((l) => html`<tr><th scope="row">${l.nom}</th><td><b>${l.valeur}</b><small>${l.note}</small></td>
+    <tbody>${F.lignes.map((l) => html`<tr><th scope="row"><span class="hm-fiche-marche">${picto(l.cle === "neuf_m2" ? "neuf" : l.cle, {taille: 36})}${l.nom}</span></th><td><b>${l.valeur}</b><small>${l.note}</small></td>
       <td>${l.ecart}</td><td>${l.ensuite}</td></tr>`)}</tbody></table>
   ${A && A.bout.v_oat != null ? html`<section><h3>Ventes anciennes ${A.bout.quand}&nbsp;: ${A.bout.couple}, selon le crédit</h3>
     <div class="hm-fiche-scenarios">${scenario("Crédit inchangé", A.bout.pct, mille(A.bout.v))}
@@ -69,7 +70,14 @@ display(html`<article class="hm-fiche">
   border-bottom: 2px solid var(--hm-ink); padding-bottom: 14px; }
 .hm-fiche-tete .sur, .hm-fiche-tete .date { font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-fiche-tete .date { text-align: right; }
+.hm-fiche-marque { display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  font-family: var(--hm-font-serif); font-size: 1.2rem; font-weight: 600; }
+.hm-fiche-marche { display: flex; align-items: center; gap: 8px; }
+.hm-fiche-marche .hm-picto { margin-left: -4px; }
 #observablehq-main .hm-fiche-phrase { font-family: var(--hm-font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+/* Le filet brique de la charte, comme sur la lettre et la vignette de partage. */
+.hm-fiche-phrase::after { content: ""; display: block; width: 104px; height: 6px; border-radius: 3px;
+  margin-top: 12px; background: var(--hm-accent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .hm-fiche-table { width: 100%; max-width: none; border-collapse: collapse; margin: 0; font-size: 0.95rem; }
 .hm-fiche-table th, .hm-fiche-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem 0.6rem 0;
   border-bottom: 1px solid var(--hm-border); }

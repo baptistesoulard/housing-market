@@ -1664,3 +1664,10 @@ partage, la description et le grand titre portent désormais l'année la plus lo
 repères publient (`site.config.js`, `metaComparees`), lue à chaque build, comme le titre de
 /previsions : rien à retoucher quand les prévisions 2028 sortiront. Adresse et libellé de menu
 inchangés. À relire dans Search Console vers février 2027, avec le reste.
+
+## 2026-12-22 — La fiche du mois prend la marque et les pictogrammes
+
+À la demande de Baptiste, après la maquette de la lettre mensuelle : logo et nom en tête, un
+pictogramme par marché, filet brique sous la phrase. La fiche tient toujours sur une page A4
+(vérifié en PDF, fonds non imprimés : le logo et le filet forcent `print-color-adjust`).
+Chaque ligne de `comparaisons.json` porte désormais `cle`.

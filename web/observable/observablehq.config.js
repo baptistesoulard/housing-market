@@ -740,6 +740,9 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-barre a[href], .hm-barre a[href]:visited { display: flex; align-items: center; gap: 0.5rem;
   color: var(--hm-ink); font-family: var(--hm-font-serif); font-weight: 600; text-decoration: none; }
 .hm-barre a::before { content: ""; width: 22px; height: 22px; background: url("${MARK}") center / contain no-repeat; }
+/* Le logo en tête de la fiche du mois ; il doit aussi sortir à l'impression. */
+.hm-fiche-marque::before { content: ""; flex: none; width: 30px; height: 30px; background: url("${MARK}") center / contain no-repeat;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .hm-barre button { font: 600 var(--fs-note) var(--hm-font-sans); color: var(--hm-ink); background: var(--hm-bg);
   border: 1px solid var(--hm-ink); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; }
 @media (max-width: 1007.98px) {
