@@ -1,0 +1,59 @@
+name: Lettre mensuelle
+
+# Le premier lundi du mois : un BROUILLON chez Brevo et un essai à l'auteur. Rien n'est envoyé
+# aux abonnés d'ici : l'envoi se fait dans Brevo, après lecture. Sans le secret BREVO_API_KEY,
+# le job ne fait rien. Le post LinkedIn et son image sont joints au run.
+on:
+  schedule:
+    - cron: "0 9 * * 1"        # chaque lundi, après le rafraîchissement ; filtré ci-dessous
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [brouillon, modele]
+        default: brouillon
+
+permissions:
+  contents: read
+
+jobs:
+  lettre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+      LETTRE_EXPEDITEUR: ${{ vars.LETTRE_EXPEDITEUR }}
+      LETTRE_TEST: ${{ secrets.LETTRE_TEST }}
+    steps:
+      # Un cron « jour 1 à 7 ET lundi » n'existe pas (les deux champs s'additionnent).
+      - id: jour
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%-d)" -le 7 ]; then
+            echo "ok=oui" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.jour.outputs.ok == 'oui'
+        uses: actions/checkout@v4
+      - if: steps.jour.outputs.ok == 'oui'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Brouillon ou modèle chez Brevo
+        if: steps.jour.outputs.ok == 'oui'
+        run: python envoyer_lettre.py --${{ inputs.action || 'brouillon' }}
+      - name: Post LinkedIn et son image
+        if: steps.jour.outputs.ok == 'oui' && inputs.action != 'modele'
+        run: |
+          python envoyer_lettre.py --apercu lettre-du-mois
+          pip install --quiet playwright && playwright install --with-deps chromium >/dev/null
+          python -c "from playwright.sync_api import sync_playwright as s; import pathlib
+          with s() as p:
+              b = p.chromium.launch(); g = b.new_page(viewport={'width': 1080, 'height': 600})
+              g.goto(pathlib.Path('lettre-du-mois/linkedin.html').resolve().as_uri(), wait_until='networkidle')
+              g.screenshot(path='lettre-du-mois/linkedin.png', full_page=True); b.close()"
+          { echo '### Post LinkedIn'; echo '```'; cat lettre-du-mois/linkedin.txt; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.jour.outputs.ok == 'oui' && inputs.action != 'modele'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lettre-du-mois
+          path: lettre-du-mois/

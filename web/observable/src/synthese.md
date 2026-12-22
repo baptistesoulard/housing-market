@@ -77,4 +77,9 @@ if (A || C) display(html`<section class="hm-face">
 </section>`);
 ```
 
+```js
+import {blocLettre} from "./components/lettre.js";
+display(blocLettre());
+```
+
 <div class="hm-meta">Dernières données — ${data.freshness.join(" · ")} · sources et méthode : <a href="/a-propos">À propos</a>.</div>

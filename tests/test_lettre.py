@@ -1,0 +1,96 @@
+"""La lettre mensuelle : ce qu'elle contient, et ce que le script et la route refusent de faire."""
+from __future__ import annotations
+
+import datetime as dt
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(RACINE), str(RACINE / "web" / "export")]
+import envoyer_lettre  # noqa: E402
+import lettre as L  # noqa: E402
+
+FONCTION = RACINE / "web" / "observable" / "functions" / "api" / "lettre.js"
+
+
+def test_la_lettre_se_compose_depuis_les_donnees_publiees():
+    f = L.faits()
+    page = L.lettre_html(f)
+    assert "{{ unsubscribe }}" in page
+    for interdit in ("None", "nan", "undefined", "<svg"):
+        assert not re.search(rf"(?<![A-Za-z]){interdit}(?![A-Za-z])", page), interdit
+    assert len(page.encode()) < 100_000, "Gmail coupe au-delà de 102 Ko"
+    for nom in re.findall(r"/lettre/(\w+)\.png", page + L.confirmation_html()):
+        assert (RACINE / "web" / "observable" / "assets" / "lettre" / f"{nom}.png").exists(), nom
+
+
+def test_la_confirmation_porte_le_lien_de_brevo():
+    assert 'href="{{ doubleoptin }}"' in L.confirmation_html()
+
+
+def test_la_prevision_d_il_y_a_un_mois_ignore_les_retrosimulations(tmp_path):
+    archive = tmp_path / "a.csv"
+    archive.write_text("run_date,kind,target_month,predicted\n"
+                       "2026-11-02,archive,2027-12-01,868000\n"
+                       "2026-11-16,retro,2027-12-01,111\n"
+                       "2026-12-15,archive,2027-12-01,870000\n", encoding="utf-8")
+    assert L.prevision_precedente("2027-12-01", dt.date(2026, 12, 1), str(archive)) == 868000
+    assert L.prevision_precedente("2028-12-01", dt.date(2026, 12, 1), str(archive)) is None
+
+
+def test_sans_cle_le_script_ne_fait_rien(monkeypatch, capsys):
+    monkeypatch.delenv("BREVO_API_KEY", raising=False)
+    monkeypatch.setattr(envoyer_lettre, "appel", lambda *a: pytest.fail("appel réseau"))
+    envoyer_lettre.main(["--brouillon"])
+    assert "rien à faire" in capsys.readouterr().out
+
+
+def test_le_script_prepare_un_brouillon_et_n_envoie_pas(monkeypatch):
+    appels = []
+
+    def faux(chemin, corps=None):
+        appels.append((chemin, corps))
+        return {"id": 7} if corps else {"campaigns": []}
+
+    monkeypatch.setattr(envoyer_lettre, "appel", faux)
+    monkeypatch.setattr(envoyer_lettre, "du_neuf", lambda jour: True)
+    for cle, v in [("BREVO_LIST_ID", "3"), ("LETTRE_EXPEDITEUR", "a@b.fr"), ("LETTRE_TEST", "moi@example.com")]:
+        monkeypatch.setenv(cle, v)
+    envoyer_lettre.brouillon(dt.date(2027, 1, 4))
+    chemins = [c for c, _ in appels]
+    assert chemins[1:] == ["/emailCampaigns", "/emailCampaigns/7/sendTest"]
+    assert "scheduledAt" not in appels[1][1]
+    assert not any("sendNow" in c for c in chemins)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node absent")
+def test_la_route_d_inscription(tmp_path):
+    (tmp_path / "lettre.mjs").write_text(FONCTION.read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "t.mjs").write_text("""
+import assert from "node:assert";
+import {onRequest} from "./lettre.mjs";
+const env = {BREVO_API_KEY: "k", BREVO_LIST_ID: "3", BREVO_TEMPLATE_ID: "5"};
+const appels = [];
+globalThis.fetch = async (u, o) => { appels.push(JSON.parse(o.body)); return new Response("{}", {status: 201}); };
+const get = async (e) => (await onRequest({request: new Request("https://x.test/api/lettre"), env: e})).json();
+const post = (corps, e = env) => onRequest({env: e, request: new Request("https://x.test/api/lettre",
+  {method: "POST", body: JSON.stringify(corps)})});
+assert.deepEqual(await get({}), {actif: false});
+assert.deepEqual(await get(env), {actif: true});
+assert.equal((await post({email: "a@b.fr", _t: 5000}, {})).status, 503);
+assert.equal((await post({email: "faux", _t: 5000})).status, 400);
+await post({email: "a@b.fr", _t: 5000, _hp: "robot"});
+await post({email: "a@b.fr", _t: 10});
+assert.equal(appels.length, 0);
+assert.equal((await post({email: "a@b.fr", _t: 5000})).status, 200);
+assert.deepEqual(appels[0].includeListIds, [3]);
+assert.equal(appels[0].redirectionUrl, "https://x.test/fiche?lettre=confirmee");
+assert.equal(appels[0].contactPixelTrackingConsent, false);
+""", encoding="utf-8")
+    r = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr

@@ -153,6 +153,13 @@ sourcés et datés. Tout se <a href="/telecharger">télécharge</a>, et la
 <!-- L'ancre « revenir » est celle des liens du flux RSS (scripts/postbuild.mjs) : elle
      est posée en dur pour survivre au libellé. -->
 
+```js
+import {blocLettre} from "./components/lettre.js";
+display(blocLettre());
+```
+
+<!-- L'ancre « revenir » est celle du flux RSS. -->
+
 ## <span id="revenir"></span>Ce qui a changé récemment
 
 ```js

@@ -1,0 +1,111 @@
+"""La lettre mensuelle chez Brevo. Ce script ne l'ENVOIE jamais aux abonnés : il prépare un
+brouillon et s'en envoie un essai ; l'envoi se décide dans Brevo, après lecture.
+
+    python envoyer_lettre.py --apercu DOSSIER   # écrit les fichiers, sans réseau
+    python envoyer_lettre.py --modele           # crée le modèle de confirmation (une fois)
+    python envoyer_lettre.py --brouillon        # brouillon du mois + essai
+
+Variables : BREVO_API_KEY, BREVO_LIST_ID, LETTRE_EXPEDITEUR (adresse validée chez Brevo),
+LETTRE_TEST (votre adresse, pour l'essai). Sans BREVO_API_KEY, rien n'est fait.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "export"))
+import lettre as L  # noqa: E402
+
+API = "https://api.brevo.com/v3"
+NOM_EXPEDITEUR = "Baromètre du Logement"
+#: « Rien de neuf, pas d'e-mail » : des données publiées depuis moins de tant de jours.
+FRAICHEUR_JOURS = 35
+
+
+def appel(chemin: str, corps: dict | None = None) -> dict:
+    req = urllib.request.Request(
+        API + chemin, data=None if corps is None else json.dumps(corps).encode(),
+        headers={"api-key": os.environ["BREVO_API_KEY"], "content-type": "application/json",
+                 "accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        texte = r.read()
+    return json.loads(texte) if texte else {}
+
+
+def du_neuf(jour: dt.date) -> bool:
+    limite = (jour - dt.timedelta(days=FRAICHEUR_JOURS)).isoformat()
+    return any(e["date"] >= limite and any(i.startswith("Nouvelles données") for i in e["items"])
+               for e in L._json("changements.json")["entrees"])
+
+
+def nom_campagne(jour: dt.date) -> str:
+    return f"Lettre {jour:%Y-%m}"
+
+
+def expediteur() -> dict:
+    return {"name": NOM_EXPEDITEUR, "email": os.environ["LETTRE_EXPEDITEUR"]}
+
+
+def apercu(dossier: str, base_images: str) -> None:
+    os.makedirs(dossier, exist_ok=True)
+    f = L.faits()
+    for nom, texte in [("lettre.html", L.lettre_html(f, base_images, "#desinscription")),
+                       ("confirmation.html", L.confirmation_html()),
+                       ("linkedin.txt", L.post_linkedin(f)),
+                       ("linkedin.html", L.image_linkedin_html(f, base_images))]:
+        with open(os.path.join(dossier, nom), "w", encoding="utf-8") as sortie:
+            sortie.write(texte)
+    print(f"Objet : {L.objet(f)}")
+
+
+def modele() -> None:
+    r = appel("/smtp/templates", {
+        "templateName": "Lettre : confirmation d'inscription", "sender": expediteur(),
+        "subject": "Confirmez votre inscription à la lettre du Baromètre du Logement",
+        "htmlContent": L.confirmation_html(), "tag": "optin", "isActive": True})
+    print(f"BREVO_TEMPLATE_ID = {r['id']}")
+
+
+def brouillon(jour: dt.date) -> None:
+    if not du_neuf(jour):
+        print("Rien de neuf depuis un mois : pas de lettre.")
+        return
+    nom = nom_campagne(jour)
+    existantes = appel("/emailCampaigns?limit=50&sort=desc&excludeHtmlContent=true").get("campaigns") or []
+    if any(c["name"] == nom for c in existantes):
+        print(f"« {nom} » existe déjà chez Brevo : rien à faire.")
+        return
+    f = L.faits()
+    cid = appel("/emailCampaigns", {
+        "name": nom, "subject": L.objet(f), "previewText": L.apercu_texte(f), "sender": expediteur(),
+        "htmlContent": L.lettre_html(f),
+        "recipients": {"listIds": [int(os.environ["BREVO_LIST_ID"])]}})["id"]
+    if os.environ.get("LETTRE_TEST"):
+        appel(f"/emailCampaigns/{cid}/sendTest", {"emailTo": [os.environ["LETTRE_TEST"]]})
+    print(f"Brouillon « {nom} » créé : à relire puis envoyer dans Brevo.")
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--apercu", metavar="DOSSIER")
+    g.add_argument("--modele", action="store_true")
+    g.add_argument("--brouillon", action="store_true")
+    p.add_argument("--images", default=L.SITE, help="adresse des images (aperçu seulement)")
+    a = p.parse_args(argv)
+    if a.apercu:
+        apercu(a.apercu, a.images)
+    elif not os.environ.get("BREVO_API_KEY"):
+        print("BREVO_API_KEY absente : la lettre n'est pas configurée, rien à faire.")
+    elif a.modele:
+        modele()
+    else:
+        brouillon(dt.date.today())
+
+
+if __name__ == "__main__":
+    main()

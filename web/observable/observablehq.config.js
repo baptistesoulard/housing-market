@@ -740,6 +740,20 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-barre a[href], .hm-barre a[href]:visited { display: flex; align-items: center; gap: 0.5rem;
   color: var(--hm-ink); font-family: var(--hm-font-serif); font-weight: 600; text-decoration: none; }
 .hm-barre a::before { content: ""; width: 22px; height: 22px; background: url("${MARK}") center / contain no-repeat; }
+/* Le bloc d'inscription à la lettre (components/lettre.js). */
+.hm-lettre { max-width: 42rem; box-sizing: border-box; background: var(--hm-papier); border: 1px solid var(--hm-papier-bord);
+  border-radius: 6px; padding: 1.4rem 1.5rem; margin: 2rem 0; }
+.hm-lettre[hidden] { display: none; }
+.hm-lettre-pictos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.4rem; }
+#observablehq-main .hm-lettre p { margin: 0.4rem 0; }
+#observablehq-main .hm-lettre .hm-lettre-titre { font-family: var(--hm-font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+.hm-lettre form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.8rem; }
+.hm-lettre input[type="email"] { flex: 1 1 220px; box-sizing: border-box; min-height: 44px; font: inherit; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--hm-border); border-radius: 4px; background: var(--hm-bg); color: var(--hm-ink); }
+.hm-lettre button { font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.hm-lettre .hm-pot { position: absolute; left: -9999px; }
+#observablehq-main .hm-lettre .hm-lettre-etat:empty { display: none; }
+#observablehq-main .hm-lettre .hm-lettre-note { font-size: var(--fs-note); color: var(--hm-muted); }
 /* Le logo en tête de la fiche du mois ; il doit aussi sortir à l'impression. */
 .hm-fiche-marque::before { content: ""; flex: none; width: 30px; height: 30px; background: url("${MARK}") center / contain no-repeat;
   print-color-adjust: exact; -webkit-print-color-adjust: exact; }

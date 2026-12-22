@@ -59,6 +59,13 @@ display(html`<article class="hm-fiche">
 </article>`);
 ```
 
+```js
+import {blocLettre} from "./components/lettre.js";
+const lettre = blocLettre();
+lettre.classList.add("hm-fiche-ecran");
+display(lettre);
+```
+
 <style>
 .hm-fiche-ecran button.hm-btn { font: inherit; font-weight: 700; cursor: pointer; }
 .hm-fiche { max-width: 794px; box-sizing: border-box; border: 1px solid var(--hm-border); border-radius: 4px;
@@ -110,6 +117,8 @@ display(html`<article class="hm-fiche">
   #observablehq-toc, .hm-fiche-ecran, .hm-barre, h1, .hm-skip { display: none !important; }
   #observablehq-center { margin: 0 !important; padding: 0 !important; }
   .hm-fiche { border: 0; padding: 0; max-width: none; margin: 0; gap: 13px; }
+  /* La cellule du bloc d'inscription laisse sinon ses marges, et une page blanche. */
+  .observablehq:has(> .hm-lettre) { display: none !important; }
   /* Six marchés, deux scénarios et le pied tiennent sur UNE page A4. */
   .hm-fiche-table th, .hm-fiche-table td { padding: 0.35rem 0.8rem 0.35rem 0; }
   .hm-fiche-table td small { display: block; line-height: 1.2; }

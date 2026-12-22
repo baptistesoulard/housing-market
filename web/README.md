@@ -482,3 +482,14 @@ ancre morte que par un avertissement (« broken link »), sans échouer.
   fonctions `analysis` — aucune statistique n'est réimplémentée en JavaScript).
 - **FR uniquement.** Les libellés viennent de l'export Python ; bilinguiser supposerait de
   produire un JSON par langue.
+
+## La lettre mensuelle : réglages (Brevo)
+
+1. Brevo : valider le domaine et l'expéditeur ; créer une liste ; créer une clé API.
+   Settings → Contacts → consentement au suivi par contact : activé, « inconnus » : Non.
+2. GitHub → Settings → Secrets and variables → Actions : secrets `BREVO_API_KEY` et `LETTRE_TEST`
+   (adresse qui reçoit l'essai) ; variables `BREVO_LIST_ID` et `LETTRE_EXPEDITEUR`.
+3. GitHub → Actions → « Lettre mensuelle » → Run workflow, action `modele` : le journal du run
+   donne `BREVO_TEMPLATE_ID`.
+4. Cloudflare Pages → Settings → Environment variables : `BREVO_API_KEY` (secret),
+   `BREVO_LIST_ID`, `BREVO_TEMPLATE_ID`, puis redéployer. Le formulaire apparaît alors.

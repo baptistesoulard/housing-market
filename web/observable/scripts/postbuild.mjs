@@ -120,6 +120,12 @@ for (const f of ["favicon-96.png", "favicon.ico"]) {
 // un artefact de build : Cloudflare Pages ne construit que du Node, et la produire
 // demanderait un navigateur. Son absence n'arrête donc pas le build — elle dégrade
 // l'aperçu au partage, ce que ce message signale.
+// Les images de la lettre mensuelle (pictogrammes en PNG : les messageries n'affichent pas
+// le SVG), à une adresse STABLE puisque des e-mails déjà envoyés les citent.
+const lettreSrc = join(ROOT, "assets", "lettre");
+await mkdir(join(DIST, "lettre"), {recursive: true});
+for (const f of await readdir(lettreSrc)) await copyFile(join(lettreSrc, f), join(DIST, "lettre", f));
+
 const og = join(ROOT, "assets", "og-image.png");
 if (existsSync(og)) await copyFile(og, join(DIST, "og-image.png"));
 else console.warn(

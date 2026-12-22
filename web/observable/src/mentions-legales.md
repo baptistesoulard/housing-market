@@ -47,6 +47,15 @@ pixel publicitaire, ni script tiers : c'est vérifiable dans son
 est servie par le site, et non par Google Fonts. C'est aussi pourquoi vous ne voyez aucun
 bandeau de consentement.
 
+### La lettre mensuelle
+
+Si vous vous inscrivez, votre adresse de courriel, et rien d'autre, est confiée à
+**Brevo** (Sendinblue SAS, France), qui envoie la lettre. L'adresse n'entre dans la liste
+qu'après votre clic sur l'e-mail de confirmation. Elle ne sert qu'à cette lettre, n'est
+transmise à personne d'autre et le lien « Se désinscrire », présent dans chaque envoi,
+suffit à arrêter. La base est votre consentement. Les ouvertures et les clics ne sont pas
+suivis personne par personne. Les images de la lettre sont servies par ce site.
+
 ### La mesure de fréquentation
 
 Le site compte ses visites avec [GoatCounter](https://www.goatcounter.com), un service

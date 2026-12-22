@@ -1684,3 +1684,12 @@ attente, la veille et ses tests, `actualites.json` (le compteur d'export passe �
 Les grandes échéances (PTZ, MaPrimeRénov', DPE) n'ont donc plus d'emplacement sur le site : la
 lettre mensuelle est le lieu envisagé. Le texte de la dernière relecture (2026-10-04) reste dans
 `git`.
+
+## 2026-12-22 — Lettre mensuelle nationale
+
+Demande de Baptiste (« est-ce intéressant d'avoir une mode newsletter ? ») : revient sur « pas de
+lettre » (2026-10-04). Maquette validée le jour même (charte du site). Choix : nationale pour
+commencer ; un envoi par mois, après la mise à jour des chiffres ; brouillon relu puis envoyé à la
+main ; double confirmation ; aucun suivi individuel (recommandation CNIL sur les pixels, mars
+2026) ; le score en direct reste en pied, même défavorable. Elle fait revenir, elle n'amène pas
+de nouveaux lecteurs : à juger sur le nombre d'inscrits.

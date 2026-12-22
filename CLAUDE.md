@@ -20,8 +20,8 @@ sources publiques.
 **Le cœur de cible est le PROFESSIONNEL dont l'activité suit les volumes du logement**
 (industriels, négoces, directions commerciales, planification, promoteurs ; puis agents,
 courtiers, journalistes). Les particuliers sont un bonus d'audience : ils arrivent par
-Google sur les fiches départementales, pas par l'accueil. Pas de lettre d'information
-pour l'instant (décision du 2026-10-04, journal 05).
+Google sur les fiches départementales, pas par l'accueil. Une lettre mensuelle nationale
+(décision du 2026-12-22, journal 05) les fait revenir.
 
 ```
 fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.csv (versionnés) + *.parquet (non)
@@ -48,6 +48,13 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
 - **Tests** (`.github/workflows/tests.yml`) : pytest (avec Node et Flask, sans quoi la parité JS,
   le SEO et l'API sont sautés) et le build du site, à chaque poussée. Ne bloque pas Cloudflare :
   il dit si le dernier commit est cassé. Lire l'onglet Actions avant de croire un `main` sain.
+- **Lettre mensuelle** (`.github/workflows/lettre.yml`, premier lundi du mois) : `envoyer_lettre.py`
+  prépare un BROUILLON chez Brevo et un essai à l'auteur ; rien ne part aux abonnés sans son clic.
+  `web/export/lettre.py` range ce que le site publie (comme la fiche), sans phrase à elle sur les
+  chiffres et sans dépendance. Inscription : `functions/api/lettre.js` (double confirmation) et
+  `components/lettre.js`, masqué tant que la route n'est pas configurée. Images en PNG dans
+  `assets/lettre/`, adresses `/lettre/<nom>.png` à ne jamais changer. Ni suivi individuel des
+  ouvertures ni des clics (mentions légales). Réglages : `web/README.md`.
 - L'app **Streamlit a été retirée le 2026-09-23** (journal 04). Ne pas la restaurer : le
   site est la seule interface.
 
