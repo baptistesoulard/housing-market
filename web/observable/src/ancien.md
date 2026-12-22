@@ -5,7 +5,7 @@ toc: false
 
 ```js
 import {marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
-        cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP, picto} from "./components/hm.js";
+        cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP, picto, largeurEcran} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees, ui} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
@@ -111,7 +111,7 @@ if (px.available && U.accessibilite) display(html`<section class="hm-ecran">
   <div><h2 class="hm-ecran-titre">${U.accessibilite.titre}</h2>
     <p>${U.accessibilite.texte}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">L'indice d'accessibilité et le repère OCDE →</a></div>
-  <figure>${courbePrixCapacite(Math.min(width, 620))}
+  <figure>${courbePrixCapacite(largeurEcran(width))}
     <figcaption>Base 100 = 2015 · prêt sur 25 ans, mensualité qui suit le revenu · Notaires-INSEE, Banque de France, INSEE</figcaption></figure>
 </section>`);
 ```
@@ -173,10 +173,10 @@ display(monthNumsA.length
 <summary>Les indices de prix et leur évolution sur un an</summary>
 
 <div class="hm-panels">
-  ${px.available ? multiLine({rows: filterYears(px.price_levels, rangeA), meta: px.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-indices",
-    titre: "Prix des logements anciens", sousTitre: "Indices Notaires-INSEE, base 100 = moyenne 2015 · France métropolitaine", source: "Notaires-INSEE"}) : ""}
-  ${px.available ? multiLine({rows: filterYears(px.price_yoy, rangeA), meta: px.series_meta, yLabel: "%", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "ancien-prix-evolution-annuelle",
-    titre: "Évolution annuelle des prix des logements anciens", sousTitre: "Variation sur un an, en % · France métropolitaine", source: "Notaires-INSEE"}) : ""}
+  ${px.available ? resize((w) => multiLine({width: w, rows: filterYears(px.price_levels, rangeA), meta: px.series_meta, yLabel: "Indice, base 100", valueFmt: (v) => nf0.format(v), filename: "ancien-prix-indices",
+    titre: "Prix des logements anciens", sousTitre: "Indices Notaires-INSEE, base 100 = moyenne 2015 · France métropolitaine", source: "Notaires-INSEE"})) : ""}
+  ${px.available ? resize((w) => multiLine({width: w, rows: filterYears(px.price_yoy, rangeA), meta: px.series_meta, yLabel: "%", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "ancien-prix-evolution-annuelle",
+    titre: "Évolution annuelle des prix des logements anciens", sousTitre: "Variation sur un an, en % · France métropolitaine", source: "Notaires-INSEE"})) : ""}
 </div>
 
 </details>
@@ -209,16 +209,16 @@ function ocdeRows() {
 ```
 
 <div class="hm-panels">
-  ${px.available ? multiLine({rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.blue}, {name: "Revenu par ménage", color: series.green}, {name: "Prix (Ensemble)", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
-    titre: "Capacité d'emprunt et prix des logements anciens", sousTitre: `Base 100 = 2015 · mensualité qui suit le revenu, prêt sur ${term} ans`, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site"}) : ""}
-  ${px.available ? accessChart() : ""}
+  ${px.available ? resize((w) => multiLine({width: w, rows: capacityRows(), meta: [{name: "Capacité d'emprunt", color: series.blue}, {name: "Revenu par ménage", color: series.green}, {name: "Prix (Ensemble)", color: series.ink}], yLabel: "Indice, base 100", baseline: 100, valueFmt: (v) => nf0.format(v), filename: "ancien-capacite-emprunt-vs-prix",
+    titre: "Capacité d'emprunt et prix des logements anciens", sousTitre: `Base 100 = 2015 · mensualité qui suit le revenu, prêt sur ${term} ans`, source: "Notaires-INSEE, Banque de France (taux du crédit habitat), INSEE (revenu disponible des ménages) ; calcul du site"})) : ""}
+  ${px.available ? resize((w) => accessChart(w)) : ""}
 </div>
 
 ```js
-function accessChart() {
+function accessChart(w) {
   const rows = accessRows().map((d) => ({...d, _x: new Date(d.date)}));
   const ocde = ocdeRows().map((d) => ({...d, _x: new Date(d.date)}));
-  const plot = Plot.plot({height: 360, marginLeft: 54, marginRight: 60, x: {label: null}, y: {label: "Indice (base 100)", grid: true},
+  const plot = Plot.plot({width: w, height: 360, marginLeft: 54, marginRight: 60, x: {label: null}, y: {label: "Indice (base 100)", grid: true},
     marks: [
       Plot.areaY(rows, {x: "_x", y: "value", fill: series.ink, fillOpacity: 0.1}),
       Plot.lineY(ocde, {x: "_x", y: "value", stroke: series.blue, strokeWidth: 1.6, strokeDasharray: "5,3"}),

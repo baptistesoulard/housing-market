@@ -91,7 +91,7 @@ function partEnMots(p) {
   const F = [[1 / 4, "un quart"], [1 / 3, "un tiers"], [1 / 2, "la moitié"],
              [2 / 3, "deux tiers"], [3 / 4, "les trois quarts"]];
   const proche = F.find(([v]) => Math.abs(v - p) <= 0.03);
-  return proche ? proche[1] : `${nf0.format(p * 100)} %`;
+  return proche ? proche[1] : `${nf0.format(p * 100)}\u00a0%`;
 }
 const moisCourt = d3.utcFormat("%b %Y");   // « sept. 2026 » (locale française posée par hm.js)
 const dernierMois = data.available ? data.health.transactions_last_month : null;

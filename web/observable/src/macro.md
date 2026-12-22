@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP, Plot, picto} from "./components/hm.js";
+import {legend, multiLine, filterYears, withCsvExport, cadreGraphique, kpiCard, cardGrid, nf0, nf1, fmtMonthFR, TIP, Plot, picto, largeurEcran} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees, ui} from "./components/theme.js";
 const macro = await FileAttachment("./data/macro.json").json();
@@ -132,9 +132,9 @@ if (AT && CC?.courbe.projete.length) {
 const cr = macro.credit, bls = macro.bls, reno = macro.renovation;
 
 const SOURCE_CREDITS = "BCE, statistiques MIR (achat de logement, France) ; renégociations isolées par la décomposition BPCE, publiée depuis 2019";
-function creditMonthly() {
+function creditMonthly(w) {
   if (!cr.has_split)
-    return multiLine({rows: filterYears(cr.cum, rangeM).map((d) => ({date: d.date, series: "Total", value: d.total})),
+    return multiLine({width: w, rows: filterYears(cr.cum, rangeM).map((d) => ({date: d.date, series: "Total", value: d.total})),
       meta: [{name: "Total", color: series.blue}], yLabel: "Md€", valueFmt: (v) => nf0.format(v), filename: "macro-credits-production-mensuelle",
       titre: "Production mensuelle de crédits à l'habitat", sousTitre: "Y compris renégociations, en milliards d'euros par mois", source: SOURCE_CREDITS});
   const rows = [];
@@ -143,7 +143,7 @@ function creditMonthly() {
     rows.push({date: d.date, cat: "Renégociations", value: d.renego});
   }
   const plotRows = rows.map((r) => ({...r, date: new Date(r.date)}));
-  const plot = Plot.plot({height: 340, marginLeft: 48, x: {label: null}, y: {label: "Md€", grid: true},
+  const plot = Plot.plot({width: w, height: 340, marginLeft: 48, x: {label: null}, y: {label: "Md€", grid: true},
     color: {domain: ["Crédits nouveaux (hors renégo.)", "Renégociations"], range: [series.blue, series.gold], legend: true},
     marks: [Plot.rectY(plotRows, {x: "date", y: "value", fill: "cat", interval: "month", tip: {...TIP}}), Plot.ruleY([0])]});
   return cadreGraphique({titre: "Production mensuelle de crédits à l'habitat",
@@ -174,7 +174,7 @@ if (cr && T.volume) display(html`<section class="hm-ecran">
     <p>La production de crédits à l'habitat, renégociations mises à part : elles ne
     déclenchent ni vente ni chantier. Le volume suit le nombre de ventes et leur prix.</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Mois par mois, et la demande vue par les banques →</a></div>
-  <figure>${creditCum(Math.min(width, 620))}</figure>
+  <figure>${creditCum(largeurEcran(width))}</figure>
 </section>`);
 ```
 
@@ -186,7 +186,7 @@ if (macro.intentions.length && T.intentions) display(html`<section class="hm-ecr
     moyenne de long terme. C'est l'une des trois entrées de la prévision des ventes, avec le
     crédit et le chômage.</p>
     <a class="hm-lien-fort" href="/methode-prevision">Comment la prévision s'en sert →</a></div>
-  <figure>${multiLine({rows: filterYears(macro.intentions, rangeM).map((d) => ({...d, series: "Intentions d'achat"})), meta: [{name: "Intentions d'achat", color: series.blue}], yLabel: "Écarts-types", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v), width: Math.min(width, 620), filename: "macro-intentions-achat",
+  <figure>${multiLine({rows: filterYears(macro.intentions, rangeM).map((d) => ({...d, series: "Intentions d'achat"})), meta: [{name: "Intentions d'achat", color: series.blue}], yLabel: "Écarts-types", yPct: true, lastLabels: false, valueFmt: (v) => nf1.format(v), width: largeurEcran(width), filename: "macro-intentions-achat",
     titre: "Intentions d'achat de logement dans l'année", sousTitre: "Solde centré-réduit, en écarts-types (0 = moyenne de long terme)", source: "INSEE, enquête de conjoncture auprès des ménages"})}</figure>
 </section>`);
 ```
@@ -216,11 +216,11 @@ function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(n
 ```
 
 <div class="hm-panels">
-  ${multiLine({rows: filterYears(macro.rates.rows, rangeM), meta: macro.rates.meta, active: visR, yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-taux-interet",
+  ${resize((w) => multiLine({width: w, rows: filterYears(macro.rates.rows, rangeM), meta: macro.rates.meta, active: visR, yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-taux-interet",
     titre: "Taux du crédit habitat et taux de marché", sousTitre: "Crédit habitat toutes durées, Euribor 3 mois, OAT 10 ans, en %", legende: legend(macro.rates.meta, visR, toggleR),
-    source: "Banque de France, BCE"})}
-  ${multiLine({rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.violet}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
-    titre: "Taux de chômage au sens du BIT", sousTitre: "En % de la population active · France hors Mayotte", source: "INSEE"})}
+    source: "Banque de France, BCE"}))}
+  ${resize((w) => multiLine({width: w, rows: filterYears(macro.chomage, rangeM).map((d) => ({...d, series: "Taux de chômage BIT"})), meta: [{name: "Taux de chômage BIT", color: series.violet}], yLabel: "%", valueFmt: (v) => nf1.format(v) + " %", tipUnit: " %", filename: "macro-chomage-bit",
+    titre: "Taux de chômage au sens du BIT", sousTitre: "En % de la population active · France hors Mayotte", source: "INSEE"}))}
 </div>
 
 </details>
@@ -229,7 +229,7 @@ function toggleR(name) { const s = new Set(visR.value); s.has(name) ? s.delete(n
 <summary>Les crédits mois par mois, et la demande vue par les banques</summary>
 
 ```js
-display(cr ? creditMonthly() : indisponible("Production de crédits à l'habitat"));
+display(cr ? creditMonthly(Math.min(width, 900)) : indisponible("Production de crédits à l'habitat"));
 ```
 
 <div class="hm-caption">La demande de crédits (enquête BLS) est un solde net, en % des banques interrogées : au-dessus de zéro, plus de banques voient la demande monter que baisser. L'échantillon français est petit, si bien qu'un trimestre peut basculer fortement sans que le marché ait changé d'autant.</div>

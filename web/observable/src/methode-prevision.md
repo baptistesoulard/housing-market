@@ -409,7 +409,7 @@ const legendeTaux = R ? [
 ```
 
 ```js
-const tauxPlot = () => {
+const tauxPlot = (w) => {
   // La courbe BRUTE est tracée d'un seul tenant, ajustement puis mois à venir. Elle
   // s'arrêtait auparavant au dernier mois observé et la projection repartait 0,5 pt plus
   // bas, sans que rien n'explique le saut : deux fragments du MÊME modèle, calculés sur des
@@ -429,7 +429,7 @@ const tauxPlot = () => {
     legende: legendStatic(legendeTaux),
     source: "BCE (taux des nouveaux crédits à l'habitat, OAT 10 ans) ; modèle du site",
     children: withCsvExport(Plot.plot({
-    height: 300, marginLeft: 54, marginRight: 78, marginBottom: 34,
+    width: w, height: 300, marginLeft: 54, marginRight: 78, marginBottom: 34,
     x: {type: "utc", label: null},
     y: {label: "Taux (%)", grid: true, zero: false, tickFormat: (v) => nf1.format(v) + " %"},
     marks: [
@@ -499,7 +499,7 @@ const tauxPlot = () => {
 
 ```js
 if (R) display(html`<div class="hm-panels">
-  <div>${tauxPlot()}</div>
+  <div>${resize((w) => tauxPlot(w))}</div>
   <div>
     ${cardGrid([
       // Cette carte est le RÉSULTAT de l'étage 1, pas un sous-produit : c'est le seul
@@ -1218,12 +1218,12 @@ if (sens) display(html`<div class="hm-panels">
     </div>
   </div>
   <div>
-    ${cadreGraphique({
+    ${resize((w) => cadreGraphique({
       titre: `Qualité de l'ajustement selon le décalage : ${predictorLabels[predictor].toLowerCase()}`,
       sousTitre: "R² du modèle de ventes pour chaque décalage de l'indicateur, en mois",
       source: "IGEDD, Banque de France, INSEE ; calcul du site",
       children: withCsvExport(Plot.plot({
-      height: 240, marginLeft: 58, marginBottom: 34,
+      width: w, height: 240, marginLeft: 58, marginBottom: 34,
       x: {label: "Décalage (mois)", tickFormat: "d"},
       y: {label: "R² du modèle", grid: true},
       marks: [
@@ -1233,7 +1233,7 @@ if (sens) display(html`<div class="hm-panels">
         Plot.dot(sens.curve.filter((p) => p.lag === lagN),
                  {x: "lag", y: "r2", stroke: series.ink, r: 8, strokeWidth: 2})
       ]
-    }), sens.curve, "previsions-sensibilite-decalage-" + predictor)})}
+    }), sens.curve, "previsions-sensibilite-decalage-" + predictor)}))}
     <div class="hm-caption">Point plein = décalage retenu · cercle = votre choix.</div>
   </div>
 </div>`);

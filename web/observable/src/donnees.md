@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {multiLine, cadreGraphique, dernierPoint, nf0, nf1, csvParse, Plot, TIP, fmtMonthFR, d3, ouvrirRepliVise} from "./components/hm.js";
+import {multiLine, cadreGraphique, dernierPoint, nf0, nf1, csvParse, Plot, TIP, fmtMonthFR, d3, ouvrirRepliVise, largeurEcran} from "./components/hm.js";
 import {series, donnees} from "./components/theme.js";
 import {confronter, tient, pontPrevision, cumul12, glissement, moisIso, sommeTypes, mensualiserPrevision} from "./components/api.js";
 import {verdict, raison, part, meilleur} from "./components/redaction-confronter.js";
@@ -187,7 +187,7 @@ function courbes() {
              .map(([k, v]) => ({date: moisIso(k), value: v * 100, series: nomInd}))],
     meta: [{name: nomVentes, color: series.ink}, {name: nomInd, color: series.blue}],
     yLabel: "Évolution sur un an (%)", height: 360, yPct: true, lastLabels: false,
-    valueFmt: (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf1.format(Math.abs(v))} %`, width: Math.min(width, 640),
+    valueFmt: (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf1.format(Math.abs(v))} %`, width: largeurEcran(width),
     splitAt: best.fit.debut_test ? {date: best.fit.debut_test, label: "jugé ici →"} : null,
     filename: "confronter-evolutions",
     titre: "Évolution sur un an des cumuls de douze mois",

@@ -6,7 +6,7 @@ toc: false
 ```js
 import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
         filterYears, sumByType, withCsvExport, cadreGraphique, dernierPoint,
-        nf0, nf1, fmtMonthFR, TIP, Plot, picto, svg, ouvrirRepliVise} from "./components/hm.js";
+        nf0, nf1, fmtMonthFR, TIP, Plot, picto, svg, ouvrirRepliVise, largeurEcran} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, ui, donnees, carte} from "./components/theme.js";
 import {rythmeMensuel, mille} from "./components/comparaisons.js";
@@ -135,7 +135,7 @@ if (MAT) {
   const pts = MAT.rows.map((r) => ({...r, d: new Date(r.date)}));
   const signe = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
   const fin = pts[pts.length - 1];
-  const plot = Plot.plot({width: Math.min(width, 620), height: 320, marginLeft: 46,
+  const plot = Plot.plot({width: largeurEcran(width), height: 320, marginLeft: 46,
     x: {type: "utc", label: null}, y: {label: null, grid: true, tickFormat: signe},
     marks: [
       Plot.rectY([{x1: new Date("2020-03-01"), x2: new Date("2021-07-01")}],
@@ -171,7 +171,7 @@ if (PV) display(html`<section class="hm-ecran hm-ecran--bordure" id="prevision-v
     ${e ? html`<p>${e.titre} Un stock qui ne part plus retarde le lancement des programmes suivants.</p>` : ""}
     ${phraseErreur(PV)}
     <a class="hm-lien-fort" href="#commercialisation">Stock, réservations et prix →</a></div>
-  <figure>${courbePrevisionVentes(Math.min(width, 620))}</figure>
+  <figure>${courbePrevisionVentes(largeurEcran(width))}</figure>
 </section>`);
 ```
 
@@ -255,12 +255,12 @@ const courbePrevisionVentes = (w) => courbePrevision(PV, w, {
 
 ```js
 // Charts ECLN (rendus seulement si les données existent).
-function eclnStock() {
+function eclnStock(w) {
   const rows = [
     ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Encours à la vente", value: d.encours})),
     ...filterYears(e.stock_rows, rangeN).map((d) => ({date: d.date, series: "Mises en vente", value: d.mises_en_vente})),
   ];
-  return multiLine({rows, meta: [{name: "Encours à la vente", color: series.violet}, {name: "Mises en vente", color: series.blue}],
+  return multiLine({rows, width: w, meta: [{name: "Encours à la vente", color: series.violet}, {name: "Mises en vente", color: series.blue}],
     yLabel: "Nombre de logements", valueFmt: (v) => nf0.format(v), filename: "neuf-ecln-encours-mises-en-vente",
     titre: "Stock et mises en vente de logements neufs", sousTitre: "Encours = stock en fin de trimestre ; mises en vente = flux du trimestre · France",
     source: "SDES, ECLN (CVS-CJO)"});
@@ -280,21 +280,21 @@ function eclnDelai(w) {
     dernier: dernierPoint(rows, {value: "delai_mois"}), source: "SDES, ECLN (CVS-CJO)",
     children: withCsvExport(plot, rows.map(({_x, ...r}) => r), "neuf-ecln-delai-ecoulement")});
 }
-function eclnCat() {
+function eclnCat(w) {
   const rows = [];
   const map = {particuliers: "Particuliers", sociaux: "Bailleurs sociaux", institutionnels: "Investisseurs institutionnels"};
   for (const d of filterYears(e.cat_rows, rangeN)) for (const k of Object.keys(map)) rows.push({date: d.date, cat: map[k], value: d[k]});
   const plotRows = rows.map((r) => ({...r, date: new Date(r.date)}));
-  const plot = Plot.plot({height: 340, marginLeft: 54, x: {label: null}, y: {label: "Réservations", grid: true},
+  const plot = Plot.plot({width: w, height: 340, marginLeft: 54, x: {label: null}, y: {label: "Réservations", grid: true},
     color: {domain: ["Particuliers", "Bailleurs sociaux", "Investisseurs institutionnels"], range: [series.ink, series.blue, series.gold], legend: true},
     marks: [Plot.rectY(plotRows, {x: "date", y: "value", fill: "cat", interval: "3 months", tip: {...TIP}}), Plot.ruleY([0])]});
   return cadreGraphique({titre: "Réservations de logements neufs par type d'acquéreur",
     sousTitre: "Logements réservés par trimestre · France", dernier: rows, source: "SDES, ECLN (CVS-CJO)",
     children: withCsvExport(plot, rows, "neuf-ecln-reservations-par-categorie")});
 }
-function eclnPrix() {
+function eclnPrix(w) {
   const rows = filterYears(e.prixm2_rows, rangeN).map((d) => ({date: d.date, series: "Prix au m²", value: d.prix}));
-  return multiLine({rows, meta: [{name: "Prix au m²", color: series.green}], yLabel: "€/m²", valueFmt: (v) => nf0.format(v), tipUnit: " €/m²", filename: "neuf-ecln-prix-m2",
+  return multiLine({rows, width: w, meta: [{name: "Prix au m²", color: series.green}], yLabel: "€/m²", valueFmt: (v) => nf0.format(v), tipUnit: " €/m²", filename: "neuf-ecln-prix-m2",
     titre: "Prix des appartements neufs", sousTitre: "Prix moyen au m², en euros · France", source: "SDES, ECLN (CVS-CJO)"});
 }
 ```
@@ -539,13 +539,13 @@ if (DC) display(sfTypes());
 ${e ? cardGrid(e.kpis, (k) => kpiCard({label: k.label, value: k.value, subs: k.subs})) : ""}
 
 <div class="hm-panels">
-  ${e ? eclnStock() : ""}
-  ${e ? eclnCat() : ""}
+  ${e ? resize((w) => eclnStock(w)) : ""}
+  ${e ? resize((w) => eclnCat(w)) : ""}
 </div>
 
 ${e ? eclnDelai(Math.min(width, 900)) : ""}
 
-${e ? eclnPrix() : ""}
+${e ? eclnPrix(Math.min(width, 900)) : ""}
 
 ```js
 // Deux séries de natures différentes (particuliers, brut, nouvelle construction, depuis 1995 ; tous

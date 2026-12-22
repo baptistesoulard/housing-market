@@ -69,6 +69,10 @@ function slug(s) {
   return String(s).normalize("NFD").replace(DIACRITICS, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "graphique";
 }
+/** Largeur de la figure d'un écran (.hm-ecran, observablehq.config.js) : sa colonne quand il en a deux,
+ *  toute la page sinon. Un graphique dessiné plus large serait réduit, et ses textes avec lui. */
+export const largeurEcran = (width) => Math.min(620, Math.round(innerWidth > 900 ? (width - 48) * 0.575 : width));
+
 export function withCsvExport(node, rows, filename) {
   if (!rows || !rows.length) return node;                    // rien à offrir : pas de bouton
   const name = slug(filename) + ".csv";
@@ -249,6 +253,14 @@ export function cadreGraphique({titre, sousTitre = null, dernier = null, legende
   // Insécable seulement s'il est court : « dernier point » de trois séries (« permis
   // octobre 2026, mises en chantier… ») débordait de l'écran du téléphone (aperçu du
   // 2026-12-07, page Synthèse à 722 px de large pour 390).
+  // Le graphique porte le nom que lit l'œil : sans lui, un lecteur d'écran énumère les graduations.
+  // Un tracé qui contient des liens reste parcouru (role="img" les cacherait).
+  const trace = children?.querySelector ? [children, ...children.querySelectorAll("svg")]
+    .find((n) => n.matches?.("svg") && n.querySelector("g") && !n.closest?.("[class*=swatch]")) : null;
+  if (trace && !trace.hasAttribute("aria-label") && !trace.querySelector("a")) {
+    trace.setAttribute("role", "img");
+    trace.setAttribute("aria-label", [titre, sousTitre].filter((t) => typeof t === "string").join(". "));
+  }
   const sub = [sousTitre, fin ? html`<span class=${String(fin).length <= 32 ? "hm-nowrap" : ""}>dernier point : ${fin}</span>` : null].filter(Boolean);
   return html`<figure class="hm-figure">
     <div class="hm-chart-title">${titre}${sub.length
@@ -698,6 +710,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
       // clip: false — l'étiquette de l'encart le plus haut (Paris) déborde dans la marge,
       // au-dessus du cadre de la carte, que la projection rogne par défaut.
       Plot.text(etiquettesEncarts ? etiquettes : [], {x: "x", y: "y", text: "nom", dy: -12, fontSize: 12,
+                             stroke: "var(--hm-bg)", strokeWidth: 5,
                              fill: ui.muted, textAnchor: "middle", clip: false}),
     ],
   });
@@ -814,6 +827,8 @@ export function sparkMarche(c, {width = 220, height = 50} = {}) {
     ].filter(Boolean)});
   s.setAttribute("role", "img");
   s.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
+  // La légende ne promet un pointillé que s'il est tracé ; sinon elle dit où est la normale.
+  s.dataset.normale = dansEchelle ? "pointillé : normale" : c.normale > hi ? "normale plus haut" : "normale plus bas";
   return s;
 }
 
@@ -858,6 +873,7 @@ export function positionNormale(c) {
 
 /** Une ligne de marché de la Synthèse. */
 export function ligneMarche(c) {
+  const tendance = sparkMarche(c);
   return html`<div class="hm-marche">
     <div class="hm-marche-nom">${picto(c.cle, {taille: 52}) ?? ""}<span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label === c.nom ? "Voir le détail" : c.lien.label} →</a></div>
     <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
@@ -865,7 +881,7 @@ export function ligneMarche(c) {
       ${c.projection ? html`<p class="hm-marche-proj"><span aria-hidden="true">○</span> ${c.projection.texte}</p>` : ""}
       ${(c.autres ?? []).map((r) => html`<p class="hm-marche-proj"><i aria-hidden="true">□</i> <a href=${r.url}>${r.court}</a>&nbsp;: ${r.texte}</p>`)}
       ${c.pied ? html`<p class="hm-marche-proj hm-marche-proj--sans">${c.pied}</p>` : ""}</div>
-    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 mois · pointillé : normale</span></div>
+    <div class="hm-marche-tendance">${tendance}<span>24 mois · ${tendance.dataset.normale}</span></div>
   </div>`;
 }
 

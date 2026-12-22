@@ -292,10 +292,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-marche-position .hm-marche-proj { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.1rem; }
 .hm-marche-proj span { color: var(--hm-accent-text); font-weight: 700; }
 .hm-marche-proj i { font-style: normal; font-weight: 700; color: var(--hm-muted); }
-.hm-marche-proj--sans { color: var(--hm-grey-line, #8A94A6); }
 .hm-position { display: block; width: 100%; max-width: 26rem; height: auto; overflow: visible; }
 .hm-marche-tendance svg { display: block; max-width: 100%; height: auto; }
-.hm-marche-tendance span { font-size: 0.7rem; color: var(--hm-muted); }
+.hm-marche-tendance span { font-size: 0.75rem; color: var(--hm-muted); }
 @media (max-width: 900px) {
   .hm-marche { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 1rem; }
   .hm-marche-position, .hm-marche-tendance { grid-column: 1 / -1; }
@@ -538,7 +537,7 @@ details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
   #observablehq-sidebar-toggle:checked ~ #observablehq-center #observablehq-toc ~ #observablehq-main,
   #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc ~ #observablehq-main { padding-right: 0; }
 }
-.hm-panels { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.hm-panels { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 .hm-panel-title { font-weight: 600; font-size: var(--fs-texte); color: var(--hm-ink); margin: 0.4rem 0 0.1rem; }
 .hm-panel-sub { color: var(--hm-muted); font-size: var(--fs-note); margin-bottom: 0.2rem; }
 /* Graphique autonome (Synthèse) : titre, légende, courbe et source dans un même bloc,
@@ -756,6 +755,11 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    sur ordinateur, des lignes resserrées pour que le menu tienne dans 768 px de haut. */
 #observablehq-sidebar > section .observablehq-link a { color: var(--hm-muted); }
 #observablehq-sidebar > section li.observablehq-link-active > a { color: var(--hm-accent-text); }
+/* Un raccourci vers une SECTION (RACCOURCIS) n'est pas l'onglet courant : le framework compare les
+   adresses sans leur ancre et en allumait deux sur la page Carte. */
+#observablehq-sidebar > section li.observablehq-link-active:has(> a[href*="#"])::before { background: none; }
+#observablehq-sidebar > section li.observablehq-link-active > a[href*="#"] { color: var(--hm-muted);
+  font-weight: inherit; background: none; }
 @media (min-width: 1008px) {
   #observablehq-sidebar > section .observablehq-link a { padding-top: 0.2rem; padding-bottom: 0.2rem; }
   #observablehq-sidebar > section { margin: 0; padding-bottom: 0.15rem; }
@@ -882,7 +886,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-duo-note { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 1rem; max-width: none; }
 .hm-reponse { margin: 0; min-width: 0; }
 .hm-reponse p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
-.hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; }
+.hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; text-wrap: balance; }
 .hm-reponse-chiffre .n { margin-right: 0.08em; white-space: nowrap; }
 .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-family: var(--hm-font-serif);
   font-weight: 600; color: var(--hm-ink); font-size: 2rem; line-height: 1.18; letter-spacing: -0.01em; }
@@ -1035,6 +1039,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    l'apparence par défaut d'un bouton pour que le rendu, lui, ne change pas. */
 button.hm-legend-item { font: inherit; color: inherit; background: none; border: none;
   padding: 0; margin: 0; text-align: left; }
+/* Un seul anneau de focus, visible partout (celui du navigateur fait un pixel). */
+#observablehq-sidebar a:focus-visible, #observablehq-main :is(a, button, summary, select, input):focus-visible {
+  outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+#observablehq-main .hm-period-track input[type="range"]:focus-visible { outline: none; }
 .hm-legend-item:focus-visible, .hm-page-card:focus-visible, .hm-btn:focus-visible,
 .hm-shortcut:focus-visible, .hm-skip:focus { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
 /* Lien d'évitement, injecté au build (scripts/postbuild.mjs) : sans lui, atteindre le
@@ -1064,6 +1072,10 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
 #observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {
   min-height: 40px; box-sizing: border-box; font: inherit; font-size: var(--fs-texte); color: var(--hm-ink);
   padding: 0 0.6rem; border: 1px solid var(--hm-rule); border-radius: 8px; background: var(--hm-bg); }
+#observablehq-main form input::placeholder { color: var(--hm-muted); opacity: 1; }
+/* « Évolution du prix au m² sur cinq ans » était coupé dans sa liste. */
+#observablehq-main .hm-choix form { width: 27rem; max-width: 100%; }
+#observablehq-main form:has(select) > label { align-self: center; }
 </style>`;
 
 

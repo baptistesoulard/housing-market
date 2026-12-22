@@ -5,7 +5,7 @@ toc: false
 
 ```js
 import {kpiCard, cardGrid, legendStatic, multiLine, filterYears, withCsvExport, cadreGraphique,
-        nf0, nf1, TIP, Plot, picto} from "./components/hm.js";
+        nf0, nf1, TIP, Plot, picto, largeurEcran} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {donnees} from "./components/theme.js";
 const L = await FileAttachment("./data/locaux.json").json();
@@ -115,7 +115,7 @@ if (L.available) display(html`<section class="hm-ecran">
     les bureaux.</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Le détail chiffré, commencé et autorisé →</a></div>
   <figure>${multiLine({rows: roll12(DEST.map((t) => t.type), "SurfaceChantiers"), meta: DEST.map((t) => ({name: t.type, color: t.color})),
-    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: Math.min(width, 620),
+    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: largeurEcran(width),
     filename: "locaux-par-destination-commencees", titre: "Surfaces commencées, par destination",
     sousTitre: "Cumul sur 12 mois, en millions de m²",
     source: "SIT@DEL (SDES), CVS-CJO, date de prise en compte"})}</figure>
@@ -130,7 +130,7 @@ if (L.available) display(html`<section class="hm-ecran">
     bureau et l'hôtellerie, qu'un total confond. Chacun est corrigé des variations
     saisonnières pour lui-même : ils se comparent, ils ne s'additionnent pas.</p></div>
   <figure>${multiLine({rows: roll12(SOUS.map((t) => t.type), "SurfaceChantiers"), meta: SOUS.map((t) => ({name: t.type, color: t.color})),
-    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: Math.min(width, 620),
+    yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²", width: largeurEcran(width),
     filename: "locaux-sous-destinations-commencees", titre: "Surfaces commencées : hôtels, industrie, entrepôts, bureaux",
     sousTitre: "Cumul sur 12 mois, en millions de m²",
     source: "SIT@DEL (SDES), CVS-CJO, date de prise en compte"})}</figure>

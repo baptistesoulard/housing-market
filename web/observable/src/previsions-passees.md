@@ -49,7 +49,7 @@ const encours = (A.current?.points ?? []).map((p) => ({...p, date: d(p.date)}));
 
 ```js
 // Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
-import {picto} from "./components/hm.js";
+import {picto, largeurEcran} from "./components/hm.js";
 display(picto("passees", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
 ```
 
@@ -254,7 +254,7 @@ display(html`<section class="hm-ecran">
     de ${INFO} mois, la projection ne bouge plus : c'est un niveau qu'il faut lire, pas un
     chemin mois par mois.` : ""}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Les mêmes chiffres en tableau →</a></div>
-  <figure>${courbeHorizon(Math.min(width, 620))}
+  <figure>${courbeHorizon(largeurEcran(width))}
     <figcaption>${legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}])}
       Écart au réalisé, en %, sur tous les millésimes rétro-simulés depuis 2009</figcaption></figure>
 </section>`);
@@ -320,7 +320,7 @@ if (EP.length) display(html`<section class="hm-ecran">
           ${nf0.format(EP_EN_COURS.direction * 100)} % du temps, sur ${EP_EN_COURS.vintages} millésimes seulement.`
         : ""}</p>
     <a class="hm-lien-fort" href="#aller-plus-loin">Le détail par épisode →</a></div>
-  <figure>${courbeEpisodes(Math.min(width, 620))}
+  <figure>${courbeEpisodes(largeurEcran(width))}
     <figcaption>${legendStatic([{name: "Notre modèle", color: donnees.prevision}, {name: A.naive_label, color: donnees.comparaison}])}
       À droite, l'erreur évitée · millésimes rétro-simulés</figcaption></figure>
 </section>`);

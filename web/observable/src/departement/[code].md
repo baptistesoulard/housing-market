@@ -61,7 +61,7 @@ et le recensement de l'INSEE.</p>
 
 ```js
 import {multiLine, cardGrid, kpiCard, withCsvExport, legendStatic, formatMesure, cadreGraphique,
-        periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP} from "../components/hm.js";
+        periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP, largeurEcran} from "../components/hm.js";
 import {ecransFiche, cumulVentes, normaleLocaux, NORMALE} from "../components/redaction-departement.js";
 import {series, donnees, ui} from "../components/theme.js";
 ```
@@ -116,7 +116,7 @@ const ecran = (e, lien, figure) => html`<section class="hm-ecran hm-ecran--bordu
   <div><h2 class="hm-ecran-titre">${insecable(e.titre)}</h2><p>${e.texte}</p>
     <a class="hm-lien-fort" href=${lien.vers}>${lien.nom} →</a></div>
   <figure>${figure}</figure></section>`;
-const W = Math.min(width, 620);
+const W = largeurEcran(width);
 
 // Une barre par année civile, puis les douze derniers mois en encre ; la moyenne 2010-19 en pointillé.
 function barresAnnees({annees, valeurs, dernier, normale, titre, sousTitre, date, source, unite, fmt, fichier}) {
