@@ -52,8 +52,8 @@ ${courbeAncien}
 <p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes →</a></p>
 </div>
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre">${pictoNeuf}<span class="n">+3 %</span> <span class="l"><strong>de logements mis en chantier d'ici septembre 2027</strong></span></p>
-<p>De 320 000 à 328 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
+<p class="hm-reponse-chiffre">${pictoNeuf}<span class="n">+1 %</span> <span class="l"><strong>de logements mis en chantier d'ici décembre 2027</strong></span></p>
+<p>De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
 ${courbeNeuf}
 <p class="hm-actions"><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers →</a></p>
 </div>

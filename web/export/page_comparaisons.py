@@ -162,7 +162,7 @@ def ecart_neuf(chantiers: dict, repere: dict, cumul: float, cumul_date: str) -> 
                                     fin["lo"], fin["hi"], fin["date"] == f"{annee}-10-01")}
 
 
-def _blocs_neuf(chantiers: dict, prev: list, vise: dict, sept: dict, v0: float,
+def _blocs_neuf(chantiers: dict, prev: list, vise: dict, loin: dict, v0: float,
                 ffb: dict | None) -> list[dict]:
     """Les trois blocs sous le premier graphique de la page Neuf (audit du 2026-12-22, point 9)."""
     mens, fin = chantiers["mensuel"], prev[-1]
@@ -176,7 +176,7 @@ def _blocs_neuf(chantiers: dict, prev: list, vise: dict, sept: dict, v0: float,
                         {"depart": depart["v"], "fin": mens[-1]["v"],
                          "trim_depart": trimestre_annee(depart["date"]),
                          "trim_fin": trimestre_annee(mens[-1]["date"])},
-                        {"modele": sept["erreur"], "naive": sept["erreur_naive"]},
+                        {"modele": loin["erreur"], "naive": loin["erreur_naive"]},
                         (fin["v"] / v0 - 1) * 100, ffb)
 
 
@@ -233,7 +233,7 @@ def _chantiers(synthese: dict, chantiers: dict | None, cible: str | None) -> dic
     m = lambda v: round(v / 1000)
     pct_vise = (m(vise["v"]) / m(v0) - 1) * 100
     fin_label = f"fin {mois_annee(fin['date'])}"
-    sept = next(f for f in chantiers["fiabilite"] if f["plage"].startswith("7"))
+    loin = chantiers["fiabilite"][-1]            # la mesure à l'échéance la plus lointaine publiée
     return {
         "historique": hist, "prevision": prev, "depart": {"date": dernier, "v": v0, "mois": mois_annee(dernier)},
         "fin": {**fin, "label": fin_label, "mois": mois_annee(fin["date"]),
@@ -244,8 +244,8 @@ def _chantiers(synthese: dict, chantiers: dict | None, cible: str | None) -> dic
                                          ffb and ffb["evolution_pct"]),
         "texte_carte": R.propre((f"La {ffb['court']} retient {ffb['raisons']}. " if ffb else "")
                                 + "Notre modèle ne voit que les ventes, les taux et l'inertie des chantiers."),
-        "erreur": {"modele": sept["erreur"], "naive": sept["erreur_naive"]},
-        "blocs": _blocs_neuf(chantiers, prev, vise, sept, v0, ffb),
+        "erreur": {"modele": loin["erreur"], "naive": loin["erreur_naive"]},
+        "blocs": _blocs_neuf(chantiers, prev, vise, loin, v0, ffb),
         "mensuel": [x for x in chantiers["mensuel"] if x["date"] >= "2015-01-01"],
         "phrase_mensuel": chantiers["phrase_mensuel"],
         "ecart": ecart_neuf(chantiers, ffb, v0, dernier) if ffb else None,

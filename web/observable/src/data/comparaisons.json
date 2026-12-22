@@ -2629,6 +2629,12 @@
         "v": 328228.208,
         "lo": 294151.872,
         "hi": 362118.596
+      },
+      {
+        "date": "2027-12-01",
+        "v": 322535.064,
+        "lo": 280481.354,
+        "hi": 368415.94
       }
     ],
     "depart": {
@@ -2637,13 +2643,13 @@
       "mois": "octobre 2026"
     },
     "fin": {
-      "date": "2027-09-01",
-      "v": 328228.208,
-      "lo": 294151.872,
-      "hi": 362118.596,
-      "label": "fin septembre 2027",
-      "mois": "septembre 2027",
-      "pct": 2.70933057
+      "date": "2027-12-01",
+      "v": 322535.064,
+      "lo": 280481.354,
+      "hi": 368415.94,
+      "label": "fin décembre 2027",
+      "mois": "décembre 2027",
+      "pct": 0.927829353
     },
     "vise": {
       "date": "2027-06-01",
@@ -2705,23 +2711,23 @@
     "titre_carte": "Les chantiers : le Baromètre voit un palier, la FFB une rechute.",
     "texte_carte": "La FFB retient la hausse des taux, l'attentisme électoral et le recul des permis. Notre modèle ne voit que les ventes, les taux et l'inertie des chantiers.",
     "erreur": {
-      "modele": 5.47268821,
-      "naive": 8.4782682
+      "modele": 7.72751863,
+      "naive": 11.503513
     },
     "blocs": [
       {
-        "titre": "Un palier autour de 330 000",
-        "texte": "334 000 à fin juin 2027, puis 328 000 à fin septembre 2027. L'OAT, montée depuis, ramènerait ce chiffre à 322 000 environ."
+        "titre": "Un palier autour de 320 000",
+        "texte": "334 000 à fin juin 2027, puis 323 000 à fin décembre 2027. L'OAT, montée depuis, ramènerait ce chiffre à 314 000 environ."
       },
       {
         "titre": "Le rythme ralentit déjà",
-        "texte": "28 900 logements commencés par mois au 3e trimestre 2026, 26 900 prévus au 3e trimestre 2027.",
+        "texte": "28 900 logements commencés par mois au 3e trimestre 2026, 26 500 prévus au 4e trimestre 2027.",
         "lien": "La courbe mois par mois",
         "vers": "#rythme-mensuel"
       },
       {
         "titre": "Jusqu'où s'y fier",
-        "texte": "5,5 % d'erreur moyenne à cette échéance, contre 8,5 % en reconduisant le dernier chiffre. La FFB attend 275 000.",
+        "texte": "7,7 % d'erreur moyenne à cette échéance, contre 11,5 % en reconduisant le dernier chiffre. La FFB attend 275 000.",
         "lien": "Pourquoi cet écart",
         "vers": "./previsions-comparees#ecart-ffb"
       }
@@ -2981,18 +2987,23 @@
         "date": "2027-07-01",
         "v": 26945.5835,
         "prevu": true
+      },
+      {
+        "date": "2027-10-01",
+        "v": 26523.2702,
+        "prevu": true
       }
     ],
-    "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 900 prévus au 3e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
+    "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 500 prévus au 4e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
     "ecart": {
-      "total": 53000,
+      "total": 48000,
       "depart": 21000,
-      "trajectoire": 32000,
-      "titre": "D'où viennent les 53 000 logements d'écart",
+      "trajectoire": 27000,
+      "titre": "D'où viennent les 48 000 logements d'écart",
       "texte_depart": "La FFB part d'environ 306 000 en 2026 (déduit de son évolution annoncée, −10,1 %), proche des 302 000 qu'elle annonçait le 1er octobre, avec des chiffres arrêtés à juillet. Le cumul publié est à 320 000 à fin octobre 2026 ; le Baromètre finit l'année vers 327 000.",
-      "texte_trajectoire": "La FFB suppose environ 22 900 chantiers par mois en 2027. Le Baromètre prévoit aussi un ralentissement, plus doux : de 28 900 par mois au 3e trimestre 2026 à 26 900 au 3e trimestre 2027. Le cumul sur douze mois se maintient, parce que ces mois en remplacent de plus faibles.",
+      "texte_trajectoire": "La FFB suppose environ 22 900 chantiers par mois en 2027. Le Baromètre prévoit aussi un ralentissement, plus doux : de 28 900 par mois au 3e trimestre 2026 à 26 500 au 4e trimestre 2027. Le cumul sur douze mois se maintient, parce que ces mois en remplacent de plus faibles.",
       "tendance_url": "https://www.ffbatiment.fr/actualites-batiment/actualite-ba/conjoncture-batiment-septembre-2026",
-      "note": "L'échéance diffère aussi : année civile pour la FFB, douze mois à fin septembre 2027 pour le Baromètre, qui ne va pas plus loin. Sa fourchette, 290 000 à 360 000, ne contient pas le chiffre de la FFB."
+      "note": "La fourchette du Baromètre, 280 000 à 370 000, ne contient pas le chiffre de la FFB."
     }
   },
   "titre_section": "2027 : ce que nous prévoyons, ce que d'autres attendent",
@@ -3105,7 +3116,7 @@
     }
   ],
   "accueil_ancien": "Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.",
-  "accueil_neuf": "De 320 000 à 328 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
+  "accueil_neuf": "De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
   "cases": [
     {
       "cle": "prix",
@@ -3180,7 +3191,7 @@
         "valeur": "320 000",
         "note": "chantiers sur un an",
         "ecart": "−16 %",
-        "ensuite": "328 000 à fin septembre 2027 ; FFB : 275 000 pour 2027"
+        "ensuite": "323 000 à fin décembre 2027 ; FFB : 275 000 pour 2027"
       },
       {
         "cle": "neuf_m2",

@@ -13,7 +13,9 @@ sur le neuf (1,5 à 3 fois l'erreur de la naïve). Ce qui tient :
     1995-) — `construire` fait la conversion.
 
 Réserve à garder sur toute publication : le gain tient au seul cycle de taux 2022-23
-(2012-19, il est faible au-delà de six mois). Horizon publié : quatre trimestres.
+(2012-19, il est faible au-delà de six mois). Horizon publié : quatre trimestres pour les ventes ;
+les CHANTIERS vont jusqu'à la fin de l'année suivante, cinq trimestres au plus (voir
+`horizon_chantiers`, 2026-12-22). Les ventes n'y tiennent pas : sens annoncé une fois sur deux.
 
     python forecast_neuf.py --record     # enregistre la prévision du jour (jamais réécrite)
 """
@@ -40,11 +42,22 @@ COLONNES = ["run_date", "data_vintage", "target_quarter", "horizon", "predicted"
 
 #: Horizon de calcul et de publication, en trimestres.
 HORIZON = 4
+#: Le plus loin que les chantiers aient été mesurés et publiés : quinze mois.
+HORIZON_CHANTIERS_MAX = 5
 #: Premier millésime de la rétro-simulation, et plancher d'estimation (trimestres).
 RETRO_DEPUIS = "2012-01-01"
 MIN_ESTIMATION = 24
-#: Plages de la porte d'entrée, en trimestres d'horizon (1-3, 4-6, 7-12 mois).
-PLAGES = [("1 à 3 mois", [1]), ("4 à 6 mois", [2]), ("7 à 12 mois", [3, 4])]
+#: Plages de la porte d'entrée, en trimestres d'horizon (la dernière : chantiers seuls).
+PLAGES = [("1 à 3 mois", [1]), ("4 à 6 mois", [2]), ("7 à 12 mois", [3, 4]),
+          ("13 à 15 mois", [5])]
+
+
+def horizon_chantiers(dernier_trimestre) -> int:
+    """Trimestres à prévoir pour atteindre le 4e trimestre de l'année suivante (l'échéance des
+    titres du site), sans descendre sous quatre ni dépasser ce qui a été mesuré."""
+    t = pd.Timestamp(dernier_trimestre)
+    jusqu_a_fin = 8 - t.quarter                        # T3 2026 → 5 trimestres (T4 2027)
+    return int(min(max(jusqu_a_fin, HORIZON), HORIZON_CHANTIERS_MAX))
 
 
 def charger_nc(path: str = CHEMIN_NC) -> pd.DataFrame:
@@ -229,16 +242,17 @@ def sensibilite_oat(p: pd.DataFrame, oat: pd.Series, vintage) -> dict | None:
 
 
 def construire(resa_nc: pd.Series, oat: pd.Series, site_c4: pd.Series,
-               cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> dict | None:
+               cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None,
+               horizon: int = HORIZON) -> dict | None:
     """Tout ce que la page affiche, en unités de `site_c4`, le cumul 4T affiché.
 
     La croissance prévue s'applique à son dernier point. Les deux appelants y passent la série
     modélisée elle-même (depuis le 2026-12-22 pour les ventes) : le facteur vaut alors 1.
     Rend None si le modèle ne peut pas être estimé : la page n'affiche alors rien."""
-    p = prevoir(resa_nc, oat, cols=cols, ventes=ventes)
+    p = prevoir(resa_nc, oat, horizon=horizon, cols=cols, ventes=ventes)
     if p is None or site_c4.empty:
         return None
-    rt = retro(resa_nc, oat, cols=cols, ventes=ventes)
+    rt = retro(resa_nc, oat, horizon=horizon, cols=cols, ventes=ventes)
     if rt.empty:
         return None
     bd = bande(rt)
@@ -285,10 +299,11 @@ def lire_archive(path: str = ARCHIVE_PATH) -> pd.DataFrame:
 
 
 def lignes_du_jour(resa_nc: pd.Series, oat: pd.Series, run_date,
-                   cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None) -> pd.DataFrame | None:
+                   cols: tuple = ("elan", "dr"), ventes: pd.Series | None = None,
+                   horizon: int = HORIZON) -> pd.DataFrame | None:
     """La prévision du jour, en cumul 4T de la série modélisée (l'unité du modèle)."""
-    p = prevoir(resa_nc, oat, cols=cols, ventes=ventes)
-    rt = retro(resa_nc, oat, cols=cols, ventes=ventes)
+    p = prevoir(resa_nc, oat, horizon=horizon, cols=cols, ventes=ventes)
+    rt = retro(resa_nc, oat, horizon=horizon, cols=cols, ventes=ventes)
     if p is None or rt.empty:
         return None
     bd = bande(rt)
@@ -305,12 +320,15 @@ def lignes_du_jour(resa_nc: pd.Series, oat: pd.Series, run_date,
 
 
 def ajouter_si_nouveau(archive: pd.DataFrame, lignes: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
-    """Une seule prévision par millésime de données : la PREMIÈRE, jamais réécrite."""
+    """Une seule prévision par millésime de données et par échéance : la PREMIÈRE, jamais
+    réécrite. Une échéance publiée plus tard s'ajoute avec sa propre date."""
     if lignes is None or lignes.empty:
         return archive, False
-    vint = lignes["data_vintage"].iloc[0]
-    if not archive.empty and (archive["data_vintage"] == vint).any():
-        return archive, False
+    if not archive.empty:
+        deja = archive.loc[archive["data_vintage"] == lignes["data_vintage"].iloc[0], "horizon"]
+        lignes = lignes[~lignes["horizon"].isin(deja.astype(int))]
+        if lignes.empty:
+            return archive, False
     return pd.concat([archive, lignes], ignore_index=True), True
 
 
@@ -344,8 +362,9 @@ def main(argv=None) -> int:
     oat = oat_trimestrielle()
     today = pd.Timestamp.today()
     _enregistrer("ventes", lignes_du_jour(resa, oat, today), ARCHIVE_PATH)
-    _enregistrer("chantiers", lignes_du_jour(charger_chantiers(), oat, today,
-                                             cols=COLS_CHANTIERS, ventes=resa),
+    chantiers = charger_chantiers()
+    _enregistrer("chantiers", lignes_du_jour(chantiers, oat, today, cols=COLS_CHANTIERS, ventes=resa,
+                                             horizon=horizon_chantiers(chantiers.index.max())),
                  ARCHIVE_CHANTIERS_PATH)
     return 0
 

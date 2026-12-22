@@ -295,6 +295,10 @@ Détail et mesures : journal 06.
   Prévision, avec SA fiabilité à côté ; c'est l'horizon d'un budget, pas un choix de fiabilité.
   Le mois plus lointain de la projection ne se lit que sur /previsions. Le neuf s'arrête à son
   dernier trimestre prévu et le nomme.
+- **Chantiers jusqu'à fin d'année suivante, ventes à quatre trimestres** (2026-12-22, journal 06) :
+  `forecast_neuf.horizon_chantiers` (4 ou 5 trimestres, jamais plus que mesuré). Les ventes à cinq
+  trimestres n'annoncent le bon sens qu'une fois sur deux : ne pas les prolonger. L'archive garde la
+  première prévision par millésime ET par échéance.
 - **Le verdict du modèle vise un mois à six mois du LECTEUR** (`verdict.MOIS_DEVANT`), borné par
   `HORIZON_MIN` (plancher gardé même depuis que la naïve est battue partout) et par `informative_months` (au-delà, la
   trajectoire se répète). Allonger l'horizon flatte la fiabilité : ce n'est jamais un motif.

@@ -3,7 +3,7 @@
     "trimestre": "2026-10-01",
     "variation": 1.37,
     "ecart": 0.703333333,
-    "pred": 322259.645
+    "pred": 314121.502
   },
   "dernier": {
     "date": "2026-07-01",
@@ -427,6 +427,14 @@
       "lo": 294151.872,
       "hi": 362118.596,
       "date_fin": "2027-09-01"
+    },
+    {
+      "date": "2027-10-01",
+      "horizon": 5,
+      "pred": 322535.064,
+      "lo": 280481.354,
+      "hi": 368415.94,
+      "date_fin": "2027-12-01"
     }
   ],
   "fiabilite": [
@@ -450,6 +458,13 @@
       "erreur_naive": 8.4782682,
       "sens": 78.3783784,
       "n": 111
+    },
+    {
+      "plage": "13 à 15 mois",
+      "erreur": 7.72751863,
+      "erreur_naive": 11.503513,
+      "sens": 72.2222222,
+      "n": 54
     }
   ],
   "sous_periodes": [
@@ -470,11 +485,11 @@
   "croissance_ventes_2t": -0.0150066701,
   "coef_oat_4t": -0.0557284159,
   "vintage": "2026-07-01",
-  "titre": "Les chantiers sur douze mois monteraient à 334 000 à fin juin 2027, puis reviendraient vers 328 000 à fin septembre 2027.",
+  "titre": "Les chantiers sur douze mois monteraient à 334 000 à fin juin 2027, puis reviendraient vers 323 000 à fin décembre 2027.",
   "moteur": "Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux trimestres, sont stables sur deux trimestres. Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt en moyenne au 3e trimestre 2026) : elle renchérit le crédit et pèse sur les chantiers un à quatre trimestres plus tard.",
-  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 322 000 à fin septembre 2027, au lieu de 328 000.",
+  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 314 000 à fin décembre 2027, au lieu de 323 000.",
   "dernier_mois": "Le dernier mois publié, octobre 2026, en est déjà à 320 000.",
-  "fin_label": "fin septembre 2027",
+  "fin_label": "fin décembre 2027",
   "mensuel": [
     {
       "date": "2002-01-01",
@@ -990,9 +1005,14 @@
       "date": "2027-07-01",
       "v": 26945.5835,
       "prevu": true
+    },
+    {
+      "date": "2027-10-01",
+      "v": 26523.2702,
+      "prevu": true
     }
   ],
-  "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 900 prévus au 3e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
+  "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 500 prévus au 4e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
   "source": "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site",
   "period": {
     "min": 2001,

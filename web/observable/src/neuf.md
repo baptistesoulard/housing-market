@@ -607,7 +607,9 @@ if (PV) display(html`<div class="hm-howto">
   partir de deux variations : l'élan des deux derniers trimestres et l'évolution de l'OAT 10 ans
   sur un an. La seconde est un Holt-Winters, qui prolonge la tendance (amortie) et la
   saisonnalité des réservations trimestrielles. Le résultat est une croissance : elle
-  s'applique au dernier chiffre de la série publiée ci-dessus.</p>
+  s'applique au dernier chiffre de la série publiée ci-dessus. Les chantiers vont un trimestre
+  plus loin quand il le faut pour atteindre la fin de l'année suivante ; les ventes, non : à cette
+  échéance, leur sens n'était juste qu'une fois sur deux.</p>
   <p><b>Les données.</b> L'enquête ECLN du SDES, dont la série brute remonte à 1995 pour la
   nouvelle construction, soit l'essentiel des réservations. La série corrigée des variations
   saisonnières de cette page ne commence qu'en 2017, trop courte pour estimer quoi que ce soit.

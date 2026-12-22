@@ -1412,3 +1412,20 @@ quatre trimestres. Prévision au 2026-12-16 : ~328 000 logements commencés sur 
 septembre 2027, contre 314 000 à fin septembre 2026 (fourchette 294 000-362 000). Banc :
 la logique de `forecast_neuf.prevoir(cols=COLS_CHANTIERS, ventes=…)` ; le script exploratoire
 n'est pas versionné (il se reconstruit de `forecast_neuf`).
+
+## 2026-12-22 — Les chantiers jusqu'à fin 2027
+
+Demande de Baptiste : que le neuf aille à la même échéance que l'ancien. Dernier trimestre complet
+T3 2026, donc cinq trimestres au lieu de quatre. Mesuré sur 54 millésimes, à cinq trimestres,
+même spécification (la sélection du 2026-12-16 couvrait déjà le bloc 13-18 mois) :
+
+| | erreur | reconduction | évitée | bon sens | avant 2020 | depuis |
+|---|---|---|---|---|---|---|
+| chantiers | 7,7 % | 11,5 % | 33 % | 72 % | +32 % | +33 % |
+| ventes | 12,9 % | 14,9 % | 13 % | 54 % | −11 % | +31 % |
+
+Décision (carte, « Chantiers seuls jusqu'à fin 2027 ») : les chantiers passent à cinq trimestres,
+les ventes restent à quatre. `horizon_chantiers` vise le 4e trimestre de l'année suivante, borné à
+4 et 5. La cinquième échéance du millésime T3 2026 est entrée à l'archive en direct datée du
+2026-12-22 ; les quatre lignes déjà publiées ne bougent pas. La FFB (275 000 en 2027) passe sous
+la fourchette, et l'écart se lit désormais à année civile égale.

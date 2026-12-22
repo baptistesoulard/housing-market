@@ -81,7 +81,8 @@ def construire_chantiers(frames: dict) -> dict | None:
     chant = fn.charger_chantiers()
     ventes = fn.charger_nc()["Reservations"]
     base = fn.construire(chant, fn.oat_trimestrielle(), fn.cumul4(chant),
-                         cols=fn.COLS_CHANTIERS, ventes=ventes)
+                         cols=fn.COLS_CHANTIERS, ventes=ventes,
+                         horizon=fn.horizon_chantiers(chant.index.max()))
     if base is None:
         return None
     for p in base["prevision"]:     # le trimestre est daté de son début, le cumul finit deux mois après
