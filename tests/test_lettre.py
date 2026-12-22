@@ -155,4 +155,9 @@ def test_le_modele_de_bienvenue_se_cree_une_fois_puis_se_met_a_jour(monkeypatch,
     envoyer_lettre.bienvenue()
     chemin, corps, methode = appels[-1]
     assert (chemin, methode) == (("/smtp/templates/9", "PUT") if deja else ("/smtp/templates", None))
-    assert L.MOT_BIENVENUE in corps["htmlContent"] and "{{ unsubscribe }}" in corps["htmlContent"]
+    assert L._insecables(L.MOT_BIENVENUE) in corps["htmlContent"] and "{{ unsubscribe }}" in corps["htmlContent"]
+
+
+def test_aucune_ligne_ne_commence_par_un_signe_de_ponctuation():
+    page = L._page("t", "p", '<p style="a: b">Elle a bougé : 8 % et 0,6 pt, 21,1 M m² « ici » !</p>')
+    assert '<p style="a: b">Elle a bougé\u00a0: 8\u00a0% et 0,6\u00a0pt, 21,1\u00a0M\u00a0m² «\u00a0ici\u00a0»\u00a0!</p>' in page

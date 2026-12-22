@@ -12,6 +12,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(_HERE, "..", ".."))
@@ -141,6 +142,16 @@ def _bouton(t: str, href: str) -> str:
             f'padding:11px 18px;border-radius:999px;text-decoration:none">{_e(t)}</a>')
 
 
+#: Les espaces qu'un retour à la ligne ne doit pas couper.
+_COLLEES = re.compile(r" (?=[:;!?%»])|(?<=«) |(?<=\d) (?=(?:pt|M)\b)|(?<=M) (?=m²)")
+
+
+def _insecables(corps: str) -> str:
+    """Espaces insécables dans le texte affiché, jamais dans les balises."""
+    return "".join(m if m.startswith("<") else _COLLEES.sub("\u00a0", m)
+                   for m in re.split(r"(<[^>]*>)", corps))
+
+
 def _page(titre: str, preheader: str, interieur: str) -> str:
     """Tables et styles en ligne : ce que les messageries affichent à peu près toutes."""
     return f"""<!DOCTYPE html>
@@ -151,7 +162,7 @@ def _page(titre: str, preheader: str, interieur: str) -> str:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:{BG};border:1px solid {BORD}">
 <tr><td style="padding:28px 24px;font-family:{SANS};font-size:16px;line-height:1.45;color:{INK};text-align:left">
-{interieur}
+{_insecables(interieur)}
 </td></tr></table></td></tr></table></body></html>"""
 
 
