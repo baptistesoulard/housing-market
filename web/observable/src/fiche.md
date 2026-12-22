@@ -25,6 +25,18 @@ const moisFr = (d) => { const t = d.toLocaleDateString("fr-FR", {month: "long", 
 
 <div class="hm-page-une" hidden></div>
 
+```js
+import {blocLettre} from "./components/lettre.js";
+// Au retour du lien de confirmation de la lettre, le bloc se montre en TÊTE de page : en bas,
+// sous la fiche, un nouvel abonné ne voit pas que son clic a pris.
+const confirmee = new URLSearchParams(location.search).get("lettre") === "confirmee";
+if (confirmee) {
+  const merci = blocLettre();
+  merci.classList.add("hm-fiche-ecran");
+  display(merci);
+}
+```
+
 <p class="hm-une hm-fiche-ecran">Le marché du logement en une page, pour votre comité de direction.</p>
 
 <p class="hm-lead-court hm-fiche-ecran">À imprimer ou à enregistrer en PDF : où en sont le crédit,
@@ -60,10 +72,11 @@ display(html`<article class="hm-fiche">
 ```
 
 ```js
-import {blocLettre} from "./components/lettre.js";
-const lettre = blocLettre();
-lettre.classList.add("hm-fiche-ecran");
-display(lettre);
+if (!confirmee) {
+  const lettre = blocLettre();
+  lettre.classList.add("hm-fiche-ecran");
+  display(lettre);
+}
 ```
 
 <style>
@@ -119,6 +132,7 @@ display(lettre);
   .hm-fiche { border: 0; padding: 0; max-width: none; margin: 0; gap: 13px; }
   /* La cellule du bloc d'inscription laisse sinon ses marges, et une page blanche. */
   .observablehq:has(> .hm-lettre) { display: none !important; }
+  .observablehq:has(> .hm-fiche) { margin: 0 !important; }
   /* Six marchés, deux scénarios et le pied tiennent sur UNE page A4. */
   .hm-fiche-table th, .hm-fiche-table td { padding: 0.35rem 0.8rem 0.35rem 0; }
   .hm-fiche-table td small { display: block; line-height: 1.2; }

@@ -330,7 +330,7 @@ _GLOBAUX = {
     "Event", "console", "URL", "document", "window", "fetch", "Promise", "RegExp",
     "parseFloat", "parseInt", "isNaN", "NaN", "undefined", "Boolean", "Error", "Symbol",
     "WeakMap", "Infinity", "FormData", "localStorage", "location", "navigator", "Blob",
-    "TextDecoder", "AbortController", "setTimeout",
+    "TextDecoder", "URLSearchParams", "AbortController", "setTimeout",
     "addEventListener", "removeEventListener",
 }
 
