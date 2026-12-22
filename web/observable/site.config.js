@@ -533,6 +533,25 @@ export function carteTableau(carte) {
     `<tbody>\n${lignes.join("\n")}\n</tbody>\n</table>`;
 }
 
+/** Titre, grand titre et description de « Prévisions comparées » : ils portent l'année la
+ *  plus lointaine que les repères publient (« prévisions immobilier 2027 », la recherche de
+ *  saison), lue dans le JSON à chaque build. Sans JSON, rien n'est remplacé. */
+export function metaComparees() {
+  const f = join(_dir, "src", "data", "comparaisons.json");
+  if (!existsSync(f)) return null;
+  const C = JSON.parse(readFileSync(f, "utf-8"));
+  const reperes = [...(C.comparables ?? []), ...(C.chantiers?.reperes ?? [])];
+  if (!reperes.length) return null;
+  const annee = Math.max(...reperes.map((r) => r.annee));
+  return {
+    title: `Prévisions immobilier ${annee} : ventes et chantiers comparés`,
+    h1: `Prévisions immobilier ${annee} comparées`,
+    description: `Prévisions immobilier ${annee} : ventes de logements anciens et mises en chantier ` +
+      `vues par ${[...new Set(reperes.map((r) => r.court))].join(", ")}, à côté de celles du Baromètre, ` +
+      "avec dates et sources.",
+  };
+}
+
 /** Les pages indexables, dans l'ordre du sitemap. */
 export const INDEXABLE = [...NAV.map(({path}) => path), ...DEP_PATHS];
 
@@ -551,6 +570,7 @@ export function pageMeta(path) {
   const dep = depMeta(clean);
   if (dep) return {path: clean, ...dep, ogImage: SITE.ogImage, url: SITE.url + clean};
   const entry = NAV.find((p) => p.path === clean);
+  const comparees = clean === "/previsions-comparees" ? metaComparees() : null;
   return {
     path: clean,
     // La 404 ne doit pas être indexée : elle répond pour n'importe quelle URL fausse,
@@ -559,8 +579,8 @@ export function pageMeta(path) {
     // Le libellé de navigation par défaut ; `seoTitle` prend le dessus quand la page
     // en déclare un (voir l'en-tête de NAV).
     title: !entry ? null : clean === "/previsions" ? titrePrevision(entry.seoTitle)
-      : (entry.seoTitle || entry.name),
-    description: entry ? entry.description : SITE.description,
+      : comparees?.title ?? (entry.seoTitle || entry.name),
+    description: comparees?.description ?? (entry ? entry.description : SITE.description),
     url: SITE.url + (clean === "/" ? "/" : clean),
   };
 }

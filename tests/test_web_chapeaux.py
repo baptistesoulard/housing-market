@@ -57,6 +57,14 @@ def test_les_previsions_comparees_viennent_du_json(tmp_path):
     assert "<table>" in html
 
 
+def test_les_previsions_comparees_visent_l_annee_des_reperes(tmp_path):
+    """Le titre et le grand titre portent l'année la plus lointaine publiée, jamais figée."""
+    html = _build(tmp_path, "previsions-comparees", fois=2)["previsions-comparees"]
+    C = _data("comparaisons")
+    annee = max(r["annee"] for r in C["comparables"] + C["chantiers"]["reperes"])
+    assert f"<title>Prévisions immobilier {annee} : ventes et chantiers comparés</title>" in html
+
+
 def test_les_titres_ne_sont_plus_suffixes_du_nom_long(tmp_path):
     pages = _build(tmp_path, "neuf", "404")
     for html in pages.values():

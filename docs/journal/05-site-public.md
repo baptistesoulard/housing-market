@@ -1655,3 +1655,12 @@ description des fiches départementales.
 - **Page Crédit** : notre 4,15 % (au plus tôt en mai 2027) à côté de BPCE (4,25 %, 3e trimestre),
   SAFTI (environ 4 %, mi-2027) et Crédit Logement (3,85 % en moyenne sur 2027). Le taux de Crédit
   Logement est déjà 0,25 pt au-dessus du nôtre au même mois : une note le dit.
+
+## 2026-12-22 — Prévisions comparées retitrée sur l'année des repères
+
+Search Console (21 septembre au 20 décembre) : très peu de clics, et la page ne portait ni
+« 2027 » ni « immobilier » au singulier, la recherche de saison. Le `<title>`, l'aperçu de
+partage, la description et le grand titre portent désormais l'année la plus lointaine que les
+repères publient (`site.config.js`, `metaComparees`), lue à chaque build, comme le titre de
+/previsions : rien à retoucher quand les prévisions 2028 sortiront. Adresse et libellé de menu
+inchangés. À relire dans Search Console vers février 2027, avec le reste.

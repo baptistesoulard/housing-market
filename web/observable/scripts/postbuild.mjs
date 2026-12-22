@@ -54,7 +54,7 @@ import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
 import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, enteteDep, casesDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
-import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument} from "../site.config.js";
+import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument, metaComparees} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
@@ -287,6 +287,16 @@ if (tableauPrev && existsSync(comparees)) {
     (_, debut, fin) => `${debut}\n${tableauPrev}\n${fin}`);
   if (apres !== html) await writeFile(comparees, apres);
   else console.warn("postbuild: previsions-comparees.html — marqueurs hm:comparatif introuvables");
+}
+
+// Le grand titre de la même page porte l'année, comme son <title> (metaComparees).
+const enTete = metaComparees();
+if (enTete && existsSync(comparees)) {
+  const html = await readFile(comparees, "utf-8");
+  // Le framework enveloppe le texte du <h1> dans un permalien : le motif le traverse.
+  const h1 = /(<h1[^>]*>(?:<a[^>]*>)?)Prévisions immobilières comparées((?:<\/a>)?<\/h1>)/;
+  if (h1.test(html)) await writeFile(comparees, html.replace(h1, (_, a, b) => `${a}${esc(enTete.h1)}${b}`));
+  else if (!html.includes(esc(enTete.h1))) console.warn("postbuild: previsions-comparees.html — <h1> introuvable");
 }
 
 // Les commentaires de travail des sources .md partent dans le HTML : on les retire du
