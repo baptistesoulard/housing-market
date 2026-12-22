@@ -134,7 +134,7 @@ export function chapeauEntete(chemin, lire) {
 /** Le tableau de la page « Prévisions comparées » : les repères de reperes.py (portés par
  *  previsions.json) face à la valeur du modèle pour la même échéance. */
 export function tableauComparatif(lire) {
-  const P = lire("previsions"), V = P?.verdict;
+  const P = lire("previsions"), V = P?.verdict?.fin_annee ?? P?.verdict;
   if (!V) return null;
   const reperes = [P.benchmark, P.benchmark_bpce, P.benchmark_safti].filter(Boolean);
   const C = lire("comparaisons")?.chantiers, E = C?.ecart, ffb = C?.reperes?.[0];

@@ -287,11 +287,8 @@ def test_la_page_de_methode_affiche_la_section_des_hypotheses_ecartees():
 def test_le_repere_de_taux_dit_sa_source_et_sa_date_de_releve():
     """Le repère analyste sur le taux de crédit, même discipline que celui des volumes.
 
-    Il est plus solide que le repère FNAIM sur un point : l'Observatoire Crédit Logement/CSA
-    PRODUIT la série que le site modélise, donc sa prévision porte exactement sur la même
-    grandeur — aucun écart de périmètre à expliquer. Il est plus fragile sur un autre : son
-    horizon ne recouvre pas celui que nos taux de marché publiés permettent de déterminer,
-    et la page doit le dire plutôt que de laisser croire à une comparaison terme à terme.
+    L'Observatoire Crédit Logement/CSA ne mesure pas la série que le site modélise (BCE, MIR) :
+    la note doit dire l'écart, sans quoi les deux niveaux se liraient terme à terme.
     """
     data = json.loads(PREVISIONS_JSON.read_text(encoding="utf-8"))
     if not data.get("available") or not data.get("benchmark_taux"):
@@ -300,7 +297,8 @@ def test_le_repere_de_taux_dit_sa_source_et_sa_date_de_releve():
     assert b.get("url", "").startswith("http"), "le repère de taux doit porter son lien"
     datetime.date.fromisoformat(b["releve_le"])
     assert 0 < b["valeur"] < 15, f"repère de taux invraisemblable : {b['valeur']}"
-    assert b.get("note"), "le décalage d'horizon doit être explicité"
+    datetime.date.fromisoformat(b["publie_le"])
+    assert "ne mesure pas" in b["note"] and "BCE" in b["note"], "l'écart de mesure doit être dit"
 
 
 def test_le_repere_bpce_dit_sa_source_son_scenario_et_sa_date_de_releve():

@@ -31,3 +31,18 @@ def test_la_page_publie_les_deux_echeances():
     assert f["horizon"] >= v["horizon"] and f["lo"] <= f["predicted"] <= f["hi"]
     assert f["from_value"] == v["from_value"]
     assert f["reliability"]["naive_mape"] is not None
+    assert f["target_month"] in f["sentence"] and "crédit inchangé" in f["sentence"]
+    assert not f["deux_lectures"] or f["deux_lectures"] != v["deux_lectures"]
+
+
+def test_les_titres_du_site_visent_tous_la_meme_echeance():
+    """Ancien, l'état du marché de l'accueil et les fiches départementales étaient restés au mois
+    du verdict quand les autres titres sont passés à la fin de l'année (audit du 2026-12-22)."""
+    lire = lambda n: json.loads((ROOT / f"web/observable/src/data/{n}.json").read_text(encoding="utf-8"))
+    v = lire("previsions")["verdict"]
+    mois = v["fin_annee"]["target_month"]
+    textes = [lire("ancien")["une"]["sous_titre"], lire("synthese")["resume"],
+              lire("departements")["verdict_national"]]
+    for t in textes:
+        assert v["target_month"] not in t, t
+    assert mois in textes[0] and mois in textes[2]

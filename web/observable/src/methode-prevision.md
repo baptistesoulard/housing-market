@@ -4,7 +4,7 @@ toc: true
 ---
 
 ```js
-import {multiLine, cardGrid, kpiCard, legendStatic, withCsvExport, filterYears, cadreGraphique, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP, d3, svg} from "./components/hm.js";
+import {multiLine, cardGrid, kpiCard, legendStatic, withCsvExport, filterYears, cadreGraphique, dernierPoint, nf0, nf1, fmtMonthFR, jourFR, Plot, TIP, d3, svg} from "./components/hm.js";
 import {series, donnees, ui, delta} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
@@ -23,10 +23,12 @@ const R = data.available ? data.rate : null;
 const T = data.available ? data.transactions : null;
 const P = data.available ? data.projection : null;
 const V = data.available ? data.verdict : null;
+const VF = V?.fin_annee ?? V;   // l'échéance des titres du site
 const B = data.available ? data.benchmark : null;
 const BB = data.available ? (data.benchmark_bpce ?? null) : null;
 const RG = data.available ? (data.regime ?? null) : null;
 const B2 = data.available ? data.benchmark_taux : null;
+const pct2 = (v) => `${v.toFixed(2).replace(".", ",")}\u00a0%`;
 const pct = (v) => nf1.format(v * 100) + " %";
 // La comparaison des modèles vit dans archive.json (page « Le modèle face au réel ») ;
 // cette page n'en lit que la phrase de statut. Elle était sur la page Prévision, trop
@@ -166,7 +168,9 @@ function schemaModele() {
   const OX = 278, OY = Y.credit, OW = 202, OH = Y.chom + CH - Y.credit;
   const ventes = synth.chart.rows.filter((r) => r.key === "transactions" && r.level_k != null && new Date(r.date) >= T0)
     .map((r) => [new Date(r.date), r.level_k]);
-  const tr = (V?.trajet ?? []).map((p) => [new Date(p.date), p.predicted / 1000, p.lo / 1000, p.hi / 1000]);
+  // Jusqu'à l'échéance des titres du site (verdict.fin_annee), comme les autres courbes.
+  const tr = (data.projection?.series ?? []).filter((p) => p.date.slice(0, 10) <= VF.target_date)
+    .map((p) => [new Date(p.date), p.predicted / 1000, p.lo / 1000, p.hi / 1000]);
   let sortie = svg``;
   if (ventes.length && tr.length) {
     const der = ventes.at(-1), fin = tr.at(-1);
@@ -178,7 +182,7 @@ function schemaModele() {
     const k = (v) => `${nf0.format(v)} k`;
     sortie = svg`<text x="${OX + 16}" y="${OY + 24}" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="${ui.subtle}">VENTES DE LOGEMENTS ANCIENS</text>
       <text x="${OX + 16}" y="${OY + 60}" font-size="30" class="hm-serif-svg" fill="${donnees.realise}">${k(der[1])}</text>
-      <text x="${OX + 16}" y="${OY + 86}" font-size="15" class="hm-serif-svg" font-style="italic" fill="${donnees.prevision}">→ ${k(fin[1])} en ${V.target_month}</text>
+      <text x="${OX + 16}" y="${OY + 86}" font-size="15" class="hm-serif-svg" font-style="italic" fill="${donnees.prevision}">→ ${k(fin[1])} ${/^fin /.test(VF.target_month) ? "" : "en "}${VF.target_month}</text>
       <path d="${d3.area().x((p) => xs(p[0])).y0((p) => ys(p[1])).y1((p) => ys(p[2]))(bande)}" fill="${donnees.fourchette}" opacity="0.14"></path>
       <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))(ventes)}" fill="none" stroke="${donnees.realise}" stroke-width="1.4" stroke-linejoin="round"></path>
       <path d="${d3.line().x((p) => xs(p[0])).y((p) => ys(p[1]))([der, ...tr])}" fill="none" stroke="${donnees.prevision}" stroke-width="1.4" stroke-dasharray="4 3"></path>
@@ -254,12 +258,13 @@ if (HB.length) {
 ```
 
 ```js
-// D'où vient la prévision en cours : la phrase générée du verdict (verdict.deux_lectures).
-if (V?.deux_lectures && V.direction !== "stable") {
-  const chiffre = `${V.change_pct < 0 ? "−" : "+"}${nf0.format(Math.abs(V.change_pct))} %`;
+// D'où vient la prévision en cours : la phrase générée du verdict (deux_lectures), à
+// l'échéance des titres du site.
+if (VF?.deux_lectures && VF.direction !== "stable") {
+  const chiffre = `${VF.change_pct < 0 ? "−" : "+"}${nf0.format(Math.abs(VF.change_pct))} %`;
   display(html`<section class="hm-ecran hm-ecran--bordure">
     <div><h2 class="hm-ecran-titre">D'où vient le ${chiffre} actuel</h2></div>
-    <p class="hm-ecran-texte">${V.deux_lectures}</p>
+    <p class="hm-ecran-texte">${VF.deux_lectures}</p>
   </section>`);
 }
 ```
@@ -450,7 +455,7 @@ const tauxPlot = () => {
       B2 && depuis([B2]).length ? Plot.dot([B2], {x: (d) => new Date(d.date), y: "valeur",
                     fill: series.violet, r: 5, stroke: "white", strokeWidth: 2}) : null,
       B2 && depuis([B2]).length ? Plot.text([B2], {x: (d) => new Date(d.date), y: "valeur",
-                    text: (d) => nf1.format(d.valeur) + " %", fill: series.violet,
+                    text: (d) => pct2(d.valeur), fill: series.violet,
                     dy: -12, fontWeight: 400}) : null,
       // L'étiquette de fin du RÉEL doit viser le dernier mois RÉELLEMENT observé, pas la
       // dernière ligne : depuis que la courbe brute se prolonge, les derniers points ont
@@ -482,10 +487,9 @@ const tauxPlot = () => {
         x: (d) => new Date(d.date), y: "valeur", ...TIP,
         title: (d) => [
           d.source,
-          `Anticipation : ${nf1.format(d.valeur)} % à l'horizon ${d.horizon}`,
-          `Relevé le ${d.releve_le}`,
-          "Horizon plus lointain que le nôtre :",
-          "les deux se complètent, elles ne portent pas sur le même mois.",
+          `Anticipation : ${pct2(d.valeur)}, ${d.horizon}`,
+          `Publié le ${jourFR(d.publie_le)}`,
+          "Mesure différente de la courbe : voir le texte dessous.",
         ].join("\n"),
       })) : null,
     ].filter(Boolean),
@@ -595,8 +599,8 @@ if (R && R.projected.length) display(html`<div class="hm-note">
   hypothèse de marché n'entre dans ce chiffre — seulement des taux déjà publiés et le délai
   mesuré.</p>
   ${B2 ? html`<p class="hm-caption">Pour situer : ${B2.source} anticipe
-  <b>${nf1.format(B2.valeur)} %</b> à l'horizon ${B2.horizon}. ${B2.note}
-  (Relevé le ${B2.releve_le}.)</p>` : ""}
+  <b>${pct2(B2.valeur)}</b> ${B2.horizon}. ${B2.note}
+  (Publié le ${jourFR(B2.publie_le)}, <a href="${B2.url}">source</a>.)</p>` : ""}
 </div>`);
 ```
 

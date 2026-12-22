@@ -61,7 +61,7 @@ ${courbeNeuf}
 <p class="hm-duo-note">Sur douze mois. En pointillé, la prévision et sa fourchette ; rond creux, le scénario où le crédit suit les taux de marché. Les axes ne partent pas de zéro.</p>
 <details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
 <p>Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
-<p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici juin 2027.</p>
+<p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
 <!-- hm:reponse:fin -->

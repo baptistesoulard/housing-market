@@ -112,12 +112,21 @@ def _fin_annee(series: list[dict], horizon: int, base: float, horizons: pd.DataF
     rang, label = rang_fin_annee(series, horizon)
     s = series[rang - 1]
     change = (s["predicted"] / base - 1) * 100
-    return {"horizon": rang, "target_month": label,
-            "target_date": pd.Timestamp(s["date"]).strftime("%Y-%m-%d"),
-            "direction": _sens(change), "change_pct": round(change, 1),
-            "from_value": int(round(base)), "predicted": int(round(s["predicted"])),
-            "lo": int(round(s["lo"])), "hi": int(round(s["hi"])),
-            "reliability": _fiabilite(horizons, rang), "pourquoi": engine.decomposition(rang)}
+    f = {"horizon": rang, "target_month": label,
+         "target_date": pd.Timestamp(s["date"]).strftime("%Y-%m-%d"),
+         "direction": _sens(change), "change_pct": round(change, 1),
+         "from_value": int(round(base)), "predicted": int(round(s["predicted"])),
+         "lo": int(round(s["lo"])), "hi": int(round(s["hi"])),
+         "reliability": _fiabilite(horizons, rang), "pourquoi": engine.decomposition(rang)}
+    f["deux_lectures"] = deux_lectures(f)
+    ent = lambda v: f"{arrondi_millier(v):,}".replace(",", " ")
+    # Pour les pages qui citent la prévision d'une phrase (fiches départementales, robots).
+    f["sentence"] = f"D'ici {label}, le marché des logements anciens " + (
+        f"devrait rester à peu près stable, autour de {ent(s['predicted'])} ventes sur douze mois."
+        if f["direction"] == "stable" else
+        f"devrait {'progresser' if change > 0 else 'reculer'} d'environ {abs(change):.0f} %, en passant "
+        f"de {ent(base)} à {ent(s['predicted'])} ventes sur douze mois, à taux de crédit inchangé.")
+    return f
 
 
 def _verdict(projection: dict, con) -> dict | None:

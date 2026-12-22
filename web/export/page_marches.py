@@ -622,8 +622,10 @@ def _prevision_ancien(con) -> dict | None:
     v = partage(con)
     if not v or not v.get("trajet"):
         return None
-    return {"target_month": v["target_month"], "trajet": v["trajet"],
-            "change_pct": v.get("change_pct"), "chemin": "/previsions"}
+    # Le sous-titre vise l'échéance des titres du site (`fin_annee`), comme la courbe de la page.
+    f = v.get("fin_annee") or v
+    return {"target_month": f["target_month"], "trajet": v["trajet"],
+            "change_pct": f.get("change_pct"), "chemin": "/previsions"}
 
 
 def _phrase_decomposition(d, surface_lib):

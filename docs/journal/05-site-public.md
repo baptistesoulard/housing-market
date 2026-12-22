@@ -1612,3 +1612,26 @@ Maquette « fin 2027 » validée par Baptiste (« Go », en réponse à la quest
 - **Neuf raccourcie** : un seul graphique de tête, trois blocs (ce qui est prévu, le rythme qui
   ralentit, la FFB), les régions, les m², les ventes ; le reste replié avec ses ancres.
 - **Fiche en PDF** : la ligne ajoutée la faisait passer à deux pages, l'impression est resserrée.
+
+## 2026-12-22 — Troisième audit du jour : corrections 1 à 5
+
+« Go pour tout » sur 8 points ; 6 à 8 (titre « −8 à −10 % », fiche départementale, page Crédit)
+passent par une maquette.
+
+- **Fin 2027, suite** : le sous-titre de l'Ancien, le schéma et « D'où vient le −x % » de la
+  Méthode, l'état du marché de l'accueil et la phrase nationale des fiches étaient restés à juin
+  2027. `fin_annee` porte maintenant sa phrase et ses « deux lectures » (testé).
+- **Résumé des 101 fiches** : la tendance des chantiers sur un an avant leur niveau. Celui du Rhône
+  disait « 30 % en dessous » sans dire « 52 % de plus que les douze mois précédents ».
+- **Accessibilité** (axe-core, 16 pages, première fois) : agrandissement rendu possible
+  (`maximum-scale` du framework retiré au build), curseurs de Prévision nommés, liens des cartes et
+  des nuages nommés. Restent deux défauts du framework et de Plot (`list`, `aria-label` sur les
+  groupes SVG), sans effet connu pour un lecteur d'écran.
+- **Repère de taux** : l'Observatoire Crédit Logement ne publie pas la série que le site modélise,
+  contrairement à ce qu'écrivaient la page Méthode et `reperes.py`. La nôtre est celle de la BCE,
+  sur les crédits signés : 3,23 % en octobre 2026, contre 3,48 % pour l'Observatoire, qui est à
+  3,66 % en novembre. Prévision relevée : 3,85 % en moyenne sur 2027 (15 octobre 2026, relevé de
+  presse ; un autre article dit 3,80 %), au lieu de 3,95 % fin 2027 (janvier).
+- **Textes** : parts du recul en pourcentage quand la fraction simple tombe à plus de 3 points,
+  journal sans « vent favorable → neutre », dates en toutes lettres, liste des prévisions passées
+  repliée, description de l'accueil pour Google.

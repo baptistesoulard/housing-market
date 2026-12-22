@@ -773,7 +773,8 @@ def _resume(f: dict, pill_ancien: str, pill_fin: str) -> str:
     phrase = f"Aujourd'hui, {ancien}, {neuf} et {credit}."
     # Le présent ne doit pas contredire sans le dire la projection affichée au-dessus :
     # quand le modèle va dans l'autre sens que l'état des ventes, la phrase le nomme.
-    verdict = f.get("verdict")
+    # À l'échéance des titres (`fin_annee`), la même que le chiffre du dessus.
+    verdict = (f.get("verdict") or {}).get("fin_annee") or f.get("verdict")
     if verdict and verdict["direction"] == "baisse" and pill_ancien != "down":
         phrase += f" Le modèle prévoit pourtant un repli d'ici {verdict['target_month']}."
     elif verdict and verdict["direction"] == "hausse" and pill_ancien != "up":

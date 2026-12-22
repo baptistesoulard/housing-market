@@ -386,27 +386,29 @@ REFUTATIONS = [
 ECARTS_LONGS = {"refermes": True, "mesure_le": "2026-12-07"}
 
 
-#: Repère analyste pour le TAUX DE CRÉDIT. Plus solide que le repère FNAIM des volumes :
-#: l'Observatoire Crédit Logement/CSA est le PRODUCTEUR de la série que ce site modélise,
-#: donc sa prévision porte exactement sur la même grandeur — aucun écart de périmètre à
-#: expliquer, contrairement aux 0,6 % qui séparent les volumes Notaires de la série IGEDD.
+#: Repère analyste pour le TAUX DE CRÉDIT : l'Observatoire Crédit Logement/CSA (Michel
+#: Mouillart), point de conjoncture du 3e trimestre 2026, relevé dans la presse.
 #:
-#: Le calendrier, en revanche, ne se recouvre PAS : notre projection sans hypothèse s'arrête
-#: à l'horizon du délai de répercussion (~7 mois), la leur porte sur fin 2027. Les deux se
-#: complètent, elles ne se comparent pas au même mois — et la page doit le dire.
+#: Ce n'est PAS la série du site, contrairement à ce qui s'écrivait ici jusqu'au 2026-12-22 :
+#: le site modélise le taux des crédits signés (statistiques MIR de la BCE), l'Observatoire
+#: mesure le taux nominal des prêts qu'il garantit. En octobre 2026 : 3,23 % contre 3,48 %.
+#: La sienne réagit plus tôt. `observe` porte cet écart, que la note publiée dit.
 #:
 #: Saisi à la main, donc daté et testé comme BENCHMARK_FNAIM.
 BENCHMARK_TAUX = {
     "source": "Observatoire Crédit Logement / CSA",
-    "url": "https://lobservatoire.creditlogement.fr/",
-    "horizon": "fin 2027",
-    # Date exploitable, pour que le graphique puisse POSER le repère au bon endroit plutôt
-    # que de le laisser en note. Décembre 2027 : « fin 2027 » au sens de leur publication.
-    "date": "2027-12-01",
-    "valeur": 3.95,
-    "releve_le": "2026-08-24",
-    "note": ("L'Observatoire produit la série même que ce site modélise : sa prévision "
-             "porte donc exactement sur la même grandeur. Elle vise fin 2027, au-delà de "
-             "l'horizon que nos seuls taux de marché publiés permettent de déterminer — "
-             "les deux se complètent plutôt qu'elles ne se comparent."),
+    "court": "Crédit Logement",
+    "url": "https://www.trouver-un-logement-neuf.com/immobilier-infos/acheter-en-2027-encore-plus-difficile-11527.html",
+    "horizon": "en moyenne sur 2027",
+    # Une moyenne annuelle se pose au milieu de l'année.
+    "date": "2027-07-01",
+    "valeur": 3.85,
+    "publie_le": "2026-10-15",
+    "releve_le": "2026-12-22",
+    "observe": [{"date": "2026-10-01", "valeur": 3.48}, {"date": "2026-11-01", "valeur": 3.66}],
+    "observe_url": "https://lobservatoire.creditlogement.fr/publications/analyse-marche-immobilier-novembre-2026",
+    "note": ("Avec des pointes proches de 4 % au printemps et à l'été. L'Observatoire ne mesure pas "
+             "la même chose que ce site : le taux des prêts qu'il garantit, hors assurance (3,48 % "
+             "en octobre 2026, 3,66 % en novembre), quand la série modélisée ici est celle de la "
+             "BCE, sur les crédits signés (3,23 % en octobre)."),
 }

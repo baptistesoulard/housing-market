@@ -28,11 +28,6 @@ from commun import milliers
 #: Nombre d'entrées datées conservées (une par publication qui a changé quelque chose).
 GARDER = 30
 
-#: « neutre » et non « stable » : le pilier du neuf l'est aussi quand les chantiers montent
-#: sans les permis, et « chantiers en hausse (→ stable) » se contredisait.
-_PASTILLE = {"up": "vent favorable", "flat": "neutre", "down": "vent contraire"}
-
-
 def _fraicheur(synth: dict | None) -> dict:
     """{ce que la source compte: dernier point publié}, depuis « libellé : valeur »."""
     out = {}
@@ -140,8 +135,7 @@ def evenements(avant_synth: dict | None, apres_synth: dict,
     for p in apres_synth.get("pillars") or []:
         a = avant_p.get(p["key"])
         if a and a.get("status") != p.get("status"):
-            lignes.append(f"{p['label']} : {p['word']} "
-                          f"({_PASTILLE.get(a['status'], '?')} → {_PASTILLE.get(p['status'], '?')}).")
+            lignes.append(f"{p['label']} : {p['word']}.")
     return lignes
 
 

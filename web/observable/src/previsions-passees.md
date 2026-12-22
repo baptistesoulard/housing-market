@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import {cardGrid, kpiCard, multiLine, withCsvExport, cadreGraphique, enParagraphes, legendStatic, dernierPoint, nf0, nf1, fmtMonthFR, Plot, TIP} from "./components/hm.js";
+import {cardGrid, kpiCard, multiLine, withCsvExport, cadreGraphique, enParagraphes, legendStatic, dernierPoint, nf0, nf1, fmtMonthFR, jourFR, Plot, TIP} from "./components/hm.js";
 import {series, donnees, delta, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 const A = await FileAttachment("./data/archive.json").json();
@@ -154,14 +154,20 @@ const choix = [
 // le nuage, et se lisent au survol (vignette au nom du millésime).
 // Ctrl/Cmd + clic pour en ajouter ; aucun = tout le faisceau.
 const COULEURS_SPOT = [series.blue, series.violet, series.gold];
-const spot = view(Inputs.select(choix.map((c) => c.key), {
-  label: "Mettre en avant des millésimes (Ctrl/Cmd + clic)",
+const spotInput = Inputs.select(choix.map((c) => c.key), {
+  label: "Mois de la prévision (Ctrl/Cmd + clic pour en choisir plusieurs)",
   multiple: true, size: 5,
   format: (k) => {
     const c = choix.find((x) => x.key === k);
     return moisFR(c.vintage) + (c.kind === "archive" ? " (publiée en direct)" : "");
   },
-}));
+});
+// Repliée : plus de deux cents mois ne se lisent pas, ils se cherchent.
+display(html`<details class="hm-howto"><summary>Mettre en avant une ou plusieurs prévisions passées</summary>${spotInput}</details>`);
+```
+
+```js
+const spot = Generators.input(spotInput);
 ```
 
 ```js
@@ -357,7 +363,7 @@ display(html`<section class="hm-ecran">
     ${ligneChiffre("Mois déjà jugés", nf0.format(LIVE.n_evaluated), LIVE_BILAN ? `horizons de 1 à ${LIVE_BILAN.hMax} mois` : "confrontés au réalisé")}
     ${ligneChiffre("Millésimes rétro-simulés", nf0.format(RETRO.n_vintages), `${nf0.format(RETRO.n_evaluated)} mois jugés`)}
   </div>
-  <figcaption>${A.current ? html`Prévision en cours, enregistrée le ${A.current.run_date} sur
+  <figcaption>${A.current ? html`Prévision en cours, enregistrée le ${jourFR(A.current.run_date)} sur
     les données arrêtées à ${A.current.vintage_label} : de ${nf0.format(A.current.points[0].predicted)}
     ventes en ${fmtMonthFR(new Date(A.current.points[0].date))} à
     ${nf0.format(A.current.points.at(-1).predicted)} en ${fmtMonthFR(new Date(A.current.points.at(-1).date))}.`
@@ -409,7 +415,7 @@ const CMP_TRAJ = CMP ? CMP.trajectoires.map((t) => {
 ```
 
 ```js
-if (CMP) display(html`<div class="hm-meta">Mesuré le ${CMP.mesure_le} sur
+if (CMP) display(html`<div class="hm-meta">Mesuré le ${jourFR(CMP.mesure_le)} sur
   ${nf0.format(CMP.n_vintages)} millésimes, de ${moisFR(CMP.first_vintage)} à
   ${moisFR(CMP.last_vintage)}. Erreur moyenne en %, par plage d'horizon comptée depuis le
   dernier mois de données publié ; entre parenthèses, l'erreur évitée par rapport à la

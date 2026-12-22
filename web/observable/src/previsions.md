@@ -90,7 +90,7 @@ const plusMois = (iso, n) => {
 function partEnMots(p) {
   const F = [[1 / 4, "un quart"], [1 / 3, "un tiers"], [1 / 2, "la moitié"],
              [2 / 3, "deux tiers"], [3 / 4, "les trois quarts"]];
-  const proche = F.find(([v]) => Math.abs(v - p) <= 0.05);
+  const proche = F.find(([v]) => Math.abs(v - p) <= 0.03);
   return proche ? proche[1] : `${nf0.format(p * 100)} %`;
 }
 const moisCourt = d3.utcFormat("%b %Y");   // « sept. 2026 » (locale française posée par hm.js)
@@ -377,6 +377,9 @@ const tauxInput = base ? Inputs.range([2, 5], {label: "Taux du crédit immobilie
   step: 0.01, value: r01(base.rate_now)}) : null;
 const chomInput = base ? Inputs.range([6.5, 11], {label: "Taux de chômage (%)",
   step: 0.1, value: r1(base.unemployment)}) : null;
+// Le libellé ne nomme que la case du nombre : le curseur, à côté, prend le même.
+for (const [entree, nom] of [[tauxInput, "Taux du crédit immobilier, en %"], [chomInput, "Taux de chômage, en %"]])
+  entree?.querySelector('input[type="range"]')?.setAttribute("aria-label", nom);
 // Une liste déroulante plutôt que cinq boutons radio : sur téléphone, les cinq crans
 // passaient sur trois lignes, et le libellé se retrouvait loin de son réglage.
 const envieInput = base ? Inputs.select(ENVIES, {label: "Envie d'acheter des ménages",

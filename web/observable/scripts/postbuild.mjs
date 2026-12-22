@@ -94,6 +94,8 @@ for (const file of pages) {
   let after = before;
   // `<html>` nu uniquement : si un attribut lang est déjà là, on ne le touche pas.
   after = after.replace(/<html>/i, `<html lang="${SITE.lang}">`);
+  // Le framework interdit l'agrandissement au doigt (maximum-scale=1) : on le rend.
+  after = after.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1/i, "$1");
   if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);

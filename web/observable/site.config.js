@@ -154,8 +154,8 @@ export const SITE = {
   // ~155 caractères : au-delà, Google tronque et LinkedIn coupe l'aperçu. Le propos
   // long tient dans le corps de la page d'accueil, pas dans la balise.
   description:
-    "Baromètre du marché immobilier français : construction neuve, ventes dans " +
-    "l'ancien, prix, financement et prévision des transactions. Données publiques.",
+    "Où va le marché du logement ? Prévision des ventes et des chantiers, crédit, prix et " +
+    "non résidentiel, pour les professionnels du bâtiment. Données publiques.",
   locale: "fr_FR",
   lang: "fr",
   // Le nom vient de AUTHOR : deux copies d'un nom propre finissent par diverger.
@@ -446,13 +446,17 @@ function _logementsPhrase(dep) {
   if (!lg || !Array.isArray(lg.com) || lg.com[0] == null || !lg.date) return "";
   const mois = `${_MOIS[Number(lg.date.slice(5, 7)) - 1]} ${lg.date.slice(0, 4)}`;
   let t = ` Sur les douze mois jusqu'à ${mois}, ${_fr(lg.com[0])} logements y ont été mis en chantier`;
-  if (lg.ind != null && lg.com[0] > 0) t += `, dont ${_fr(100 * lg.ind / lg.com[0])} % de maisons individuelles`;
-  const ref = lg.com[2];
-  if (ref) {
-    const e = (lg.com[0] / ref - 1) * 100;
-    t += Math.abs(e) < 0.5 ? ", au niveau de la moyenne 2010-2019"
-      : ` (${_fr(Math.abs(e))} % ${e > 0 ? "au-dessus" : "en dessous"} de la moyenne 2010-2019)`;
-  }
+  // La tendance ET le niveau : le niveau seul disait « 30 % en dessous » d'un département où
+  // les chantiers venaient de bondir (audit du 2026-12-22).
+  const [an, ref] = [lg.com[1], lg.com[2]].map((v) => v ? (lg.com[0] / v - 1) * 100 : null);
+  const plat = (e) => Math.abs(e) < 0.5;
+  const suite = [];
+  if (an != null) suite.push(plat(an) ? "autant que les douze mois précédents"
+    : `${_fr(Math.abs(an))} % de ${an > 0 ? "plus" : "moins"} que les douze mois précédents`);
+  if (ref != null) suite.push(plat(ref) ? "au niveau de la moyenne 2010-2019"
+    : `${_fr(Math.abs(ref))} % ${ref > 0 ? "au-dessus" : "en dessous"} de la moyenne 2010-2019`);
+  if (suite.length) t += ` : ${suite.join(an != null && ref != null && !plat(an) && !plat(ref) && an > 0 !== ref > 0 ? ", mais " : " et ")}`;
+  if (lg.ind != null && lg.com[0] > 0) t += `. Les maisons individuelles en font ${_fr(100 * lg.ind / lg.com[0])} %`;
   return t + ".";
 }
 

@@ -11080,7 +11080,9 @@
         "resorption": -54906.5529,
         "part_court_terme": 0.0,
         "ecart_depuis": "2025-06-01"
-      }
+      },
+      "deux_lectures": "Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.",
+      "sentence": "D'ici fin 2027, le marché des logements anciens devrait reculer d'environ 8 %, en passant de 947 000 à 870 000 ventes sur douze mois, à taux de crédit inchangé."
     }
   },
   "benchmark": {
@@ -11261,12 +11263,25 @@
   ],
   "benchmark_taux": {
     "source": "Observatoire Crédit Logement / CSA",
-    "url": "https://lobservatoire.creditlogement.fr/",
-    "horizon": "fin 2027",
-    "date": "2027-12-01",
-    "valeur": 3.95,
-    "releve_le": "2026-08-24",
-    "note": "L'Observatoire produit la série même que ce site modélise : sa prévision porte donc exactement sur la même grandeur. Elle vise fin 2027, au-delà de l'horizon que nos seuls taux de marché publiés permettent de déterminer — les deux se complètent plutôt qu'elles ne se comparent."
+    "court": "Crédit Logement",
+    "url": "https://www.trouver-un-logement-neuf.com/immobilier-infos/acheter-en-2027-encore-plus-difficile-11527.html",
+    "horizon": "en moyenne sur 2027",
+    "date": "2027-07-01",
+    "valeur": 3.85,
+    "publie_le": "2026-10-15",
+    "releve_le": "2026-12-22",
+    "observe": [
+      {
+        "date": "2026-10-01",
+        "valeur": 3.48
+      },
+      {
+        "date": "2026-11-01",
+        "valeur": 3.66
+      }
+    ],
+    "observe_url": "https://lobservatoire.creditlogement.fr/publications/analyse-marche-immobilier-novembre-2026",
+    "note": "Avec des pointes proches de 4 % au printemps et à l'été. L'Observatoire ne mesure pas la même chose que ce site : le taux des prêts qu'il garantit, hors assurance (3,48 % en octobre 2026, 3,66 % en novembre), quand la série modélisée ici est celle de la BCE, sur les crédits signés (3,23 % en octobre)."
   },
   "period": {
     "min": 2001,

@@ -207,6 +207,7 @@ def build_departements(con) -> int:
     # que previsions.json (236 Ko) chargé par 101 pages. Le site ne régionalise pas sa
     # prévision : la fiche dit que ce chiffre est national.
     verdict = partage(con)
+    verdict = (verdict or {}).get("fin_annee") or verdict      # l'échéance des titres du site
     if verdict and verdict.get("sentence"):
         index["verdict_national"] = verdict["sentence"]
     dispo = {d["code"]: d for d in q.dvf_departements(con)}

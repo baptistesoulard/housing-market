@@ -593,6 +593,20 @@ export function formatMesure(unite) {
   }
 }
 
+/** « 2026-12-15 » → « 15 décembre 2026 » (une date du jour, sans décalage de fuseau). */
+export const jourFR = (iso) => new Intl.DateTimeFormat("fr-FR",
+  {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+
+/** Un nom pour chaque lien d'un graphique : un lecteur d'écran n'annonçait que « lien », cent
+ *  fois. `noms` : [adresse, texte], dont les deux premières lignes servent. */
+function nommerLiens(plot, noms) {
+  const parAdresse = new Map(noms.map(([h, t]) => [h, t.split("\n").slice(0, 2).join(" : ")]));
+  for (const a of plot.querySelectorAll("a")) {
+    const nom = parAdresse.get(a.getAttribute("href") ?? a.getAttributeNS("http://www.w3.org/1999/xlink", "href"));
+    if (nom) a.setAttribute("aria-label", nom);
+  }
+}
+
 /** Le rang d'un département, dit comme sur sa propre page. `p` = part des AUTRES
  *  départements renseignés strictement en dessous (percent_rank, 0-100). */
 export function positionRang(p) {
@@ -688,6 +702,7 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
     ],
   });
   plot.insertBefore(hachures(motif), plot.firstChild);
+  nommerLiens(plot, geo.features.map((f) => [href(f.properties.code), titre(f)]));
   // Le département sous le pointeur ou le doigt : `survol(code)`, ou `survol(null)` en sortant.
   if (survol) plot.addEventListener("input", () => survol(plot.value?.properties?.code ?? null));
   const legende = Plot.legend({color: echelle, label: mesure.label, tickFormat: fmt,
@@ -748,7 +763,8 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
                                    xLog = false, yLog = false,
                                    href = (code) => `/departement/${code}`}) {
   const nommes = points.filter((d) => etiquettes.includes(d.code));
-  return Plot.plot({
+  const titre = (d) => `${d.nom} (${d.code})\n${xLabel} : ${fmtX(d.x)}\n${yLabel} : ${fmtY(d.y)}`;
+  const plot = Plot.plot({
     // marginRight : une étiquette de département au bord droit (Paris, la Creuse) serait
     // rognée sans elle.
     width, height, marginLeft: 56, marginBottom: 44, marginRight: 72,
@@ -766,13 +782,13 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
                                                  strokeWidth: 2, ci: 0}) : null,
       Plot.dot(points, {x: "x", y: "y", r: 4, fill: series.blue, fillOpacity: 0.8,
                         stroke: "#FFFFFF", strokeWidth: 1, href: (d) => href(d.code),
-                        title: (d) => `${d.nom} (${d.code})\n${xLabel} : ${fmtX(d.x)}\n` +
-                                      `${yLabel} : ${fmtY(d.y)}`,
-                        tip: {...TIP}}),
+                        title: titre, tip: {...TIP}}),
       Plot.text(nommes, {x: "x", y: "y", text: "nom", dx: 7, textAnchor: "start",
                          fontSize: 14, fill: ui.muted}),
     ],
   });
+  nommerLiens(plot, points.map((d) => [href(d.code), titre(d)]));
+  return plot;
 }
 
 // --- Lignes de marché (maquette « Quatre pages plus directes », validée le 2026-12-14) ---
