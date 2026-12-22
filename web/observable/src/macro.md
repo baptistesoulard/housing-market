@@ -1,5 +1,5 @@
 ---
-title: Crédit & conjoncture
+title: Crédit et conjoncture
 toc: false
 ---
 
@@ -25,7 +25,7 @@ const T = macro.titres ?? {};
 display(picto("credit", {taille: 64, classe: "hm-picto hm-picto-tete"}));
 ```
 
-# Crédit & conjoncture
+# Crédit et conjoncture
 
 <div class="hm-page-une" hidden></div>
 

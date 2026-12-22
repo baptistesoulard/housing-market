@@ -9,6 +9,7 @@ import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
         nf0, nf1, fmtMonthFR, TIP, Plot, picto} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
 import {series, ui, donnees} from "./components/theme.js";
+import {courbeComparee, finsChantiers, legendeComparee, rythmeMensuel, mille} from "./components/comparaisons.js";
 const neuf = await FileAttachment("./data/neuf.json").json();
 const cad = await FileAttachment("./data/synthese_cadrans.json").json();
 const U = cad.pages?.neuf ?? {};
@@ -19,6 +20,7 @@ const e = neuf.ecln;
 // Prévision des ventes (forecast_neuf.py) : absente tant que le modèle n'est pas estimable.
 const PV = await FileAttachment("./data/neuf_prevision.json").json().catch(() => null);
 const PC = await FileAttachment("./data/neuf_chantiers_prevision.json").json().catch(() => null);
+const CH = (await FileAttachment("./data/comparaisons.json").json()).chantiers;
 ```
 
 <!--
@@ -114,24 +116,39 @@ if (TR) display(html`<section class="hm-ecran">
 </section>`);
 ```
 
+<div id="prevision-chantiers"></div>
+
 ```js
 // La prévision des mises en chantier : portée par les ventes (qui les précèdent) et par les taux.
-if (PC) display(html`<section class="hm-ecran" id="prevision-chantiers">
+// Une seule phrase d'erreur ici ; les tableaux de fiabilité sont sous « Aller plus loin ».
+const phraseErreur = (P) => { const f = P.fiabilite.find((x) => x.plage.startsWith("7")); return f ? html`<p><strong>À cette
+  échéance, l'erreur moyenne est de ${nf1.format(f.erreur)}&nbsp;%</strong>, contre ${nf1.format(f.erreur_naive)}&nbsp;% en
+  reconduisant le dernier chiffre.</p>` : ""; };
+const FFB = CH?.reperes[0] ?? null;
+if (PC && CH) display(html`<section class="hm-ecran">
   <div><h2 class="hm-ecran-titre">${PC.titre}</h2>
     <p>${PC.moteur}${PC.dernier_mois ? ` ${PC.dernier_mois}` : ""}</p>
-    <p>C'est une prévision statistique : elle prolonge la saisonnalité et l'inertie des
-    chantiers, et y ajoute ce que disent les ventes de logements neufs, qui les précèdent, et
-    les taux. Les permis, eux, ne les précèdent pas dans cette série.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Comment elle est construite →</a></div>
-  <figure>${courbePrevision(PC, Math.min(width, 620), {
-    titre: "Logements commencés sur douze mois, et prévision",
-    sousTitre: "Mises en chantier, cumul de quatre trimestres · France",
-    yLabel: "Logements commencés sur douze mois", fichier: "neuf-prevision-chantiers", depuis: "2013-01-01"})}</figure>
+    ${phraseErreur(PC)}
+    ${FFB ? html`<p>La <a href=${FFB.url}>${FFB.court}</a> attend ${mille(FFB.lo)} pour l'année ${FFB.annee}.
+      <a href="./previsions-comparees">Pourquoi cet écart</a></p>` : ""}
+    <a class="hm-lien-fort" href="#aller-plus-loin">Jusqu'où s'y fier, comment elle est construite →</a></div>
+  <figure>${resize((w) => courbeComparee(CH, w, {depuis: "2019-01-01", height: 330, repereDessous: true, fins: finsChantiers(CH),
+      fichier: "neuf-prevision-chantiers", aria: "Logements commencés sur douze mois, prévision du Baromètre et chiffre de la FFB"}))}
+    ${legendeComparee({reperes: Boolean(FFB)})}
+    <figcaption>Logements commencés, cumul de douze mois · ${PC.source}</figcaption></figure>
 </section>`);
 ```
 
 ```js
-if (PC) display(fiabilitePrevision(PC, "quatre trimestres"));
+// Le rythme MENSUEL derrière le cumul (demande de Baptiste, 2026-12-22) : un plateau sur douze
+// mois peut cacher des mois qui ralentissent déjà.
+if (CH?.mensuel?.length) display(html`<section class="hm-ecran" id="rythme-mensuel">
+  <div><h2 class="hm-ecran-titre">${CH.phrase_mensuel.split(". ")[0].replace(/\.$/, "")}.</h2>
+    <p>${CH.phrase_mensuel.split(". ").slice(1).join(". ")} La prévision porte sur le cumul&nbsp;; le
+    rythme de chaque trimestre s'en déduit, il est donc moins sûr que le cumul lui-même.</p></div>
+  <figure>${resize((w) => rythmeMensuel(CH, w))}
+    <figcaption>Logements commencés par mois, moyenne du trimestre · SIT@DEL (SDES), CVS-CJO ; calcul du site</figcaption></figure>
+</section>`);
 ```
 
 ```js
@@ -146,41 +163,15 @@ if (e) display(html`<section class="hm-ecran">
 ```
 
 ```js
-// La prévision des ventes : cumul de quatre trimestres, fourchette à 80 %, jusqu'où s'y fier.
+// La prévision des ventes : cumul de quatre trimestres, fourchette à 80 %.
 // Titre, moteur et chiffres GÉNÉRÉS (neuf_prevision.json) ; le texte autour ne dit aucun chiffre.
 if (PV) display(html`<section class="hm-ecran" id="prevision-ventes">
   <div><h2 class="hm-ecran-titre">${PV.titre}</h2>
     <p>${PV.moteur}</p>
-    <p>C'est une prévision statistique, pas un tableau de bord du marché : elle prolonge
-    la saisonnalité et l'inertie des réservations et y ajoute l'effet des taux. Elle ne voit
-    ni une réforme des aides ni un choc qui ne passerait pas par le crédit.</p>
-    <a class="hm-lien-fort" href="#aller-plus-loin">Comment elle est construite →</a></div>
+    ${phraseErreur(PV)}
+    <a class="hm-lien-fort" href="#aller-plus-loin">Jusqu'où s'y fier, comment elle est construite →</a></div>
   <figure>${courbePrevisionVentes(Math.min(width, 620))}</figure>
 </section>`);
-```
-
-```js
-// Jusqu'où s'y fier : l'erreur de la rétro-simulation face à la reconduction du dernier chiffre.
-const fiabilitePrevision = (P, unite) => html`<div class="hm-prevision-fiabilite">
-  <h3>Jusqu'où s'y fier</h3>
-  <p>Rétro-simulation sur ${nf0.format(P.millesimes)} trimestres depuis ${P.depuis.slice(0, 4)} :
-  erreur moyenne sur le cumul de ${unite}, face à la simple reconduction du dernier chiffre.</p>
-  <table class="hm-table">
-    <thead><tr><th>Horizon</th><th>Erreur de la prévision</th><th>Erreur de la reconduction</th><th>Bon sens annoncé</th></tr></thead>
-    <tbody>${P.fiabilite.map((f) => html`<tr><td>${f.plage}</td>
-      <td>${nf1.format(f.erreur)}&nbsp;%</td><td>${nf1.format(f.erreur_naive)}&nbsp;%</td>
-      <td>${nf0.format(f.sens)}&nbsp;%</td></tr>`)}</tbody>
-  </table>
-  <div class="hm-note"><p><strong>À lire avant de s'en servir.</strong> La mesure ne contient qu'un seul
-  grand cycle de taux, celui de 2022-2023. ${P.sous_periodes.length === 2 ? html`Sur 7 à 12 mois, la prévision
-  évite ${nf0.format(P.sous_periodes[0].evite)}&nbsp;% de l'erreur de la reconduction ${P.sous_periodes[0].periode},
-  et ${nf0.format(P.sous_periodes[1].evite)}&nbsp;% ${P.sous_periodes[1].periode}.` : ""}
-  ${P.avertissement ?? ""}</p></div>
-</div>`;
-```
-
-```js
-if (PV) display(fiabilitePrevision(PV, "quatre trimestres"));
 ```
 
 ```js
@@ -514,7 +505,33 @@ ${e ? html`<div class="hm-meta">Dernier trimestre disponible : ${e.last_quarter}
 </details>
 
 <details>
-<summary>Comment la prévision des ventes est construite</summary>
+<summary>Jusqu'où se fier à ces deux prévisions</summary>
+
+```js
+// L'erreur de la rétro-simulation face à la reconduction du dernier chiffre, chantiers et ventes
+// dans un seul tableau (maquette du 2026-12-22).
+const plages = (PC ?? PV)?.fiabilite.map((f) => f.plage) ?? [];
+const caseF = (P, plage, cle, nf) => { const f = P?.fiabilite.find((x) => x.plage === plage); return html`<td>${f ? html`${nf.format(f[cle])}&nbsp;%` : "—"}</td>`; };
+const evite = (P, nom) => P?.sous_periodes?.length === 2 ? html`<li>${nom}&nbsp;: ${nf0.format(P.sous_periodes[0].evite)}&nbsp;% de l'erreur
+  de la reconduction évitée ${P.sous_periodes[0].periode}, ${nf0.format(P.sous_periodes[1].evite)}&nbsp;% ${P.sous_periodes[1].periode}.</li>` : "";
+if (PC || PV) display(html`<div class="hm-prevision-fiabilite">
+  <p>Rétro-simulation sur ${nf0.format((PC ?? PV).millesimes)} trimestres depuis ${(PC ?? PV).depuis.slice(0, 4)}&nbsp;: erreur
+  moyenne sur le cumul de quatre trimestres, face à la simple reconduction du dernier chiffre.</p>
+  <div class="hm-scroller"><table class="hm-table">
+    <thead><tr><th>Horizon</th><th>Chantiers, prévision</th><th>Chantiers, reconduction</th><th>Chantiers, bon sens annoncé</th>
+      <th>Ventes, prévision</th><th>Ventes, reconduction</th><th>Ventes, bon sens annoncé</th></tr></thead>
+    <tbody>${plages.map((p) => html`<tr><td>${p}</td>${caseF(PC, p, "erreur", nf1)}${caseF(PC, p, "erreur_naive", nf1)}${caseF(PC, p, "sens", nf0)}
+      ${caseF(PV, p, "erreur", nf1)}${caseF(PV, p, "erreur_naive", nf1)}${caseF(PV, p, "sens", nf0)}</tr>`)}</tbody></table></div>
+  <div class="hm-note"><p><strong>À lire avant de s'en servir.</strong> La mesure ne contient qu'un seul grand cycle de
+  taux, celui de 2022-2023. Sur 7 à 12 mois&nbsp;:</p><ul>${evite(PC, "chantiers")}${evite(PV, "ventes")}</ul>
+  <p>Ces prévisions ne voient ni une réforme des aides ni un choc qui ne passerait pas par le crédit.</p></div>
+</div>`);
+```
+
+</details>
+
+<details>
+<summary>Comment ces prévisions sont construites</summary>
 
 <div class="hm-caption">Ce n'est pas le modèle de l'ancien. La régression du niveau des ventes sur le taux de crédit, la confiance ou le chômage, décalés, qui fonctionne pour l'ancien, se trompe davantage que la simple reconduction du dernier chiffre sur le neuf : elle a été mesurée puis écartée.</div>
 

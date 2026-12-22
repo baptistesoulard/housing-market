@@ -4,10 +4,12 @@ toc: false
 ---
 
 ```js
-import {bandeau} from "./components/theme.js";
-import {nf0, fmtMonthFR, periodeFR, caseMarche, carteDepartements, Plot, TIP, d3} from "./components/hm.js";
+import {caseMarche, carteDepartements} from "./components/hm.js";
+import {rechercheDepartement} from "./components/departement.js";
+import {courbeComparee, mille} from "./components/comparaisons.js";
 const data = await FileAttachment("./data/synthese.json").json();
 const cad = await FileAttachment("./data/synthese_cadrans.json").json();
+const comp = await FileAttachment("./data/comparaisons.json").json();
 ```
 
 <!--
@@ -19,8 +21,8 @@ const cad = await FileAttachment("./data/synthese_cadrans.json").json();
   donc rendu au build, en HTML : c'est le seul cadrage qu'ait un visiteur arrivé par un
   lien sans savoir ce qu'il regarde.
 
-  Maquette « Quatre pages plus directes », validée le 2026-12-14 (journal 05) : une idée par
-  écran. La réponse et sa courbe ; la recherche de département ; trois marchés en une ligne ;
+  Maquettes validées le 2026-12-14 puis le 2026-12-22 (journal 05) : une idée par écran. La
+  réponse en deux colonnes, l'ancien et le neuf ; trois autres marchés ; le département ;
   pourquoi s'y fier et d'où viennent les chiffres ; ce qui a changé. Les tâches, les
   pastilles et la courbe en indice sont parties : la barre latérale porte le reste du site.
 
@@ -37,126 +39,65 @@ const cad = await FileAttachment("./data/synthese_cadrans.json").json();
   LA RÉPONSE — réécrite entre les marqueurs hm:reponse par web/export/accueil.py, depuis
   le verdict du modèle et le résumé de la Synthèse, et commitée par le job hebdomadaire.
   Ne pas l'éditer à la main. tests/test_web_links.py vérifie que le passage est bien
-  celui que l'export écrirait. Aucune ligne vide dans la grille ci-dessous : une ligne vide
-  fermerait le bloc HTML et la courbe sortirait de la grille.
+  celui que l'export écrirait. Aucune ligne vide dans le bloc ci-dessous : elle fermerait le
+  bloc HTML et les courbes sortiraient de leur colonne.
 -->
-<div class="hm-hero-grille">
+<div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
+<div class="hm-duo">
 <div class="hm-reponse">
-<p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong> <span class="s">dans six mois : de 947 000 à 888 000 ventes sur douze mois, selon le modèle du site.</span></span></p>
-<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient ce chiffre →</a></p>
+<p class="hm-reponse-chiffre"><span class="n">−6 %</span> <span class="l"><strong>de ventes de logements anciens d'ici juin 2027</strong></span></p>
+<p>De 947 000 à 888 000 ventes sur douze mois, à taux de crédit inchangé. Jusqu'à −17 % en avril 2028 si le crédit suit les taux de marché.</p>
+${courbeAncien}
+<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes →</a></p>
 </div>
-<details class="hm-reponse-pourquoi"><summary>Ce que ce chiffre suppose</summary>
+<div class="hm-reponse">
+<p class="hm-reponse-chiffre"><span class="n">+4 %</span> <span class="l"><strong>de logements mis en chantier d'ici juin 2027</strong></span></p>
+<p>De 320 000 à 334 000 sur douze mois, puis 328 000 à fin septembre 2027. La FFB est plus prudente : 275 000 pour l'année 2027.</p>
+${courbeNeuf}
+<p class="hm-actions"><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers →</a></p>
+</div>
+</div>
+<details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
 <p>Les indicateurs seuls donnent −2 % ; le −6 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici juin 2027.</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
 <!-- hm:reponse:fin -->
-${courbeBandeau}
 </div>
 
 </div>
 
 ```js
-// --- La courbe du bandeau -------------------------------------------------------------
-// La réponse du titre, dessinée : les ventes réalisées depuis 2018, puis la prévision du
-// modèle jusqu'au mois du verdict, avec sa fourchette, sur fond clair (jeton `bandeau` de
-// theme.json, mêmes couleurs que le code des données). Un APERÇU : si elle ne s'affiche
-// pas, le chiffre à côté dit déjà tout, et c'est lui que lisent les robots. La trajectoire
-// vient de synthese.json, que la page charge déjà.
-const TRAJ = data.trajectoire ?? null;
-const DEBUT_BANDEAU = "2018-01-01";
-const realiseBandeau = data.chart.rows
-  .filter((r) => r.key === "transactions" && r.level_k != null && r.date >= DEBUT_BANDEAU)
-  .map((r) => ({date: new Date(r.date), v: r.level_k * 1000}));
-function traceBandeau(w) {
-  const der = realiseBandeau[realiseBandeau.length - 1];
-  const prev = [{date: der.date, v: der.v, lo: der.v, hi: der.v},
-    ...TRAJ.trajet.map((p) => ({date: new Date(p.date), v: p.predicted, lo: p.lo, hi: p.hi}))];
-  const cible = prev[prev.length - 1];
-  const k = (v) => `${nf0.format(v / 1000)} k`;
-  const y0 = realiseBandeau[0].date.getUTCFullYear(), y1 = cible.date.getUTCFullYear();
-  const annees = d3.range(y0, y1 + 1, 2).map((a) => new Date(Date.UTC(a, 0, 1)));
-  const survol = [...realiseBandeau.map((d) => ({...d, quoi: "réalisé"})),
-                  ...prev.slice(1).map((d) => ({...d, quoi: "prévision"}))];
-  return Plot.plot({
-    width: w, height: Math.round(Math.min(300, Math.max(210, w * 0.56))),
-    marginLeft: 46, marginRight: 64, marginTop: 30, marginBottom: 26,
-    style: {color: bandeau.texte, background: "transparent", fontSize: "13px"},
-    x: {label: null, ticks: annees, tickFormat: (d) => String(d.getUTCFullYear()), tickSize: 0},
-    y: {label: null, ticks: 4, tickFormat: k, tickSize: 0},
-    marks: [
-      Plot.gridY({ticks: 4, stroke: bandeau.grille, strokeOpacity: 1}),
-      Plot.areaY(prev, {x: "date", y1: "lo", y2: "hi", fill: bandeau.fourchette, fillOpacity: 0.14}),
-      Plot.lineY(realiseBandeau, {x: "date", y: "v", stroke: bandeau.realise, strokeWidth: 2}),
-      Plot.lineY(prev, {x: "date", y: "v", stroke: bandeau.prevision, strokeWidth: 2, strokeDasharray: "6,5"}),
-      Plot.dot([der], {x: "date", y: "v", r: 4.5, fill: bandeau.realise}),
-      Plot.dot([cible], {x: "date", y: "v", r: 5, fill: bandeau.prevision}),
-      Plot.text([der], {x: "date", y: "v", text: (d) => `${k(d.v)} · ${fmtMonthFR(d.date)}`,
-        dy: -14, textAnchor: "end", fill: bandeau.realise, fontWeight: 400}),
-      Plot.text([cible], {x: "date", y: "v", text: (d) => k(d.v),
-        dx: 8, textAnchor: "start", fill: bandeau.prevision, fontWeight: 400}),
-      Plot.text([cible], {x: "date", y: "v", text: (d) => fmtMonthFR(d.date),
-        dx: 8, dy: 15, textAnchor: "start", fill: bandeau.texte}),
-      Plot.tip(survol, Plot.pointerX({x: "date", y: "v", ...TIP,
-        title: (d) => `${periodeFR(d.date)} — ${d.quoi}\n${nf0.format(d.v)} ventes sur douze mois` +
-          (d.quoi === "prévision" ? `\nfourchette ${nf0.format(d.lo)} – ${nf0.format(d.hi)}` : "")})),
-    ]});
-}
-const courbeBandeau = TRAJ && realiseBandeau.length
-  ? html`<figure class="hm-hero-courbe">
-      ${resize((w) => traceBandeau(w))}
-      <p class="hm-hero-courbe-legende"><span><span class="trait"></span>ventes réelles, sur 12 mois</span>
-        <span><span class="pointille"></span>prévision et fourchette</span></p>
-    </figure>`
-  : html`<span></span>`;
+// --- Les deux courbes de la réponse ----------------------------------------------------
+// Le réalisé depuis 2020 puis la prévision jusqu'au mois visé, l'ancien et le neuf dessinés
+// pareil. Des APERÇUS : le chiffre et la phrase au-dessus disent déjà tout, et c'est eux que
+// lisent les robots. Les autres prévisionnistes sont sur la Synthèse, pas ici.
+const colonne = (D, cible, quoi, dernierDx) => D ? html`<figure class="hm-hero-courbe">
+    ${resize((w) => courbeComparee(D, w, {depuis: "2020-01-01", jusqua: cible.date, scenario: false, reperes: false,
+      dernier: true, dernierDx, fins: [[cible.date, cible.v, mille(cible.v), cible.mois]], aria: `${quoi} sur douze mois, et prévision`}))}
+    <figcaption>${quoi} sur douze mois. En pointillé, la prévision et sa fourchette. L'axe ne part pas de zéro.</figcaption>
+  </figure>` : html`<span></span>`;
+const courbeAncien = colonne(comp.ancien, comp.ancien?.cible, "Ventes de logements anciens", 0);
+const courbeNeuf = colonne(comp.chantiers, comp.chantiers?.vise, "Logements mis en chantier", -10);
+```
+
+```js
+// --- Trois autres marchés en une ligne : crédit, non résidentiel, rénovation -------------
+// Les mêmes chiffres et les mêmes phrases générées que les lignes de la Synthèse
+// (synthese_cadrans.json) : une seule source, deux pages. L'ancien et le neuf sont au-dessus.
+const parCle = Object.fromEntries(cad.cadrans.map((c) => [c.cle, c]));
+display(html`<div class="hm-cases">${["credit", "locaux", "renovation"].filter((k) => parCle[k])
+  .map((k) => caseMarche(parCle[k]))}</div>`);
 ```
 
 ```js
 // --- Votre département ---------------------------------------------------------------
-// Une saisie libre plutôt qu'une liste déroulante : on tape « Rhône » ou « 69 », la liste
-// de suggestions du navigateur fait le reste. La liste déroulante d'avant s'ouvrait sur
-// « 01 — Ain », et son bouton invitait tout le monde dans l'Ain.
-//
 // L'accueil ne retient plus le dernier département (retiré le 2026-12-14 pour alléger la
 // page) : la clé qu'il écrivait est effacée chez ceux qui l'avaient encore.
-const annuaireDep = await FileAttachment("./data/departements.json").json();
-const DEPS = annuaireDep.departements;
+const DEPS = (await FileAttachment("./data/departements.json").json()).departements;
 try { localStorage.removeItem("hm-departement"); } catch { /* stockage indisponible */ }
-const sansAccent = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-  .replace(/[-'’]/g, " ").replace(/\s+/g, " ").trim();
-const libelleDep = (d) => `${d.code} — ${d.nom}`;
-function trouverDep(saisie) {
-  const s = sansAccent(saisie || "");
-  if (!s) return null;
-  const exact = DEPS.find((d) => sansAccent(libelleDep(d)) === s
-    || d.code.toLowerCase() === s || sansAccent(d.nom) === s);
-  if (exact) return exact;
-  const debut = DEPS.filter((d) => sansAccent(d.nom).startsWith(s));
-  return s.length >= 3 && debut.length === 1 ? debut[0] : null;
-}
-```
-
-```js
-const champDep = Inputs.text({
-  label: "Votre département",
-  placeholder: "Nom ou numéro : Rhône, 69, Gironde…",
-  datalist: DEPS.map(libelleDep),
-  autocomplete: "off",
-  width: 420,
-});
-// Le bouton et la touche Entrée font la même chose ; une saisie incomprise ramène au champ.
-function ouvrirDep() {
-  const champ = champDep.querySelector("input");
-  const d = trouverDep(champ.value);
-  if (d) location.href = `/departement/${d.code}`;
-  else champ.focus();
-}
-champDep.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter") return;
-  e.preventDefault();
-  ouvrirDep();
-});
+const rechercheDep = rechercheDepartement(DEPS);
 ```
 
 ```js
@@ -176,12 +117,11 @@ const enHausse = renseignes.filter((d) => d.v > 0).length;
 
 <div class="hm-dep-panneau" id="departement">
 <div class="hm-dep">
-  <div class="hm-dep-ligne">${champDep}${html`<button type="button" class="hm-dep-bouton"
-    onclick=${ouvrirDep}>Voir la fiche</button>`}</div>
+  ${iVentes >= 0 ? html`<p class="hm-dep-constat">Les ventes progressent sur un an dans
+  ${enHausse} départements sur ${renseignes.length}.</p>` : ""}
+  ${rechercheDep}
   <p class="hm-dep-aide">Prix au m², ventes et construction, pour chacun des 101 départements,
   comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
-  ${iVentes >= 0 ? html`<p class="hm-dep-constat">Les ventes progressent sur un an dans
-  <strong>${enHausse} départements sur ${renseignes.length}</strong>.</p>` : ""}
 </div>
 <figure class="hm-dep-carte">
   ${iVentes >= 0 ? resize((w) => carteDepartements({geo: geoDep, valeurs: valeursVentes,
@@ -190,16 +130,6 @@ const enHausse = renseignes.filter((d) => d.v > 0).length;
   ${iVentes >= 0 ? html`<figcaption>${mesureVentes.label} · ${mesureVentes.periode} · ${mesureVentes.source}</figcaption>` : ""}
 </figure>
 </div>
-
-```js
-// --- Trois marchés en une ligne : l'ancien, le neuf, le crédit -------------------------
-// Les mêmes chiffres et les mêmes phrases générées que les lignes de la Synthèse
-// (synthese_cadrans.json) : une seule source, deux pages.
-const parCle = Object.fromEntries(cad.cadrans.map((c) => [c.cle, c]));
-const TITRES_CASES = {ancien: "Logement ancien", neuf: "Logement neuf", credit: "Crédit"};
-display(html`<div class="hm-cases">${["ancien", "neuf", "credit"].filter((k) => parCle[k])
-  .map((k) => caseMarche(parCle[k], {titre: TITRES_CASES[k]}))}</div>`);
-```
 
 <div class="hm-deux">
 <div>

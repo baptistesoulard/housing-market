@@ -19,6 +19,10 @@ toc: true
 
 # À propos
 
+<div class="hm-page-une" hidden></div>
+
+<p class="hm-une">Un observatoire indépendant, des sources publiques, des prévisions jugées après coup.</p>
+
 <div class="hm-lead">
 
 Le Baromètre du Logement est un observatoire indépendant du marché immobilier français :
@@ -158,7 +162,7 @@ veut pas y vivre : Paris est négatif faute de logements, pas faute d'envie.
 emprunte, référence du coût du crédit à long terme, y compris immobilier.
 
 **Euribor** — le taux auquel les banques de la zone euro se prêtent entre elles à court
-terme (ici, à 3 mois). Publié sur la page « Crédit & conjoncture » ; le modèle de ce site
+terme (ici, à 3 mois). Publié sur la page « Crédit et conjoncture » ; le modèle de ce site
 ne s'en sert pas : testé à côté de l'OAT, il dégradait la prévision.
 
 **BLS** — la Bank Lending Survey, une enquête trimestrielle de la BCE auprès des banques

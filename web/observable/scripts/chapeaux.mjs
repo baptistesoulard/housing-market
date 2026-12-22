@@ -50,8 +50,8 @@ const CHAPEAUX = {
       jusqua: `Dernier mois publié par les sources : ${esc(S.dernier_mois)}`, maj: S.generated_at} : null;
   },
   "/previsions": (lire) => {
-    const P = lire("previsions"), V = P?.verdict;
-    return V ? {corps: `<p data-double><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ` +
+    const P = lire("previsions"), V = P?.verdict, une = lire("comparaisons")?.ancien?.titre_page;
+    return V ? {corps: `<p data-double><strong>${esc(une ?? V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ` +
       `${dizaines(V.hi)} ventes.</p>`, jusqua: "", maj: lire("synthese").generated_at} : null;
   },
   "/neuf": (lire) => {
@@ -81,6 +81,19 @@ const CHAPEAUX = {
     const d = lire("locaux");
     return d?.kpis?.length ? {corps: pageUne(lire, "locaux", d.kpis.slice(0, 2)),
       jusqua: d.last_month ? `Données connues jusqu'à ${esc(d.last_month)}` : "", maj: d.generated_at} : null;
+  },
+  "/previsions-comparees": (lire) => {
+    const C = lire("comparaisons");
+    return C?.titre_comparees ? {corps: `<p data-double><strong>${esc(C.titre_comparees)}</strong></p>`, jusqua: "",
+      maj: lire("synthese").generated_at} : null;
+  },
+  "/carte": (lire) => {
+    // La même phrase que le titre monté par la page (carte.md), pour les robots.
+    const d = lire("carte"), i = d?.indicateurs?.findIndex((m) => m.key === "evol_ventes") ?? -1;
+    if (i < 0) return null;
+    const v = d.departements.map((x) => x.v[i]).filter((x) => x != null);
+    return {corps: `<p data-double><strong>Les ventes progressent sur un an dans ${v.filter((x) => x > 0).length} ` +
+      `départements sur ${v.length}.</strong></p>`, jusqua: `Ventes : ${esc(d.indicateurs[i].periode)}`, maj: d.generated_at ?? lire("synthese").generated_at};
   },
   // « /actualites » : chapeau retiré tant que la page est en construction (en-attente/).
 };
@@ -122,7 +135,8 @@ export function chapeauEntete(chemin, lire) {
 export function tableauComparatif(lire) {
   const P = lire("previsions"), V = P?.verdict;
   if (!V) return null;
-  const reperes = [P.benchmark, P.benchmark_bpce].filter(Boolean);
+  const reperes = [P.benchmark, P.benchmark_bpce, P.benchmark_safti].filter(Boolean);
+  const C = lire("comparaisons")?.chantiers, E = C?.ecart, ffb = C?.reperes?.[0];
   const horizon = P.projection?.informative_months;
   const fourchette = (b) => b.lo === b.hi ? milliers(b.lo) : `${milliers(b.lo)} à ${milliers(b.hi)}`;
   const lignes = reperes.map((b) => `<tr><th scope="row">${b.annee}</th>` +
@@ -133,6 +147,11 @@ export function tableauComparatif(lire) {
   const taux = lire("macro")?.cartes?.cartes?.filter((c) => c.projection || c.label === "Taux du crédit habitat") ?? [];
   return [
     `<p><strong>${esc(V.sentence)}</strong> Fourchette probable : de ${dizaines(V.lo)} à ${dizaines(V.hi)} ventes.</p>`,
+    ...(ffb ? [`<h2>Mises en chantier de logements</h2>`,
+      `<p><a href="${esc(ffb.url)}">${esc(ffb.source)}</a>, année ${ffb.annee}, publié le ${jour(ffb.publie_le)} : ` +
+        `<strong>${fourchette(ffb)}</strong>. Baromètre du Logement, douze mois à ${esc(C.fin.label)} : ` +
+        `<strong>${milliers(C.fin.v)}</strong>.</p>`,
+      ...(E ? [`<p><strong>${esc(E.titre)}</strong> ${esc(E.texte_depart)} ${esc(E.texte_trajectoire)}</p>`] : [])] : []),
     `<h2>Ventes de logements anciens</h2>`,
     `<div style="overflow-x:auto"><table><thead><tr><th>Année</th><th>Qui</th><th>Leur prévision</th>` +
       `<th>Modèle du site, en décembre de l'année</th></tr></thead><tbody>${lignes.join("")}</tbody></table></div>`,

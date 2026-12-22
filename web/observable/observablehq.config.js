@@ -147,26 +147,6 @@ h1 { font-size: var(--fs-titre); font-weight: 500; line-height: 1.1; letter-spac
 #observablehq-main > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta, .hm-enbref,
                          .hm-takeaways, .hm-note, .hm-privacy, .hm-api-offline, .hm-absence,
                          .hm-legende-etat, .hm-lead) { max-width: var(--hm-prose); }
-/* --- Pages à encarts : titre à gauche, texte à droite (maquette B validée le 2026-12-13) ---
-   Sur les pages qui portent un marqueur .hm-edito, la colonne de 64 rem se coupe en deux : le
-   texte occupe la colonne de droite (42 rem, la mesure de lecture), dont le bord droit tombe
-   exactement sur celui des encarts ; un titre de section suivi de texte se place à sa gauche.
-   Graphiques, grilles et tableaux restent sur toute la largeur. Sous 1280 px (la colonne de
-   gauche serait trop étroite) et sur téléphone, rien ne change : tout s'empile. */
-@media (min-width: 1280px) {
-  #observablehq-main:has(> .hm-edito) { display: grid; column-gap: 2rem;
-    grid-template-columns: minmax(10rem, 1fr) minmax(0, var(--hm-prose)); }
-  #observablehq-main:has(> .hm-edito) > * { grid-column: 1 / -1; }
-  #observablehq-main:has(> .hm-edito) > :is(p, ul, ol, blockquote, details, .hm-caption, .hm-meta,
-      .hm-note, .hm-enbref, .hm-takeaways, .hm-lead, .hm-legende-etat, .hm-privacy, .hm-absence,
-      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p, ul))) { grid-column: 2; }
-  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
-      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))) { grid-column: 1; }
-  #observablehq-main:has(> .hm-edito) > :is(h2, h3):has(+ :is(p, .hm-caption, .hm-meta, .hm-enbref,
-      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p)))),
-  #observablehq-main:has(> .hm-edito) > :is(h2, h3) + :is(p, .hm-caption, .hm-meta, .hm-enbref,
-      .observablehq:has(> :is(.hm-resume, .hm-caption, .hm-meta, p))) { align-self: baseline; }
-}
 main h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2.8rem; margin-bottom: 0.5rem; }
 main h3 { font-size: var(--fs-texte); font-weight: 600; line-height: 1.3; color: var(--hm-ink); margin-top: 2.2rem; margin-bottom: 0.4rem; }
 /* Sélecteur [href], pas juste l'élément : le thème Observable pose déjà une règle sur ce
@@ -294,7 +274,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--hm-accent-text); margin: 0 0 0.4rem; }
 .hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }
-.hm-marche { display: grid; grid-template-columns: 12rem 10.5rem minmax(0, 1fr) 14rem; gap: 1.6rem;
+.hm-marche { display: grid; grid-template-columns: 10.5rem 10.5rem minmax(0, 1fr) 13rem; gap: 1.6rem;
   align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--hm-border); }
 .hm-picto { display: block; flex: none; }
 .hm-marche-nom .hm-picto { margin: 0 0 0.35rem -3px; }
@@ -310,8 +290,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-marche-position p { margin: 0 0 0.2rem; font-size: 0.95rem; line-height: 1.4; }
 .hm-marche-position .hm-marche-proj { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.1rem; }
 .hm-marche-proj span { color: var(--hm-accent-text); font-weight: 700; }
+.hm-marche-proj i { font-style: normal; font-weight: 700; color: var(--hm-muted); }
 .hm-marche-proj--sans { color: var(--hm-grey-line, #8A94A6); }
-.hm-position { display: block; width: 100%; max-width: 22rem; height: auto; overflow: visible; }
+.hm-position { display: block; width: 100%; max-width: 26rem; height: auto; overflow: visible; }
 .hm-marche-tendance svg { display: block; max-width: 100%; height: auto; }
 .hm-marche-tendance span { font-size: 0.7rem; color: var(--hm-muted); }
 @media (max-width: 900px) {
@@ -333,6 +314,50 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-carte-prevision .d { display: block; font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.2rem; }
 .hm-carte-prevision .go { font-weight: 700; color: var(--hm-accent-text); white-space: nowrap; }
 .hm-carte-prevision:hover .go, .hm-carte-prevision:focus-visible .go { text-decoration: underline; }
+/* Notre prévision face à celles des autres (maquette du 2026-12-22) : cartes en vis-à-vis de la
+   Synthèse et de la Prévision, comparaison en points, écart avec la FFB, légende commune. */
+.hm-face { margin: 0 0 2.4rem; }
+.hm-face-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin: 0 0 1rem; }
+.hm-face-carte { background: var(--hm-papier); border: 1px solid var(--hm-papier-bord); border-radius: 6px; padding: 1.3rem 1.4rem; }
+#observablehq-main .hm-face-carte h2, #observablehq-main .hm-face-carte h3 { font-family: var(--hm-font-serif);
+  font-size: 1.35rem; font-weight: 500; line-height: 1.25; margin: 0 0 0.6rem; }
+.hm-face-carte p { font-size: var(--fs-texte); line-height: 1.55; margin: 0 0 0.7rem; }
+#observablehq-main .hm-face-sur { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 0.35rem; }
+.hm-legende-comparee { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: var(--fs-note); color: var(--hm-muted);
+  margin: 0.4rem 0 1rem; max-width: none; }
+.hm-legende-comparee span { display: inline-flex; align-items: center; gap: 0.45rem; }
+#observablehq-main .hm-face-carte .hm-legende-comparee { font-size: var(--fs-note); margin: 0.4rem 0 0; }
+.hm-cle { display: inline-block; width: 1.5rem; height: 0; border-top: 2.5px solid var(--hm-bandeau-realise); }
+.hm-cle--prevision { border-top-style: dashed; border-top-color: var(--hm-bandeau-prevision); }
+.hm-cle--scenario { border-top: 3px dotted var(--hm-bandeau-prevision); }
+.hm-cle--autre { border-top-color: var(--hm-grey-line, #8A94A6); }
+.hm-cle--point-nous, .hm-cle--point-autre { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--hm-bandeau-prevision); }
+.hm-cle--point-autre { background: var(--hm-grey-line, #8A94A6); }
+.hm-chiffres-scenario { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hm-chiffres-scenario .n { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.1; color: var(--hm-accent-text);
+  margin: 0 0 0.2rem; white-space: nowrap; }
+.hm-chiffres-scenario p { margin: 0; }
+.hm-deux-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; align-items: start; margin: 1rem 0 2rem; }
+.hm-deux-notes > p, .hm-deux-notes .hm-note, .hm-deux-notes .hm-note p { margin: 0; }
+.hm-comparaison { margin: 0 0 2.4rem; }
+.hm-points { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0.6rem 0 1rem; }
+.hm-ecart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.6rem 2.4rem; margin: 0 0 2.8rem; }
+.hm-ecart figure { margin: 0; }
+.hm-ecart-part { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--hm-border); padding: 0.8rem 0 0.2rem; }
+.hm-ecart-part b { font-family: var(--hm-font-serif); font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
+@media (max-width: 900px) { .hm-face-grille, .hm-ecart, .hm-deux-notes { grid-template-columns: minmax(0, 1fr); } }
+/* Carte des départements : la mesure et la recherche côte à côte, la France à droite de la carte. */
+.hm-carte-choix { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1.6rem; margin: 0.6rem 0 1.4rem; scroll-margin-top: 5rem; }
+.hm-carte-choix form { margin: 0; flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.hm-carte-choix > form { flex: 0 1 20rem; }
+.hm-carte-choix > form > * { width: 100%; }
+.hm-carte-choix label, .hm-dep-ligne label { width: auto; white-space: nowrap; }
+.hm-carte-choix label { font-weight: 700; font-size: var(--fs-texte); }
+.hm-carte-choix .hm-dep-ligne { flex: 1 1 22rem; max-width: 30rem; }
+.hm-carte-duo { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: flex-start; }
+.hm-carte-repere { flex: 1 1 13rem; max-width: 18rem; font-size: var(--fs-note); color: var(--hm-muted); }
+#observablehq-main .hm-carte-repere h3 { font-family: var(--hm-font-serif); font-size: 1.25rem; margin: 0 0 0.3rem; color: var(--hm-ink); }
+.hm-carte-repere .n { font-family: var(--hm-font-serif); font-size: 1.9rem; line-height: 1.1; margin: 0; color: var(--hm-ink); }
 /* Ancien et Méthode (maquette « Quatre pages plus directes », 2026-12-14) : le sous-titre
    généré, des écrans texte + figure, les lignes de prix, les replis « Aller plus loin »,
    les étapes du modèle, son schéma, les barres de fiabilité et le détail replié. */
@@ -775,16 +800,13 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
    repasse sur une colonne quand le BANDEAU (et non la fenêtre) devient étroit — d'où la
    requête de conteneur. */
 .hm-hero--band { container-type: inline-size; }
-.hm-hero-grille { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1.2rem 3rem; align-items: center; margin: 0.4rem 0 0; }
-.hm-hero-grille > * { order: 2; }
-.hm-hero-grille > .hm-reponse { order: 1; }
-.hm-hero-grille > details { order: 3; grid-column: 1 / -1; }
-@container (max-width: 760px) { .hm-hero-grille { grid-template-columns: minmax(0, 1fr); } }
-.hm-reponse { margin: 0; max-width: 30rem; }
+.hm-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 3rem; margin: 0.4rem 0 1rem;
+  border-top: 1px solid var(--hm-ink); padding-top: 1.2rem; }
+@container (max-width: 760px) { .hm-duo { grid-template-columns: minmax(0, 1fr); } }
+.hm-reponse { margin: 0; min-width: 0; }
 .hm-reponse p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
 .hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; }
-.hm-reponse-chiffre .n { margin-right: 0.08em; }
+.hm-reponse-chiffre .n { margin-right: 0.08em; white-space: nowrap; }
 .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-family: var(--hm-font-serif);
   font-style: italic; font-weight: 500; color: var(--hm-accent-text); font-size: 2.3rem;
   line-height: 1.12; letter-spacing: -0.01em; }
@@ -802,7 +824,10 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-chiffres-dep b { display: block; font-size: var(--fs-section); line-height: 1.2; }
 .hm-chiffres-dep span { font-size: var(--fs-note); color: var(--hm-muted); }
 /* La courbe de la prévision, à côté de la réponse. Couleurs : jeton bandeau de theme.json. */
-.hm-hero-courbe { margin: 0; }
+/* Titre, phrase, courbe et lien des deux colonnes tombent sur les mêmes lignes. */
+@container (min-width: 761px) { .hm-duo > .hm-reponse { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }
+.hm-hero-courbe { margin: 0.8rem 0 0; }
+.hm-hero-courbe figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
 .hm-hero-courbe svg { display: block; overflow: visible; }
 .hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-muted);
   margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.2rem; }
@@ -817,14 +842,15 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* La carte des ventes de l'accueil, à côté de la recherche, posée sur le fond (charte d'illustration). */
 .hm-dep-panneau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem;
   align-items: center; margin: 0 0 2.4rem; }
-.hm-dep-constat { font-family: var(--hm-font-serif); font-size: 1.25rem; line-height: 1.35; margin: 1.6rem 0 0; }
+.hm-dep-constat { font-family: var(--hm-font-serif); font-size: 1.6rem; line-height: 1.25; margin: 0 0 1.2rem; }
 .hm-dep-carte { margin: 0; max-width: none; }
 .hm-dep-carte figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
 .hm-dep-carte .hm-carte { margin: 0; }
 @media (max-width: 900px) { .hm-dep-panneau { grid-template-columns: minmax(0, 1fr); } }
 .hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
-.hm-dep-ligne form { margin: 0; flex: 1 1 18rem; }
+.hm-dep-ligne form { margin: 0; flex: 1 1 14rem; flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.hm-dep-ligne form > * { width: 100%; max-width: none; }
 .hm-dep-ligne form label { font-weight: 700; font-size: var(--fs-texte); color: var(--hm-ink); }
 .hm-dep-ligne input { font-size: var(--fs-texte); padding: 0.55rem 0.7rem; border-radius: 8px; }
 .hm-dep-bouton { font: 600 var(--fs-texte) var(--hm-font-sans); background: var(--hm-accent-text); color: var(--hm-bg);
@@ -836,6 +862,7 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-case { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.3rem 1.2rem 0; }
 .hm-case + .hm-case { padding-left: 1.3rem; border-left: 1px solid var(--hm-border); }
 .hm-case p { margin: 0; }
+#observablehq-main .hm-case-titre { margin: 0; }
 .hm-case-titre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
   color: var(--hm-muted); }
 .hm-case-valeur { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.05; }

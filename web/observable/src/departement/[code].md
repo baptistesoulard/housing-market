@@ -480,7 +480,7 @@ if (LO && LF && LO.annuel.annees.length) display(locauxAnnees());
 if (LO) display(html`<div class="hm-caption">Surfaces de plancher en m², données brutes par
   département (SDES, SIT@DEL) ; le département est situé parmi les autres sur la
   <a href="/carte">carte des départements</a>, et le pays sur la page
-  <a href="/non-residentiel">Construction non résidentielle</a>.</div>`);
+  <a href="/non-residentiel">Non résidentiel</a>.</div>`);
 ```
 
 ```js

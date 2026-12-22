@@ -759,50 +759,62 @@ export function sparkMarche(c, {width = 220, height = 50} = {}) {
   return s;
 }
 
-/** Barre de position face à la normale, avec la projection quand il y en a une. */
+/** Barre de position face à la normale : notre projection SUR la barre (brique, code des
+ *  données), les autres prévisionnistes SOUS elle (carrés gris) — jamais au même rang. */
 export function positionNormale(c) {
-  const x = (v) => 10 + (Math.max(-3, Math.min(3, v)) + 3) / 6 * 260;
-  const z = c.z_niveau, p = c.projection;
-  let proj = svg``;
+  const W = 400, X = (v) => 12 + (Math.max(-3.6, Math.min(3.6, v)) + 3.6) / 7.2 * (W - 24);
+  const z = c.z_niveau, p = c.projection, autres = c.autres ?? [], g = donnees.comparaison;
+  // Une étiquette centrée sur un point proche d'un bord sortirait du dessin.
+  const ancre = (x) => x < 55 ? "start" : x > W - 55 ? "end" : "middle";
+  let proj = svg``, dessous = svg``;
   if (p) {
-    const a = x(z), b = x(p.z), d = b > a ? 1 : -1;
-    proj = svg`<line x1="${a + 8 * d}" x2="${b - 8 * d}" y1="22" y2="22" stroke="${donnees.prevision}" stroke-width="2" stroke-dasharray="4 3"></line>
-      <circle cx="${b}" cy="22" r="6" fill="#fff" stroke="${donnees.prevision}" stroke-width="1.25"></circle>
-      <text x="${b}" y="9" font-size="11" font-weight="700" fill="${donnees.prevision}" text-anchor="middle">${p.mois}</text>`;
+    const a = X(z), b = X(p.z), d = b > a ? 1 : -1;
+    proj = svg`${Math.abs(b - a) > 18 ? svg`<line x1="${a + 8 * d}" x2="${b - 8 * d}" y1="28" y2="28" stroke="${donnees.prevision}" stroke-width="2" stroke-dasharray="4 3"></line>` : ""}
+      <circle cx="${b}" cy="28" r="6.5" fill="#fff" stroke="${donnees.prevision}" stroke-width="1.75"></circle>
+      <text x="${b}" y="13" font-size="13" font-weight="600" fill="${donnees.prevision}" text-anchor="${ancre(b)}">${p.mois}</text>`;
   }
-  return svg`<svg viewBox="0 0 280 46" class="hm-position" role="img"
-      aria-label="${`${c.nom} face à sa normale ${c.ref_label ?? "2010-19"} : ${c.ecart_types}${p ? `, ${p.texte}` : ""}`}">
-    <rect x="10" y="18" width="260" height="8" rx="4" fill="${ui.borderLight}"></rect>
-    <rect x="${x(-1)}" y="18" width="${x(1) - x(-1)}" height="8" fill="${ui.border}"></rect>
-    <line x1="140" x2="140" y1="12" y2="32" stroke="${donnees.comparaison}"></line>
-    ${proj}
-    <circle cx="${x(z)}" cy="22" r="7" fill="${donnees.realise}"></circle>
-    <text x="10" y="44" font-size="11" fill="${ui.subtle}">très bas</text>
-    <text x="140" y="44" font-size="11" fill="${ui.subtle}" text-anchor="middle">normale ${c.ref_label ?? "2010-19"}</text>
-    <text x="270" y="44" font-size="11" fill="${ui.subtle}" text-anchor="end">très haut</text>
+  if (autres.length) {
+    const tri = [...autres].sort((a, b) => a.z - b.z), xs = tri.map((r) => X(r.z));
+    const nom = (r) => `${r.court}, ${r.annee}`;
+    // Un seul repère : l'étiquette à droite du carré. Deux et plus : le premier à gauche, le
+    // dernier à droite, reliés ; ceux du milieu sont dits dans la ligne de texte dessous.
+    dessous = svg`${xs.length > 1 ? svg`<line x1="${xs[0]}" x2="${xs.at(-1)}" y1="50" y2="50" stroke="${g}" stroke-width="1.75"></line>` : ""}
+      ${xs.map((x) => svg`<rect x="${x - 5}" y="45" width="10" height="10" fill="#fff" stroke="${g}" stroke-width="1.75"></rect>`)}
+      ${xs.length > 1 ? svg`<text x="${xs[0] - 11}" y="54.5" font-size="13" font-weight="600" fill="${ui.subtle}" text-anchor="end">${nom(tri[0])}</text>` : ""}
+      <text x="${xs.at(-1) + 11}" y="54.5" font-size="13" font-weight="600" fill="${ui.subtle}">${nom(tri.at(-1))}</text>`;
+  }
+  const yb = autres.length ? 76 : 53, ref = c.ref_label ?? "2010-19";
+  return svg`<svg viewBox="0 0 ${W} ${yb + 6}" class="hm-position" role="img"
+      aria-label="${`${c.nom} face à sa normale ${ref} : ${c.ecart_types}${p ? ` ; ${p.texte}` : ""}${autres.map((r) => ` ; ${r.court} : ${r.texte}`).join("")}`}">
+    <rect x="12" y="24" width="${W - 24}" height="8" rx="4" fill="${ui.borderLight}"></rect>
+    <rect x="${X(-1)}" y="24" width="${X(1) - X(-1)}" height="8" fill="${ui.border}"></rect>
+    <line x1="${X(0)}" x2="${X(0)}" y1="18" y2="38" stroke="${donnees.comparaison}"></line>
+    ${proj}${dessous}
+    <circle cx="${X(z)}" cy="28" r="7" fill="${donnees.realise}"></circle>
+    <text x="12" y="${yb}" font-size="13" fill="${ui.subtle}">${c.gauche ?? "très bas"}</text>
+    <text x="${X(0)}" y="${yb}" font-size="13" fill="${ui.subtle}" text-anchor="middle">normale ${ref}</text>
+    <text x="${W - 12}" y="${yb}" font-size="13" fill="${ui.subtle}" text-anchor="end">${c.droite ?? "très haut"}</text>
   </svg>`;
 }
 
 /** Une ligne de marché de la Synthèse. */
 export function ligneMarche(c) {
   return html`<div class="hm-marche">
-    <div class="hm-marche-nom">${picto(c.cle, {taille: 52}) ?? ""}<span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label} →</a></div>
+    <div class="hm-marche-nom">${picto(c.cle, {taille: 52}) ?? ""}<span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label === c.nom ? "Voir le détail" : c.lien.label} →</a></div>
     <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
     <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
-      ${c.projection ? html`<p class="hm-marche-proj"><span>○</span> ${c.projection.texte}</p>`
-                     : c.cle === "neuf" ? html`<p class="hm-marche-proj hm-marche-proj--sans"><a href="./neuf#prevision-chantiers">prévision sur la page Logement neuf</a></p>`
-                     : html`<p class="hm-marche-proj hm-marche-proj--sans">pas de prévision publiée</p>`}</div>
-    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 derniers mois · pointillé : normale ${c.ref_label ?? "2010-19"}</span></div>
+      ${c.projection ? html`<p class="hm-marche-proj"><span aria-hidden="true">○</span> ${c.projection.texte}</p>` : ""}
+      ${(c.autres ?? []).map((r) => html`<p class="hm-marche-proj"><i aria-hidden="true">□</i> <a href=${r.url}>${r.court}</a>&nbsp;: ${r.texte}</p>`)}
+      ${c.pied ? html`<p class="hm-marche-proj hm-marche-proj--sans">${c.pied}</p>` : ""}</div>
+    <div class="hm-marche-tendance">${sparkMarche(c)}<span>24 mois · pointillé : normale</span></div>
   </div>`;
 }
 
-/** Une case du bandeau de l'accueil : valeur, phrase, tendance, lien. */
-export function caseMarche(c, {titre = c.nom} = {}) {
+/** Une case du bandeau de l'accueil : le marché, son niveau, une phrase (maquette du 2026-12-22). */
+export function caseMarche(c) {
   return html`<div class="hm-case">
-    <div class="hm-case-tete">${picto(c.cle, {taille: 40}) ?? ""}<p class="hm-case-titre">${titre}</p></div>
-    <p class="hm-case-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</p>
-    <p class="hm-case-phrase">${c.phrase}${c.projection?.court ? ` ${c.projection.court}` : ""}</p>
-    ${sparkMarche(c, {width: 260, height: 44})}
-    <a href=".${c.lien.path}">${c.lien.label} →</a>
+    <h3 class="hm-case-titre"><a href=".${c.lien.path}">${c.nom}</a></h3>
+    <p class="hm-case-valeur">${c.valeur}${c.note ? html` <small>${c.note}</small>` : ""}</p>
+    <p class="hm-case-phrase">${c.projection?.court ?? c.phrase}</p>
   </div>`;
 }

@@ -6,7 +6,9 @@ toc: true
 ```js
 import {carteDepartements, nuageDepartements, formatMesure, cadreGraphique} from "./components/hm.js";
 const geo = await FileAttachment("./data/departements-geo.json").json();
+import {rechercheDepartement} from "./components/departement.js";
 const data = await FileAttachment("./data/carte.json").json();
+const annuaireDep = await FileAttachment("./data/departements.json").json();
 ```
 
 <!--
@@ -25,55 +27,24 @@ display(picto("carte", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-pag
 
 # Carte des départements
 
-Les départements côte à côte : ce que coûte un mètre carré, comment les prix ont bougé,
-combien de logements se vendent et se construisent pour mille habitants, qui y habite, et ce
-qui s'y construit hors logement. Chaque carte colorie une seule mesure, publiée par un
-organisme public — les prix et les ventes par la DGFiP (<abbr title="Demandes de valeurs foncières : les ventes enregistrées chez le notaire">DVF</abbr>),
-le profil des habitants par le recensement de l'INSEE, les logements et les locaux mis en
-chantier — maisons, immeubles, entrepôts, usines, bureaux, commerces — par le SDES.
-Survolez un département pour sa valeur et son rang parmi les autres ; cliquez pour ouvrir
-sa page.
-
-Rien ici n'est un score ni un classement de « gagnants » : la page décrit ce qui est
-observé, pas où le marché ira. La dernière section montre pourquoi, en confrontant une idée
-séduisante — les départements âgés perdraient, les départements attractifs gagneraient —
-aux prix réellement enregistrés sur deux périodes successives.
-
-## Votre département
-
-<div class="hm-caption">
-Chaque département a sa fiche : prix au m² et ventes, logements autorisés et mis en
-chantier, locaux, profil des habitants, et ce que votre capacité d'emprunt y achète.
-</div>
+<div class="hm-page-une" hidden></div>
 
 ```js
-// La porte d'entrée des 101 fiches, en tête de la page qui les porte : sans elle, on n'y
-// arrivait qu'en cliquant sur la carte ou en dépliant le tableau du bas.
-const annuaireDep = await FileAttachment("./data/departements.json").json();
+// Le titre GÉNÉRÉ depuis carte.json : la même phrase est écrite au build pour les robots
+// (scripts/chapeaux.mjs), et retirée ici.
+const iVentes = data.indicateurs.findIndex((m) => m.key === "evol_ventes");
+const ventes = data.departements.map((d) => d.v[iVentes]).filter((v) => v != null);
+if (ventes.length) {
+  display(html`<p class="hm-une">Les ventes progressent sur un an dans ${ventes.filter((v) => v > 0).length} départements sur ${ventes.length}.</p>`);
+  document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
+}
 ```
 
-```js
-const depChoisi = view(Inputs.select(
-  annuaireDep.departements.map((d) => d.code),
-  {label: "Département",
-   format: (c) => `${c} — ${annuaireDep.departements.find((x) => x.code === c).nom}`}));
-```
-
-```js
-display(html`<a class="hm-cta" href="/departement/${depChoisi}">Ouvrir la fiche — ${
-  annuaireDep.departements.find((d) => d.code === depChoisi).nom} →</a>`);
-```
-
-## Une mesure à la fois
-
-<div class="hm-caption">
-Une teinte unique, du clair au foncé, pour une grandeur : chaque classe regroupe à peu près
-autant de départements, pour que les écarts restent visibles au lieu d'être écrasés par
-Paris. Deux teintes de part et d'autre d'un gris pour une évolution : brique en baisse,
-bleu en hausse, gris autour de zéro. Aucune couleur ne dit « bien » ou « mal ». Les
-départements sans valeur sont hachurés. L'outre-mer est en encarts, hors échelle, et Paris
-et la petite couronne sont agrandis au nord-est.
-</div>
+<p class="hm-lead-court">Les départements côte à côte : ce que coûte un mètre carré, comment les
+prix ont bougé, combien de logements se vendent et se construisent, qui y habite, et ce qui s'y
+construit hors logement. Chaque carte colorie une seule mesure, publiée par un organisme public :
+la DGFiP (<abbr title="Demandes de valeurs foncières : les ventes enregistrées chez le notaire">DVF</abbr>),
+l'INSEE ou le SDES. Rien ici n'est un score ni un classement.</p>
 
 ```js
 const MESURES = data.indicateurs;
@@ -88,9 +59,11 @@ function valeursDe(m) {
 }
 
 const mesureInput = Inputs.select(MESURES, {label: "Mesure affichée",
-  format: (m) => m.label, value: MESURES[0]});
-const mesure = view(mesureInput);
+  format: (m) => m.label, value: MESURES[iVentes] ?? MESURES[0]});
+const mesure = Generators.input(mesureInput);
 ```
+
+<div class="hm-carte-choix" id="votre-departement">${mesureInput}${rechercheDepartement(annuaireDep.departements)}</div>
 
 ```js
 const fmtMesure = formatMesure(mesure.unite);
@@ -101,9 +74,21 @@ display(cadreGraphique({
   titre: `${mesure.label}, par département`,
   sousTitre: `${mesure.periode}${mesure.ref != null ? ` · ${mesure.ref_libelle} : ${fmtMesure(mesure.ref)}` : ""} · ${mesure.n} départements renseignés`,
   source: `${mesure.source} ; fond de carte Etalab (IGN Admin Express), Licence ouverte 2.0`,
-  children: carteDepartements({geo, valeurs: valeursDe(mesure), mesure, width: Math.min(width, 760)})}));
-if (mesure.note) display(html`<div class="hm-meta">Note : ${mesure.note}.</div>`);
+  children: html`<div class="hm-carte-duo">${carteDepartements({geo, valeurs: valeursDe(mesure), mesure, width: width > 860 ? Math.min(width - 270, 680) : width})}
+    ${mesure.ref != null ? html`<div class="hm-carte-repere"><h3>France</h3><p class="n">${fmtMesure(mesure.ref)}</p>
+      <p>${mesure.ref_libelle === "France" ? "valeur nationale" : mesure.ref_libelle}</p>
+      <p>Choisissez un département sur la carte ou dans le champ de recherche pour lire sa fiche.</p>
+      ${mesure.note ? html`<p>Note&nbsp;: ${mesure.note}.</p>` : ""}</div>` : ""}</div>`}));
+if (mesure.note && mesure.ref == null) display(html`<div class="hm-meta">Note : ${mesure.note}.</div>`);
 ```
+
+<div class="hm-caption">
+Une teinte unique, du clair au foncé, pour une grandeur : chaque classe regroupe à peu près
+autant de départements. Deux teintes de part et d'autre d'un gris pour une évolution : brique en
+baisse, bleu en hausse, gris autour de zéro. Aucune couleur ne dit « bien » ou « mal ». Les
+départements sans valeur sont hachurés. L'outre-mer est en encarts, hors échelle, et Paris et la
+petite couronne sont agrandis au nord-est.
+</div>
 
 ## Deux mesures face à face
 
@@ -201,4 +186,3 @@ département, avec son historique complet et son profil.
 </details>
 
 <!-- Marqueur de mise en page « titre à gauche, texte à droite » : voir observablehq.config.js -->
-<div class="hm-edito" hidden></div>

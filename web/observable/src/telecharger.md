@@ -35,14 +35,11 @@ display(picto("telecharger", {taille: 64, classe: "hm-picto hm-picto-tete hm-pic
   CHAPEAU STATIQUE, rendu au build — voir CLAUDE.md, « Texte statique : aucun chiffre, aucun état ».
 -->
 
-<div class="hm-lead">
+<div class="hm-page-une" hidden></div>
 
-Toutes les séries que le site trace, en CSV pour un tableur et en JSON pour un programme,
-aux mêmes adresses d'une semaine à l'autre. Elles sont réécrites chaque lundi par le job
-qui met le site à jour : brancher un fichier sur une de ces adresses suffit pour recevoir
-les nouveaux chiffres.
+<p class="hm-une">Toutes les séries du site, en un classeur Excel ou fichier par fichier.</p>
 
-</div>
+<p class="hm-sous-une">Les adresses ne changent pas : un fichier branché une fois se met à jour chaque lundi.</p>
 
 Chaque fichier dit ce qu'il contient, d'où il vient et jusqu'à quand il va. Les séries
 viennent d'organismes publics et se réutilisent sous leurs licences, détaillées dans les

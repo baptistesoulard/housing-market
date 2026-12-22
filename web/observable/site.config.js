@@ -204,20 +204,21 @@ export const NAV = [
      "d'emprunt et indice d'accessibilité rapportés au revenu, neuf contre ancien."},
   // L'autre moitié de la construction neuve, en m² : ce que le logement ne dit pas à qui
   // fabrique des matériaux. Après les pages logement, avant le financement.
-  {name: "Construction non résidentielle", path: "/non-residentiel", section: "france",
+  {name: "Non résidentiel", path: "/non-residentiel", section: "france",
    seoTitle: "Construction de bureaux, entrepôts et commerces",
    description: "Surfaces de locaux autorisées et mises en chantier (SIT@DEL) : entrepôts, " +
      "industrie, bureaux, commerces, bâtiments agricoles et équipements publics, en m²."},
   // « Environnement & Financement » jusqu'au 2026-10-03 : sur un site de logement,
   // « environnement » se lisait écologie ou DPE.
-  {name: "Crédit & conjoncture", path: "/macro", section: "france",
+  {name: "Crédit et conjoncture", path: "/macro", section: "france",
    seoTitle: "Taux de crédit immobilier et conjoncture",
    description: "Taux de crédit, Euribor et OAT, confiance des ménages, intentions " +
      "d'achat, chômage, production de crédits habitat et demande de crédits (enquête BLS)."},
   // « Actualités & Aides » jusqu'au 2026-10-04 : la page est une veille revue À LA MAIN,
   // et « actualités » promettait une fraîcheur qu'un site relu chaque lundi par un
   // automate laisse supposer, mais que cette page-là n'a pas. Le libellé dit ce qu'elle est.
-  {name: "Aides & dispositifs", path: "/actualites", section: "france",
+  // Hors menu tant que la page est en construction (en-attente/) : l'adresse, elle, reste.
+  {name: "Aides & dispositifs", path: "/actualites", nav: false, section: "france",
    seoTitle: "Aides au logement : MaPrimeRénov', PTZ, DPE",
    description: "Veille des dispositifs d'aide au logement en France et en Europe : " +
      "MaPrimeRénov', PTZ, DPE, CEE — impacts par pilier et échéancier des mesures."},
@@ -228,7 +229,7 @@ export const NAV = [
    seoTitle: "Carte des prix immobiliers par département",
    description: "Carte des 101 départements : prix au m², ventes, logements mis en " +
      "chantier, locaux et profil des habitants (DVF, SIT@DEL, INSEE), à comparer."},
-  {name: "Prévision & Scénarios", path: "/previsions", section: "prevision",
+  {name: "Prévision et scénarios", path: "/previsions", section: "prevision",
    // Repli : l'année visée par le verdict est ajoutée au build (titrePrevision, plus bas).
    seoTitle: "Prévision immobilière : ventes et scénarios",
    description: "Prévision des ventes de logements pour les mois à venir : le verdict, sa " +
@@ -236,9 +237,9 @@ export const NAV = [
   // Les repères extérieurs (FNAIM, BPCE) face au modèle : la requête « prévision
   // immobilière » + année. Tableau écrit au build (scripts/chapeaux.mjs).
   {name: "Prévisions comparées", path: "/previsions-comparees", section: "prevision",
-   seoTitle: "Prévisions immobilières comparées : FNAIM, BPCE, modèle",
-   description: "Les prévisions publiées de ventes de logements anciens, FNAIM et BPCE " +
-     "L'Observatoire, à côté de celle du modèle du site, avec leurs dates et sources."},
+   seoTitle: "Prévisions immobilières comparées : FFB, FNAIM, BPCE",
+   description: "Les prévisions publiées de mises en chantier (FFB) et de ventes anciennes (FNAIM, " +
+     "BPCE, SAFTI), à côté de celles du site, avec leurs dates et leurs sources."},
   // Le libellé que l'accueil employait déjà pour cette page (« Prévisions passées » avant).
   {name: "Le modèle face au réel", path: "/previsions-passees", section: "prevision",
    seoTitle: "Prévisions passées du marché immobilier, face au réel",
@@ -246,14 +247,14 @@ export const NAV = [
      "réalisé : erreur par horizon et comparaison avec une prévision naïve."},
   // Scindée de /previsions le 2026-10-17 : la page Prévision garde le verdict, la courbe
   // et les scénarios ; celle-ci, la fabrication du chiffre et les idées écartées.
-  {name: "Méthode de la prévision", path: "/methode-prevision", section: "prevision",
+  {name: "Méthode", path: "/methode-prevision", section: "prevision",
    seoTitle: "Méthode de prévision des transactions immobilières",
    description: "Comment la prévision des ventes est fabriquée : modèle à deux étages, " +
      "décalages vérifiables, mise à l'épreuve et idées testées puis écartées."},
   // « ⚙️ Données & Sources » jusqu'au 2026-10-03, alors que la page ne sert qu'à importer
   // ses ventes — les sources sont sur À propos. L'outil le plus utile à un professionnel
   // se cachait derrière un libellé de documentation.
-  {name: "Confronter vos ventes", path: "/donnees", section: "outils",
+  {name: "Confronter vos ventes", path: "/donnees", nav: false, section: "outils",
    seoTitle: "Confronter vos ventes au marché du logement",
    description: "Importez vos ventes mensuelles et trouvez l'indicateur du marché du " +
      "logement qui les explique le mieux ; le fichier ne quitte pas votre navigateur."},
@@ -266,9 +267,9 @@ export const NAV = [
   // La fiche d'une page pour un comité de direction, à imprimer (même maquette).
   {name: "Fiche du mois", path: "/fiche", section: "outils",
    seoTitle: "Fiche mensuelle du marché du logement, à imprimer",
-   description: "Le marché du logement en une page imprimable : chiffres clés, prévision " +
-     "des ventes et sa fourchette, ce qui a changé ce mois-ci."},
-  {name: "À propos & sources", path: "/a-propos", section: "site",
+   description: "Le marché du logement en une page, pour un comité de direction : cinq marchés, " +
+     "deux scénarios pour les ventes anciennes, trois points à surveiller."},
+  {name: "À propos et sources", path: "/a-propos", section: "site",
    seoTitle: "À propos — Baptiste Soulard",
    description: "Baptiste Soulard publie ce baromètre du marché du logement : " +
      "sources publiques, méthode, limites et calculs reproductibles."},

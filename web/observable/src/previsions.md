@@ -1,5 +1,5 @@
 ---
-title: Prévision & Scénarios
+title: Prévision et scénarios
 toc: false
 ---
 
@@ -8,6 +8,7 @@ import {cardGrid, kpiCard, legendStatic, withCsvExport, cadreGraphique, filterYe
 import {series, donnees, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
+import {courbeComparee, finsAncien, legendeComparee} from "./components/comparaisons.js";
 ```
 
 ```js
@@ -24,8 +25,8 @@ const R = data.available ? data.rate : null;
 const T = data.available ? data.transactions : null;
 const P = data.available ? data.projection : null;
 const V = data.available ? data.verdict : null;
-const B = data.available ? data.benchmark : null;
-const BB = data.available ? (data.benchmark_bpce ?? null) : null;
+// Les deux chemins (crédit inchangé, crédit suivant l'OAT) et leur titre : page_comparaisons.py.
+const A = (await FileAttachment("./data/comparaisons.json").json()).ancien;
 const W = V?.pourquoi ?? null;
 const ARCHIVE = await FileAttachment("./data/archive.json").json();
 // Les ventes OBSERVÉES jusqu'au dernier chiffre publié. La série du modèle (T.series)
@@ -125,8 +126,7 @@ display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-pict
 // celle de l'échéance annoncée ; les autres sont sur les pages Méthode et Face au réel.
 if (V) {
   document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
-  // Jamais de coupure dans un nombre (« 888 / 000 ») ni avant « % » ou « : ».
-  const une = V.sentence.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0").replace(/ ([%:])/g, "\u00a0$1");
+  const une = A?.titre_page ?? V.sentence;
   display(html`<p class=${une.length > 90 ? "hm-une hm-une--long" : "hm-une"}>${une}</p>`);
   display(html`<p class="hm-sous-une">Fourchette probable : de ${k10(V.lo)} à ${k10(V.hi)}
     ventes, huit fois sur dix.${EP_PERD
@@ -145,6 +145,23 @@ l'envie d'acheter des ménages et le chômage. Elle dit où va le marché, d'où
 mouvement, jusqu'à quel point s'y fier, et ce qui changerait si les conditions changeaient.
 La fabrication du chiffre est sur la page <a href="/methode-prevision">Méthode</a>.</p>
 
+```js
+// Les deux scénarios de crédit, côte à côte : la prévision centrale et ce que donnerait un crédit
+// qui suit l'OAT déjà publiée. Sans second chemin (l'étage 1 n'éloigne pas le crédit), une case.
+const pct0 = (v) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r); };
+const chiffreCase = (v, n, quand) => html`<div><p class="n">${pct0(v)}&nbsp;%</p><p>${n} en ${quand}</p></div>`;
+if (A) display(html`<div class="hm-face-grille hm-scenarios-tete">
+  <section class="hm-face-carte"><h2>Si le crédit reste à ${A.credit.actuel}</h2>
+    <p class="hm-face-sur">La prévision centrale du Baromètre</p>
+    <div class="hm-chiffres-scenario">${chiffreCase(A.cible.pct, k1(A.cible.v), A.cible.mois)}
+      ${chiffreCase(A.fin.pct, k1(A.fin.v), A.fin.mois)}</div></section>
+  ${A.scenario.length ? html`<section class="hm-face-carte"><h2>S'il suit l'OAT déjà publiée</h2>
+    <p class="hm-face-sur">Crédit vers ${A.credit.projete}, ${A.credit.quand}</p>
+    <div class="hm-chiffres-scenario">${chiffreCase(A.cible.pct_oat, k1(A.cible.v_oat), A.cible.mois)}
+      ${chiffreCase(A.fin.pct_oat, `≈ ${k10(A.fin.v_oat)}`, A.fin.mois)}</div></section>` : ""}
+</div>`);
+```
+
 <div id="hm-period-slot"></div>
 
 ```js
@@ -156,79 +173,26 @@ const finProj = P && P.available ? moisIso(P.series[P.series.length - 1].date) :
 ```
 
 ```js
-const XDOM = P && P.available && T ? (() => {
-  const fin = new Date(P.series[P.series.length - 1].date);
-  const lo = Math.min(periode[0], periode[1]);
-  const debutFrise = new Date(Date.UTC(lo, 0, 1));
-  const debutSerie = REALISE.length ? REALISE[0].date : new Date(T.series[0].date);
-  return [new Date(Math.max(debutFrise, debutSerie)), fin];
-})() : null;
-```
-
-```js
-const LEGENDE_PROJ = P && P.available ? legendStatic([
-  {name: "Ventes réellement observées", color: donnees.realise},
-  {name: "Projection du modèle", color: donnees.prevision, dash: true},
-  {name: "Fourchette probable (8 cas sur 10)", color: "rgba(230, 74, 25, 0.25)"},
-  ...(B ? [{name: `Prévision ${B.source} ${B.annee} (décembre)`, color: donnees.comparaison, shape: "bar"}] : []),
-  ...(BB ? [{name: `Scénario ${BB.source} ${BB.annee} (décembre)`, color: donnees.comparaison, shape: "diamond"}] : []),
-]) : null;
-```
-
-```js
-if (P && P.available) {
-  const observe = REALISE.filter((r) => r.date >= XDOM[0]);
-  // La projection est raccordée au dernier point observé : sans ce raccord, la courbe
-  // projetée commençait un mois plus tard, à un autre niveau, et rien ne reliait les deux.
-  const projete = [{date: new Date(dernierMois + "T00:00:00Z"), v: P.last_observed}]
-    .concat(P.series.map((r) => ({date: new Date(r.date), v: r.predicted})));
-  const bande = P.series.map((r) => ({date: new Date(r.date), lo: r.lo, hi: r.hi}));
-  const cible = V ? [{date: new Date(V.target_date + "T00:00:00Z"), v: V.predicted}] : [];
+// La courbe : le réalisé, la prévision centrale et sa fourchette, le second chemin en points.
+// Les chiffres des autres prévisionnistes sont sur /previsions-comparees et la Synthèse.
+if (A) {
+  const depuis = `${Math.min(periode[0], periode[1])}-01-01`;
+  const reel = REALISE.map((r) => [r.date.toISOString().slice(0, 10), r.v]);
   display(cadreGraphique({
-    titre: "Ventes de logements anciens : observées et projetées",
-    sousTitre: "Ventes sur douze mois glissants · France",
-    dernier: `${moisObserve} (observé)`, legende: LEGENDE_PROJ,
+    titre: "Ventes de logements anciens sur douze mois",
+    sousTitre: "La fourchette est celle de la prévision centrale : 8 cas sur 10 · France",
+    dernier: `${moisObserve} (observé)`, legende: legendeComparee({scenario: A.scenario.length > 0, reperes: false}),
     source: "IGEDD ; projection du modèle du site (taux de crédit, intentions d'achat, chômage)",
-    children: withCsvExport(Plot.plot({
-      width, height: 360, marginLeft: 66, marginRight: 24, marginBottom: 34, marginTop: 24,
-      x: {type: "utc", label: null, domain: XDOM},
-      y: {label: "Ventes sur 12 mois", grid: true, zero: false, tickFormat: (v) => nf0.format(v)},
-      marks: [
-        Plot.areaY(bande, {x: "date", y1: "lo", y2: "hi", fill: donnees.fourchette, fillOpacity: 0.15}),
-        Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
-        Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5 3"}),
-        // Le dernier chiffre publié, nommé : c'est la frontière entre ce qu'on sait et ce
-        // que le modèle annonce.
-        Plot.ruleX([projete[0]], {x: "date", stroke: ui.subtle, strokeDasharray: "2 3"}),
-        Plot.text([projete[0]], {x: "date", frameAnchor: "top", dy: -14, text: () => "dernier chiffre publié",
-                                 fill: ui.subtle, fontSize: 14, textAnchor: "middle"}),
-        // L'échéance du verdict, posée sur la courbe : le chiffre de la phrase de tête se
-        // retrouve ainsi à sa place.
-        Plot.dot(cible, {x: "date", y: "v", r: 4.5, fill: donnees.prevision, stroke: "white", strokeWidth: 2}),
-        // Ancrée à GAUCHE du point : à droite, elle sortait du cadre sur téléphone.
-        Plot.text(cible, {x: "date", y: "v", dy: 18, dx: 4, textAnchor: "end", fontWeight: 400, fill: donnees.prevision, fontSize: 14,
-                          stroke: "white", strokeWidth: 4, paintOrder: "stroke",
-                          text: (d) => `${V.target_month} : ≈ ${k1(d.v)}`}),
-        // Le repère FNAIM : un segment sur décembre, jamais une courbe — leur chiffre est un
-        // total d'année, comparable au nôtre à ce mois-là seulement.
-        B ? Plot.ruleX([B], {x: (d) => new Date(d.date), y1: "lo", y2: "hi",
-                             stroke: donnees.comparaison, strokeWidth: 6, strokeOpacity: 0.45}) : null,
-        // Le scénario BPCE : un POINT (chiffre unique, sans fourchette), sur décembre.
-        BB ? Plot.dot([BB], {x: (d) => new Date(d.date), y: "lo", r: 5, symbol: "diamond",
-                             fill: donnees.comparaison, stroke: "white", strokeWidth: 1.5}) : null,
-        // Au survol : sans ces vignettes, les repères ne disaient rien de ce qu'ils sont.
-        B ? Plot.tip([B], Plot.pointer({x: (d) => new Date(d.date), y: (d) => (d.lo + d.hi) / 2, maxRadius: 60, ...TIP,
-          title: (d) => `Prévision ${d.source} ${d.annee}\n${k1(d.lo)} à ${k1(d.hi)} ventes sur l'année`})) : null,
-        BB ? Plot.tip([BB], Plot.pointer({x: (d) => new Date(d.date), y: "lo", maxRadius: 60, ...TIP,
-          title: (d) => `Scénario ${d.source} ${d.annee}\n≈ ${k1(d.lo)} ventes sur l'année`})) : null,
-        Plot.tip(observe.concat(projete.slice(1)), Plot.pointerX({x: "date", y: "v", ...TIP,
-          title: (d) => `${fmtMonthFR(d.date)}\n${d.date > projete[0].date ? "projeté" : "observé"} : ≈ ${k1(d.v)} ventes`})),
-      ].filter(Boolean),
-    }), P.series, "previsions-projection"),
+    children: courbeComparee({...A, historique: reel}, width, {depuis, reperes: false, dernier: true, height: 400,
+      fins: finsAncien(A), fichier: "previsions-projection",
+      aria: "Ventes de logements anciens sur douze mois, prévision centrale et scénario où le crédit suit l'OAT"}),
   }));
-  display(html`<div class="hm-caption">La fourchette est taillée sur les erreurs des
-    prévisions passées faites à la même distance : 8 fois sur 10, les ventes réelles y sont
-    tombées.</div>`);
+  if (A.scenario.length) display(html`<div class="hm-deux-notes">
+    <p>Jusqu'en ${A.commun_jusque}, les deux chemins se confondent&nbsp;: le crédit agit sur les ventes
+    avec environ ${A.decalage_credit} mois de décalage, et les taux qui comptent sont déjà connus.</p>
+    <div class="hm-note"><p>Le second chemin est un scénario, pas une seconde prévision. Rejoué sur le
+    passé, ajouter le crédit projeté n'a pas rendu la prévision plus juste&nbsp;: il reste donc à part,
+    sans fourchette.</p></div></div>`);
 }
 ```
 
@@ -594,42 +558,14 @@ if (W) {
 </details>
 
 <details>
-<summary>Ce qu'annoncent d'autres prévisionnistes</summary>
-
-```js
-// LES REPÈRES EXTÉRIEURS. Les précautions de comparaison (total d'année contre cumul
-// glissant, périmètres) sont sur la page Méthode et sur /previsions-comparees.
-if (B) display(html`<p><strong>${B.source}, ${B.annee}.</strong> La
-  <a href=${B.url}>${B.source}</a> annonçait ${k1(B.lo)} à ${k1(B.hi)} ventes. Notre modèle en
-  projette environ ${k1(B.notre_prevision)} pour décembre ${B.annee},
-  ${B.dans_la_fourchette ? html`<b>dans leur fourchette</b>` : html`<b>en dehors de leur fourchette</b>`}.
-  Les deux estimations sont indépendantes : la leur vient de leur réseau d'agences, la nôtre
-  de trois indicateurs publics.</p>`);
-// Un scénario n'est pas une prévision archivée : on le dit, avec ses hypothèses.
-if (BB) display(html`<p><strong>${BB.source}, ${BB.annee}.</strong>
-  <a href=${BB.url}>${BB.source}</a> table sur <strong>${k1(BB.lo)} ventes</strong>, dans un
-  scénario où ${BB.scenario}. Notre courbe s'arrête à environ ${k1(BB.notre_prevision)} :
-  ${BB.ecart_au_milieu_pct >= 0 ? "plus haute" : "plus basse"} de ${nf1.format(Math.abs(BB.ecart_au_milieu_pct))} %,
-  car elle ne tient compte que des taux déjà publiés. Leur chiffre est un scénario, sans
-  fourchette ni historique d'erreurs publié.</p>`);
-if (!B && !BB) display(html`<p>Aucun repère extérieur n'est relevé pour l'instant.</p>`);
-```
-
-<p>Le tableau complet : <a href="/previsions-comparees">prévisions comparées</a>.</p>
-
-</details>
-
-<details>
 <summary>Pourquoi une prévision nationale, et pas par département</summary>
 
 Les taux, le chômage et l'envie d'acheter se mesurent à l'échelle du pays : la prévision est
 nationale, et c'est délibéré. Pour votre département, les pages départementales donnent les
-prix, les ventes et les logements mis en chantier réellement observés. Pour croiser cette
-prévision avec vos propres ventes, la page <a href="/donnees">Confronter vos ventes</a> le fait
-sans que votre fichier quitte votre navigateur.
+prix, les ventes et les logements mis en chantier réellement observés.
 
 </details>
 
 </div>
 
-<div class="hm-meta">Nos prévisions passées : <a href="/previsions-passees">le modèle face au réel</a> · comment la prévision est fabriquée : <a href="/methode-prevision">la méthode</a> · votre département : <a href="/carte">la carte</a>.</div>
+<div class="hm-meta">Ce qu'annoncent la FNAIM, BPCE et d'autres : <a href="/previsions-comparees">prévisions comparées</a> · nos prévisions passées : <a href="/previsions-passees">le modèle face au réel</a> · comment la prévision est fabriquée : <a href="/methode-prevision">la méthode</a> · votre département : <a href="/carte">la carte</a>.</div>

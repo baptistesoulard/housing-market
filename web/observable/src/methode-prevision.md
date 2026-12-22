@@ -103,10 +103,14 @@ display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-pict
   sections). Page créée le 2026-10-17 en scindant /previsions.
 -->
 
-Cette page explique comment est fabriquée la [prévision des ventes de logements
-anciens](/previsions), et jusqu'où s'y fier. Deux étages : le prix du crédit, puis les
-ventes. Le modèle est rejoué sur le passé, sur des données qu'il n'a pas vues, comparé au
-réel et publié avec ses erreurs, et avec les idées essayées puis écartées.
+<div class="hm-page-une" hidden></div>
+
+<p class="hm-une hm-une--long">Trois indicateurs suffisent à prévoir les ventes anciennes : le crédit, les intentions d'achat et le chômage.</p>
+
+<p class="hm-lead-court">Cette page explique comment est fabriquée la <a href="/previsions">prévision des
+ventes de logements anciens</a>, et jusqu'où s'y fier. Deux étages : le prix du crédit, puis les
+ventes. Le modèle est rejoué sur le passé, sur des données qu'il n'a pas vues, comparé au réel et
+publié avec ses erreurs, et avec les idées essayées puis écartées.</p>
 
 ```js
 // --- Les données du schéma : les vraies séries depuis 2019 --------------------------------
