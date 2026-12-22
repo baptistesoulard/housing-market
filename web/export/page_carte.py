@@ -119,6 +119,8 @@ INDICATEURS = [
 _LOCAUX = {"loc_hab": "hab", "loc_ecart": "ecart", "ent_hab": "ent_hab"}
 #: Les mesures « logements neufs », même régime (mesures.logements_indicateurs).
 _LOGEMENTS = {"log_hab": "hab", "log_ecart": "ecart", "log_ind": "ind"}
+#: Les mesures tirées de DVF.
+_DVF = {"prix_m2", "evol_1an", "evol_5ans", "m2_accessibles", "ventes_hab", "evol_ventes"}
 _PROFIL = {"part_rp_65", "part_65", "part_maisons", "taux_vacance", "taux_arrivee",
            "solde_migratoire", "niveau_vie"}
 
@@ -209,6 +211,11 @@ def build_carte(con, frames: dict) -> dict:
     ref_mediane = {"solde_migratoire", "niveau_vie"}
     date_dvf = max((d["date"] for d in dernier.values()), default=None)
     periode_dvf = _libelle_trimestre(date_dvf)
+    # Les départements dont le dernier trimestre est incomplet dans DVF sont lus sur leur
+    # dernier trimestre complet : la carte le dit au lieu de les dater comme les autres.
+    en_retard = sum(1 for d in dernier.values() if d["date"] < (date_dvf or ""))
+    note_retard = (f"pour {en_retard} département{'s' if en_retard > 1 else ''}, dernier "
+                   "trimestre complet : la source n'a pas encore toutes les ventes du suivant")
     indicateurs = []
     for ind in INDICATEURS:
         k = ind["key"]
@@ -238,6 +245,8 @@ def build_carte(con, frames: dict) -> dict:
                        if date_locaux else None)
         else:
             periode = periode_dvf
+        if k in _DVF and en_retard:
+            ind = {**ind, "note": note_retard}
         indicateurs.append({
             **ind, "periode": periode, "ref": france.get(k),
             "ref_libelle": ("France" if k in _LOCAUX or k in _LOGEMENTS

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:04:33+00:00",
+  "generated_at": "2026-12-22T08:38:11+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -169,7 +169,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "INSEE, Banque de France, BCE",
           "format": "json",
-          "octets": 270073
+          "octets": 270086
         }
       ]
     },
@@ -193,7 +193,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 239555
+          "octets": 239785
         }
       ]
     },
@@ -274,7 +274,7 @@
           "contenu": "Erreurs par horizon et par épisode.",
           "producteurs": "modèle du site",
           "format": "json",
-          "octets": 432571
+          "octets": 432551
         }
       ]
     },
@@ -289,7 +289,7 @@
           "contenu": "Semestriel puis trimestriel : nombre de ventes, prix médian et prix médian au m², par type de logement. Absents : Moselle, Bas-Rhin, Haut-Rhin, Mayotte.",
           "producteurs": "DGFiP (DVF)",
           "format": "csv",
-          "octets": 618649,
+          "octets": 607009,
           "colonnes": [
             "Date",
             "Department",
@@ -298,7 +298,7 @@
             "PrixMedian",
             "NbVentes"
           ],
-          "lignes": 14252,
+          "lignes": 13981,
           "dernier": "2026-04-01"
         },
         {
@@ -402,7 +402,7 @@
           "contenu": "Les indicateurs comparés par la carte.",
           "producteurs": "DGFiP, SDES, INSEE",
           "format": "json",
-          "octets": 96186
+          "octets": 96912
         }
       ]
     }

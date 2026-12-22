@@ -227,3 +227,35 @@ def aggregate(df: pd.DataFrame, freq: str = "Q") -> pd.DataFrame:
     return res.sort_values(["Department", "Type", "Date"])[
         ["Date", "Department", "Type", "PrixM2Median", "PrixMedian", "NbVentes"]
     ].reset_index(drop=True)
+
+
+#: Sous cette part des ventes habituelles du même trimestre, un trimestre est incomplet.
+PART_MIN_TRIMESTRE = 0.55
+
+
+def sans_trimestres_incomplets(dvf: pd.DataFrame) -> tuple[pd.DataFrame, list]:
+    """Retire les (département, trimestre) dont la source n'a livré qu'une partie des ventes.
+
+    DVF se remplit service par service : un département peut n'avoir que quelques dizaines
+    de ventes d'un trimestre que les autres ont en entier. Le prix médian de ce reste est
+    celui des communes déjà saisies, pas du département, et la carte en faisait le plus fort
+    recul de France (audit du 2026-12-21). Les millésimes archivés de 2018 ont le même défaut.
+
+    Règle : les ventes (tous biens) d'un trimestre, face à la médiane du MÊME trimestre des
+    trois années d'avant et des trois d'après. Le même trimestre neutralise la saison, la
+    médiane résiste aux trous voisins. Le retournement de 2022-24 reste loin du seuil.
+
+    Le trimestre part pour TOUS les types de bien. Rend (frame filtré, [(département, date)]).
+    """
+    dates = pd.to_datetime(dvf["Date"])
+    ens = dvf["Type"] == "Ensemble"
+    n = pd.DataFrame({"d": dates[ens], "c": dvf.loc[ens, "Department"],
+                      "v": dvf.loc[ens, "NbVentes"]}).pivot(index="d", columns="c", values="v")
+    voisins = [n.reindex(n.index + pd.DateOffset(years=k)).set_axis(n.index)
+               for k in (-3, -2, -1, 1, 2, 3)]
+    habituel = pd.concat(voisins, keys=range(len(voisins))).groupby(level=1).median()
+    trous = (n / habituel < PART_MIN_TRIMESTRE).stack()
+    trous = trous[trous].index
+    cles = {(c, d) for d, c in trous}
+    garde = [(c, d) not in cles for c, d in zip(dvf["Department"], dates)]
+    return dvf[garde], sorted(cles)

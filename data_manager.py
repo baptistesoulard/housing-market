@@ -2,6 +2,8 @@ import os
 import pandas as pd
 import numpy as np
 
+import dvf_clean
+
 # Reusable data layer (typed contracts + Parquet/DuckDB warehouse). The Parquet files are
 # the RUNTIME READ PATH: frames are loaded typed and columnar instead of being re-parsed
 # from CSV on every cold start. The import stays guarded and every read has a CSV fallback,
@@ -678,6 +680,9 @@ class DataManager:
         # sur un trimestre présent des deux côtés.
         dvf = pd.concat(morceaux, ignore_index=True)
         dvf = dvf.drop_duplicates(subset=["Date", "Department", "Type"], keep="last")
+        # Un trimestre à moitié saisi donne le prix des communes déjà publiées : écarté ici,
+        # une fois pour les deux moitiés, donc pour toutes les pages.
+        dvf, ecartes = dvf_clean.sans_trimestres_incomplets(dvf)
         dvf = dvf.sort_values(["Department", "Type", "Date"])
         dvf["Date"] = dvf["Date"].dt.strftime("%Y-%m-%d")
         dvf.to_csv(cible, index=False, encoding="utf-8")
@@ -685,7 +690,8 @@ class DataManager:
         annees = sorted({d[:4] for d in dvf["Date"]})
         return True, (f"Prix DVF assemblés : {len(dvf)} lignes, "
                       f"{dvf['Department'].nunique()} départements, "
-                      f"{annees[0]}-{annees[-1]}.")
+                      f"{annees[0]}-{annees[-1]} ; {len(ecartes)} trimestres "
+                      "départementaux incomplets écartés.")
 
     def ensure_territoires(self, force_rebuild=False):
         """Assemble data/territoires.csv — le profil INSEE de chaque département, une ligne

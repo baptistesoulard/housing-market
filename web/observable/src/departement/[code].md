@@ -135,7 +135,7 @@ chaque trimestre.
 ```js
 if (couvert) display(multiLine({
   rows: [
-    ...dep.ensemble.dates.map((d, i) => ({date: d, value: dep.ensemble.prix_m2[i], series: dep.nom})),
+    ...avecTrous(dep.ensemble.dates.map((d, i) => ({date: d, value: dep.ensemble.prix_m2[i], series: dep.nom}))),
     ...annuaire.national.dates.map((d, i) => ({date: d, value: annuaire.national.prix_m2[i],
                                                series: "Département médian (France)"}))
   ],
@@ -152,8 +152,27 @@ if (couvert) display(multiLine({
 <div class="hm-caption">
 La courbe de référence est le <b>département médian</b>, pas le prix moyen français : la
 moitié des départements sont au-dessus, la moitié en dessous. Une moyenne nationale serait
-écrasée par l'Île-de-France et ne dirait rien d'utile ici.
+écrasée par l'Île-de-France et ne dirait rien d'utile ici. Là où la courbe s'interrompt, la
+source n'a livré qu'une partie des ventes du trimestre : il n'est pas affiché.
 </div>
+
+```js
+// Un trimestre incomplet n'est pas dans les données : une ligne vide y interrompt la courbe,
+// au lieu d'un trait droit qui inventerait les trimestres manquants.
+function avecTrous(rows) {
+  const out = [];
+  for (const r of rows) {
+    const p = out[out.length - 1];
+    if (p) {
+      const t = new Date(p.date);
+      t.setUTCMonth(t.getUTCMonth() + 3);
+      if (t < new Date(r.date)) out.push({...p, date: p.date instanceof Date ? t : t.toISOString().slice(0, 10), value: null});
+    }
+    out.push(r);
+  }
+  return out;
+}
+```
 
 ```js
 // Maisons et appartements séparés : dans un département rural la médiane « ensemble » est
@@ -161,8 +180,8 @@ moitié des départements sont au-dessus, la moitié en dessous. Une moyenne nat
 // seul écart que le lecteur regarde vraiment.
 const parType = !couvert ? [] : ["maison", "appartement"]
   .filter((k) => dep[k])
-  .flatMap((k) => dep[k].dates.map((d, i) => ({
-    date: d, value: dep[k].prix_m2[i], series: k === "maison" ? "Maisons" : "Appartements"})));
+  .flatMap((k) => avecTrous(dep[k].dates.map((d, i) => ({
+    date: d, value: dep[k].prix_m2[i], series: k === "maison" ? "Maisons" : "Appartements"}))));
 ```
 
 ```js
@@ -195,11 +214,10 @@ if (parType.length) display(multiLine({
 // (voir `q.dvf_national_median`). Comparer un département à une France construite
 // autrement n'aurait rien voulu dire.
 const ventesDep = couvert
-  ? dep.ensemble.dates.map((d, i) => ({date: new Date(d), value: dep.ensemble.ventes[i]}))
+  ? avecTrous(dep.ensemble.dates.map((d, i) => ({date: new Date(d), value: dep.ensemble.ventes[i]})))
   : [];
 const ventesNat = (annuaire.national?.dates ?? [])
-  .map((d, i) => ({date: new Date(d), value: annuaire.national.ventes[i]}))
-  .filter((r) => r.value != null);
+  .map((d, i) => ({date: new Date(d), value: annuaire.national.ventes[i]}));
 
 // Facteur d'échelle : on aligne les MAXIMA, si bien que les deux courbes occupent la même
 // hauteur et que seule leur forme se compare. L'axe de droite annule ce facteur pour
@@ -232,7 +250,7 @@ if (couvert) display(ventesNat.length
         Plot.axisY({anchor: "right", label: "France entière", labelAnchor: "top",
                     tickFormat: (v) => nf0.format(Math.round(v / kNat / 1000)) + " k",
                     stroke: donnees.comparaison, color: ui.subtle}),
-        Plot.lineY(ventesNat, {x: "date", y: (d) => d.value * kNat, stroke: donnees.comparaison,
+        Plot.lineY(ventesNat, {x: "date", y: (d) => (d.value == null ? null : d.value * kNat), stroke: donnees.comparaison,
                                strokeWidth: 2, strokeDasharray: "5 3"}),
         Plot.lineY(ventesDep, {x: "date", y: "value", stroke: donnees.realise, strokeWidth: 2}),
         Plot.dot(ventesDep.slice(-1), {x: "date", y: "value", fill: donnees.realise, r: 4,
@@ -245,12 +263,12 @@ if (couvert) display(ventesNat.length
             return [
               fmtMonthFR(d.date),
               `${dep.nom} : ${nf0.format(d.value)} ventes`,
-              n ? `France entière : ${nf0.format(n.value)} ventes` : null,
+              n?.value != null ? `France entière : ${nf0.format(n.value)} ventes` : null,
             ].filter(Boolean).join("\n");
           },
         })),
       ],
-    }), ventesDep.map((r, i) => ({date: dep.ensemble.dates[i], departement: r.value,
+    }), ventesDep.map((r) => ({date: r.date.toISOString().slice(0, 10), departement: r.value,
                                   france: ventesNat.find((n) => +n.date === +r.date)?.value ?? null})),
        "departement-" + dep.code + "-ventes")})
   : multiLine({

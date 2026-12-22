@@ -518,11 +518,17 @@ def dvf_national_median(con) -> list[dict]:
     median, ce qui est la bonne reference pour repondre a « est-ce cher chez moi ? » :
     on se compare a un departement typique, pas a une moyenne ecrasee par l'Ile-de-France.
     Le libelle affiche doit le dire.
+
+    `ventes` est une SOMME : elle n'est rendue (NULL sinon) que si au moins 90 % des
+    departements ont ce trimestre. Les trimestres incomplets sont retires a l'assemblage
+    (`dvf_clean.sans_trimestres_incomplets`), et sommer les restants dessinerait un creux.
     """
     return rows(con, """
-        SELECT strftime(Date, '%Y-%m-%d') AS date,
-               MEDIAN(PrixM2Median) AS prix_m2, SUM(NbVentes) AS ventes
-        FROM "dvf" WHERE Type = 'Ensemble' GROUP BY Date ORDER BY Date
+        WITH t AS (SELECT Date, MEDIAN(PrixM2Median) AS p, SUM(NbVentes) AS v, COUNT(*) AS n
+                   FROM "dvf" WHERE Type = 'Ensemble' GROUP BY Date)
+        SELECT strftime(Date, '%Y-%m-%d') AS date, p AS prix_m2,
+               CASE WHEN n >= 0.9 * MAX(n) OVER () THEN v END AS ventes
+        FROM t ORDER BY Date
     """, digits={"prix_m2": 0})
 
 

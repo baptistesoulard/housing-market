@@ -444,3 +444,18 @@ cloud. Le premier vrai passage est le job du lundi 2026-12-07 ; s'il échoue, l'
 Le job du lundi (18 h 15 UTC) a lu le jeu brut de la DGFiP pour 2026 : `data/dvf.csv` va
 désormais jusqu'au 2e trimestre 2026 (582 lignes de plus), sans issue « Alerte ». Le test
 de fraîcheur du dépôt prend le 7 décembre pour date de référence.
+
+## 2026-12-22 — Les trimestres départementaux incomplets
+
+La carte donnait à la Corrèze le plus fort recul de prix de France (−23,5 %) sur 36 ventes au 2e
+trimestre 2026, contre 630 un an plus tôt ; la Haute-Marne, 25 contre 412. Le garde-fou de
+`build_dvf` (60 %) est NATIONAL : il ne voit pas un département en retard. Même défaut en 2018
+(millésimes archivés) : Rhône, 370 ventes au 3e trimestre contre plus de 6 000.
+
+Règle (`dvf_clean.sans_trimestres_incomplets`) : ventes sous 55 % de la médiane du même trimestre,
+trois ans avant et trois ans après. Elle écarte 99 trimestres départementaux : 8 au 2e trimestre
+2026 (04, 10, 19, 52, 81, 86, 972, 974), deux fin 2025 (81, 972), le reste en 2018, dont près de
+la moitié des départements au 4e trimestre. À 60 %, elle prenait la Guyane du printemps 2020 (un
+confinement, pas un trou) ; à 50 %, elle laissait la Vienne. Le creux national de 2023-24 reste
+loin du seuil. Un département rattrapé par la DGFiP revient de lui-même au trimestre suivant.
+Le total national des ventes n'est plus rendu sous 90 % de départements (les quatre trimestres de 2018).

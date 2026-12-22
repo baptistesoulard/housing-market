@@ -11,6 +11,8 @@ l'ordre de grandeur de ce que ces tests protègent :
   et **+5,4 %** (Paris) ;
 * 66 % des mutations à un logement embarquent une dépendance ou du terrain.
 """
+import pathlib
+
 import pandas as pd
 import pytest
 
@@ -244,3 +246,38 @@ def test_les_deux_formats_donnent_le_meme_resultat():
 def test_liste_des_departements_sans_dvf():
     """Verrouille la liste : elle pilote le message affiché sur 4 pages du site."""
     assert dv.DEPARTEMENTS_SANS_DVF == ("57", "67", "68", "976")
+
+
+# --- Trimestres départementaux incomplets (2026-12-22) ------------------------------------
+def _dvf_ventes(ventes_par_dep):
+    lignes = []
+    for dep, ventes in ventes_par_dep.items():
+        for d, n in zip(pd.date_range("2020-01-01", periods=len(ventes), freq="QS"), ventes):
+            for t, part in (("Ensemble", 1.0), ("Maison", 0.6)):
+                lignes.append({"Date": d.strftime("%Y-%m-%d"), "Department": dep, "Type": t,
+                               "NbVentes": int(n * part), "PrixM2Median": 2000.0})
+    return pd.DataFrame(lignes)
+
+
+def test_un_trimestre_incomplet_part_pour_tous_les_types():
+    plein = [600, 700, 800, 500] * 5
+    troue = plein[:-1] + [30]                       # dernier trimestre à peine saisi
+    milieu = plein[:9] + [150] + plein[10:]         # un trou ancien, comme en 2018
+    out, ecartes = dv.sans_trimestres_incomplets(
+        _dvf_ventes({"01": plein, "19": troue, "69": milieu}))
+    assert [(c, d.strftime("%Y-%m")) for c, d in ecartes] == [("19", "2024-10"), ("69", "2022-04")]
+    assert not ((out["Department"] == "19") & (out["Date"] == "2024-10-01")).any()
+    assert (out["Department"] == "01").sum() == 40          # 20 trimestres, deux types
+
+
+def test_un_retournement_de_marche_n_est_pas_un_trou():
+    """Contre-épreuve : −35 % en deux ans (plus que 2022-24) garde tous ses trimestres."""
+    _, ecartes = dv.sans_trimestres_incomplets(
+        _dvf_ventes({"01": [1000] * 8 + [800] * 4 + [650] * 8}))
+    assert ecartes == []
+
+
+def test_le_depot_ne_garde_aucun_trimestre_incomplet():
+    df = pd.read_csv(pathlib.Path(__file__).resolve().parents[1] / "data" / "dvf.csv", dtype={"Department": str})
+    r = df[(df["Type"] == "Ensemble") & (df["Date"] == "2026-04-01")].set_index("Department")
+    assert not {"19", "52"} & set(r.index)          # 36 et 25 ventes, contre plus de 400
