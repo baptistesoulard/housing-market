@@ -117,10 +117,6 @@ Règles :
   statiques). Les retirer se fait dans une régénération délibérée, pas au détour d'autre
   chose.
 
-- **Page en attente** (2026-12-13) : `/donnees` (Confronter vos ventes) sert, hors menu depuis le
-  2026-12-22 (`nav: false`), une page générique « en cours de construction » ; son contenu complet
-  est dans `web/observable/en-attente/` (hors build, voir son LISEZMOI). Les tests de structure ne
-  la couvrent plus tant qu'elle y est.
 - **« Aides & dispositifs » est retirée** (2026-12-22, journal 05), veille comprise : `/actualites`
   redirige vers la Synthèse (`REDIRECTIONS`, `postbuild.mjs`). Une adresse retirée se redirige,
   elle ne finit jamais en 404.
@@ -235,11 +231,17 @@ n'exécute de JavaScript), et le seul qui reste quand Google abandonne un module
   `confronter`, `forecast.scenario` ↔ `computeScenario` (`src/components/api.js`),
   vérifiés par `tests/test_web_js_parity.py`. Le CSV de ventes d'un visiteur ne quitte
   jamais son navigateur.
-- **« Confronter vos ventes » applique la doctrine du modèle** (refonte du 2026-12-06,
-  journal 05) : évolutions sur un an de cumuls 12 mois, jamais des niveaux ; décalage choisi
-  sur les deux premiers tiers, jugé sur le dernier, et c'est CE chiffre qui désigne
-  l'indicateur ; R² du hasard publié à côté. Le pont vers la prévision ne s'affiche que si
-  le lien tient, et seulement pour l'ancien (seul indicateur prévu).
+- **« Confronter vos ventes » applique la doctrine du modèle** (refonte du 2026-12-06, règle
+  durcie le 2026-12-22, journal 05) : évolutions sur un an de cumuls 12 mois, jamais des
+  niveaux ; décalage choisi sur les deux premiers tiers, jugé sur le dernier. Un indicateur
+  ne « tient » (`forecast.tient`, port `api.js`) que s'il a au moins un mois d'avance, bat le
+  hasard, et, hors échantillon, explique au moins 30 % ET mieux que les ventes du visiteur
+  décalées d'autant, **avec et sans la crise sanitaire**. Le pont vers la prévision ne
+  s'affiche que pour un lien qui tient, sur l'ancien ou les chantiers tous logements, et
+  jamais sur l'exemple (ce serait une prévision des matériaux que le site ne suit pas).
+  Exemple : la production de matériaux (`confronter.json`, hors compteur) ; la page dit la
+  même chose que la page Neuf : même cycle que les chantiers, sans avance utile.
+  Phrases : `components/redaction-confronter.js`.
 
 ## Le modèle de prévision et l'archive
 

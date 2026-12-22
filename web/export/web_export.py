@@ -147,6 +147,13 @@ def main():
         derive["period"] = period
         if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), derive):
             print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
+    # La série d'exemple de « Confronter vos ventes » (production de matériaux, INSEE) :
+    # une copie de l'entrepôt, donc hors compteur.
+    exemple = {"exemple": {"rows": [
+        {"date": r.Date.strftime("%Y-%m-%d"), "value": float(r.value)}
+        for r in q.macro_frame(con, "IPI_Materiaux").itertuples()]}}
+    if ecrire_si_change(os.path.join(DATA_DIR, "confronter.json"), exemple, compact=True):
+        print("[web_export] confronter.json mis à jour (dérivé, hors compteur)")
     # Les 101 pages départementales, comptées à part (voir page_departements).
     page_departements.build_departements(con, payloads["carte"])
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :

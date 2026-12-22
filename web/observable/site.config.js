@@ -246,10 +246,10 @@ export const NAV = [
   // « ⚙️ Données & Sources » jusqu'au 2026-10-03, alors que la page ne sert qu'à importer
   // ses ventes — les sources sont sur À propos. L'outil le plus utile à un professionnel
   // se cachait derrière un libellé de documentation.
-  {name: "Confronter vos ventes", path: "/donnees", nav: false, section: "outils",
+  {name: "Confronter vos ventes", path: "/donnees", section: "outils",
    seoTitle: "Confronter vos ventes au marché du logement",
    description: "Importez vos ventes mensuelles et trouvez l'indicateur du marché du " +
-     "logement qui les explique le mieux ; le fichier ne quitte pas votre navigateur."},
+     "logement qui les annonce, s'il y en a un ; le fichier ne quitte pas votre navigateur."},
   // Maquette validée le 2026-12-07 : les séries à adresses stables (/donnees/…), pour
   // qui veut brancher un tableur ou un programme plutôt que recopier des graphiques.
   {name: "Télécharger les données", path: "/telecharger", section: "outils",

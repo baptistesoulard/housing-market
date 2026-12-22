@@ -408,6 +408,39 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-replis > details { border-bottom: 1px solid var(--hm-border); padding: 0.85rem 0; }
 .hm-replis > details > summary { cursor: pointer; font-weight: 600; color: var(--hm-ink); }
 .hm-replis > details[open] > summary { margin-bottom: 0.8rem; }
+/* Confronter vos ventes (maquette du 2026-12-22) : la boîte d'import, l'épreuve, le pont. */
+.hm-import { background: var(--hm-papier, #fff); border: 1px solid var(--hm-border); border-radius: 4px;
+  padding: 1.2rem 1.4rem; max-width: var(--hm-measure); margin: 0 0 0.8rem; }
+.hm-import-ligne { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0 0 0.8rem; }
+.hm-import p { font-size: var(--fs-note); line-height: 1.5; color: var(--hm-muted); margin: 0; max-width: none; }
+.hm-fichier { position: relative; cursor: pointer; }
+.hm-fichier input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hm-fichier:focus-within { outline: 2px solid var(--hm-ink); outline-offset: 2px; }
+.hm-import button.hm-btn { font: inherit; font-size: var(--fs-note); font-weight: 600; cursor: pointer; }
+.hm-garder { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; font-size: var(--fs-note); }
+.hm-epreuve { width: 100%; max-width: none; border-collapse: collapse; margin: 0 0 0.9rem; font-size: var(--fs-note); }
+.hm-epreuve th, .hm-epreuve td { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--hm-border); text-align: left; vertical-align: top; }
+.hm-epreuve thead th { color: var(--hm-muted); border-bottom-color: var(--hm-ink); }
+.hm-epreuve small { display: block; font-weight: 400; color: var(--hm-muted); font-size: 0.8rem; }
+.hm-epreuve td[data-titre] { font-family: var(--hm-font-serif); font-size: 1.35rem; white-space: nowrap; }
+.hm-epreuve tr.repere { background: var(--hm-surface); }
+.hm-epreuve-oui, .hm-epreuve-non { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0.15rem 0.55rem; white-space: nowrap; }
+.hm-epreuve-oui { color: #155A8A; background: #E8F1F9; }
+.hm-epreuve-non { color: #3D4757; background: #EEF0F3; }
+.hm-pont { border: 1px dashed var(--hm-accent); border-radius: 4px; background: var(--hm-papier, #fff); padding: 1.2rem 1.4rem; }
+.hm-pont .titre { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-pont .valeur { font-family: var(--hm-font-serif); font-size: 2.8rem; line-height: 1.2; color: var(--hm-accent); }
+.hm-pont p { font-size: var(--fs-note); color: var(--hm-muted); margin: 0.3rem 0 0; }
+@media (max-width: 640px) {
+  .hm-epreuve, .hm-epreuve tbody { display: block; }
+  .hm-epreuve thead { display: none; }
+  .hm-epreuve tr { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.8rem 0.4rem; border-bottom: 1px solid var(--hm-border); }
+  .hm-epreuve th, .hm-epreuve td { border: 0; padding: 0; }
+  .hm-epreuve th { flex: 1 0 100%; }
+  .hm-epreuve td[data-titre] { font-size: 1.1rem; }
+  .hm-epreuve td[data-titre]::before { content: attr(data-titre) " : "; font: 0.8rem var(--hm-font-sans, sans-serif); color: var(--hm-muted); }
+  .hm-epreuve td.verdict { flex: 1 0 100%; }
+}
 .hm-methode-tete { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.6rem 3rem;
   align-items: start; margin: 1.4rem 0 2.6rem; max-width: var(--hm-measure); }
 @media (max-width: 900px) { .hm-methode-tete { grid-template-columns: minmax(0, 1fr); } }

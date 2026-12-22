@@ -1712,3 +1712,18 @@ moyenne 2010-19 » contre l'évolution sur un an.
 - **Collecte** : `build_ipi_materiaux`, colonne `IPI_Materiaux` de `macro`, amorcée avec le
   relevé du 2026-12-11 (`bench/results/ipi_naf23.csv`). `verifier_fraicheur.py` surveille la
   colonne : `macro.csv` avance par ses autres séries.
+
+
+## 2026-12-22 — « Confronter vos ventes » rouverte, exemple matériaux, règle durcie
+
+Maquette validée par Baptiste. L'exemple passe de la production de crédits à l'IPI NAF 23
+(colonne `IPI_Materiaux`). Une première maquette annonçait « les chantiers ont 5 mois d'avance
+sur les matériaux » : l'ancien critère (30 % hors échantillon, hasard battu) l'acceptait. Il ne
+comparait pas aux ventes passées elles-mêmes : hors 2020-21, la production 5 mois plus tôt
+explique plus que les chantiers (53 % contre 39 % sur l'historique depuis 2000 ; 52 % contre
+37 % sur celui de l'entrepôt, depuis 2001). D'où les deux conditions ajoutées : battre ses
+propres ventes, avec et sans la crise sanitaire. Avec elles, aucun indicateur ne tient sur les
+matériaux. L'exemple montre donc un refus, choix assumé. « Tous les logements » devient le type
+par défaut, et le pont vers la prévision s'étend aux chantiers (prévision trimestrielle ramenée
+au mois en ligne droite). `bench/mesure_materiaux.py` dit retirer la crise « comme Confronter » :
+l'outil ne la retirait pas avant ce jour.

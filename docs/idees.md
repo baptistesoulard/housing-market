@@ -106,11 +106,6 @@ de proposer un chantier, et la met à jour en fin de séance.
   `build_revenu` lit `INSEE_RDB_ANNUEL_XLSX` (chiffres-clés 2830244), mis à jour chaque
   fin mai. Si l'INSEE renomme le fichier, le revenu par ménage cesse d'avancer (échec de
   source au manifeste) : vérifier le job du lundi début juin 2027.
-- **Une série d'exemple « métier » pour Confronter vos ventes** — 2026-12-06. L'exemple
-  est la production de crédits (Banque de France, depuis 2019-09 seulement). L'indice de
-  production industrielle de l'INSEE pour les matériaux de construction (NAF 23) parlerait
-  au cœur de cible et offrirait un historique plus long. Identifié le 2026-12-11 : idbank
-  010767862 (CVS-CJO, base 2021, depuis 1990), relevé dans `bench/results/ipi_naf23.csv`.
 
 ## Vérifications jamais faites
 
