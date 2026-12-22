@@ -1671,3 +1671,16 @@ inchangés. À relire dans Search Console vers février 2027, avec le reste.
 pictogramme par marché, filet brique sous la phrase. La fiche tient toujours sur une page A4
 (vérifié en PDF, fonds non imprimés : le logo et le filet forcent `print-color-adjust`).
 Chaque ligne de `comparaisons.json` porte désormais `cle`.
+
+## 2026-12-22 — « Aides & dispositifs » retirée
+
+Décision de Baptiste. La veille (`actualites.py`) se tenait à la main, une aide périmée aurait
+abîmé la crédibilité du reste, et l'effet de chaque mesure y était une appréciation d'auteur alors
+que le site se distingue par ses mesures. Sont partis : la page générique et son contenu en
+attente, la veille et ses tests, `actualites.json` (le compteur d'export passe à 8), et la carte
+« Prochaine échéance aides » de `synthese.json`, que la Synthèse n'affichait déjà plus.
+`/actualites` redirige en 301 vers `/synthese` (`dist/_redirects`, écrit par `postbuild.mjs`).
+
+Les grandes échéances (PTZ, MaPrimeRénov', DPE) n'ont donc plus d'emplacement sur le site : la
+lettre mensuelle est le lieu envisagé. Le texte de la dernière relecture (2026-10-04) reste dans
+`git`.

@@ -9,8 +9,7 @@ d'elles devient périmée.
 
 Les réunir dans un seul fichier rend visible, d'un coup d'œil, la part du site qui se
 maintient à la main. Le reste de l'export est recalculé depuis les données à chaque
-publication. (La veille des aides, `actualites.py`, relève du même régime et a sa propre
-garde de fraîcheur.)
+publication.
 """
 from __future__ import annotations
 

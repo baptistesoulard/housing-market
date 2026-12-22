@@ -98,7 +98,6 @@ const CHAPEAUX = {
     return {corps: `<p data-double><strong>Les ventes progressent sur un an dans ${v.filter((x) => x > 0).length} ` +
       `départements sur ${v.length}.</strong></p>`, jusqua: `Ventes : ${esc(d.indicateurs[i].periode)}`, maj: d.generated_at ?? lire("synthese").generated_at};
   },
-  // « /actualites » : chapeau retiré tant que la page est en construction (en-attente/).
 };
 
 // Les pages vers lesquelles un lecteur d'une page nationale continue : liens dans le corps,

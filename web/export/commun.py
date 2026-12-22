@@ -47,39 +47,6 @@ def horodatage() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def jalons_a_venir(items):
-    """Les jalons encore à venir, triés — comparés à AUJOURD'HUI, pas à `actu.MAJ`.
-
-    La veille d'`actualites.py` est curatée à la main : `MAJ` dit quand elle a été relue,
-    et c'est à ce repère que le filtre se comparait. Un jalon tombant entre `MAJ` et le
-    jour de la publication restait donc annoncé comme « prochaine échéance » alors qu'il
-    était déjà passé — le cas s'est produit avec la suppression des forfaits monogestes
-    (2026-09-01) publiée le 2026-09-02. `MAJ` reste ce qu'elle est, la date de dernière
-    relecture affichée sur la page ; elle n'a simplement pas à servir d'horloge.
-
-    Rend des triplets (date, dispositif, libellé du jalon) : sans le libellé, l'échéance
-    ne s'annonçait que par le nom court du dispositif.
-    """
-    aujourdhui = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    return sorted([(d, it, lbl["FR"] if isinstance(lbl, dict) else lbl) for it in items for d, lbl, _typ in it.get("jalons", [])
-                   if d > aujourdhui], key=lambda t: t[0])
-
-
-#: Au-delà de ce nombre de jours sans relecture de la veille (`actualites.MAJ`), la Synthèse
-#: cesse de reprendre son échéance. La page Aides affiche sa date et le lecteur juge ; la
-#: Synthèse, elle, présente l'échéance comme un fait, sans date de relecture à côté. Constaté
-#: le 2026-12-06 : une veille du 4 octobre y annonçait encore une loi « visée avant la fin
-#: de l'année » dont personne n'avait revérifié l'état. (Le test d'abandon, à 120 jours,
-#: vit dans tests/test_actualites.py.)
-VEILLE_MAX_JOURS = 45
-
-
-def veille_a_jour(maj: str, aujourdhui: str | None = None) -> bool:
-    """La veille a-t-elle été relue depuis moins de VEILLE_MAX_JOURS ?"""
-    jour = pd.Timestamp(aujourdhui) if aujourdhui else pd.Timestamp(datetime.now(timezone.utc).date())
-    return (jour - pd.Timestamp(maj)).days <= VEILLE_MAX_JOURS
-
-
 # ============================ mise en forme ======================================
 def _manquant(v) -> bool:
     return v is None or (isinstance(v, float) and pd.isna(v))

@@ -60,6 +60,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
 // script sur un dist/ jetable plutôt que sur celui du dépôt.
 const DIST = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, "dist");
+// « Aides & dispositifs », retirée le 2026-12-22.
+const REDIRECTIONS = [["/actualites", "/synthese"], ["/actualites/", "/synthese"]];
 const SKIP = `<a class="hm-skip" href="#observablehq-main">Aller au contenu</a>`;
 // La barre du haut sur téléphone (masquée dès 1008 px) : le nom du site et le bouton qui
 // ouvre la barre latérale du framework.
@@ -104,6 +106,9 @@ for (const file of pages) {
 }
 
 await writeFile(join(DIST, "favicon.svg"), FAVICON_SVG + "\n");
+// Les adresses retirées (lues par Cloudflare Pages) : une URL publiée ne finit jamais en 404.
+await writeFile(join(DIST, "_redirects"),
+  REDIRECTIONS.map(([de, vers]) => `${de} ${vers} 301\n`).join(""));
 // Les favicons matricielles sont COMMITÉES, comme la vignette ci-dessous (og-image.mjs).
 for (const f of ["favicon-96.png", "favicon.ico"]) {
   const src = join(ROOT, "assets", f);

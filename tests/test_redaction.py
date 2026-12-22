@@ -65,7 +65,6 @@ def _faits(**maj):
                     "reliability": {"direction": 0.75, "n": 203}},
         "tx12_dernier": 956_000.0,
         "renovation": {"now": -14.0, "delta": -2.0},
-        "prochain_jalon": {"date": "2026-12-01", "libelle": "Citizens Energy Package"},
         "fraicheur": {"sitadel": pd.Timestamp("2026-07-01"),
                       "igedd": pd.Timestamp("2026-07-01"),
                       "ecln": pd.Timestamp("2026-04-01")},
@@ -135,7 +134,7 @@ def test_la_page_tient_sans_modele():
 
 def test_une_serie_absente_donne_un_tiret_pas_une_erreur():
     texte = ps.rediger(_faits(taux=None, bls=None, accessibilite=None, stock=None,
-                              ecln=None, renovation=None, prochain_jalon=None))
+                              ecln=None, renovation=None))
     assert _carte(texte, "Taux de crédit habitat (toutes durées)")["value"] == "—"
     assert _carte(texte, "Demande de crédit (banques)")["value"] == "—"
     assert "None" not in _tout_le_texte(texte)

@@ -1,6 +1,6 @@
 """Prévision des ventes de logements neufs (section de la page Neuf) — `neuf_prevision.json`.
 
-Dérivé hors compteur « n/9 » (comme `synthese_cadrans.json`) : il lit une source qui n'est pas
+Dérivé hors compteur « n/8 » (comme `synthese_cadrans.json`) : il lit une source qui n'est pas
 dans le tuple des frames (ECLN brut, nouvelle construction, 1995-) et n'est PAS un des neuf
 constructeurs nationaux. Le modèle est dans `forecast_neuf.py` (journal 06, 2026-12-16).
 

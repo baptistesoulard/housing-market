@@ -3,7 +3,7 @@
 Maquette validée le 2026-12-22 (points 6 à 10 de l'audit, journal 05). Un seul fichier pour la
 Synthèse, Prévision, Prévisions comparées, l'accueil, la fiche et la page Neuf : le même chiffre
 et la même phrase partout. DÉRIVÉ des payloads déjà construits et des repères saisis à la main
-(`reperes.py`) : il ne lit pas l'entrepôt et reste hors du compteur « n/9 », comme
+(`reperes.py`) : il ne lit pas l'entrepôt et reste hors du compteur « n/8 », comme
 `synthese_cadrans.json`. Les phrases sont dans `redaction_comparaisons`.
 """
 from __future__ import annotations

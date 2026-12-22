@@ -2,7 +2,7 @@
 
 Maquette validée le 2026-12-13 (journal 05). Ce module ne lit AUCUNE donnée de l'entrepôt :
 tout est dérivé des payloads déjà construits (`synthese`, `macro`), donc il ne peut pas
-diverger d'eux, et `synthese_cadrans.json` reste hors du compteur « n/9 » (un JSON dérivé
+diverger d'eux, et `synthese_cadrans.json` reste hors du compteur « n/8 » (un JSON dérivé
 bouge quand ses entrées bougent ; l'alarme reste celle des neuf constructeurs).
 
 Le code de l'écart : une valeur est rapportée à la moyenne et à l'écart-type de la période

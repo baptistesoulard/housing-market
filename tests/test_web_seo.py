@@ -404,3 +404,14 @@ def test_la_vignette_de_partage_existe(heads):
     hauteur = int.from_bytes(entete[20:24], "big")
     assert (largeur, hauteur) == (heads["site"]["ogImage"]["width"],
                                   heads["site"]["ogImage"]["height"])
+
+
+def test_les_adresses_retirees_sont_redirigees(tmp_path):
+    """« Aides & dispositifs » est partie (2026-12-22) : son adresse, partagée et référencée,
+    mène à la Synthèse, pas à la 404."""
+    (tmp_path / "index.html").write_text('<html><head><meta charset="utf-8"></head><body></body></html>',
+                                         encoding="utf-8")
+    subprocess.run([NODE, str(WEB / "scripts" / "postbuild.mjs"), str(tmp_path)],
+                   capture_output=True, check=True, timeout=120)
+    regles = (tmp_path / "_redirects").read_text(encoding="utf-8").splitlines()
+    assert "/actualites /synthese 301" in regles

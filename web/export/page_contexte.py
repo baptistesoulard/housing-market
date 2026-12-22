@@ -1,19 +1,14 @@
-"""Pages « Crédit & conjoncture » et « Actualités & Aides ».
-
-Deux pages de contexte : la première publie les séries macro-financières telles quelles
-(aucun jugement), la seconde met en forme la veille curatée d'`actualites.py`.
-"""
+"""Page « Crédit & conjoncture » : les séries macro-financières telles quelles, sans jugement."""
 from __future__ import annotations
 
 import pandas as pd
 
 import redaction_credit
-from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage, jalons_a_venir,
+from commun import (COLOR_BLUE, COLOR_INK, COLOR_GREEN, COLOR_TEXT, horodatage,
                     jour_mois_annee, mois_annee, pct, pt)
 
 from reperes import BENCHMARK_BPCE, BENCHMARK_SAFTI, BENCHMARK_TAUX
 
-import actualites as actu                       # noqa: E402
 import queries as q                             # noqa: E402
 
 
@@ -196,61 +191,3 @@ def _cartes_credit(con, macro_cols, credit) -> dict | None:
                        "delta": pct((der["pure"] / an["pure"] - 1) * 100) + " sur un an",
                        "subs": [f"à fin {mois_annee(pd.Timestamp(der['date']))}"]})
     return {"cartes": cartes, "courbe": ce["courbe"], "lag": ce["lag"]}
-
-
-def build_actualites(con, frames: dict) -> dict:
-    items_all = actu.items_sorted()
-    L = "FR"
-
-    def item_dict(it):
-        echs = [(d, lbl) for d, lbl, typ in it.get("jalons", []) if typ == "echeance"]
-        return {
-            "id": it["id"], "categorie": it["categorie"], "statut": it["statut"],
-            "court": it["court"][L], "titre": it["titre"][L], "resume": it["resume"][L],
-            "montant": it["montant"][L] if it.get("montant") else None,
-            "horizon": it["horizon"][L], "impacts": it["impacts"],
-            "impact_detail": it["impact_detail"][L],
-            "echeance": ({"date": jour_mois_annee(echs[0][0]),
-                          "label": echs[0][1][L]} if echs else None),
-            "jalons": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "label": lbl[L], "type": typ}
-                       for d, lbl, typ in it.get("jalons", [])],
-            "sources": [{"label": lbl, "url": url} for lbl, url in it["sources"]],
-        }
-
-    items = [item_dict(it) for it in items_all]
-    n_vigueur = sum(1 for it in items_all if it["statut"] == "vigueur")
-    next_jalons = jalons_a_venir(items_all)
-    kpis = [
-        {"label": "Dispositifs suivis", "value": str(len(items_all))},
-        {"label": "En vigueur", "value": str(n_vigueur)},
-        {"label": actu.CHIFFRE_CLE["label"], "value": actu.CHIFFRE_CLE["value"],
-         "subs": [actu.CHIFFRE_CLE["sub"]]},
-    ]
-    if next_jalons:
-        nd, nit, nlbl = next_jalons[0]
-        kpis.append({"label": "Prochaine échéance", "value": mois_annee(nd),
-                     "subs": [f"{nit['court']['FR']} — {nlbl}"]})
-
-    return {
-        "generated_at": horodatage(),
-        "title": "📰 Actualités — aides & plans de relance logement",
-        "caption": ("Veille sur les grands dispositifs publics français et européens qui soutiennent (ou "
-                    "freinent) le marché du logement, avec pour chaque mesure : statut, jalons, montants et "
-                    "impact potentiel sur les trois piliers du modèle (neuf, ancien, rénovation)."),
-        "how_to_read": (
-            "Chaque mesure est notée de ▼▼ (frein fort) à ▲▲ (soutien fort) sur le neuf, "
-            "l'ancien et la rénovation, selon le sens et l'intensité de l'effet attendu : c'est "
-            "une appréciation d'auteur, révisable, pas un résultat calculé.\n\n"
-            "Le statut distingue ce qui est en vigueur de ce qui est seulement adopté ou en "
-            "discussion : seules les mesures en vigueur agissent déjà sur les chiffres des autres "
-            "pages."),
-        "maj": actu.MAJ,
-        "maj_fr": jour_mois_annee(actu.MAJ),
-        "kpis": kpis,
-        "items": items,
-        "impact_labels": actu.IMPACT_LABELS[L],
-        "pilier_labels": actu.PILIERS[L],
-        "statut_labels": actu.STATUTS[L],
-        "category_labels": actu.CATEGORIES[L],
-        "jalon_types": {k: {"label": v[L], "symbol": v["symbol"]} for k, v in actu.JALON_TYPES.items()},
-    }

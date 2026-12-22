@@ -192,7 +192,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-meta { color: var(--hm-muted); font-size: var(--fs-note); margin: 0.4rem 0 0.2rem; }
 .hm-meta-inline { color: var(--hm-muted); font-size: var(--fs-note); }
 /* Tableau de données simple, partagé — declaré ici et non dans un <style> de page depuis
-   que DEUX pages l'emploient (Actualités, Prévision). Une classe partagée qui vit dans une
+   que DEUX pages l'emploient (Prévision). Une classe partagée qui vit dans une
    seule page se casse silencieusement le jour où la seconde l'utilise : elle s'affiche
    sans style, et le build ne dit rien. */
 .hm-table { border-collapse: collapse; width: 100%; font-size: var(--fs-note); }
@@ -213,7 +213,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-card-subs { margin: 0.15rem 0 0; padding-left: 1.05rem; }
 .hm-card-subs .hm-card-sub { margin: 0.2rem 0; }
 .hm-card-subs li::marker { color: var(--hm-subtle); }
-/* Cartouches type st.metric (pages Marché / Actualités), via .hm-card--metric.
+/* Cartouches type st.metric (pages Marché), via .hm-card--metric.
    Relevé sur st.metric : libellé 14px/400, valeur 24px/700, delta en pastille de 14px à
    rayon plein sur un fond teinté à ~10 %, SUR SA PROPRE LIGNE. C'est ce dernier point qui
    fait la lisibilité : collé derrière la valeur, le delta concurrençait le chiffre. */
@@ -1017,10 +1017,6 @@ button.hm-legend-item { font: inherit; color: inherit; background: none; border:
 #observablehq-main form :is(select, input[type="text"], input[type="search"], input[type="number"]) {
   min-height: 40px; box-sizing: border-box; font: inherit; font-size: var(--fs-texte); color: var(--hm-ink);
   padding: 0 0.6rem; border: 1px solid var(--hm-rule); border-radius: 8px; background: var(--hm-bg); }
-/* Étiquette de périmètre (page Aides : FR, UE). */
-.hm-tag { display: inline-block; padding: 0 6px; margin-right: 0.3rem; border-radius: 4px;
-  background: var(--hm-surface); border: 1px solid var(--hm-border); color: var(--hm-muted);
-  font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em; vertical-align: 0.1em; }
 </style>`;
 
 

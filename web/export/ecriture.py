@@ -92,9 +92,9 @@ def ecrire_si_change(path, payload, compact=False):
             old = None                      # illisible / tronqué -> on réécrit
         if old is not None:
             # Comparer le payload APRÈS un aller-retour JSON : la sérialisation convertit
-            # les clés non-str en str (impact_labels est indexé par des int), si bien que
+            # les clés non-str en str (un dictionnaire indexé par des int), si bien que
             # l'objet Python et sa relecture ne sont jamais égaux tels quels — sans cela
-            # actualites.json serait réécrit à chaque passage. Le format sur disque doit
+            # un tel fichier serait réécrit à chaque passage. Le format sur disque doit
             # AUSSI être le bon : un JSON indenté commence par une accolade suivie d'un
             # saut de ligne, un compact non.
             meme_format = brut.startswith("{\n") != compact

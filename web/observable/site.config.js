@@ -214,14 +214,6 @@ export const NAV = [
    seoTitle: "Taux de crédit immobilier et conjoncture",
    description: "Taux de crédit, Euribor et OAT, confiance des ménages, intentions " +
      "d'achat, chômage, production de crédits habitat et demande de crédits (enquête BLS)."},
-  // « Actualités & Aides » jusqu'au 2026-10-04 : la page est une veille revue À LA MAIN,
-  // et « actualités » promettait une fraîcheur qu'un site relu chaque lundi par un
-  // automate laisse supposer, mais que cette page-là n'a pas. Le libellé dit ce qu'elle est.
-  // Hors menu tant que la page est en construction (en-attente/) : l'adresse, elle, reste.
-  {name: "Aides & dispositifs", path: "/actualites", nav: false, section: "france",
-   seoTitle: "Aides au logement : MaPrimeRénov', PTZ, DPE",
-   description: "Veille des dispositifs d'aide au logement en France et en Europe : " +
-     "MaPrimeRénov', PTZ, DPE, CEE — impacts par pilier et échéancier des mesures."},
   // La porte des 101 pages départementales : la carte s'ouvre sur un sélecteur, puis
   // compare les départements. Seule entrée de sa section, et c'est le propos : la
   // section dit au lecteur que le site a un second niveau, local.

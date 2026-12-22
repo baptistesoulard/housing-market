@@ -427,7 +427,7 @@ python web/export/web_export.py      # écrit src/data/departements/*.json + l'i
 npm --prefix web/observable run build
 ```
 
-`web_export.py` compte les départements **à part** des sept JSON nationaux : la ligne
+`web_export.py` compte les départements **à part** des JSON nationaux nationaux : la ligne
 `0/8 fichier(s) modifié(s)` doit rester lisible, c'est un signal de régression.
 
 ### Pourquoi ces pages ne se chargent pas comme les autres
@@ -449,9 +449,9 @@ puisque la copie n'a lieu qu'au build. Vérifier sur `dist/`.
 
 ## Les pages et leurs contrôles
 
-Dix pages de données (Synthèse, Marché du neuf, Marché de l'ancien, Carte des
-départements, Construction non résidentielle, Environnement & Financement, Actualités &
-Aides, Prévision & Scénarios, Prévisions passées, Données & Sources), trois pages rédigées
+Neuf pages de données (Synthèse, Marché du neuf, Marché de l'ancien, Carte des
+départements, Construction non résidentielle, Environnement & Financement,
+Prévision & Scénarios, Prévisions passées, Données & Sources), trois pages rédigées
 (accueil, À propos, mentions légales) et les 101 pages départementales.
 
 *Marché du neuf* et *Marché de l'ancien* sont **jumelles** : elles ouvrent sur les mêmes
@@ -462,7 +462,7 @@ ancre morte que par un avertissement (« broken link »), sans échouer.
 
 - **Filtre de période** — une **frise à deux poignées dans la barre latérale**
   (`src/components/period.js`), montée sur **toutes** les pages. Son domaine vient de
-  l'export Python (bloc `period` des sept JSON), donc il est identique d'une page à
+  l'export Python (bloc `period` des JSON nationaux), donc il est identique d'une page à
   l'autre quelle que soit l'étendue des séries affichées. Changer de page recharge le
   HTML : la position est persistée dans `localStorage`.
 
@@ -475,9 +475,6 @@ ancre morte que par un avertissement (« broken link »), sans échouer.
     disponible.
   - *Synthèse* : seul le graphique croisé neuf/ancien suit la fenêtre. Pastilles, « à
     retenir » et cartes restent indépendants du curseur.
-  - *Actualités & Aides* : la frise est affichée pour rester présente partout, mais la
-    page ne la consomme pas (l'échéancier porte sur des mesures à venir). Une mention
-    « Sans effet sur cet onglet » le dit sous le contrôle.
 - **Segmentation par type de logement** — sur *Marché du neuf*, les quatre types SIT@DEL
   se cochent/décochent et rejouent la courbe **et** les KPI (aucun type coché = tous).
   L'export publie `by_type` (séries par type, en colonnaire : le front somme les types

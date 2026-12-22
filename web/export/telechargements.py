@@ -13,7 +13,7 @@ vient : du texte qui ne bouge pas avec les données. Tout ce qui bouge (lignes, 
 colonnes) est relu à chaque export. Un fichier du catalogue absent du disque fait échouer
 l'export : une adresse annoncée doit exister (`tests/test_telechargements.py`).
 
-Hors du compteur « n/9 » : ce n'est pas un calcul, c'est un inventaire.
+Hors du compteur « n/8 » : ce n'est pas un calcul, c'est un inventaire.
 """
 from __future__ import annotations
 

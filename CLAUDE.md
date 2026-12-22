@@ -55,7 +55,7 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
 
 ```bash
 python -m pytest tests/ -q                  # tout ; parité SQL sautée sans entrepôt, JS/SEO sans Node, API sans Flask
-python web/export/web_export.py             # doit annoncer 0/9 et 0/102 si rien n'a bougé
+python web/export/web_export.py             # doit annoncer 0/8 et 0/102 si rien n'a bougé
 python web/export/fond_de_carte.py          # réseau ; fond de carte des départements, à la main (rare)
 npm --prefix web/observable run build       # → dist/ (observable build + scripts/postbuild.mjs)
 npm --prefix web/observable run dev         # préversion ; ne sert PAS /data/departements/
@@ -80,8 +80,8 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `sources_table.py`, `accueil.py` | Markdown réécrit entre marqueurs (`a-propos.md`, `index.md`) |
 | `changements.py` | journal « ce qui a changé » (`changements.json`), par différence avec la publication précédente ; repris en flux RSS par `postbuild.mjs`. Une révision de la prévision ne s'y publie qu'à partir d'un point ou d'un changement de sens, jamais pour le seul glissement du mois visé, avec son principal moteur |
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
-| `page_neuf_prevision.py` | la prévision des ventes neuves (`neuf_prevision.json`, hors compteur « n/9 ») : lit `forecast_neuf.py`, titre et moteur générés par `redaction_neuf` |
-| `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/9 » (journal 05) |
+| `page_neuf_prevision.py` | la prévision des ventes neuves (`neuf_prevision.json`, hors compteur « n/8 ») : lit `forecast_neuf.py`, titre et moteur générés par `redaction_neuf` |
+| `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/8 » (journal 05) |
 | `page_comparaisons.py`, `redaction_comparaisons.py` | le Baromètre face aux autres (`comparaisons.json`, hors compteur) : ancien et chantiers, prévision, scénario, repères FFB/BPCE/SAFTI, écart expliqué, fiche du mois ; dessiné par `components/comparaisons.js`. Les phrases ne lisent aucune donnée (`tests/test_redaction_comparaisons.py`) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
@@ -89,8 +89,8 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 
 Règles :
 
-- **Le compteur « n/9 fichier(s) modifié(s) » est une alarme.** Un diff inattendu sur un
-  JSON national signale une divergence de calcul. Un refactor doit laisser `0/9` et
+- **Le compteur « n/8 fichier(s) modifié(s) » est une alarme.** Un diff inattendu sur un
+  JSON national signale une divergence de calcul. Un refactor doit laisser `0/8` et
   `0/102` ; une régénération délibérée se dit dans le commit. Les départements et le
   Markdown réécrit sont comptés à part, exprès.
 - **L'arrondi (`ecriture.arrondir_flottants`) est ce qui rend ce compteur fiable** entre
@@ -104,18 +104,19 @@ Règles :
 - **Le signe arithmétique et le signe ressenti pointent dans le même sens** : un manque
   se dit « manquent à l'appel », pas « de plus » (test + contre-épreuve). Et ne pas
   retourner une formulation juste pour frapper plus fort : c'est un choix d'auteur.
-- **Un repère saisi à la main vieillit sous garde** : la veille des aides relue depuis plus
-  de `commun.VEILLE_MAX_JOURS` ne nourrit plus la carte d'échéance de la Synthèse (la page
-  Aides, qui affiche sa date, la garde) ; les repères de `reperes.py` relevés depuis plus de
-  six mois font échouer un test. L'accueil dit que ces repères sont relevés à la main.
+- **Un repère saisi à la main vieillit sous garde** : les repères de `reperes.py` relevés depuis
+  plus de six mois font échouer un test. L'accueil dit que ces repères sont relevés à la main.
 - **Les champs `title`/`caption` des JSON ne sont plus lus par le site** (les chapeaux sont
   statiques). Les retirer se fait dans une régénération délibérée, pas au détour d'autre
   chose.
 
-- **Pages en attente** (2026-12-13) : `/actualites` (Aides & dispositifs) et `/donnees`
-  (Confronter vos ventes) servent, hors menu depuis le 2026-12-22 (`nav: false`), une page générique « en cours de construction » ; leur
-  contenu complet est dans `web/observable/en-attente/` (hors build, voir son LISEZMOI), les
-  adresses ne changent pas. Les tests de structure ne les couvrent plus tant qu'elles y sont.
+- **Page en attente** (2026-12-13) : `/donnees` (Confronter vos ventes) sert, hors menu depuis le
+  2026-12-22 (`nav: false`), une page générique « en cours de construction » ; son contenu complet
+  est dans `web/observable/en-attente/` (hors build, voir son LISEZMOI). Les tests de structure ne
+  la couvrent plus tant qu'elle y est.
+- **« Aides & dispositifs » est retirée** (2026-12-22, journal 05), veille comprise : `/actualites`
+  redirige vers la Synthèse (`REDIRECTIONS`, `postbuild.mjs`). Une adresse retirée se redirige,
+  elle ne finit jamais en 404.
 
 ## Texte statique : aucun chiffre, aucun état
 
@@ -300,7 +301,7 @@ Détail et mesures : journal 06.
   page le dit, avec un chiffre calculé (`evite_par_periode`), jamais gelé. Archive en direct
   `data/archive_ventes_neuf.csv` (première passe par millésime, jamais réécrite) ; la
   rétro-simulation se recalcule à l'export et ne se mêle jamais à elle. Sortie
-  `neuf_prevision.json`, HORS compteur « n/9 ». Une seule série de ventes aux particuliers sur la
+  `neuf_prevision.json`, HORS compteur « n/8 ». Une seule série de ventes aux particuliers sur la
   page : celle du modèle et de son archive (brut, nouvelle construction).
 - **Les MISES EN CHANTIER ont leur prévision depuis le 2026-12-16** (même module, journal 06) :
   mêmes deux variations plus la croissance des VENTES sur deux trimestres (elles précèdent les
@@ -545,7 +546,7 @@ Projet solo de Baptiste. Il demande volontiers un **retour critique d'abord** (f
 des faits vérifiés : site en ligne, JSON publiés, mesures — pas des impressions), puis
 donne un **feu vert large en une phrase** (« corrige 1 à 5, mets à jour CLAUDE.md,
 commit et pousse »). Exécuter alors en **commits thématiques vérifiés un par un** (export
-`0/9` pour un refactor pur, tests, build quand c'est possible), poussés **directement sur
+`0/8` pour un refactor pur, tests, build quand c'est possible), poussés **directement sur
 `main`** : pas de PR dans ce dépôt.
 
 ## Branches et sessions

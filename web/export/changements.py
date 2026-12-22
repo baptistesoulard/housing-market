@@ -14,7 +14,7 @@ Le journal (`changements.json`) est lu par l'accueil (section « Ce qui a chang�
 `scripts/postbuild.mjs`, qui en écrit le flux RSS (`/flux.xml`). Il ne s'écrit que s'il
 y a quelque chose à dire : une semaine sans nouveauté ne produit ni ligne ni diff.
 
-Hors du compteur « n/9 » de web_export.py, comme les pages départementales : ce n'est pas
+Hors du compteur « n/8 » de web_export.py, comme les pages départementales : ce n'est pas
 le calcul d'une page mais l'historique de leurs différences.
 """
 from __future__ import annotations

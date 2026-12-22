@@ -13,7 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 from commun import (COLOR_INK, COLOR_GREEN, COLOR_TEXT, abrege, arrondi_millier, horodatage,
-                    jalons_a_venir, veille_a_jour, ligne_momentum, ligne_niveau, milliers, mois_annee,
+                    ligne_momentum, ligne_niveau, milliers, mois_annee,
                     pastille, pct, pt, renvoi, statut_annuel, statut_seq, statut_tete, surface)
 from mesures import stock_neuf, taux_transformation
 from reperes import BPCE_TX_ANCIEN_2026
@@ -23,7 +23,6 @@ from page_locaux import REF_LOCAUX
 from page_marches import reservations_totales
 import theme
 
-import actualites as actu                       # noqa: E402
 import analysis as ana                          # noqa: E402
 import queries as q                             # noqa: E402
 from api import engine                          # noqa: E402  (moteur de prévision, sans Flask)
@@ -153,8 +152,6 @@ def faits(con, frames: dict) -> dict:
         rn_last, rn_prev = _last_prev("Reno_Activite_Batiment")
         if rn_last is not None:
             renovation = {"now": rn_last, "delta": _ecart(rn_last, rn_prev)}
-    # Une veille trop ancienne ne nourrit plus la carte « Prochaine échéance » (commun).
-    jalons = jalons_a_venir(actu.items_sorted()) if veille_a_jour(actu.MAJ) else []
     tx12 = roll_va.set_index("Date")["Transactions_12M"].dropna()
 
     # --- Fraîcheur ----------------------------------------------------------------------
@@ -198,11 +195,6 @@ def faits(con, frames: dict) -> dict:
         "verdict": partage(con),
         "tx12_dernier": float(tx12.iloc[-1]) if not tx12.empty else None,
         "renovation": renovation,
-        # Le dispositif ET ce qui s'y passe : « 11/2026 · PTZ » seul se lisait comme la
-        # fin du PTZ, alors que l'échéance était le vote du PLF qui le modifie.
-        "prochain_jalon": ({"date": jalons[0][0],
-                            "libelle": f"{jalons[0][1]['court']['FR']} — {jalons[0][2]}"}
-                           if jalons else None),
         "fraicheur": {"sitadel": _last_valid(roll_sit, "Permis"),
                       "igedd": _last_valid(roll_va, "Transactions"),
                       "ecln": ecln_date},
@@ -1081,11 +1073,6 @@ def _blocs(f: dict, pill_ancien: str) -> list:
         cards_persp.append({"pastille": pastille(rn_status), "title": "Activité rénovation (second œuvre)",
                             "value": f"{rn_last:+.0f}", "sub": f"solde d'opinion INSEE — {rn_word}",
                             "level": ""})
-    if f["prochain_jalon"]:
-        j = f["prochain_jalon"]
-        cards_persp.append({"pastille": pastille(None), "title": "Prochaine échéance aides",
-                            "value": mois_annee(j["date"]),
-                            "sub": j["libelle"], "level": ""})
 
     return [
         {"cle": "aujourdhui", "title": "Aujourd'hui — ce qui se construit et se vend", "cards": cards_act,
@@ -1099,8 +1086,7 @@ def _blocs(f: dict, pill_ancien: str) -> list:
                    renvoi("Logement ancien", "/ancien")]},
         {"cle": "perspective", "title": "Où va le marché" + (f" — {persp_verdict}" if persp_verdict else ""),
          "cards": cards_persp,
-         "links": [renvoi("Prévision et scénarios", "/previsions"),
-                   renvoi("Aides & dispositifs", "/actualites")]},
+         "links": [renvoi("Prévision et scénarios", "/previsions")]},
     ]
 
 

@@ -11,7 +11,7 @@ par page, écrire ce qui a changé. Chaque page a son module :
     page_comparaisons.py  Le Baromètre face aux autres prévisionnistes (dérivé, hors compteur)
     page_neuf_prevision.py  Prévision des ventes neuves (dérivé, hors compteur)
     page_locaux.py        Construction non résidentielle (surfaces de locaux)
-    page_contexte.py      Crédit & conjoncture, Actualités & Aides
+    page_contexte.py      Crédit & conjoncture
     page_previsions.py    Prévision & Scénarios
     page_archive.py       Le modèle face au réel (/previsions-passees)
     page_departements.py  les 101 pages départementales + l'annuaire
@@ -26,7 +26,7 @@ et les briques qu'elles partagent :
     ecriture.py    le point d'écriture unique (arrondi, garde de contenu)
     sources_table.py, accueil.py   texte statique réécrit entre marqueurs (À propos, accueil)
 
-La sortie doit annoncer « 0/9 fichier(s) modifié(s) » quand aucune donnée n'a bougé : un
+La sortie doit annoncer « 0/8 fichier(s) modifié(s) » quand aucune donnée n'a bougé : un
 diff inattendu signale une divergence de calcul, pas du bruit (voir CLAUDE.md).
 """
 from __future__ import annotations
@@ -63,7 +63,6 @@ _BUILDERS = {"synthese": page_synthese.build_synthese,
              "ancien": page_marches.build_ancien,
              "locaux": page_locaux.build_locaux,
              "macro": page_contexte.build_macro,
-             "actualites": page_contexte.build_actualites,
              "archive": page_archive.build_archive,
              "previsions": page_previsions.build_previsions,
              "carte": page_carte.build_carte}
@@ -152,7 +151,7 @@ def main():
     page_departements.build_departements(con, payloads["carte"])
     # Le tableau des sources de la page « À propos », lui aussi hors du compteur ci-dessus :
     # ce n'est pas un JSON du front mais du Markdown complété sur place, et le compteur
-    # « n/9 » vaut par sa capacité d'alerte sur une divergence de calcul (voir CLAUDE.md).
+    # « n/8 » vaut par sa capacité d'alerte sur une divergence de calcul (voir CLAUDE.md).
     if sources_table.ecrire(frames):
         print("[web_export] a-propos.md : dates du tableau des sources mises à jour")
     else:
