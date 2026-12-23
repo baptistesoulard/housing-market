@@ -876,6 +876,7 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-reponse { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 4rem; padding: 1.2rem var(--hm-bord) 2.4rem; }
 .hm-reponse--neuf { background: var(--hm-ink); color: var(--hm-bg); padding-top: 2.6rem; }
 .hm-reponse .hm-reponse-chiffre { margin: 0; font-family: var(--hm-font-serif); font-weight: 500; }
+.hm-reponse-chiffre .s { display: block; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; margin-bottom: 0.5rem; font-weight: 600; }
 .hm-reponse-chiffre .n { display: block; font-size: clamp(3.6rem, 8.6vw, 7rem); line-height: 1; letter-spacing: -0.03em;
   color: var(--hm-accent-text); white-space: nowrap; }
 .hm-reponse--neuf .n { color: #F7A684; }

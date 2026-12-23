@@ -1840,3 +1840,16 @@ Prévision passent avant le chapeau, et la fourchette de l'ancien se lit avant l
 l'accueil ; l'erreur du modèle porte sa comparaison en grand ; « Plus » est groupé comme le menu du
 téléphone ; le bas du pied de page est fait de liens ; la frise de fiabilité perd son liseré ; le
 pictogramme de la Prévision passe à 64 px.
+
+## 2026-12-23 — Les deux graphiques de l'accueil (maquette validée)
+
+Baptiste, sur son portable : la courbe des ventes et son titre ne disaient pas la même chose, « +1 % »
+en très grand disait peu. Retouches successives sur la maquette, toutes à sa demande :
+
+- **Ventes** : titre « −10 % … si le crédit suit les taux de marché », texte et courbe sur ce seul
+  scénario ; la courbe à crédit inchangé et sa zone sont retirées. Le scénario prend donc sur
+  l'accueil la place de la prévision, contre la règle « à côté, jamais à la place » : signalé une
+  fois, son choix. La fourchette reste celle de la prévision et se nomme « à crédit inchangé ».
+- **Autres prévisionnistes** (BPCE, SAFTI, FFB) : un losange en décembre au lieu d'une ligne sur
+  l'année, une légende « Fin 2027 » reliée aux points, plus de phrase à leur sujet.
+- **Chantiers** : « Stable » en grand, « +1 % » dessous ; « fin 2027 » écrit dans les deux graphiques.

@@ -347,6 +347,10 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     return "\n".join(x for x in lignes if x)
 
 
+# Le marché de chaque bande, lu avant le chiffre (question de Baptiste, 2026-12-23).
+SURTITRES = {"ancien": "Logement ancien", "neuf": "Logement neuf"}
+
+
 def _bande(marche: str, chiffre: str, tete: str, phrase: str | None, lien: str, vers: str,
            suite: list[str]) -> list[str]:
     """Une bande pleine largeur : le chiffre, la courbe, puis la phrase en deux temps (le trajet ;
@@ -355,7 +359,8 @@ def _bande(marche: str, chiffre: str, tete: str, phrase: str | None, lien: str, 
     nuance = f"<strong>{nuance}" if gras else ""
     # `${courbeAncien}` : cellule de la page, vide sans JavaScript.
     return [f'<div class="hm-reponse hm-reponse--{marche}">',
-            f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
+            f'<p class="hm-reponse-chiffre"><span class="s">{SURTITRES[marche]}</span> '
+            f'<span class="n">{chiffre}</span> '
             f'<span class="l">{tete}</span></p>',
             f'<div class="hm-tete-courbe">${{courbe{marche.capitalize()}}}</div>',
             '<div class="hm-tete-notes">',

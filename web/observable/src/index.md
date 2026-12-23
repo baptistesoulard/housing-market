@@ -45,11 +45,11 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse hm-reponse--ancien">
-<p class="hm-reponse-chiffre"><span class="n">−10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027 si le crédit suit les taux de marché</span></p>
+<p class="hm-reponse-chiffre"><span class="s">Logement ancien</span> <span class="n">−10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027 si le crédit suit les taux de marché</span></p>
 <div class="hm-tete-courbe">${courbeAncien}</div>
 <div class="hm-tete-notes">
 <p>856 000 ventes sur douze mois, contre 947 000 aujourd'hui.</p>
-<p><strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.</p>
+<p><strong>À crédit inchangé, l'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.</p>
 <p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
 </div>
 <div class="hm-tete-suite">
@@ -61,7 +61,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
-<p class="hm-reponse-chiffre"><span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
+<p class="hm-reponse-chiffre"><span class="s">Logement neuf</span> <span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
 <p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>

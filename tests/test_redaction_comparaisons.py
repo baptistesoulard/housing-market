@@ -101,8 +101,10 @@ def test_l_accueil_dit_l_hypothese_de_credit_avant_les_niveaux():
     # Deux chemins : le titre donne le scénario, la phrase reste sur lui.
     assert t.startswith(f"856{NB}000 ventes sur douze mois, contre 947{NB}000 aujourd'hui.")
     assert f"de 770{NB}000 à 960{NB}000, huit fois sur dix.</strong>" in t
+    assert "<strong>À crédit inchangé, l'incertitude" in t  # la fourchette n'est pas celle des 856 000
     for seul in ({**b, "v_oat": None, "pct_oat": None}, {**b, "v_oat": 869_000, "pct_oat": -8.2}):
-        assert R.phrase_accueil_ancien(947_000, seul, "3 %").startswith(f"Le modèle du site{NB}: 870{NB}000")
+        t1 = R.phrase_accueil_ancien(947_000, seul, "3 %")
+        assert t1.startswith(f"Le modèle du site{NB}: 870{NB}000") and "<strong>L'incertitude" in t1
         assert " ou " not in R.fiche_ancien(seul)
     assert R.fiche_ancien(b).startswith(f"−8 à −10{NB}% d'ici fin 2027, soit 870{NB}000 ou 856{NB}000")
 

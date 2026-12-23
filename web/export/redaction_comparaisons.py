@@ -262,14 +262,16 @@ def phrase_accueil_ancien(depart: float, bout: dict, credit: str) -> str:
     """Sous le titre de l'accueil : les niveaux et l'hypothèse de crédit qui les sépare, puis la
     fourchette et ce que vaut le sens annoncé (maquette du 2026-12-22). `bout` : v, v_oat, pct,
     pct_oat, lo, hi, sens."""
+    large = "L'incertitude"
     if bout["v_oat"] is not None and round(bout["pct_oat"]) != round(bout["pct"]):
         # Le titre de l'accueil donne alors le scénario (choix de Baptiste, 2026-12-23) : la phrase
-        # reste sur lui, la fourchette qui suit est celle de la prévision.
+        # reste sur lui, et la fourchette qui suit, celle de la prévision, se nomme.
+        large = "À crédit inchangé, l'incertitude"
         t = f"{k(bout['v_oat'])} ventes sur douze mois, contre {k(depart)} aujourd'hui."
     else:
         t = (f"Le modèle du site : {k(bout['v'])} ventes sur douze mois si le crédit reste à {credit}, "
              f"contre {k(depart)} aujourd'hui.")
-    t += (f" <strong>L'incertitude est plus large : de {k(bout['lo'], 10000)} à "
+    t += (f" <strong>{large} est plus large : de {k(bout['lo'], 10000)} à "
           f"{k(bout['hi'], 10000)}, huit fois sur dix.</strong>")
     return propre(t + _confiance(depart, bout))
 

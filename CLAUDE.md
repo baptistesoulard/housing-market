@@ -360,13 +360,20 @@ Détail et mesures : journal 06.
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil est ÉDITORIAL** (direction A, maquette du 2026-12-22, journal 05) : une idée par bande,
   pleine largeur. L'ancien puis le neuf (bande encre), chacun un très grand chiffre à gauche,
-  sa lecture à droite et sa courbe dessous (`components/courbe-pleine.js`), avec UN lien ; seul le chiffre PRÉVU est en brique, le
-  scénario et la FFB dans les notes ; puis quatre grands chiffres (prix de l'ancien, crédit, non
+  sa lecture à droite et sa courbe dessous (`components/courbe-pleine.js`), avec UN lien, en brique le seul chiffre à venir ; puis quatre grands chiffres (prix de l'ancien, crédit, non
   résidentiel, rénovation : `comparaisons.json`, `cases`), le département et la carte, « Pourquoi
   s'y fier » et « Ce qui a changé » (ancre `#revenir`, visée par le flux). JAMAIS de texte
   par-dessus le dessin : échelle, années, normale chiffrée et zone « Prévision », dix ans sur un seul
   écran (lisibilité demandée par Baptiste, 2026-12-23).
   Pas de catalogue des pages ni de cartes de tâches.
+- **Sur l'accueil, l'ancien montre le SCÉNARIO quand les deux chemins de crédit diffèrent** (choix de
+  Baptiste, 2026-12-23) : le titre donne son chiffre et dit « si le crédit suit les taux de marché » ;
+  la courbe ne trace que lui, en pointillé, sans fourchette, dans une zone « Scénario » ; la
+  fourchette du texte se nomme « à crédit inchangé » et la prévision centrale se lit au repli. Quand
+  ils coïncident, l'accueil revient à la prévision et sa bande. Les autres pages gardent « −8 à −10 % ».
+  Les autres prévisionnistes sont des losanges gris au mois qu'ils visent (décembre), légendés à
+  droite de la courbe, sans phrase sur eux. Sur les chantiers, moins de 3 % d'écart se titre « Stable ». Chaque bande
+  s'ouvre sur son marché, « Logement ancien » et « Logement neuf » (`accueil.SURTITRES`).
 - **Aucune page n'a de barre latérale sur ordinateur** (choix de Baptiste, 2026-12-23 ; `MENU`,
   `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`, groupé par
   `SECTIONS`), et la
@@ -469,7 +476,7 @@ Détail et mesures : journal 06.
   SCÉNARIO, en points, sans fourchette, jamais appelé prévision, jamais archivé. Partout où il
   s'affiche, la page le dit. Les TITRES donnent les deux en un chiffre (« −8 à −10 % »,
   `redaction_comparaisons.couple`), la phrase dessous dit lequel est lequel, puis la fourchette et
-  ce que vaut le sens annoncé.
+  ce que vaut le sens annoncé. Seule exception, l'accueil, qui titre le scénario (« Le front »).
 - **Face à qui suppose un crédit plus cher, montrer aussi notre scénario** (rond creux,
   `notre_scenario`), jamais à la place de la prévision. Et l'OAT publiée après le trimestre d'où
   part la prévision du neuf se dit avec son effet (`forecast_neuf.sensibilite_oat`) : un calcul,
