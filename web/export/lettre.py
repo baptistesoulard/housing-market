@@ -115,6 +115,13 @@ def phrase_prevision(f: dict) -> str:
     return f"Notre prévision {sens} : elle était de {nombre(p)} il y a un mois."
 
 
+def _scenario(b: dict) -> str | None:
+    """Les ventes si le crédit suit les taux de marché, quand ce chemin mène ailleurs : même règle que le site."""
+    if b.get("v_oat") is None or round(b["pct_oat"]) == round(b["pct"]):
+        return None
+    return nombre(b["v_oat"], 10000)
+
+
 def _e(s) -> str:
     return html.escape(str(s), quote=False)
 
@@ -207,7 +214,9 @@ def lettre_html(f: dict, base_images: str = SITE, desinscription: str = "{{ unsu
               f'{_e(mois_en_cours)} · {f["barres"][-1]["nom"]} : notre prévision</div>'
             + _graphique(f["barres"])
             + f'<p style="margin:10px 0 0;font-size:14px">Huit fois sur dix, {f["barres"][-1]["nom"]} devrait '
-              f'finir entre {nombre(b["lo"], 10000)} et {nombre(b["hi"], 10000)}. {_e(phrase_prevision(f))}</p>'
+              f'finir entre {nombre(b["lo"], 10000)} et {nombre(b["hi"], 10000)}. '
+            + (f'Si le crédit suit les taux de marché : {_scenario(b)}. ' if _scenario(b) else "")
+            + f'{_e(phrase_prevision(f))}</p>'
             + _lien("Comprendre la prévision", "/previsions"))
 
     aussi = ""
@@ -264,7 +273,8 @@ def post_linkedin(f: dict) -> str:
     b = f["bout"]
     if b:
         lignes += ["", f"Notre modèle attend {nombre(b['v'])} ventes anciennes {b['quand']} "
-                       f"(entre {nombre(b['lo'], 10000)} et {nombre(b['hi'], 10000)}, huit fois sur dix)."]
+                       f"(entre {nombre(b['lo'], 10000)} et {nombre(b['hi'], 10000)}, huit fois sur dix)."
+                       + (f" Si le crédit suit les taux de marché : {_scenario(b)}." if _scenario(b) else "")]
     lignes += ["", "Le détail en une page, lien en premier commentaire.", "", f"Lien : {SITE}/fiche"]
     return "\n".join(lignes)
 
@@ -277,7 +287,8 @@ def image_linkedin_html(f: dict, base_images: str = SITE) -> str:
         f'{_e(m["unite"])}</div></div>' for m in f["tuiles"])
     b = f["bout"]
     bas = (f'<div style="border-top:2px solid {BORD};margin-top:36px;padding-top:24px;font-size:28px">Notre prévision : '
-           f'<strong style="color:{ACC}">{nombre(b["v"])} ventes</strong> anciennes {_e(b["quand"])}</div>') if b else ""
+           f'<strong style="color:{ACC}">{nombre(b["v"])} ventes</strong> anciennes {_e(b["quand"])}'
+           + (f', {_scenario(b)} si le crédit suit les taux de marché' if _scenario(b) else "") + '</div>') if b else ""
     return (f'<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;width:1080px;background:{BG};color:{INK};'
             f'font-family:{SANS}"><div style="padding:64px">{_marque(base_images, 34)}'
             f'<div style="font-family:{SERIF};font-size:50px;font-weight:600;line-height:1.2;margin-top:40px">{_e(f["titre"])}</div>'

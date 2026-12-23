@@ -161,3 +161,13 @@ def test_le_modele_de_bienvenue_se_cree_une_fois_puis_se_met_a_jour(monkeypatch,
 def test_aucune_ligne_ne_commence_par_un_signe_de_ponctuation():
     page = L._page("t", "p", '<p style="a: b">Elle a bougé : 8 % et 0,6 pt, 21,1 M m² « ici » !</p>')
     assert '<p style="a: b">Elle a bougé\u00a0: 8\u00a0% et 0,6\u00a0pt, 21,1\u00a0M\u00a0m² «\u00a0ici\u00a0»\u00a0!</p>' in page
+
+
+def test_la_lettre_donne_l_autre_chemin_de_credit_comme_le_site():
+    f = L.faits()
+    b = dict(f["bout"], v_oat=861234.0, pct=-8.0, pct_oat=-10.0)
+    f = dict(f, bout=b)
+    for texte in (L.lettre_html(f), L.post_linkedin(f), L.image_linkedin_html(f)):
+        assert "860\u00a0000" in texte and "si le crédit suit les taux de marché" in texte.lower()
+    f = dict(f, bout=dict(b, pct_oat=-8.2))
+    assert "suit les taux" not in L.post_linkedin(f)
