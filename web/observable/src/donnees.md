@@ -6,6 +6,7 @@ toc: false
 ```js
 import {multiLine, cadreGraphique, dernierPoint, nf0, nf1, csvParse, Plot, TIP, fmtMonthFR, d3, ouvrirRepliVise, largeurEcran} from "./components/hm.js";
 import {series, donnees} from "./components/theme.js";
+import {periodFilter} from "./components/period.js";
 import {confronter, tient, pontPrevision, cumul12, glissement, moisIso, sommeTypes, mensualiserPrevision} from "./components/api.js";
 import {verdict, raison, part, meilleur} from "./components/redaction-confronter.js";
 const ancienData = await FileAttachment("./data/ancien.json").json();
@@ -14,6 +15,12 @@ const prevData = await FileAttachment("./data/previsions.json").json();
 const chantiersPrev = await FileAttachment("./data/neuf_chantiers_prevision.json").json().catch(() => null);
 const exempleData = await FileAttachment("./data/confronter.json").json();
 ouvrirRepliVise(invalidation);
+```
+
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("confronter", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
 ```
 
 # Confronter vos ventes
@@ -171,6 +178,16 @@ const best = meilleur(candidats);
 const V = mySales ? verdict(candidats, {exemple}) : null;
 ```
 
+<div id="hm-period-slot"></div>
+
+```js
+// La frise règle la courbe seule, jamais la mesure : le décalage se choisit sur tout l'historique.
+const bornes = mySales?.length ? [+mySales[0].date.slice(0, 4), +mySales.at(-1).date.slice(0, 4)] : null;
+const periode = bornes ? Generators.input(periodFilter({min: bornes[0], max: bornes[1],
+  presets: [["10 ans", 10], [`Depuis ${bornes[0]}`, null]],
+  defaut: [Math.max(bornes[0], bornes[1] - 9), bornes[1]], memoire: false})) : null;
+```
+
 ```js
 // Écran 1 : le verdict, et les deux évolutions superposées.
 function courbes() {
@@ -181,14 +198,15 @@ function courbes() {
   const debut = Math.min(...gs.keys()), fin = Math.max(...gs.keys());
   const nomVentes = exemple ? "Production de matériaux (à la place de vos ventes)" : "Vos ventes";
   const nomInd = lag ? `${best.courbe}, décalé de ${lag} mois` : best.courbe;
+  const vu = (r) => !periode || (+r.date.slice(0, 4) >= periode[0] && +r.date.slice(0, 4) <= periode[1]);
   return multiLine({
     rows: [...[...gs].map(([k, v]) => ({date: moisIso(k), value: v * 100, series: nomVentes})),
            ...[...gd].map(([k, v]) => [k + lag, v]).filter(([k]) => k >= debut && k <= fin)
-             .map(([k, v]) => ({date: moisIso(k), value: v * 100, series: nomInd}))],
+             .map(([k, v]) => ({date: moisIso(k), value: v * 100, series: nomInd}))].filter(vu),
     meta: [{name: nomVentes, color: series.ink}, {name: nomInd, color: series.blue}],
     yLabel: "Évolution sur un an (%)", height: 360, yPct: true, lastLabels: false,
     valueFmt: (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf1.format(Math.abs(v))} %`, width: largeurEcran(width),
-    splitAt: best.fit.debut_test ? {date: best.fit.debut_test, label: "jugé ici →"} : null,
+    splitAt: best.fit.debut_test && vu({date: String(best.fit.debut_test)}) ? {date: best.fit.debut_test, label: "jugé ici →"} : null,
     filename: "confronter-evolutions",
     titre: "Évolution sur un an des cumuls de douze mois",
     dernier: dernierPoint(mySales),

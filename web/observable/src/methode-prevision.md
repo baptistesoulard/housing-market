@@ -71,6 +71,7 @@ function lectureRegime() {
 // des prévisions passées a jugé.
 const periode = Generators.input(periodFilter({
   min: data.period.min, max: data.period.max,
+  defaut: [data.period.max - 9, data.period.max], memoire: false,
   note: "Rogne l'historique affiché. Les projections, postérieures au dernier mois publié, restent visibles.",
 }));
 ```

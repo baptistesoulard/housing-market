@@ -183,14 +183,46 @@ def telecharger():
     s += line((0, 0, 8.5), (0, 0, 5.2), 1.1) + line((0, 0, 5.2), (-1.3, 1.3, 6.5), 1.1) + line((0, 0, 5.2), (1.3, -1.3, 6.5), 1.1)
     return s
 
+def confronter():
+    # deux volumes pesés sur une balance : vos ventes face au marché
+    s = boite(-2, -2, 0, 4, 4, 0.5)
+    s += line((0, 0, 0.5), (0, 0, 7), 1.2) + line((-4.5, 4.5, 7), (4.5, -4.5, 7), 1.2)
+    for k, h in ((-4.5, 1.4), (4.5, 2.6)):
+        s += line((k, -k, 7), (k, -k, 4.6), 0.6) + boite(k - 1.6, -k - 1.6, 4.2, 3.2, 3.2, 0.4)
+        s += boite(k - 0.9, -k - 0.9, 4.6, 1.8, 1.8, h)
+    return s
+def fiche():
+    # une page debout : un titre et trois petites colonnes
+    s = boite(-3.5, -0.4, 0, 7, 0.8, 9)
+    for z, x2 in ((7.6, 2.4), (6.5, 0.8)):
+        s += line((-2.4, 0.4, z), (x2, 0.4, z), 1.0)
+    for x, h in ((-2.4, 2.0), (-0.5, 3.2), (1.4, 2.6)):
+        s += poly([(x, 0.4, 1.2), (x + 1.2, 0.4, 1.2), (x + 1.2, 0.4, 1.2 + h), (x, 0.4, 1.2 + h)], DROITE, 0.8)
+    return s
+def apropos():
+    # trois volumes empilés : les sources
+    s = ""
+    for x, y, z, w, d in ((-4.5, -3.5, 0, 9, 7), (-3.5, -3, 1.8, 7.5, 6), (-4, -2.5, 3.6, 7, 5.5)):
+        s += boite(x, y, z, w, d, 1.8) + line((x, y + d, z + 0.9), (x + w, y + d, z + 0.9), 0.5)
+    return s
+def contact():
+    # une enveloppe posée à plat, rabat fermé
+    s = boite(-5, -3.5, 0, 10, 7, 1)
+    s += line((-5, -3.5, 1), (0, 0.6, 1), 0.9) + line((0, 0.6, 1), (5, -3.5, 1), 0.9)
+    s += line((-5, 3.5, 1), (-1.4, -0.55, 1), 0.6) + line((5, 3.5, 1), (1.4, -0.55, 1), 0.6)
+    return s
+
 PICTOS = {"ancien": ancien, "neuf": neuf, "locaux": locaux, "credit": credit, "renovation": renovation,
           "synthese": synthese, "previsions": previsions, "passees": passees, "carte": carte,
-          "telecharger": telecharger}
+          "telecharger": telecharger, "confronter": confronter, "fiche": fiche,
+          "apropos": apropos, "contact": contact}
 LIBELLES = {"ancien": "Logement ancien", "neuf": "Logement neuf",
             "locaux": "Construction non résidentielle", "credit": "Crédit",
             "renovation": "Rénovation",
             "synthese": "Synthèse", "previsions": "Prévision", "passees": "Le modèle face au réel",
-            "carte": "Carte des départements", "telecharger": "Télécharger les données"}
+            "carte": "Carte des départements", "telecharger": "Télécharger les données",
+            "confronter": "Confronter vos ventes", "fiche": "Fiche du mois", "apropos": "À propos",
+            "contact": "Me contacter"}
 
 
 def contenu_js() -> str:

@@ -3,6 +3,12 @@ title: Me contacter
 toc: false
 ---
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("contact", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Me contacter
 
 <div class="hm-page-une" hidden></div>

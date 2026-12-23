@@ -17,6 +17,12 @@ toc: false
   libellé, une adresse ou une périodicité, éditer SOURCES dans sources_table.py.
 -->
 
+```js
+// Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
+import {picto} from "./components/hm.js";
+display(picto("apropos", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # À propos
 
 <div class="hm-page-une" hidden></div>

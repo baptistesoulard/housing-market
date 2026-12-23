@@ -17,6 +17,10 @@ const moisFr = (d) => { const t = d.toLocaleDateString("fr-FR", {month: "long", 
   return t[0].toUpperCase() + t.slice(1); };
 ```
 
+```js
+display(picto("fiche", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+```
+
 # Fiche du mois
 
 <!--
@@ -148,7 +152,7 @@ if (!confirmee) {
 @page { size: A4; margin: 0; }
 @media print {
   #observablehq-sidebar, #observablehq-sidebar-toggle, #observablehq-header, #observablehq-footer,
-  #observablehq-toc, .hm-fiche-ecran, .hm-barre, h1, .hm-skip { display: none !important; }
+  #observablehq-toc, .hm-fiche-ecran, .observablehq:has(> .hm-picto-page), .hm-barre, h1, .hm-skip { display: none !important; }
   #observablehq-center { margin: 0 !important; padding: 0 !important; }
   .hm-fiche { border: 0; padding: 11mm 13mm 0; max-width: none; margin: 0; gap: 12px; }
   /* Le papier reste deux colonnes et trois tuiles, quelle que soit la fenêtre. */

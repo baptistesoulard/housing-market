@@ -20,7 +20,8 @@ const INFO = PREV.available ? PREV.projection.informative_months : null;
 // borne haute est sans effet, sinon la prévision en cours disparaîtrait. Les écrans par
 // horizon et par épisode n'ont pas d'axe du temps.
 const periodeArchive = Generators.input(periodFilter({min: A.period.min, max: A.period.max,
-  presets: [["10 ans", 10], [`Depuis ${A.period.min}`, null]]}));
+  presets: [["10 ans", 10], [`Depuis ${A.period.min}`, null]],
+  defaut: [A.period.max - 9, A.period.max], memoire: false}));
 ```
 
 ```js
