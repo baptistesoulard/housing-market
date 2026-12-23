@@ -52,10 +52,20 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 <div id="prevision-chantiers"></div>
 
 ```js
+const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max,
+  defaut: [neuf.period.max - 9, neuf.period.max],
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${neuf.period.min}`, null]]}));
+```
+
+<div id="hm-period-slot"></div>
+
+```js
 // La courbe de l'accueil en tête de page, sur fond crème comme Ancien : seule sur sa page, elle n'a
 // pas à se distinguer de l'ancien.
-if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {
-  autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier en France, total des douze derniers mois",
+if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {periode: rangeN,
+  double: {premiere: "commencés", seconde: "autorisés",
+    rows: neuf.main_series.rows.filter((r) => r.key === "permis" && r.roll12 != null).map((r) => [r.date, r.roll12])},
+  autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier et permis de construire, total des douze derniers mois",
   fin: {date: CH.fin.date, libelle: CH.fin.mois.replace(/^décembre /, "fin ")},
   aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${CH.fin.label}, et chiffre de la FFB`}))}</div></div></div>`);
 ```
@@ -73,10 +83,6 @@ souvent sur plan. Cette page les suit à l'échelle nationale, en logements et e
 carrés, l'unité de qui fournit les chantiers, avec les données publiques du
 <abbr title="Service des données et études statistiques du ministère chargé du logement">SDES</abbr>.</p>
 
-```js
-const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max,
-  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${neuf.period.min}`, null]]}));
-```
 
 ```js
 // Où les chantiers repartent : les régions, du plus gros volume au plus petit. Les cumuls
@@ -245,6 +251,7 @@ function eclnStock(w) {
 }
 function eclnDelai(w) {
   const rows = filterYears(e.delai_rows, rangeN).map((d) => ({...d, _x: new Date(d.date)}));
+  if (!rows.length) return html`<p class="hm-caption">Le stock de logements neufs n'est pas suivi sur la période choisie.</p>`;
   const plot = Plot.plot({...(w ? {width: w} : {}), height: 320, marginLeft: 48, marginRight: 60, y: {label: "Mois", grid: true, zero: true}, x: {label: null},
     marks: [
       Plot.areaY(rows, {x: "_x", y: "delai_mois", fill: series.ink, fillOpacity: 0.12}),
@@ -287,10 +294,9 @@ ouvrirRepliVise(invalidation);
 
 <div class="hm-replis">
 
-<div id="hm-period-slot"></div>
 
 <details>
-<summary>Permis et mises en chantier depuis 2001</summary>
+<summary>Permis et mises en chantier sur douze mois</summary>
 
 ```js
 // UN graphique de tête (maquette du 2026-12-22) : permis et chantiers en cumul sur 12 mois, normale

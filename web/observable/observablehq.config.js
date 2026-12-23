@@ -866,7 +866,8 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 #observablehq-main:has(.hm-tete-marche) > h1 { font-family: var(--hm-font-serif); font-size: 1.7rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--hm-ink); }
 #observablehq-main:has(.hm-tete-marche) > h1::after { content: none; }
 #observablehq-main:has(.hm-tete-marche) .hm-picto-tete { width: 64px; height: 64px; }
-.hm-hero.hm-tete-marche { margin-top: 1.4rem; margin-bottom: 1rem; }
+.hm-hero.hm-tete-marche { margin-top: 0; margin-bottom: 1rem; }
+.hm-tete-marche .hm-reponse { padding-top: 0.6rem; }
 .hm-hero { position: relative; color: var(--hm-ink); margin: 0 calc(-1 * var(--hm-bord)); }
 .hm-hero h1 { font-size: 1.4rem; line-height: 1.25; letter-spacing: 0; margin: 0; padding: 1.6rem var(--hm-bord) 0; }
 .hm-reponse { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 4rem; padding: 1.2rem var(--hm-bord) 2.4rem; }
@@ -912,6 +913,10 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-pleine-cadre figcaption { font-size: 1rem; font-weight: 600; color: inherit; margin: 0 0 0.5rem; }
 .hm-pleine-cadre figcaption span { font-weight: 400; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-reponse--neuf figcaption span { color: #C5CCD7; }
+.hm-pleine-cadre figcaption .hm-pleine-cles { display: block; margin-top: 0.3rem; }
+.hm-pleine-cles i { display: inline-block; width: 1.4rem; border-top: 3px solid; vertical-align: middle; margin: 0 0.4rem 0 0; }
+.hm-pleine-cles i + i { margin-left: 1rem; }
+.hm-pleine-cles i.hm-cle-normale { border-top: 2px dotted; }
 .hm-pleine { display: block; overflow: visible; touch-action: pan-y; font-family: var(--hm-font-sans); }
 .hm-serif-svg { font-family: var(--hm-font-serif); }
 @media (prefers-reduced-motion: no-preference) {

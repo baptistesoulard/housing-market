@@ -48,10 +48,20 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
 ```js
+// La frise de période : partagée par tous les onglets, elle vaut pour tous les graphiques
+// de la page (les titres, eux, lisent le dernier mois publié).
+const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max,
+  defaut: [anc.period.max - 9, anc.period.max],
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${anc.period.min}`, null]]}));
+```
+
+<div id="hm-period-slot"></div>
+
+```js
 // La courbe de l'accueil en tête de page : dix ans, la prévision et sa fourchette, les autres
 // prévisionnistes en lien. Le scénario de crédit n'y est qu'un rond creux, à côté.
 const A = comp.ancien;
-if (A) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(A, w, {
+if (A) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(A, w, {periode: rangeA,
   hauteur: w < 640 ? 340 : 400, titre: "Ventes de logements anciens en France, total des douze derniers mois",
   fin: {date: A.bout.date, libelle: A.bout.label}, autres: A.reperes,
   aussi: A.bout.v_oat == null ? null : {v: A.bout.v_oat, qui: "si taux", long: "Baromètre, si le crédit suit les taux"},
@@ -64,19 +74,13 @@ logements anciens. Cette page en suit le volume, mesuré par l'<abbr title="Insp
 en cumul sur douze mois, puis ce qu'un ménage peut acheter avec une mensualité qui suit son
 revenu, et enfin les prix publiés par les Notaires et l'INSEE.</p>
 
-```js
-// La frise de période : partagée par tous les onglets, elle vaut pour tous les graphiques
-// de la page (les titres, eux, lisent le dernier mois publié).
-const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max,
-  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${anc.period.min}`, null]]}));
-```
 
 ```js
 // L'accessibilité en deux courbes : les prix et ce qu'un ménage peut emprunter avec la
 // même part de son revenu (prêt sur 25 ans), base 100 = 2015. L'accolade dit le RAPPORT
 // des deux (l'indice d'accessibilité), celui que porte le titre — pas l'écart en points.
 function courbePrixCapacite(w) {
-  const rows = filterYears(px.capacity["25"], rangeA).map((d) => ({...d, _x: new Date(d.date)}));
+  const rows = filterYears(px.capacity["25"], [Math.min(rangeA[0], 2015), rangeA[1]]).map((d) => ({...d, _x: new Date(d.date)}));
   if (!rows.length) return html`<span></span>`;
   const der = rows.at(-1);
   const ecart = Math.round(der.access - 100);
@@ -127,10 +131,9 @@ if (px.available && U.prix) display(html`<section class="hm-ecran">
 
 <div class="hm-replis">
 
-<div id="hm-period-slot"></div>
 
 <details>
-<summary>Les ventes depuis 2001, sur douze mois</summary>
+<summary>Les ventes sur douze mois, avec la normale</summary>
 
 ```js
 // Le volume : cumul sur 12 mois, normale 2010-19 en bande grise, prévision du site. Le
