@@ -7,6 +7,7 @@ toc: false
 import {kpiCard, cardGrid, legendStatic, multiLine, filterYears, withCsvExport, cadreGraphique,
         nf0, nf1, TIP, Plot, picto, largeurEcran} from "./components/hm.js";
 import {periodFilter} from "./components/period.js";
+import {courbePleine} from "./components/courbe-pleine.js";
 import {donnees} from "./components/theme.js";
 const L = await FileAttachment("./data/locaux.json").json();
 const cad = await FileAttachment("./data/synthese_cadrans.json").json();
@@ -46,7 +47,8 @@ Tout est compté en mètres carrés de surface de plancher, publiés chaque mois
 // La période vit dans SA cellule : dans la cellule qui la définit, `rangeL` est encore le
 // générateur et non sa valeur.
 const rangeL = Generators.input(periodFilter({min: L.period.min, max: L.period.max,
-  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${L.period.min}`, null]]}));
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${L.period.min}`, null]],
+  defaut: [L.period.max - 9, L.period.max], memoire: false}));
 ```
 
 ```js
@@ -95,15 +97,20 @@ function tableau(lignes, avecPart) {
 <div id="hm-period-slot"></div>
 
 ```js
-// Toute la construction neuve en m² : les locaux (réalisé, à l'encre) face aux logements.
-const metaTete = [{name: "Locaux non résidentiels", color: donnees.realise}, {name: "Logements", color: donnees.comparaison}];
-if (L.available) display(multiLine({
-  rows: filterYears(L.construction.rows.SurfaceChantiers, rangeL), meta: metaTete,
-  yLabel: "Millions de m²", valueFmt: (v) => nf1.format(v), tipUnit: " M m²",
-  width, filename: "construction-neuve-m2-logements-locaux-commencees",
-  titre: "Surfaces commencées sur douze mois : locaux et logements",
-  sousTitre: "En millions de m² · France",
-  source: "SIT@DEL (SDES), séries CVS-CJO ; locaux en date de prise en compte"}));
+// La courbe de tête, comme sur Ancien et Neuf : les locaux à l'encre, les logements en gris fin,
+// la moyenne 2010-19. Pas de zone de prévision : le site ne prévoit pas ce marché.
+if (L.available) {
+  const serie = (nom) => L.construction.rows.SurfaceChantiers.filter((r) => r.series === nom && r.value != null).map((r) => [r.date, r.value]);
+  const locaux = serie("Locaux non résidentiels"), logements = serie("Logements");
+  const m2 = (v) => `${nf1.format(v)}\u00a0M\u00a0m²`;
+  display(withCsvExport(html`<div class="hm-tete-courbe">${courbePleine({historique: locaux, prevision: []}, width, {periode: rangeL,
+    sansPrevision: true, hauteur: width < 640 ? 340 : 400, fmt: m2, fmtAxe: (v) => `${nf0.format(v)}\u00a0M`, pas: 5,
+    double: {premiere: "de locaux", seconde: "de logements", nomA: "Locaux non résidentiels", nomB: "Logements", deQuoi: "des locaux", rows: logements},
+    titre: "Surfaces commencées en France, total des douze derniers mois",
+    aria: "Surfaces commencées sur douze mois : locaux non résidentiels et logements"})}</div>`,
+    L.construction.rows.SurfaceChantiers, "construction-neuve-m2-logements-locaux-commencees"));
+  display(html`<p class="hm-caption">Source : SIT@DEL (SDES), séries CVS-CJO ; locaux en date de prise en compte.</p>`);
+}
 ```
 
 ```js

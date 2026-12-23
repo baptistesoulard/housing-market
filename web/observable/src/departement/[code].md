@@ -61,7 +61,7 @@ et le recensement de l'INSEE.</p>
 
 ```js
 import {multiLine, cardGrid, kpiCard, withCsvExport, legendStatic, formatMesure, cadreGraphique,
-        periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP, largeurEcran} from "../components/hm.js";
+        periodeFR, nf0, nf1, fmtMonthFR, Plot, TIP, largeurEcran, picto} from "../components/hm.js";
 import {ecransFiche, cumulVentes, normaleLocaux, NORMALE} from "../components/redaction-departement.js";
 import {series, donnees, ui} from "../components/theme.js";
 ```
@@ -112,17 +112,20 @@ if (choix !== dep.code) display(html`<a class="hm-cta" href="/departement/${choi
 const E = ecransFiche(dep, annuaire);
 // « au-dessus » ne se coupe pas en bout de ligne (les polices du site n'ont pas le tiret insécable).
 const insecable = (t) => t.split(/(au-dessus)/).map((m) => m === "au-dessus" ? html`<span style="white-space:nowrap">${m}</span>` : m);
-const ecran = (e, lien, figure) => html`<section class="hm-ecran hm-ecran--bordure">
-  <div><h2 class="hm-ecran-titre">${insecable(e.titre)}</h2><p>${e.texte}</p>
+const MARCHES = {ancien: "Logement ancien", neuf: "Logement neuf", locaux: "Non résidentiel"};
+const ecran = (marche, e, lien, figure) => html`<section class="hm-ecran hm-ecran--bordure">
+  <div><p class="hm-marche">${picto(marche, {taille: 44})}<span>${MARCHES[marche]}</span></p><h2 class="hm-ecran-titre">${insecable(e.titre)}</h2><p>${e.texte}</p>
     <a class="hm-lien-fort" href=${lien.vers}>${lien.nom} →</a></div>
   <figure>${figure}</figure></section>`;
 const W = largeurEcran(width);
 
 // Une barre par année civile, puis les douze derniers mois en encre ; la moyenne 2010-19 en pointillé.
-function barresAnnees({annees, valeurs, dernier, normale, titre, sousTitre, date, source, unite, fmt, fichier}) {
+function barresAnnees({annees, valeurs, dernier, normale, permis = null, titre, sousTitre, date, source, unite, fmt, fichier}) {
   // Les années sans rien avant le début de la source (Mayotte) ne sont pas des années à zéro.
   const debut = Math.max(0, valeurs.findIndex((v) => v > 0));
   annees = annees.slice(debut); valeurs = valeurs.slice(debut);
+  // Les permis, sur les mêmes années puis les douze derniers mois : une courbe grise fine.
+  const autorises = permis ? [...annees.map((a, i) => ({a: String(a), v: permis.annuel.slice(debut)[i]})), {a: "12 mois", v: permis.dernier}] : [];
   const DER = "12 mois", rows = [...annees.map((a, i) => ({a: String(a), v: valeurs[i]})), {a: DER, v: dernier}];
   const plot = Plot.plot({width: W, height: 300, marginLeft: 52, marginTop: 24,
     x: {type: "band", label: null, domain: rows.map((d) => d.a), tickSize: 0,
@@ -131,19 +134,22 @@ function barresAnnees({annees, valeurs, dernier, normale, titre, sousTitre, date
     marks: [
       Plot.barY(rows, {x: "a", y: "v", fill: (d) => d.a === DER ? donnees.realise : donnees.comparaison, fillOpacity: (d) => d.a === DER ? 1 : 0.55,
         insetLeft: 0.5, insetRight: 0.5, tip: {...TIP}, title: (d) => `${d.a === DER ? `Douze mois jusqu'à ${date}` : d.a}\n${fmt(d.v)} ${unite}`}),
+      permis ? Plot.lineY(autorises, {x: "a", y: "v", stroke: ui.muted, strokeWidth: 1.8}) : null,
+      permis ? Plot.dot(autorises.slice(-1), {x: "a", y: "v", r: 3.5, fill: ui.muted}) : null,
       normale ? Plot.ruleY([normale], {stroke: ui.ink, strokeDasharray: "2,3"}) : null,
       Plot.text(rows.slice(-1), {x: "a", y: "v", text: (d) => fmt(d.v), dy: -8, dx: 14, textAnchor: "end", fontWeight: 600, fill: donnees.realise, stroke: "var(--hm-bg)", strokeWidth: 4}),
       Plot.ruleY([0]),
     ]});
   return cadreGraphique({titre, sousTitre, dernier: date, source,
-    children: withCsvExport(plot, rows.map((d) => ({periode: d.a, valeur: d.v})), fichier)});
+    legende: permis ? legendStatic([{name: "Commencés (barres)", color: donnees.realise, shape: "bar"}, {name: `Autorisés (permis) : ${fmt(permis.dernier)}`, color: ui.muted}]) : undefined,
+    children: withCsvExport(plot, rows.map((d, i) => ({periode: d.a, valeur: d.v, ...(permis ? {autorises: autorises[i].v} : {})})), fichier)});
 }
 ```
 
 ```js
-if (E.logements) display(ecran(E.logements, {vers: "/carte?mesure=log_evol", nom: "Tous les départements sur la carte"}, barresAnnees({
+if (E.logements) display(ecran("neuf", E.logements, {vers: "/carte?mesure=log_evol", nom: "Tous les départements sur la carte"}, barresAnnees({
   annees: dep.logements.annuel.annees, valeurs: dep.logements.annuel.ind.map((v, i) => v + dep.logements.annuel.coll[i]),
-  dernier: dep.logements.com[0], normale: dep.logements.com[2], date: fmtMonthFR(new Date(dep.logements.date)),
+  dernier: dep.logements.com[0], normale: dep.logements.com[2], permis: {annuel: dep.logements.annuel.aut, dernier: dep.logements.aut[0]}, date: fmtMonthFR(new Date(dep.logements.date)),
   titre: `Logements commencés : ${dep.nom}`, sousTitre: `Par an, puis sur les douze derniers mois · en pointillé, la moyenne ${NORMALE} · données brutes`,
   source: "SIT@DEL (SDES), date réelle estimée", unite: "logements commencés", fmt: (v) => nf0.format(v),
   fichier: `departement-${dep.code}-logements-commences`})));
@@ -177,7 +183,7 @@ if (E.ventes) {
       Plot.text(pts.slice(-1), {x: "date", y: "v", text: (d) => nf0.format(d.v), dx: 7, textAnchor: "start", fontWeight: 600, fill: donnees.realise}),
       Plot.tip(pts.filter((d) => d.v != null), Plot.pointerX({x: "date", y: "v", ...TIP,
         title: (d) => `Quatre trimestres jusqu'au ${periodeFR(d.date, "trimestre")}\n${nf0.format(d.v)} ventes`}))]});
-  display(ecran(E.ventes, {vers: "/previsions", nom: "La prévision nationale des ventes"}, cadreGraphique({
+  display(ecran("ancien", E.ventes, {vers: "/previsions", nom: "La prévision nationale des ventes"}, cadreGraphique({
     titre: `Ventes de logements anciens : ${dep.nom}`,
     sousTitre: "Sur quatre trimestres · l'axe ne part pas de zéro · courbe interrompue là où la source est incomplète",
     dernier: trimestre(dep.dernier.Ensemble.date), source: "DVF (DGFiP) ; calcul du site",
@@ -186,7 +192,7 @@ if (E.ventes) {
 ```
 
 ```js
-if (E.locaux) display(ecran(E.locaux, {vers: "/non-residentiel", nom: "Le non résidentiel en France"}, barresAnnees({
+if (E.locaux) display(ecran("locaux", E.locaux, {vers: "/non-residentiel", nom: "Le non résidentiel en France"}, barresAnnees({
   annees: dep.locaux.annuel.annees, valeurs: dep.locaux.annuel.com.map((v) => v / 1000),
   dernier: dep.locaux.com[0] / 1000, normale: normaleLocaux(dep) == null ? null : normaleLocaux(dep) / 1000, date: fmtMonthFR(new Date(dep.locaux.date)),
   titre: `Locaux non résidentiels commencés : ${dep.nom}`, sousTitre: `En milliers de m² par an, puis sur les douze derniers mois${normaleLocaux(dep) == null ? "" : ` · en pointillé, la moyenne ${NORMALE}`}`,
@@ -231,7 +237,7 @@ function avecTrous(rows) {
 ```
 
 ```js
-if (E.prix) display(ecran(E.prix, {vers: "/ancien", nom: "Les prix en France"}, courbePrix(W)));
+if (E.prix) display(ecran("ancien", E.prix, {vers: "/ancien", nom: "Les prix en France"}, courbePrix(W)));
 ```
 
 ## Aller plus loin

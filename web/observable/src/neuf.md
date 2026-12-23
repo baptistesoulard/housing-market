@@ -63,7 +63,7 @@ const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.pe
 // La courbe de l'accueil en tête de page, sur fond crème comme Ancien : seule sur sa page, elle n'a
 // pas à se distinguer de l'ancien.
 if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {periode: rangeN,
-  double: {premiere: "commencés", seconde: "autorisés",
+  double: {premiere: "commencés", seconde: "autorisés", nomA: "Mises en chantier", nomB: "Permis de construire", deQuoi: "des chantiers",
     rows: neuf.main_series.rows.filter((r) => r.key === "permis" && r.roll12 != null).map((r) => [r.date, r.roll12])},
   autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier et permis de construire, total des douze derniers mois",
   fin: {date: CH.fin.date, libelle: CH.fin.mois.replace(/^décembre /, "fin ")},

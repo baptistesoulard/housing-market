@@ -22,8 +22,12 @@ export function courbePleine(D, w, o = {}) {
   // `o.periode` : les années de la frise de la page. Si elle s'arrête avant le dernier mois connu, on
   // regarde le passé : ni prévision, ni prévisionnistes, ni légende.
   const [de, a_] = o.periode ?? [];
-  const passe = a_ != null && a_ < tout.at(-1).date.getUTCFullYear();
-  const fin = passe ? J(`${a_}-12-01`) : J(o.fin.date);
+  // `o.sansPrevision` : un marché que le site ne prévoit pas.
+  const ancienne = a_ != null && a_ < tout.at(-1).date.getUTCFullYear();
+  const passe = ancienne || !!o.sansPrevision;
+  const fin = ancienne ? J(`${a_}-12-01`) : o.sansPrevision ? tout.at(-1).date : J(o.fin.date);
+  // `o.fmt`, `o.fmtAxe`, `o.pas` : une autre unité que des logements (des millions de m²).
+  const chiffre = o.fmt ?? mille;
   const depuis = de ?? fin.getUTCFullYear() - (tel ? 7 : 10);
   const hist = tout.filter((d) => d.date >= J(`${depuis}-01-01`) && d.date <= fin), der = hist.at(-1);
   const annee0 = hist[0].date.getUTCFullYear();
@@ -44,8 +48,8 @@ export function courbePleine(D, w, o = {}) {
   const couloir = scenario && o.couloir ? central : null;
   const zone = (pts) => svg`<path d=${`${trace(pts, "hi")}L${[...pts].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>`;
   const vals = [...hist.map((d) => d.v), ...second.map((d) => d.v), ...(couloir ?? []).flatMap((d) => [d.lo, d.hi]), ...prev.flatMap((d) => (scenario ? [d.v] : [d.lo, d.hi])), ...autres.map((r) => r.v), normale];
-  const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
-  const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
+  const lo = Math.min(...vals), hi = Math.max(...vals), pas = o.pas ?? (hi - lo > 300000 ? 100000 : 50000);
+  const court = o.fmtAxe ?? ((v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`);
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
   const M = {l: tel ? 40 : 76, r: passe ? 14 : tel ? 92 : 340, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
   const X = (d) => M.l + (d - hist[0].date) / (fin - hist[0].date) * (w - M.l - M.r);
@@ -71,9 +75,9 @@ export function courbePleine(D, w, o = {}) {
   const extreme = (rows, f) => rows.reduce((a, b) => (f(b.v, a.v) ? b : a));
   const loin = (d) => X(der.date) - X(d.date) > (tel ? 48 : 90) && X(d.date) - M.l > 40;
   const repere = (d, dy) => svg`<circle cx=${X(d.date)} cy=${Y(d.v)} r="4.5" fill=${C.trait}></circle>
-    ${texte(X(d.date), Y(d.v) + dy, mille(d.v), {a: "middle", w: 600, z: T.m, c: C.trait})}
+    ${texte(X(d.date), Y(d.v) + dy, chiffre(d.v), {a: "middle", w: 600, z: T.m, c: C.trait})}
     ${texte(X(d.date), Y(d.v) + dy + T.n + 3, mois(d.date), {a: "middle"})}`;
-  const nomNormale = tel ? "moy. 2010-19" : `moyenne 2010-19 : ${mille(normale)}`;
+  const nomNormale = tel ? "moy. 2010-19" : `moyenne 2010-19 : ${chiffre(normale)}`;
   const mois = (d) => tel ? fmtMonthFR(d).replace(/^(janv|févr|sept|oct|nov|déc)[^ ]+/, "$1.") : fmtMonthFR(d);
   const sommet = extreme(hist, (a, b) => a > b), creux = extreme(hist, (a, b) => a < b);
   // --- à droite : la prévision, les bouts de sa fourchette, les autres
@@ -92,10 +96,10 @@ export function courbePleine(D, w, o = {}) {
     const y = haut + i * ecart, coude = xb + (tel ? 9 : 14) + (tel ? 2 : 5) * (i % 2);
     // Le nom d'un autre prévisionniste mène à sa publication ; la ligne entière se touche.
     const nom = (x, yy, t, a = {}) => texte(x, yy, t, {...a, u: !!e.url, nu: !!e.url});  // sans halo : il hacherait le soulignement
-    const etiquette = tel ? svg`${texte(xl, y + 3, mille(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl, y + 17, e.qui, {z: 12})}`
-      : svg`${texte(xl, y + 5, mille(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl + 68, y + 5, e.long)}`;
+    const etiquette = tel ? svg`${texte(xl, y + 3, chiffre(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl, y + 17, e.qui, {z: 12})}`
+      : svg`${texte(xl, y + 5, chiffre(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl + 68, y + 5, e.long)}`;
     return svg`<path d=${`M${xb + 8},${Y(e.v)}H${coude}L${xl - (tel ? 8 : 16)},${y}H${xl - 4}`} fill="none" stroke=${C.gris} stroke-width="1" opacity="0.7"></path>
-      ${e.url ? svg`<a href=${e.url} target="_blank" rel="noopener" style="text-decoration:none" aria-label=${`${e.qui} : ${mille(e.v)}, voir la source`}>
+      ${e.url ? svg`<a href=${e.url} target="_blank" rel="noopener" style="text-decoration:none" aria-label=${`${e.qui} : ${chiffre(e.v)}, voir la source`}>
           <rect x=${xl - 4} y=${y - 14} width=${tel ? 72 : 130} height=${ecart} fill="transparent"></rect>${etiquette}</a>` : etiquette}`;
   });
   // --- lecture au pointeur : le mois et sa valeur, dans un cartouche en haut du dessin
@@ -110,8 +114,8 @@ export function courbePleine(D, w, o = {}) {
     fil.setAttribute("x1", px); fil.setAttribute("x2", px);
     rond.setAttribute("cx", px); rond.setAttribute("cy", Y(d.v)); rond.setAttribute("fill", d.quoi ? C.prevu : C.trait);
     const p = d.quoi ? null : second.find((s) => +s.date === +d.date);
-    dit.textContent = p ? `${fmtMonthFR(d.date)} : ${mille(d.v)} ${o.double.premiere}, ${mille(p.v)} ${o.double.seconde}`
-      : `${fmtMonthFR(d.date)} : ${d.quoi}${mille(d.v)}`;
+    dit.textContent = p ? `${fmtMonthFR(d.date)} : ${chiffre(d.v)} ${o.double.premiere}, ${chiffre(p.v)} ${o.double.seconde}`
+      : `${fmtMonthFR(d.date)} : ${d.quoi}${chiffre(d.v)}`;
     const l = dit.textContent.length * T.n * 0.54 + 20, c = Math.max(l / 2, Math.min(w - l / 2, px));
     dit.setAttribute("x", c); cadre.setAttribute("x", c - l / 2); cadre.setAttribute("width", l);
     lecture.setAttribute("visibility", "visible");
@@ -121,7 +125,7 @@ export function courbePleine(D, w, o = {}) {
       onpointermove=${lire} onpointerdown=${lire} onpointerleave=${cacher}>
     ${passe ? "" : svg`<rect x=${X(der.date)} y=${M.t - 6} width=${xb - X(der.date)} height=${H - M.b - M.t + 6} fill=${C.zone}></rect>`}
     ${grad.map((v) => svg`<line x1=${M.l} x2=${xb} y1=${Y(v)} y2=${Y(v)} stroke=${v === bas ? C.gris : C.filet}></line>
-      ${texte(M.l - (tel ? 6 : 12), Y(v) + 5, tel ? court(v) : mille(v), {a: "end", nu: true})}`)}
+      ${texte(M.l - (tel ? 6 : 12), Y(v) + 5, tel || o.fmtAxe ? court(v) : chiffre(v), {a: "end", nu: true})}`)}
     ${annees.map((a) => svg`<line x1=${xa(a)} x2=${xa(a)} y1=${H - M.b} y2=${H - M.b + 5} stroke=${C.gris}></line>
       ${nomme(a) ? texte((xa(a) + (a === fin.getUTCFullYear() ? xb : xa(a + 1))) / 2, H - 8, a, {a: "middle", nu: true}) : ""}`)}
     <line x1=${M.l} x2=${xb} y1=${Y(normale)} y2=${Y(normale)} stroke=${C.gris} stroke-width="1.5" stroke-dasharray="2 5"></line>
@@ -143,9 +147,9 @@ export function courbePleine(D, w, o = {}) {
     <path d=${trace(hist)} fill="none" stroke=${C.trait} stroke-width=${tel ? 2.5 : 3} stroke-linejoin="round"></path>
     ${loin(sommet) ? repere(sommet, -(T.n + 14)) : ""}${loin(creux) ? repere(creux, T.m + 10) : ""}
     <circle cx=${X(der.date)} cy=${Y(der.v)} r="6" fill=${C.trait}></circle>
-    ${texte(X(der.date) - 4, yDer - (o.sombre ? 36 : 38), mille(der.v), {serif: true, z: T.g, c: C.trait, a: "end"})}
+    ${texte(X(der.date) - 4, yDer - (o.sombre ? 36 : 38), chiffre(der.v), {serif: true, z: T.g, c: C.trait, a: "end"})}
     ${texte(X(der.date) - 4, yDer - (o.sombre ? 18 : 19), fmtMonthFR(der.date), {a: "end"})}
     ${lecture}</svg>`;
   return html`<figure class="hm-pleine-cadre"><figcaption>${o.titre} <span>L'axe ne part pas de zéro.</span>${second.length ? html`
-    <span class="hm-pleine-cles"><i style=${`border-color:${C.trait}`}></i>Mises en chantier <i style=${`border-color:${C.second}`}></i>Permis de construire : ${mille(second.at(-1).v)} en ${fmtMonthFR(second.at(-1).date)} <i class="hm-cle-normale" style=${`border-color:${C.gris}`}></i>Moyenne 2010-19 des chantiers : ${mille(normale)}</span>` : ""}</figcaption>${fig}</figure>`;
+    <span class="hm-pleine-cles"><i style=${`border-color:${C.trait}`}></i>${o.double.nomA} <i style=${`border-color:${C.second}`}></i>${o.double.nomB} : ${chiffre(second.at(-1).v)} en ${fmtMonthFR(second.at(-1).date)} <i class="hm-cle-normale" style=${`border-color:${C.gris}`}></i>Moyenne 2010-19 ${o.double.deQuoi} : ${chiffre(normale)}</span>` : ""}</figcaption>${fig}</figure>`;
 }

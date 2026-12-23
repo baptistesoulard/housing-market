@@ -8,7 +8,7 @@ import {cardGrid, kpiCard, legendStatic, withCsvExport, cadreGraphique, filterYe
 import {series, donnees, ui} from "./components/theme.js";
 import {periodFilter} from "./components/period.js";
 import {computeScenario} from "./components/api.js";
-import {courbeComparee, finsAncien, legendeComparee} from "./components/comparaisons.js";
+import {courbePleine} from "./components/courbe-pleine.js";
 ```
 
 ```js
@@ -59,9 +59,8 @@ const EP_PERD = (() => {
 const periode = Generators.input(periodFilter({
   min: data.period.min, max: data.period.max,
   presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${data.period.min}`, null]],
-  // Au premier passage, les années récentes : sur tout l'historique, les dix-huit mois
-  // projetés n'occupaient qu'un liseré au bord droit — la prévision est le sujet de la page.
-  defaut: [Math.max(data.period.min, data.period.max - 5), data.period.max],
+  // Dix ans à chaque ouverture, comme Ancien et Neuf (2026-12-23).
+  defaut: [data.period.max - 9, data.period.max], memoire: false,
 }));
 ```
 
@@ -177,17 +176,16 @@ const finProj = P && P.available ? moisIso(P.series[P.series.length - 1].date) :
 // La courbe : le réalisé, la prévision centrale et sa fourchette, le second chemin en points.
 // Les chiffres des autres prévisionnistes sont sur /previsions-comparees et la Synthèse.
 if (A) {
-  const depuis = `${Math.min(periode[0], periode[1])}-01-01`;
-  const reel = REALISE.map((r) => [r.date.toISOString().slice(0, 10), r.v]);
-  display(cadreGraphique({
-    titre: "Ventes de logements anciens sur douze mois",
-    sousTitre: `${A.cible.date < A.bout.date ? `Première étape, à six mois (${A.cible.mois}) : ${k1(A.cible.v)} ventes. ` : ""}La fourchette est celle de la prévision centrale : 8 cas sur 10 · France`,
-    dernier: `${moisObserve} (observé)`, legende: legendeComparee({scenario: A.scenario.length > 0, reperes: false}),
-    source: "IGEDD ; projection du modèle du site (taux de crédit, intentions d'achat, chômage)",
-    children: courbeComparee({...A, historique: reel}, width, {depuis, jusqua: A.bout.date, reperes: false, dernier: true, height: 400,
-      fins: finsAncien(A), fichier: "previsions-projection",
-      aria: "Ventes de logements anciens sur douze mois, prévision centrale et scénario où le crédit suit l'OAT"}),
-  }));
+  // La courbe de l'accueil et d'Ancien : la prévision et sa fourchette, les autres en lien, le
+  // scénario de crédit en rond creux (2026-12-23).
+  display(withCsvExport(html`<div class="hm-tete-courbe">${courbePleine(A, width, {periode,
+    hauteur: width < 640 ? 340 : 420, titre: "Ventes de logements anciens en France, total des douze derniers mois",
+    fin: {date: A.bout.date, libelle: A.bout.label}, autres: A.reperes,
+    aussi: A.bout.v_oat == null ? null : {v: A.bout.v_oat, qui: "si taux", long: "Baromètre, si le crédit suit les taux"},
+    aria: `Ventes de logements anciens sur douze mois, prévision jusqu'à ${A.bout.label}`})}</div>`,
+    [...A.historique.map(([date, v]) => ({date, realise: v})), ...A.prevision.map((p) => ({date: p.date, prevu: Math.round(p.v), bas: Math.round(p.lo), haut: Math.round(p.hi)}))],
+    "previsions-projection"));
+  if (A.cible.date < A.bout.date) display(html`<p class="hm-caption">Première étape, à six mois (${A.cible.mois})&nbsp;: ${k1(A.cible.v)} ventes.</p>`);
   // La fin de la projection ne se lit qu'ici, et comme un risque (page_comparaisons, `risque`).
   display(html`<div class="hm-deux-notes">
     ${A.phrase_fiabilite ? html`<div><h3>Jusqu'où s'y fier</h3><p>${A.phrase_fiabilite}</p></div>` : ""}

@@ -866,11 +866,12 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 /* L'accueil éditorial (maquette du 2026-12-22) : deux bandes pleine largeur, un très grand
    chiffre posé sur sa courbe, puis les notes. Sur ordinateur, titre et chiffre se lisent
    par-dessus le haut du dessin, laissé libre par components/courbe-pleine.js. */
-#observablehq-main:has(.hm-tete-marche) > h1 { font-family: var(--hm-font-serif); font-size: 1.7rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--hm-ink); }
-#observablehq-main:has(.hm-tete-marche) > h1::after { content: none; }
-#observablehq-main:has(.hm-tete-marche) .hm-picto-tete { width: 64px; height: 64px; }
+#observablehq-main:has(> .hm-page-une):not(:has(.hm-dep-entete)) > h1 { font-family: var(--hm-font-serif); font-size: 1.7rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--hm-ink); }
+#observablehq-main:has(> .hm-page-une):not(:has(.hm-dep-entete)) > h1::after { content: none; }
+#observablehq-main:has(> .hm-page-une):not(:has(.hm-dep-entete)) .hm-picto-tete { width: 64px; height: 64px; }
 .hm-hero.hm-tete-marche { margin-top: 0; margin-bottom: 1rem; }
 .hm-tete-marche .hm-reponse { padding-top: 0.6rem; }
+.hm-marche { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-family: var(--hm-font-serif); font-size: 1.15rem; font-weight: 600; }
 .hm-hero { position: relative; color: var(--hm-ink); margin: 0 calc(-1 * var(--hm-bord)); }
 .hm-hero h1 { font-size: 1.4rem; line-height: 1.25; letter-spacing: 0; margin: 0; padding: 1.6rem var(--hm-bord) 0; }
 .hm-reponse { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 4rem; padding: 1.2rem var(--hm-bord) 2.4rem; }

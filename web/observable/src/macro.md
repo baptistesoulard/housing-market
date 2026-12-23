@@ -45,7 +45,8 @@ intentions d'achat et le chômage.</p>
 
 ```js
 const rangeM = Generators.input(periodFilter({min: macro.period.min, max: macro.period.max,
-  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${macro.period.min}`, null]]}));
+  presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${macro.period.min}`, null]],
+  defaut: [macro.period.max - 9, macro.period.max], memoire: false}));
 ```
 
 <div id="hm-period-slot"></div>
@@ -80,7 +81,7 @@ function creditProjete() {
       Plot.dot(proj.length > 1 ? proj.slice(-1) : [], {x: "date", y: "v", r: 4.5, fill: "var(--hm-bg)", stroke: donnees.prevision, strokeWidth: 2}),
       Plot.text(proj.length > 1 ? proj.slice(-1) : [], {x: "date", y: "v", text: (d) => (large ? "Baromètre " : "") + tauxFR(d.v) + "\u00a0%", dx: -9, dy: -9, textAnchor: "end", fill: donnees.prevision, fontWeight: 600, stroke: "var(--hm-bg)", strokeWidth: 4}),
       Plot.text(oat.slice(-1), {x: "date", y: "v", text: () => "OAT", dx: -6, dy: -12, textAnchor: "end", fill: donnees.comparaison, stroke: "var(--hm-bg)", strokeWidth: 4}),
-      ...(large ? [Plot.text(ecartes, {x: () => bord, y: "y", text: (d) => `${d.court} ${d.environ ? "≈ " : ""}${tauxFR(d.v).replace(/,00$/, "")}\u00a0%`, dx: 10, textAnchor: "start", fill: ui.subtle})] : []),
+      ...(large ? [Plot.text(ecartes, {x: () => bord, y: "y", text: (d) => `${d.court} ${d.environ ? "≈ " : ""}${tauxFR(d.v).replace(/,00$/, "")}\u00a0%`, dx: 10, textAnchor: "start", fill: ui.subtle, href: "url", target: "_blank", textDecoration: "underline"})] : []),
       Plot.tip([...obs.map((d) => ({...d, s: "Crédit habitat"})), ...oat.map((d) => ({...d, s: "OAT 10 ans"})), ...proj.slice(1).map((d) => ({...d, s: "Crédit projeté"}))],
         Plot.pointer({x: "date", y: "v", ...TIP, title: (d) => `${d.s}\n${fmtMonthFR(d.date)}\n${d.v.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2})} %`})),
     ]});
