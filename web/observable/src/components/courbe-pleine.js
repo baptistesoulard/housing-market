@@ -40,7 +40,7 @@ export function courbePleine(D, w, o = {}) {
   const trace = (pts, cle = "v") => "M" + pts.map((d) => `${X(d.date).toFixed(1)},${Y(d[cle]).toFixed(1)}`).join("L");
   const halo = {"stroke": C.fond, "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke"};
   const texte = (x, y, t, a = {}) => svg`<text x=${x} y=${y} fill=${a.c ?? C.gris} font-size=${a.z ?? T.n} font-weight=${a.w ?? 400}
-    text-anchor=${a.a ?? "start"} class=${a.serif ? "hm-serif-svg" : ""} text-decoration=${a.u ? "underline" : "none"} ${a.nu ? {} : halo}>${t}</text>`;
+    text-anchor=${a.a ?? "start"} class=${a.serif ? "hm-serif-svg" : ""} style=${a.u ? "text-decoration:underline;text-underline-offset:3px" : null} ${a.nu ? {} : halo}>${t}</text>`;
   const grad = [];
   for (let v = bas; v <= sommetAxe; v += pas) grad.push(v);
   const annees = [];
@@ -69,11 +69,11 @@ export function courbePleine(D, w, o = {}) {
   const droite = legende.map((e, i) => {
     const y = haut + i * ecart, coude = xb + (tel ? 9 : 14) + (tel ? 2 : 5) * (i % 2);
     // Le nom d'un autre prévisionniste mène à sa publication ; la ligne entière se touche.
-    const nom = (x, yy, t, a = {}) => texte(x, yy, t, {...a, u: !!e.url});
+    const nom = (x, yy, t, a = {}) => texte(x, yy, t, {...a, u: !!e.url, nu: !!e.url});  // sans halo : il hacherait le soulignement
     const etiquette = tel ? svg`${texte(xl, y + 3, mille(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl, y + 17, e.qui, {z: 12})}`
       : svg`${texte(xl, y + 5, mille(e.v), {w: 700, z: T.m, c: e.c})}${nom(xl + 68, y + 5, e.long)}`;
     return svg`<path d=${`M${xb + 8},${Y(e.v)}H${coude}L${xl - (tel ? 8 : 16)},${y}H${xl - 4}`} fill="none" stroke=${C.gris} stroke-width="1" opacity="0.7"></path>
-      ${e.url ? svg`<a href=${e.url} target="_blank" rel="noopener" aria-label=${`${e.qui} : ${mille(e.v)}, voir la source`}>
+      ${e.url ? svg`<a href=${e.url} target="_blank" rel="noopener" style="text-decoration:none" aria-label=${`${e.qui} : ${mille(e.v)}, voir la source`}>
           <rect x=${xl - 4} y=${y - 14} width=${tel ? 72 : 130} height=${ecart} fill="transparent"></rect>${etiquette}</a>` : etiquette}`;
   });
   // --- lecture au pointeur : le mois et sa valeur, dans un cartouche en haut du dessin
