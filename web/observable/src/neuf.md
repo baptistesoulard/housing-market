@@ -53,7 +53,7 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 
 ```js
 const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max,
-  defaut: [neuf.period.max - 9, neuf.period.max],
+  defaut: [neuf.period.max - 9, neuf.period.max], memoire: false,
   presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${neuf.period.min}`, null]]}));
 ```
 

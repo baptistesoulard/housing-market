@@ -141,9 +141,12 @@ export function periodInput({min, max, value = [min, max], label = "Période (an
 // 2026-12-13). Renvoie l'élément : à passer à `Generators.input(...)` côté page, SANS
 // `view(...)` qui l'afficherait une seconde fois.
 // `defaut` : la plage d'un premier passage (rien de mémorisé) ; la plage complète sinon.
-export function periodFilter({min, max, note = null, presets = null, defaut = null} = {}) {
-  const node = periodInput({min, max, value: readStored(min, max, defaut ?? [min, max]), note, presets});
-  node.addEventListener("input", () => writeStored(node.value));
+// `memoire: false` : la page ouvre TOUJOURS sur `defaut`, sans lire ni écrire la période partagée
+// (Ancien et Neuf s'ouvrent sur dix ans, demande de Baptiste, 2026-12-23).
+export function periodFilter({min, max, note = null, presets = null, defaut = null, memoire = true} = {}) {
+  const depart = defaut ?? [min, max];
+  const node = periodInput({min, max, value: memoire ? readStored(min, max, depart) : depart, note, presets});
+  if (memoire) node.addEventListener("input", () => writeStored(node.value));
   const slot = document.querySelector("#hm-period-slot");
   if (slot) slot.replaceChildren(node);   // idempotent si le bloc est réexécuté
   return node;

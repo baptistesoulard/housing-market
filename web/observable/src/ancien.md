@@ -51,7 +51,7 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 // La frise de période : partagée par tous les onglets, elle vaut pour tous les graphiques
 // de la page (les titres, eux, lisent le dernier mois publié).
 const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max,
-  defaut: [anc.period.max - 9, anc.period.max],
+  defaut: [anc.period.max - 9, anc.period.max], memoire: false,
   presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${anc.period.min}`, null]]}));
 ```
 

@@ -454,7 +454,8 @@ Détail et mesures : journal 06.
   grand, puis la courbe de l'accueil (`courbe-pleine.js`, fond crème sur les deux pages : la bande
   encre ne sert qu'à séparer le neuf de l'ancien quand les deux sont sur la même page), sources en
   lien ; sur Ancien le scénario de crédit est un rond creux. La frise de période est sous le titre
-  (demande de Baptiste : elle reste en haut), sur le fond de la page, à dix ans au premier passage ;
+  (demande de Baptiste : elle reste en haut), sur le fond de la page ; les deux pages s'ouvrent TOUJOURS sur dix ans, sans lire ni écrire la
+  période partagée des autres onglets (`memoire: false`, demande de Baptiste) ;
   elle règle la courbe de tête (une période passée masque la prévision) et les graphiques repliés
   sous « Aller plus loin ». Sur le Neuf, les permis de construire sont une courbe grise fine sur la
   même échelle, nommée au-dessus du dessin avec la moyenne 2010-19. Le Neuf titre et mène sur les LOGEMENTS MIS EN CHANTIER,
