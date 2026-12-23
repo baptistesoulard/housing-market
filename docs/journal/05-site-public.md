@@ -1853,3 +1853,11 @@ en très grand disait peu. Retouches successives sur la maquette, toutes à sa d
 - **Autres prévisionnistes** (BPCE, SAFTI, FFB) : un losange en décembre au lieu d'une ligne sur
   l'année, une légende « Fin 2027 » reliée aux points, plus de phrase à leur sujet.
 - **Chantiers** : « Stable » en grand, « +1 % » dessous ; « fin 2027 » écrit dans les deux graphiques.
+
+## 2026-12-23 — Prévisions comparées en deux blocs (maquette validée)
+
+Baptiste distinguait mal l'ancien du neuf et lisait mal la page : neuf en tête, même fond partout,
+points sur des axes d'échelles différentes, longs paragraphes. Deux blocs comme sur l'accueil,
+ancien d'abord, avec la même courbe, et un tableau « qui prévoit quoi » à la place des points. Une
+première version repliait l'explication des écarts avec la FFB : il l'a redemandée, elle est à
+découvert. Les points sur axes (`pointsCompares`) sont retirés.

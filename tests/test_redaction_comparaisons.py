@@ -64,8 +64,8 @@ def test_le_titre_des_chantiers_dit_l_accord_comme_le_desaccord():
 def test_le_titre_de_la_page_situe_le_barometre():
     rep = [{"court": "SAFTI", "lo": 900_000}, {"court": "BPCE", "lo": 840_000}]
     assert R.titre_comparees(2027, (328, 275), "FFB", 871_000, rep) == (
-        "Pour 2027, le Baromètre est plus haut que la FFB sur les chantiers, et entre BPCE et "
-        "SAFTI sur les ventes anciennes.")
+        "Pour 2027, le Baromètre est entre BPCE et SAFTI sur les ventes anciennes, et plus haut "
+        "que la FFB sur les chantiers.")
     assert "plus bas que BPCE et SAFTI" in R.titre_comparees(2027, None, "FFB", 800_000, rep)
     assert "au même niveau que la FFB" in R.titre_comparees(2027, (277, 275), "FFB", None, [])
 

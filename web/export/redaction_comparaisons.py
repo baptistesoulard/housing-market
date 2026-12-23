@@ -152,8 +152,8 @@ def titre_chantiers(pct_ici: float, autre: str | None, pct_autre: float | None) 
 
 def titre_comparees(annee: int, chantiers: tuple[float, float] | None, noms_neuf: str,
                     ancien: float | None, reperes: list[dict]) -> str:
-    """« Pour 2027, le Baromètre est plus haut que la FFB sur les chantiers, et entre BPCE et
-    SAFTI sur les ventes anciennes. » `chantiers` = (nous, eux)."""
+    """« Pour 2027, le Baromètre est entre BPCE et SAFTI sur les ventes anciennes, et plus haut
+    que la FFB sur les chantiers. » L'ancien d'abord, comme la page. `chantiers` = (nous, eux)."""
     def place(nous, eux):
         r = nous / eux - 1
         return "au même niveau que" if abs(r) < 0.02 else "plus haut que" if r > 0 else "plus bas que"

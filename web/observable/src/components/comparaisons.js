@@ -112,7 +112,6 @@ export function courbeComparee(D, w, o = {}) {
 export const finsAncien = (A) => [
   [A.bout.date, A.bout.v, mille(A.bout.v), "crédit inchangé"],
   ...(A.bout.v_oat == null ? [] : [[A.bout.date, A.bout.v_oat, `≈${NB}${mille(A.bout.v_oat)}`, "s'il suit les taux", true]])];
-export const finsChantiers = (C) => [[C.fin.date, C.fin.v, mille(C.fin.v), C.fin.mois]];
 
 /** La légende commune, sous une ou deux courbes. */
 export function legendeComparee({scenario = false, reperes = true} = {}) {
@@ -133,31 +132,6 @@ export function avecSources(texte, reperes) {
     restes.splice(i, 1, restes[i].slice(0, j), html`<a href=${r.url}>${r.court}</a>`, restes[i].slice(j + r.court.length));
   }
   return html`<p>${restes}</p>`;
-}
-
-/** Deux points sur un axe : leur chiffre (gris) et le nôtre (brique), une ligne par source. */
-export function pointsCompares(lignes, w, {aria}) {
-  const court = w < 640, H = court ? 92 : 78, x0 = court ? 8 : Math.min(300, w * 0.28), x1 = w - (court ? 8 : 60);
-  const vals = lignes.flatMap((l) => [l.lo, l.hi, l.nous, l.scenario ?? l.nous]);
-  const lo = Math.min(...vals), hi = Math.max(...vals), m = Math.max((hi - lo) * 0.25, 1);
-  const X = (v) => x0 + (v - lo + m) / (hi - lo + 2 * m) * (x1 - x0);
-  const ancre = (x) => x < x0 + 34 ? "start" : x > x1 - 34 ? "end" : "middle";
-  return svg`<svg viewBox=${`0 0 ${w} ${H * lignes.length + 6}`} width=${w} class="hm-points" role="img" aria-label=${aria}>
-    ${lignes.map((l, i) => {
-      const y = i * H + (court ? 58 : 34), a = X(l.lo), b = X(l.hi), n = X(l.nous), milieu = (a + b) / 2;
-      const txt = (x, yy, t, c, o = {}) => svg`<text x=${x} y=${yy} fill=${c} text-anchor=${o.a ?? "start"} font-size=${o.z ?? 14} font-weight=${o.w ?? 400}>${t}</text>`;
-      return svg`${txt(0, court ? y - 40 : y - 2, l.nom, donnees.realise, {w: 600, z: 15})}
-        ${court ? "" : txt(0, y + 16, l.sous, ui.muted, {z: 13})}
-        <line x1=${x0} x2=${x1} y1=${y} y2=${y} stroke=${ui.border}></line>
-        <line x1=${milieu} x2=${n} y1=${y} y2=${y} stroke=${donnees.comparaison} stroke-width="2"></line>
-        ${b - a > 2 ? svg`<line x1=${a} x2=${b} y1=${y} y2=${y} stroke=${donnees.comparaison} stroke-width="12" stroke-linecap="round"></line>`
-                    : svg`<circle cx=${a} cy=${y} r="7" fill=${donnees.comparaison}></circle>`}
-        ${txt(milieu, y + 25, l.lo === l.hi ? mille(l.lo) : `${mille(l.lo)} à ${mille(l.hi)}`, ui.subtle, {a: ancre(milieu), w: 600})}
-        ${l.scenario == null ? "" : svg`<circle cx=${X(l.scenario)} cy=${y} r="6" fill=${brand.bg} stroke=${donnees.prevision} stroke-width="2"></circle>`}
-        ${l.scenario == null || court ? "" : txt(X(l.scenario), y + 25, `≈${NB}${mille(l.scenario)}`, donnees.prevision, {a: "middle"})}
-        <circle cx=${n} cy=${y} r="7" fill=${donnees.prevision}></circle>
-        ${txt(n, y - 14, mille(l.nous), donnees.prevision, {a: ancre(n), w: 600})}`;
-    })}</svg>`;
 }
 
 /** Le rythme mensuel des chantiers : ce que le cumul sur douze mois lisse. */

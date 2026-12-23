@@ -301,9 +301,6 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-cle--prevision { border-top-style: dashed; border-top-color: var(--hm-bandeau-prevision); }
 .hm-cle--scenario { border-top: 3px dotted var(--hm-bandeau-prevision); }
 .hm-cle--autre { border-top-color: var(--hm-grey-line, #8A94A6); }
-.hm-cle--point-nous, .hm-cle--point-autre { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--hm-bandeau-prevision); }
-.hm-cle--point-scenario { width: 11px; height: 11px; border: 2px solid var(--hm-bandeau-prevision); border-radius: 50%; background: transparent; }
-.hm-cle--point-autre { background: var(--hm-grey-line, #8A94A6); }
 .hm-chiffres-scenario .n { font-family: var(--hm-font-serif); font-size: 2.1rem; line-height: 1.1; color: var(--hm-accent-text);
   margin: 0 0 0.2rem; white-space: nowrap; }
 .hm-chiffres-scenario p { margin: 0; }
@@ -311,12 +308,7 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 #observablehq-main .hm-deux-notes h3 { font-family: var(--hm-font-serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; }
 .hm-deux-notes > p, .hm-deux-notes > div > p, .hm-deux-notes .hm-note, .hm-deux-notes .hm-note p { margin: 0; }
 .hm-comparaison { margin: 0 0 2.4rem; }
-.hm-points { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0.6rem 0 1rem; }
-.hm-ecart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.6rem 2.4rem; margin: 0 0 2.8rem; }
-.hm-ecart figure { margin: 0; }
-.hm-ecart-part { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--hm-border); padding: 0.8rem 0 0.2rem; }
-.hm-ecart-part b { font-family: var(--hm-font-serif); font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
-@media (max-width: 900px) { .hm-face-grille, .hm-ecart, .hm-deux-notes { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .hm-face-grille, .hm-deux-notes { grid-template-columns: minmax(0, 1fr); } }
 /* Carte des départements : la mesure et la recherche côte à côte, la France à droite de la carte. */
 .hm-carte-choix { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1.6rem; margin: 0.6rem 0 1.4rem; scroll-margin-top: 5rem; }
 .hm-carte-choix form { margin: 0; flex-direction: column; align-items: stretch; gap: 0.3rem; }

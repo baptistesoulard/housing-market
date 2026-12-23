@@ -478,6 +478,10 @@ Détail et mesures : journal 06.
   s'affiche, la page le dit. Les TITRES donnent les deux en un chiffre (« −8 à −10 % »,
   `redaction_comparaisons.couple`), la phrase dessous dit lequel est lequel, puis la fourchette et
   ce que vaut le sens annoncé. Seule exception, l'accueil, qui titre le scénario (« Le front »).
+- **/previsions-comparees se lit comme l'accueil** (2026-12-23, journal 05) : l'ancien puis le neuf
+  (bande encre), chacun son surtitre en lien, la courbe de l'accueil et un tableau « qui prévoit
+  quoi » dont les noms mènent aux sources. L'explication de l'écart avec la FFB reste À DÉCOUVERT
+  (elle manquait à Baptiste quand elle était repliée). Le grand titre cite l'ancien d'abord.
 - **Face à qui suppose un crédit plus cher, montrer aussi notre scénario** (rond creux,
   `notre_scenario`), jamais à la place de la prévision. Et l'OAT publiée après le trimestre d'où
   part la prévision du neuf se dit avec son effet (`forecast_neuf.sensibilite_oat`) : un calcul,
