@@ -7,6 +7,7 @@ toc: false
 import {kpiCard, cardGrid, legend, legendStatic, marketChart, multiLine,
         filterYears, sumByType, withCsvExport, cadreGraphique, dernierPoint,
         nf0, nf1, fmtMonthFR, TIP, Plot, picto, svg, ouvrirRepliVise, largeurEcran} from "./components/hm.js";
+import {courbePleine} from "./components/courbe-pleine.js";
 import {periodFilter} from "./components/period.js";
 import {series, ui, donnees, carte} from "./components/theme.js";
 import {rythmeMensuel, mille} from "./components/comparaisons.js";
@@ -48,6 +49,23 @@ if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
 document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
+<div id="prevision-chantiers"></div>
+
+```js
+// La courbe de l'accueil en tête de page, sur la bande encre : on voit qu'on est dans le neuf.
+if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--neuf"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {
+  sombre: true, autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier en France, total des douze derniers mois",
+  fin: {date: CH.fin.date, libelle: CH.fin.mois.replace(/^décembre /, "fin ")},
+  aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${CH.fin.label}, et chiffre de la FFB`}))}</div></div></div>`);
+```
+
+```js
+// Trois blocs courts : où mène la prévision, le rythme derrière le cumul, jusqu'où s'y fier.
+// Titres et phrases GÉNÉRÉS (redaction_comparaisons.blocs_neuf).
+if (CH) display(html`<div class="hm-trois">${CH.blocs.map((b) => html`<section><h2>${b.titre}</h2><p>${b.texte}</p>
+  ${b.lien ? html`<a class="hm-lien-fort" href=${b.vers}>${b.lien} →</a>` : ""}</section>`)}</div>`);
+```
+
 <p class="hm-lead-court">Un logement neuf passe par trois étapes : l'autorisation (le permis
 de construire), l'ouverture du chantier et, pour les programmes des promoteurs, la vente,
 souvent sur plan. Cette page les suit à l'échelle nationale, en logements et en mètres
@@ -57,34 +75,6 @@ carrés, l'unité de qui fournit les chantiers, avec les données publiques du
 ```js
 const rangeN = Generators.input(periodFilter({min: neuf.period.min, max: neuf.period.max,
   presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${neuf.period.min}`, null]]}));
-```
-
-<div id="hm-period-slot"></div>
-
-<div id="prevision-chantiers"></div>
-
-```js
-// UN graphique de tête (maquette du 2026-12-22) : permis et chantiers en cumul sur 12 mois, normale
-// 2010-19 en bande grise, prévision des chantiers et sa fourchette, chiffre de la FFB sur son année.
-// Les permis n'ont pas de prévision : le site ne les prévoit pas.
-const FFB = CH?.reperes[0] ?? null;
-display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neuf.main_series.meta, view: "roll12",
-  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements", zero: false,
-  prevision: CH?.prevision.map((p) => ({...p, predicted: p.v})), previsionSerie: "Mises en chantier",
-  previsionFin: CH?.fin.mois.replace("septembre", "sept.").replace("décembre", "déc."),
-  reperes: FFB ? [{court: FFB.court, annee: FFB.annee, v: FFB.lo}] : [],
-  width, filename: "marche-neuf", height: 400,
-  titre: `Logements autorisés et commencés sur douze mois${CH ? ", et prévision des chantiers" : ""}`,
-  sousTitre: "En milliers, corrigés des variations saisonnières · l'axe ne part pas de zéro",
-  legende: legendStatic([...neuf.main_series.meta, ...(CH ? [{name: "Prévision des chantiers et sa fourchette", color: donnees.prevision, dash: true}] : [])]),
-  source: neuf.main_series.source + ", séries CVS-CJO"}));
-```
-
-```js
-// Trois blocs courts : où mène la prévision, le rythme derrière le cumul, jusqu'où s'y fier.
-// Titres et phrases GÉNÉRÉS (redaction_comparaisons.blocs_neuf).
-if (CH) display(html`<div class="hm-trois">${CH.blocs.map((b) => html`<section><h2>${b.titre}</h2><p>${b.texte}</p>
-  ${b.lien ? html`<a class="hm-lien-fort" href=${b.vers}>${b.lien} →</a>` : ""}</section>`)}</div>`);
 ```
 
 ```js
@@ -307,7 +297,32 @@ ouvrirRepliVise(invalidation);
 
 ## Aller plus loin
 
+<div id="hm-period-slot"></div>
+
 <div class="hm-replis">
+
+<details>
+<summary>Permis et mises en chantier depuis 2001</summary>
+
+```js
+// UN graphique de tête (maquette du 2026-12-22) : permis et chantiers en cumul sur 12 mois, normale
+// 2010-19 en bande grise, prévision des chantiers et sa fourchette, chiffre de la FFB sur son année.
+// Les permis n'ont pas de prévision : le site ne les prévoit pas.
+const FFB = CH?.reperes[0] ?? null;
+display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neuf.main_series.meta, view: "roll12",
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, yLabel: "Milliers de logements", zero: false,
+  prevision: CH?.prevision.map((p) => ({...p, predicted: p.v})), previsionSerie: "Mises en chantier",
+  previsionFin: CH?.fin.mois.replace("septembre", "sept.").replace("décembre", "déc."),
+  reperes: FFB ? [{court: FFB.court, annee: FFB.annee, v: FFB.lo}] : [],
+  width, filename: "marche-neuf", height: 400,
+  titre: `Logements autorisés et commencés sur douze mois${CH ? ", et prévision des chantiers" : ""}`,
+  sousTitre: "En milliers, corrigés des variations saisonnières · l'axe ne part pas de zéro",
+  legende: legendStatic([...neuf.main_series.meta, ...(CH ? [{name: "Prévision des chantiers et sa fourchette", color: donnees.prevision, dash: true}] : [])]),
+  source: neuf.main_series.source + ", séries CVS-CJO"}));
+```
+
+
+</details>
 
 <details id="rythme-mensuel">
 <summary>Le rythme mensuel des chantiers</summary>

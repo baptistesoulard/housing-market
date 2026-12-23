@@ -6,6 +6,7 @@ toc: false
 ```js
 import {marketChart, multiLine, monthlyByYear, filterYears, withCsvExport,
         cadreGraphique, legendStatic, MONTHS_FULL, nf0, nf1, fmtMonthFR, periodeFR, TIP, picto, largeurEcran} from "./components/hm.js";
+import {courbePleine} from "./components/courbe-pleine.js";
 import {periodFilter} from "./components/period.js";
 import {series, donnees, ui} from "./components/theme.js";
 const anc = await FileAttachment("./data/ancien.json").json();
@@ -46,6 +47,18 @@ if (U.sous_titre) display(html`<p class="hm-sous-une">${U.sous_titre}</p>`);
 document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 ```
 
+```js
+// La courbe de l'accueil en tête de page : dix ans, la prévision et sa fourchette, les autres
+// prévisionnistes en lien. Le scénario de crédit n'y est qu'un rond creux, à côté.
+const A = comp.ancien;
+if (A) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(A, w, {
+  hauteur: w < 640 ? 340 : 400, titre: "Ventes de logements anciens en France, total des douze derniers mois",
+  fin: {date: A.bout.date, libelle: A.bout.label}, autres: A.reperes,
+  aussi: A.bout.v_oat == null ? null : {v: A.bout.v_oat, qui: "si taux", long: "Baromètre, si le crédit suit les taux"},
+  aria: `Ventes de logements anciens sur douze mois, prévision jusqu'à ${A.bout.label}`}))}</div></div></div>`);
+if (anc.prevision) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href=".${anc.prevision.chemin}">Ce qui fait bouger la prévision →</a></p>`);
+```
+
 <p class="hm-lead-court">L'essentiel des transactions immobilières en France porte sur des
 logements anciens. Cette page en suit le volume, mesuré par l'<abbr title="Inspection Générale de l'Environnement et du Développement Durable, qui publie le suivi mensuel des ventes de logements anciens">IGEDD</abbr>
 en cumul sur douze mois, puis ce qu'un ménage peut acheter avec une mensualité qui suit son
@@ -56,21 +69,6 @@ revenu, et enfin les prix publiés par les Notaires et l'INSEE.</p>
 // de la page (les titres, eux, lisent le dernier mois publié).
 const rangeA = Generators.input(periodFilter({min: anc.period.min, max: anc.period.max,
   presets: [["5 ans", 5], ["10 ans", 10], [`Depuis ${anc.period.min}`, null]]}));
-```
-
-<div id="hm-period-slot"></div>
-
-```js
-// Le volume : cumul sur 12 mois, normale 2010-19 en bande grise, prévision du site. Le
-// réalisé à l'encre (code des données), quelle que soit la couleur de série du JSON.
-const metaEncre = anc.main_series.meta.map((m) => ({...m, color: donnees.realise}));
-display(marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: "roll12",
-  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: trajet,
-  yLabel: "Milliers de ventes", width, filename: "marche-ancien", height: 400,
-  titre: "Ventes de logements anciens sur douze mois",
-  sousTitre: `En milliers${trajet ? ` · prévision du site en brique ${horizon}, avec sa fourchette` : ""}`,
-  source: anc.main_series.source}));
-if (anc.prevision) display(html`<p class="hm-lien-sous"><a class="hm-lien-fort" href=".${anc.prevision.chemin}">Ce qui fait bouger la prévision →</a></p>`);
 ```
 
 ```js
@@ -127,7 +125,26 @@ if (px.available && U.prix) display(html`<section class="hm-ecran">
 
 ## Aller plus loin
 
+<div id="hm-period-slot"></div>
+
 <div class="hm-replis">
+
+<details>
+<summary>Les ventes depuis 2001, sur douze mois</summary>
+
+```js
+// Le volume : cumul sur 12 mois, normale 2010-19 en bande grise, prévision du site. Le
+// réalisé à l'encre (code des données), quelle que soit la couleur de série du JSON.
+const metaEncre = anc.main_series.meta.map((m) => ({...m, color: donnees.realise}));
+display(marketChart({rows: filterYears(anc.main_series.rows, rangeA), meta: metaEncre, view: "roll12",
+  bande: {de: "2010-01-01", a: "2020-01-01", label: "normale 2010-19"}, prevision: trajet,
+  yLabel: "Milliers de ventes", width, filename: "marche-ancien", height: 400,
+  titre: "Ventes de logements anciens sur douze mois",
+  sousTitre: `En milliers${trajet ? ` · prévision du site en brique ${horizon}, avec sa fourchette` : ""}`,
+  source: anc.main_series.source}));
+```
+
+</details>
 
 <details>
 <summary>Les ventes en cumul sur 6 ou 3 mois, ou mois par mois</summary>

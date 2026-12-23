@@ -62,6 +62,7 @@ export function courbePleine(D, w, o = {}) {
     scenario ? {v: bout.v, qui: "scénario", long: `Baromètre, scénario crédit ${bout.v < central.at(-1).v ? "plus" : "moins"} cher`, c: C.texte}
       : {v: bout.v, qui: "Baromètre", long: "Baromètre", c: C.texte},
     ...autres.map((r) => ({v: r.v, qui: r.court, long: r.court, c: C.gris, url: r.url})),
+    ...(o.aussi ? [{...o.aussi, c: C.texte}] : []),
   ].sort((a, b) => b.v - a.v);
   const ecart = tel ? 36 : 30, centre = moyenne(legende.map((e) => Y(e.v)));
   const haut = Math.min(Math.max(centre - ecart * (legende.length - 1) / 2, M.t + 36), H - M.b - ecart * (legende.length - 1) - 16);
@@ -109,6 +110,7 @@ export function courbePleine(D, w, o = {}) {
       : svg`<path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
         <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
         <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>`}
+      ${o.aussi ? svg`<circle cx=${xb} cy=${Y(o.aussi.v)} r="5.5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
       ${autres.map((r) => svg`<path d=${`M${X(r.mois)},${Y(r.v) - 7}l7,7l-7,7l-7,-7Z`} fill=${C.gris} stroke=${C.fond} stroke-width="1.5"></path>`)}
       ${droite}
       ${texte(xl, haut - (tel ? 24 : 30), o.fin.libelle.replace(/^fin/, "Fin"), {w: 700, z: T.m, c: C.trait})}
