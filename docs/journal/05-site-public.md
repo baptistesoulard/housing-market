@@ -1866,3 +1866,13 @@ découvert. Les points sur axes (`pointsCompares`) sont retirés.
 
 Demande de Baptiste (« rajoute nos icônes »). Sur la bande encre, une première version posait le
 picto du neuf sur une pastille crème : refusée. Il est dessiné en traits blancs, sans fond.
+
+## 2026-12-23 — Ancien et Neuf comme l'accueil, le neuf titré sur les chantiers
+
+Demande de Baptiste : « une passe sur les onglets ancien et neuf » avec les leçons de l'accueil, puis
+« que la page sur le neuf insiste sur les chantiers et pas sur le m2, pour être cohérent avec la page
+d'accueil ». Marché en grand, courbe de l'accueil en tête, longs graphiques et frise repliés. Titre
+de Neuf en logements commencés. Essayé sur bande encre, puis fond crème à sa question : seule sur sa
+page, la bande ne sépare rien. Sur l'accueil, il a demandé de remettre la zone d'incertitude sur la
+courbe de l'ancien : elle vient de la prévision à crédit inchangé (le scénario n'en a pas), sans
+texte ni ligne centrale. Validé sur captures.

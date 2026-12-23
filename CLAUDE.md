@@ -368,7 +368,9 @@ Détail et mesures : journal 06.
   Pas de catalogue des pages ni de cartes de tâches.
 - **Sur l'accueil, l'ancien montre le SCÉNARIO quand les deux chemins de crédit diffèrent** (choix de
   Baptiste, 2026-12-23) : le titre donne son chiffre et dit « si le crédit suit les taux de marché » ;
-  la courbe ne trace que lui, en pointillé, sans fourchette, dans une zone « Scénario » ; la
+  la courbe ne trace que lui, en pointillé, dans une zone « Scénario », sur la zone d'incertitude de
+  la prévision à crédit inchangé, sans texte sur elle ni ligne centrale (`couloir`, demande de
+  Baptiste, 2026-12-23 ; le scénario n'a pas de fourchette à lui) ; la
   fourchette du texte se nomme « à crédit inchangé » et la prévision centrale se lit au repli. Quand
   ils coïncident, l'accueil revient à la prévision et sa bande. Les autres pages gardent « −8 à −10 % ».
   Les autres prévisionnistes sont des losanges gris au mois qu'ils visent (décembre), légendés à
@@ -448,6 +450,12 @@ Détail et mesures : journal 06.
   lisent que son JSON (Prévision, Le modèle face au réel). Espace insécable avant « % » et
   « : » dans tout titre généré. Le socle commun neuf/ancien n'existe plus. Sur le neuf, les résidences gérées sont un segment À PART du collectif
   (surface par logement deux fois moindre) ; `segments_m2` donne les m² par segment.
+- **Ancien et Neuf s'ouvrent comme l'accueil** (2026-12-23, journal 05) : marché et pictogramme en
+  grand, puis la courbe de l'accueil (`courbe-pleine.js`, fond crème sur les deux pages : la bande
+  encre ne sert qu'à séparer le neuf de l'ancien quand les deux sont sur la même page), sources en
+  lien ; sur Ancien le scénario de crédit est un rond creux. Les longs graphiques et la frise de
+  période sont sous « Aller plus loin ». Le Neuf titre et mène sur les LOGEMENTS MIS EN CHANTIER,
+  comme l'accueil ; les m² restent sous « Aller plus loin » et face aux matériaux.
 - **Chantiers et production de matériaux** (page Neuf, maquette du 2026-12-22, journal 05) : deux
   réalisés en écart à la moyenne 2010-19 (m² 12 mois, IPI NAF 23 sur 3 mois), jamais présentés
   comme une avance : ils bougent ensemble. Titre et phrases dans `redaction_neuf`.
@@ -463,8 +471,8 @@ Détail et mesures : journal 06.
   rénovation est un solde d'opinion de l'INSEE : ses écarts sont des points, jamais des
   pourcentages. Le chapeau statique, dessous, sert de mode de lecture. Puis nos prévisions face à
   celles des autres, une ligne par chiffre, avec « Aujourd'hui » et la normale en repères et
-  l'écart à aujourd'hui (ancien et chantiers). Les m² du neuf restent le titre de la page
-  Neuf (cadran interne `neuf_m2`). Les phrases des cadrans, les piliers et « À retenir » restent
+  l'écart à aujourd'hui (ancien et chantiers). Les m² du neuf (cadran interne `neuf_m2`) ne sont
+  plus le titre de la page Neuf. Les phrases des cadrans, les piliers et « À retenir » restent
   dans les JSON (titres, fiche, lettre) sans s'afficher ici. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
   tait sous `SIGNAL_CREDIT_PT` d'écart projeté.
