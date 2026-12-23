@@ -45,7 +45,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse hm-reponse--ancien">
-<p class="hm-reponse-chiffre"><span class="n">−8 à −10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027, selon le crédit</span></p>
+<p class="hm-reponse-chiffre"><span class="n">−8 à −10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027, selon le crédit</span></p>
 <div class="hm-tete-courbe">${courbeAncien}</div>
 <div class="hm-tete-notes">
 <p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 856 000 s'il suit les taux de marché, contre 947 000 aujourd'hui.</p>
