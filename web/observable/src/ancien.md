@@ -125,9 +125,9 @@ if (px.available && U.prix) display(html`<section class="hm-ecran">
 
 ## Aller plus loin
 
-<div id="hm-period-slot"></div>
-
 <div class="hm-replis">
+
+<div id="hm-period-slot"></div>
 
 <details>
 <summary>Les ventes depuis 2001, sur douze mois</summary>

@@ -284,9 +284,9 @@ ouvrirRepliVise(invalidation);
 
 ## Aller plus loin
 
-<div id="hm-period-slot"></div>
-
 <div class="hm-replis">
+
+<div id="hm-period-slot"></div>
 
 <details>
 <summary>Permis et mises en chantier depuis 2001</summary>
