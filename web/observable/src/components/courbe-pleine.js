@@ -35,13 +35,13 @@ export function courbePleine(D, w, o = {}) {
   const sc = (o.scenario ?? []).map(([d, v]) => ({date: J(d), v})).filter((p) => p.date <= fin);
   const scBout = sc.at(-1);
   if (sc.length) { const av = prev.filter((p) => p.date < sc[0].date).at(-1); if (av) sc.unshift(av); }
-  const autres = (o.autres ?? []).map((r) => ({...r, v: (r.lo + r.hi) / 2, a: J(`${r.annee}-01-01`), b: J(`${r.annee}-12-01`)}));
+  const autres = (o.autres ?? []).map((r) => ({...r, v: (r.lo + r.hi) / 2, mois: J(`${r.annee}-12-01`)}));
   // --- échelles : des marges, une graduation tous les 50 000 ou 100 000
   const vals = [...hist.map((d) => d.v), ...prev.flatMap((d) => [d.lo, d.hi]), ...autres.map((r) => r.v), normale];
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
-  const M = {l: tel ? 40 : 76, r: tel ? (autres.length ? 98 : 86) : 214, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
+  const M = {l: tel ? 40 : 76, r: tel ? (autres.length ? 108 : 86) : 214, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
   const X = (d) => M.l + (d - hist[0].date) / (fin - hist[0].date) * (w - M.l - M.r);
   const Y = (v) => M.t + (sommetAxe - v) / (sommetAxe - bas) * (H - M.t - M.b);
   const trace = (pts, cle = "v") => "M" + pts.map((d) => `${X(d.date).toFixed(1)},${Y(d[cle]).toFixed(1)}`).join("L");
@@ -59,7 +59,7 @@ export function courbePleine(D, w, o = {}) {
   const repere = (d, dy) => svg`<circle cx=${X(d.date)} cy=${Y(d.v)} r="4.5" fill=${C.trait}></circle>
     ${texte(X(d.date), Y(d.v) + dy, mille(d.v), {a: "middle", w: 600, z: T.m, c: C.trait})}
     ${texte(X(d.date), Y(d.v) + dy + T.n + 3, mois(d.date), {a: "middle"})}`;
-  const nomNormale = tel ? "moyenne 2010-19" : `moyenne 2010-19 : ${mille(normale)}`;
+  const nomNormale = tel ? "moy. 2010-19" : `moyenne 2010-19 : ${mille(normale)}`;
   const mois = (d) => tel ? fmtMonthFR(d).replace(/^(janv|févr|sept|oct|nov|déc)[^ ]+/, "$1.") : fmtMonthFR(d);
   const sommet = extreme(hist, (a, b) => a > b), creux = extreme(hist, (a, b) => a < b);
   // --- à droite : la prévision, les bouts de sa fourchette, les autres
@@ -71,7 +71,7 @@ export function courbePleine(D, w, o = {}) {
     {y: Y(bout.lo), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? dix(bout.lo) : `bas de fourchette ${dix(bout.lo)}`, {c: C.texte})},
     ...(scBout ? [{y: Y(scBout.v), h: tel ? 30 : 34, dessin: (y) => svg`${texte(xb + 14, y + 6, tel ? mille(scBout.v) : `${mille(scBout.v)} en scénario`, {c: C.texte, w: 600})}
       ${tel ? texte(xb + 14, y + 6 + T.n + 2, "en scénario", {c: C.texte, z: 11}) : ""}`}] : []),
-    ...autres.map((r) => ({y: Y(r.v), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? `${r.court} ${mille(r.v)}` : `${r.court} : ${mille(r.v)}`, {w: 600})})),
+    ...autres.map((r) => ({y: Y(r.v), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? `◆ ${r.court} ${mille(r.v)}` : `◆ ${r.court} : ${mille(r.v)}`, {w: 600})})),
   ]);
   // --- lecture au pointeur : le mois et sa valeur, dans un cartouche en haut du dessin
   const cadre = svg`<rect y="0" height="26" rx="4" fill=${C.trait}></rect>`, dit = svg`<text y="18" font-size=${T.n} font-weight="600" fill=${C.fond} text-anchor="middle"></text>`;
@@ -103,10 +103,10 @@ export function courbePleine(D, w, o = {}) {
     <g class="hm-apparait">
       <path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
       <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
-      ${autres.map((r) => svg`<line x1=${X(r.a)} x2=${X(r.b)} y1=${Y(r.v)} y2=${Y(r.v)} stroke=${C.gris} stroke-width="3"></line>`)}
       ${scBout ? svg`<path d=${trace(sc)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
         <circle cx=${xb} cy=${Y(scBout.v)} r="5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
       <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>
+      ${autres.map((r) => svg`<path d=${`M${X(r.mois)},${Y(r.v) - 7}l7,7l-7,7l-7,-7Z`} fill=${C.gris} stroke=${C.fond} stroke-width="1.5"></path>`)}
       ${droite.map((e) => e.dessin(e.y))}
     </g>
     <path d=${trace(hist)} fill="none" stroke=${C.trait} stroke-width=${tel ? 2.5 : 3} stroke-linejoin="round"></path>

@@ -329,9 +329,6 @@ def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None, lo: floa
     t = f"De {k(depart)} à {k(fin)} sur douze mois d'ici fin 2027."
     if lo is not None and hi is not None:
         t += f" Huit fois sur dix, entre {k(lo, 10000)} et {k(hi, 10000)}."
-    if repere:
-        t += (f" <strong>La {repere['court']} attend {_mouvement(repere['evolution_pct'])} : "
-              f"{k(repere['lo'])} pour l'année {repere['annee']}.</strong>")
     return propre(t)
 
 
