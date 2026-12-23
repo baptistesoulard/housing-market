@@ -360,7 +360,7 @@ def _bande(marche: str, chiffre: str, tete: str, phrase: str | None, lien: str, 
     # `${courbeAncien}` : cellule de la page, vide sans JavaScript.
     nom, page = SURTITRES[marche]
     return [f'<div class="hm-reponse hm-reponse--{marche}">',
-            f'<p class="hm-reponse-chiffre"><span class="s"><a href="{page}">{nom}</a></span> '
+            f'<p class="hm-reponse-chiffre"><span class="s">${{picto("{marche}", {{taille: 64}})}}<a href="{page}">{nom}</a></span> '
             f'<span class="n">{chiffre}</span> '
             f'<span class="l">{tete}</span></p>',
             f'<div class="hm-tete-courbe">${{courbe{marche.capitalize()}}}</div>',

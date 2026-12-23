@@ -871,6 +871,8 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-reponse-chiffre .s { display: block; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; margin-bottom: 0.5rem; font-weight: 600; }
 #observablehq-main .hm-reponse-chiffre .s a, #observablehq-main .hm-reponse-chiffre .s a:visited { color: inherit;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.hm-reponse-chiffre .s:has(.hm-picto) { display: flex; align-items: center; gap: 0.7rem; margin-left: -6px; }
+.hm-reponse--neuf .hm-reponse-chiffre .s .hm-picto { background: var(--hm-bg); border-radius: 4px; }
 .hm-reponse-chiffre .n { display: block; font-size: clamp(3.6rem, 8.6vw, 7rem); line-height: 1; letter-spacing: -0.03em;
   color: var(--hm-accent-text); white-space: nowrap; }
 .hm-reponse--neuf .n { color: #F7A684; }
