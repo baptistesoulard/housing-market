@@ -1795,3 +1795,24 @@ Demande de Baptiste. Le titre de la page (« le crédit devrait renchérir ») e
 ainsi la même chose. L'ancien s'y lit donc d'abord au scénario, alors que la prévision archivée et
 jugée reste celle à crédit inchangé : la note au-dessus du tableau le dit, la prévision centrale
 reste tracée en filigrane, et l'accueil donne les deux en un chiffre.
+
+## 2026-12-23 — Accueil lisible, verdicts de la Synthèse, menu horizontal partout
+
+« Plus design, mais moins lisible », capture à l'appui : la courbe de l'accueil n'avait ni échelle ni
+années, et le texte passait dessus. Et sur la Synthèse : « il manque les référentiels, aujourd'hui et
+la normale », « un code couleur, le marché est porteur ou non ». Maquette validée le même jour
+(« oui et oui », menu compris).
+
+- **Accueil** : chiffre à gauche, lecture à droite, graphique dessous, sans rien par-dessus. Dix ans
+  (sept sur téléphone), axe, années, normale chiffrée, zone « Prévision », bornes de la fourchette.
+- **Verdicts** : sous −2 % prévus, « En repli », même si le niveau est haut (l'ancien, 16 % au-dessus de
+  sa normale, en est l'exemple) ; sinon « Porteur » à la normale ou au-dessus ; sous la normale, « En
+  reprise » au-delà de +2 %, « Stable » entre les deux. Crédit : défavorable au-dessus de sa normale sans
+  devoir redescendre. Non résidentiel et rénovation : prévision de la FFB, nommée. Le « repli » est en
+  prune, la brique restant au prévu.
+- **« Ce que nous prévoyons »** : une ligne par chiffre, « Aujourd'hui » et « Normale 2010-19 » en
+  repères verticaux, et l'écart à aujourd'hui en pourcentage.
+- **Menu horizontal sur toutes les pages**, colonne de 64 à 80 rem. Le sommaire latéral ne reste que
+  sur Méthode et les mentions légales ; à l'impression les marges reviennent à zéro (la fiche du mois
+  débordait sur une seconde page A4).
+- **Lettre et post LinkedIn** : l'autre chemin de crédit y est dit, comme sur l'accueil et la fiche.

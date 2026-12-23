@@ -44,6 +44,9 @@ export const THEME = {
       "dot": "#8A94A6"
     }
   },
+  "verdict": {
+    "repli": "#7B2146"
+  },
   "delta": {
     "positive": "#155A8A",
     "negative": "#A3360F",

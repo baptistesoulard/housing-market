@@ -67,14 +67,14 @@ const SKIP = `<a class="hm-skip" href="#observablehq-main">Aller au contenu</a>`
 // ouvre la barre latérale du framework.
 const BARRE = `<div class="hm-barre"><a href="/">${SITE.name}</a>` +
   `<button type="button" onclick="document.getElementById('observablehq-sidebar-toggle')?.click()">Menu</button></div>`;
-// L'accueil et la Synthèse n'ont pas de barre latérale sur ordinateur (maquette du 2026-12-22) :
-// un menu horizontal porte les pages les plus lues, et « Plus » toutes les autres.
-const LARGES = ["/index.html", "/synthese.html"];
+// Pas de barre latérale sur ordinateur (maquettes des 2026-12-22 et 23) : un menu horizontal porte
+// les pages les plus lues, et « Plus » toutes les autres. Une fiche départementale se range sous
+// « Départements ».
 const MENU = [["/synthese", "Synthèse"], ["/ancien", "Ancien"], ["/neuf", "Neuf"], ["/non-residentiel", "Non résidentiel"],
   ["/macro", "Crédit"], ["/previsions", "Prévision"], ["/carte", "Départements"]];
 const menu = (rel) => {
   const reste = NAV.filter((p) => p.nav !== false && !MENU.some(([path]) => path === p.path));
-  const lien = ([path, nom]) => `<a href="${path}"${`${path}.html` === rel ? ' aria-current="page"' : ""}>${nom}</a>`;
+  const lien = ([path, nom]) => `<a href="${path}"${`${path}.html` === rel || (path === "/carte" && rel.startsWith("/departement/")) ? ' aria-current="page"' : ""}>${nom}</a>`;
   return `<header class="hm-menu"><a href="/">${SITE.name}</a><nav aria-label="Pages principales">${MENU.map(lien).join("")}` +
     `<button type="button" popovertarget="hm-menu-plus">Plus</button><div id="hm-menu-plus" popover>` +
     `${reste.map((p) => lien([p.path, p.name])).join("")}</div></nav></header>`;
@@ -111,10 +111,10 @@ for (const file of pages) {
   // Le framework interdit l'agrandissement au doigt (maximum-scale=1) : on le rend.
   after = after.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1/i, "$1");
   const rel = file.slice(DIST.length).replace(/\\/g, "/");
-  if (LARGES.includes(rel) && !after.includes('class="hm-menu"')) after = after.replace(/<body>/i, `<body>${menu(rel)}`);
+  if (!after.includes('class="hm-menu"')) after = after.replace(/<body>/i, `<body>${menu(rel)}`);
   if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
-  if (LARGES.includes(rel)) after = after.replace(/<body>/i, `<body class="hm-large">`);
+  after = after.replace(/<body>/i, `<body class="hm-large">`);
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);
   if (!after.includes('type="application/rss+xml"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${FLUX}`);
   if (after !== before) { await writeFile(file, after); patched++; }

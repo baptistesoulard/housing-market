@@ -279,6 +279,8 @@ def test_postbuild_est_idempotent(tmp_path):
         subprocess.run([NODE, str(WEB / "scripts" / "postbuild.mjs"), str(tmp_path)],
                        capture_output=True, text=True, encoding="utf-8", timeout=120, check=True)
     html = page.read_text(encoding="utf-8")
+    # Le menu horizontal est la seule navigation sur ordinateur : une fois, sur chaque page.
+    assert html.count('<header class="hm-menu">') == 1 and html.count('<body class="hm-large">') == 1
     # Deux favicons : le PNG (pour Google) et le SVG.
     assert html.count("hm-skip") == 1 and html.count('lang="fr"') == 1 and html.count('rel="icon"') == 2
 

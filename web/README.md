@@ -53,7 +53,7 @@ web/
 │       ├── previsions-passees.md  # archive : prévisions produites vs réalisé
 │       ├── components/
 │       │   ├── hm.js            # graphiques & helpers partagés
-│       │   ├── period.js        # frise de période globale (barre latérale)
+│       │   ├── period.js        # frise de période, en tête des pages
 │       │   └── theme.js         # palette, généré depuis web/theme.json
 │       └── data/*.json          # générés par web_export.py (commités pour le déploiement)
 ├── ../forecast_archive.py       # (racine) mémoire des prévisions : --record / --backfill
@@ -86,17 +86,14 @@ Plotly, mois en français).
 
 Deux règles de mise en page valent d'être connues avant de toucher au CSS :
 
-- **Une seule largeur de colonne.** `--hm-measure` (64 rem) cadre `main` *et* la barre
+- **Une seule largeur de colonne.** `--hm-measure` (80 rem) cadre `main` *et* la barre
   d'en-tête. Les plafonds par élément du thème `air` (640 px sur `p`/`h1-h6`, 600 px sur
   `ul`/`ol`) sont neutralisés : sans ça, la page a trois bords droits différents et les
   encadrés sont plus larges que le texte qu'ils contiennent. Ne pas remettre de
   `max-width` sur un bloc `.hm-*`.
-- **La navigation vit dans la barre latérale**, rendue par Observable Framework à partir
-  de `PAGES`. Elle ne s'épingle qu'au-delà de 1008 px ; en dessous elle se replie derrière
-  un bouton, avec la frise de période qu'elle héberge. Un bandeau d'onglets en en-tête a
-  été essayé puis retiré : redondant avec la barre latérale dès qu'elle est visible.
-  Exception : l'accueil et la Synthèse, sans barre latérale sur ordinateur, ont un menu
-  horizontal posé au build (`LARGES`, `scripts/postbuild.mjs`).
+- **La navigation est un menu horizontal sur ordinateur**, posé au build sur chaque page
+  (`MENU`, `scripts/postbuild.mjs`). Sous 1008 px, un bouton « Menu » ouvre la barre latérale
+  d'Observable Framework, rendue à partir de `PAGES`.
 
 ## Construire le site statique
 
@@ -329,7 +326,7 @@ la raison d'être de `HM_SITE_URL`.
 | Ajout | Pourquoi ce n'est pas dans le framework |
 |---|---|
 | `lang="fr"` sur `<html>` | Le framework écrit un `<html>` nu et n'offre aucun réglage. Sans lui, un lecteur d'écran prononce le français avec sa voix par défaut (critère WCAG 3.1.1). |
-| Lien d'évitement | Sans lui, atteindre le contenu au clavier suppose de traverser toute la barre latérale, sur chaque page. |
+| Lien d'évitement | Sans lui, atteindre le contenu au clavier suppose de traverser tout le menu, sur chaque page. |
 | `favicon.svg` | Écrite plutôt que déclarée dans le `<head>` : le framework réécrit les `<link href>` en adresses hachées, alors qu'un robot attend `/favicon.svg` à la racine. |
 | `sitemap.xml`, `robots.txt` | Absents du framework. C'est par le sitemap qu'un moteur découvre les pages qu'aucun lien externe ne pointe encore. |
 
@@ -462,8 +459,8 @@ est propre. Chaque section du socle renvoie à sa jumelle d'en face.
 `tests/test_web_structure.py` verrouille ce parallèle — le build, lui, ne signale une
 ancre morte que par un avertissement (« broken link »), sans échouer.
 
-- **Filtre de période** — une **frise à deux poignées dans la barre latérale**
-  (`src/components/period.js`), montée sur **toutes** les pages. Son domaine vient de
+- **Filtre de période** — une **frise à deux poignées** (`src/components/period.js`), posée en tête
+  des pages à graphiques. Son domaine vient de
   l'export Python (bloc `period` des JSON nationaux), donc il est identique d'une page à
   l'autre quelle que soit l'étendue des séries affichées. Changer de page recharge le
   HTML : la position est persistée dans `localStorage`.

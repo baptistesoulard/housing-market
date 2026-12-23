@@ -68,7 +68,7 @@ def texte_ancien(credit: str, reperes: list[dict], oat_dec: float | None) -> str
               else "sous " + ("ces chiffres" if len(reperes) > 1 else "ce chiffre") if oat_dec < lo
               else "au-dessus de " + ("ces chiffres" if len(reperes) > 1 else "ce chiffre"))
         if lo != hi or oat_dec != lo:
-            morceaux.append(f"S'il suivait l'OAT, elle finirait {annee} vers {k(oat_dec, 10000)}, {ou}.")
+            morceaux.append(f"S'il suivait les taux de marché, elle finirait {annee} vers {k(oat_dec, 10000)}, {ou}.")
     return propre(" ".join(morceaux))
 
 

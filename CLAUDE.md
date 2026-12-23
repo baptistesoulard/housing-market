@@ -349,8 +349,8 @@ Détail et mesures : journal 06.
   logo), lue par le `<head>`, `postbuild.mjs` et les tests.
 - **La navigation est groupée par ÉCHELLE** (`SECTIONS` : France entière, Par département,
   Prévision, Vos outils, Le site), jamais par public — les publics se croisent. Mêmes
-  groupes dans la barre latérale et le pied de page (le menu statique sur téléphone, masqué
-  dès 1008 px, où la barre latérale le porte déjà). Un
+  groupes dans la barre latérale (téléphone) et le pied de page (le menu statique, masqué
+  dès 1008 px, où le menu horizontal prend le relais). Un
   libellé peut changer, une URL jamais (journal 05). `observablehq.config.js` ne
   porte que le rendu. Aucune URL d'hébergement en dur : `HM_SITE_URL`, repli sur le domaine.
 - **Sur téléphone, une barre fine** (nom du site, bouton « Menu », posée par `postbuild.mjs`)
@@ -359,17 +359,18 @@ Détail et mesures : journal 06.
   le menu** : chaque page qui appelle `periodFilter` porte `<div id="hm-period-slot"></div>`
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
 - **L'accueil est ÉDITORIAL** (direction A, maquette du 2026-12-22, journal 05) : une idée par bande,
-  pleine largeur. L'ancien puis le neuf (bande encre), chacun un très grand chiffre posé sur sa
-  courbe (`components/courbe-pleine.js`) avec UN lien ; seul le chiffre PRÉVU est en brique, le
+  pleine largeur. L'ancien puis le neuf (bande encre), chacun un très grand chiffre à gauche,
+  sa lecture à droite et sa courbe dessous (`components/courbe-pleine.js`), avec UN lien ; seul le chiffre PRÉVU est en brique, le
   scénario et la FFB dans les notes ; puis quatre grands chiffres (prix de l'ancien, crédit, non
   résidentiel, rénovation : `comparaisons.json`, `cases`), le département et la carte, « Pourquoi
-  s'y fier » et « Ce qui a changé » (ancre `#revenir`, visée par le flux). Le titre et le chiffre se
-  lisent PAR-DESSUS le haut du dessin dès 900 px : le même seuil dans le CSS et dans le composant.
+  s'y fier » et « Ce qui a changé » (ancre `#revenir`, visée par le flux). JAMAIS de texte
+  par-dessus le dessin : échelle, années, normale chiffrée et zone « Prévision », dix ans sur un seul
+  écran (lisibilité demandée par Baptiste, 2026-12-23).
   Pas de catalogue des pages ni de cartes de tâches.
-- **L'accueil et la Synthèse n'ont pas de barre latérale sur ordinateur** (`LARGES` et `MENU`,
-  `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`) ; sur
-  téléphone, rien ne change. Les autres pages gardent la barre : les en priver est un choix de
-  Baptiste, pas une conséquence. La préversion `dev` montre encore la barre (posé au build).
+- **Aucune page n'a de barre latérale sur ordinateur** (choix de Baptiste, 2026-12-23 ; `MENU`,
+  `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`), et la
+  colonne passe à 80 rem ; sur téléphone, la barre et son bouton restent. Le sommaire « Sur cette
+  page » ne sert que Méthode et les mentions légales. La préversion `dev` montre encore la barre (posé au build).
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
   2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Il
   envoie aussi les paramètres `utm_*` et quelques actions par leur seul nom (téléchargement,
@@ -393,7 +394,7 @@ Détail et mesures : journal 06.
   navigation). Pastille d'état = rond + signe « + = − » (`hm.js`, `pastilleEtat`) ; variation
   = flèche pour le SENS, couleur pour l'EFFET (`etiquetteVariation`, `effet` volume / inverse
   / neutre : un prix est neutre, un taux qui monte est ▲ en brique) ; bleu et brique, jamais
-  vert et rouge. Prose ≤ 42 rem, figures et grilles 64 rem. Étiquettes à coins de 4 px,
+  vert et rouge. Prose ≤ 42 rem, figures et grilles 80 rem. Étiquettes à coins de 4 px,
   pilules réservées aux actions ; trois encadrés (à retenir, note, attention), sans liseré.
   **Tout changement visuel passe d'abord par une maquette** (Claude Design) que Baptiste valide.
 - **La charte d'illustration (validée le 2026-12-14, journal 05)** : des images faites de nos
@@ -403,7 +404,7 @@ Détail et mesures : journal 06.
   n'y sert qu'au PRÉVU, en pointillé) sont dessinés dans `web/export/pictos.py`, qui GÉNÈRE `components/pictos.js` (ne pas
   l'éditer). On s'inspire de la mise en scène de Liais, jamais de ses dessins.
 - **Le site est sur fond crème** (`brand.bg`, validé le 2026-12-14 sur captures, journal 05) :
-  barre latérale un cran plus soutenue (`brand.surface`), « Aller plus loin » sur une bande
+  menu du téléphone un cran plus soutenu (`brand.surface`), « Aller plus loin » sur une bande
   blanche pleine largeur (`ui.papier`, ancre `#aller-plus-loin`), gris chauds pour filets,
   jauges et bande de normale. Les graphiques Plot sont transparents (`--plot-background`) :
   aucun fond blanc en dur dans un nouveau graphique.
@@ -443,7 +444,7 @@ Détail et mesures : journal 06.
 - **La Synthèse est un TABLEAU DE BORD par marché final** (direction B, maquette du 2026-12-22,
   journal 05 ; `components/tableau-marches.js`) : un titre GÉNÉRÉ (générique si un marché manque,
   jamais à moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non
-  résidentiel, rénovation : valeur, évolution sur un an, écart à la normale 2010-19, courbe, et la
+  résidentiel, rénovation : VERDICT, valeur, évolution sur un an, écart à la normale 2010-19, courbe, et la
   suite (la nôtre en brique, les autres en gris avec lien vers la source). Trois commandes : le
   chemin du crédit, la période, le mois (curseur partagé par les cinq courbes). La page s'ouvre
   sur « Suit les taux de marché » (choix de Baptiste, 2026-12-23), la prévision centrale restant en
@@ -451,11 +452,17 @@ Détail et mesures : journal 06.
   Le neuf s'y lit en MISES EN CHANTIER, évolution sur un an, parce que la FFB en prévoit ; la
   rénovation est un solde d'opinion de l'INSEE : ses écarts sont des points, jamais des
   pourcentages. Le chapeau statique, dessous, sert de mode de lecture. Puis nos prévisions face à
-  celles des autres sur un axe (ancien et chantiers). Les m² du neuf restent le titre de la page
+  celles des autres, une ligne par chiffre, avec « Aujourd'hui » et la normale en repères et
+  l'écart à aujourd'hui (ancien et chantiers). Les m² du neuf restent le titre de la page
   Neuf (cadran interne `neuf_m2`). Les phrases des cadrans, les piliers et « À retenir » restent
   dans les JSON (titres, fiche, lettre) sans s'afficher ici. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
   tait sous `SIGNAL_CREDIT_PT` d'écart projeté.
+- **Le verdict de la Synthèse regarde DEVANT** (`synthese_tableau.verdict`, 2026-12-23, journal 05) :
+  un mot, une flèche et une couleur, jamais la couleur seule ; le sens prévu passe avant le niveau,
+  la règle est écrite sous le tableau, et sans prévision du site il lit la FFB et le dit. Prune
+  (`verdict.repli`) et non brique, réservée au prévu. Ne pas le confondre avec les pastilles, qui
+  lisent le dernier mois et gardent leur confirmation à deux mois.
 - **Deux chemins pour l'ancien, une seule prévision** (2026-12-22) : « crédit inchangé » est la
   prévision centrale, archivée et jugée ; « crédit suivant l'OAT » (`engine.scenario_oat`) est un
   SCÉNARIO, en points, sans fourchette, jamais appelé prévision, jamais archivé. Partout où il

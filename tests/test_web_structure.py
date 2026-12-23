@@ -76,7 +76,9 @@ def test_l_ancre_reproduit_le_build():
 # L'accueil a des sections et PAS de sommaire, délibérément : c'est une page
 # d'atterrissage qui se lit d'un trait, et « Ce que vous pouvez faire ici » y fait déjà
 # office d'entrée vers le reste du site.
-SANS_SOMMAIRE = {"index"}
+# La carte et /telecharger ont peu de sections et besoin de toute la largeur (menu horizontal
+# partout, 2026-12-23) : leur sommaire leur prenait 14 rem.
+SANS_SOMMAIRE = {"index", "carte", "telecharger"}
 
 
 def test_le_sommaire_de_page_est_actif_la_ou_il_y_a_des_sections():

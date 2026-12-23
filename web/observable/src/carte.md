@@ -1,6 +1,6 @@
 ---
 title: Carte des départements
-toc: true
+toc: false
 ---
 
 ```js
@@ -118,7 +118,7 @@ display(cadreGraphique({
   source: `${mesure.source} ; fond de carte Etalab (IGN Admin Express), Licence ouverte 2.0`,
   children: html`<div class="hm-carte-duo">${carteDepartements({geo, valeurs: valeursDe(mesure), mesure, seuils: mesure.seuils ?? null,
       // Le dernier département lu reste au panneau : son lien doit pouvoir s'atteindre.
-      survol: (code) => { if (code) montrerDep(code); }, width: width > 860 ? Math.min(width - 270, 680) : width})}
+      survol: (code) => { if (code) montrerDep(code); }, width: width > 860 ? Math.min(width - 300, 760) : width})}
     ${panneau}</div>`}));
 ```
 

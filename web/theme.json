@@ -26,6 +26,9 @@
     "La FLÈCHE d'une variation dit le sens du chiffre, la COULEUR son effet (un taux qui monte :",
     "▲ en brique). `dot` est le fond plein du rond de pastille, texte blanc dessus.",
     "",
+    "`verdict.repli` (prune) est le fond du seul verdict défavorable de la Synthèse : la brique y",
+    "dirait « prévision ». Les autres verdicts reprennent `status` ; un mot accompagne toujours la couleur.",
+    "",
     "`font` : Source Sans 3, servie par le site (assets/fonts/), un seul rôle de police.",
     "",
     "`carte` porte les rampes de la page « Carte des départements », validées le 2026-09-24 par",
@@ -83,6 +86,9 @@
       "bg": "#F1F2F4",
       "dot": "#8A94A6"
     }
+  },
+  "verdict": {
+    "repli": "#7B2146"
   },
   "delta": {
     "positive": "#155A8A",

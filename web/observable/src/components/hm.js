@@ -71,7 +71,7 @@ function slug(s) {
 }
 /** Largeur de la figure d'un écran (.hm-ecran, observablehq.config.js) : sa colonne quand il en a deux,
  *  toute la page sinon. Un graphique dessiné plus large serait réduit, et ses textes avec lui. */
-export const largeurEcran = (width) => Math.min(620, Math.round(innerWidth > 900 ? (width - 48) * 0.575 : width));
+export const largeurEcran = (width) => Math.min(740, Math.round(innerWidth > 900 ? (width - 48) * 0.575 : width));
 
 export function withCsvExport(node, rows, filename) {
   if (!rows || !rows.length) return node;                    // rien à offrir : pas de bouton

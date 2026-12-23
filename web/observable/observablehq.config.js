@@ -39,6 +39,7 @@ const VARS = Object.entries({
   // Le papier des zones illustrées (charte d'illustration du 2026-12-14).
   papier: T.ui.papier,
   "papier-bord": T.ui.papierBord,
+  "verdict-repli": T.verdict.repli,
   "delta-pos": T.delta.positive,
   "delta-neg": T.delta.negative,
   "delta-neutre": T.delta.neutral,
@@ -480,28 +481,14 @@ details.hm-detail[open] > summary { margin-bottom: 1.2rem; }
    section, pas en bas de bloc comme ceux de la Synthèse — d'où la marge réduite : il
    introduit ce qui suit au lieu de le clore. */
 .hm-shortcuts--twin { margin: 0.1rem 0 0.9rem; }
-/* --- Le sommaire de page ne doit RIEN coûter au contenu ----------------------------
-   Le framework l'affiche dès 1216 px quand la barre latérale est ouverte, en réservant
-   208 px de gouttière sur « main ». Mesuré à 1250 px : la colonne de contenu tombe de
-   817 px à 659 px, et les .hm-panels — dont le minmax est à 340 px — passent de deux
-   colonnes à une. Or ces panneaux sont APPARIÉS pour être comparés (encours vs délai
-   d'écoulement, capacité d'emprunt vs accessibilité) : les empiler défait leur raison
-   d'être. 1280x800 et 1366x768 tombent en plein dans cette bande.
-   On retarde donc l'apparition du sommaire jusqu'à 1320 px, largeur à partir de laquelle
-   le contenu garde ses 702 px (2 x 340 + gouttière). En dessous, la navigation par
-   section reste assurée par les renvois entre sections jumelles.
-   La règle ne vise que le cas « barre latérale ouverte » — sidebar fermée, la place ne
-   manque pas — et reprend pour cela les sélecteurs du framework, sinon la sienne
-   l'emporterait en spécificité.
-   Deux règles à défaire, pas une : le framework masque le sommaire d'un côté et réserve
-   sa gouttière de l'autre (#observablehq-toc ~ #observablehq-main). Cacher le sommaire
-   seul laisserait 208 px de vide à droite du contenu — la colonne resterait étroite pour
-   rien. */
-@media (max-width: 1319px) {
-  #observablehq-sidebar-toggle:checked ~ #observablehq-center #observablehq-toc,
-  #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc { display: none; }
-  #observablehq-sidebar-toggle:checked ~ #observablehq-center #observablehq-toc ~ #observablehq-main,
-  #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc ~ #observablehq-main { padding-right: 0; }
+/* Le sommaire « Sur cette page » (Méthode et mentions légales, les deux pages longues) : à partir
+   de 1320 px, sous le menu horizontal et au bord droit du contenu. En dessous il se cache ET rend
+   sa gouttière : le framework gère les deux séparément, d'où deux règles. */
+body.hm-large #observablehq-center #observablehq-toc { top: 4.2rem; right: var(--hm-bord); }
+body.hm-large #observablehq-center #observablehq-toc ~ #observablehq-main { padding-right: calc(var(--hm-bord) + 192px + 2rem) !important; }
+@media (max-width: 1319.98px) {
+  body.hm-large #observablehq-center #observablehq-toc { display: none; }
+  body.hm-large #observablehq-center #observablehq-toc ~ #observablehq-main { padding-right: var(--hm-bord) !important; }
 }
 .hm-panels { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 .hm-panel-title { font-weight: 600; font-size: var(--fs-texte); color: var(--hm-ink); margin: 0.4rem 0 0.1rem; }
@@ -768,16 +755,16 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* Après la règle de base, sinon celle-ci l'emporte à spécificité égale. */
 @media (min-width: 1008px), print { .hm-barre { display: none; } }
 
-/* --- Les pages sans barre latérale (accueil et Synthèse, maquette du 2026-12-22) --------
-   postbuild.mjs leur pose la classe hm-large et le menu horizontal .hm-menu ; à partir de
+/* --- Le menu horizontal, à la place de la barre latérale (accueil et Synthèse le 2026-12-22,
+   tout le site le 2026-12-23) ------------------------------------------------------------
+   postbuild.mjs pose à chaque page la classe hm-large et le menu horizontal .hm-menu ; à partir de
    1008 px la barre latérale du framework s'efface, le menu porte ses liens. En dessous, rien
    ne change : la barre fine et son bouton ouvrent la barre latérale. */
 :root { --hm-bord: 0px; }
-body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
+body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
 .hm-large #observablehq-center { margin: 0; padding-left: 0; padding-right: 0; }
-.hm-large #observablehq-main { max-width: none; margin: 0; padding: 0 var(--hm-bord); }
+.hm-large #observablehq-main { max-width: none; margin: 0; padding: 1.6rem var(--hm-bord) 0; }
 .hm-large #observablehq-footer { max-width: none; margin: 4rem var(--hm-bord) 0; border-top-color: var(--hm-ink); }
-.hm-large #observablehq-main:has(> .hm-page-une) { padding-top: 1.6rem; }
 #observablehq-main:has(.hm-tb) .hm-une { font-size: clamp(1.6rem, 2.9vw, 2.15rem); line-height: 1.18; max-width: none; margin-bottom: 0; }
 .hm-menu { display: none; }
 @media (min-width: 1008px) {
@@ -786,7 +773,8 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
   .hm-menu { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
     padding: 0.55rem var(--hm-bord); border-bottom: 1px solid var(--hm-ink); font-size: 1rem; }
 }
-@media print { .hm-menu { display: none; } }
+/* À l'impression, les marges sont celles de la feuille (la fiche du mois tient sur une page A4). */
+@media print { .hm-menu { display: none; } body.hm-large { --hm-bord: 0px; } .hm-large #observablehq-main { padding: 0; } }
 .hm-menu a[href], .hm-menu a[href]:visited { color: var(--hm-ink); text-decoration: none; }
 .hm-menu > a[href] { display: flex; align-items: center; gap: 0.6rem; font-family: var(--hm-font-serif); font-size: 1.35rem; font-weight: 600; white-space: nowrap; }
 .hm-menu > a::before { content: ""; width: 28px; height: 28px; background: url("${MARK}") center / contain no-repeat; }
@@ -870,41 +858,39 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
    par-dessus le haut du dessin, laissé libre par components/courbe-pleine.js. */
 .hm-hero { position: relative; color: var(--hm-ink); margin: 0 calc(-1 * var(--hm-bord)); }
 .hm-hero h1 { font-size: 1.4rem; line-height: 1.25; letter-spacing: 0; margin: 0; padding: 1.6rem var(--hm-bord) 0; }
-.hm-reponse { margin: 0; min-width: 0; }
-.hm-reponse--neuf, .hm-reponse--seule { padding-top: 2.6rem; }
-.hm-reponse--neuf { background: var(--hm-ink); color: var(--hm-bg); }
-.hm-reponse .hm-reponse-chiffre { margin: 1.4rem 0 0; padding: 0 var(--hm-bord); font-family: var(--hm-font-serif); font-weight: 500; }
-.hm-reponse--neuf .hm-reponse-chiffre { margin-top: 0; }
-.hm-reponse-chiffre .n { display: block; font-size: clamp(3.6rem, calc(15vw - 40px), 9.5rem); line-height: 0.98; letter-spacing: -0.035em;
+.hm-reponse { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 4rem; padding: 1.2rem var(--hm-bord) 2.4rem; }
+.hm-reponse--neuf { background: var(--hm-ink); color: var(--hm-bg); padding-top: 2.6rem; }
+.hm-reponse .hm-reponse-chiffre { margin: 0; font-family: var(--hm-font-serif); font-weight: 500; }
+.hm-reponse-chiffre .n { display: block; font-size: clamp(3.6rem, 8.6vw, 7rem); line-height: 1; letter-spacing: -0.03em;
   color: var(--hm-accent-text); white-space: nowrap; }
 .hm-reponse--neuf .n { color: #F7A684; }
-.hm-reponse-chiffre .l { display: block; font-size: clamp(1.6rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.015em;
-  margin-top: 0.6rem; max-width: 13em; text-wrap: balance; }
+.hm-reponse-chiffre .l { display: block; font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.15; letter-spacing: -0.01em;
+  margin-top: 0.4rem; text-wrap: balance; }
+.hm-tete-courbe { min-width: 0; }
 .hm-pleine-cadre { margin: 0; }
-.hm-pleine { display: block; overflow: hidden; touch-action: pan-y; font-family: var(--hm-font-sans); }
+.hm-pleine-cadre figcaption { font-size: 1rem; font-weight: 600; color: inherit; margin: 0 0 0.5rem; }
+.hm-pleine-cadre figcaption span { font-weight: 400; font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-reponse--neuf figcaption span { color: #C5CCD7; }
+.hm-pleine { display: block; overflow: visible; touch-action: pan-y; font-family: var(--hm-font-sans); }
 .hm-serif-svg { font-family: var(--hm-font-serif); }
 @media (prefers-reduced-motion: no-preference) {
-  .hm-devoile { transform-box: fill-box; transform-origin: left; animation: hm-devoile 1.1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @keyframes hm-devoile { from { transform: scaleX(0); } }
+  .hm-apparait { animation: hm-apparait 0.6s 0.2s ease-out both; }
+  @keyframes hm-apparait { from { opacity: 0; } }
 }
-.hm-tete-notes { display: grid; gap: 1.1rem 3rem; padding: 1.8rem var(--hm-bord) 3rem; font-size: 1.125rem; line-height: 1.5; }
-#observablehq-main .hm-tete-notes :is(p, details) { margin: 0; }
-#observablehq-main .hm-tete-notes > div { display: grid; gap: 0.7rem; align-content: start; }
-#observablehq-main .hm-tete-note, .hm-reponse-pourquoi { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-tete-notes { font-size: 1.125rem; line-height: 1.5; display: grid; gap: 0.8rem; align-content: end; }
+#observablehq-main :is(.hm-tete-notes, .hm-tete-suite) :is(p, details) { margin: 0; }
+.hm-tete-suite { display: grid; gap: 0.4rem; }
+.hm-reponse-pourquoi { font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-reponse--neuf .hm-lien-fort[href], .hm-reponse--neuf .hm-lien-fort[href]:visited { color: #F7A684; }
 #observablehq-main .hm-reponse--neuf a:focus-visible { outline-color: #F7A684; }
 .hm-reponse-pourquoi summary { cursor: pointer; }
 #observablehq-main .hm-reponse-pourquoi p { margin-top: 0.6rem; max-width: 46rem; }
 @media (min-width: 900px) {
-  .hm-hero h1 { position: absolute; z-index: 1; left: 0; top: 0; font-size: 1.9rem; padding-top: 2.5rem; }
-  .hm-reponse--ancien, .hm-reponse--neuf { display: grid; padding: 0; }
-  .hm-reponse > .hm-tete-courbe { grid-area: 1 / 1; min-width: 0; }
-  .hm-reponse .hm-reponse-chiffre { grid-area: 1 / 1; z-index: 1; pointer-events: none; justify-self: start; align-self: start;
-    margin: 0; padding-top: 6.5rem; }
-  .hm-reponse--ancien .hm-tete-courbe { padding-top: 1.5rem; }
-  .hm-reponse--neuf .hm-reponse-chiffre { justify-self: end; padding-top: 4rem; width: 50%; box-sizing: border-box; padding-left: 0; }
-  .hm-reponse--neuf .hm-tete-courbe { padding-top: 12rem; }
-  .hm-tete-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 4.5rem; }
+  .hm-hero h1 { font-size: 1.75rem; }
+  .hm-reponse { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 3rem; }
+  .hm-reponse > .hm-tete-notes { grid-area: 1 / 2; }
+  .hm-reponse > .hm-tete-courbe { grid-area: 2 / 1 / 3 / 3; }
+  .hm-reponse > .hm-tete-suite { grid-area: 3 / 1 / 4 / 3; }
 }
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-dep-entete, .hm-dep-cases { margin: 0; }
@@ -990,7 +976,7 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
   text-underline-offset: 2px; cursor: pointer; }
 #observablehq-main .hm-tb-note { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 0.8rem; }
 .hm-tb-table { background: var(--hm-papier); border: 1px solid var(--hm-ink); border-radius: 6px; font-variant-numeric: tabular-nums; }
-.hm-tb-ligne { display: grid; grid-template-columns: 12.6rem 7.6rem 4.6rem 7.2rem minmax(0, 1fr) 14.4rem; align-items: center;
+.hm-tb-ligne { display: grid; grid-template-columns: 12.4rem 9rem 7.6rem 7.8rem minmax(0, 1fr) 14.2rem; align-items: center;
   gap: 0 0.9rem; padding: 0.35rem 1.1rem; border-top: 1px solid var(--hm-border); }
 .hm-tb-tete { border-top: 0; font-size: var(--fs-note); color: var(--hm-muted); padding-top: 0.7rem; padding-bottom: 0.7rem; }
 .hm-tb-tete .hm-tb-mois { text-align: right; color: var(--hm-ink); font-weight: 600; }
@@ -1000,7 +986,24 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
 .hm-tb-nom small { display: block; font-size: 0.8rem; line-height: 1.3; color: var(--hm-muted); }
 .hm-tb-val { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
 .hm-tb-var { font-size: 1.05rem; white-space: nowrap; }
-.hm-tb-tel { display: none; }
+.hm-tb-var > div + div { margin-top: 0.35rem; }
+.hm-tb-var small, .hm-tb-verdict small { display: block; font-size: 0.8rem; line-height: 1.3; color: var(--hm-muted); }
+.hm-tb-verdict small { margin-top: 0.3rem; }
+/* Le verdict : le mot d'abord. Ni la brique (nos prévisions) ni le vert et le rouge. */
+.hm-verdict { display: inline-block; font-weight: 600; font-size: 0.95rem; line-height: 1.3; border-radius: 4px; padding: 0.2rem 0.55rem;
+  color: #fff; white-space: nowrap; }
+.hm-verdict i { font-style: normal; }
+.hm-verdict--porteur { background: var(--hm-etat-up-fg); }
+.hm-verdict--reprise { background: var(--hm-etat-up-bg); color: var(--hm-etat-up-fg); box-shadow: inset 0 0 0 1px var(--hm-etat-up-fg); }
+.hm-verdict--stable { background: var(--hm-etat-flat-dot); }
+.hm-verdict--repli { background: var(--hm-verdict-repli); }
+.hm-verdict--aucun { background: none; color: var(--hm-muted); font-weight: 400; padding-left: 0; }
+#observablehq-main .hm-tb-regle { font-size: var(--fs-note); color: var(--hm-muted); margin: 0.8rem 0 0; max-width: 60rem; }
+.hm-tb-regle b { color: var(--hm-ink); }
+.hm-tb-carte-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.hm-tb-carte-tete .hm-verdict { flex: none; margin-top: 0.15rem; }
+#observablehq-main .hm-tb-carte .hm-tb-colonne { text-align: right; font-size: 0.8rem; color: var(--hm-muted); margin: 0; }
+#observablehq-main .hm-tb-face .hm-tb-legende { font-size: var(--fs-note); color: var(--hm-muted); max-width: 60rem; }
 .hm-tb-courbe { min-width: 0; cursor: crosshair; touch-action: pan-y; }
 .hm-tb-courbe svg { display: block; }
 .hm-tb-fil { stroke: var(--hm-ink); stroke-width: 1; }
@@ -1010,12 +1013,15 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
 .hm-tb-suite span { display: block; color: var(--hm-muted); }
 @media (max-width: 1180px) {
   .hm-tb-tete { display: none; }
-  .hm-tb-ligne { grid-template-columns: auto minmax(0, 1fr); padding: 1rem 1.1rem; gap: 0.35rem 1.4rem; align-items: baseline; }
+  .hm-tb-ligne { grid-template-columns: minmax(0, 1fr) auto; padding: 1rem 1.1rem; gap: 0.35rem 1.4rem; align-items: baseline; }
   .hm-tb-ligne:nth-child(2) { border-top: 0; }
-  .hm-tb-nom, .hm-tb-val, .hm-tb-courbe, .hm-tb-suite { grid-column: 1 / -1; }
+  .hm-tb-courbe, .hm-tb-suite, .hm-tb-var { grid-column: 1 / -1; }
+  .hm-tb-verdict { text-align: right; max-width: 8.5rem; }
+  .hm-tb-val { grid-column: 1 / -1; }
+  .hm-tb-var { display: flex; gap: 0.35rem 1.8rem; }
+  .hm-tb-var > div + div { margin-top: 0; }
   .hm-tb-val { font-size: 1.9rem; text-align: left; }
   .hm-tb-var { font-size: 1rem; text-align: left; white-space: normal; }
-  .hm-tb-tel { display: inline; color: var(--hm-muted); }
   .hm-tb-curseur { margin-left: 0; }
   .hm-tb-curseur label { text-align: left; }
 }
@@ -1031,7 +1037,6 @@ body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
 #observablehq-main .hm-tb-carte h3 { font-family: var(--hm-font-serif); font-size: 1.35rem; font-weight: 500; line-height: 1.25; margin: 0 0 0.6rem; }
 .hm-tb-carte svg { display: block; max-width: 100%; }
 #observablehq-main .hm-tb-carte p { margin: 0 0 0.7rem; }
-#observablehq-main .hm-tb-carte .hm-tb-legende { font-size: var(--fs-note); color: var(--hm-muted); }
 @media (max-width: 900px) { .hm-tb-face > div { grid-template-columns: minmax(0, 1fr); } }
 .hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: var(--fs-note);
   background: var(--hm-surface); }
