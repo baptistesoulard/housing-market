@@ -54,7 +54,7 @@ import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
 import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, enteteDep, casesDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
-import {SITE, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument, metaComparees} from "../site.config.js";
+import {SITE, NAV, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument, metaComparees} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
@@ -67,6 +67,18 @@ const SKIP = `<a class="hm-skip" href="#observablehq-main">Aller au contenu</a>`
 // ouvre la barre latérale du framework.
 const BARRE = `<div class="hm-barre"><a href="/">${SITE.name}</a>` +
   `<button type="button" onclick="document.getElementById('observablehq-sidebar-toggle')?.click()">Menu</button></div>`;
+// L'accueil et la Synthèse n'ont pas de barre latérale sur ordinateur (maquette du 2026-12-22) :
+// un menu horizontal porte les pages les plus lues, et « Plus » toutes les autres.
+const LARGES = ["/index.html", "/synthese.html"];
+const MENU = [["/synthese", "Synthèse"], ["/ancien", "Ancien"], ["/neuf", "Neuf"], ["/non-residentiel", "Non résidentiel"],
+  ["/macro", "Crédit"], ["/previsions", "Prévision"], ["/carte", "Départements"]];
+const menu = (rel) => {
+  const reste = NAV.filter((p) => p.nav !== false && !MENU.some(([path]) => path === p.path));
+  const lien = ([path, nom]) => `<a href="${path}"${`${path}.html` === rel ? ' aria-current="page"' : ""}>${nom}</a>`;
+  return `<header class="hm-menu"><a href="/">${SITE.name}</a><nav aria-label="Pages principales">${MENU.map(lien).join("")}` +
+    `<button type="button" popovertarget="hm-menu-plus">Plus</button><div id="hm-menu-plus" popover>` +
+    `${reste.map((p) => lien([p.path, p.name])).join("")}</div></nav></header>`;
+};
 // Le PNG pour Google (qui aplatit le SVG sur du blanc, voir og-image.mjs), le SVG ensuite
 // pour les navigateurs, qui le préfèrent.
 const ICON = `<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n` +
@@ -98,8 +110,11 @@ for (const file of pages) {
   after = after.replace(/<html>/i, `<html lang="${SITE.lang}">`);
   // Le framework interdit l'agrandissement au doigt (maximum-scale=1) : on le rend.
   after = after.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1/i, "$1");
+  const rel = file.slice(DIST.length).replace(/\\/g, "/");
+  if (LARGES.includes(rel) && !after.includes('class="hm-menu"')) after = after.replace(/<body>/i, `<body>${menu(rel)}`);
   if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
+  if (LARGES.includes(rel)) after = after.replace(/<body>/i, `<body class="hm-large">`);
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);
   if (!after.includes('type="application/rss+xml"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${FLUX}`);
   if (after !== before) { await writeFile(file, after); patched++; }

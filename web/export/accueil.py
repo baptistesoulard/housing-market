@@ -290,9 +290,9 @@ def _echeance(verdict: dict | None) -> dict | None:
 
 
 def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = None) -> str | None:
-    """La réponse sous le titre, en deux colonnes (maquette du 2026-12-22) : l'ancien et le neuf,
-    chacun avec son chiffre, sa phrase, sa courbe et un lien ; puis, repliés, ce que le chiffre
-    suppose, l'état du marché et le dernier mois publié.
+    """La réponse sous le titre, en deux bandes pleine largeur (maquette éditoriale du 2026-12-22) :
+    l'ancien et le neuf, chacun avec son chiffre, sa courbe, sa phrase et un lien ; repliés sous
+    l'ancien, ce que le chiffre suppose, l'état du marché et le dernier mois publié.
 
     Les `${…}` sont les deux courbes de la page : un APERÇU, le texte dit tout sans elles.
     None si la Synthèse n'a pas de résumé : le passage reste alors tel quel."""
@@ -301,8 +301,18 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
         return None
     verdict = _echeance((previsions or {}).get("verdict"))
     comp = comparaisons or {}
-    lignes = ['<div class="hm-duo">']
+    lignes = []
     projection = chiffre_projection(verdict)
+    explication = part_expliquee(verdict).strip()
+    titre = "Ce que la prévision des ventes suppose" if explication else "Le marché aujourd'hui"
+    repli = [f'<details class="hm-reponse-pourquoi"><summary>{titre}</summary>',
+             f"<p>{explication}</p>" if explication else "", f"<p>{resume}</p>"]
+    if synthese.get("dernier_mois"):
+        repli.append(
+            f'<p class="hm-reponse-maj">Dernier mois publié par les sources : '
+            f"{synthese['dernier_mois']} — elles paraissent avec quelques mois de "
+            "décalage.</p>")
+    repli.append("</details>")
     if projection:
         chiffre, tete = projection
         # Les deux chemins de crédit en un seul chiffre (« −8 à −10 % »), s'il y en a deux.
@@ -311,48 +321,38 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
             chiffre = bout["couple"].replace("\u00a0", " ")
             tete = f"de ventes de logements anciens d'ici {bout['label']}"
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
-        lignes += _colonne(chiffre, tete, comp.get("accueil_ancien"), "Ancien",
-                           "D'où vient la prévision des ventes", "/previsions")
+        lignes += _bande("ancien", chiffre, tete, comp.get("accueil_ancien"),
+                         "D'où vient la prévision des ventes", "/previsions", [
+                             '<p class="hm-tete-note">Cumuls sur douze mois. La teinte mesure l\'écart à la '
+                             "moyenne 2010-19 ; les axes ne partent pas de zéro.</p>", *repli])
+    else:
+        lignes += ['<div class="hm-reponse hm-reponse--seule">', ACTIONS_SANS_CHIFFRE, *repli, "</div>"]
     C = comp.get("chantiers")
     if C and comp.get("accueil_neuf"):
         v = C["fin"]      # au plus loin que porte la prévision des chantiers
         chiffre = "Stable" if round(v["pct"]) == 0 else _signe_pct(v["pct"]).replace("\u00a0", " ")
         tete = (f"{'pour les' if chiffre == 'Stable' else 'de'} logements mis en chantier "
                 f"d'ici {v['mois']}")
-        lignes += _colonne(chiffre, tete, comp["accueil_neuf"], "Neuf",
-                           "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers")
-    lignes.append("</div>")
-    if projection and C:
-        creux = ("; rond creux, le scénario où le crédit suit les taux de marché"
-                 if ((comp.get("ancien") or {}).get("bout") or {}).get("v_oat") is not None else "")
-        lignes.append('<p class="hm-duo-note">Sur douze mois. En pointillé, la prévision et sa fourchette'
-                      f"{' ' + creux if creux else ''}. Les axes ne partent pas de zéro.</p>")
-    if not projection:
-        lignes.append(ACTIONS_SANS_CHIFFRE)
-    explication = part_expliquee(verdict).strip()
-    titre = "Ce que la prévision des ventes suppose" if explication else "Le marché aujourd'hui"
-    lignes.append(f'<details class="hm-reponse-pourquoi"><summary>{titre}</summary>')
-    if explication:
-        lignes.append(f"<p>{explication}</p>")
-    lignes.append(f"<p>{resume}</p>")
-    if synthese.get("dernier_mois"):
-        lignes.append(
-            f'<p class="hm-reponse-maj">Dernier mois publié par les sources : '
-            f"{synthese['dernier_mois']} — elles paraissent avec quelques mois de "
-            "décalage.</p>")
-    lignes.append("</details>")
-    return "\n".join(lignes)
+        lignes += _bande("neuf", chiffre, tete, comp["accueil_neuf"],
+                         "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers", [])
+    return "\n".join(x for x in lignes if x)
 
 
-def _colonne(chiffre: str, tete: str, phrase: str | None, marche: str, lien: str, vers: str) -> list[str]:
-    # `${pictoAncien}`, `${courbeAncien}` : cellules de la page, vides sans JavaScript.
-    return ['<div class="hm-reponse">',
-            f'<p class="hm-reponse-chiffre">${{picto{marche}}}<span class="n">{chiffre}</span> '
-            f'<span class="l"><strong>{tete}</strong></span></p>',
-            f"<p>{phrase}</p>" if phrase else "",
-            f"${{courbe{marche}}}",
-            f'<p class="hm-actions"><a class="hm-lien-fort" href="{vers}">{lien} →</a></p>',
-            "</div>"]
+def _bande(marche: str, chiffre: str, tete: str, phrase: str | None, lien: str, vers: str,
+           suite: list[str]) -> list[str]:
+    """Une bande pleine largeur : le chiffre, la courbe, puis la phrase en deux temps (le trajet ;
+    ce qui le nuance, à partir du passage en gras) et le lien."""
+    trajet, gras, nuance = (phrase or "").partition(" <strong>")
+    nuance = f"<strong>{nuance}" if gras else ""
+    # `${courbeAncien}` : cellule de la page, vide sans JavaScript.
+    return [f'<div class="hm-reponse hm-reponse--{marche}">',
+            f'<p class="hm-reponse-chiffre"><span class="n">{chiffre}</span> '
+            f'<span class="l">{tete}</span></p>',
+            f'<div class="hm-tete-courbe">${{courbe{marche.capitalize()}}}</div>',
+            '<div class="hm-tete-notes">',
+            f"<p>{trajet}</p>" if trajet else "", f"<p>{nuance}</p>" if nuance else "",
+            f'<div><p><a class="hm-lien-fort" href="{vers}">{lien}</a></p>', *suite, "</div>",
+            "</div>", "</div>"]
 
 
 def rendu(previsions: dict, archive: dict, synthese: dict | None = None,

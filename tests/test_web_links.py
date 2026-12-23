@@ -368,7 +368,7 @@ def test_l_accueil_repond_a_sa_question_sous_le_titre():
     vivait sur la Synthèse, à un clic, et aucune page n'avait la prévision dans son HTML."""
     src = INDEX.read_text(encoding="utf-8")
     titre = src.index("# Où va le marché du logement en France ?")
-    reponse = src.index('<div class="hm-reponse">')
+    reponse = src.index('<div class="hm-reponse hm-reponse--ancien">')
     premiere_section = src.index("\n## ")
     assert titre < reponse < premiere_section
     bout = _json(PREVISIONS.with_name("comparaisons.json"))["ancien"]["bout"]

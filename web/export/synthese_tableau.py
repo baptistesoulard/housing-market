@@ -1,0 +1,139 @@
+"""Synthèse — le tableau de bord des cinq marchés (maquette validée le 2026-12-22, journal 05).
+
+Une ligne par marché : sa série mensuelle depuis 2003, sa normale 2010-19, notre prévision
+(et, pour l'ancien et le crédit, l'autre chemin de crédit), ce que d'autres attendent. Ce
+module ne lit AUCUNE donnée de l'entrepôt : tout vient des payloads déjà construits, donc rien
+ne peut diverger de la page Crédit, de l'accueil ou de la fiche. `synthese_tableau.json` est
+hors du compteur « n/8 », comme `synthese_cadrans.json`.
+
+Les séries sont en JSON colonnaire (`debut` et `v`, un point par mois) : la page les relit au
+curseur, mois par mois. Dessin : `components/tableau-marches.js`.
+"""
+from __future__ import annotations
+
+import re
+
+from synthese_cadrans import _fr, _serie
+
+#: Les courbes commencent ici : la première année commune aux cinq marchés.
+DEBUT = "2003-01-01"
+NB = "\u00a0"
+
+
+def _rang(date: str) -> int:
+    return int(date[:4]) * 12 + int(date[5:7]) - 1
+
+
+def _date(rang: int) -> str:
+    return f"{rang // 12}-{rang % 12 + 1:02d}-01"
+
+
+def mensuelle(serie: dict[str, float], debut: str = DEBUT) -> tuple[str, list]:
+    """(premier mois, un point par mois). Un mois absent reste un TROU (None), jamais inventé."""
+    dates = sorted(d for d in serie if d >= debut)
+    a, b = _rang(dates[0]), _rang(dates[-1])
+    return dates[0], [serie.get(_date(k)) for k in range(a, b + 1)]
+
+
+def par_mois(points: list[tuple[str, tuple]]) -> list[tuple]:
+    """Une prévision trimestrielle, posée mois par mois en ligne droite (départ exclu)."""
+    out = []
+    for (d0, a), (d1, b) in zip(points, points[1:]):
+        n = _rang(d1) - _rang(d0)
+        out += [tuple(x + (y - x) * k / n for x, y in zip(a, b)) for k in range(1, n + 1)]
+    return out
+
+
+def _colonnes(points: list[tuple]) -> dict:
+    c, lo, hi, o = zip(*points)
+    return {"c": list(c), "o": list(o), "lo": list(lo), "hi": list(hi)}
+
+
+def _ancien(A: dict) -> dict | None:
+    """Prévision centrale et sa fourchette ; `o` suit l'autre chemin de crédit là où il s'en sépare."""
+    autre = dict((d, v) for d, v in A.get("scenario") or [])
+    pts = [(p["v"] / 1000, p["lo"] / 1000, p["hi"] / 1000, autre.get(p["date"], p["v"]) / 1000)
+           for p in A["prevision"] if p["date"] <= A["bout"]["date"]]
+    return _colonnes(pts) if pts else None
+
+
+def _chantiers(C: dict) -> dict | None:
+    d = C["depart"]
+    pts = [(d["date"], (d["v"] / 1000,) * 4)]
+    pts += [(p["date"], (p["v"] / 1000, p["lo"] / 1000, p["hi"] / 1000, p["v"] / 1000))
+            for p in C["prevision"]]
+    mois = par_mois(pts)
+    return _colonnes(mois) if mois else None
+
+
+def _credit(projete: list, dernier: float) -> dict | None:
+    """À crédit inchangé, le taux reste où il est : une HYPOTHÈSE, donc sans fourchette."""
+    if not projete:
+        return None
+    return {"c": [dernier] * len(projete), "o": [p["v"] for p in projete], "lo": None, "hi": None}
+
+
+def _quand(quand: str) -> str:
+    """« au 4e trimestre », « à la mi-2027 »."""
+    return f"au {quand}" if quand[:1].isdigit() else f"à la {quand}" if quand.startswith("mi-") else quand
+
+
+def _autres_credit(autres: dict | None) -> list[dict]:
+    """Le taux qu'attend chaque prévisionniste, avec ce qu'il mesure : ils ne se comparent pas
+    au dixième près."""
+    return [{"court": x["court"], "url": x["url"],
+             "texte": f"{'vers ' if x.get('environ') else ''}{_fr(x['valeur'], 2).rstrip('0').rstrip(',')}{NB}% "
+                      f"{_quand(x['quand'])}".split(", pointes")[0]}
+            for x in (autres or {}).get("lignes", [])]
+
+
+def _insecable(texte: str) -> str:
+    return re.sub(r"(?<=\d) (?=\d{3}\b)", NB, texte.replace(" %", f"{NB}%"))
+
+
+def _suite(cle: str, c: dict, comp: dict) -> list[str]:
+    """Ce que nous disons de la suite, dans les deux cas de crédit : [inchangé, suivant les taux]."""
+    p = c.get("projection")
+    if not p:
+        return ["pas de prévision"] * 2
+    if cle == "credit":
+        return [f"hypothèse{NB}: {c['valeur']}", p["fiche"]]
+    if cle == "ancien":
+        b = comp["ancien"]["bout"]
+        autre = p["fiche"] if b.get("v_oat") is None else (
+            f"{round(b['v_oat'], -4):,.0f} {b['quand']}, scénario".replace(",", NB, 1))
+        return [p["fiche"], autre]
+    return [p["fiche"]] * 2
+
+
+def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> dict:
+    A, C = comparaisons.get("ancien"), comparaisons.get("chantiers")
+    series = {
+        "credit": _serie((r["date"], r["value"]) for r in macro["rates"]["rows"]
+                         if r["series"].startswith("Taux Cr") and r["value"] is not None),
+        "ancien": _serie((d, v / 1000) for d, v in A["historique"]) if A else {},
+        "neuf": _serie((d, v / 1000) for d, v in C["historique"]) if C else {},
+        "locaux": _serie((r["date"], r["value"]) for r in locaux["construction"]["rows"]["SurfaceChantiers"]
+                         if r["series"].startswith("Locaux") and r["value"] is not None),
+        "renovation": _serie((r["date"], r["value"]) for r in macro["renovation"][0]["rows"]
+                             if r["value"] is not None),
+    }
+    projete = ((macro.get("cartes") or {}).get("courbe") or {}).get("projete") or []
+    lignes = []
+    for c in cadrans["cadrans"]:
+        cle, serie = c["cle"], series.get(c["cle"])
+        if not serie:
+            continue
+        debut, v = mensuelle(serie)
+        prevision = (_credit(projete, v[-1]) if cle == "credit" else _ancien(A) if cle == "ancien"
+                     else _chantiers(C) if cle == "neuf" else None)
+        lignes.append({"cle": cle, "nom": c["nom"], "lien": c["lien"], "unite": c["note"],
+                       "debut": debut, "v": v, "normale": c["normale"], "prevision": prevision,
+                       "suite": [_insecable(t) for t in _suite(cle, c, comparaisons)],
+                       "autres": [{k: r[k] for k in ("court", "url", "texte")} for r in c.get("autres") or []]
+                                 if cle != "credit" else _autres_credit(macro.get("autres_taux"))})
+    credit = next((c for c in cadrans["cadrans"] if c["cle"] == "credit"), None)
+    return {"lignes": lignes,
+            # Les deux chemins de crédit ne se proposent que s'il y en a deux.
+            "choix": [f"Reste à {credit['valeur']}".replace(" %", f"{NB}%"), "Suit les taux de marché"]
+                     if credit and credit.get("projection") else None}

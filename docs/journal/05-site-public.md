@@ -1771,3 +1771,20 @@ limites, sigles, fabrication). Le formulaire passe à `/contact`, perd le champ 
 paragraphe légal (le détail est dans les mentions légales). Les deux entrées du menu visaient la
 même page et se surlignaient ensemble. L'ancre `/a-propos#me-contacter` reste, sur le lien
 « Écrivez-moi ».
+
+## 2026-12-22 — Accueil éditorial, Synthèse en tableau de bord
+
+L'audit de design du même jour n'avait rien changé de visible (« je ne vois pas de changement
+significatif »). Deux directions maquettées sur les vraies données, A « éditoriale » et B
+« tableau de bord », chacune pour l'accueil et la Synthèse. Choix de Baptiste : le mélange,
+l'accueil de A et la Synthèse de B. Les autres pages ne sont pas concernées.
+
+- **Accueil** : la courbe pleine largeur depuis 2003 (2015 sur téléphone) remplace les deux
+  colonnes ; la teinte entre la courbe et la moyenne 2010-19 montre l'écart, les étiquettes
+  (sommet, creux, moyenne) sont placées par calcul et se taisent faute de place.
+- **Synthèse** : les jauges en écarts-types et la tendance sur 24 mois cèdent la place à un
+  tableau à explorer. `ligneMarche`, `positionNormale` et `sparkMarche` sont retirées de `hm.js`,
+  avec leur CSS. Nouveau fichier `synthese_tableau.json`, dérivé, hors compteur (export : 0/8, 0/102).
+- **Navigation** : ces deux pages passent à un menu horizontal sur ordinateur, posé au build ;
+  sur téléphone, la barre et le bouton « Menu » restent.
+- Aucune bibliothèque ajoutée : SVG et CSS du site, animations coupées si le visiteur le demande.

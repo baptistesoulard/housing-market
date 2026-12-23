@@ -95,6 +95,8 @@ Deux règles de mise en page valent d'être connues avant de toucher au CSS :
   de `PAGES`. Elle ne s'épingle qu'au-delà de 1008 px ; en dessous elle se replie derrière
   un bouton, avec la frise de période qu'elle héberge. Un bandeau d'onglets en en-tête a
   été essayé puis retiré : redondant avec la barre latérale dès qu'elle est visible.
+  Exception : l'accueil et la Synthèse, sans barre latérale sur ordinateur, ont un menu
+  horizontal posé au build (`LARGES`, `scripts/postbuild.mjs`).
 
 ## Construire le site statique
 

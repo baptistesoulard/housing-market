@@ -273,47 +273,13 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 #observablehq-main .hm-suite a:hover, #observablehq-main .hm-suite a:focus-visible { text-decoration: underline; }
 .hm-surtitre { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--hm-accent-text); margin: 0 0 0.4rem; }
-.hm-marches { border-top: 1px solid var(--hm-ink); margin: 1.6rem 0 2.4rem; }
-.hm-marche { display: grid; grid-template-columns: 10.5rem 10.5rem minmax(0, 1fr) 13rem; gap: 1.6rem;
-  align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--hm-border); }
 .hm-picto { display: block; flex: none; }
-.hm-marche-nom .hm-picto { margin: 0 0 0.35rem -3px; }
 .hm-case-tete { display: flex; align-items: center; gap: 0.6rem; }
 .hm-case .hm-picto { width: 40px; height: 40px; margin: 0 0 0.35rem -3px; }
-.hm-reponse-chiffre .hm-picto { margin: 0 0 0.5rem -4px; }
 .hm-picto-tete { margin: 0 0 0.2rem -4px; }
-.hm-marche-nom span { display: block; font-family: var(--hm-font-serif); font-size: 1.5rem; line-height: 1.15; }
-.hm-marche-nom a { font-size: var(--fs-note); font-weight: 700; }
-.hm-marche-valeur { font-family: var(--hm-font-serif); font-size: 2rem; line-height: 1.1; white-space: nowrap; }
 /* L'unité sous le chiffre (« ventes sur un an ») : sans elle, « 947 000 » ne dit pas quoi. */
-.hm-marche-valeur small, .hm-case-valeur small { display: block; font-family: var(--hm-font-sans);
+.hm-case-valeur small, .hm-grand-valeur small { display: block; font-family: var(--hm-font-sans);
   font-size: var(--fs-note); color: var(--hm-subtle); white-space: normal; margin-top: 0.3rem; line-height: 1.3; }
-.hm-marche-position p { margin: 0 0 0.2rem; font-size: 0.95rem; line-height: 1.4; }
-.hm-marche-position .hm-marche-proj { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.1rem; }
-.hm-marche-proj span { color: var(--hm-accent-text); font-weight: 700; }
-.hm-marche-proj i { font-style: normal; font-weight: 700; color: var(--hm-muted); }
-.hm-position { display: block; width: 100%; max-width: 26rem; height: auto; overflow: visible; }
-.hm-marche-tendance svg { display: block; max-width: 100%; height: auto; }
-.hm-marche-tendance span { font-size: 0.75rem; color: var(--hm-muted); }
-@media (max-width: 900px) {
-  .hm-marche { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 1rem; }
-  .hm-marche-position, .hm-marche-tendance { grid-column: 1 / -1; }
-}
-.hm-signal-mois { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.2rem 3rem;
-  align-items: center; margin: 0 0 2.4rem; }
-@media (max-width: 900px) { .hm-signal-mois { grid-template-columns: minmax(0, 1fr); } }
-.hm-signal-titre { font-family: var(--hm-font-serif); font-size: 1.85rem; font-weight: 500; line-height: 1.15;
-  margin: 0 0 0.7rem; text-wrap: balance; }
-.hm-signal-texte { font-size: var(--fs-texte); line-height: 1.55; margin: 0 0 0.8rem; }
-.hm-signal-courbe svg { display: block; max-width: 100%; height: auto; }
-.hm-carte-prevision[href] { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 0.8rem 1.6rem; padding: 1.5rem 1.8rem; background: var(--hm-surface); border-radius: 8px;
-  color: var(--hm-ink); text-decoration: none; margin: 0 0 1.6rem; }
-.hm-carte-prevision .t { display: block; font-family: var(--hm-font-serif); font-size: 1.6rem; line-height: 1.2; }
-.hm-carte-prevision em { color: var(--hm-accent-text); }
-.hm-carte-prevision .d { display: block; font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.2rem; }
-.hm-carte-prevision .go { font-weight: 700; color: var(--hm-accent-text); white-space: nowrap; }
-.hm-carte-prevision:hover .go, .hm-carte-prevision:focus-visible .go { text-decoration: underline; }
 /* Notre prévision face à celles des autres (maquette du 2026-12-22) : cartes en vis-à-vis de la
    Synthèse et de la Prévision, comparaison en points, écart avec la FFB, légende commune. */
 .hm-face { margin: 0 0 2.4rem; }
@@ -802,27 +768,51 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 /* Après la règle de base, sinon celle-ci l'emporte à spécificité égale. */
 @media (min-width: 1008px), print { .hm-barre { display: none; } }
 
+/* --- Les pages sans barre latérale (accueil et Synthèse, maquette du 2026-12-22) --------
+   postbuild.mjs leur pose la classe hm-large et le menu horizontal .hm-menu ; à partir de
+   1008 px la barre latérale du framework s'efface, le menu porte ses liens. En dessous, rien
+   ne change : la barre fine et son bouton ouvrent la barre latérale. */
+:root { --hm-bord: 0px; }
+body.hm-large { --hm-bord: max(clamp(20px, 5vw, 64px), (100vw - 1280px) / 2); }
+.hm-large #observablehq-center { margin: 0; padding-left: 0; padding-right: 0; }
+.hm-large #observablehq-main { max-width: none; margin: 0; padding: 0 var(--hm-bord); }
+.hm-large #observablehq-footer { max-width: none; margin: 4rem var(--hm-bord) 0; border-top-color: var(--hm-ink); }
+.hm-large #observablehq-main:has(> .hm-page-une) { padding-top: 1.6rem; }
+#observablehq-main:has(.hm-tb) .hm-une { font-size: clamp(1.6rem, 2.9vw, 2.15rem); line-height: 1.18; max-width: none; margin-bottom: 0; }
+.hm-menu { display: none; }
+@media (min-width: 1008px) {
+  body.hm-large #observablehq-sidebar, body.hm-large #observablehq-sidebar-toggle, body.hm-large #observablehq-sidebar-backdrop { display: none; }
+  body.hm-large #observablehq-sidebar-toggle ~ #observablehq-center { padding-left: 0; padding-right: 0; }
+  .hm-menu { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: 0.55rem var(--hm-bord); border-bottom: 1px solid var(--hm-ink); font-size: 1rem; }
+}
+@media print { .hm-menu { display: none; } }
+.hm-menu a[href], .hm-menu a[href]:visited { color: var(--hm-ink); text-decoration: none; }
+.hm-menu > a[href] { display: flex; align-items: center; gap: 0.6rem; font-family: var(--hm-font-serif); font-size: 1.35rem; font-weight: 600; white-space: nowrap; }
+.hm-menu > a::before { content: ""; width: 28px; height: 28px; background: url("${MARK}") center / contain no-repeat; }
+.hm-menu nav { display: flex; align-items: center; gap: clamp(0.8rem, 1.7vw, 1.6rem); white-space: nowrap; }
+.hm-menu nav > :is(a[href], button) { display: inline-flex; align-items: center; min-height: 44px; }
+.hm-menu nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hm-menu nav > a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--hm-ink); }
+.hm-menu button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.hm-menu button::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 8px; border: solid var(--hm-ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.hm-menu :focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+#hm-menu-plus { position: absolute; inset: 3.6rem var(--hm-bord) auto auto; margin: 0; background: var(--hm-papier); color: var(--hm-ink);
+  border: 1px solid var(--hm-ink); border-radius: 6px; padding: 0.6rem 1.2rem; }
+#hm-menu-plus a { display: block; padding: 0.55rem 0; }
+
 /* --- Page d'accueil ----------------------------------------------------------------
    Cette page a un rôle que les sept autres n'ont pas : elle s'adresse à quelqu'un qui
    arrive d'un lien LinkedIn et ne sait pas encore ce qu'il regarde. Elle est donc
    RÉDIGÉE, en HTML rendu au build — les autres pages construisent leur contenu dans le
    navigateur à partir des JSON, ce qu'un robot d'indexation qui n'exécute pas de
    JavaScript ne voit pas. C'est ici que vit le texte indexable du site. */
-.hm-hero { margin: 0 0 2.4rem; }
-.hm-hero h1 { border-bottom: none; padding-bottom: 0; }
 /* .hm-btn[href] / .hm-btn--primary[href] : couleur pour le cas <a>, voir la classe de base
    .hm-btn plus bas (même défaut qu'à .hm-shortcut plus haut). */
 .hm-btn[href] { color: var(--hm-ink); }
 .hm-btn--primary[href], .hm-btn--primary[href]:visited { color: var(--hm-bg); }
-/* Depuis le 2026-12-14 (maquette « Quatre pages plus directes », validée) : le bandeau
-   n'est plus un aplat d'encre mais la page elle-même, titre en serif, réponse en serif
-   italique brique, courbe à côté. Les noms de classes restent ceux du HTML généré par
-   accueil.py. */
-.hm-hero--band { color: var(--hm-ink); margin: 0 0 1.6rem; padding: 1rem 0 0; }
-.hm-hero--band h1 { font-size: 3.1rem; line-height: 1.04; margin-bottom: 1rem; max-width: 30rem; }
 /* [href] : sans lui le thème bat la classe, et un lien était bleu ou brique selon qu'on l'avait ouvert. */
 .hm-lien-fort[href], .hm-lien-fort[href]:visited { font-weight: 700; color: var(--hm-accent-text); }
-@media (max-width: 640px) { .hm-hero--band h1 { font-size: 2.2rem; } }
 /* Le chapô sert aussi hors du bandeau (page À propos), et markdown y insère un <p> :
    les deux sélecteurs sont donc nécessaires pour que la taille ne retombe pas. */
 .hm-lead, .hm-lead p { font-size: var(--fs-section); line-height: 1.5; color: var(--hm-ink); }
@@ -875,56 +865,61 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-form-status--ko { color: var(--hm-accent-text); font-weight: 600; }
 .hm-form-legal { font-size: var(--fs-note); line-height: 1.5; color: var(--hm-ink);
   margin: 0.2rem 0 0; }
-/* La réponse sous le titre de l'accueil : le chiffre et sa tête en serif italique brique,
-   la suite en texte courant, un seul lien. Elle partage la ligne avec la courbe ; la grille
-   repasse sur une colonne quand le BANDEAU (et non la fenêtre) devient étroit — d'où la
-   requête de conteneur. */
-.hm-hero--band { container-type: inline-size; }
-.hm-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 3rem; margin: 0.4rem 0 1rem;
-  border-top: 1px solid var(--hm-ink); padding-top: 1.2rem; }
-@container (max-width: 760px) { .hm-duo { grid-template-columns: minmax(0, 1fr); } }
-.hm-duo-note { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 1rem; max-width: none; }
+/* L'accueil éditorial (maquette du 2026-12-22) : deux bandes pleine largeur, un très grand
+   chiffre posé sur sa courbe, puis les notes. Sur ordinateur, titre et chiffre se lisent
+   par-dessus le haut du dessin, laissé libre par components/courbe-pleine.js. */
+.hm-hero { position: relative; color: var(--hm-ink); margin: 0 calc(-1 * var(--hm-bord)); }
+.hm-hero h1 { font-size: 1.4rem; line-height: 1.25; letter-spacing: 0; margin: 0; padding: 1.6rem var(--hm-bord) 0; }
 .hm-reponse { margin: 0; min-width: 0; }
-.hm-reponse p { font-size: var(--fs-texte); line-height: 1.5; margin: 0 0 0.6rem; }
-.hm-reponse .hm-reponse-chiffre { margin: 0 0 1rem; text-wrap: balance; }
-.hm-reponse-chiffre .n { margin-right: 0.08em; white-space: nowrap; }
-.hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-family: var(--hm-font-serif);
-  font-weight: 600; color: var(--hm-ink); font-size: 2rem; line-height: 1.18; letter-spacing: -0.01em; }
-/* La brique au chiffre PRÉVU seulement : le reste du titre est du texte (maquette du 2026-12-22). */
-.hm-reponse-chiffre .n { color: var(--hm-accent-text); }
-.hm-reponse-chiffre .l .s { display: block; margin-top: 0.8rem; font-size: 1.125rem;
-  line-height: 1.5; color: var(--hm-ink); }
-.hm-reponse .hm-actions { margin: 0; }
-.hm-reponse-pourquoi { margin: 0.4rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--hm-border); }
-.hm-reponse-pourquoi p { margin: 0.6rem 0 0; max-width: 46rem; }
-.hm-reponse-pourquoi summary { cursor: pointer; font-size: var(--fs-note); color: var(--hm-muted); }
-.hm-reponse-pourquoi p.hm-reponse-maj { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-reponse--neuf, .hm-reponse--seule { padding-top: 2.6rem; }
+.hm-reponse--neuf { background: var(--hm-ink); color: var(--hm-bg); }
+.hm-reponse .hm-reponse-chiffre { margin: 1.4rem 0 0; padding: 0 var(--hm-bord); font-family: var(--hm-font-serif); font-weight: 500; }
+.hm-reponse--neuf .hm-reponse-chiffre { margin-top: 0; }
+.hm-reponse-chiffre .n { display: block; font-size: clamp(3.6rem, calc(15vw - 40px), 9.5rem); line-height: 0.98; letter-spacing: -0.035em;
+  color: var(--hm-accent-text); white-space: nowrap; }
+.hm-reponse--neuf .n { color: #F7A684; }
+.hm-reponse-chiffre .l { display: block; font-size: clamp(1.6rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.015em;
+  margin-top: 0.6rem; max-width: 13em; text-wrap: balance; }
+.hm-pleine-cadre { margin: 0; }
+.hm-pleine { display: block; overflow: hidden; touch-action: pan-y; font-family: var(--hm-font-sans); }
+.hm-serif-svg { font-family: var(--hm-font-serif); }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-devoile { transform-box: fill-box; transform-origin: left; animation: hm-devoile 1.1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes hm-devoile { from { transform: scaleX(0); } }
+}
+.hm-tete-notes { display: grid; gap: 1.1rem 3rem; padding: 1.8rem var(--hm-bord) 3rem; font-size: 1.125rem; line-height: 1.5; }
+#observablehq-main .hm-tete-notes :is(p, details) { margin: 0; }
+#observablehq-main .hm-tete-notes > div { display: grid; gap: 0.7rem; align-content: start; }
+#observablehq-main .hm-tete-note, .hm-reponse-pourquoi { font-size: var(--fs-note); color: var(--hm-muted); }
+.hm-reponse--neuf .hm-lien-fort[href], .hm-reponse--neuf .hm-lien-fort[href]:visited { color: #F7A684; }
+#observablehq-main .hm-reponse--neuf a:focus-visible { outline-color: #F7A684; }
+.hm-reponse-pourquoi summary { cursor: pointer; }
+#observablehq-main .hm-reponse-pourquoi p { margin-top: 0.6rem; max-width: 46rem; }
+@media (min-width: 900px) {
+  .hm-hero h1 { position: absolute; z-index: 1; left: 0; top: 0; font-size: 1.9rem; padding-top: 2.5rem; }
+  .hm-reponse--ancien, .hm-reponse--neuf { display: grid; padding: 0; }
+  .hm-reponse > .hm-tete-courbe { grid-area: 1 / 1; min-width: 0; }
+  .hm-reponse .hm-reponse-chiffre { grid-area: 1 / 1; z-index: 1; pointer-events: none; justify-self: start; align-self: start;
+    margin: 0; padding-top: 6.5rem; }
+  .hm-reponse--ancien .hm-tete-courbe { padding-top: 1.5rem; }
+  .hm-reponse--neuf .hm-reponse-chiffre { justify-self: end; padding-top: 4rem; width: 50%; box-sizing: border-box; padding-left: 0; }
+  .hm-reponse--neuf .hm-tete-courbe { padding-top: 12rem; }
+  .hm-tete-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 4.5rem; }
+}
 .hm-chapeau-chiffre, .hm-chapeau-chiffre p { max-width: 46rem; }
 .hm-dep-entete, .hm-dep-cases { margin: 0; }
 .hm-dep-cases .hm-cases { margin-top: 1.4rem; }
-/* La courbe de la prévision, à côté de la réponse. Couleurs : jeton bandeau de theme.json. */
-/* Titre, phrase, courbe et lien des deux colonnes tombent sur les mêmes lignes. */
-@container (min-width: 761px) { .hm-duo > .hm-reponse { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }
-.hm-hero-courbe { margin: 0.8rem 0 0; }
-.hm-hero-courbe figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
-.hm-hero-courbe svg { display: block; overflow: visible; }
-.hm-hero-courbe-legende { font-size: var(--fs-note); color: var(--hm-muted);
-  margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.2rem; }
-.hm-hero-courbe-legende > span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.hm-hero-courbe-legende .trait, .hm-hero-courbe-legende .pointille { display: inline-block;
-  width: 1.4rem; height: 0; border-top: 2.5px solid var(--hm-bandeau-realise); }
-.hm-hero-courbe-legende .pointille { border-top-style: dashed;
-  border-top-color: var(--hm-bandeau-prevision); }
-@media (max-width: 640px) { .hm-reponse-chiffre .n, .hm-reponse-chiffre .l strong { font-size: 1.7rem; } }
 /* La recherche de département, sous la réponse : un champ large, un bouton, une aide. */
 .hm-dep { margin: 0; max-width: 40rem; }
-/* La carte des ventes de l'accueil, à côté de la recherche, posée sur le fond (charte d'illustration). */
-.hm-dep-panneau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem;
-  align-items: center; margin: 0 0 2.4rem; }
-.hm-dep-constat { font-family: var(--hm-font-serif); font-size: 1.6rem; line-height: 1.25; margin: 0 0 1.2rem; }
+/* La carte des ventes de l'accueil, à côté du constat et de la recherche. */
+.hm-dep-panneau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 3rem;
+  align-items: center; margin: 0 0 4.5rem; }
+.hm-dep-constat { font-family: var(--hm-font-serif); font-size: clamp(2.1rem, 4.7vw, 3.75rem); line-height: 1.08;
+  letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 1.6rem; }
+.hm-dep .hm-dep-source { font-size: var(--fs-note); color: var(--hm-muted); margin: 0.5rem 0 1.6rem; }
 .hm-dep-carte { margin: 0; max-width: none; }
-.hm-dep-carte figcaption { font-size: 0.75rem; color: var(--hm-muted); margin-top: 0.3rem; }
 .hm-dep-carte .hm-carte { margin: 0; }
+.hm-dep-carte .hm-carte-legende { display: none; }
 @media (max-width: 900px) { .hm-dep-panneau { grid-template-columns: minmax(0, 1fr); } }
 .hm-dep .hm-dep-aide { margin: 0.4rem 0 0; font-size: var(--fs-note); color: var(--hm-muted); }
 .hm-dep-ligne { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
@@ -935,8 +930,20 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-dep-bouton { font: 600 var(--fs-texte) var(--hm-font-sans); background: var(--hm-accent-text); color: var(--hm-bg);
   border: 0; border-radius: 999px; padding: 0.6rem 1.3rem; cursor: pointer; }
 .hm-dep-bouton:hover, .hm-dep-bouton:focus-visible { background: var(--hm-ink); }
-/* Quatre cases (accueil) : le prix de l'ancien et trois marchés, un filet d'encre chacune ;
-   deux par deux sur téléphone. */
+/* Quatre grands chiffres (accueil) : le prix de l'ancien et trois marchés, un filet d'encre chacun. */
+.hm-grands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; margin: 4.5rem 0 3rem; }
+.hm-grand { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 1.75rem; align-items: start;
+  border-top: 1px solid var(--hm-ink); padding: 1.75rem 0 2.5rem; }
+.hm-grand .hm-picto { width: 100%; height: auto; }
+#observablehq-main .hm-grand h2 { font-family: var(--hm-font-sans); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; margin: 0; }
+#observablehq-main .hm-grand p { margin: 0; }
+.hm-grand .hm-grand-valeur { font-family: var(--hm-font-serif); font-size: clamp(3.2rem, 6.9vw, 5.5rem); line-height: 1.02;
+  letter-spacing: -0.03em; white-space: nowrap; }
+.hm-grand-valeur small { letter-spacing: 0; }
+#observablehq-main .hm-grand .hm-grand-phrase { font-size: 1.125rem; line-height: 1.45; margin-top: 0.8rem; max-width: 26rem; }
+@media (max-width: 900px) { .hm-grands { grid-template-columns: minmax(0, 1fr); margin: 3rem 0 2rem; }
+  .hm-grand { grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0 1.5rem; } }
+/* Quatre cases (fiches départementales), un filet d'encre chacune ; deux par deux sur téléphone. */
 .hm-cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1.8rem; margin: 0 0 2.4rem; }
 .hm-case { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 0 0.4rem; border-top: 1px solid var(--hm-ink); }
 .hm-case p { margin: 0; }
@@ -949,19 +956,83 @@ details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
 .hm-case a { font-size: var(--fs-note); font-weight: 700; margin-top: auto; }
 @media (max-width: 900px) { .hm-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-case-valeur { font-size: 1.7rem; } }
-/* Pourquoi s'y fier / D'où viennent les chiffres : deux colonnes. */
-.hm-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem 3rem;
-  border-top: 1px solid var(--hm-border); padding-top: 0.6rem; }
-.hm-deux h2 { margin-top: 1rem; }
+/* Pourquoi s'y fier / Ce qui a changé : deux colonnes. */
+.hm-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem;
+  border-top: 1px solid var(--hm-ink); padding-top: 4rem; }
+#observablehq-main .hm-deux h2 { font-size: clamp(1.9rem, 3.1vw, 2.5rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1.2rem; }
 .hm-deux p { font-size: var(--fs-texte); line-height: 1.55; }
-.hm-preuve .n { font-weight: 700; }
+.hm-preuve .n { display: block; font-family: var(--hm-font-serif); font-size: clamp(3.2rem, 6.9vw, 5.5rem); line-height: 1; letter-spacing: -0.03em;
+  margin-bottom: 0.6rem; }
+.hm-deux .hm-sources-courtes { font-size: var(--fs-note); color: var(--hm-muted); }
+@media (max-width: 900px) { .hm-deux { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; } }
 /* Le journal des changements de l'accueil. */
-.hm-journal { margin: 0.8rem 0 0.4rem; }
-.hm-journal-entree { border-left: 2px solid var(--hm-border); padding: 0 0 0.2rem 0.9rem;
-  margin: 0 0 0.8rem; }
-.hm-journal-date { font-size: var(--fs-note); font-weight: 700; letter-spacing: 0.04em;
-  text-transform: uppercase; color: var(--hm-subtle); }
-.hm-journal ul { margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: var(--fs-note); }
+.hm-journal { margin: 0 0 1rem; }
+.hm-journal-entree { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.2rem 1.2rem; border-top: 1px solid var(--hm-border);
+  padding: 0.8rem 0; }
+.hm-journal-date { font-weight: 600; }
+.hm-journal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+@media (max-width: 640px) { .hm-journal-entree { grid-template-columns: minmax(0, 1fr); } }
+/* --- Le tableau de bord de la Synthèse (maquette du 2026-12-22, components/tableau-marches.js) --- */
+.hm-tb { margin: 1.4rem 0 1.2rem; }
+.hm-tb-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin: 0 0 0.9rem; font-size: 0.95rem; }
+.hm-tb-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+.hm-tb-choix > [role="group"] { display: inline-flex; border: 1px solid var(--hm-ink); border-radius: 6px; overflow: hidden; }
+.hm-tb-choix [role="group"] button { font: inherit; color: var(--hm-ink); background: var(--hm-papier); border: 0;
+  border-left: 1px solid var(--hm-ink); padding: 0 0.85rem; min-height: 40px; cursor: pointer; }
+.hm-tb-choix [role="group"] button:first-child { border-left: 0; }
+.hm-tb-choix [role="group"] button:hover { background: var(--hm-surface); }
+.hm-tb-choix [role="group"] button[aria-pressed="true"] { background: var(--hm-ink); color: var(--hm-bg); }
+#observablehq-main .hm-tb-choix [role="group"] button:focus-visible { outline-offset: -4px; }
+.hm-tb-curseur { margin-left: auto; }
+.hm-tb-curseur label { min-width: 10.4rem; text-align: right; }
+.hm-tb-curseur input { width: 8rem; accent-color: var(--hm-ink); min-height: 40px; }
+.hm-tb-retour { font: inherit; background: none; border: 0; padding: 0.4rem 0; color: var(--hm-link); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer; }
+#observablehq-main .hm-tb-note { font-size: var(--fs-note); color: var(--hm-muted); margin: 0 0 0.8rem; }
+.hm-tb-table { background: var(--hm-papier); border: 1px solid var(--hm-ink); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.hm-tb-ligne { display: grid; grid-template-columns: 12.6rem 7.6rem 4.6rem 7.2rem minmax(0, 1fr) 14.4rem; align-items: center;
+  gap: 0 0.9rem; padding: 0.35rem 1.1rem; border-top: 1px solid var(--hm-border); }
+.hm-tb-tete { border-top: 0; font-size: var(--fs-note); color: var(--hm-muted); padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.hm-tb-tete .hm-tb-mois { text-align: right; color: var(--hm-ink); font-weight: 600; }
+.hm-tb-tete .d, .hm-tb-var { text-align: right; }
+.hm-tb-nom { display: flex; align-items: center; gap: 0.7rem; }
+#observablehq-main .hm-tb-nom h2 { font-family: var(--hm-font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; line-height: 1.25; margin: 0; }
+.hm-tb-nom small { display: block; font-size: 0.8rem; line-height: 1.3; color: var(--hm-muted); }
+.hm-tb-val { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
+.hm-tb-var { font-size: 1.05rem; white-space: nowrap; }
+.hm-tb-tel { display: none; }
+.hm-tb-courbe { min-width: 0; cursor: crosshair; touch-action: pan-y; }
+.hm-tb-courbe svg { display: block; }
+.hm-tb-fil { stroke: var(--hm-ink); stroke-width: 1; }
+.hm-tb-suite { font-size: 0.875rem; line-height: 1.4; }
+.hm-tb-suite strong { display: block; color: var(--hm-accent-text); font-weight: 600; }
+.hm-tb-suite--sans strong { color: var(--hm-muted); font-weight: 400; }
+.hm-tb-suite span { display: block; color: var(--hm-muted); }
+@media (max-width: 1180px) {
+  .hm-tb-tete { display: none; }
+  .hm-tb-ligne { grid-template-columns: auto minmax(0, 1fr); padding: 1rem 1.1rem; gap: 0.35rem 1.4rem; align-items: baseline; }
+  .hm-tb-ligne:nth-child(2) { border-top: 0; }
+  .hm-tb-nom, .hm-tb-val, .hm-tb-courbe, .hm-tb-suite { grid-column: 1 / -1; }
+  .hm-tb-val { font-size: 1.9rem; text-align: left; }
+  .hm-tb-var { font-size: 1rem; text-align: left; white-space: normal; }
+  .hm-tb-tel { display: inline; color: var(--hm-muted); }
+  .hm-tb-curseur { margin-left: 0; }
+  .hm-tb-curseur label { text-align: left; }
+}
+@media (max-width: 640px) {
+  .hm-tb-choix, .hm-tb-choix > [role="group"] { width: 100%; }
+  .hm-tb-choix [role="group"] button { flex: 1; min-height: 44px; padding: 0 0.4rem; }
+  .hm-tb-curseur input { flex: 1; }
+  .hm-tb-retour { display: none; }
+}
+#observablehq-main .hm-tb-face h2 { font-size: 1.75rem; margin: 2.8rem 0 1.2rem; }
+.hm-tb-face > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 3.5rem; margin: 0 0 2.4rem; }
+.hm-tb-carte { border-top: 1px solid var(--hm-ink); padding-top: 0.9rem; }
+#observablehq-main .hm-tb-carte h3 { font-family: var(--hm-font-serif); font-size: 1.35rem; font-weight: 500; line-height: 1.25; margin: 0 0 0.6rem; }
+.hm-tb-carte svg { display: block; max-width: 100%; }
+#observablehq-main .hm-tb-carte p { margin: 0 0 0.7rem; }
+#observablehq-main .hm-tb-carte .hm-tb-legende { font-size: var(--fs-note); color: var(--hm-muted); }
+@media (max-width: 900px) { .hm-tb-face > div { grid-template-columns: minmax(0, 1fr); } }
 .hm-note { border-radius: 10px; padding: 0.75rem 1.1rem; margin: 1.2rem 0; font-size: var(--fs-note);
   background: var(--hm-surface); }
 .hm-note p { margin: 0.3rem 0; }

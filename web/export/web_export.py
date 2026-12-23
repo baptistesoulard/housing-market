@@ -51,6 +51,7 @@ import page_neuf_prevision                      # noqa: E402
 import page_previsions                          # noqa: E402
 import page_synthese                            # noqa: E402
 import synthese_cadrans                          # noqa: E402
+import synthese_tableau                          # noqa: E402
 import sources_table                            # noqa: E402  (tableau de la page À propos)
 import theme                                    # noqa: E402  (palette partagée web/theme.json)
 
@@ -143,10 +144,14 @@ def main():
         page_comparaisons.fin_ancien(payloads["previsions"]))
     comparaisons = page_comparaisons.construire(payloads["synthese"], payloads["previsions"],
                                                 chantiers, cadrans, payloads["archive"], payloads["ancien"])
+    # Le tableau de bord de la Synthèse : les cinq séries mois par mois, d'après les deux précédents.
+    tableau = synthese_tableau.construire(cadrans, comparaisons, payloads["macro"], payloads["locaux"])
     for nom, derive in (("synthese_cadrans", cadrans), ("comparaisons", comparaisons)):
         derive["period"] = period
         if ecrire_si_change(os.path.join(DATA_DIR, f"{nom}.json"), derive):
             print(f"[web_export] {nom}.json mis à jour (dérivé, hors compteur)")
+    if ecrire_si_change(os.path.join(DATA_DIR, "synthese_tableau.json"), tableau, compact=True):
+        print("[web_export] synthese_tableau.json mis à jour (dérivé, hors compteur)")
     # La série d'exemple de « Confronter vos ventes » (production de matériaux, INSEE) :
     # une copie de l'entrepôt, donc hors compteur.
     exemple = {"exemple": {"rows": [

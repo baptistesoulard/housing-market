@@ -92,6 +92,7 @@ python forecast_archive.py --calibrate      # recalibre la bande (deux passes, v
 | `telechargements.py` | catalogue de /telecharger (`telechargements.json`) : les fichiers de chaque page, colonnes, lignes, dernière date ; hors compteur. `scripts/telechargements.mjs` en tire, au build, les copies à `/donnees/<nom>`, l'index, le ZIP et le classeur Excel |
 | `page_neuf_prevision.py` | la prévision des ventes neuves (`neuf_prevision.json`, hors compteur « n/8 ») : lit `forecast_neuf.py`, titre et moteur générés par `redaction_neuf` |
 | `synthese_cadrans.py` | les lignes par marché de la Synthèse (crédit, ancien, neuf, non résidentiel), leur phrase, leur projection et le TITRE généré de la page : DÉRIVÉS des payloads `synthese` et `macro`, écrits dans `synthese_cadrans.json` hors compteur « n/8 » (journal 05) |
+| `synthese_tableau.py` | le tableau de bord de la Synthèse (`synthese_tableau.json`, hors compteur) : une série mensuelle par marché, sa normale, notre prévision et l'autre chemin de crédit ; DÉRIVÉ des payloads `cadrans`, `comparaisons`, `macro`, `locaux`, un mois absent y reste un trou |
 | `page_comparaisons.py`, `redaction_comparaisons.py` | le Baromètre face aux autres (`comparaisons.json`, hors compteur) : ancien et chantiers, prévision, scénario, repères FFB/BPCE/SAFTI, écart expliqué, fiche du mois ; dessiné par `components/comparaisons.js`. Les phrases ne lisent aucune donnée (`tests/test_redaction_comparaisons.py`) |
 | `redaction_ancien.py` | les titres générés de la page Ancien (`ancien.json`, `une`) : comme `rediger`, ne lit aucune donnée (`tests/test_redaction_ancien.py`) |
 | `fond_de_carte.py` | outil ponctuel : fond de carte des départements, versionné (`departements-geo.json`) |
@@ -357,13 +358,18 @@ Détail et mesures : journal 06.
   section de page (`RACCOURCIS`) ne sont pas des pages. La **frise de période n'est plus dans
   le menu** : chaque page qui appelle `periodFilter` porte `<div id="hm-period-slot"></div>`
   avant son premier graphique, sans quoi la frise ne s'affiche pas (journal 05).
-- **L'accueil suit les questions du visiteur, pas le plan du site** (maquette « Quatre pages
-  plus directes », validée le 2026-12-14) : la réponse sous le titre en deux colonnes,
-  l'ancien et le neuf (générées, une courbe et UN lien chacune ; seul le chiffre PRÉVU du titre est en
-  brique ; l'hypothèse de crédit et la FFB dans la phrase), quatre cases (prix de l'ancien,
-  crédit, non résidentiel, rénovation : `comparaisons.json`, `cases`), le département, « Pourquoi s'y
-  fier » et « D'où viennent les chiffres » côte à côte, « Ce qui a changé récemment » (ancre
-  `#revenir`, visée par le flux). Pas de catalogue des pages ni de cartes de tâches.
+- **L'accueil est ÉDITORIAL** (direction A, maquette du 2026-12-22, journal 05) : une idée par bande,
+  pleine largeur. L'ancien puis le neuf (bande encre), chacun un très grand chiffre posé sur sa
+  courbe (`components/courbe-pleine.js`) avec UN lien ; seul le chiffre PRÉVU est en brique, le
+  scénario et la FFB dans les notes ; puis quatre grands chiffres (prix de l'ancien, crédit, non
+  résidentiel, rénovation : `comparaisons.json`, `cases`), le département et la carte, « Pourquoi
+  s'y fier » et « Ce qui a changé » (ancre `#revenir`, visée par le flux). Le titre et le chiffre se
+  lisent PAR-DESSUS le haut du dessin dès 900 px : le même seuil dans le CSS et dans le composant.
+  Pas de catalogue des pages ni de cartes de tâches.
+- **L'accueil et la Synthèse n'ont pas de barre latérale sur ordinateur** (`LARGES` et `MENU`,
+  `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`) ; sur
+  téléphone, rien ne change. Les autres pages gardent la barre : les en priver est un choix de
+  Baptiste, pas une conséquence. La préversion `dev` montre encore la barre (posé au build).
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du
   2026-12-06) : une image, sans cookie, sans le script de GoatCounter (`COMPTEUR_HEAD`). Il
   envoie aussi les paramètres `utm_*` et quelques actions par leur seul nom (téléchargement,
@@ -434,18 +440,19 @@ Détail et mesures : journal 06.
 - **Chantiers et production de matériaux** (page Neuf, maquette du 2026-12-22, journal 05) : deux
   réalisés en écart à la moyenne 2010-19 (m² 12 mois, IPI NAF 23 sur 3 mois), jamais présentés
   comme une avance : ils bougent ensemble. Titre et phrases dans `redaction_neuf`.
-- **La Synthèse se lit par MARCHÉ FINAL, pour qui fournit les chantiers** (maquettes validées
-  les 2026-12-14 et 2026-12-22, journal 05) : un titre GÉNÉRÉ (générique si un marché manque,
+- **La Synthèse est un TABLEAU DE BORD par marché final** (direction B, maquette du 2026-12-22,
+  journal 05 ; `components/tableau-marches.js`) : un titre GÉNÉRÉ (générique si un marché manque,
   jamais à moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non
-  résidentiel, rénovation : valeur (avec son unité dessous), phrase générée, position sur une
-  jauge en écarts-types de la normale 2010-19, tendance sur 24 mois. NOTRE projection est sur la
-  barre (brique), les autres prévisionnistes SOUS elle (carrés gris, avec lien vers la source).
-  Le neuf s'y lit en MISES EN CHANTIER, évolution sur un an, parce que la FFB en prévoit (les
-  ventes suivent dans la phrase) ; la rénovation est un solde d'opinion de l'INSEE, jamais un
-  volume. La jauge du crédit dit « favorable / défavorable à l'activité », pas « bas / haut ».
-  Les m² du neuf restent le titre de la page Neuf (cadran interne `neuf_m2`). Dessous, l'ancien
-  ET le neuf face aux autres prévisions, côte à côte, comme en tête d'accueil. Les piliers et « À
-  retenir » restent dans `synthese.json` sans s'afficher. Le signal crédit vient de
+  résidentiel, rénovation : valeur, évolution sur un an, écart à la normale 2010-19, courbe, et la
+  suite (la nôtre en brique, les autres en gris avec lien vers la source). Trois commandes : le
+  chemin du crédit, la période, le mois (curseur partagé par les cinq courbes). Le choix de crédit
+  ne joue que sur le crédit et l'ancien, et le SCÉNARIO n'a pas de fourchette : la page le dit.
+  Le neuf s'y lit en MISES EN CHANTIER, évolution sur un an, parce que la FFB en prévoit ; la
+  rénovation est un solde d'opinion de l'INSEE : ses écarts sont des points, jamais des
+  pourcentages. Le chapeau statique, dessous, sert de mode de lecture. Puis nos prévisions face à
+  celles des autres sur un axe (ancien et chantiers). Les m² du neuf restent le titre de la page
+  Neuf (cadran interne `neuf_m2`). Les phrases des cadrans, les piliers et « À retenir » restent
+  dans les JSON (titres, fiche, lettre) sans s'afficher ici. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
   tait sous `SIGNAL_CREDIT_PT` d'écart projeté.
 - **Deux chemins pour l'ancien, une seule prévision** (2026-12-22) : « crédit inchangé » est la

@@ -804,92 +804,12 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
   return plot;
 }
 
-// --- Lignes de marché (maquette « Quatre pages plus directes », validée le 2026-12-14) ---
-// Une ligne par marché : nom, valeur, phrase générée (synthese_cadrans.phrase_marche), barre
-// de position face à la normale 2010-19 (en écarts-types, de −3 à +3, sur le NIVEAU : un
-// crédit haut est à droite) et tendance sur 24 mois. La projection (ancien et crédit
-// seulement, seuls marchés projetés) se pose en rond vide brique, reliée au point du jour.
-
-/** Tendance sur 24 mois, normale en pointillé gris quand elle tient dans l'échelle. */
-export function sparkMarche(c, {width = 220, height = 50} = {}) {
-  const rows = c.tendance.map(([d, v]) => ({date: new Date(d), v}));
-  const lo = Math.min(...rows.map((r) => r.v)), hi = Math.max(...rows.map((r) => r.v));
-  const marge = (hi - lo) * 0.1 || 1;
-  const dansEchelle = c.normale >= lo - 3 * marge && c.normale <= hi + 3 * marge;
-  const bas = dansEchelle ? Math.min(lo, c.normale) - marge : lo - marge;
-  const haut = dansEchelle ? Math.max(hi, c.normale) + marge : hi + marge;
-  const s = Plot.plot({width, height, marginTop: 4, marginBottom: 4, marginLeft: 2, marginRight: 6,
-    x: {axis: null}, y: {axis: null, nice: false, domain: [bas, haut]},
-    marks: [
-      dansEchelle ? Plot.ruleY([c.normale], {stroke: donnees.comparaison, strokeDasharray: "3,3"}) : null,
-      Plot.lineY(rows, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 1.8}),
-      Plot.dot(rows.slice(-1), {x: "date", y: "v", fill: donnees.realise, r: 3}),
-    ].filter(Boolean)});
-  s.setAttribute("role", "img");
-  s.setAttribute("aria-label", `Tendance sur 24 mois : ${c.nom}`);
-  // La légende ne promet un pointillé que s'il est tracé ; sinon elle dit où est la normale.
-  s.dataset.normale = dansEchelle ? "pointillé : normale" : c.normale > hi ? "normale plus haut" : "normale plus bas";
-  return s;
-}
-
-/** Barre de position face à la normale : notre projection SUR la barre (brique, code des
- *  données), les autres prévisionnistes SOUS elle (carrés gris) — jamais au même rang. */
-export function positionNormale(c) {
-  const W = 400, X = (v) => 12 + (Math.max(-3.6, Math.min(3.6, v)) + 3.6) / 7.2 * (W - 24);
-  // Un repère sans position (l'activité qu'attend la FFB) se dit en texte, pas sur la jauge.
-  const z = c.z_niveau, p = c.projection, autres = (c.autres ?? []).filter((r) => r.z != null), g = donnees.comparaison;
-  // Une étiquette centrée sur un point proche d'un bord sortirait du dessin.
-  const ancre = (x) => x < 55 ? "start" : x > W - 55 ? "end" : "middle";
-  let proj = svg``, dessous = svg``;
-  if (p) {
-    const a = X(z), b = X(p.z), d = b > a ? 1 : -1;
-    proj = svg`${Math.abs(b - a) > 18 ? svg`<line x1="${a + 8 * d}" x2="${b - 8 * d}" y1="28" y2="28" stroke="${donnees.prevision}" stroke-width="2" stroke-dasharray="4 3"></line>` : ""}
-      <circle cx="${b}" cy="28" r="6.5" fill="#fff" stroke="${donnees.prevision}" stroke-width="1.75"></circle>
-      <text x="${b}" y="13" font-size="13" font-weight="600" fill="${donnees.prevision}" text-anchor="${ancre(b)}">${p.mois}</text>`;
-  }
-  if (autres.length) {
-    const tri = [...autres].sort((a, b) => a.z - b.z), xs = tri.map((r) => X(r.z));
-    const nom = (r) => `${r.court}, ${r.annee}`;
-    // Un seul repère : l'étiquette à droite du carré. Deux et plus : le premier à gauche, le
-    // dernier à droite, reliés ; ceux du milieu sont dits dans la ligne de texte dessous.
-    dessous = svg`${xs.length > 1 ? svg`<line x1="${xs[0]}" x2="${xs.at(-1)}" y1="50" y2="50" stroke="${g}" stroke-width="1.75"></line>` : ""}
-      ${xs.map((x) => svg`<rect x="${x - 5}" y="45" width="10" height="10" fill="#fff" stroke="${g}" stroke-width="1.75"></rect>`)}
-      ${xs.length > 1 ? svg`<text x="${xs[0] - 11}" y="54.5" font-size="13" font-weight="600" fill="${ui.subtle}" text-anchor="end">${nom(tri[0])}</text>` : ""}
-      <text x="${xs.at(-1) + 11}" y="54.5" font-size="13" font-weight="600" fill="${ui.subtle}">${nom(tri.at(-1))}</text>`;
-  }
-  const yb = autres.length ? 76 : 53, ref = c.ref_label ?? "2010-19";
-  return svg`<svg viewBox="0 0 ${W} ${yb + 6}" class="hm-position" role="img"
-      aria-label="${`${c.nom} face à sa normale ${ref} : ${c.ecart_types}${p ? ` ; ${p.texte}` : ""}${autres.map((r) => ` ; ${r.court} : ${r.texte}`).join("")}`}">
-    <rect x="12" y="24" width="${W - 24}" height="8" rx="4" fill="${ui.borderLight}"></rect>
-    <rect x="${X(-1)}" y="24" width="${X(1) - X(-1)}" height="8" fill="${ui.border}"></rect>
-    <line x1="${X(0)}" x2="${X(0)}" y1="18" y2="38" stroke="${donnees.comparaison}"></line>
-    ${proj}${dessous}
-    <circle cx="${X(z)}" cy="28" r="7" fill="${donnees.realise}"></circle>
-    <text x="12" y="${yb}" font-size="13" fill="${ui.subtle}">${c.gauche ?? "très bas"}</text>
-    <text x="${X(0)}" y="${yb}" font-size="13" fill="${ui.subtle}" text-anchor="middle">normale ${ref}</text>
-    <text x="${W - 12}" y="${yb}" font-size="13" fill="${ui.subtle}" text-anchor="end">${c.droite ?? "très haut"}</text>
-  </svg>`;
-}
-
-/** Une ligne de marché de la Synthèse. */
-export function ligneMarche(c) {
-  const tendance = sparkMarche(c);
-  return html`<div class="hm-marche">
-    <div class="hm-marche-nom">${picto(c.cle, {taille: 52}) ?? ""}<span>${c.nom}</span><a href=".${c.lien.path}">${c.lien.label === c.nom ? "Voir le détail" : c.lien.label} →</a></div>
-    <div class="hm-marche-valeur">${c.valeur}${c.note ? html`<small>${c.note}</small>` : ""}</div>
-    <div class="hm-marche-position"><p>${c.phrase}</p>${positionNormale(c)}
-      ${c.projection ? html`<p class="hm-marche-proj"><span aria-hidden="true">○</span> ${c.projection.texte}</p>` : ""}
-      ${(c.autres ?? []).map((r) => html`<p class="hm-marche-proj"><i aria-hidden="true">□</i> <a href=${r.url}>${r.court}</a>&nbsp;: ${r.texte}</p>`)}
-      ${c.pied ? html`<p class="hm-marche-proj hm-marche-proj--sans">${c.pied}</p>` : ""}</div>
-    <div class="hm-marche-tendance">${tendance}<span>24 mois · ${tendance.dataset.normale}</span></div>
-  </div>`;
-}
-
-/** Une case du bandeau de l'accueil (comparaisons.json, `cases`) : le marché, son niveau, une phrase. */
+/** Un des grands chiffres de l'accueil (comparaisons.json, `cases`) : le marché, son niveau, une phrase. */
 export function caseMarche(c) {
-  return html`<div class="hm-case">
-    <h3 class="hm-case-titre">${picto(c.picto, {taille: 40}) ?? ""}<a href=".${c.lien.path}">${c.nom}</a></h3>
-    <p class="hm-case-valeur">${c.valeur}${c.note ? html` <small>${c.note}</small>` : ""}</p>
-    <p class="hm-case-phrase">${c.phrase}</p>
+  return html`<div class="hm-grand">
+    <div aria-hidden="true">${picto(c.picto, {taille: 132}) ?? ""}</div>
+    <div><h2><a href=".${c.lien.path}">${c.nom}</a></h2>
+    <p class="hm-grand-valeur">${c.valeur}${c.note ? html` <small>${c.note}</small>` : ""}</p>
+    <p class="hm-grand-phrase">${c.phrase}</p></div>
   </div>`;
 }

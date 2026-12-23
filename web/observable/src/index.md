@@ -4,9 +4,10 @@ toc: false
 ---
 
 ```js
-import {caseMarche, carteDepartements, picto} from "./components/hm.js";
+import {caseMarche, carteDepartements} from "./components/hm.js";
 import {rechercheDepartement} from "./components/departement.js";
-import {courbeComparee, finsAncien, finsChantiers} from "./components/comparaisons.js";
+import {courbePleine} from "./components/courbe-pleine.js";
+import {mille} from "./components/comparaisons.js";
 const data = await FileAttachment("./data/synthese.json").json();
 const comp = await FileAttachment("./data/comparaisons.json").json();
 ```
@@ -20,18 +21,18 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
   donc rendu au build, en HTML : c'est le seul cadrage qu'ait un visiteur arrivé par un
   lien sans savoir ce qu'il regarde.
 
-  Maquettes validées le 2026-12-14 puis le 2026-12-22 (journal 05) : une idée par écran. La
-  réponse en deux colonnes, l'ancien et le neuf ; quatre cases (le prix de l'ancien et trois
-  autres marchés) ; le département ;
-  pourquoi s'y fier et d'où viennent les chiffres ; ce qui a changé. Les tâches, les
-  pastilles et la courbe en indice sont parties : la barre latérale porte le reste du site.
+  Maquette « éditoriale » validée le 2026-12-22 (journal 05) : une idée par bande, pleine
+  largeur. La réponse en deux bandes, l'ancien puis le neuf, chacune avec un très grand chiffre
+  sur sa courbe ; quatre grands chiffres (le prix de l'ancien et trois autres marchés) ; le
+  département ; pourquoi s'y fier et ce qui a changé. La barre latérale laisse la place à un menu
+  horizontal, posé au build (scripts/postbuild.mjs).
 
   Corollaire à tenir : ce qui compte ici reste en markdown/HTML statique. Les blocs
   dynamiques (recherche de département, courbe, marchés, journal des changements) sont des
   APERÇUS — s'ils ne s'affichent pas, la page dit toujours ce qu'elle a à dire.
 -->
 
-<div class="hm-hero hm-hero--band">
+<div class="hm-hero">
 
 # Où va le marché du logement en France ?
 
@@ -40,30 +41,36 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
   le verdict du modèle et le résumé de la Synthèse, et commitée par le job hebdomadaire.
   Ne pas l'éditer à la main. tests/test_web_links.py vérifie que le passage est bien
   celui que l'export écrirait. Aucune ligne vide dans le bloc ci-dessous : elle fermerait le
-  bloc HTML et les courbes sortiraient de leur colonne.
+  bloc HTML et les courbes sortiraient de leur bande.
 -->
 <div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
-<div class="hm-duo">
-<div class="hm-reponse">
-<p class="hm-reponse-chiffre">${pictoAncien}<span class="n">−8 à −10 %</span> <span class="l"><strong>de ventes de logements anciens d'ici fin 2027</strong></span></p>
-<p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.</p>
-${courbeAncien}
-<p class="hm-actions"><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes →</a></p>
-</div>
-<div class="hm-reponse">
-<p class="hm-reponse-chiffre">${pictoNeuf}<span class="n">+1 %</span> <span class="l"><strong>de logements mis en chantier d'ici décembre 2027</strong></span></p>
-<p>De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
-${courbeNeuf}
-<p class="hm-actions"><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers →</a></p>
-</div>
-</div>
-<p class="hm-duo-note">Sur douze mois. En pointillé, la prévision et sa fourchette ; rond creux, le scénario où le crédit suit les taux de marché. Les axes ne partent pas de zéro.</p>
+<div class="hm-reponse hm-reponse--ancien">
+<p class="hm-reponse-chiffre"><span class="n">−8 à −10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027</span></p>
+<div class="hm-tete-courbe">${courbeAncien}</div>
+<div class="hm-tete-notes">
+<p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui.</p>
+<p><strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.</p>
+<div><p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
+<p class="hm-tete-note">Cumuls sur douze mois. La teinte mesure l'écart à la moyenne 2010-19 ; les axes ne partent pas de zéro.</p>
 <details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
 <p>Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
+</div>
+</div>
+</div>
+<div class="hm-reponse hm-reponse--neuf">
+<p class="hm-reponse-chiffre"><span class="n">+1 %</span> <span class="l">de logements mis en chantier d'ici décembre 2027</span></p>
+<div class="hm-tete-courbe">${courbeNeuf}</div>
+<div class="hm-tete-notes">
+<p>De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision.</p>
+<p><strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
+<div><p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
+</div>
+</div>
+</div>
 <!-- hm:reponse:fin -->
 </div>
 
@@ -71,25 +78,23 @@ ${courbeNeuf}
 
 ```js
 // --- Les deux courbes de la réponse ----------------------------------------------------
-// Le réalisé depuis 2019 puis la prévision, jusqu'à l'échéance du titre : la fin de l'année pour
-// l'ancien (et, en rond creux, l'autre chemin de crédit), au plus loin que porte la prévision pour
-// le neuf, face au chiffre de la FFB (2026-12-22). Des APERÇUS : le chiffre et la phrase
-// au-dessus disent déjà tout, et c'est eux que lisent les robots. Une légende pour les deux, dessous.
-const colonne = (D, fins, aria, o) => D ? html`<figure class="hm-hero-courbe">
-    ${resize((w) => courbeComparee(D, w, {depuis: "2019-01-01", dernier: true, fins, aria, ...o}))}
-  </figure>` : html`<span></span>`;
-const pictoAncien = picto("ancien", {taille: 52}), pictoNeuf = picto("neuf", {taille: 52});
-const courbeAncien = colonne(comp.ancien, comp.ancien && finsAncien(comp.ancien),
-  `Ventes de logements anciens sur douze mois, et prévision jusqu'à ${comp.ancien?.bout.label}`, {jusqua: comp.ancien?.bout.date, reperes: false, dernierDx: 0});
-const courbeNeuf = colonne(comp.chantiers, comp.chantiers && finsChantiers(comp.chantiers),
-  `Logements mis en chantier sur douze mois, prévision jusqu'à ${comp.chantiers?.fin.label}, et chiffre de la FFB`, {repereMarge: true, dernierDx: -10});
+// Le réalisé depuis 2003 (2015 sur téléphone) puis la prévision, jusqu'à l'échéance du titre.
+// Des APERÇUS : le chiffre et les phrases disent déjà tout, et c'est eux que lisent les robots.
+const A = comp.ancien, C = comp.chantiers;
+const courbeAncien = A ? resize((w) => courbePleine(A, w, {haut: 180, auMilieu: true,
+  fin: {date: A.bout.date, libelle: A.bout.label},
+  sous: A.bout.v_oat == null ? [] : [`${mille(A.bout.v_oat, 10000)} si le`, "crédit suit l'OAT"],
+  aria: `Ventes de logements anciens sur douze mois, et prévision jusqu'à ${A.bout.label}`})) : html`<span></span>`;
+const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: w < 900 ? undefined : Math.min(680, w * 0.53),
+  fin: {date: C.fin.date, libelle: C.fin.mois},
+  aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${C.fin.label}, et chiffre de la FFB`})) : html`<span></span>`;
 ```
 
 ```js
-// --- Quatre cases : le prix de l'ancien, le crédit, le non résidentiel, la rénovation ----
+// --- Quatre grands chiffres : le prix de l'ancien, le crédit, le non résidentiel, la rénovation ----
 // Les mêmes chiffres que la Synthèse et la page Ancien, une phrase chacun (comparaisons.json,
-// page_comparaisons._cases). Le prix en petit : le site suit des volumes (2026-12-22).
-display(html`<div class="hm-cases">${comp.cases.map(caseMarche)}</div>`);
+// page_comparaisons._cases).
+display(html`<div class="hm-grands">${comp.cases.map(caseMarche)}</div>`);
 ```
 
 ```js
@@ -114,21 +119,25 @@ const valeursVentes = new Map(carteDep.departements.map((d) => [d.code,
   {nom: d.nom, couvert: d.couvert, v: d.v[iVentes], p: d.p[iVentes]}]));
 const renseignes = [...valeursVentes.values()].filter((d) => d.v != null);
 const enHausse = renseignes.filter((d) => d.v > 0).length;
+// La légende se lit à gauche, sous le constat ; la carte garde toute sa colonne.
+const legendeVentes = iVentes < 0 ? html`<span></span>` : carteDepartements({geo: geoDep, valeurs: valeursVentes,
+  mesure: mesureVentes, width: 420, seuils: mesureVentes.seuils}).querySelector(".hm-carte-legende");
 ```
 
 <div class="hm-dep-panneau" id="departement">
 <div class="hm-dep">
   ${iVentes >= 0 ? html`<p class="hm-dep-constat">Les ventes progressent sur un an dans
   ${enHausse} départements sur ${renseignes.length}.</p>` : ""}
+  ${legendeVentes}
+  ${iVentes >= 0 ? html`<p class="hm-dep-source">${mesureVentes.periode} · ${mesureVentes.source}</p>` : ""}
   ${rechercheDep}
   <p class="hm-dep-aide">Prix au m², ventes et construction, pour chacun des 101 départements,
   comparables entre eux sur la <a href="/carte">carte des départements</a>.</p>
 </div>
 <figure class="hm-dep-carte">
   ${iVentes >= 0 ? resize((w) => carteDepartements({geo: geoDep, valeurs: valeursVentes,
-    mesure: mesureVentes, width: Math.min(w, 520), seuils: mesureVentes.seuils,
+    mesure: mesureVentes, width: Math.min(w, 760), seuils: mesureVentes.seuils,
     etiquettesEncarts: false})) : ""}
-  ${iVentes >= 0 ? html`<figcaption>${mesureVentes.label} · ${mesureVentes.periode} · ${mesureVentes.source}</figcaption>` : ""}
 </figure>
 </div>
 
@@ -140,27 +149,17 @@ const enHausse = renseignes.filter((d) => d.v > 0).length;
 <!-- hm:erreur:fin -->
 <p>Chaque prévision est archivée le jour même, puis comparée au réel, y compris là où elle
 échoue ; <!-- hm:bascule — régénéré par web/export/accueil.py -->rejoué sur le passé, le modèle bat une prévision naïve dès le premier mois ; en direct, il ne l'a pas encore fait<!-- hm:bascule:fin -->.</p>
-</div>
-<div>
-<h2>D'où viennent les chiffres</h2>
-<p>INSEE, SDES, DGFiP, IGEDD, Banque de France, BCE et OCDE, relus chaque lundi par un
+<p class="hm-sources-courtes">INSEE, SDES, DGFiP, IGEDD, Banque de France, BCE et OCDE, relus chaque lundi par un
 script versionné. Rien n'est acheté ; les rares repères extérieurs sont relevés à la main,
 sourcés et datés. Tout se <a href="/telecharger">télécharge</a>, et la
 <a href="/a-propos">méthode</a> est publiée.</p>
 </div>
-</div>
+<div>
 
 <!-- L'ancre « revenir » est celle des liens du flux RSS (scripts/postbuild.mjs) : elle
      est posée en dur pour survivre au libellé. -->
 
-```js
-import {blocLettre} from "./components/lettre.js";
-display(blocLettre());
-```
-
-<!-- L'ancre « revenir » est celle du flux RSS. -->
-
-## <span id="revenir"></span>Ce qui a changé récemment
+## <span id="revenir"></span>Ce qui a changé
 
 ```js
 // --- Le journal des changements --------------------------------------------------------
@@ -198,3 +197,11 @@ const prochainLundi = (() => {
   <a class="hm-shortcut" href="/fiche">Fiche du mois</a>
   <a class="hm-shortcut" href="/contact">Me contacter</a>
 </div>
+
+</div>
+</div>
+
+```js
+import {blocLettre} from "./components/lettre.js";
+display(blocLettre());
+```
