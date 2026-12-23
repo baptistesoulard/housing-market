@@ -1788,3 +1788,10 @@ l'accueil de A et la Synthèse de B. Les autres pages ne sont pas concernées.
 - **Navigation** : ces deux pages passent à un menu horizontal sur ordinateur, posé au build ;
   sur téléphone, la barre et le bouton « Menu » restent.
 - Aucune bibliothèque ajoutée : SVG et CSS du site, animations coupées si le visiteur le demande.
+
+## 2026-12-23 — La Synthèse s'ouvre sur « Suit les taux de marché »
+
+Demande de Baptiste. Le titre de la page (« le crédit devrait renchérir ») et le tableau disent
+ainsi la même chose. L'ancien s'y lit donc d'abord au scénario, alors que la prévision archivée et
+jugée reste celle à crédit inchangé : la note au-dessus du tableau le dit, la prévision centrale
+reste tracée en filigrane, et l'accueil donne les deux en un chiffre.

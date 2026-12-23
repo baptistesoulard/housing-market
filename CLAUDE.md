@@ -445,8 +445,9 @@ Détail et mesures : journal 06.
   jamais à moitié vrai), puis une ligne par marché dans l'ordre crédit, ancien, neuf, non
   résidentiel, rénovation : valeur, évolution sur un an, écart à la normale 2010-19, courbe, et la
   suite (la nôtre en brique, les autres en gris avec lien vers la source). Trois commandes : le
-  chemin du crédit, la période, le mois (curseur partagé par les cinq courbes). Le choix de crédit
-  ne joue que sur le crédit et l'ancien, et le SCÉNARIO n'a pas de fourchette : la page le dit.
+  chemin du crédit, la période, le mois (curseur partagé par les cinq courbes). La page s'ouvre
+  sur « Suit les taux de marché » (choix de Baptiste, 2026-12-23), la prévision centrale restant en
+  filigrane. Le choix de crédit ne joue que sur le crédit et l'ancien, et le SCÉNARIO n'a pas de fourchette : la page le dit.
   Le neuf s'y lit en MISES EN CHANTIER, évolution sur un an, parce que la FFB en prévoit ; la
   rénovation est un solde d'opinion de l'INSEE : ses écarts sont des points, jamais des
   pourcentages. Le chapeau statique, dessous, sert de mode de lecture. Puis nos prévisions face à

@@ -34,7 +34,9 @@ export function tableauMarches(T) {
   const finX = Math.max(...lignes.map((m) => m.i0 + m.v.length - 1 + (m.prevision?.c.length ?? 0)));
   const debut = Math.min(...lignes.map((m) => m.i0));
   const commun = Math.min(...lignes.map((m) => m.i0 + m.v.length - 1));
-  const etat = {depuis: 1, suit: 0, w: 0, mois: null};
+  // Le crédit qui suit les taux de marché s'affiche d'abord (choix de Baptiste, 2026-12-23).
+  const suitDabord = T.choix ? 1 : 0;
+  const etat = {depuis: 1, suit: suitDabord, w: suitDabord, mois: null};
   const x0 = () => [Math.max(debut, finX - 12 * 6), Math.max(debut, finX - 12 * 11), debut][etat.depuis];
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   // --- une ligne : ses éléments, créés une fois, mis à jour ensuite
@@ -134,11 +136,11 @@ export function tableauMarches(T) {
   const curseur = html`<input type="range" id="hm-tb-curseur" max=${dernier} step="1" oninput=${(e) => choisir(+e.target.value)}>`;
   const lu = html`<b></b>`;
   const retour = html`<button type="button" class="hm-tb-retour" onclick=${() => choisir(null)}>Dernier mois</button>`;
-  const note = html`<p class="hm-tb-note" hidden>Ce choix ne joue que sur le crédit et les ventes anciennes. C'est un scénario, sans fourchette&nbsp;: notre prévision garde le crédit à son niveau actuel.</p>`;
+  const note = html`<p class="hm-tb-note" hidden>Ce choix ne joue que sur le crédit et les ventes anciennes. Le crédit qui suit les taux de marché est un scénario, sans fourchette&nbsp;; notre prévision, elle, garde le crédit à son niveau actuel.</p>`;
   const tete = (t, cls = "") => html`<div role="columnheader" class=${cls}>${t}</div>`;
   const el = html`<div class="hm-tb">
     <div class="hm-tb-commandes">
-      ${T.choix ? groupe("Si le crédit", T.choix, 0, suivre) : ""}
+      ${T.choix ? groupe("Si le crédit", T.choix, suitDabord, suivre) : ""}
       ${groupe("Période", ["5 ans", "10 ans", "Depuis 2003"], 1, (i) => { etat.depuis = i; etat.mois = null; dessiner(); })}
       <div class="hm-tb-choix hm-tb-curseur"><label for="hm-tb-curseur">Mois&nbsp;: ${lu}</label>${curseur}${retour}</div>
     </div>
