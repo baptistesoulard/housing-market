@@ -46,7 +46,7 @@ courbe a son échelle, qui ne part pas de zéro.</p>
 
 ```js
 // Ce que nous prévoyons, ce que d'autres attendent : titres, textes et sources de comparaisons.json.
-if (comp.ancien || comp.chantiers) display(faceAuxAutres(comp, resize));
+if (comp.ancien || comp.chantiers) display(faceAuxAutres(comp, resize, tab));
 ```
 
 ```js

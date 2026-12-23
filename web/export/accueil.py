@@ -322,9 +322,7 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
             tete = f"de ventes de logements anciens d'ici {bout['label']}"
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
         lignes += _bande("ancien", chiffre, tete, comp.get("accueil_ancien"),
-                         "D'où vient la prévision des ventes", "/previsions", [
-                             '<p class="hm-tete-note">Cumuls sur douze mois. La teinte mesure l\'écart à la '
-                             "moyenne 2010-19 ; les axes ne partent pas de zéro.</p>", *repli])
+                         "D'où vient la prévision des ventes", "/previsions", repli)
     else:
         lignes += ['<div class="hm-reponse hm-reponse--seule">', ACTIONS_SANS_CHIFFRE, *repli, "</div>"]
     C = comp.get("chantiers")
@@ -351,8 +349,8 @@ def _bande(marche: str, chiffre: str, tete: str, phrase: str | None, lien: str, 
             f'<div class="hm-tete-courbe">${{courbe{marche.capitalize()}}}</div>',
             '<div class="hm-tete-notes">',
             f"<p>{trajet}</p>" if trajet else "", f"<p>{nuance}</p>" if nuance else "",
-            f'<div><p><a class="hm-lien-fort" href="{vers}">{lien}</a></p>', *suite, "</div>",
-            "</div>", "</div>"]
+            f'<p><a class="hm-lien-fort" href="{vers}">{lien}</a></p>', "</div>",
+            *(['<div class="hm-tete-suite">', *suite, "</div>"] if any(suite) else []), "</div>"]
 
 
 def rendu(previsions: dict, archive: dict, synthese: dict | None = None,

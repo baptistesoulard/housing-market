@@ -5,7 +5,7 @@
 import {html, svg} from "npm:htl";
 import {fmtMonthFR, picto} from "./hm.js";
 import {mille, avecSources} from "./comparaisons.js";
-import {donnees, ui} from "./theme.js";
+import {donnees, ui, brand} from "./theme.js";
 
 const NB = "\u00a0";
 const rang = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1;
@@ -26,6 +26,15 @@ const LECTURE = {
   renovation: {format: (v) => (v < 0 && Math.round(v) ? "−" : "") + nombre(v, 0), an: (a, b) => points(a - b), ecart: (a, n) => points(a - n)}};
 
 const H = 112, M = {l: 4, r: 8, t: 8, b: 22};
+
+const FLECHE = {porteur: "↗", reprise: "↗", stable: "→", repli: "↘"};
+/** Le verdict en toutes lettres ; la couleur et la flèche le doublent, ne le remplacent jamais. */
+function etiquetteVerdict(v, raison = true) {
+  if (!v) return [html`<span class="hm-verdict hm-verdict--aucun">Sans verdict</span>`];
+  const fleche = v.mot === "Défavorable" ? "↗" : v.mot === "Favorable" ? "↘" : FLECHE[v.ton];
+  return [html`<span class=${`hm-verdict hm-verdict--${v.ton}`}>${v.mot} <i aria-hidden="true">${fleche}</i></span>`,
+    ...(raison ? [html`<small>${v.raison}</small>`] : [])];
+}
 
 /** Le tableau et ses commandes. */
 export function tableauMarches(T) {
@@ -60,11 +69,11 @@ export function tableauMarches(T) {
     v.cadre.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons) viser(e); });
     v.cadre.addEventListener("pointerdown", viser);
     v.cadre.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") choisir(null); });
+    v.verdict = html`<div role="cell" class="hm-tb-verdict"></div>`;
     v.el = html`<div role="row" class="hm-tb-ligne">
       <div role="cell" class="hm-tb-nom">${picto(m.cle, {taille: 44}) ?? ""}<div><h2><a href=${`.${m.lien.path}`}>${m.nom}</a></h2><small>${m.unite}</small></div></div>
-      ${v.val}
-      <div role="cell" class="hm-tb-var"><span class="hm-tb-tel">sur un an&nbsp;: </span>${v.an}</div>
-      <div role="cell" class="hm-tb-var"><span class="hm-tb-tel">face à la normale&nbsp;: </span>${v.ec}</div>
+      ${v.verdict}${v.val}
+      <div role="cell" class="hm-tb-var"><div>${v.an}<small>sur un an</small></div><div>${v.ec}<small>face à la normale</small></div></div>
       ${v.cadre}
       <div role="cell" class=${`hm-tb-suite${m.prevision ? "" : " hm-tb-suite--sans"}`}>${v.suite}
         ${m.autres.map((a) => html`<span><a href=${a.url}>${a.court}</a>&nbsp;: ${a.texte}</span>`)}</div></div>`;
@@ -104,6 +113,7 @@ export function tableauMarches(T) {
       if (y != null) { v.rond.setAttribute("cx", X(m.i0 + j)); v.rond.setAttribute("cy", Y(y)); }
       v.fil.setAttribute("d", etat.mois == null ? "" : `M${X(m.i0 + j)},${M.t}V${H - M.b}`);
       v.suite.textContent = m.suite[etat.suit];
+      v.verdict.replaceChildren(...etiquetteVerdict(m.verdict?.[etat.suit]));
     }
     curseur.min = a0; curseur.value = jour;
     curseur.setAttribute("aria-valuetext", nomMois(jour));
@@ -146,49 +156,60 @@ export function tableauMarches(T) {
     </div>
     ${note}
     <div role="table" aria-label="Les cinq marchés, au même mois" class="hm-tb-table">
-      <div role="row" class="hm-tb-ligne hm-tb-tete">${tete("Marché")}${enTete}${tete("Sur un an", "d")}${tete("Face à la normale", "d")}${tete("Évolution et prévision")}${tete("Et ensuite")}</div>
-      ${vues.map((v) => v.el)}</div></div>`;
+      <div role="row" class="hm-tb-ligne hm-tb-tete">${tete("Marché")}${tete("Verdict")}${enTete}${tete("Écarts", "d")}${tete("Évolution et prévision")}${tete("Ce qui est attendu")}</div>
+      ${vues.map((v) => v.el)}</div>
+    <p class="hm-tb-regle"><b>Le verdict regarde devant.</b> En repli&nbsp;: plus de 2&nbsp;% de baisse prévue. Porteur&nbsp;: pas de baisse prévue, et un marché à sa normale 2010-19 ou au-dessus. En reprise&nbsp;: plus de 2&nbsp;% de hausse prévue, depuis un niveau bas. Stable&nbsp;: ni l'un ni l'autre, à un niveau bas. Le crédit est défavorable quand le taux dépasse sa normale sans devoir redescendre. Là où le Baromètre ne prévoit pas, le verdict lit la prévision de la FFB.</p></div>`;
   new ResizeObserver(redessiner).observe(el);
   dessiner();
   return el;
 }
 
-/** Notre prévision (rond plein), sa fourchette, notre scénario (rond creux) et les autres (carrés gris). */
-function etendue({lo, hi, v, scenario, autres, aria}, w) {
-  const H = 118, y = 52, vals = [lo, hi, v, ...autres.map((a) => a.v), ...(scenario ? [scenario] : [])];
-  const mn = Math.min(...vals), mx = Math.max(...vals), m = (mx - mn) * 0.12, X = (z) => 14 + (z - mn + m) / (mx - mn + 2 * m) * (w - 28);
-  const t = (x, yy, s, o = {}) => svg`<text x=${x} y=${yy} fill=${o.c ?? ui.muted} font-size=${o.z ?? 13} font-weight=${o.w ?? 400} text-anchor=${o.a ?? "middle"}>${s}</text>`;
-  const pas = [10000, 20000, 25000, 50000, 100000, 200000].find((p) => (mx - mn + 2 * m) / p <= Math.max(3, w / 95)) ?? 200000;
-  const grad = [];
-  for (let z = Math.ceil((mn - m) / pas) * pas; z <= mx + m; z += pas) if (X(z) > 26 && X(z) < w - 26) grad.push(z);
-  // Prévision et scénario proches : chaque chiffre s'écarte de son côté.
-  const pres = scenario != null && Math.abs(X(v) - X(scenario)) < 74, gauche = scenario != null && scenario < v;
-  // Les noms des autres sous leur carré ; deux carrés trop proches : le second nom part vers la droite.
-  const tri = [...autres].sort((a, b) => a.v - b.v);
+const ecartPct = (v, a) => `${signe((v / a - 1) * 100, 0)}${NB}%`;
+
+/** Une ligne par chiffre, sur la même échelle : la normale et aujourd'hui, puis fin d'année
+ *  prochaine. Deux verticales prolongent les deux repères à travers toutes les lignes. */
+function reperes({lignes, normale, jour, aria}, w) {
+  const tel = w < 460, L = tel ? 118 : 168, R = tel ? 112 : 138, h = 34, T = 8, H = T + lignes.length * h + 8, n = tel ? 13 : 15;
+  const vals = [normale, ...lignes.flatMap((l) => [l.v, l.lo ?? l.v, l.hi ?? l.v])];
+  const mn = Math.min(...vals), mx = Math.max(...vals), m = (mx - mn) * 0.06;
+  const X = (v) => L + (v - mn + m) / (mx - mn + 2 * m) * (w - L - R), Y = (i) => T + i * h + h / 2;
+  const t = (x, y, s, o = {}) => svg`<text x=${x} y=${y} fill=${o.c ?? brand.ink} font-size=${o.z ?? n} font-weight=${o.w ?? 400} text-anchor=${o.a ?? "start"}>${s}</text>`;
+  const bas = H - 8;
   return svg`<svg viewBox=${`0 0 ${w} ${H}`} width=${w} height=${H} role="img" aria-label=${aria}>
-    <line x1="4" x2=${w - 4} y1=${y} y2=${y} stroke=${ui.border}></line>
-    <rect x=${X(lo)} y=${y - 11} width=${X(hi) - X(lo)} height="22" fill=${donnees.prevision} opacity="0.2"></rect>
-    ${grad.map((z) => svg`<line x1=${X(z)} x2=${X(z)} y1="90" y2="95" stroke=${donnees.comparaison}></line>${t(X(z), 110, mille(z))}`)}
-    ${tri.map((a, i) => svg`<rect x=${X(a.v) - 6} y=${y - 6} width="12" height="12" fill="#fff" stroke=${ui.muted} stroke-width="2"></rect>
-      ${t(X(a.v), y + 27, a.court, {w: 600, a: i && X(a.v) - X(tri[i - 1].v) < 56 ? "start" : "middle"})}`)}
-    ${scenario == null ? "" : svg`<circle cx=${X(scenario)} cy=${y} r="6.5" fill="#fff" stroke=${donnees.prevision} stroke-width="2"></circle>
-      ${t(X(scenario) + (pres ? (gauche ? 4 : -4) : 0), 28, mille(scenario, 10000), {c: "#A3360F", w: 700, z: 15, a: pres ? (gauche ? "end" : "start") : "middle"})}`}
-    <circle cx=${X(v)} cy=${y} r="7.5" fill=${donnees.prevision}></circle>
-    ${t(X(v) + (pres ? (gauche ? -4 : 4) : 0), 28, mille(v), {c: "#A3360F", w: 700, z: 15, a: pres ? (gauche ? "start" : "end") : "middle"})}</svg>`;
+    <line x1=${X(normale)} x2=${X(normale)} y1=${Y(0)} y2=${bas} stroke=${ui.muted} stroke-width="1.5" stroke-dasharray="2 4"></line>
+    <line x1=${X(jour)} x2=${X(jour)} y1=${Y(1)} y2=${bas} stroke=${donnees.realise} stroke-width="1.5"></line>
+    ${lignes.map((l, i) => svg`
+      ${i ? svg`<line x1="0" x2=${w} y1=${Y(i) - h / 2} y2=${Y(i) - h / 2} stroke=${l.debut ? brand.ink : ui.borderLight}></line>` : ""}
+      ${t(0, Y(i) + 5, l.nom, {w: l.fort ? 600 : 400})}
+      ${l.lo == null ? "" : svg`<rect x=${X(l.lo)} y=${Y(i) - 8} width=${X(l.hi) - X(l.lo)} height="16" fill=${donnees.prevision} opacity="0.2"></rect>`}
+      ${l.genre === "normale" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="5.5" fill="#fff" stroke=${ui.muted} stroke-width="2"></circle>`
+        : l.genre === "jour" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="7" fill=${donnees.realise}></circle>`
+        : l.genre === "scenario" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="6.5" fill="#fff" stroke=${donnees.prevision} stroke-width="2.5"></circle>`
+        : l.genre === "nous" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="7.5" fill=${donnees.prevision}></circle>`
+        : svg`<rect x=${X(l.v) - 6} y=${Y(i) - 6} width="12" height="12" fill="#fff" stroke=${ui.muted} stroke-width="2"></rect>`}
+      ${t(w - (tel ? 46 : 56), Y(i) + 5, mille(l.v, l.genre === "scenario" ? 10000 : 1000), {a: "end", w: 600, c: ["nous", "scenario"].includes(l.genre) ? "#A3360F" : brand.ink})}
+      ${l.genre === "jour" ? "" : t(w, Y(i) + 5, ecartPct(l.v, jour), {a: "end", c: ui.muted})}`)}</svg>`;
 }
 
-const autres = (D) => (D.reperes ?? []).map((r) => ({court: r.court, v: (r.lo + r.hi) / 2}));
-
-/** Deux cartes : l'ancien et les chantiers, nos prévisions face à celles des autres. */
-export function faceAuxAutres(comp, resize) {
-  const A = comp.ancien, C = comp.chantiers;
-  const carte = (sur, D, donneesAxe, legende, vers, lien) => html`<div class="hm-tb-carte"><p class="hm-face-sur">${sur}</p><h3>${D.titre_carte}</h3>
-    ${resize((w) => etendue(donneesAxe, w))}
-    <p class="hm-tb-legende">${legende}</p>${avecSources(D.texte_carte, D.reperes)}<a class="hm-lien-fort" href=${vers}>${lien}</a></div>`;
+/** Deux cartes : l'ancien et les chantiers, aujourd'hui et la normale, puis nos prévisions face
+ *  à celles des autres. `T` : synthese_tableau.json, pour les normales et les verdicts. */
+export function faceAuxAutres(comp, resize, T) {
+  const A = comp.ancien, C = comp.chantiers, ligne = (cle) => T.lignes.find((l) => l.cle === cle);
+  const autres = (D) => (D.reperes ?? []).map((r) => ({nom: `${r.court}, ${r.annee}`, v: (r.lo + r.hi) / 2, genre: "autre"}));
+  const carte = (cle, sur, D, nous, vers, lien) => {
+    const m = ligne(cle), normale = m.normale * 1000, jour = D.depart.v;
+    const lignes = [{nom: "Normale 2010-19", v: normale, genre: "normale"}, {nom: "Aujourd'hui", v: jour, genre: "jour", fort: true}, ...nous, ...autres(D)];
+    lignes[2].debut = true;
+    return html`<div class="hm-tb-carte"><p class="hm-face-sur">${sur}</p>
+      <div class="hm-tb-carte-tete"><h3>${D.titre_carte}</h3>${etiquetteVerdict(m.verdict?.[T.choix ? 1 : 0], false)}</div>
+      <p class="hm-tb-colonne">écart avec aujourd'hui</p>
+      ${resize((w) => reperes({lignes, normale, jour, aria: `${sur} : normale, aujourd'hui, prévision du Baromètre et autres prévisionnistes`}, w))}
+      ${avecSources(D.texte_carte, D.reperes)}<a class="hm-lien-fort" href=${vers}>${lien}</a></div>`;
+  };
+  const nousA = A && [{nom: A.bout.v_oat == null ? "Baromètre, " + A.bout.label : "Si le crédit reste", ...A.bout, genre: "nous", fort: true},
+    ...(A.bout.v_oat == null ? [] : [{nom: "S'il suit les taux", v: A.bout.v_oat, genre: "scenario", fort: true}])];
   return html`<section class="hm-tb-face"><h2>${comp.titre_section}</h2><div>
-    ${A ? carte("Logement ancien, ventes sur un an", A, {...A.bout, scenario: A.bout.v_oat, autres: autres(A), aria: `Ventes anciennes, ${A.bout.label} : prévision du Baromètre, sa fourchette et les chiffres des autres prévisionnistes`},
-      `Rond plein : notre prévision, et sa fourchette.${A.bout.v_oat == null ? "" : " Rond creux : le scénario où le crédit suit les taux de marché."} Carrés : les autres.`, "./previsions", "Voir la prévision des ventes") : ""}
-    ${C ? carte("Logement neuf, mises en chantier sur un an", C, {...C.fin, autres: autres(C), aria: `Mises en chantier, ${C.fin.mois} : prévision du Baromètre, sa fourchette et le chiffre de la FFB`},
-      "Rond plein : notre prévision, et sa fourchette. Carré : la FFB.", "./previsions-comparees", "Comparer les prévisions") : ""}
-  </div></section>`;
+    ${A ? carte("ancien", "Logement ancien, ventes sur un an", A, nousA, "./previsions", "Voir la prévision des ventes") : ""}
+    ${C ? carte("neuf", "Logement neuf, mises en chantier sur un an", C, [{nom: `Baromètre, fin ${C.fin.date.slice(0, 4)}`, ...C.fin, genre: "nous", fort: true}], "./previsions-comparees", "Comparer les prévisions") : ""}
+  </div><p class="hm-tb-legende">Rond noir&nbsp;: aujourd'hui. Trait pointillé&nbsp;: la normale. En brique&nbsp;: le Baromètre et sa fourchette, huit fois sur dix&nbsp;; rond creux&nbsp;: un scénario, sans fourchette. Carrés gris&nbsp;: les autres prévisionnistes.</p></section>`;
 }

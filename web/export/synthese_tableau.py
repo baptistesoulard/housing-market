@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from synthese_cadrans import _fr, _serie
+from synthese_cadrans import _fr, _serie, _signe
 
 #: Les courbes commencent ici : la première année commune aux cinq marchés.
 DEBUT = "2003-01-01"
@@ -106,6 +106,53 @@ def _suite(cle: str, c: dict, comp: dict) -> list[str]:
     return [p["fiche"]] * 2
 
 
+#: Sous ces seuils, un mouvement ou un écart ne compte pas.
+SEUIL_PCT, SEUIL_PT = 2.0, 0.25
+
+
+def verdict(prevu: float | None, ecart: float) -> dict | None:
+    """Le verdict d'un marché de volumes. `prevu` : évolution attendue, en % ; `ecart` : niveau
+    d'aujourd'hui face à la normale, en %. Le sens prévu passe avant le niveau."""
+    if prevu is None:
+        return None
+    if prevu < -SEUIL_PCT:
+        return {"mot": "En repli", "ton": "repli"}
+    if ecart >= -SEUIL_PCT:
+        return {"mot": "Porteur", "ton": "porteur"}
+    if prevu > SEUIL_PCT:
+        return {"mot": "En reprise", "ton": "reprise"}
+    return {"mot": "Stable", "ton": "stable"}
+
+
+def verdict_credit(prevu: float, ecart: float) -> dict:
+    """Un taux au-dessus de sa normale freine l'activité, sauf s'il redescend."""
+    if ecart > SEUIL_PT and prevu >= -SEUIL_PT:
+        return {"mot": "Défavorable", "ton": "repli"}
+    if ecart < -SEUIL_PT and prevu <= SEUIL_PT:
+        return {"mot": "Favorable", "ton": "porteur"}
+    return {"mot": "Neutre", "ton": "stable"}
+
+
+def _verdicts(cle: str, serie: list, normale: float, comp: dict, credit: dict | None, ffb: dict) -> list:
+    """[crédit inchangé, crédit suivant les taux] : {mot, ton, raison}, ou None."""
+    v = serie[-1]
+    if cle == "credit":
+        bout = credit["o"][-1] if credit else v
+        return [{**verdict_credit(0, v - normale), "raison": "taux inchangé"},
+                {**verdict_credit(bout - v, v - normale), "raison": f"{_signe(bout - v, 1, NB + 'pt')} attendu"}]
+    if cle in ("ancien", "neuf"):
+        b = comp["ancien"]["bout"] if cle == "ancien" else comp["chantiers"]["fin"]
+        quand = b["quand"] if cle == "ancien" else b["mois"]
+        pcts = [b["pct"], b["pct"] if b.get("pct_oat") is None else b["pct_oat"]]
+        return [{**verdict(p, (v / normale - 1) * 100),
+                 "raison": f"{_signe(p, 0, NB + '%')} prévu, {quand}"} for p in pcts]
+    p = ffb.get(cle)
+    if p is None:
+        return [None, None]
+    ecart = (v / normale - 1) * 100 if cle == "locaux" else v - normale
+    return [{**verdict(p, ecart), "raison": f"{_signe(p, 1, NB + '%').replace(',0', '')} selon la FFB"}] * 2
+
+
 def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> dict:
     A, C = comparaisons.get("ancien"), comparaisons.get("chantiers")
     series = {
@@ -119,6 +166,8 @@ def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> 
                              if r["value"] is not None),
     }
     projete = ((macro.get("cartes") or {}).get("courbe") or {}).get("projete") or []
+    # Sans prévision du Baromètre, le verdict lit celle de la FFB et le dit.
+    ffb = {m["cle"]: m["evolution_pct"] for r in (C or {}).get("reperes", []) for m in r.get("marches", []) if m.get("cle")}
     lignes = []
     for c in cadrans["cadrans"]:
         cle, serie = c["cle"], series.get(c["cle"])
@@ -129,6 +178,7 @@ def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> 
                      else _chantiers(C) if cle == "neuf" else None)
         lignes.append({"cle": cle, "nom": c["nom"], "lien": c["lien"], "unite": c["note"],
                        "debut": debut, "v": v, "normale": c["normale"], "prevision": prevision,
+                       "verdict": _verdicts(cle, v, c["normale"], comparaisons, _credit(projete, v[-1]), ffb),
                        "suite": [_insecable(t) for t in _suite(cle, c, comparaisons)],
                        "autres": [{k: r[k] for k in ("court", "url", "texte")} for r in c.get("autres") or []]
                                  if cle != "credit" else _autres_credit(macro.get("autres_taux"))})

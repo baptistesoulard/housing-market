@@ -7,7 +7,6 @@ toc: false
 import {caseMarche, carteDepartements} from "./components/hm.js";
 import {rechercheDepartement} from "./components/departement.js";
 import {courbePleine} from "./components/courbe-pleine.js";
-import {mille} from "./components/comparaisons.js";
 const data = await FileAttachment("./data/synthese.json").json();
 const comp = await FileAttachment("./data/comparaisons.json").json();
 ```
@@ -51,14 +50,14 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-tete-notes">
 <p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui.</p>
 <p><strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.</p>
-<div><p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
-<p class="hm-tete-note">Cumuls sur douze mois. La teinte mesure l'écart à la moyenne 2010-19 ; les axes ne partent pas de zéro.</p>
+<p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
+</div>
+<div class="hm-tete-suite">
 <details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
 <p>Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
-</div>
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
@@ -67,8 +66,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-tete-notes">
 <p>De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision.</p>
 <p><strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
-<div><p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
-</div>
+<p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
 </div>
 </div>
 <!-- hm:reponse:fin -->
@@ -78,14 +76,16 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 
 ```js
 // --- Les deux courbes de la réponse ----------------------------------------------------
-// Le réalisé depuis 2003 (2015 sur téléphone) puis la prévision, jusqu'à l'échéance du titre.
+// Dix ans de réalisé (sept sur téléphone) puis la prévision, jusqu'à l'échéance du titre.
 // Des APERÇUS : le chiffre et les phrases disent déjà tout, et c'est eux que lisent les robots.
 const A = comp.ancien, C = comp.chantiers;
-const courbeAncien = A ? resize((w) => courbePleine(A, w, {haut: 180, auMilieu: true,
+const hauteur = (w) => w < 640 ? 340 : Math.max(330, Math.min(440, innerHeight - 470));
+const courbeAncien = A ? resize((w) => courbePleine(A, w, {hauteur: hauteur(w),
+  titre: "Ventes de logements anciens en France, total des douze derniers mois",
   fin: {date: A.bout.date, libelle: A.bout.label},
-  sous: A.bout.v_oat == null ? [] : [`${mille(A.bout.v_oat, 10000)} si le`, "crédit suit l'OAT"],
   aria: `Ventes de logements anciens sur douze mois, et prévision jusqu'à ${A.bout.label}`})) : html`<span></span>`;
-const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: w < 900 ? undefined : Math.min(680, w * 0.53),
+const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: hauteur(w),
+  titre: "Logements mis en chantier en France, total des douze derniers mois",
   fin: {date: C.fin.date, libelle: C.fin.mois},
   aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${C.fin.label}, et chiffre de la FFB`})) : html`<span></span>`;
 ```
