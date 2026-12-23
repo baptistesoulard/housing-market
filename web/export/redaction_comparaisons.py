@@ -262,11 +262,13 @@ def phrase_accueil_ancien(depart: float, bout: dict, credit: str) -> str:
     """Sous le titre de l'accueil : les niveaux et l'hypothèse de crédit qui les sépare, puis la
     fourchette et ce que vaut le sens annoncé (maquette du 2026-12-22). `bout` : v, v_oat, pct,
     pct_oat, lo, hi, sens."""
-    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"])
-    t = f"Le modèle du site : {a} ventes sur douze mois si le crédit reste à {credit}"
-    if b is not None and round(bout["pct_oat"]) != round(bout["pct"]):
-        t += f", {b} s'il suit les taux de marché"
-    t += f", contre {k(depart)} aujourd'hui."
+    if bout["v_oat"] is not None and round(bout["pct_oat"]) != round(bout["pct"]):
+        # Le titre de l'accueil donne alors le scénario (choix de Baptiste, 2026-12-23) : la phrase
+        # reste sur lui, la fourchette qui suit est celle de la prévision.
+        t = f"{k(bout['v_oat'])} ventes sur douze mois, contre {k(depart)} aujourd'hui."
+    else:
+        t = (f"Le modèle du site : {k(bout['v'])} ventes sur douze mois si le crédit reste à {credit}, "
+             f"contre {k(depart)} aujourd'hui.")
     t += (f" <strong>L'incertitude est plus large : de {k(bout['lo'], 10000)} à "
           f"{k(bout['hi'], 10000)}, huit fois sur dix.</strong>")
     return propre(t + _confiance(depart, bout))
@@ -323,10 +325,16 @@ def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict
     return out
 
 
-def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None, lo: float | None = None,
+def echeance(mois: str) -> str:
+    """« fin 2027 » pour décembre 2027, le mois lui-même sinon."""
+    return mois.replace("décembre ", "fin ", 1) if mois.startswith("décembre ") else mois
+
+
+def phrase_accueil_neuf(depart: float, fin: float, mois: str, lo: float | None = None,
                         hi: float | None = None) -> str:
-    """Le trajet, la limite de la prévision, puis le chiffre de la fédération s'il existe."""
-    t = f"De {k(depart)} à {k(fin)} sur douze mois d'ici fin 2027."
+    """Le trajet jusqu'à l'échéance, puis la fourchette. Le chiffre de la fédération se lit sur
+    le graphique (choix de Baptiste, 2026-12-23)."""
+    t = f"De {k(depart)} à {k(fin)} sur douze mois d'ici {echeance(mois)}."
     if lo is not None and hi is not None:
         t += f" Huit fois sur dix, entre {k(lo, 10000)} et {k(hi, 10000)}."
     return propre(t)

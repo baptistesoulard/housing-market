@@ -338,7 +338,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
     if A:
         out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["bout"], A["credit"]["actuel"])
     if C:
-        out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["fin"]["v"], ffb, C["fin"]["lo"], C["fin"]["hi"])
+        out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["fin"]["v"], C["fin"]["mois"], C["fin"]["lo"], C["fin"]["hi"])
     # ---- la fiche pour comité de direction ---------------------------------------------
     activite = {x.get("cle"): x for x in (out["marches_ffb"] or {}).get("lignes", [])}
     out["cases"] = _cases(par, ancien, activite, ffb)

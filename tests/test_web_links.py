@@ -373,7 +373,13 @@ def test_l_accueil_repond_a_sa_question_sous_le_titre():
     assert titre < reponse < premiere_section
     bout = _json(PREVISIONS.with_name("comparaisons.json"))["ancien"]["bout"]
     tete = src[reponse:premiere_section].replace("\u00a0", " ")
-    assert bout["label"] in tete and bout["couple"].replace("\u00a0", " ") in tete
+    assert bout["label"] in tete
+    if " à " in bout["couple"]:
+        # Le titre donne le scénario et le dit ; la prévision à crédit inchangé reste au repli.
+        assert f"{abs(round(bout['pct_oat']))} %" in tete and "si le crédit suit les taux de marché" in tete
+        assert "À crédit inchangé, la prévision donne" in tete
+    else:
+        assert bout["couple"].replace("\u00a0", " ") in tete
 
 
 def test_la_projection_de_l_accueil_dit_son_sens_et_son_horizon_lecteur():

@@ -32,6 +32,7 @@ from __future__ import annotations
 import os
 
 from reperes import ECARTS_LONGS                # constante datée, sans dépendance
+from redaction_comparaisons import echeance    # « fin 2027 » ou le mois, comme la phrase
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 INDEX = os.path.join(_REPO_ROOT, "web", "observable", "src", "index.md")
@@ -319,9 +320,14 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
         # Les deux chemins de crédit en un seul chiffre (« −8 à −10 % »), s'il y en a deux.
         bout = (comp.get("ancien") or {}).get("bout") or {}
         if " à " in bout.get("couple", ""):
-            chiffre = bout["couple"].replace("\u00a0", " ")
+            # Deux chemins de crédit : le titre donne le scénario et le dit (choix de Baptiste,
+            # 2026-12-23) ; la prévision à crédit inchangé reste dans le repli.
+            chiffre = _signe_pct(bout["pct_oat"]).replace("\u00a0", " ")
             # Échéance insécable : « fin » et « 2027 » ne se séparent pas au retour à la ligne.
-            tete = f"de ventes de logements anciens d'ici {bout['label'].replace(' ', chr(160))}, selon le crédit"
+            tete = (f"de ventes de logements anciens d'ici {bout['label'].replace(' ', chr(160))} "
+                    "si le crédit suit les taux de marché")
+            central = _signe_pct(bout["pct"]).replace("\u00a0", " ")
+            repli[1] = f"<p>À crédit inchangé, la prévision donne {central}. {explication}</p>"
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
         lignes += _bande("ancien", chiffre, tete, comp.get("accueil_ancien"),
                          "D'où vient la prévision des ventes", "/previsions", repli)
@@ -330,8 +336,12 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     C = comp.get("chantiers")
     if C and comp.get("accueil_neuf"):
         v = C["fin"]      # au plus loin que porte la prévision des chantiers
-        chiffre = "Stable"
-        tete = f"{_signe_pct(v['pct'])} de logements mis en chantier d'ici fin 2027"
+        pct = _signe_pct(v["pct"]).replace("\u00a0", " ")
+        quand = echeance(v["mois"])
+        # Sous ±3 %, le mouvement se dit « Stable » et le chiffre passe dessous.
+        chiffre = "Stable" if abs(v["pct"]) < 3 else pct
+        tete = (f"{pct} de logements mis en chantier d'ici {quand}" if chiffre == "Stable"
+                else f"de logements mis en chantier d'ici {quand}")
         lignes += _bande("neuf", chiffre, tete, comp["accueil_neuf"],
                          "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers", [])
     return "\n".join(x for x in lignes if x)

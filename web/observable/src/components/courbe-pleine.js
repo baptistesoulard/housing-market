@@ -21,15 +21,16 @@ export function courbePleine(D, w, o = {}) {
   const normale = moyenne(tout.filter((d) => d.date >= J("2010-01-01") && d.date < J("2020-01-01")).map((d) => d.v));
   const fin = J(o.fin.date), annee0 = fin.getUTCFullYear() - (tel ? 7 : 10);
   const hist = tout.filter((d) => d.date >= J(`${annee0}-01-01`)), der = hist.at(-1);
-  const prev = [{...der, lo: der.v, hi: der.v}, ...D.prevision.map((p) => ({...p, date: J(p.date)})).filter((p) => p.date <= fin)];
-  const bout = prev.at(-1);
-  // Le scénario de crédit, à partir du mois où il se sépare de la prévision.
+  const central = [{...der, lo: der.v, hi: der.v}, ...D.prevision.map((p) => ({...p, date: J(p.date)})).filter((p) => p.date <= fin)];
+  // Avec un scénario de crédit, le dessin ne montre que lui (choix de Baptiste, 2026-12-23) : la
+  // prévision jusqu'au mois où ils se séparent, puis le scénario, sans fourchette puisqu'il n'en a pas.
   const sc = (o.scenario ?? []).map(([d, v]) => ({date: J(d), v})).filter((p) => p.date <= fin);
-  const scBout = sc.at(-1);
-  if (sc.length) { const av = prev.filter((p) => p.date < sc[0].date).at(-1); if (av) sc.unshift(av); }
+  const scenario = sc.length > 0;
+  const prev = scenario ? [...central.filter((p) => p.date < sc[0].date), ...sc] : central;
+  const bout = prev.at(-1);
   const autres = (o.autres ?? []).map((r) => ({...r, v: (r.lo + r.hi) / 2, mois: J(`${r.annee}-12-01`)}));
   // --- échelles : des marges, une graduation tous les 50 000 ou 100 000
-  const vals = [...hist.map((d) => d.v), ...prev.flatMap((d) => [d.lo, d.hi]), ...autres.map((r) => r.v), normale];
+  const vals = [...hist.map((d) => d.v), ...prev.flatMap((d) => (scenario ? [d.v] : [d.lo, d.hi])), ...autres.map((r) => r.v), normale];
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
@@ -58,9 +59,7 @@ export function courbePleine(D, w, o = {}) {
   // Une légende en colonne, reliée à ses points : la valeur en gras, puis qui l'annonce.
   const xb = X(bout.date);
   const legende = [
-    // Avec un scénario de crédit, la légende ne nomme que lui (choix de Baptiste, 2026-12-23) ;
-    // la courbe et sa fourchette restent celles de la prévision.
-    scBout ? {v: scBout.v, qui: "scénario", long: "Baromètre, scénario crédit plus cher", c: C.texte}
+    scenario ? {v: bout.v, qui: "scénario", long: `Baromètre, scénario crédit ${bout.v < central.at(-1).v ? "plus" : "moins"} cher`, c: C.texte}
       : {v: bout.v, qui: "Baromètre", long: "Baromètre", c: C.texte},
     ...autres.map((r) => ({v: r.v, qui: r.court, long: r.court, c: C.gris})),
   ].sort((a, b) => b.v - a.v);
@@ -77,7 +76,7 @@ export function courbePleine(D, w, o = {}) {
   const cadre = svg`<rect y="0" height="26" rx="4" fill=${C.trait}></rect>`, dit = svg`<text y="18" font-size=${T.n} font-weight="600" fill=${C.fond} text-anchor="middle"></text>`;
   const fil = svg`<line y1="26" y2=${H - M.b} stroke=${C.trait}></line>`, rond = svg`<circle r="5.5" stroke=${C.fond} stroke-width="2"></circle>`;
   const lecture = svg`<g visibility="hidden" pointer-events="none">${fil}${rond}${cadre}${dit}</g>`;
-  const points = [...hist.map((d) => ({...d, quoi: ""})), ...prev.slice(1).map((d) => ({...d, quoi: "prévu "}))];
+  const points = [...hist.map((d) => ({...d, quoi: ""})), ...prev.slice(1).map((d) => ({...d, quoi: scenario ? "scénario " : "prévu "}))];
   const lire = (e) => {
     const r = fig.getBoundingClientRect(), x = (e.clientX - r.left) * w / r.width;
     if (x < M.l - 8 || x > xb + 12) { cacher(); return; }
@@ -99,13 +98,13 @@ export function courbePleine(D, w, o = {}) {
       ${tel && (a - annee0) % 2 === 0 ? "" : texte(xa(a) + (a === fin.getUTCFullYear() ? xb - xa(a) : largeurAn) / 2, H - 8, a, {a: "middle", nu: true})}`)}
     <line x1=${M.l} x2=${xb} y1=${Y(normale)} y2=${Y(normale)} stroke=${C.gris} stroke-width="1.5" stroke-dasharray="2 5"></line>
     ${der.v < normale ? texte(X(der.date) - 8, Y(normale) - 8, nomNormale, {a: "end"}) : texte(M.l + 6, Y(normale) + T.n + 5, nomNormale)}
-    ${texte((X(der.date) + xb) / 2, M.t - 14, "Prévision", {a: "middle", w: 600, c: C.texte})}
+    ${texte((X(der.date) + xb) / 2, M.t - 14, scenario ? "Scénario" : "Prévision", {a: "middle", w: 600, c: C.texte})}
     <g class="hm-apparait">
-      <path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
-      <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
-      ${scBout ? svg`<path d=${trace(sc)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
-        <circle cx=${xb} cy=${Y(scBout.v)} r="5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
-      ${scBout ? "" : svg`<circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>`}
+      ${scenario ? svg`<path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
+        <circle cx=${xb} cy=${Y(bout.v)} r="5.5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>`
+      : svg`<path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
+        <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
+        <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>`}
       ${autres.map((r) => svg`<path d=${`M${X(r.mois)},${Y(r.v) - 7}l7,7l-7,7l-7,-7Z`} fill=${C.gris} stroke=${C.fond} stroke-width="1.5"></path>`)}
       ${droite}
       ${texte(xl, haut - (tel ? 24 : 30), o.fin.libelle.replace(/^fin/, "Fin"), {w: 700, z: T.m, c: C.trait})}

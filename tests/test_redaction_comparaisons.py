@@ -98,21 +98,20 @@ def test_l_accueil_dit_l_hypothese_de_credit_avant_les_niveaux():
     b = {"v": 870_128, "pct": -8.1, "v_oat": 855_950, "pct_oat": -9.6, "lo": 770_000, "hi": 960_000,
          "sens": 0.8, "label": "fin 2027"}
     t = R.phrase_accueil_ancien(947_000, b, "3,23 %")
-    assert t.startswith(
-        f"Le modèle du site{NB}: 870{NB}000 ventes sur douze mois si le crédit reste à 3,23{NB}%, "
-        f"856{NB}000 s'il suit les taux de marché, contre 947{NB}000 aujourd'hui.")
+    # Deux chemins : le titre donne le scénario, la phrase reste sur lui.
+    assert t.startswith(f"856{NB}000 ventes sur douze mois, contre 947{NB}000 aujourd'hui.")
     assert f"de 770{NB}000 à 960{NB}000, huit fois sur dix.</strong>" in t
     for seul in ({**b, "v_oat": None, "pct_oat": None}, {**b, "v_oat": 869_000, "pct_oat": -8.2}):
-        assert "taux de marché" not in R.phrase_accueil_ancien(947_000, seul, "3 %")
+        assert R.phrase_accueil_ancien(947_000, seul, "3 %").startswith(f"Le modèle du site{NB}: 870{NB}000")
         assert " ou " not in R.fiche_ancien(seul)
     assert R.fiche_ancien(b).startswith(f"−8 à −10{NB}% d'ici fin 2027, soit 870{NB}000 ou 856{NB}000")
 
 
-def test_l_accueil_du_neuf_dit_la_limite_et_la_ffb():
-    ffb = {"court": "FFB", "lo": 275_000, "evolution_pct": -10.1, "annee": 2027}
-    assert R.phrase_accueil_neuf(320_000, 328_000, ffb).endswith(
-        f"<strong>La FFB attend une rechute{NB}: 275{NB}000 pour l'année 2027.</strong>")
-    assert "FFB" not in R.phrase_accueil_neuf(320_000, 328_000, None)
+def test_l_accueil_du_neuf_dit_l_echeance_et_la_fourchette():
+    t = R.phrase_accueil_neuf(320_000, 328_000, "décembre 2027", 280_000, 370_000)
+    assert t.startswith(f"De 320{NB}000 à 328{NB}000 sur douze mois d'ici fin 2027.")
+    assert "Huit fois sur dix" in t and "FFB" not in t
+    assert "d'ici septembre 2027" in R.phrase_accueil_neuf(320_000, 328_000, "septembre 2027")
 
 
 def test_les_cases_de_l_accueil():

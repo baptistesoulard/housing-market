@@ -45,23 +45,23 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse hm-reponse--ancien">
-<p class="hm-reponse-chiffre"><span class="n">−8 à −10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027, selon le crédit</span></p>
+<p class="hm-reponse-chiffre"><span class="n">−10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027 si le crédit suit les taux de marché</span></p>
 <div class="hm-tete-courbe">${courbeAncien}</div>
 <div class="hm-tete-notes">
-<p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 856 000 s'il suit les taux de marché, contre 947 000 aujourd'hui.</p>
+<p>856 000 ventes sur douze mois, contre 947 000 aujourd'hui.</p>
 <p><strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.</p>
 <p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
 </div>
 <div class="hm-tete-suite">
 <details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
-<p>Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
+<p>À crédit inchangé, la prévision donne −8 %. Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
 <p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
 <p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
-<p class="hm-reponse-chiffre"><span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
+<p class="hm-reponse-chiffre"><span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
 <p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>
@@ -81,8 +81,8 @@ const A = comp.ancien, C = comp.chantiers;
 const hauteur = (w) => w < 640 ? 340 : Math.max(330, Math.min(440, window.innerHeight - 470));
 const courbeAncien = A ? resize((w) => courbePleine(A, w, {hauteur: hauteur(w),
   titre: "Ventes de logements anciens en France, total des douze derniers mois",
-  fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.scenario, autres: A.reperes,
-  aria: `Ventes de logements anciens sur douze mois, et prévision jusqu'à ${A.bout.label}`})) : html`<span></span>`;
+  fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.bout.couple.includes(" à ") ? A.scenario : [], autres: A.reperes,
+  aria: `Ventes de logements anciens sur douze mois, et ${A.bout.couple.includes(" à ") ? "scénario de crédit" : "prévision"} jusqu'à ${A.bout.label}`})) : html`<span></span>`;
 const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: hauteur(w),
   titre: "Logements mis en chantier en France, total des douze derniers mois",
   fin: {date: C.fin.date, libelle: C.fin.mois.replace(/^décembre /, "fin ")},
