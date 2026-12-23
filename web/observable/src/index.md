@@ -45,7 +45,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-hero-corps">
 <!-- hm:reponse:début — régénéré par web/export/accueil.py -->
 <div class="hm-reponse hm-reponse--ancien">
-<p class="hm-reponse-chiffre"><span class="s">Logement ancien</span> <span class="n">−10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027 si le crédit suit les taux de marché</span></p>
+<p class="hm-reponse-chiffre"><span class="s"><a href="/ancien">Logement ancien</a></span> <span class="n">−10 %</span> <span class="l">de ventes de logements anciens d'ici fin 2027 si le crédit suit les taux de marché</span></p>
 <div class="hm-tete-courbe">${courbeAncien}</div>
 <div class="hm-tete-notes">
 <p>856 000 ventes sur douze mois, contre 947 000 aujourd'hui.</p>
@@ -61,7 +61,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
-<p class="hm-reponse-chiffre"><span class="s">Logement neuf</span> <span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
+<p class="hm-reponse-chiffre"><span class="s"><a href="/neuf">Logement neuf</a></span> <span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
 <p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>

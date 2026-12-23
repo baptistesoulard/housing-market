@@ -372,8 +372,9 @@ Détail et mesures : journal 06.
   fourchette du texte se nomme « à crédit inchangé » et la prévision centrale se lit au repli. Quand
   ils coïncident, l'accueil revient à la prévision et sa bande. Les autres pages gardent « −8 à −10 % ».
   Les autres prévisionnistes sont des losanges gris au mois qu'ils visent (décembre), légendés à
-  droite de la courbe, sans phrase sur eux. Sur les chantiers, moins de 3 % d'écart se titre « Stable ». Chaque bande
-  s'ouvre sur son marché, « Logement ancien » et « Logement neuf » (`accueil.SURTITRES`).
+  droite de la courbe (le nom mène à la publication), sans phrase sur eux. Sur les chantiers, moins de 3 % d'écart se titre « Stable ». Chaque bande
+  s'ouvre sur son marché, « Logement ancien » et « Logement neuf » (`accueil.SURTITRES`), liens vers leur page. Aucun
+  grand titre n'est un lien (le permalien du framework est retiré au build).
 - **Aucune page n'a de barre latérale sur ordinateur** (choix de Baptiste, 2026-12-23 ; `MENU`,
   `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`, groupé par
   `SECTIONS`), et la

@@ -125,6 +125,9 @@ for (const file of pages) {
   if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}${FERMER}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
   after = after.replace(/<body>/i, `<body class="hm-large">`);
+  // Le grand titre n'est pas un lien : le permalien du framework n'y mène nulle part et, cliqué,
+  // il l'entoure d'un cadre (remarque de Baptiste, 2026-12-23). L'identifiant, lui, reste.
+  after = after.replace(/(<h1\b[^>]*?) tabindex="-1"><a class="observablehq-header-anchor"[^>]*>([\s\S]*?)<\/a><\/h1>/, "$1>$2</h1>");
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);
   if (!after.includes('type="application/rss+xml"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${FLUX}`);
   if (after !== before) { await writeFile(file, after); patched++; }
