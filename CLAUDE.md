@@ -512,6 +512,10 @@ Détail et mesures : journal 06.
   logements en gris, sans prévision (`sansPrevision`). Sur /previsions, le scénario est un rond
   creux, sans trajectoire. Sur la fiche, les permis en gris sur les logements. Les noms BPCE, SAFTI
   et Crédit Logement de la page Crédit sont des liens.
+- **Les pages sans marché suivent le même en-tête** (2026-12-23, journal 05) : nom en grand et
+  pictogramme (`confronter`, `fiche`, `apropos`, `contact` dans `pictos.py` ; masqué à
+  l'impression de la fiche). Le modèle face au réel et le détail de Méthode s'ouvrent sur dix ans
+  (`memoire: false`). Sur /donnees la frise ne règle que la courbe, jamais la mesure.
 - **La page Crédit situe notre taux projeté face à BPCE, SAFTI et Crédit Logement**
   (`macro.json`, `autres_taux`, repères datés de `reperes.py`) : en gris, avec leur source ; ces
   taux ne mesurent pas la même chose, la page le dit et compare les directions, pas les dixièmes.

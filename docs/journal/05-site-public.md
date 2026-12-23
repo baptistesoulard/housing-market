@@ -1892,3 +1892,11 @@ jour les pages non résidentiel, crédit, prévisions et départements en prenan
 fait aujourd'hui ». Marché en grand, courbe de tête, dix ans, sources en lien, permis sur les fiches ;
 la carte ne prend que le grand en-tête. Validé sur captures.
 
+## 2026-12-23 — Les sept dernières pages, liens et zone du neuf
+
+Sur capture du menu « Plus », Baptiste : « mets maintenant à jour les pages qui ne l'ont pas été avec
+la même méthode » (face au réel, Méthode, Confronter, Télécharger, Fiche, À propos, Contact), validé
+sur captures. Le même jour : « la zone cliquable est très petite » (les cases de l'accueil, dont le
+grand chiffre recouvrait le nom : la case entière mène à la page) et « supprime la zone de tolérance
+du neuf » (tableau de la Synthèse : plus aucune fourchette dedans).
+
