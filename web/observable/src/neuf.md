@@ -52,9 +52,10 @@ document.querySelector(".hm-chapeau-chiffre [data-double]")?.remove();
 <div id="prevision-chantiers"></div>
 
 ```js
-// La courbe de l'accueil en tête de page, sur la bande encre : on voit qu'on est dans le neuf.
-if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--neuf"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {
-  sombre: true, autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier en France, total des douze derniers mois",
+// La courbe de l'accueil en tête de page, sur fond crème comme Ancien : seule sur sa page, elle n'a
+// pas à se distinguer de l'ancien.
+if (CH) display(html`<div class="hm-hero hm-tete-marche"><div class="hm-reponse hm-reponse--ancien"><div class="hm-tete-courbe">${resize((w) => courbePleine(CH, w, {
+  autres: CH.reperes, hauteur: w < 640 ? 340 : 400, titre: "Logements mis en chantier en France, total des douze derniers mois",
   fin: {date: CH.fin.date, libelle: CH.fin.mois.replace(/^décembre /, "fin ")},
   aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${CH.fin.label}, et chiffre de la FFB`}))}</div></div></div>`);
 ```
