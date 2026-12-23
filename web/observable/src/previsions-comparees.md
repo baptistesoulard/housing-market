@@ -60,9 +60,13 @@ const chantiers = C ? html`<div class="hm-reponse hm-reponse--neuf">
     {qui: "Baromètre", annee: FFB.annee, v: mille(C.fin.v), sous: `entre ${mille(dix(C.fin.lo))} et ${mille(dix(C.fin.hi))}, huit fois sur dix`, nous: true},
     {qui: lien(FFB), annee: FFB.annee, v: fourchette(FFB), sous: `publié le ${jour(FFB.publie_le)}`},
   ])}
-  ${E ? html`<details class="hm-reponse-pourquoi"><summary>${E.titre}</summary>
-    <p><strong>${mille(E.depart)} viennent du point de départ.</strong> ${E.texte_depart} ${E.tendance_url ? html`<a href=${E.tendance_url}>La note du 1er octobre</a>` : ""}</p>
-    <p><strong>${mille(E.trajectoire)} viennent de la trajectoire.</strong> ${E.texte_trajectoire} <a href="./neuf#rythme-mensuel">Le rythme mois par mois</a></p></details>` : ""}
+  ${E ? html`<div class="hm-ecart-ouvert" id="ecart-ffb"><h3>${E.titre}</h3>
+    <div class="parts">
+      <div><b>${mille(E.depart)}</b><p><strong>Le point de départ.</strong> ${E.texte_depart} ${E.tendance_url ? html`<a href=${E.tendance_url}>La note du 1er octobre</a>` : ""}</p></div>
+      <div><b>${mille(E.trajectoire)}</b><p><strong>La trajectoire.</strong> ${E.texte_trajectoire}</p></div>
+    </div>
+    <p class="fourchette">${E.note}</p>
+    <p><a class="hm-lien-fort" href="./neuf#rythme-mensuel">Le rythme mois par mois →</a></p></div>` : ""}
   </div></div>` : "";
 display(html`<div class="hm-hero hm-duo">${ventes}${chantiers}</div>`);
 ```

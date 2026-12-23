@@ -887,6 +887,13 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-tete-courbe { min-width: 0; }
 .hm-duo + h2, .hm-duo ~ .hm-comparaison:first-of-type { margin-top: 2.5rem; }
 .hm-duo { margin-bottom: 2.5rem; }
+.hm-ecart-ouvert { margin-top: 2.4rem; }
+.hm-ecart-ouvert h3 { font-size: 1.5rem; margin: 0 0 1.2rem; color: inherit; }
+.hm-ecart-ouvert .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.6rem 4rem; }
+.hm-ecart-ouvert b { display: block; font-family: var(--hm-font-serif); font-size: 2.6rem; font-weight: 500; line-height: 1.1; color: #F7A684; font-variant-numeric: tabular-nums; }
+#observablehq-main .hm-ecart-ouvert p { margin: 0.5rem 0 0; max-width: 34rem; }
+.hm-ecart-ouvert .fourchette { color: #C5CCD7; }
+.hm-reponse--neuf .hm-ecart-ouvert a:not(.hm-lien-fort) { color: inherit; text-decoration: underline; }
 .hm-qui { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 0; }
 .hm-reponse .hm-qui th, .hm-reponse .hm-qui td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--hm-muted); color: inherit; vertical-align: baseline; }
 .hm-reponse .hm-qui th { font-size: var(--fs-note); font-weight: 600; }
