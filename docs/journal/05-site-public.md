@@ -1876,3 +1876,10 @@ de Neuf en logements commencés. Essayé sur bande encre, puis fond crème à sa
 page, la bande ne sépare rien. Sur l'accueil, il a demandé de remettre la zone d'incertitude sur la
 courbe de l'ancien : elle vient de la prévision à crédit inchangé (le scénario n'en a pas), sans
 texte ni ligne centrale. Validé sur captures.
+
+## 2026-12-23 — La frise revient en haut, les permis sur la courbe du Neuf
+
+La frise rangée sous « Aller plus loin » a manqué à Baptiste : « réintègre-le ». Elle est sous le
+titre et règle la courbe de tête. Puis les permis (« j'aimerais aussi voir les permis de
+construire ») en gris, et une frise « plus design, avec le même fond que la page » : sans pavé, deux
+filets, préréglages soulignés, années en serif, pour toutes les pages qui l'ont.
