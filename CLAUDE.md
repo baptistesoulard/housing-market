@@ -368,7 +368,8 @@ Détail et mesures : journal 06.
   écran (lisibilité demandée par Baptiste, 2026-12-23).
   Pas de catalogue des pages ni de cartes de tâches.
 - **Aucune page n'a de barre latérale sur ordinateur** (choix de Baptiste, 2026-12-23 ; `MENU`,
-  `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`), et la
+  `postbuild.mjs` : classe `hm-large` et menu horizontal, « Plus » liste le reste de `NAV`, groupé par
+  `SECTIONS`), et la
   colonne passe à 80 rem ; sur téléphone, la barre et son bouton restent. Le sommaire « Sur cette
   page » ne sert que Méthode et les mentions légales. La préversion `dev` montre encore la barre (posé au build).
 - **Compteur de visites : GoatCounter, actif** (`COMPTEUR` dans `site.config.js`, décision du

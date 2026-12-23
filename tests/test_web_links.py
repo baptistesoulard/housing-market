@@ -77,7 +77,7 @@ def _chiffres_de_l_accueil():
     ligne = re.search(r'<p class="hm-preuve">(.*?)</p>', src, re.S)
     assert ligne, "ligne de preuve introuvable dans index.md"
     couples = re.findall(
-        r'<span class="n">(.*?)</span>\s*<span class="d">(.*?)</span>',
+        r'<span class="n">([^<]*)</span>\s*(?:<span class="c">[^<]*</span>\s*)?<span class="d">(.*?)</span>',
         ligne.group(1), re.S)
     return [(n.strip(), re.sub(r"<[^>]+>", "", " ".join(d.split()))) for n, d in couples]
 

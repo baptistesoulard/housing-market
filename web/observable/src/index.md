@@ -145,7 +145,7 @@ const legendeVentes = iVentes < 0 ? html`<span></span>` : carteDepartements({geo
 <div>
 <h2>Pourquoi s'y fier</h2>
 <!-- hm:erreur:début — régénéré par web/export/accueil.py -->
-<p class="hm-preuve"><span class="n">6,6 %</span> <span class="d">d'erreur moyenne pour une échéance comme fin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 11,2 % pour une prévision naïve. Sur les 10 échéances déjà jugées depuis la publication en direct (à 4 mois au plus), il fait pour l'instant moins bien que cette référence : 3,8 % d'erreur, contre 0,4 %.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
+<p class="hm-preuve"><span class="n">6,6 %</span> <span class="c">contre 11,2 % en reconduisant le dernier chiffre</span> <span class="d">d'erreur moyenne pour une échéance comme fin 2027 (<abbr title="recalculées après coup en tronquant les données au mois visé">prévisions rétro-simulées</abbr> depuis 2009) ; 11,2 % pour une prévision naïve. Sur les 10 échéances déjà jugées depuis la publication en direct (à 4 mois au plus), il fait pour l'instant moins bien que cette référence : 3,8 % d'erreur, contre 0,4 %.</span> <a href="/previsions-passees">Le modèle face au réel</a></p>
 <!-- hm:erreur:fin -->
 <p>Chaque prévision est archivée le jour même, puis comparée au réel, y compris là où elle
 échoue ; <!-- hm:bascule — régénéré par web/export/accueil.py -->rejoué sur le passé, le modèle bat une prévision naïve dès le premier mois ; en direct, il ne l'a pas encore fait<!-- hm:bascule:fin -->.</p>

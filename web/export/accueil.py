@@ -95,6 +95,7 @@ def bandeau_erreur(verdict: dict | None, depuis: str | None,
     return (
         '<p class="hm-preuve">'
         f'<span class="n">{_pct(rel["mape"])}</span> '
+        f'<span class="c">contre {_pct(rel["naive_mape"])} en reconduisant le dernier chiffre</span> '
         # L'échéance est NOMMÉE (« pour une échéance comme avril 2027 ») : « à six mois »
         # se lisait comme l'horizon « six mois » de la page « Le modèle face au réel », qui
         # se compte depuis le dernier chiffre publié et donne un autre chiffre.

@@ -256,6 +256,9 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 #observablehq-main:has(.hm-picto-tete:not(.hm-picto-page)) > h1::after { content: " · France entière"; white-space: nowrap; }
 #observablehq-main:has(> .hm-page-une) .observablehq:has(> .hm-picto-tete) { float: left; margin: 0 0.6rem 0 0; }
 #observablehq-main:has(> .hm-page-une) .hm-picto-tete { width: 32px; height: 32px; }
+/* La Prévision seule : son pictogramme (cinq volumes) ne se lisait pas à 32 px. */
+#observablehq-main:has(> .hm-page-une) .hm-picto-tete.hm-picto-grand { width: 64px; height: 64px; }
+#observablehq-main:has(.hm-picto-grand) > h1 { padding-top: 22px; min-height: 64px; box-sizing: border-box; }
 .hm-une { clear: both; }
 .hm-une { font-family: var(--hm-font-serif); font-size: 2.75rem; font-weight: 500; line-height: 1.1;
   letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.9rem; max-width: 52rem; }
@@ -535,20 +538,15 @@ body.hm-large #observablehq-center #observablehq-toc ~ #observablehq-main { padd
    de mois. Empilée sur téléphone, où trois colonnes étroites ne se liraient pas. */
 .hm-frise { display: flex; gap: 4px; margin: 0.8rem 0 0.5rem; }
 .hm-frise-zone { flex-basis: 0; min-width: 0; padding: 0.6rem 0.75rem; border-radius: 6px;
-  border-top: 4px solid var(--hm-border); background: var(--hm-surface); }
-.hm-frise-zone--naive { border-top-color: var(--hm-subtle); }
-.hm-frise-zone--modele { border-top-color: var(--hm-blue); }
-.hm-frise-zone--niveau { border-top-color: var(--hm-border); }
+  background: var(--hm-surface); }
 .hm-frise-dates { font-size: var(--fs-note); font-weight: 700; color: var(--hm-subtle); text-transform: uppercase;
   letter-spacing: 0.03em; }
 .hm-frise-titre { font-weight: 600; font-size: var(--fs-texte); margin-top: 0.2rem; color: var(--hm-ink); }
 .hm-frise-texte { font-size: var(--fs-note); color: var(--hm-muted); margin-top: 0.15rem; }
 @media (max-width: 640px) { .hm-frise { flex-direction: column; } }
-/* La frise posée dans un écran (colonne de droite) : les zones s'empilent, liseré à gauche. */
+/* La frise posée dans un écran (colonne de droite) : les zones s'empilent. */
 .hm-frise--colonne { flex-direction: column; gap: 6px; margin-top: 0; }
-.hm-frise--colonne .hm-frise-zone { flex-basis: auto; border-top: 0; border-left: 4px solid var(--hm-border); }
-.hm-frise--colonne .hm-frise-zone--naive { border-left-color: var(--hm-subtle); }
-.hm-frise--colonne .hm-frise-zone--modele { border-left-color: var(--hm-blue); }
+.hm-frise--colonne .hm-frise-zone { flex-basis: auto; }
 /* Scénarios prêts : un bouton par scénario, avec sa description visible (elle n'était
    qu'en infobulle, invisible sur téléphone). */
 .hm-scenarios { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
@@ -803,6 +801,8 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 #hm-menu-plus { position: absolute; inset: 3.6rem var(--hm-bord) auto auto; margin: 0; background: var(--hm-papier); color: var(--hm-ink);
   border: 1px solid var(--hm-ink); border-radius: 6px; padding: 0.6rem 1.2rem; }
 #hm-menu-plus a { display: block; padding: 0.55rem 0; }
+.hm-menu-groupe { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--hm-muted); padding: 0.6rem 0 0.1rem; }
 
 /* --- Page d'accueil ----------------------------------------------------------------
    Cette page a un rôle que les sept autres n'ont pas : elle s'adresse à quelqu'un qui
@@ -900,6 +900,12 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 #observablehq-main .hm-reponse--neuf a:focus-visible { outline-color: #F7A684; }
 .hm-reponse-pourquoi summary { cursor: pointer; }
 #observablehq-main .hm-reponse-pourquoi p { margin-top: 0.6rem; max-width: 46rem; }
+/* Sur une colonne, la fourchette de l'ancien se lit sous le chiffre, avant la courbe. */
+@media (max-width: 899px) {
+  .hm-reponse--ancien > .hm-tete-notes { display: contents; }
+  .hm-reponse--ancien > .hm-reponse-chiffre { order: -2; }
+  .hm-reponse--ancien > .hm-tete-notes > p:has(> strong) { order: -1; }
+}
 @media (min-width: 900px) {
   .hm-hero h1 { font-size: 1.75rem; }
   .hm-reponse { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 3rem; }
@@ -963,7 +969,8 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 #observablehq-main .hm-deux h2 { font-size: clamp(1.9rem, 3.1vw, 2.5rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1.2rem; }
 .hm-deux p { font-size: var(--fs-texte); line-height: 1.55; }
 .hm-preuve .n { display: block; font-family: var(--hm-font-serif); font-size: clamp(3.2rem, 6.9vw, 5.5rem); line-height: 1; letter-spacing: -0.03em;
-  margin-bottom: 0.6rem; }
+  margin-bottom: 0.2rem; }
+.hm-preuve .c { display: block; font-family: var(--hm-font-serif); font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.3; color: var(--hm-muted); margin-bottom: 0.6rem; }
 .hm-deux .hm-sources-courtes { font-size: var(--fs-note); color: var(--hm-muted); }
 @media (max-width: 900px) { .hm-deux { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; } }
 /* Le journal des changements de l'accueil. */
@@ -1104,6 +1111,10 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
   border-top: 1px solid var(--hm-border); font-size: var(--fs-note); color: var(--hm-muted); }
 #observablehq-footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 0.4rem; }
 #observablehq-footer p { margin: 0.3rem 0; }
+#observablehq-footer nav:not(.hm-footer-plan) a { border: 0; padding: 0; background: none; text-decoration: underline; }
+@media (pointer: coarse) {
+  #observablehq-footer nav:not(.hm-footer-plan) a { display: flex; align-items: center; min-height: 44px; }
+}
 /* Le plan du site : une colonne par section de la barre latérale. */
 #observablehq-footer nav.hm-footer-plan {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

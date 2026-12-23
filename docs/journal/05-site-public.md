@@ -1832,3 +1832,11 @@ Critique /impeccable des pages accueil, Synthèse, Prévision, fiche 74 et carte
   « −10 % » (le calcul sur les chiffres affichés donne −9). Les bornes restent à la dizaine de milliers.
 - **Reste, à maquetter** : chapeau après la figure sur téléphone, chiffre d'erreur de l'accueil, pied
   de page, pictogramme de Prévision, menu « Plus » par groupes, liserés de la frise, brique de la carte.
+
+## 2026-12-23 — Mise en page après la critique (maquette validée)
+
+Sept changements, validés sur captures avant/après : sur téléphone, les deux cartes chiffrées de la
+Prévision passent avant le chapeau, et la fourchette de l'ancien se lit avant la courbe de
+l'accueil ; l'erreur du modèle porte sa comparaison en grand ; « Plus » est groupé comme le menu du
+téléphone ; le bas du pied de page est fait de liens ; la frise de fiabilité perd son liseré ; le
+pictogramme de la Prévision passe à 64 px.

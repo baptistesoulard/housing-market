@@ -101,7 +101,7 @@ const moisObserve = dernierMois ? moisIso(dernierMois) : "—";
 ```js
 // Le pictogramme de la page (charte d'illustration, journal 05) : décoratif.
 import {picto} from "./components/hm.js";
-display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page"}));
+display(picto("previsions", {taille: 64, classe: "hm-picto hm-picto-tete hm-picto-page hm-picto-grand"}));
 ```
 
 # Prévision des ventes
@@ -152,6 +152,15 @@ if (A) display(html`<div class="hm-face-grille hm-scenarios-tete">
     <p class="hm-face-sur">Un scénario : crédit vers ${A.credit.projete}, ${A.credit.quand}</p>
     <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct_oat, `≈ ${k1(A.bout.v_oat)}`, A.bout.quand)}</div></section>` : ""}
 </div>`);
+// Sur téléphone, le chiffre avant le texte : la fraîcheur, le chapeau et « Voir aussi » passent
+// sous les cartes. Le HTML du build ne change pas (les robots lisent le chapeau à sa place).
+if (A && window.matchMedia("(max-width: 640px)").matches) {
+  let apres = document.querySelector(".hm-scenarios-tete")?.closest("#observablehq-main > *");
+  for (const sel of [".hm-fraicheur", ".hm-lead-court", ".hm-suite"]) {
+    const bloc = document.querySelector(sel)?.closest("#observablehq-main > *");
+    if (apres && bloc) { apres.after(bloc); apres = bloc; }
+  }
+}
 ```
 
 <div id="hm-period-slot"></div>

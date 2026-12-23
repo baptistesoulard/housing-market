@@ -54,7 +54,7 @@ import {dirname, join, resolve} from "node:path";
 import {ecrireTelechargements} from "./telechargements.mjs";
 import {lecteur, chapeauNational, chapeauEntete, tableauComparatif, enteteDep, casesDep, voisinsDep, llmsTxt,
         PAGES_CHIFFREES} from "./chapeaux.mjs";
-import {SITE, NAV, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument, metaComparees} from "../site.config.js";
+import {SITE, NAV, INDEXABLE, FAVICON_SVG, depMeta, depChapeau, carteTableau, pageMeta, titreDocument, metaComparees, navSections} from "../site.config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Le répertoire de sortie est paramétrable pour que les tests puissent faire tourner ce
@@ -80,9 +80,14 @@ const MENU = [["/synthese", "Synthèse"], ["/ancien", "Ancien"], ["/neuf", "Neuf
 const menu = (rel) => {
   const reste = NAV.filter((p) => p.nav !== false && !MENU.some(([path]) => path === p.path));
   const lien = ([path, nom]) => `<a href="${path}"${`${path}.html` === rel || (path === "/carte" && rel.startsWith("/departement/")) ? ' aria-current="page"' : ""}>${nom}</a>`;
+  // Dans « Plus », les mêmes groupes que la barre latérale du téléphone.
+  const groupes = navSections().map((s) => ({nom: s.name, pages: s.pages.filter((p) => reste.includes(p))}))
+    .filter((s) => s.pages.length);
+  const hors = reste.filter((p) => !groupes.some((g) => g.pages.includes(p)));
   return `<header class="hm-menu"><a href="/">${SITE.name}</a><nav aria-label="Pages principales">${MENU.map(lien).join("")}` +
     `<button type="button" popovertarget="hm-menu-plus">Plus</button><div id="hm-menu-plus" popover>` +
-    `${reste.map((p) => lien([p.path, p.name])).join("")}</div></nav></header>`;
+    groupes.map((g) => `<span class="hm-menu-groupe">${g.nom}</span>` + g.pages.map((p) => lien([p.path, p.name])).join("")).join("") +
+    `${hors.map((p) => lien([p.path, p.name])).join("")}</div></nav></header>`;
 };
 // Le PNG pour Google (qui aplatit le SVG sur du blanc, voir og-image.mjs), le SVG ensuite
 // pour les navigateurs, qui le préfèrent.
