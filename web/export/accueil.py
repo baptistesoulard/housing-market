@@ -330,9 +330,8 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
     C = comp.get("chantiers")
     if C and comp.get("accueil_neuf"):
         v = C["fin"]      # au plus loin que porte la prévision des chantiers
-        chiffre = "Stable" if round(v["pct"]) == 0 else _signe_pct(v["pct"]).replace("\u00a0", " ")
-        tete = (f"{'pour les' if chiffre == 'Stable' else 'de'} logements mis en chantier "
-                f"d'ici {v['mois']}")
+        chiffre = "Stable"
+        tete = f"{_signe_pct(v['pct'])} de logements mis en chantier d'ici fin 2027"
         lignes += _bande("neuf", chiffre, tete, comp["accueil_neuf"],
                          "D'où vient la prévision des chantiers", "/neuf#prevision-chantiers", [])
     return "\n".join(x for x in lignes if x)

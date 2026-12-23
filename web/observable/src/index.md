@@ -50,6 +50,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-tete-notes">
 <p>Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 856 000 s'il suit les taux de marché, contre 947 000 aujourd'hui.</p>
 <p><strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.</p>
+<p>D'autres attendent, pour 2027, de 840 000 (BPCE) à 900 000 ventes (SAFTI). Le président de la FNAIM juge plausible une baisse de 10 à 12 %.</p>
 <p><a class="hm-lien-fort" href="/previsions">D'où vient la prévision des ventes</a></p>
 </div>
 <div class="hm-tete-suite">
@@ -61,10 +62,10 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
-<p class="hm-reponse-chiffre"><span class="n">+1 %</span> <span class="l">de logements mis en chantier d'ici décembre 2027</span></p>
+<p class="hm-reponse-chiffre"><span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
-<p>De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. Huit fois sur dix, entre 280 000 et 370 000.</p>
+<p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>
 <p><strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong></p>
 <p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
 </div>
@@ -82,11 +83,11 @@ const A = comp.ancien, C = comp.chantiers;
 const hauteur = (w) => w < 640 ? 340 : Math.max(330, Math.min(440, window.innerHeight - 470));
 const courbeAncien = A ? resize((w) => courbePleine(A, w, {hauteur: hauteur(w),
   titre: "Ventes de logements anciens en France, total des douze derniers mois",
-  fin: {date: A.bout.date, libelle: A.bout.label},
+  fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.scenario, autres: A.reperes,
   aria: `Ventes de logements anciens sur douze mois, et prévision jusqu'à ${A.bout.label}`})) : html`<span></span>`;
 const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: hauteur(w),
   titre: "Logements mis en chantier en France, total des douze derniers mois",
-  fin: {date: C.fin.date, libelle: C.fin.mois},
+  fin: {date: C.fin.date, libelle: C.fin.mois.replace(/^décembre /, "fin ")},
   aria: `Logements mis en chantier sur douze mois, prévision jusqu'à ${C.fin.label}, et chiffre de la FFB`})) : html`<span></span>`;
 ```
 

@@ -326,7 +326,7 @@ def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict
 def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None, lo: float | None = None,
                         hi: float | None = None) -> str:
     """Le trajet, la limite de la prévision, puis le chiffre de la fédération s'il existe."""
-    t = f"De {k(depart)} à {k(fin)} sur douze mois, au plus loin que porte cette prévision."
+    t = f"De {k(depart)} à {k(fin)} sur douze mois d'ici fin 2027."
     if lo is not None and hi is not None:
         t += f" Huit fois sur dix, entre {k(lo, 10000)} et {k(hi, 10000)}."
     if repere:

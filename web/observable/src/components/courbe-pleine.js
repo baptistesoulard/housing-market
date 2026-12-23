@@ -31,13 +31,17 @@ export function courbePleine(D, w, o = {}) {
   const hist = tout.filter((d) => d.date >= J(`${annee0}-01-01`)), der = hist.at(-1);
   const prev = [{...der, lo: der.v, hi: der.v}, ...D.prevision.map((p) => ({...p, date: J(p.date)})).filter((p) => p.date <= fin)];
   const bout = prev.at(-1);
+  // Le scénario de crédit, à partir du mois où il se sépare de la prévision.
+  const sc = (o.scenario ?? []).map(([d, v]) => ({date: J(d), v})).filter((p) => p.date <= fin);
+  const scBout = sc.at(-1);
+  if (sc.length) { const av = prev.filter((p) => p.date < sc[0].date).at(-1); if (av) sc.unshift(av); }
   const autres = (o.autres ?? []).map((r) => ({...r, v: (r.lo + r.hi) / 2, a: J(`${r.annee}-01-01`), b: J(`${r.annee}-12-01`)}));
   // --- échelles : des marges, une graduation tous les 50 000 ou 100 000
   const vals = [...hist.map((d) => d.v), ...prev.flatMap((d) => [d.lo, d.hi]), ...autres.map((r) => r.v), normale];
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
-  const M = {l: tel ? 40 : 76, r: tel ? 86 : 214, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
+  const M = {l: tel ? 40 : 76, r: tel ? (autres.length ? 98 : 86) : 214, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
   const X = (d) => M.l + (d - hist[0].date) / (fin - hist[0].date) * (w - M.l - M.r);
   const Y = (v) => M.t + (sommetAxe - v) / (sommetAxe - bas) * (H - M.t - M.b);
   const trace = (pts, cle = "v") => "M" + pts.map((d) => `${X(d.date).toFixed(1)},${Y(d[cle]).toFixed(1)}`).join("L");
@@ -65,6 +69,8 @@ export function courbePleine(D, w, o = {}) {
       ${texte(xb + 14, y + 6 + T.n + 5, tel ? o.fin.libelle.replace("décembre", "déc.") : o.fin.libelle)}`},
     {y: Y(bout.hi), h: tel ? 26 : 30, dessin: (y) => texte(xb + 14, y + 5, tel ? dix(bout.hi) : `haut de fourchette ${dix(bout.hi)}`, {c: C.texte})},
     {y: Y(bout.lo), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? dix(bout.lo) : `bas de fourchette ${dix(bout.lo)}`, {c: C.texte})},
+    ...(scBout ? [{y: Y(scBout.v), h: tel ? 30 : 34, dessin: (y) => svg`${texte(xb + 14, y + 6, tel ? mille(scBout.v) : `${mille(scBout.v)} en scénario`, {c: C.texte, w: 600})}
+      ${tel ? texte(xb + 14, y + 6 + T.n + 2, "en scénario", {c: C.texte, z: 11}) : ""}`}] : []),
     ...autres.map((r) => ({y: Y(r.v), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? `${r.court} ${mille(r.v)}` : `${r.court} : ${mille(r.v)}`, {w: 600})})),
   ]);
   // --- lecture au pointeur : le mois et sa valeur, dans un cartouche en haut du dessin
@@ -98,6 +104,8 @@ export function courbePleine(D, w, o = {}) {
       <path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
       <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
       ${autres.map((r) => svg`<line x1=${X(r.a)} x2=${X(r.b)} y1=${Y(r.v)} y2=${Y(r.v)} stroke=${C.gris} stroke-width="3"></line>`)}
+      ${scBout ? svg`<path d=${trace(sc)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
+        <circle cx=${xb} cy=${Y(scBout.v)} r="5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
       <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>
       ${droite.map((e) => e.dessin(e.y))}
     </g>
