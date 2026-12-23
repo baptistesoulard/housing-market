@@ -502,6 +502,13 @@ Détail et mesures : journal 06.
 - **Un écart avec un autre prévisionniste s'explique et s'additionne** : point de départ plus
   trajectoire égalent l'écart affiché (testé). Un cumul sur douze mois qui tient peut cacher des
   mois qui ralentissent : la page Neuf montre aussi le rythme mensuel des chantiers.
+- **Non résidentiel, Crédit, Prévision et fiches se lisent comme Ancien et Neuf** (2026-12-23,
+  journal 05) : marché et pictogramme en grand sur toute page à `.hm-page-une` (la fiche garde son
+  en-tête, et nomme le marché sur chaque écran), courbe de tête `courbe-pleine.js`, dix ans à
+  l'ouverture sans la période partagée (`memoire: false`). Sur le non résidentiel, locaux en encre,
+  logements en gris, sans prévision (`sansPrevision`). Sur /previsions, le scénario est un rond
+  creux, sans trajectoire. Sur la fiche, les permis en gris sur les logements. Les noms BPCE, SAFTI
+  et Crédit Logement de la page Crédit sont des liens.
 - **La page Crédit situe notre taux projeté face à BPCE, SAFTI et Crédit Logement**
   (`macro.json`, `autres_taux`, repères datés de `reperes.py`) : en gris, avec leur source ; ces
   taux ne mesurent pas la même chose, la page le dit et compare les directions, pas les dixièmes.

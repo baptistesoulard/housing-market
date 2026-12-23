@@ -1883,3 +1883,12 @@ La frise rangée sous « Aller plus loin » a manqué à Baptiste : « réintèg
 titre et règle la courbe de tête. Puis les permis (« j'aimerais aussi voir les permis de
 construire ») en gris, et une frise « plus design, avec le même fond que la page » : sans pavé, deux
 filets, préréglages soulignés, années en serif, pour toutes les pages qui l'ont.
+
+## 2026-12-23 — Quatre autres pages à la façon d'Ancien et Neuf
+
+Baptiste : « par défaut ouvre les pages ancien et neuf sur 10 ans » (en ligne le même jour ; la
+période gardée en mémoire du navigateur masquait le réglage, d'où `memoire: false`), « puis mets à
+jour les pages non résidentiel, crédit, prévisions et départements en prenant en compte le travail
+fait aujourd'hui ». Marché en grand, courbe de tête, dix ans, sources en lien, permis sur les fiches ;
+la carte ne prend que le grand en-tête. Validé sur captures.
+
