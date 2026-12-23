@@ -1861,3 +1861,8 @@ points sur des axes d'échelles différentes, longs paragraphes. Deux blocs comm
 ancien d'abord, avec la même courbe, et un tableau « qui prévoit quoi » à la place des points. Une
 première version repliait l'explication des écarts avec la FFB : il l'a redemandée, elle est à
 découvert. Les points sur axes (`pointsCompares`) sont retirés.
+
+## 2026-12-23 — Pictogrammes en tête des deux bandes de l'accueil
+
+Demande de Baptiste (« rajoute nos icônes »). Sur la bande encre, une première version posait le
+picto du neuf sur une pastille crème : refusée. Il est dessiné en traits blancs, sans fond.
