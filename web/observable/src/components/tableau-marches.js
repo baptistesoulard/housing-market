@@ -52,13 +52,13 @@ export function tableauMarches(T) {
   const vues = lignes.map((m) => {
     const p = (cls) => svg`<path class=${cls} fill="none"></path>`;
     const v = {m, val: html`<div role="cell" class="hm-tb-val"></div>`, an: html`<span></span>`, ec: html`<span></span>`,
-      bande: svg`<path fill=${donnees.prevision}></path>`, norme: svg`<line stroke="#6B7280" stroke-dasharray="2 4"></line>`,
+      norme: svg`<line stroke="#6B7280" stroke-dasharray="2 4"></line>`,
       central: svg`<path fill="none" stroke=${donnees.prevision} stroke-width="1.5" stroke-dasharray="2 4" opacity="0.6"></path>`,
       prevu: svg`<path fill="none" stroke=${donnees.prevision} stroke-width="2" stroke-dasharray="6 4"></path>`,
       reel: svg`<path fill="none" stroke=${donnees.realise} stroke-width="2" stroke-linejoin="round"></path>`,
       fil: p("hm-tb-fil"), rond: svg`<circle r="4" fill=${donnees.realise} stroke="#fff" stroke-width="1.5"></circle>`,
       ans: svg`<g fill=${ui.muted} font-size="13" text-anchor="middle"></g>`, suite: html`<strong></strong>`};
-    v.svg = svg`<svg height=${H} role="img">${v.norme}${v.bande}${v.central}${v.prevu}${v.reel}${v.fil}${v.rond}${v.ans}</svg>`;
+    v.svg = svg`<svg height=${H} role="img">${v.norme}${v.central}${v.prevu}${v.reel}${v.fil}${v.rond}${v.ans}</svg>`;
     v.svg.setAttribute("aria-label", `${m.nom} depuis ${m.debut.slice(0, 4)}, face à la normale 2010-19${m.prevision ? ", et prévision" : ""}`);
     v.cadre = html`<div role="cell" class="hm-tb-courbe">${v.svg}</div>`;
     const viser = (e) => {
@@ -87,7 +87,7 @@ export function tableauMarches(T) {
       const {m} = v, bout = m.i0 + m.v.length - 1, W = Math.max(180, v.cadre.clientWidth || 360);
       const vus = m.v.map((y, i) => [m.i0 + i, y]).filter(([r, y]) => r >= a0 && y != null);
       const P = m.prevision, mil = P?.c.map((c, i) => c + (P.o[i] - c) * etat.w);
-      const tout = [...vus.map((d) => d[1]), m.normale, ...(P ? [...P.c, ...P.o, ...(P.lo ?? []), ...(P.hi ?? [])] : [])];
+      const tout = [...vus.map((d) => d[1]), m.normale, ...(P ? [...P.c, ...P.o] : [])];
       const lo = Math.min(...tout), hi = Math.max(...tout), marge = (hi - lo) * 0.05 || 1;
       const X = (r) => M.l + (r - a0) / (finX - a0) * (W - M.l - M.r), Y = (y) => M.t + (hi + marge - y) / (hi - lo + 2 * marge) * (H - M.t - M.b);
       const trace = (pts) => pts.length ? "M" + pts.map(([r, y]) => `${X(r).toFixed(1)},${Y(y).toFixed(1)}`).join("L") : "";
@@ -96,10 +96,8 @@ export function tableauMarches(T) {
       v.reel.setAttribute("d", trace(vus));
       for (const [k, y] of [["x1", M.l], ["x2", W - M.r], ["y1", Y(m.normale)], ["y2", Y(m.normale)]]) v.norme.setAttribute(k, y);
       v.prevu.setAttribute("d", P ? trace(suite(mil)) : "");
-      // Le scénario n'a pas de fourchette : elle s'efface, et la prévision centrale reste en fin pointillé.
+      // Aucune fourchette dans le tableau (demande de Baptiste) : en scénario, la prévision centrale reste en fin pointillé.
       v.central.setAttribute("d", P && etat.w > 0.02 && P.lo && P.o.some((o, i) => o !== P.c[i]) ? trace(suite(P.c)) : "");
-      v.bande.setAttribute("d", P?.lo ? `${trace(suite(P.hi))}L${trace(suite(P.lo).reverse()).slice(1)}Z` : "");
-      v.bande.setAttribute("opacity", m.cle === "ancien" ? 0.2 * (1 - etat.w) : 0.2);
       const pas = Math.max(1, Math.ceil((finX - a0) / 12 / Math.max(2, W / 80))), ans = [];
       for (let a = Math.ceil(a0 / 12); a * 12 <= finX; a++) if (a % pas === 0 && X(a * 12) > 16 && X(a * 12) < W - 16)
         ans.push(svg`<text x=${X(a * 12)} y=${H - 5}>${a}</text>`);

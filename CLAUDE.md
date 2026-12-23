@@ -480,6 +480,9 @@ Détail et mesures : journal 06.
   dans les JSON (titres, fiche, lettre) sans s'afficher ici. Le signal crédit vient de
   `page_synthese.credit_engage` — la même fonction que les cartes de la page Crédit — et se
   tait sous `SIGNAL_CREDIT_PT` d'écart projeté.
+- **Aucune zone de fourchette dans le tableau de la Synthèse** (demande de Baptiste, 2026-12-23) :
+  seuls les chantiers en avaient une à l'écran. La fourchette reste dans la section du dessous et
+  sur les pages. **Les cases « grands chiffres » de l'accueil sont cliquables en entier.**
 - **Le verdict de la Synthèse regarde DEVANT** (`synthese_tableau.verdict`, 2026-12-23, journal 05) :
   un mot, une flèche et une couleur, jamais la couleur seule ; le sens prévu passe avant le niveau,
   la règle est écrite sous le tableau, et sans prévision du site il lit la FFB et le dit. Prune

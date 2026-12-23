@@ -979,6 +979,11 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-grand .hm-picto { width: 100%; height: auto; }
 #observablehq-main .hm-grand h2 { font-family: var(--hm-font-sans); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; margin: 0; }
 #observablehq-main .hm-grand p { margin: 0; }
+/* Toute la case mène à la page du marché : le seul nom faisait une cible trop petite, que le grand
+   chiffre recouvrait en partie. */
+.hm-grand { position: relative; }
+.hm-grand h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.hm-grand:hover h2 a { text-decoration: underline; }
 .hm-grand .hm-grand-valeur { font-family: var(--hm-font-serif); font-size: clamp(3.2rem, 6.9vw, 5.5rem); line-height: 1.02;
   letter-spacing: -0.03em; white-space: nowrap; }
 .hm-grand-valeur small { letter-spacing: 0; }

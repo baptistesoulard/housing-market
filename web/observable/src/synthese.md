@@ -41,7 +41,7 @@ display(tableauMarches(tab));
 <p class="hm-lead-court">Cinq marchés que suivent les fournisseurs du bâtiment : le crédit, les ventes de
 logements anciens, les mises en chantier de logements, les locaux non résidentiels et la
 rénovation. Glissez sur une courbe pour les lire tous au même mois. Ligne fine : la normale
-2010-19. Pointillé et teinte : notre prévision et sa fourchette, quand il y en a une. Chaque
+2010-19. Pointillé : notre prévision, quand il y en a une. Chaque
 courbe a son échelle, qui ne part pas de zéro.</p>
 
 ```js
