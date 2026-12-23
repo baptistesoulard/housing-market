@@ -33,7 +33,7 @@ export function courbePleine(D, w, o = {}) {
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
-  const M = {l: tel ? 40 : 76, r: tel ? 92 : 300, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
+  const M = {l: tel ? 40 : 76, r: tel ? 92 : 340, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
   const X = (d) => M.l + (d - hist[0].date) / (fin - hist[0].date) * (w - M.l - M.r);
   const Y = (v) => M.t + (sommetAxe - v) / (sommetAxe - bas) * (H - M.t - M.b);
   const trace = (pts, cle = "v") => "M" + pts.map((d) => `${X(d.date).toFixed(1)},${Y(d[cle]).toFixed(1)}`).join("L");
@@ -58,8 +58,10 @@ export function courbePleine(D, w, o = {}) {
   // Une légende en colonne, reliée à ses points : la valeur en gras, puis qui l'annonce.
   const xb = X(bout.date);
   const legende = [
-    {v: bout.v, qui: "Baromètre", long: scBout ? "Baromètre, crédit inchangé" : "Baromètre", c: C.texte},
-    ...(scBout ? [{v: scBout.v, qui: "scénario", long: "Baromètre, crédit plus cher", c: C.texte}] : []),
+    // Avec un scénario de crédit, la légende ne nomme que lui (choix de Baptiste, 2026-12-23) ;
+    // la courbe et sa fourchette restent celles de la prévision.
+    scBout ? {v: scBout.v, qui: "scénario", long: "Baromètre, scénario crédit plus cher", c: C.texte}
+      : {v: bout.v, qui: "Baromètre", long: "Baromètre", c: C.texte},
     ...autres.map((r) => ({v: r.v, qui: r.court, long: r.court, c: C.gris})),
   ].sort((a, b) => b.v - a.v);
   const ecart = tel ? 36 : 30, centre = moyenne(legende.map((e) => Y(e.v)));
@@ -103,7 +105,7 @@ export function courbePleine(D, w, o = {}) {
       <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
       ${scBout ? svg`<path d=${trace(sc)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
         <circle cx=${xb} cy=${Y(scBout.v)} r="5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
-      <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>
+      ${scBout ? "" : svg`<circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>`}
       ${autres.map((r) => svg`<path d=${`M${X(r.mois)},${Y(r.v) - 7}l7,7l-7,7l-7,-7Z`} fill=${C.gris} stroke=${C.fond} stroke-width="1.5"></path>`)}
       ${droite}
       ${texte(xl, haut - (tel ? 24 : 30), o.fin.libelle.replace(/^fin/, "Fin"), {w: 700, z: T.m, c: C.trait})}
