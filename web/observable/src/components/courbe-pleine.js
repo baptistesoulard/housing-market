@@ -30,7 +30,11 @@ export function courbePleine(D, w, o = {}) {
   const bout = prev.at(-1);
   const autres = (o.autres ?? []).map((r) => ({...r, v: (r.lo + r.hi) / 2, mois: J(`${r.annee}-12-01`)}));
   // --- échelles : des marges, une graduation tous les 50 000 ou 100 000
-  const vals = [...hist.map((d) => d.v), ...prev.flatMap((d) => (scenario ? [d.v] : [d.lo, d.hi])), ...autres.map((r) => r.v), normale];
+  // `couloir` : la zone d'incertitude de la prévision à crédit inchangé, derrière le scénario, sans
+  // texte sur elle ni ligne centrale (demande de Baptiste, 2026-12-23).
+  const couloir = scenario && o.couloir ? central : null;
+  const zone = (pts) => svg`<path d=${`${trace(pts, "hi")}L${[...pts].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>`;
+  const vals = [...hist.map((d) => d.v), ...(couloir ?? []).flatMap((d) => [d.lo, d.hi]), ...prev.flatMap((d) => (scenario ? [d.v] : [d.lo, d.hi])), ...autres.map((r) => r.v), normale];
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
@@ -105,9 +109,10 @@ export function courbePleine(D, w, o = {}) {
     ${der.v < normale ? texte(X(der.date) - 8, Y(normale) - 8, nomNormale, {a: "end"}) : texte(M.l + 6, Y(normale) + T.n + 5, nomNormale)}
     ${texte((X(der.date) + xb) / 2, M.t - 14, scenario ? "Scénario" : "Prévision", {a: "middle", w: 600, c: C.texte})}
     <g class="hm-apparait">
+      ${couloir ? zone(couloir) : ""}
       ${scenario ? svg`<path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"></path>
         <circle cx=${xb} cy=${Y(bout.v)} r="5.5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>`
-      : svg`<path d=${`${trace(prev, "hi")}L${[...prev].reverse().map((d) => `${X(d.date)},${Y(d.lo)}`).join("L")}Z`} fill=${C.prevu} opacity="0.22"></path>
+      : svg`${zone(prev)}
         <path d=${trace(prev)} fill="none" stroke=${C.prevu} stroke-width="3" stroke-dasharray="7 5"></path>
         <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>`}
       ${o.aussi ? svg`<circle cx=${xb} cy=${Y(o.aussi.v)} r="5.5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}

@@ -82,7 +82,7 @@ const A = comp.ancien, C = comp.chantiers;
 const hauteur = (w) => w < 640 ? 340 : Math.max(330, Math.min(440, window.innerHeight - 470));
 const courbeAncien = A ? resize((w) => courbePleine(A, w, {hauteur: hauteur(w),
   titre: "Ventes de logements anciens en France, total des douze derniers mois",
-  fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.bout.couple.includes(" à ") ? A.scenario : [], autres: A.reperes,
+  fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.bout.couple.includes(" à ") ? A.scenario : [], couloir: true, autres: A.reperes,
   aria: `Ventes de logements anciens sur douze mois, et ${A.bout.couple.includes(" à ") ? "scénario de crédit" : "prévision"} jusqu'à ${A.bout.label}`})) : html`<span></span>`;
 const courbeNeuf = C ? resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: hauteur(w),
   titre: "Logements mis en chantier en France, total des douze derniers mois",
