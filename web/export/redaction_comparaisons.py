@@ -158,8 +158,6 @@ def titre_comparees(annee: int, chantiers: tuple[float, float] | None, noms_neuf
         r = nous / eux - 1
         return "au même niveau que" if abs(r) < 0.02 else "plus haut que" if r > 0 else "plus bas que"
     morceaux = []
-    if chantiers:
-        morceaux.append(f"{place(*chantiers)} la {noms_neuf} sur les chantiers")
     if ancien is not None and reperes:
         tri = sorted(reperes, key=lambda r: r["lo"])
         noms = [r["court"] for r in tri]
@@ -168,6 +166,8 @@ def titre_comparees(annee: int, chantiers: tuple[float, float] | None, noms_neuf
         else:
             ref = tri[0]["lo"] if ancien <= tri[0]["lo"] else tri[-1]["lo"]
             morceaux.append(f"{place(ancien, ref)} {liste(noms)} sur les ventes anciennes")
+    if chantiers:
+        morceaux.append(f"{place(*chantiers)} la {noms_neuf} sur les chantiers")
     if not morceaux:
         return "Les prévisions du logement, côte à côte."
     return propre(f"Pour {annee}, le Baromètre est {', et '.join(morceaux)}.")

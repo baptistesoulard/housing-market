@@ -4,7 +4,8 @@ toc: false
 ---
 
 ```js
-import {courbeComparee, finsChantiers, legendeComparee, avecSources, pointsCompares, mille} from "./components/comparaisons.js";
+import {mille} from "./components/comparaisons.js";
+import {courbePleine} from "./components/courbe-pleine.js";
 const comp = await FileAttachment("./data/comparaisons.json").json();
 const A = comp.ancien, C = comp.chantiers, E = C?.ecart ?? null, FFB = C?.reperes[0] ?? null;
 const jour = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"});
@@ -34,42 +35,36 @@ proche, et dit d'où viennent les écarts. Les périmètres et les hypothèses d
 d'une source à l'autre.</p>
 
 ```js
-display(html`<p class="hm-legende-comparee"><span><i class="hm-cle hm-cle--point-autre"></i>autre prévisionniste</span>
-  <span><i class="hm-cle hm-cle--point-nous"></i>Baromètre, échéance la plus proche</span>
-  ${comp.comparables.some((b) => b.notre_scenario) ? html`<span><i class="hm-cle hm-cle--point-scenario"></i>Baromètre, si le crédit suit l'OAT</span>` : ""}</p>`);
-```
-
-```js
-if (FFB) display(html`<section class="hm-comparaison">
-  <h2 class="hm-ecran-titre">Mises en chantier de logements</h2>
-  ${resize((w) => pointsCompares([{nom: `${FFB.source}, année ${FFB.annee}`, sous: `publié le ${jour(FFB.publie_le)}`,
-    lo: FFB.lo, hi: FFB.hi, nous: C.fin.v}], w, {aria: `Mises en chantier : ${FFB.source} ${mille(FFB.lo)}, Baromètre ${mille(C.fin.v)} à ${C.fin.label}`}))}
-</section>`);
-```
-
-```js
-if (C) display(html`<section class="hm-face-carte hm-ecart" id="ecart-ffb">
-  <div>${E ? html`<h3>${E.titre}</h3>
-    <div class="hm-ecart-part"><b>${mille(E.depart)}</b><div><p><strong>Le point de départ.</strong> ${E.texte_depart}
-      ${E.tendance_url ? html`<a href=${E.tendance_url}>La note du 1er octobre</a>` : ""}</p></div></div>
-    <div class="hm-ecart-part"><b>${mille(E.trajectoire)}</b><p><strong>La trajectoire.</strong> ${E.texte_trajectoire}</p></div>
-    <p class="hm-lead-court">${E.note}</p>`
-    : html`<h3>${C.titre_carte}</h3>${avecSources(C.texte_carte, C.reperes)}`}
-    <a class="hm-lien-fort" href="./neuf#rythme-mensuel">Le rythme mois par mois →</a></div>
-  <figure>${resize((w) => courbeComparee(C, w, {depuis: "2021-01-01", height: Math.min(400, Math.max(260, w * 0.7)), repereDessous: true,
-      fins: finsChantiers(C), fichier: "comparees-chantiers", aria: "Logements commencés sur douze mois : réalisé, prévision du Baromètre et chiffre de la FFB"}))}
-    ${legendeComparee()}</figure>
-</section>`);
-```
-
-```js
-if (comp.comparables.length) display(html`<section class="hm-comparaison">
-  <h2 class="hm-ecran-titre">Ventes de logements anciens</h2>
-  ${resize((w) => pointsCompares(comp.comparables.map((b) => ({nom: `${b.source}, année ${b.annee}`,
-    sous: b.hypothese ?? `relevé le ${jour(b.releve_le)}`, lo: b.lo, hi: b.hi, nous: b.notre_prevision, scenario: b.notre_scenario})), w,
-    {aria: comp.comparables.map((b) => `${b.source} ${b.annee} : ${mille(b.lo)}, Baromètre ${mille(b.notre_prevision)}`).join(" ; ")}))}
-  ${A ? avecSources(A.texte_carte, A.reperes) : ""}
-</section>`);
+const hauteur = (w) => w < 640 ? 340 : 380;
+const lien = (r) => html`<a href=${r.url} target="_blank" rel="noopener">${r.source}</a>`;
+const dix = (v) => Math.round(v / 10000) * 10000;
+const fourchette = (r) => r.lo === r.hi ? mille(r.lo) : `${mille(r.lo)} à ${mille(r.hi)}`;
+const tableau = (lignes) => html`<table class="hm-qui"><thead><tr><th>Qui</th><th>Année</th><th>Prévision</th><th>Ce que ça suppose</th></tr></thead>
+  <tbody>${lignes.map((l) => html`<tr class=${l.nous ? "nous" : ""}><td>${l.qui}</td><td>${l.annee}</td><td class="v">${l.v}</td><td>${l.sous}</td></tr>`)}</tbody></table>`;
+const R27 = A.reperes, autres26 = comp.comparables.filter((b) => b.annee < R27[0].annee);
+const ventes = html`<div class="hm-reponse hm-reponse--ancien">
+  <p class="hm-reponse-chiffre"><span class="s"><a href="./ancien">Logement ancien</a></span> <span class="l">Ventes de ${R27[0].annee} : qui prévoit quoi</span></p>
+  <div class="hm-tete-courbe">${resize((w) => courbePleine(A, w, {hauteur: hauteur(w), titre: "Ventes de logements anciens, total des douze derniers mois",
+    fin: {date: A.bout.date, libelle: A.bout.label}, scenario: A.scenario, autres: R27, aria: "Ventes de logements anciens, scénario du Baromètre et autres prévisions"}))}</div>
+  <div class="hm-tete-suite">${tableau([
+    {qui: "Baromètre, si le crédit suit les taux", annee: R27[0].annee, v: mille(A.bout.v_oat), sous: "crédit plus cher qu'aujourd'hui", nous: true},
+    {qui: "Baromètre, à crédit inchangé", annee: R27[0].annee, v: mille(A.bout.v), sous: `entre ${mille(dix(A.bout.lo))} et ${mille(dix(A.bout.hi))}, huit fois sur dix`, nous: true},
+    ...[...R27].sort((a, b) => a.lo - b.lo).map((r) => ({qui: lien(r), annee: r.annee, v: fourchette(r), sous: r.hypothese})),
+    ...autres26.map((r) => ({qui: lien(r), annee: r.annee, v: fourchette(r), sous: `le Baromètre : ${mille(r.notre_prevision)}`})),
+  ])}</div></div>`;
+const chantiers = C ? html`<div class="hm-reponse hm-reponse--neuf">
+  <p class="hm-reponse-chiffre"><span class="s"><a href="./neuf">Logement neuf</a></span> <span class="l">Mises en chantier de ${FFB.annee} : ${mille(Math.abs(C.fin.v - FFB.lo))} logements d'écart avec la FFB</span></p>
+  <div class="hm-tete-courbe">${resize((w) => courbePleine(C, w, {sombre: true, autres: C.reperes, hauteur: hauteur(w), titre: "Logements mis en chantier, total des douze derniers mois",
+    fin: {date: C.fin.date, libelle: C.fin.mois.replace(/^décembre /, "fin ")}, aria: "Logements mis en chantier, prévision du Baromètre et chiffre de la FFB"}))}</div>
+  <div class="hm-tete-suite">${tableau([
+    {qui: "Baromètre", annee: FFB.annee, v: mille(C.fin.v), sous: `entre ${mille(dix(C.fin.lo))} et ${mille(dix(C.fin.hi))}, huit fois sur dix`, nous: true},
+    {qui: lien(FFB), annee: FFB.annee, v: fourchette(FFB), sous: `publié le ${jour(FFB.publie_le)}`},
+  ])}
+  ${E ? html`<details class="hm-reponse-pourquoi"><summary>${E.titre}</summary>
+    <p><strong>${mille(E.depart)} viennent du point de départ.</strong> ${E.texte_depart} ${E.tendance_url ? html`<a href=${E.tendance_url}>La note du 1er octobre</a>` : ""}</p>
+    <p><strong>${mille(E.trajectoire)} viennent de la trajectoire.</strong> ${E.texte_trajectoire} <a href="./neuf#rythme-mensuel">Le rythme mois par mois</a></p></details>` : ""}
+  </div></div>` : "";
+display(html`<div class="hm-hero hm-duo">${ventes}${chantiers}</div>`);
 ```
 
 ```js

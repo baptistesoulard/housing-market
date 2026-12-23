@@ -885,6 +885,23 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-reponse-chiffre .l { display: block; font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.15; letter-spacing: -0.01em;
   margin-top: 0.4rem; text-wrap: balance; }
 .hm-tete-courbe { min-width: 0; }
+.hm-duo + h2, .hm-duo ~ .hm-comparaison:first-of-type { margin-top: 2.5rem; }
+.hm-duo { margin-bottom: 2.5rem; }
+.hm-qui { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 0; }
+.hm-reponse .hm-qui th, .hm-reponse .hm-qui td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--hm-muted); color: inherit; vertical-align: baseline; }
+.hm-reponse .hm-qui th { font-size: var(--fs-note); font-weight: 600; }
+.hm-reponse .hm-qui td.v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hm-reponse .hm-qui tr.nous td.v { color: var(--hm-accent-text); }
+.hm-reponse--neuf .hm-qui tr.nous td.v { color: #F7A684; }
+.hm-reponse--neuf .hm-qui a, .hm-reponse--neuf .hm-qui a:visited, .hm-reponse--neuf .hm-reponse-pourquoi a { color: inherit; text-decoration: underline; }
+.hm-reponse--neuf .hm-reponse-pourquoi { color: #C5CCD7; }
+@media (max-width: 40rem) {
+  .hm-qui thead { display: none; }
+  .hm-qui tr { display: grid; grid-template-columns: 1fr auto; padding: 0.5rem 0; border-bottom: 1px solid var(--hm-muted); }
+  .hm-reponse .hm-qui td { border: 0; padding: 0; }
+  .hm-qui td:nth-child(1) { grid-area: 1 / 1; } .hm-qui td:nth-child(3) { grid-area: 1 / 2; }
+  .hm-qui td:nth-child(2) { display: none; } .hm-qui td:nth-child(4) { grid-area: 2 / 1 / 3 / 3; font-size: var(--fs-note); }
+}
 .hm-pleine-cadre { margin: 0; }
 .hm-pleine-cadre figcaption { font-size: 1rem; font-weight: 600; color: inherit; margin: 0 0 0.5rem; }
 .hm-pleine-cadre figcaption span { font-weight: 400; font-size: var(--fs-note); color: var(--hm-muted); }
