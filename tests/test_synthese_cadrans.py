@@ -36,17 +36,17 @@ def test_titre_generique_si_un_marche_manque():
     assert S.titre(_cadrans()[:2]) == "Le marché du logement ce mois-ci"
 
 
-def test_le_titre_de_la_page_neuf_reste_en_m2():
-    """La ligne « neuf » de la Synthèse compte des logements (2026-12-22) ; le titre de la page
-    Neuf, lui, garde les m² commencés (cadran interne `neuf_m2`)."""
+def test_le_titre_de_la_page_neuf_compte_les_logements():
+    """Comme l'accueil et la Synthèse, le titre de la page Neuf compte les logements mis en
+    chantier, pas les m² (choix de Baptiste, 2026-12-23)."""
     m2 = {"cle": "neuf_m2", "valeur": "24,2 M m²", "status": "up", "z_niveau": -2.5,
           "phrase": "En hausse."}
-    ventes = {"cle": "neuf", "valeur": "117 000", "status": "down", "z_niveau": -2.5,
-              "phrase": "En baisse."}
-    out = S.titres_pages([m2, ventes])
-    assert out["neuf"]["titre"] == ("24,2 M m² de logements commencés sur un an\u00a0: "
+    chantiers = {"cle": "neuf", "valeur": "320 000", "status": "up", "z_niveau": -2.5,
+                 "phrase": "En hausse."}
+    out = S.titres_pages([m2, chantiers])
+    assert out["neuf"]["titre"] == ("320 000 logements commencés sur un an\u00a0: "
                                     "les chantiers repartent de très bas.")
-    assert "neuf" not in S.titres_pages([ventes])
+    assert "neuf" not in S.titres_pages([m2])
 
 
 def test_les_ventes_du_neuf_se_disent_apres_les_chantiers():

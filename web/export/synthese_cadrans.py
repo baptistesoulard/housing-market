@@ -38,7 +38,7 @@ MOIS = ("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sep
 #: Les quatre cadrans : (clé, nom, précision, indice dans `synthese["marches"]`, renvoi).
 _CADRANS = (
     # Les m² du neuf ne s'affichent plus sur la Synthèse (2026-12-14 : la ligne du neuf y est
-    # en VENTES, comme l'ancien) ; ils gardent le titre de la page Neuf (`titres_pages`).
+    # en VENTES, comme l'ancien) ; ils restent sur la page Neuf, sous « Aller plus loin ».
     ("neuf_m2", "Logement neuf", "de logements commencés sur un an", 0, ("Logement neuf", "/neuf")),
     ("locaux", "Non résidentiel", "de locaux commencés sur un an", 1,
      ("Non résidentiel", "/non-residentiel")),
@@ -199,9 +199,10 @@ def titres_pages(cadrans: list[dict]) -> dict:
     ligne manque n'a pas de titre généré : elle garde son titre statique."""
     par = {c["cle"]: c for c in cadrans}
     out = {}
-    if "neuf_m2" in par:
-        c = par["neuf_m2"]
-        out["neuf"] = {"titre": f"{c['valeur']} de logements commencés sur un an : "
+    # Le neuf titre en LOGEMENTS mis en chantier, comme l'accueil (choix de Baptiste, 2026-12-23).
+    if "neuf" in par:
+        c = par["neuf"]
+        out["neuf"] = {"titre": f"{c['valeur']} logements commencés sur un an : "
                                 f"{_clause_neuf(c, 'les chantiers')}.", "sous_titre": c["phrase"]}
     if "locaux" in par:
         c = par["locaux"]

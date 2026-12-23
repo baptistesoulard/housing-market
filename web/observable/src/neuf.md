@@ -103,19 +103,6 @@ if (REG) {
 ```
 
 ```js
-// En m² : la conclusion de la décomposition, et la surface commencée de chaque segment.
-const nomSegment = (l) => l.split(",")[0];
-if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran hm-ecran--bordure">
-  <div><h2 class="hm-ecran-titre">${DCc.titre}</h2>
-    <p>${DCc.courte ?? DCc.phrase}</p>
-    <a class="hm-lien-fort" href="#calcul-m2">Le calcul : volume, mélange, taille →</a></div>
-  <div class="hm-prix-lignes">${neuf.segments_m2.map((k) => html`<div class="hm-prix-ligne"><span>${nomSegment(k.label)}</span>
-    <span><b>${k.value}</b> <small>${k.delta.replace("-", "−")}</small></span></div>`)}
-    <p class="hm-lead-court">m² commencés sur douze mois, et leur évolution sur un an.</p></div>
-</section>`);
-```
-
-```js
 // Les m² commencés face à la production de matériaux (maquette validée le 2026-12-22) : deux
 // RÉALISÉS en écart à la moyenne 2010-19, encre et bleu. Titre, phrase et réserve GÉNÉRÉS.
 const MAT = neuf.materiaux ?? null;
@@ -442,6 +429,20 @@ ${ivSection()}
 <summary>Logements et m², et le calcul volume, mélange, taille</summary>
 
 <div id="calcul-m2"></div>
+
+```js
+// En m² : la conclusion de la décomposition, et la surface commencée de chaque segment.
+const nomSegment = (l) => l.split(",")[0];
+if (DCc && neuf.segments_m2?.length) display(html`<section class="hm-ecran">
+  <div><h2 class="hm-ecran-titre">${DCc.titre}</h2>
+    <p>${DCc.courte ?? DCc.phrase}</p>
+    </div>
+  <div class="hm-prix-lignes">${neuf.segments_m2.map((k) => html`<div class="hm-prix-ligne"><span>${nomSegment(k.label)}</span>
+    <span><b>${k.value}</b> <small>${k.delta.replace("-", "−")}</small></span></div>`)}
+    <p class="hm-lead-court">m² commencés sur douze mois, et leur évolution sur un an.</p></div>
+</section>`);
+```
+
 
 <div class="hm-caption">Un fabricant de matériaux vend au mètre carré, pas au logement. Les deux unités ne bougent pas ensemble : quand la construction glisse de la maison vers l'immeuble et les résidences, le nombre de logements résiste mieux que la surface. Tous types de logement, quelle que soit la sélection plus haut.</div>
 
