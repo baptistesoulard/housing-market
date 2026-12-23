@@ -1103,7 +1103,7 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 #observablehq-footer { max-width: var(--hm-measure); margin-top: 3rem; padding-top: 1.1rem;
   border-top: 1px solid var(--hm-border); font-size: var(--fs-note); color: var(--hm-muted); }
 #observablehq-footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 0.4rem; }
-#observablehq-footer p { margin: 0.3rem 0; max-width: none; }
+#observablehq-footer p { margin: 0.3rem 0; }
 /* Le plan du site : une colonne par section de la barre latérale. */
 #observablehq-footer nav.hm-footer-plan {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
