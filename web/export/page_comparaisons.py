@@ -72,6 +72,10 @@ def _ancien(synthese: dict, previsions: dict) -> dict | None:
             if r["key"] == "transactions" and r["level_k"] is not None]
     depart = float(P["last_observed"])
     base = [{"date": p["date"], "v": p["predicted"], "lo": p["lo"], "hi": p["hi"]} for p in P["series"]]
+    # Au-delà des mois que les indicateurs déjà publiés informent, le niveau n'est qu'un ordre de
+    # grandeur : la phrase de confiance le dit à côté du sens (même borne que la page Prévision).
+    n = P.get("informative_months")
+    bout["au_dela"] = bool(n) and [p["date"] for p in P["series"]].index(bout["date"]) + 1 > n
     oat = {p["date"]: p["predicted"] for p in (previsions.get("scenario_oat") or {}).get("series", [])}
     ecarts = [i for i, p in enumerate(base) if abs(oat.get(p["date"], p["v"]) - p["v"]) >= SEUIL_SEPARATION]
     sep = ecarts[0] if ecarts else None
@@ -208,7 +212,10 @@ def _cases(par: dict, ancien: dict | None, activite: dict, ffb: dict | None) -> 
             niveau = (c["niveau"] if cle == "locaux" else
                       f"en moyenne sur 2010-19 : {c['ecart_court'].removesuffix(' en moyenne')}")
             phrase = R.phrase_case(niveau, ffb and ffb["court"], x.get("evolution"), ffb and ffb["annee"])
-        out.append({"cle": cle, "picto": cle, "nom": c["nom"], "note": c["note"], "valeur": c["valeur"],
+        # Un chiffre sans son mois ne se date pas : le dernier point de la série, s'il est connu.
+        dernier = (c.get("tendance") or [[None]])[-1][0]
+        note = f"{c['note']}, {mois_annee(dernier)}" if dernier and cle != "renovation" else c["note"]
+        out.append({"cle": cle, "picto": cle, "nom": c["nom"], "note": note, "valeur": c["valeur"],
                     "phrase": phrase, "lien": c["lien"]})
     return out
 
@@ -281,7 +288,7 @@ def points_a_surveiller(ancien: dict | None, previsions: dict, dernier_trim_vent
         if abs(p["rate"] - actuel) >= 0.15:
             # Le second scénario se nomme par son chiffre : la fiche n'en montre pas la liste.
             v_oat = (ancien.get("bout") or {}).get("v_oat")
-            suite = f"les ventes suivent le scénario à {R.k(v_oat, 10000)}" if v_oat else "il suit le second scénario"
+            suite = f"les ventes suivent le scénario à {R.k(v_oat)}" if v_oat else "il suit le second scénario"
             out.append({"titre": f"Le taux de crédit de {mois_annee(p['date'])}.",
                         "texte": R.propre(f"S'il atteint {R.fr(p['rate'], 2)} %, {suite}.")})
     if dernier_trim_ventes:
@@ -331,7 +338,7 @@ def construire(synthese: dict, previsions: dict, chantiers: dict | None, cadrans
     if A:
         out["accueil_ancien"] = R.phrase_accueil_ancien(A["depart"]["v"], A["bout"], A["credit"]["actuel"])
     if C:
-        out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["fin"]["v"], ffb)
+        out["accueil_neuf"] = R.phrase_accueil_neuf(C["depart"]["v"], C["fin"]["v"], ffb, C["fin"]["lo"], C["fin"]["hi"])
     # ---- la fiche pour comité de direction ---------------------------------------------
     activite = {x.get("cle"): x for x in (out["marches_ffb"] or {}).get("lignes", [])}
     out["cases"] = _cases(par, ancien, activite, ffb)

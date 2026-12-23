@@ -125,7 +125,7 @@ def evenements(avant_synth: dict | None, apres_synth: dict,
     if _revision_publiable(v_avant, v_apres):
         phrase = f"Prévision mise à jour : {_phrase_verdict(v_apres)}"
         if v_avant:
-            phrase += f" (contre {_mouvement(v_avant)} d'ici {v_avant['target_month']} jusqu'ici)"
+            phrase += f" (auparavant\u00a0: {_mouvement(v_avant)} d'ici {v_avant['target_month']})"
         moteur = _moteur(v_avant, v_apres)
         if moteur:
             phrase += f" ; principal moteur, {moteur}"

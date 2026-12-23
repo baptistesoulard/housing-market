@@ -319,7 +319,7 @@ def bloc_reponse(previsions: dict, synthese: dict, comparaisons: dict | None = N
         bout = (comp.get("ancien") or {}).get("bout") or {}
         if " à " in bout.get("couple", ""):
             chiffre = bout["couple"].replace("\u00a0", " ")
-            tete = f"de ventes de logements anciens d'ici {bout['label']}"
+            tete = f"de ventes de logements anciens d'ici {bout['label']}, selon le crédit"
         # La phrase de `comparaisons.json` (les deux scénarios de crédit) quand elle existe.
         lignes += _bande("ancien", chiffre, tete, comp.get("accueil_ancien"),
                          "D'où vient la prévision des ventes", "/previsions", repli)

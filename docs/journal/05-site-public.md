@@ -1816,3 +1816,19 @@ la normale », « un code couleur, le marché est porteur ou non ». Maquette va
   sur Méthode et les mentions légales ; à l'impression les marges reviennent à zéro (la fiche du mois
   débordait sur une seconde page A4).
 - **Lettre et post LinkedIn** : l'autre chemin de crédit y est dit, comme sur l'accueil et la fiche.
+
+## 2026-12-23 — Critique de design : défauts, cohérence et lisibilité
+
+Critique /impeccable des pages accueil, Synthèse, Prévision, fiche 74 et carte (23/40). Baptiste :
+« tous les constats ». Corrigé sans maquette ce qui ne change pas la mise en page.
+
+- **Téléphone** : le menu ouvert suivait le lecteur d'une page à l'autre (état retenu par le
+  framework) ; libellés des encarts de la carte coupés ; un toucher ouvrait la fiche sans laisser lire
+  le chiffre ; boutons d'export invisibles sans survol ; cibles sous 44 px.
+- **Cohérence** : « −10 % prévu » désignait le scénario ; titre (derniers mois) et verdicts (suite)
+  semblaient se contredire, une phrase le dit désormais ; « bon sens 8 fois sur 10 » à côté de
+  « ordre de grandeur ».
+- **Scénario au millier** : arrondi à la dizaine de milliers, « 860 000 contre 947 000 » accompagnait
+  « −10 % » (le calcul sur les chiffres affichés donne −9). Les bornes restent à la dizaine de milliers.
+- **Reste, à maquetter** : chapeau après la figure sur téléphone, chiffre d'erreur de l'accueil, pied
+  de page, pictogramme de Prévision, menu « Plus » par groupes, liserés de la frise, brique de la carte.

@@ -89,8 +89,11 @@ export function sousTitreFiche(dep) {
   if (aut != null) out.push(`Sur un an, les logements autorisés ${verbe(aut, 0.5)}.`);
   const ve = F.ve ? evol(F.ve.n, F.ve.prec) : null, px = dep.couvert ? dep.evolution?.un_an : null;
   const prix = px == null ? null : Math.abs(px) < 0.05 ? "les prix sont stables" : `les prix ${px > 0 ? "gagnent" : "cèdent"} ${sans(px)}`;
-  if (ve != null) out.push(`Les ventes de logements anciens ${verbe(ve, 0.5)}${prix ? ` et ${prix}` : ""}.`);
-  else if (prix) out.push(`Dans l'ancien, ${prix} sur un an.`);
+  // Le niveau du prix, dès le sous-titre : c'est ce que cherche qui arrive par Google.
+  const m2 = dep.couvert ? dep.dernier?.Ensemble?.prix_m2 : null;
+  const niveau = m2 == null ? "" : `, à ${nf(m2)}${NB}€ le${NB}m² (prix médian)`;
+  if (ve != null) out.push(`Les ventes de logements anciens ${verbe(ve, 0.5)}${prix ? ` et ${prix}${niveau}` : ""}.`);
+  else if (prix) out.push(`Dans l'ancien, ${prix} sur un an${niveau}.`);
   if (!out.length && F.lo) {
     const a = evol(F.lo.aut?.[0], F.lo.aut?.[1]);
     if (a != null) out.push(`Sur un an, les surfaces de locaux autorisées ${verbe(a, 0.5)}.`);
@@ -160,7 +163,7 @@ export function ecransFiche(dep, annuaire = {}) {
     const m2 = `${nf(e.prix_m2)}${NB}€ le${NB}m²`;
     const evo = [un != null && `${signe(un)} sur un an`, cinq != null && `${signe(cinq)} sur cinq ans`].filter(Boolean).join(", ");
     let t = evo ? `${evo}.` : "";
-    if (c?.m2_aujourdhui != null) t += ` ${nf(c.mensualite)}${NB}€ par mois sur ${c.duree_ans} ans y achètent ${nf(c.m2_aujourdhui)}${NB}m²${R.m2_accessibles != null ? `, contre ${nf(R.m2_accessibles)}${NB}m² dans le département médian` : ""}.`;
+    if (c?.m2_aujourdhui != null) t += ` ${nf(c.mensualite)}${NB}€ par mois sur ${c.duree_ans} ans, au taux de crédit actuel, y achètent ${nf(c.m2_aujourdhui)}${NB}m²${R.m2_accessibles != null ? `, contre ${nf(R.m2_accessibles)}${NB}m² dans le département médian` : ""}.`;
     if (e.prix != null) t += ` Une vente médiane${NB}: ${nf(e.prix)}${NB}€.`;
     out.prix = {titre: un == null ? `Le prix médian${NB}: ${m2}.` : Math.abs(un) < 1 ? `Le prix a peu bougé en un an${NB}: ${m2}.`
       : `Le prix ${un > 0 ? "monte" : "baisse"} de ${sans(un)} en un an${NB}: ${m2}.`, texte: t.trim()};

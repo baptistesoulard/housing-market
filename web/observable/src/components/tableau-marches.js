@@ -120,6 +120,12 @@ export function tableauMarches(T) {
     lu.textContent = nomMois(etat.mois ?? commun);
     retour.style.visibility = etat.mois == null ? "hidden" : "visible";
     note.hidden = !etat.suit;
+    // Un mois passé change les chiffres, pas ce qui est attendu : le dire là où ça se lit.
+    const passe = etat.mois != null;
+    teteVerdict.textContent = passe ? "Verdict d'aujourd'hui" : "Verdict pour la suite";
+    teteAttendu.textContent = passe ? "Attendu aujourd'hui" : "Ce qui est attendu";
+    devant.textContent = passe ? `Les chiffres sont ceux de ${nomMois(etat.mois)} ; les verdicts et les attentes restent ceux d'aujourd'hui.`
+      : T.devant?.[etat.suit] ?? "";
   }
   let attente = 0;
   const redessiner = () => { attente ||= requestAnimationFrame(() => { attente = 0; dessiner(); }); };
@@ -148,17 +154,25 @@ export function tableauMarches(T) {
   const retour = html`<button type="button" class="hm-tb-retour" onclick=${() => choisir(null)}>Dernier mois</button>`;
   const note = html`<p class="hm-tb-note" hidden>Ce choix ne joue que sur le crédit et les ventes anciennes. Le crédit qui suit les taux de marché est un scénario, sans fourchette&nbsp;; notre prévision, elle, garde le crédit à son niveau actuel.</p>`;
   const tete = (t, cls = "") => html`<div role="columnheader" class=${cls}>${t}</div>`;
+  const teteVerdict = tete("Verdict pour la suite"), teteAttendu = tete("Ce qui est attendu");
+  const devant = html`<p class="hm-tb-devant"></p>`;
   const el = html`<div class="hm-tb">
     <div class="hm-tb-commandes">
       ${T.choix ? groupe("Si le crédit", T.choix, suitDabord, suivre) : ""}
       ${groupe("Période", ["5 ans", "10 ans", "Depuis 2003"], 1, (i) => { etat.depuis = i; etat.mois = null; dessiner(); })}
       <div class="hm-tb-choix hm-tb-curseur"><label for="hm-tb-curseur">Mois&nbsp;: ${lu}</label>${curseur}${retour}</div>
     </div>
-    ${note}
+    ${note}${devant}
     <div role="table" aria-label="Les cinq marchés, au même mois" class="hm-tb-table">
-      <div role="row" class="hm-tb-ligne hm-tb-tete">${tete("Marché")}${tete("Verdict")}${enTete}${tete("Écarts", "d")}${tete("Évolution et prévision")}${tete("Ce qui est attendu")}</div>
+      <div role="row" class="hm-tb-ligne hm-tb-tete">${tete("Marché")}${teteVerdict}${enTete}${tete("Écarts", "d")}${tete("Évolution et prévision")}${teteAttendu}</div>
       ${vues.map((v) => v.el)}</div>
-    <p class="hm-tb-regle"><b>Le verdict regarde devant.</b> En repli&nbsp;: plus de 2&nbsp;% de baisse prévue. Porteur&nbsp;: pas de baisse prévue, et un marché à sa normale 2010-19 ou au-dessus. En reprise&nbsp;: plus de 2&nbsp;% de hausse prévue, depuis un niveau bas. Stable&nbsp;: ni l'un ni l'autre, à un niveau bas. Le crédit est défavorable quand le taux dépasse sa normale sans devoir redescendre. Là où le Baromètre ne prévoit pas, le verdict lit la prévision de la FFB.</p></div>`;
+    <div class="hm-tb-regle"><b>Le verdict regarde devant.</b><ul>
+      <li>En repli&nbsp;: plus de 2&nbsp;% de baisse prévue.</li>
+      <li>Porteur&nbsp;: pas de baisse prévue, et un marché à sa normale 2010-19 ou au-dessus.</li>
+      <li>En reprise&nbsp;: plus de 2&nbsp;% de hausse prévue, depuis un niveau bas.</li>
+      <li>Stable&nbsp;: ni l'un ni l'autre, à un niveau bas.</li>
+      <li>Le crédit est défavorable quand le taux dépasse sa normale sans devoir redescendre.</li>
+      <li>Là où le Baromètre ne prévoit pas, le verdict lit la prévision de la FFB.</li></ul></div></div>`;
   new ResizeObserver(redessiner).observe(el);
   dessiner();
   return el;
@@ -187,7 +201,7 @@ function reperes({lignes, normale, jour, aria}, w) {
         : l.genre === "scenario" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="6.5" fill="#fff" stroke=${donnees.prevision} stroke-width="2.5"></circle>`
         : l.genre === "nous" ? svg`<circle cx=${X(l.v)} cy=${Y(i)} r="7.5" fill=${donnees.prevision}></circle>`
         : svg`<rect x=${X(l.v) - 6} y=${Y(i) - 6} width="12" height="12" fill="#fff" stroke=${ui.muted} stroke-width="2"></rect>`}
-      ${t(w - (tel ? 46 : 56), Y(i) + 5, mille(l.v, l.genre === "scenario" ? 10000 : 1000), {a: "end", w: 600, c: ["nous", "scenario"].includes(l.genre) ? "#A3360F" : brand.ink})}
+      ${t(w - (tel ? 46 : 56), Y(i) + 5, mille(l.v, 1000), {a: "end", w: 600, c: ["nous", "scenario"].includes(l.genre) ? "#A3360F" : brand.ink})}
       ${l.genre === "jour" ? "" : t(w, Y(i) + 5, ecartPct(l.v, jour), {a: "end", c: ui.muted})}`)}</svg>`;
 }
 

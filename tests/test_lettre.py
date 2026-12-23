@@ -168,6 +168,6 @@ def test_la_lettre_donne_l_autre_chemin_de_credit_comme_le_site():
     b = dict(f["bout"], v_oat=861234.0, pct=-8.0, pct_oat=-10.0)
     f = dict(f, bout=b)
     for texte in (L.lettre_html(f), L.post_linkedin(f), L.image_linkedin_html(f)):
-        assert "860\u00a0000" in texte and "si le crédit suit les taux de marché" in texte.lower()
+        assert "861\u00a0000" in texte and "si le crédit suit les taux de marché" in texte.lower()
     f = dict(f, bout=dict(b, pct_oat=-8.2))
     assert "suit les taux" not in L.post_linkedin(f)

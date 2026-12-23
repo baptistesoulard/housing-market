@@ -38,8 +38,8 @@ def test_un_nouveau_mois_de_donnees_se_signale():
 def test_une_prevision_qui_bouge_dit_d_ou_elle_vient():
     lignes = ch.evenements(_synth(), _synth(), _prev(), _prev(-8.0, "mai 2027"))
     assert lignes == ["Prévision mise à jour : ventes de logements anciens projetées en recul "
-                      "d'environ 8 % d'ici mai 2027 (contre en recul d'environ 6 % d'ici "
-                      "avril 2027 jusqu'ici)."]
+                      "d'environ 8 % d'ici mai 2027 (auparavant\u00a0: en recul d'environ 6 % d'ici "
+                      "avril 2027)."]
 
 
 def test_une_pastille_qui_change_de_couleur():

@@ -100,12 +100,12 @@ def test_l_accueil_dit_l_hypothese_de_credit_avant_les_niveaux():
     t = R.phrase_accueil_ancien(947_000, b, "3,23 %")
     assert t.startswith(
         f"Le modèle du site{NB}: 870{NB}000 ventes sur douze mois si le crédit reste à 3,23{NB}%, "
-        f"860{NB}000 s'il suit les taux de marché, contre 947{NB}000 aujourd'hui.")
+        f"856{NB}000 s'il suit les taux de marché, contre 947{NB}000 aujourd'hui.")
     assert f"de 770{NB}000 à 960{NB}000, huit fois sur dix.</strong>" in t
     for seul in ({**b, "v_oat": None, "pct_oat": None}, {**b, "v_oat": 869_000, "pct_oat": -8.2}):
         assert "taux de marché" not in R.phrase_accueil_ancien(947_000, seul, "3 %")
         assert " ou " not in R.fiche_ancien(seul)
-    assert R.fiche_ancien(b).startswith(f"−8 à −10{NB}% d'ici fin 2027, soit 870{NB}000 ou 860{NB}000")
+    assert R.fiche_ancien(b).startswith(f"−8 à −10{NB}% d'ici fin 2027, soit 870{NB}000 ou 856{NB}000")
 
 
 def test_l_accueil_du_neuf_dit_la_limite_et_la_ffb():
@@ -211,6 +211,6 @@ def test_les_tuiles_disent_le_realise_puis_l_attendu():
               "pct_oat": -9.6, "quand": "fin 2027"}, "credit": {"projete": "4,15 %", "quand": "en mai 2027"}}
     a, c = R.tuiles(cadrans, ancien, None, None)
     assert a["prevu_note"] == f"attendues fin 2027 (−8 à −10{NB}%)"
-    assert a["prevu"] == f"860{NB}000 à 870{NB}000" and a["note"].startswith(f"860{NB}000 si le crédit")
+    assert a["prevu"] == f"856{NB}000 à 870{NB}000" and a["note"].startswith(f"856{NB}000 si le crédit")
     assert a["unite"] == "sur un an, à fin octobre" and a["contexte"] == "Au plateau, au-dessus de la normale."
     assert c["note"] == "Il freine l'activité"

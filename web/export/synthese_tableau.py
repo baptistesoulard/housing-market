@@ -101,7 +101,7 @@ def _suite(cle: str, c: dict, comp: dict) -> list[str]:
     if cle == "ancien":
         b = comp["ancien"]["bout"]
         autre = p["fiche"] if b.get("v_oat") is None else (
-            f"{round(b['v_oat'], -4):,.0f} {b['quand']}, scénario".replace(",", NB, 1))
+            f"{round(b['v_oat'], -3):,.0f} {b['quand']}, scénario".replace(",", NB, 1))
         return [p["fiche"], autre]
     return [p["fiche"]] * 2
 
@@ -139,18 +139,33 @@ def _verdicts(cle: str, serie: list, normale: float, comp: dict, credit: dict | 
     if cle == "credit":
         bout = credit["o"][-1] if credit else v
         return [{**verdict_credit(0, v - normale), "raison": "taux inchangé"},
-                {**verdict_credit(bout - v, v - normale), "raison": f"{_signe(bout - v, 1, NB + 'pt')} attendu"}]
+                {**verdict_credit(bout - v, v - normale), "raison": f"{_signe(bout - v, 1, NB + 'pt')} en scénario"}]
     if cle in ("ancien", "neuf"):
         b = comp["ancien"]["bout"] if cle == "ancien" else comp["chantiers"]["fin"]
         quand = b["quand"] if cle == "ancien" else b["mois"]
         pcts = [b["pct"], b["pct"] if b.get("pct_oat") is None else b["pct_oat"]]
-        return [{**verdict(p, (v / normale - 1) * 100),
-                 "raison": f"{_signe(p, 0, NB + '%')} prévu, {quand}"} for p in pcts]
+        prevu = f"{_signe(pcts[0], 0, NB + '%')} prévu"
+        # Le second chemin est un SCÉNARIO : il ne se dit jamais « prévu ».
+        raisons = [prevu, prevu if b.get("pct_oat") is None else f"{_signe(pcts[1], 0, NB + '%')} en scénario ({prevu})"]
+        return [{**verdict(p, (v / normale - 1) * 100), "raison": f"{r}, {quand}"} for p, r in zip(pcts, raisons)]
     p = ffb.get(cle)
     if p is None:
         return [None, None]
     ecart = (v / normale - 1) * 100 if cle == "locaux" else v - normale
     return [{**verdict(p, ecart), "raison": f"{_signe(p, 1, NB + '%').replace(',0', '')} selon la FFB"}] * 2
+
+
+def phrase_devant(lignes: list[dict], choix: int) -> str:
+    """Le titre lit les derniers mois, les verdicts lisent la suite : le dire sous le titre.
+    Vide si l'ancien ou le neuf n'a pas de verdict."""
+    par = {l["cle"]: (l["verdict"] or [None, None])[choix] for l in lignes}
+    a, n = par.get("ancien"), par.get("neuf")
+    if not a or not n:
+        return ""
+    mots = {"En repli": "en repli", "Porteur": "porteurs", "En reprise": "en reprise", "Stable": "stables"}
+    ancien = "porteur" if a["mot"] == "Porteur" else "stable" if a["mot"] == "Stable" else mots[a["mot"]]
+    return ("Le titre dit les derniers mois. Les verdicts disent la suite\u00a0: "
+            f"l'ancien {ancien}, les chantiers {mots[n['mot']]}.")
 
 
 def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> dict:
@@ -183,7 +198,7 @@ def construire(cadrans: dict, comparaisons: dict, macro: dict, locaux: dict) -> 
                        "autres": [{k: r[k] for k in ("court", "url", "texte")} for r in c.get("autres") or []]
                                  if cle != "credit" else _autres_credit(macro.get("autres_taux"))})
     credit = next((c for c in cadrans["cadrans"] if c["cle"] == "credit"), None)
-    return {"lignes": lignes,
+    return {"lignes": lignes, "devant": [phrase_devant(lignes, 0), phrase_devant(lignes, 1)],
             # Les deux chemins de crédit ne se proposent que s'il y en a deux.
             "choix": [f"Reste à {credit['valeur']}".replace(" %", f"{NB}%"), "Suit les taux de marché"]
                      if credit and credit.get("projection") else None}

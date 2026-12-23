@@ -68,7 +68,7 @@ def texte_ancien(credit: str, reperes: list[dict], oat_dec: float | None) -> str
               else "sous " + ("ces chiffres" if len(reperes) > 1 else "ce chiffre") if oat_dec < lo
               else "au-dessus de " + ("ces chiffres" if len(reperes) > 1 else "ce chiffre"))
         if lo != hi or oat_dec != lo:
-            morceaux.append(f"S'il suivait les taux de marché, elle finirait {annee} vers {k(oat_dec, 10000)}, {ou}.")
+            morceaux.append(f"S'il suivait les taux de marché, elle finirait {annee} vers {k(oat_dec)}, {ou}.")
     return propre(" ".join(morceaux))
 
 
@@ -115,6 +115,8 @@ def _confiance(depart: float, bout: dict) -> str:
         return ""
     # Arrondi vers le bas : 0,79 ne se dit pas « 8 fois sur 10 ».
     fois = f"à cette échéance, le modèle annonce le bon sens {int(bout['sens'] * 10 + 1e-9)} fois sur 10."
+    if bout.get("au_dela"):
+        fois = fois[:-1] + ", mais son niveau n'est qu'un ordre de grandeur."
     if bout["lo"] <= depart <= bout["hi"]:
         nom = ("Le recul" if a < 0 else "La hausse")
         return f" {nom} est probable, pas {'acquis' if a < 0 else 'acquise'} : {fois}"
@@ -260,7 +262,7 @@ def phrase_accueil_ancien(depart: float, bout: dict, credit: str) -> str:
     """Sous le titre de l'accueil : les niveaux et l'hypothèse de crédit qui les sépare, puis la
     fourchette et ce que vaut le sens annoncé (maquette du 2026-12-22). `bout` : v, v_oat, pct,
     pct_oat, lo, hi, sens."""
-    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
+    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"])
     t = f"Le modèle du site : {a} ventes sur douze mois si le crédit reste à {credit}"
     if b is not None and round(bout["pct_oat"]) != round(bout["pct"]):
         t += f", {b} s'il suit les taux de marché"
@@ -272,7 +274,7 @@ def phrase_accueil_ancien(depart: float, bout: dict, credit: str) -> str:
 
 def fiche_ancien(bout: dict) -> str:
     """La colonne « Et ensuite » de la fiche : l'évolution, les niveaux, la fourchette."""
-    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"], 10000)
+    a, b = k(bout["v"]), None if bout["v_oat"] is None else k(bout["v_oat"])
     niveaux = f"{a} ou {b}" if b and round(bout["pct_oat"]) != round(bout["pct"]) else a
     return propre(f"{couple(bout['pct'], bout['pct_oat'])} d'ici {bout['label']}, soit {niveaux} ; de "
                   f"{k(bout['lo'], 10000)} à {k(bout['hi'], 10000)}, huit fois sur dix")
@@ -303,7 +305,7 @@ def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict
         # lequel est lequel.
         prevu, note = k(b["v"]), ""
         if autre:
-            avec = k(b["v_oat"], 10000)
+            avec = k(b["v_oat"])
             prevu = " à ".join(sorted((prevu, avec)))
             note = f"{avec} si le crédit suit les taux de marché, {k(b['v'])} s'il ne bouge pas"
         tuile("ancien", "Ventes anciennes", a_fin(ancien["depart"]), prevu,
@@ -321,9 +323,12 @@ def tuiles(cadrans: dict, ancien: dict | None, chantiers: dict | None, ffb: dict
     return out
 
 
-def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None) -> str:
+def phrase_accueil_neuf(depart: float, fin: float, repere: dict | None, lo: float | None = None,
+                        hi: float | None = None) -> str:
     """Le trajet, la limite de la prévision, puis le chiffre de la fédération s'il existe."""
     t = f"De {k(depart)} à {k(fin)} sur douze mois, au plus loin que porte cette prévision."
+    if lo is not None and hi is not None:
+        t += f" Huit fois sur dix, entre {k(lo, 10000)} et {k(hi, 10000)}."
     if repere:
         t += (f" <strong>La {repere['court']} attend {_mouvement(repere['evolution_pct'])} : "
               f"{k(repere['lo'])} pour l'année {repere['annee']}.</strong>")
@@ -397,7 +402,7 @@ def risque_apres(annee: str, separation: str, v_oat: float, pct_oat: float, mois
     return propre(
         f"L'essentiel d'un crédit plus {'cher' if pire else 'bas'} se verrait après {annee}, à cause du "
         f"décalage entre les taux et les ventes : les deux chemins se séparent en {separation}. S'il "
-        f"suit l'OAT, les ventes {'tomberaient' if pire else 'iraient'} vers {k(v_oat, 10000)} en {mois}, "
+        f"suit l'OAT, les ventes {'tomberaient' if pire else 'iraient'} vers {k(v_oat)} en {mois}, "
         f"soit {signe(pct_oat)}.")
 
 

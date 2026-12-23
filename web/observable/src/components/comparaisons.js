@@ -59,7 +59,7 @@ export function courbeComparee(D, w, o = {}) {
                   ...scen.slice(1).map((d) => ({...d, quoi: "scénario, crédit suivant l'OAT"}))];
   const plot = Plot.plot({
     width: w, height: hauteur,
-    marginLeft: 48, marginRight: fins.length ? (court ? 82 : 112) : 16, marginTop: 18, marginBottom: 28,
+    marginLeft: 48, marginRight: fins.length ? (court ? 92 : 112) : 16, marginTop: 18, marginBottom: 28,
     style: {background: "transparent", fontSize: "13px", overflow: "visible"},
     x: {type: "utc", label: null, domain: [hist[0].date, xFin], ticks: annees, tickFormat: (d) => String(d.getUTCFullYear()), tickSize: 0},
     y: {label: null, domain: domaine, ticks: 5, tickFormat: (v) => `${nf0.format(v / 1000)}${NB}k`, tickSize: 0},
@@ -111,7 +111,7 @@ export function courbeComparee(D, w, o = {}) {
  *  et, s'il s'en sépare, le scénario. La fin de la projection ne se lit que sur la page Prévision. */
 export const finsAncien = (A) => [
   [A.bout.date, A.bout.v, mille(A.bout.v), "crédit inchangé"],
-  ...(A.bout.v_oat == null ? [] : [[A.bout.date, A.bout.v_oat, `≈${NB}${mille(A.bout.v_oat, 10000)}`, "s'il suit l'OAT", true]])];
+  ...(A.bout.v_oat == null ? [] : [[A.bout.date, A.bout.v_oat, `≈${NB}${mille(A.bout.v_oat)}`, "s'il suit les taux", true]])];
 export const finsChantiers = (C) => [[C.fin.date, C.fin.v, mille(C.fin.v), C.fin.mois]];
 
 /** La légende commune, sous une ou deux courbes. */
@@ -154,7 +154,7 @@ export function pointsCompares(lignes, w, {aria}) {
                     : svg`<circle cx=${a} cy=${y} r="7" fill=${donnees.comparaison}></circle>`}
         ${txt(milieu, y + 25, l.lo === l.hi ? mille(l.lo) : `${mille(l.lo)} à ${mille(l.hi)}`, ui.subtle, {a: ancre(milieu), w: 600})}
         ${l.scenario == null ? "" : svg`<circle cx=${X(l.scenario)} cy=${y} r="6" fill=${brand.bg} stroke=${donnees.prevision} stroke-width="2"></circle>`}
-        ${l.scenario == null || court ? "" : txt(X(l.scenario), y + 25, `≈${NB}${mille(l.scenario, 10000)}`, donnees.prevision, {a: "middle"})}
+        ${l.scenario == null || court ? "" : txt(X(l.scenario), y + 25, `≈${NB}${mille(l.scenario)}`, donnees.prevision, {a: "middle"})}
         <circle cx=${n} cy=${y} r="7" fill=${donnees.prevision}></circle>
         ${txt(n, y - 14, mille(l.nous), donnees.prevision, {a: ancre(n), w: 600})}`;
     })}</svg>`;

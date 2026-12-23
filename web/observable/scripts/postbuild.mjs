@@ -67,6 +67,11 @@ const SKIP = `<a class="hm-skip" href="#observablehq-main">Aller au contenu</a>`
 // ouvre la barre latérale du framework.
 const BARRE = `<div class="hm-barre"><a href="/">${SITE.name}</a>` +
   `<button type="button" onclick="document.getElementById('observablehq-sidebar-toggle')?.click()">Menu</button></div>`;
+// Sur téléphone, le menu ouvert ne suit pas le lecteur d'une page à l'autre (le framework retient
+// son état : on l'oublie avant qu'il le relise), et Échap le ferme depuis le bouton « Menu ».
+const FERMER = `<script>if(innerWidth<1008){try{sessionStorage.removeItem("observablehq-sidebar")}catch{}}` +
+  `addEventListener("keydown",(e)=>{const t=document.getElementById("observablehq-sidebar-toggle");` +
+  `if(e.key==="Escape"&&t?.checked&&e.target.closest?.(".hm-barre"))t.click()})</script>`;
 // Pas de barre latérale sur ordinateur (maquettes des 2026-12-22 et 23) : un menu horizontal porte
 // les pages les plus lues, et « Plus » toutes les autres. Une fiche départementale se range sous
 // « Départements ».
@@ -112,7 +117,7 @@ for (const file of pages) {
   after = after.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1/i, "$1");
   const rel = file.slice(DIST.length).replace(/\\/g, "/");
   if (!after.includes('class="hm-menu"')) after = after.replace(/<body>/i, `<body>${menu(rel)}`);
-  if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}`);
+  if (!after.includes('class="hm-barre"')) after = after.replace(/<body>/i, `<body>${BARRE}${FERMER}`);
   if (!after.includes('class="hm-skip"')) after = after.replace(/<body>/i, `<body>${SKIP}`);
   after = after.replace(/<body>/i, `<body class="hm-large">`);
   if (!after.includes('rel="icon"')) after = after.replace(/<meta charset="utf-8">/i, `$&\n${ICON}`);

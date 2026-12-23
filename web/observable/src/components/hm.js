@@ -110,7 +110,7 @@ export function kpiCard({label, value, delta, yoy, subs, effet}) {
 
 // --- Variation et pastille d'état (charte du 2026-12-07) ----------------------------
 // Une VARIATION porte deux informations distinctes : la FLÈCHE dit le sens du chiffre
-// (▲ ▼, ▶ pour zéro), la COULEUR son effet sur l'activité. `effet` vaut :
+// (▲ ▼, = pour zéro), la COULEUR son effet sur l'activité. `effet` vaut :
 //   "volume" (défaut) — un volume (ventes, permis, m²) : la hausse porte l'activité ;
 //   "inverse"         — un coût (taux) : la hausse la freine, ▲ en brique ;
 //   "neutre"          — pas d'effet établi (un prix, une part, un R²) : gris.
@@ -118,10 +118,10 @@ export function kpiCard({label, value, delta, yoy, subs, effet}) {
 export function etiquetteVariation(texte, effet = "volume") {
   const t = String(texte);
   // Le signe se lit sur le texte déjà formaté : jamais de zéro signé (CLAUDE.md), donc
-  // « 0,0 % » n'a pas de signe et prend ▶.
+  // « 0,0 % » n'a pas de signe et prend =.
   const signe = /^\s*[-−]/.test(t) ? -1 : /^\s*\+/.test(t) ? 1 : 0;
-  // Sans signe : ▶ pour un chiffre nul, rien pour un texte (« hors échantillon : … »).
-  const fleche = signe > 0 ? "▲" : signe < 0 ? "▼" : /^\s*\d/.test(t) ? "▶" : "";
+  // Sans signe : = pour un chiffre nul, rien pour un texte (« hors échantillon : … »).
+  const fleche = signe > 0 ? "▲" : signe < 0 ? "▼" : /^\s*\d/.test(t) ? "=" : "";
   const sens = effet === "neutre" || signe === 0 ? "neutre"
     : (signe > 0) === (effet !== "inverse") ? "pos" : "neg";
   return html`<span class="hm-delta ${sens}">${fleche ? html`<span aria-hidden="true">${fleche}</span> ` : ""}${t}</span>`;
@@ -480,7 +480,8 @@ export function marketChart({rows, meta, view, showRaw = true, showMA12 = false,
   }
   // Le dernier chiffre à droite de sa courbe ; au-dessus quand la prévision occupe la droite.
   const etiquette = {x: "_x", y: "v", text: (d) => `${nf0.format(d.v)}`,
-    fill: (d) => (meta.find((m) => m.name === d.series) || {}).color, fontWeight: 400};
+    // Le gris de comparaison est un trait : en texte, il ne contraste pas assez.
+    fill: (d) => { const c = (meta.find((m) => m.name === d.series) || {}).color; return c === donnees.comparaison ? ui.muted : c; }, fontWeight: 400};
   marks.push(Plot.text(lastLabels.filter((d) => d.series !== prevue), {...etiquette, dx: 8, textAnchor: "start"}));
   marks.push(Plot.text(lastLabels.filter((d) => d.series === prevue), {...etiquette, dy: -13, textAnchor: "end"}));
   marks.push(Plot.dot(tipData, Plot.pointer({x: "_x", y: "v", stroke: "series", r: 4, fill: "white", strokeWidth: 2})));
@@ -684,8 +685,13 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
   // tombait hors du domaine projeté et son étiquette disparaissait sans erreur.
   const etiquettes = (geo.cadres ?? []).map((c) => {
     const pts = c.geometry.coordinates[0];
-    return {nom: c.properties.nom, x: d3.mean(pts, (p) => p[0]),
-            y: d3.max(pts, (p) => p[1]) - 0.08};
+    const x = d3.mean(pts, (p) => p[0]);
+    // Ancré vers l'intérieur de la carte : centré, le libellé d'un encart de bord était coupé.
+    const cote = x < -5 ? "start" : x > 6 ? "end" : "middle";
+    // Le point d'ancrage reste DANS le cadre : un coin posé juste dehors sort de la projection, et
+    // le libellé disparaît sans erreur.
+    const bord = cote === "start" ? d3.min(pts, (p) => p[0]) + 0.15 : cote === "end" ? d3.max(pts, (p) => p[0]) - 0.15 : x;
+    return {nom: c.properties.nom, cote, x: bord, y: d3.max(pts, (p) => p[1]) - (cote === "end" ? 0.25 : 0.08)};
   });
   const plot = Plot.plot({
     // marginTop : l'étiquette de l'encart parisien, posée au-dessus de son cadre, sortirait
@@ -709,15 +715,30 @@ export function carteDepartements({geo, valeurs, mesure, width = 640, seuils = n
       Plot.geo(geo.cadres ?? [], {fill: "none", stroke: carte.cadre, strokeWidth: 0.7}),
       // clip: false — l'étiquette de l'encart le plus haut (Paris) déborde dans la marge,
       // au-dessus du cadre de la carte, que la projection rogne par défaut.
-      Plot.text(etiquettesEncarts ? etiquettes : [], {x: "x", y: "y", text: "nom", dy: -12, fontSize: 12,
-                             stroke: "var(--hm-bg)", strokeWidth: 5,
-                             fill: ui.muted, textAnchor: "middle", clip: false}),
+      ...["start", "middle", "end"].map((cote) => Plot.text(
+        etiquettesEncarts ? etiquettes.filter((e) => e.cote === cote) : [], {x: "x", y: "y", text: "nom", dy: -12,
+          fontSize: 12, stroke: "var(--hm-bg)", strokeWidth: 5, fill: ui.muted, textAnchor: cote, clip: false})),
     ],
   });
   plot.insertBefore(hachures(motif), plot.firstChild);
   nommerLiens(plot, geo.features.map((f) => [href(f.properties.code), titre(f)]));
+  plot.setAttribute("aria-label", `Carte des départements : ${mesure.label}`);
   // Le département sous le pointeur ou le doigt : `survol(code)`, ou `survol(null)` en sortant.
-  if (survol) plot.addEventListener("input", () => survol(plot.value?.properties?.code ?? null));
+  if (survol) {
+    plot.addEventListener("input", () => survol(plot.value?.properties?.code ?? null));
+    // Au doigt, le premier toucher lit le chiffre, le second ouvre la fiche.
+    let doigt = false, lu = null;
+    plot.addEventListener("pointerdown", (e) => { doigt = e.pointerType === "touch"; });
+    plot.addEventListener("click", (e) => {
+      const a = doigt && e.target.closest?.("a");
+      const lien = a && (a.getAttribute("href") ?? a.getAttributeNS("http://www.w3.org/1999/xlink", "href"));
+      const code = lien && lien.split("/").pop();
+      if (!code || code === lu) return;
+      e.preventDefault();
+      lu = code;
+      survol(code);
+    }, true);
+  }
   const legende = Plot.legend({color: echelle, label: mesure.label, tickFormat: fmt,
                                width: Math.min(420, width), ticks: 5,
                                ...(seuils ? {tickSize: 0} : {})});
@@ -781,7 +802,7 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
     // marginRight : une étiquette de département au bord droit (Paris, la Creuse) serait
     // rognée sans elle.
     width, height, marginLeft: 56, marginBottom: 44, marginRight: 72,
-    x: {label: xLabel, domain: xDomain, grid: true, tickFormat: fmtX, ticks: 5,
+    x: {label: xLabel, domain: xDomain, grid: true, tickFormat: fmtX, ticks: width < 460 ? 3 : 5,
         ...(xLog ? {type: "log"} : {})},
     y: {label: yLabel, domain: yDomain, grid: true, tickFormat: fmtY,
         ...(yLog ? {type: "log"} : {})},
@@ -800,6 +821,7 @@ export function nuageDepartements({points, fmtX, fmtY, xLabel, yLabel, width = 6
                          fontSize: 14, fill: ui.muted}),
     ],
   });
+  plot.setAttribute("aria-label", `Nuage de points des départements : ${yLabel}, selon ${xLabel}`);
   nommerLiens(plot, points.map((d) => [href(d.code), titre(d)]));
   return plot;
 }

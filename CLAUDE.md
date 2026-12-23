@@ -551,6 +551,11 @@ Détail et mesures : journal 06.
   nouvelle va sur la page Méthode. L'indicateur de tête vise l'échéance des titres
   (`verdict.fin_annee`), et les
   scénarios s'ajoutent à la prévision centrale, jamais au niveau d'aujourd'hui.
+- **Au doigt** (2026-12-23) : le menu du téléphone se referme à chaque page (`FERMER`, `postbuild.mjs`) ;
+  sur la carte, le premier toucher lit le chiffre, le second ouvre la fiche ; les boutons d'export
+  restent visibles sans survol ; cibles de 44 px.
+- **Le scénario ne se dit jamais « prévu »** (verdicts compris) et s'arrondit au millier, comme la
+  prévision : le pourcentage affiché doit se retrouver sur les niveaux affichés.
 - **Rien ne teste le RENDU.** Vérifier sur le site construit (`dist/`). Le panneau
   navigateur intégré, masqué, n'exécute aucune cellule (`document.hidden`) : importer
   alors le module construit (`/_import/components/hm.<hash>.js`) et l'appeler à la main.

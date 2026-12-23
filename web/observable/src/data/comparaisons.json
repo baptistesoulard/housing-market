@@ -1381,7 +1381,8 @@
       "couple": "−8 à −10 %",
       "sens": 0.805,
       "label": "fin 2027",
-      "quand": "fin 2027"
+      "quand": "fin 2027",
+      "au_dela": true
     },
     "credit": {
       "actuel": "3,23 %",
@@ -1445,13 +1446,13 @@
     "decembre_oat": 855950.207,
     "decalage_credit": 10,
     "titre_carte": "Les ventes reculent, de 8 à 10 % d'ici fin 2027 selon le crédit.",
-    "texte_carte": "BPCE suppose un crédit à 4,25 % ; SAFTI suppose un crédit sur 20 ans vers 4 %. Notre prévision garde le crédit à 3,23 %. S'il suivait les taux de marché, elle finirait 2027 vers 860 000, entre les deux.",
+    "texte_carte": "BPCE suppose un crédit à 4,25 % ; SAFTI suppose un crédit sur 20 ans vers 4 %. Notre prévision garde le crédit à 3,23 %. S'il suivait les taux de marché, elle finirait 2027 vers 856 000, entre les deux.",
     "titre_page": "Les ventes anciennes devraient reculer de 8 à 10 % d'ici fin 2027, selon le taux du crédit.",
-    "sous_titre_page": "Fourchette probable : de 770 000 à 960 000 ventes, huit fois sur dix, contre 947 000 aujourd'hui. Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.",
+    "sous_titre_page": "Fourchette probable : de 770 000 à 960 000 ventes, huit fois sur dix, contre 947 000 aujourd'hui. Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.",
     "phrase_fiabilite": "À une échéance comme fin 2027, le modèle rejoué sur le passé s'est trompé de 6,6 % en moyenne, contre 11,2 % pour une prévision naïve, qui reconduit le dernier chiffre. À celle de juin 2027 : 5,9 %, contre 7,4 %.",
     "risque": {
       "titre": "Le risque, après 2027",
-      "texte": "L'essentiel d'un crédit plus cher se verrait après 2027, à cause du décalage entre les taux et les ventes : les deux chemins se séparent en septembre 2027. S'il suit l'OAT, les ventes tomberaient vers 790 000 en avril 2028, soit −17 %."
+      "texte": "L'essentiel d'un crédit plus cher se verrait après 2027, à cause du décalage entre les taux et les ventes : les deux chemins se séparent en septembre 2027. S'il suit l'OAT, les ventes tomberaient vers 786 000 en avril 2028, soit −17 %."
     }
   },
   "chantiers": {
@@ -3115,8 +3116,8 @@
       "notre_scenario": 855950.207
     }
   ],
-  "accueil_ancien": "Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 860 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10.",
-  "accueil_neuf": "De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
+  "accueil_ancien": "Le modèle du site : 870 000 ventes sur douze mois si le crédit reste à 3,23 %, 856 000 s'il suit les taux de marché, contre 947 000 aujourd'hui. <strong>L'incertitude est plus large : de 770 000 à 960 000, huit fois sur dix.</strong> Le recul est probable, pas acquis : à cette échéance, le modèle annonce le bon sens 8 fois sur 10, mais son niveau n'est qu'un ordre de grandeur.",
+  "accueil_neuf": "De 320 000 à 323 000 sur douze mois, au plus loin que porte cette prévision. Huit fois sur dix, entre 280 000 et 370 000. <strong>La FFB attend une rechute : 275 000 pour l'année 2027.</strong>",
   "cases": [
     {
       "cle": "prix",
@@ -3133,7 +3134,7 @@
       "cle": "credit",
       "picto": "credit",
       "nom": "Crédit",
-      "note": "taux moyen, toutes durées",
+      "note": "taux moyen, toutes durées, octobre 2026",
       "valeur": "3,23 %",
       "phrase": "Attendu vers 4,15 %, au plus tôt en mai 2027.",
       "lien": {
@@ -3145,7 +3146,7 @@
       "cle": "locaux",
       "picto": "locaux",
       "nom": "Non résidentiel",
-      "note": "de locaux commencés sur un an",
+      "note": "de locaux commencés sur un an, octobre 2026",
       "valeur": "21,1 M m²",
       "phrase": "15 % sous la normale 2010-19. La FFB attend −4 % d'activité en 2027.",
       "lien": {
@@ -3157,7 +3158,7 @@
       "cle": "renovation",
       "picto": "renovation",
       "nom": "Rénovation",
-      "note": "solde d'opinion, second œuvre",
+      "note": "artisans du second œuvre : hausses d'activité moins baisses",
       "valeur": "−13",
       "phrase": "En moyenne sur 2010-19 : −8. La FFB attend −1,9 % d'activité en 2027.",
       "lien": {
@@ -3183,7 +3184,7 @@
         "valeur": "947 000",
         "note": "ventes sur un an",
         "ecart": "+16 %",
-        "ensuite": "−8 à −10 % d'ici fin 2027, soit 870 000 ou 860 000 ; de 770 000 à 960 000, huit fois sur dix"
+        "ensuite": "−8 à −10 % d'ici fin 2027, soit 870 000 ou 856 000 ; de 770 000 à 960 000, huit fois sur dix"
       },
       {
         "cle": "neuf",
@@ -3224,9 +3225,9 @@
         "nom": "Ventes anciennes",
         "valeur": "947 000",
         "unite": "sur un an, à fin octobre",
-        "prevu": "860 000 à 870 000",
+        "prevu": "856 000 à 870 000",
         "prevu_note": "attendues fin 2027 (−8 à −10 %)",
-        "note": "860 000 si le crédit suit les taux de marché, 870 000 s'il ne bouge pas",
+        "note": "856 000 si le crédit suit les taux de marché, 870 000 s'il ne bouge pas",
         "contexte": "Au plateau depuis novembre 2025, 16 % au-dessus de la normale 2010-19."
       },
       {
@@ -3257,7 +3258,7 @@
     "surveiller": [
       {
         "titre": "Le taux de crédit de mars 2027.",
-        "texte": "S'il atteint 3,50 %, les ventes suivent le scénario à 860 000."
+        "texte": "S'il atteint 3,50 %, les ventes suivent le scénario à 856 000."
       },
       {
         "titre": "Les ventes de logements neufs du 4e trimestre 2026.",

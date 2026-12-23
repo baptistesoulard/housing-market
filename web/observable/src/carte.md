@@ -47,6 +47,11 @@ la DGFiP (<abbr title="Demandes de valeurs foncières : les ventes enregistrées
 l'INSEE ou le SDES. Rien ici n'est un score ni un classement.</p>
 
 ```js
+import {ouvrirRepliVise} from "./components/hm.js";
+ouvrirRepliVise(invalidation);
+```
+
+```js
 const MESURES = data.indicateurs;
 const RANG_MESURE = new Map(MESURES.map((m, i) => [m.key, i]));
 
@@ -96,16 +101,18 @@ const panneau = html`<div class="hm-carte-repere" aria-live="polite"></div>`;
 const valeurDe = (d, k) => d.v[RANG_MESURE.get(k)];
 function montrerDep(code) {
   const d = data.departements.find((x) => x.code === code), v = d && valeurDe(d, mesure.key);
-  panneau.replaceChildren(...(d ? html`<div><h3>${d.nom}</h3>
+  panneau.replaceChildren(...(d ? html`<div><h2>${d.nom}</h2>
     <p class="n">${v == null ? "non renseigné" : fmtMesure(v)}</p>
     <p>${mesure.label}${mesure.ref != null ? ` (${mesure.ref_libelle} : ${fmtMesure(mesure.ref)})` : ""}</p>
     ${mesure.key === "log_evol" && d.logements != null ? html`<p><b>${nf0.format(d.logements)}</b> logements commencés sur douze
       mois${valeurDe(d, "log_ecart") == null ? "" : `, ${fmtMesure(Math.round(valeurDe(d, "log_ecart")))} face à 2010-19`}.</p>
       ${d.logements < PETIT ? html`<p>Moins de ${nf0.format(PETIT)} logements par an&nbsp;: un seul programme suffit à faire bouger ce chiffre.</p>` : ""}` : ""}
     <p><a href=${`/departement/${d.code}`}>Voir la fiche →</a></p></div>`
-  : html`<div>${mesure.ref != null ? html`<h3>France</h3><p class="n">${fmtMesure(mesure.ref)}</p>
+  : html`<div>${mesure.ref != null ? html`<h2>France</h2><p class="n">${fmtMesure(mesure.ref)}</p>
       <p>${mesure.ref_libelle === "France" ? "valeur nationale" : mesure.ref_libelle}</p>` : ""}
-    <p>Passez sur un département pour lire son chiffre&nbsp;; un clic ouvre sa fiche.</p>
+    <p>${window.matchMedia("(pointer: coarse)").matches ? "Touchez un département pour lire son chiffre, touchez-le encore pour ouvrir sa fiche."
+      : "Passez sur un département pour lire son chiffre ; un clic ouvre sa fiche."}</p>
+    <p><a href="#tableau-departements">Voir en tableau →</a></p>
     ${mesure.note ? html`<p>Note&nbsp;: ${mesure.note}.</p>` : ""}</div>`).childNodes);
 }
 montrerDep(null);
@@ -220,7 +227,7 @@ Les mêmes chiffres, sans carte : le prix médian au mètre carré du dernier tr
 et son évolution sur un an, département par département. Chaque nom ouvre la page du
 département, avec son historique complet et son profil.
 
-<details class="hm-howto">
+<details class="hm-howto" id="tableau-departements">
 <summary>Afficher le tableau des départements</summary>
 <!-- hm:tableau-departements — écrit par scripts/postbuild.mjs à chaque build --><!-- hm:tableau-departements:fin -->
 </details>

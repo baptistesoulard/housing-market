@@ -119,7 +119,7 @@ def _scenario(b: dict) -> str | None:
     """Les ventes si le crédit suit les taux de marché, quand ce chemin mène ailleurs : même règle que le site."""
     if b.get("v_oat") is None or round(b["pct_oat"]) == round(b["pct"]):
         return None
-    return nombre(b["v_oat"], 10000)
+    return nombre(b["v_oat"], 1000)
 
 
 def _e(s) -> str:

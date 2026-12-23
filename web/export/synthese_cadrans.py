@@ -314,7 +314,7 @@ def construire(synthese: dict, macro: dict, chantiers: dict | None = None,
         mu_r, sd_r = _normale(reno)
         d_r = max(reno)
         z = (reno[d_r] - mu_r) / sd_r
-        cadrans.append({"cle": "renovation", "nom": "Rénovation", "note": "solde d'opinion, second œuvre",
+        cadrans.append({"cle": "renovation", "nom": "Rénovation", "note": "artisans du second œuvre : hausses d'activité moins baisses",
                         "valeur": _signe(reno[d_r], 0, ""), "rythme": "", "niveau": "",
                         "z": z, "z_niveau": z, "status": marches[3].get("status"),
                         "phrase": phrase_renovation(reno[d_r], mu_r),

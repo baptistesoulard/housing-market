@@ -330,8 +330,18 @@ abbr[title] { text-decoration: underline dotted; text-decoration-color: var(--hm
 .hm-montrer button:hover, .hm-montrer button:focus-visible { border-color: var(--hm-accent); }
 .hm-montrer button[aria-pressed="true"] { background: var(--hm-ink); border-color: var(--hm-ink); color: var(--hm-bg); }
 .hm-carte-duo { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: flex-start; }
+/* Cibles tactiles (critique du 2026-12-23) : 44 px au doigt. */
+@media (pointer: coarse) {
+  .hm-chart-export, .hm-shortcut[href], #observablehq-main .hm-suite a, .hm-replis summary,
+  .hm-tb-nom h2 a, .hm-lien-fort[href] { display: inline-flex; align-items: center; min-height: 44px; }
+  #observablehq-footer nav.hm-footer-plan a { display: flex; align-items: center; min-height: 44px; }
+}
+/* Des lignes lisibles : la largeur de prose de la charte. */
+#observablehq-main .hm-lead-court, #observablehq-main .hm-tb-regle, #observablehq-footer p { max-width: 42rem; }
+#observablehq-main .hm-dep-etat { flex-basis: 100%; margin: 0.2rem 0 0; font-size: var(--fs-note); }
+.hm-dep-etat:empty { display: none; }
 .hm-carte-repere { flex: 1 1 13rem; max-width: 18rem; font-size: var(--fs-note); color: var(--hm-muted); }
-#observablehq-main .hm-carte-repere h3 { font-family: var(--hm-font-serif); font-size: 1.25rem; margin: 0 0 0.3rem; color: var(--hm-ink); }
+#observablehq-main .hm-carte-repere h2 { font-family: var(--hm-font-serif); font-size: 1.25rem; margin: 0 0 0.3rem; color: var(--hm-ink); }
 .hm-carte-repere .n { font-family: var(--hm-font-serif); font-size: 1.9rem; line-height: 1.1; margin: 0; color: var(--hm-ink); }
 /* Ancien et Méthode (maquette « Quatre pages plus directes », 2026-12-14) : le sous-titre
    généré, des écrans texte + figure, les lignes de prix, les replis « Aller plus loin »,
@@ -589,6 +599,11 @@ body.hm-large #observablehq-center #observablehq-toc ~ #observablehq-main { padd
 .hm-chart-card:focus-within .hm-chart-export { opacity: 1; }
 .hm-chart-export:hover, .hm-chart-export:focus-visible { border-color: var(--hm-accent); color: var(--hm-accent-text); }
 .hm-chart-export[href], .hm-chart-export[href]:visited { color: var(--hm-ink); }
+/* Au doigt, pas de survol : les boutons d'export se montrent, sous leur graphique. */
+@media (hover: none) {
+  .hm-chart-exports { position: static; justify-content: flex-end; margin-top: 0.4rem; }
+  .hm-chart-export { opacity: 1; }
+}
 details.hm-howto { margin: 0.2rem 0 0.8rem; }
 details.hm-howto summary { cursor: pointer; color: var(--hm-ink); }
 details.hm-howto .hm-caption p { margin: 0.5rem 0 0; }
@@ -998,7 +1013,10 @@ body.hm-large { --hm-measure: 80rem; --hm-bord: max(clamp(20px, 5vw, 64px), (100
 .hm-verdict--stable { background: var(--hm-etat-flat-dot); }
 .hm-verdict--repli { background: var(--hm-verdict-repli); }
 .hm-verdict--aucun { background: none; color: var(--hm-muted); font-weight: 400; padding-left: 0; }
-#observablehq-main .hm-tb-regle { font-size: var(--fs-note); color: var(--hm-muted); margin: 0.8rem 0 0; max-width: 60rem; }
+#observablehq-main .hm-tb-regle { font-size: var(--fs-note); color: var(--hm-muted); margin: 0.8rem 0 0; }
+#observablehq-main .hm-tb-regle ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+#observablehq-main .hm-tb-regle li { margin: 0.1rem 0; }
+#observablehq-main .hm-tb-devant { font-size: var(--fs-note); color: var(--hm-ink); margin: 0.6rem 0 0; }
 .hm-tb-regle b { color: var(--hm-ink); }
 .hm-tb-carte-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .hm-tb-carte-tete .hm-verdict { flex: none; margin-top: 0.15rem; }

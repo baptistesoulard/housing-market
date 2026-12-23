@@ -148,9 +148,9 @@ if (A) display(html`<div class="hm-face-grille hm-scenarios-tete">
   <section class="hm-face-carte"><h2>Si le crédit reste à ${A.credit.actuel}</h2>
     <p class="hm-face-sur">La prévision centrale du Baromètre</p>
     <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct, k1(A.bout.v), A.bout.quand)}</div></section>
-  ${A.bout.v_oat != null ? html`<section class="hm-face-carte"><h2>S'il suit l'OAT déjà publiée</h2>
+  ${A.bout.v_oat != null ? html`<section class="hm-face-carte"><h2>S'il suit les taux de marché</h2>
     <p class="hm-face-sur">Un scénario : crédit vers ${A.credit.projete}, ${A.credit.quand}</p>
-    <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct_oat, `≈ ${k10(A.bout.v_oat)}`, A.bout.quand)}</div></section>` : ""}
+    <div class="hm-chiffres-scenario">${chiffreCase(A.bout.pct_oat, `≈ ${k1(A.bout.v_oat)}`, A.bout.quand)}</div></section>` : ""}
 </div>`);
 ```
 
@@ -172,7 +172,7 @@ if (A) {
   const reel = REALISE.map((r) => [r.date.toISOString().slice(0, 10), r.v]);
   display(cadreGraphique({
     titre: "Ventes de logements anciens sur douze mois",
-    sousTitre: `${A.cible.date < A.bout.date ? `Dès ${A.cible.mois} : ${k1(A.cible.v)} ventes. ` : ""}La fourchette est celle de la prévision centrale : 8 cas sur 10 · France`,
+    sousTitre: `${A.cible.date < A.bout.date ? `Première étape, à six mois (${A.cible.mois}) : ${k1(A.cible.v)} ventes. ` : ""}La fourchette est celle de la prévision centrale : 8 cas sur 10 · France`,
     dernier: `${moisObserve} (observé)`, legende: legendeComparee({scenario: A.scenario.length > 0, reperes: false}),
     source: "IGEDD ; projection du modèle du site (taux de crédit, intentions d'achat, chômage)",
     children: courbeComparee({...A, historique: reel}, width, {depuis, jusqua: A.bout.date, reperes: false, dernier: true, height: 400,
@@ -199,11 +199,11 @@ const SEUIL = 500;   // en deçà, un effet est du bruit d'arrondi : « n'ajoute
 const NOMS = {kr: "Taux du crédit immobilier", ki: "Intentions d'achat", kc: "Chômage"};
 // Libellés courts pour le graphique sur téléphone : les longs étaient coupés par la marge.
 const NOMS_COURTS = {kr: "Taux du crédit", ki: "Intentions d'achat", kc: "Chômage",
-                     ecart: "Écart qui se résorbe", total: "Total"};
+                     ecart: W?.ecart_actuel > 0 ? "Excès qui s'efface" : "Retard comblé", total: "Total"};
 const SUJETS = {kr: "le taux du crédit immobilier", ki: "les intentions d'achat", kc: "le chômage"};
 const CONTRIB = W ? [
   ...W.entrees.map((e) => ({cle: e.cle, nom: NOMS[e.cle], v: e.effet})),
-  {cle: "ecart", nom: "Écart au modèle qui se résorbe", v: W.resorption},
+  {cle: "ecart", nom: W.ecart_actuel > 0 ? "Excès de ventes qui s'efface" : "Retard de ventes comblé", v: W.resorption},
 ] : [];
 const mouvement = W ? W.cible.valeur - W.depuis.valeur : null;
 ```
@@ -219,7 +219,7 @@ function titrePourquoi() {
   const sens = mouvement < 0 ? "Le recul" : "La hausse";
   const premier = [...CONTRIB].sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0];
   return premier.cle === "ecart"
-    ? `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout d'une hypothèse\u00a0: l'écart du marché à ses moteurs se résorbe.`
+    ? `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout d'une hypothèse\u00a0: ${W.ecart_actuel > 0 ? "l'excès de ventes d'aujourd'hui s'efface" : "le retard de ventes d'aujourd'hui se comble"}.`
     : `${sens} projeté${mouvement < 0 ? "" : "e"} vient surtout ${DE[premier.cle]}.`;
 }
 const viennent = (part) => `${part} ${/^(deux|les) /.test(part) ? "viennent" : "vient"}`;
@@ -230,9 +230,9 @@ function phraseCle() {
   const sens = mouvement < 0 ? "recul" : "hausse";
   return memeSens && Math.abs(mouvement) >= SEUIL && moteurs.length && Math.abs(W.resorption) >= SEUIL
     ? html` ${partEnMots(entrees / mouvement).replace(/^./, (c) => c.toUpperCase())} de ce ${sens}
-      vient ${moteurs.join(" et ")}&nbsp;; ${viennent(partEnMots(W.resorption / mouvement))} de ce que le
-      marché, aujourd'hui ${W.ecart_actuel > 0 ? "au-dessus" : "au-dessous"} de ce que ses moteurs
-      expliquent, s'en rapproche.` : "";
+      vient ${moteurs.join(" et ")}&nbsp;; ${viennent(partEnMots(W.resorption / mouvement))} de ce qu'on vend
+      aujourd'hui ${W.ecart_actuel > 0 ? "plus" : "moins"} que le crédit, l'envie d'acheter et l'emploi ne le
+      justifient, et que nous supposons que les ventes y reviennent.` : "";
 }
 // L'ESCALIER (charte d'illustration validée le 2026-12-14, journal 05) : du dernier chiffre
 // publié au mois visé, une marche par cause, en ventes sur douze mois. Le départ en neutre
@@ -273,7 +273,7 @@ function graphiqueDecomposition(w) {
     const coul = c.t === "arr" ? donnees.prevision : c.t === "dep" ? donnees.realise : ui.subtle;
     return svg`${fil}${forme}
       <text x=${cx} y=${haut_ - 9} text-anchor="middle" class="hm-serif-svg" font-size=${court ? 13 : 15} font-weight="600" fill=${coul}>${c.v1}</text>
-      ${c.l.map((t, j) => svg`<text x=${cx} y=${Y0 + 17 + j * 13} text-anchor="middle" font-size=${court ? 9.5 : 10.5} fill=${ui.subtle}>${t}</text>`)}`;
+      ${c.l.map((t, j) => svg`<text x=${cx} y=${Y0 + 17 + j * 13} text-anchor="middle" font-size=${court ? 11 : 12} fill=${ui.subtle}>${t}</text>`)}`;
   });
   const plot = svg`<svg viewBox=${`0 0 ${w} ${H}`} width=${w} style="max-width:100%;height:auto" role="img"
       aria-label=${`Du dernier chiffre publié à ${E.target_month} : ${cols.map((c) => `${c.l.join(" ")} ${c.v1}`).join(" ; ")}`}>
@@ -332,8 +332,8 @@ if (P && P.available && data.crossover_horizon) {
   display(html`<section class="hm-ecran">
     <div><h2 class="hm-ecran-titre">${titre}</h2>
       <p>${h0 > 1 ? html`Plus tôt, un cumul de douze mois bouge peu et le dernier chiffre connu suffit. ` : ""}Plus
-      tard, les indicateurs ne sont pas encore publiés&nbsp;: la courbe garde sa dernière valeur et ne donne
-      qu'un ordre de grandeur${E.horizon > h1 ? `, ${E.target_month} compris` : ""}.</p>
+      tard, les indicateurs ne sont pas encore publiés&nbsp;: la courbe garde sa dernière valeur, et le niveau
+      n'est qu'un ordre de grandeur${E.horizon > h1 ? `, ${E.target_month} compris (le sens, lui, reste mesuré à cette échéance)` : ""}.</p>
       <a class="hm-lien-fort" href="/previsions-passees">Nos prévisions passées, face au réel →</a></div>
     <figure><div class="hm-frise hm-frise--colonne" role="img" aria-label=${zones.map((z) => `${z.de} à ${z.a} : ${z.titre}`).join(" ; ")}>
       ${zones.map((z) => html`<div class="hm-frise-zone hm-frise-zone--${z.cls}" style=${{flexGrow: z.n}}>
@@ -351,7 +351,7 @@ if (P && P.available && data.crossover_horizon) {
 <h2 class="hm-ecran-titre" id="scenarios">Et si les conditions changeaient ?</h2>
 
 Choisissez un scénario, ou réglez vous-même les trois leviers. Le résultat se lit par rapport
-à la prévision centrale, en fin de projection : c'est le temps qu'il faut pour qu'un
+à la prévision centrale, en fin de projection, plus loin que les titres : c'est le temps qu'il faut pour qu'un
 changement d'aujourd'hui atteigne pleinement les ventes.
 
 
@@ -373,10 +373,19 @@ const r01 = (v) => Math.round(v * 100) / 100;
 // boutons de scénario de leur écrire une valeur (`viewof` n'existe pas dans Framework).
 const ENVIES = new Map([["Nettement en baisse", -1], ["En baisse", -0.5], ["Inchangée", 0],
                         ["En hausse", 0.5], ["Nettement en hausse", 1]]);
-const tauxInput = base ? Inputs.range([2, 5], {label: "Taux du crédit immobilier (%)",
+const tauxInput = base ? Inputs.range([2, 5], {label: "Taux du crédit immobilier (%, de 2 à 5)",
   step: 0.01, value: r01(base.rate_now)}) : null;
-const chomInput = base ? Inputs.range([6.5, 11], {label: "Taux de chômage (%)",
+const chomInput = base ? Inputs.range([6.5, 11], {label: "Taux de chômage (%, de 6,5 à 11)",
   step: 0.1, value: r1(base.unemployment)}) : null;
+// Une saisie hors bornes restait affichée sans effet : elle est ramenée à la borne.
+for (const entree of [tauxInput, chomInput]) {
+  const n = entree?.querySelector('input[type="number"]');
+  n?.addEventListener("change", () => {
+    const v = n.value === "" ? NaN : +n.value, borne = Math.min(+n.max, Math.max(+n.min, v));
+    if (Number.isNaN(v)) { n.value = entree.value; return; }
+    if (borne !== v) { n.value = borne; n.dispatchEvent(new Event("input", {bubbles: true})); }
+  });
+}
 // Le libellé ne nomme que la case du nombre : le curseur, à côté, prend le même.
 for (const [entree, nom] of [[tauxInput, "Taux du crédit immobilier, en %"], [chomInput, "Taux de chômage, en %"]])
   entree?.querySelector('input[type="range"]')?.setAttribute("aria-label", nom);
@@ -478,10 +487,10 @@ if (sc) {
     legende: legendStatic([
       {name: "Ventes observées", color: donnees.realise},
       {name: "Prévision centrale", color: donnees.prevision, dash: true},
-      {name: "Niveau atteint dans le scénario", color: series.gold}]),
+      {name: "Niveau atteint dans le scénario (rond creux)", color: donnees.prevision}]),
     source: "IGEDD ; scénario calculé avec le modèle du site",
     children: Plot.plot({
-      width, height: 280, marginLeft: 66, marginRight: 90, marginBottom: 30,
+      width, height: 280, marginLeft: 66, marginRight: 90, marginBottom: 42,
       x: {type: "utc", label: null},
       y: {label: "Ventes sur 12 mois", grid: true, zero: false, tickFormat: (v) => nf0.format(v),
           domain: [Math.min(...observe.map((d) => d.v), ...projete.map((d) => d.v), sc.scenario) * 0.97,
@@ -489,10 +498,10 @@ if (sc) {
       marks: [
         Plot.lineY(observe, {x: "date", y: "v", stroke: donnees.realise, strokeWidth: 2}),
         Plot.lineY(projete, {x: "date", y: "v", stroke: donnees.prevision, strokeWidth: 2, strokeDasharray: "5 3"}),
-        ecart ? Plot.ruleX([{date: fin}], {x: "date", y1: sc.centrale, y2: sc.scenario, stroke: series.gold, strokeWidth: 2}) : null,
-        Plot.dot([{date: fin, v: sc.scenario}], {x: "date", y: "v", r: 6, fill: series.gold, stroke: "white", strokeWidth: 2}),
+        ecart ? Plot.ruleX([{date: fin}], {x: "date", y1: sc.centrale, y2: sc.scenario, stroke: donnees.prevision, strokeWidth: 2}) : null,
+        Plot.dot([{date: fin, v: sc.scenario}], {x: "date", y: "v", r: 6, fill: "var(--hm-bg)", stroke: donnees.prevision, strokeWidth: 2.5}),
         Plot.text([{date: fin, v: sc.scenario}], {x: "date", y: "v", dx: 10, textAnchor: "start", fontWeight: 400,
-          fill: series.gold, text: (d) => `≈ ${k1(d.v)}`}),
+          fill: donnees.prevision, text: (d) => `≈ ${k1(d.v)}`}),
       ].filter(Boolean),
     }),
   }));

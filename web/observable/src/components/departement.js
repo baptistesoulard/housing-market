@@ -23,16 +23,21 @@ export function trouverDep(deps, saisie) {
 export function rechercheDepartement(deps) {
   const champ = Inputs.text({label: "Votre département", placeholder: "Rhône, 69, Gironde…",
     datalist: deps.map(libelle), autocomplete: "off", width: 420});
+  const etat = html`<p class="hm-dep-etat" role="status"></p>`;
   const ouvrir = () => {
     const saisie = champ.querySelector("input"), d = trouverDep(deps, saisie.value);
     if (d) location.href = `/departement/${d.code}`;
-    else saisie.focus();
+    else {
+      etat.textContent = saisie.value.trim() ? "Aucun département ne correspond. Essayez un numéro (74) ou un nom entier." : "";
+      saisie.focus();
+    }
   };
+  champ.addEventListener("input", () => { etat.textContent = ""; });
   champ.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
     ouvrir();
   });
   return html`<div class="hm-dep-ligne">${champ}<button type="button" class="hm-dep-bouton"
-    onclick=${ouvrir}>Voir la fiche</button></div>`;
+    onclick=${ouvrir}>Voir la fiche</button>${etat}</div>`;
 }
