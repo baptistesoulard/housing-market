@@ -10,14 +10,6 @@ import {donnees, ui, brand} from "./theme.js";
 const J = (d) => new Date(`${String(d).slice(0, 10)}T00:00:00Z`);
 const moyenne = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-/** Écarte des étiquettes {y, h} qui se toucheraient, sans en changer l'ordre ; `fixe` ne bouge pas. */
-function ecarter(etiquettes) {
-  const tri = [...etiquettes].sort((a, b) => a.y - b.y), k = tri.findIndex((e) => e.fixe);
-  for (let i = k + 1; i < tri.length; i++) tri[i].y = Math.max(tri[i].y, tri[i - 1].y + tri[i - 1].h);
-  for (let i = k - 1; i >= 0; i--) tri[i].y = Math.min(tri[i].y, tri[i + 1].y - tri[i].h);
-  return tri;
-}
-
 /** `D` : `ancien` ou `chantiers` de comparaisons.json. `o.titre` : ce que montre la courbe ;
  *  `o.fin` : {date, v, libelle}, le bout de la prévision ; `o.sombre` : sur la bande encre. */
 export function courbePleine(D, w, o = {}) {
@@ -41,7 +33,7 @@ export function courbePleine(D, w, o = {}) {
   const lo = Math.min(...vals), hi = Math.max(...vals), pas = hi - lo > 300000 ? 100000 : 50000;
   const court = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1).replace(".", ",")} M` : `${v / 1000} k`;
   const bas = Math.floor((lo - (hi - lo) * 0.12) / pas) * pas, sommetAxe = hi + (hi - lo) * 0.16;
-  const M = {l: tel ? 40 : 76, r: tel ? (autres.length ? 108 : 86) : 214, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
+  const M = {l: tel ? 40 : 76, r: tel ? 92 : 300, t: 34, b: 30}, T = tel ? {n: 13, m: 14, g: 20} : {n: 15, m: 16, g: 28};
   const X = (d) => M.l + (d - hist[0].date) / (fin - hist[0].date) * (w - M.l - M.r);
   const Y = (v) => M.t + (sommetAxe - v) / (sommetAxe - bas) * (H - M.t - M.b);
   const trace = (pts, cle = "v") => "M" + pts.map((d) => `${X(d.date).toFixed(1)},${Y(d[cle]).toFixed(1)}`).join("L");
@@ -63,16 +55,22 @@ export function courbePleine(D, w, o = {}) {
   const mois = (d) => tel ? fmtMonthFR(d).replace(/^(janv|févr|sept|oct|nov|déc)[^ ]+/, "$1.") : fmtMonthFR(d);
   const sommet = extreme(hist, (a, b) => a > b), creux = extreme(hist, (a, b) => a < b);
   // --- à droite : la prévision, les bouts de sa fourchette, les autres
-  const xb = X(bout.date), dix = (v) => mille(v, 10000);
-  const droite = ecarter([
-    {y: Y(bout.v), h: tel ? 40 : 46, fixe: true, dessin: (y) => svg`${texte(xb + 14, y + 6, mille(bout.v), {serif: true, z: T.g, c: C.texte})}
-      ${texte(xb + 14, y + 6 + T.n + 5, tel ? o.fin.libelle.replace("décembre", "déc.") : o.fin.libelle)}`},
-    {y: Y(bout.hi), h: tel ? 26 : 30, dessin: (y) => texte(xb + 14, y + 5, tel ? dix(bout.hi) : `haut de fourchette ${dix(bout.hi)}`, {c: C.texte})},
-    {y: Y(bout.lo), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? dix(bout.lo) : `bas de fourchette ${dix(bout.lo)}`, {c: C.texte})},
-    ...(scBout ? [{y: Y(scBout.v), h: tel ? 30 : 34, dessin: (y) => svg`${texte(xb + 14, y + 6, tel ? mille(scBout.v) : `${mille(scBout.v)} en scénario`, {c: C.texte, w: 600})}
-      ${tel ? texte(xb + 14, y + 6 + T.n + 2, "en scénario", {c: C.texte, z: 11}) : ""}`}] : []),
-    ...autres.map((r) => ({y: Y(r.v), h: 20, dessin: (y) => texte(xb + 14, y + 5, tel ? `◆ ${r.court} ${mille(r.v)}` : `◆ ${r.court} : ${mille(r.v)}`, {w: 600})})),
-  ]);
+  // Une légende en colonne, reliée à ses points : la valeur en gras, puis qui l'annonce.
+  const xb = X(bout.date);
+  const legende = [
+    {v: bout.v, qui: "Baromètre", long: scBout ? "Baromètre, crédit inchangé" : "Baromètre", c: C.texte},
+    ...(scBout ? [{v: scBout.v, qui: "scénario", long: "Baromètre, crédit plus cher", c: C.texte}] : []),
+    ...autres.map((r) => ({v: r.v, qui: r.court, long: r.court, c: C.gris})),
+  ].sort((a, b) => b.v - a.v);
+  const ecart = tel ? 36 : 30, centre = moyenne(legende.map((e) => Y(e.v)));
+  const haut = Math.min(Math.max(centre - ecart * (legende.length - 1) / 2, M.t + 36), H - M.b - ecart * (legende.length - 1) - 16);
+  const xl = xb + (tel ? 24 : 42);
+  const droite = legende.map((e, i) => {
+    const y = haut + i * ecart, coude = xb + (tel ? 9 : 14) + (tel ? 2 : 5) * (i % 2);
+    return svg`<path d=${`M${xb + 8},${Y(e.v)}H${coude}L${xl - (tel ? 8 : 16)},${y}H${xl - 4}`} fill="none" stroke=${C.gris} stroke-width="1" opacity="0.7"></path>
+      ${tel ? svg`${texte(xl, y + 3, mille(e.v), {w: 700, z: T.m, c: e.c})}${texte(xl, y + 17, e.qui, {z: 12})}`
+        : svg`${texte(xl, y + 5, mille(e.v), {w: 700, z: T.m, c: e.c})}${texte(xl + 68, y + 5, e.long)}`}`;
+  });
   // --- lecture au pointeur : le mois et sa valeur, dans un cartouche en haut du dessin
   const cadre = svg`<rect y="0" height="26" rx="4" fill=${C.trait}></rect>`, dit = svg`<text y="18" font-size=${T.n} font-weight="600" fill=${C.fond} text-anchor="middle"></text>`;
   const fil = svg`<line y1="26" y2=${H - M.b} stroke=${C.trait}></line>`, rond = svg`<circle r="5.5" stroke=${C.fond} stroke-width="2"></circle>`;
@@ -107,7 +105,8 @@ export function courbePleine(D, w, o = {}) {
         <circle cx=${xb} cy=${Y(scBout.v)} r="5" fill=${C.fond} stroke=${C.prevu} stroke-width="2.5"></circle>` : ""}
       <circle cx=${xb} cy=${Y(bout.v)} r="6" fill=${C.prevu}></circle>
       ${autres.map((r) => svg`<path d=${`M${X(r.mois)},${Y(r.v) - 7}l7,7l-7,7l-7,-7Z`} fill=${C.gris} stroke=${C.fond} stroke-width="1.5"></path>`)}
-      ${droite.map((e) => e.dessin(e.y))}
+      ${droite}
+      ${texte(xl, haut - (tel ? 24 : 30), o.fin.libelle.replace(/^fin/, "Fin"), {w: 700, z: T.m, c: C.trait})}
     </g>
     <path d=${trace(hist)} fill="none" stroke=${C.trait} stroke-width=${tel ? 2.5 : 3} stroke-linejoin="round"></path>
     ${loin(sommet) ? repere(sommet, -(T.n + 14)) : ""}${loin(creux) ? repere(creux, T.m + 10) : ""}
