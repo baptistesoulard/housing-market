@@ -3,7 +3,7 @@
     "trimestre": "2026-10-01",
     "variation": 1.37,
     "ecart": 0.703333333,
-    "pred": 314121.502
+    "pred": 313388.307
   },
   "dernier": {
     "date": "2026-07-01",
@@ -399,69 +399,69 @@
     {
       "date": "2026-10-01",
       "horizon": 1,
-      "pred": 327385.954,
-      "lo": 319873.924,
-      "hi": 337824.573,
+      "pred": 327081.528,
+      "lo": 319576.19,
+      "hi": 337510.683,
       "date_fin": "2026-12-01"
     },
     {
       "date": "2027-01-01",
       "horizon": 2,
-      "pred": 332911.795,
-      "lo": 318551.359,
-      "hi": 347325.621,
+      "pred": 332292.603,
+      "lo": 317959.621,
+      "hi": 346680.465,
       "date_fin": "2027-03-01"
     },
     {
       "date": "2027-04-01",
       "horizon": 3,
-      "pred": 334172.457,
-      "lo": 311804.121,
-      "hi": 359606.123,
+      "pred": 333438.981,
+      "lo": 311090.015,
+      "hi": 358815.967,
       "date_fin": "2027-06-01"
     },
     {
       "date": "2027-07-01",
       "horizon": 4,
-      "pred": 328228.208,
-      "lo": 294151.872,
-      "hi": 362118.596,
+      "pred": 327494.877,
+      "lo": 293402.018,
+      "hi": 361308.442,
       "date_fin": "2027-09-01"
     },
     {
       "date": "2027-10-01",
       "horizon": 5,
-      "pred": 322535.064,
-      "lo": 280481.354,
-      "hi": 368415.94,
+      "pred": 321801.869,
+      "lo": 279843.137,
+      "hi": 367577.626,
       "date_fin": "2027-12-01"
     }
   ],
   "fiabilite": [
     {
       "plage": "1 à 3 mois",
-      "erreur": 1.54120065,
+      "erreur": 1.54852981,
       "erreur_naive": 2.82950501,
       "sens": 81.0344828,
       "n": 58
     },
     {
       "plage": "4 à 6 mois",
-      "erreur": 2.93406376,
+      "erreur": 2.93769332,
       "erreur_naive": 5.20684334,
       "sens": 80.7017544,
       "n": 57
     },
     {
       "plage": "7 à 12 mois",
-      "erreur": 5.47268821,
+      "erreur": 5.46538354,
       "erreur_naive": 8.4782682,
       "sens": 78.3783784,
       "n": 111
     },
     {
       "plage": "13 à 15 mois",
-      "erreur": 7.72751863,
+      "erreur": 7.71857371,
       "erreur_naive": 11.503513,
       "sens": 72.2222222,
       "n": 54
@@ -470,12 +470,12 @@
   "sous_periodes": [
     {
       "periode": "avant 2020",
-      "evite": 37.5441523,
+      "evite": 37.8976951,
       "n": 64
     },
     {
       "periode": "depuis 2020",
-      "evite": 33.8588169,
+      "evite": 33.7417193,
       "n": 47
     }
   ],
@@ -485,9 +485,9 @@
   "croissance_ventes_2t": -0.0150066701,
   "coef_oat_4t": -0.0557284159,
   "vintage": "2026-07-01",
-  "titre": "Les chantiers sur douze mois monteraient à 334 000 à fin juin 2027, puis reviendraient vers 323 000 à fin décembre 2027.",
+  "titre": "Les chantiers sur douze mois monteraient à 333 000 à fin juin 2027, puis reviendraient vers 322 000 à fin décembre 2027.",
   "moteur": "Les ventes de logements neufs aux particuliers, qui précèdent les chantiers d'un à deux trimestres, sont stables sur deux trimestres. Le moteur de la prévision est la hausse de l'OAT 10 ans sur un an (0,7 pt en moyenne au 3e trimestre 2026) : elle renchérit le crédit et pèse sur les chantiers un à quatre trimestres plus tard.",
-  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 314 000 à fin décembre 2027, au lieu de 323 000.",
+  "oat_recente": "Depuis, l'OAT est plus haute : +1,4 pt sur un an en moyenne en octobre et novembre 2026. Avec cette valeur, le même calcul donnerait environ 313 000 à fin décembre 2027, au lieu de 322 000.",
   "dernier_mois": "Le dernier mois publié, octobre 2026, en est déjà à 320 000.",
   "fin_label": "fin décembre 2027",
   "mensuel": [
@@ -988,31 +988,31 @@
     },
     {
       "date": "2026-10-01",
-      "v": 28420.9846,
+      "v": 28319.5095,
       "prevu": true
     },
     {
       "date": "2027-01-01",
-      "v": 28029.2803,
+      "v": 27924.3582,
       "prevu": true
     },
     {
       "date": "2027-04-01",
-      "v": 26013.5541,
+      "v": 25975.4595,
       "prevu": true
     },
     {
       "date": "2027-07-01",
-      "v": 26945.5835,
+      "v": 26945.6318,
       "prevu": true
     },
     {
       "date": "2027-10-01",
-      "v": 26523.2702,
+      "v": 26421.8402,
       "prevu": true
     }
   ],
-  "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 500 prévus au 4e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
+  "phrase_mensuel": "Le rythme mensuel ralentit déjà : 28 900 logements commencés par mois au 3e trimestre 2026, 26 400 prévus au 4e trimestre 2027. Le cumul sur douze mois tient encore, parce que ces mois en remplacent de plus faibles.",
   "source": "SIT@DEL (SDES), séries CVS-CJO ; ECLN (SDES) ; calcul du site",
   "period": {
     "min": 2001,

@@ -65,7 +65,7 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <p class="hm-reponse-chiffre"><span class="s">${picto("neuf", {taille: 64})}<a href="/neuf">Logement neuf</a></span> <span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
-<p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>
+<p>De 320 000 à 322 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>
 <p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
 </div>
 </div>
