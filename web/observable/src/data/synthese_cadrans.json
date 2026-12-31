@@ -12,7 +12,7 @@
   "pages": {
     "neuf": {
       "titre": "320 000 logements commencés sur un an : les chantiers repartent.",
-      "sous_titre": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an, 35 % sous 2018-19."
+      "sous_titre": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19."
     },
     "locaux": {
       "titre": "21,1 M m² de locaux commencés sur un an : le non résidentiel repart de très bas.",
@@ -309,7 +309,7 @@
       "z": -1.9437364,
       "z_niveau": -1.9437364,
       "status": "up",
-      "phrase": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an, 35 % sous 2018-19.",
+      "phrase": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19.",
       "ecart_types": "−1,9 écart-type",
       "ecart_court": "−16 %",
       "tendance": [
@@ -421,10 +421,10 @@
         "path": "/neuf"
       },
       "projection": {
-        "z": -1.87461415,
+        "z": -1.85190666,
         "mois": "décembre 2027",
-        "texte": "Baromètre : 322 000 à fin décembre 2027",
-        "fiche": "322 000 à fin décembre 2027"
+        "texte": "Baromètre : 323 000 à fin décembre 2027",
+        "fiche": "323 000 à fin décembre 2027"
       },
       "autres": [
         {

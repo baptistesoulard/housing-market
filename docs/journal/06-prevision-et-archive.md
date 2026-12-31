@@ -1429,3 +1429,12 @@ les ventes restent à quatre. `horizon_chantiers` vise le 4e trimestre de l'ann�
 4 et 5. La cinquième échéance du millésime T3 2026 est entrée à l'archive en direct datée du
 2026-12-22 ; les quatre lignes déjà publiées ne bougent pas. La FFB (275 000 en 2027) passe sous
 la fourchette, et l'écart se lit désormais à année civile égale.
+
+## 2026-12-31 — Versions de calcul figées
+
+Le 2026-12-29, le job a republié la prévision des chantiers à 322 000 (fin 2027) au lieu de
+323 000, sans aucune source modifiée. Entre ce run et celui de la veille, numpy était passé de
+2.5.5 à 2.6.0 (bibliothèques non figées). Un recalcul en session redonne 323 000 avec l'une et
+l'autre version : la cause n'est donc pas prouvée (la machine du runner reste une piste, Holt-Winters
+passant par un optimiseur). `contraintes.txt` fige désormais les versions du 2026-12-28, pour le job
+et les tests. Si un chiffre bouge encore sans donnée nouvelle, chercher du côté de la machine.

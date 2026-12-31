@@ -119,7 +119,9 @@ def phrase_marche(status: str | None, rythme: str, niveau: str) -> str:
 
 def phrase_ventes_neuf(vn: dict | None, st_chantiers: str | None) -> str:
     """Les ventes du neuf, dites après les chantiers : « Les ventes, elles, reculent :
-    117 000 sur un an, 35 % sous 2018-19. » Vide sans ECLN tous acquéreurs."""
+    117 000 sur un an tous acheteurs, 35 % sous 2018-19. » Vide sans ECLN tous acquéreurs.
+    Le périmètre se nomme : la page Neuf prévoit par ailleurs les ventes aux seuls
+    particuliers."""
     if not vn or not vn.get("spark"):
         return ""
     sv = _serie((p["date"], p["v"]) for p in vn["spark"])
@@ -128,7 +130,7 @@ def phrase_ventes_neuf(vn: dict | None, st_chantiers: str | None) -> str:
     ecart = (x / statistics.mean(ref) - 1) * 100
     verbe = {"up": "progressent", "down": "reculent"}.get(vn["status"], "stagnent")
     sujet = "Les ventes aussi" if vn["status"] == st_chantiers else "Les ventes, elles,"
-    return (f" {sujet} {verbe} : {milliers(round(x) * 1000).replace(' ', chr(160))} sur un an, {abs(ecart):.0f} % "
+    return (f" {sujet} {verbe} : {milliers(round(x) * 1000).replace(' ', chr(160))} sur un an tous acheteurs, {abs(ecart):.0f} % "
             f"{'sous' if ecart < 0 else 'au-dessus de'} {vn['ref'][0]}-{vn['ref'][1][2:]}.")\
         .replace(" %", "\u00a0%").replace(" :", "\u00a0:")
 

@@ -1,0 +1,14 @@
+# Versions figées des bibliothèques de calcul, lues par le job du lundi et par les tests
+# (`pip install -c contraintes.txt ...`). Sans elles, le robot prenait la dernière version
+# de chaque bibliothèque, et un chiffre publié pouvait bouger sans donnée nouvelle
+# (2026-12-29, journal 06). Ne les monter qu'exprès : changer une ligne, régénérer, relire
+# le diff des JSON.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+statsmodels==0.15.0
+patsy==1.0.3
+pyarrow==27.0.0
+duckdb==2.0.1
+pandera==0.37.1
+xlrd==2.0.2

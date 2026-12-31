@@ -36,7 +36,7 @@ jobs:
       # Node et Flask installés : sans eux, la parité JS, le SEO et l'API seraient SAUTÉS
       # (tests/ skippe proprement) et le workflow resterait vert sans les avoir exécutés.
       - name: Installer les dépendances
-        run: pip install -r requirements.txt pytest
+        run: pip install -r requirements.txt -c contraintes.txt pytest
 
       - name: Installer les dépendances du site
         run: npm --prefix web/observable ci --no-audit --no-fund

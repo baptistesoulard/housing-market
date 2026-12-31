@@ -45,6 +45,8 @@ fetch_new_sources.py ─► data_manual_input/ ─► DataManager ─► data/*.
   Puis `verifier_fraicheur.py` (échoue si une source a un retard anormal) ; tout échec ouvre une
   issue « Alerte » (un commentaire par nouvel échec), refermée au run suivant réussi. Reprise
   le mardi (même job, sans effet si le lundi a tout fait).
+- **Versions de calcul figées** (`contraintes.txt`, job et tests) : ne les monter qu'exprès,
+  en relisant le diff des JSON (journal 06).
 - **Tests** (`.github/workflows/tests.yml`) : pytest (avec Node et Flask, sans quoi la parité JS,
   le SEO et l'API sont sautés) et le build du site, à chaque poussée. Ne bloque pas Cloudflare :
   il dit si le dernier commit est cassé. Lire l'onglet Actions avant de croire un `main` sain.
