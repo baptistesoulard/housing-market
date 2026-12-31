@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:20:42+00:00",
+  "generated_at": "2026-12-31T10:39:13+00:00",
   "pages": [
     {
       "page": "Logement neuf",
@@ -12,7 +12,7 @@
           "contenu": "Mensuel, France, par type de logement : nombre de logements autorisés et commencés, surfaces, en données corrigées des variations saisonnières.",
           "producteurs": "SDES (SIT@DEL)",
           "format": "csv",
-          "octets": 88693,
+          "octets": 88989,
           "colonnes": [
             "Date",
             "Region",
@@ -23,8 +23,8 @@
             "SurfacePermis",
             "SurfaceChantiers"
           ],
-          "lignes": 1192,
-          "dernier": "2026-10-01"
+          "lignes": 1196,
+          "dernier": "2026-11-01"
         },
         {
           "nom": "ecln.csv",
@@ -55,7 +55,7 @@
           "contenu": "Toutes les séries tracées par la page, telles qu'elle les lit.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 702127
+          "octets": 704313
         }
       ]
     },
@@ -103,7 +103,7 @@
           "contenu": "Mensuel, France, en m², par destination et sous-destination (colonne Niveau) : un total se lit sur les seules destinations.",
           "producteurs": "SDES (SIT@DEL)",
           "format": "csv",
-          "octets": 139115,
+          "octets": 139581,
           "colonnes": [
             "Date",
             "Type",
@@ -111,8 +111,8 @@
             "SurfacePermis",
             "SurfaceChantiers"
           ],
-          "lignes": 2384,
-          "dernier": "2026-10-01"
+          "lignes": 2392,
+          "dernier": "2026-11-01"
         },
         {
           "nom": "locaux.json",
@@ -121,7 +121,7 @@
           "contenu": "Toutes les séries tracées par la page.",
           "producteurs": "SDES",
           "format": "json",
-          "octets": 363351
+          "octets": 364496
         }
       ]
     },
@@ -194,7 +194,7 @@
           "contenu": "Les chiffres clés et les phrases de la page Synthèse.",
           "producteurs": "toutes les sources",
           "format": "json",
-          "octets": 239679
+          "octets": 240179
         }
       ]
     },
@@ -309,7 +309,7 @@
           "contenu": "Mensuel, données brutes, individuel et collectif, en logements et en m².",
           "producteurs": "SDES (SIT@DEL)",
           "format": "csv",
-          "octets": 1463078,
+          "octets": 1467789,
           "colonnes": [
             "Date",
             "Department",
@@ -322,8 +322,8 @@
             "SurfaceChantiers_Individuel",
             "SurfaceChantiers_Collectif"
           ],
-          "lignes": 29800,
-          "dernier": "2026-10-01"
+          "lignes": 29900,
+          "dernier": "2026-11-01"
         },
         {
           "nom": "locaux_departements.csv",
@@ -332,7 +332,7 @@
           "contenu": "Mensuel, données brutes, en m², par destination ; une valeur peut être négative (annulations).",
           "producteurs": "SDES (SIT@DEL)",
           "format": "csv",
-          "octets": 2878857,
+          "octets": 2888159,
           "colonnes": [
             "Date",
             "Department",
@@ -355,8 +355,8 @@
             "Permis_Bureaux",
             "Chantiers_Bureaux"
           ],
-          "lignes": 30098,
-          "dernier": "2026-10-01"
+          "lignes": 30199,
+          "dernier": "2026-11-01"
         },
         {
           "nom": "territoires.csv",
@@ -403,7 +403,7 @@
           "contenu": "Les indicateurs comparés par la carte.",
           "producteurs": "DGFiP, SDES, INSEE",
           "format": "json",
-          "octets": 102898
+          "octets": 102907
         }
       ]
     }

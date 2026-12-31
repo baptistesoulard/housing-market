@@ -56,16 +56,16 @@ const comp = await FileAttachment("./data/comparaisons.json").json();
 <div class="hm-tete-suite">
 <details class="hm-reponse-pourquoi"><summary>Ce que la prévision des ventes suppose</summary>
 <p>À crédit inchangé, la prévision donne −8 %. Les indicateurs seuls donnent −2 % ; le −8 % suppose en plus que le marché, aujourd'hui au-dessus de ce qu'ils expliquent, s'en rapproche. Il s'y tient au-dessus sans interruption depuis juin 2025 ; par le passé, des écarts aussi longs se sont pourtant refermés comme supposé.</p>
-<p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les mises en chantier progressent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
-<p class="hm-reponse-maj">Dernier mois publié par les sources : octobre 2026 — elles paraissent avec quelques mois de décalage.</p>
+<p>Aujourd'hui, les ventes de logements anciens plafonnent depuis 11 mois (en léger recul depuis juillet 2026), les permis de construire et les mises en chantier repartent et le crédit renchérit (3,23 %, +0,2 pt sur un an). Le modèle prévoit pourtant un repli d'ici fin 2027.</p>
+<p class="hm-reponse-maj">Dernier mois publié par les sources : novembre 2026 — elles paraissent avec quelques mois de décalage.</p>
 </details>
 </div>
 </div>
 <div class="hm-reponse hm-reponse--neuf">
-<p class="hm-reponse-chiffre"><span class="s">${picto("neuf", {taille: 64})}<a href="/neuf">Logement neuf</a></span> <span class="n">Stable</span> <span class="l">+1 % de logements mis en chantier d'ici fin 2027</span></p>
+<p class="hm-reponse-chiffre"><span class="s">${picto("neuf", {taille: 64})}<a href="/neuf">Logement neuf</a></span> <span class="n">Stable</span> <span class="l">−3 % de logements mis en chantier d'ici fin 2027</span></p>
 <div class="hm-tete-courbe">${courbeNeuf}</div>
 <div class="hm-tete-notes">
-<p>De 320 000 à 323 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 280 000 et 370 000.</p>
+<p>De 315 000 à 307 000 sur douze mois d'ici fin 2027. Huit fois sur dix, entre 270 000 et 350 000.</p>
 <p><a class="hm-lien-fort" href="/neuf#prevision-chantiers">D'où vient la prévision des chantiers</a></p>
 </div>
 </div>

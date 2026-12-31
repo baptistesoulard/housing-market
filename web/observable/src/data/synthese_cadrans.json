@@ -8,15 +8,15 @@
     2.0
   ],
   "ref_label": "2010-19",
-  "titre": "Le crédit devrait renchérir, l'ancien plafonne, et les chantiers de logements repartent.",
+  "titre": "Le crédit devrait renchérir, l'ancien plafonne, et les chantiers de logements repartent de très bas.",
   "pages": {
     "neuf": {
-      "titre": "320 000 logements commencés sur un an : les chantiers repartent.",
-      "sous_titre": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19."
+      "titre": "315 000 logements commencés sur un an : les chantiers repartent de très bas.",
+      "sous_titre": "En hausse (+22 % sur un an), mais 18 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19."
     },
     "locaux": {
-      "titre": "21,1 M m² de locaux commencés sur un an : le non résidentiel repart de très bas.",
-      "sous_titre": "En hausse (+4,1 % sur 12 mois), mais 15 % sous la normale 2010-19."
+      "titre": "20,9 M m² de locaux commencés sur un an : le non résidentiel repart de très bas.",
+      "sous_titre": "En hausse (+2,0 % sur 12 mois), mais 16 % sous la normale 2010-19."
     },
     "credit": {
       "titre": "Le crédit immobilier est à 3,23 % et devrait renchérir.",
@@ -303,135 +303,135 @@
       "cle": "neuf",
       "nom": "Logement neuf",
       "note": "logements commencés sur un an",
-      "valeur": "320 000",
-      "rythme": "+25 % sur un an",
-      "niveau": "16 % sous la normale 2010-19",
-      "z": -1.9437364,
-      "z_niveau": -1.9437364,
+      "valeur": "315 000",
+      "rythme": "+22 % sur un an",
+      "niveau": "18 % sous la normale 2010-19",
+      "z": -2.09657777,
+      "z_niveau": -2.09657777,
       "status": "up",
-      "phrase": "En hausse (+25 % sur un an), mais 16 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19.",
-      "ecart_types": "−1,9 écart-type",
-      "ecart_court": "−16 %",
+      "phrase": "En hausse (+22 % sur un an), mais 18 % sous la normale 2010-19. Les ventes, elles, reculent : 117 000 sur un an tous acheteurs, 35 % sous 2018-19.",
+      "ecart_types": "−2,1 écarts-types",
+      "ecart_court": "−18 %",
       "tendance": [
         [
-          "2024-10-01",
-          267.19
-        ],
-        [
           "2024-11-01",
-          266.19
+          266.2
         ],
         [
           "2024-12-01",
-          265.31
+          265.3
         ],
         [
           "2025-01-01",
-          265.75
+          265.81
         ],
         [
           "2025-02-01",
-          264.9
+          265.0
         ],
         [
           "2025-03-01",
-          263.75
+          263.81
         ],
         [
           "2025-04-01",
-          262.15
+          262.24
         ],
         [
           "2025-05-01",
-          256.14
+          256.28
         ],
         [
           "2025-06-01",
-          258.0
+          258.12
         ],
         [
           "2025-07-01",
-          257.91
+          258.01
         ],
         [
           "2025-08-01",
-          253.23
+          253.31
         ],
         [
           "2025-09-01",
-          255.56
+          255.61
         ],
         [
           "2025-10-01",
-          256.42
+          256.8
         ],
         [
           "2025-11-01",
-          257.55
+          257.86
         ],
         [
           "2025-12-01",
-          261.57
+          261.78
         ],
         [
           "2026-01-01",
-          264.85
+          265.07
         ],
         [
           "2026-02-01",
-          266.96
+          266.99
         ],
         [
           "2026-03-01",
-          276.37
+          276.1
         ],
         [
           "2026-04-01",
-          282.22
+          281.7
         ],
         [
           "2026-05-01",
-          288.41
+          287.46
         ],
         [
           "2026-06-01",
-          290.67
+          289.16
         ],
         [
           "2026-07-01",
-          295.81
+          293.38
         ],
         [
           "2026-08-01",
-          308.76
+          301.99
         ],
         [
           "2026-09-01",
-          314.28
+          306.82
         ],
         [
           "2026-10-01",
-          319.57
+          310.12
+        ],
+        [
+          "2026-11-01",
+          314.63
         ]
       ],
-      "normale": 382.33075,
-      "mois": "octobre 2026",
+      "normale": 382.329417,
+      "mois": "novembre 2026",
       "lien": {
         "label": "Logement neuf",
         "path": "/neuf"
       },
       "projection": {
-        "z": -1.85190666,
+        "z": -2.3471278,
         "mois": "décembre 2027",
-        "texte": "Baromètre : 323 000 à fin décembre 2027",
-        "fiche": "323 000 à fin décembre 2027"
+        "texte": "Baromètre : 307 000 à fin décembre 2027",
+        "fiche": "307 000 à fin décembre 2027"
       },
       "autres": [
         {
           "court": "FFB",
           "url": "https://www.ffbatiment.fr/actualites-batiment/presse/rechute-batiment-2027",
           "annee": 2027,
-          "z": -3.32409485,
+          "z": -3.32387604,
           "texte": "275 000 pour l'année 2027"
         }
       ]
@@ -440,118 +440,118 @@
       "cle": "locaux",
       "nom": "Non résidentiel",
       "note": "de locaux commencés sur un an",
-      "valeur": "21,1 M m²",
-      "rythme": "+4,1 % sur 12 mois vs les 12 précédents",
-      "niveau": "15 % sous la normale 2010-19",
-      "z": -2.46618288,
-      "z_niveau": -2.46618288,
+      "valeur": "20,9 M m²",
+      "rythme": "+2,0 % sur 12 mois vs les 12 précédents",
+      "niveau": "16 % sous la normale 2010-19",
+      "z": -2.57695763,
+      "z_niveau": -2.57695763,
       "status": "up",
-      "phrase": "En hausse (+4,1 % sur 12 mois), mais 15 % sous la normale 2010-19.",
-      "ecart_types": "−2,5 écarts-types",
-      "ecart_court": "−15 %",
+      "phrase": "En hausse (+2,0 % sur 12 mois), mais 16 % sous la normale 2010-19.",
+      "ecart_types": "−2,6 écarts-types",
+      "ecart_court": "−16 %",
       "tendance": [
         [
-          "2024-10-01",
-          20.117
-        ],
-        [
           "2024-11-01",
-          19.488
+          19.484
         ],
         [
           "2024-12-01",
-          19.492
-        ],
-        [
-          "2025-01-01",
-          19.951
-        ],
-        [
-          "2025-02-01",
-          19.498
-        ],
-        [
-          "2025-03-01",
           19.491
         ],
         [
+          "2025-01-01",
+          19.94
+        ],
+        [
+          "2025-02-01",
+          19.486
+        ],
+        [
+          "2025-03-01",
+          19.478
+        ],
+        [
           "2025-04-01",
-          19.567
+          19.552
         ],
         [
           "2025-05-01",
-          19.547
+          19.531
         ],
         [
           "2025-06-01",
-          19.55
+          19.53
         ],
         [
           "2025-07-01",
-          19.51
+          19.489
         ],
         [
           "2025-08-01",
-          19.875
+          19.854
         ],
         [
           "2025-09-01",
-          20.197
+          20.176
         ],
         [
           "2025-10-01",
-          20.237
+          20.218
         ],
         [
           "2025-11-01",
-          20.49
+          20.487
         ],
         [
           "2025-12-01",
-          20.841
+          20.836
         ],
         [
           "2026-01-01",
-          20.646
+          20.641
         ],
         [
           "2026-02-01",
-          20.56
+          20.547
         ],
         [
           "2026-03-01",
-          20.8
+          20.783
         ],
         [
           "2026-04-01",
-          21.099
+          21.079
         ],
         [
           "2026-05-01",
-          20.997
+          20.974
         ],
         [
           "2026-06-01",
-          21.166
+          21.143
         ],
         [
           "2026-07-01",
-          21.14
+          21.118
         ],
         [
           "2026-08-01",
-          20.986
+          20.965
         ],
         [
           "2026-09-01",
-          20.941
+          20.916
         ],
         [
           "2026-10-01",
-          21.057
+          21.042
+        ],
+        [
+          "2026-11-01",
+          20.89
         ]
       ],
-      "normale": 24.7517917,
+      "normale": 24.751675,
       "lien": {
         "label": "Non résidentiel",
         "path": "/non-residentiel"
@@ -701,118 +701,118 @@
     "cle": "neuf_m2",
     "nom": "Logement neuf",
     "note": "de logements commencés sur un an",
-    "valeur": "24,2 M m²",
-    "rythme": "+11,9 % sur 3 mois vs les 3 précédents",
-    "niveau": "26 % sous la normale 2010-19",
-    "z": -2.83064278,
-    "z_niveau": -2.83064278,
-    "status": "up",
-    "phrase": "En hausse (+11,9 % sur 3 mois), mais 26 % sous la normale 2010-19.",
-    "ecart_types": "−2,8 écarts-types",
-    "ecart_court": "−26 %",
+    "valeur": "23,9 M m²",
+    "rythme": "+1,3 % sur 3 mois vs les 3 précédents",
+    "niveau": "28 % sous la normale 2010-19",
+    "z": -2.93437221,
+    "z_niveau": -2.93437221,
+    "status": "flat",
+    "phrase": "Stable (+1,3 % sur 3 mois), 28 % sous la normale 2010-19.",
+    "ecart_types": "−2,9 écarts-types",
+    "ecart_court": "−28 %",
     "tendance": [
       [
-        "2024-10-01",
-        21.03
-      ],
-      [
         "2024-11-01",
-        20.869
+        20.872
       ],
       [
         "2024-12-01",
-        20.657
+        20.659
       ],
       [
         "2025-01-01",
-        20.591
+        20.597
       ],
       [
         "2025-02-01",
-        20.438
+        20.446
       ],
       [
         "2025-03-01",
-        20.299
+        20.304
       ],
       [
         "2025-04-01",
-        20.158
+        20.165
       ],
       [
         "2025-05-01",
-        19.76
+        19.771
       ],
       [
         "2025-06-01",
-        19.836
+        19.846
       ],
       [
         "2025-07-01",
-        19.843
+        19.852
       ],
       [
         "2025-08-01",
-        19.5
+        19.512
       ],
       [
         "2025-09-01",
-        19.628
+        19.638
       ],
       [
         "2025-10-01",
-        19.691
+        19.698
       ],
       [
         "2025-11-01",
-        19.751
+        19.753
       ],
       [
         "2025-12-01",
-        19.985
+        19.979
       ],
       [
         "2026-01-01",
-        20.213
+        20.204
       ],
       [
         "2026-02-01",
-        20.424
+        20.403
       ],
       [
         "2026-03-01",
-        20.999
+        20.958
       ],
       [
         "2026-04-01",
-        21.37
+        21.307
       ],
       [
         "2026-05-01",
-        21.754
+        21.66
       ],
       [
         "2026-06-01",
-        21.978
+        21.839
       ],
       [
         "2026-07-01",
-        22.395
+        22.179
       ],
       [
         "2026-08-01",
-        23.387
+        22.857
       ],
       [
         "2026-09-01",
-        23.802
+        23.223
       ],
       [
         "2026-10-01",
-        24.182
+        23.465
+      ],
+      [
+        "2026-11-01",
+        23.863
       ]
     ],
-    "normale": 32.9033417,
+    "normale": 32.9038583,
     "lien": {
       "label": "Logement neuf",
       "path": "/neuf"
@@ -1720,8 +1720,8 @@
         "groupe": "Neuf",
         "nom": "Mises en chantier",
         "sous": "logements sur 12 mois",
-        "dernier": "320 k",
-        "date": "oct. 26",
+        "dernier": "315 k",
+        "date": "nov. 26",
         "cellules": [
           {
             "t": "−33 %",
@@ -1760,16 +1760,16 @@
             "b": 0
           },
           {
+            "t": "−21 %",
+            "b": 0
+          },
+          {
+            "t": "−20 %",
+            "b": 0
+          },
+          {
             "t": "−19 %",
             "b": 0
-          },
-          {
-            "t": "−18 %",
-            "b": 0
-          },
-          {
-            "t": "−16 %",
-            "b": 1
           }
         ]
       },
@@ -1777,8 +1777,8 @@
         "groupe": "Neuf",
         "nom": "Permis de construire",
         "sous": "logements sur 12 mois",
-        "dernier": "374 k",
-        "date": "oct. 26",
+        "dernier": "373 k",
+        "date": "nov. 26",
         "cellules": [
           {
             "t": "−17 %",
@@ -1809,7 +1809,7 @@
             "b": 1
           },
           {
-            "t": "−15 %",
+            "t": "−16 %",
             "b": 1
           },
           {
@@ -1821,11 +1821,11 @@
             "b": 1
           },
           {
-            "t": "−17 %",
+            "t": "−18 %",
             "b": 1
           },
           {
-            "t": "−17 %",
+            "t": "−18 %",
             "b": 1
           }
         ]
