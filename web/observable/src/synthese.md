@@ -42,7 +42,7 @@ display(tableauMarches(tab));
 logements anciens, les mises en chantier de logements, les locaux non résidentiels et la
 rénovation. Glissez sur une courbe pour les lire tous au même mois. Ligne fine : la normale
 2010-19. Pointillé : notre prévision, quand il y en a une. Chaque
-courbe a son échelle, qui ne part pas de zéro.</p>
+courbe a son échelle.</p>
 
 ```js
 // Ce que nous prévoyons, ce que d'autres attendent : titres, textes et sources de comparaisons.json.

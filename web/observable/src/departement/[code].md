@@ -185,7 +185,7 @@ if (E.ventes) {
         title: (d) => `Quatre trimestres jusqu'au ${periodeFR(d.date, "trimestre")}\n${nf0.format(d.v)} ventes`}))]});
   display(ecran("ancien", E.ventes, {vers: "/previsions", nom: "La prévision nationale des ventes"}, cadreGraphique({
     titre: `Ventes de logements anciens : ${dep.nom}`,
-    sousTitre: "Sur quatre trimestres · l'axe ne part pas de zéro · courbe interrompue là où la source est incomplète",
+    sousTitre: "Sur quatre trimestres · courbe interrompue là où la source est incomplète",
     dernier: trimestre(dep.dernier.Ensemble.date), source: "DVF (DGFiP) ; calcul du site",
     children: withCsvExport(plot, pts.map((d) => ({date: d.date.toISOString().slice(0, 10), ventes_4_trimestres: d.v})), `departement-${dep.code}-ventes-annuelles`)})));
 }

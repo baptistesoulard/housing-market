@@ -150,6 +150,6 @@ export function courbePleine(D, w, o = {}) {
     ${texte(X(der.date) - 4, yDer - (o.sombre ? 36 : 38), chiffre(der.v), {serif: true, z: T.g, c: C.trait, a: "end"})}
     ${texte(X(der.date) - 4, yDer - (o.sombre ? 18 : 19), fmtMonthFR(der.date), {a: "end"})}
     ${lecture}</svg>`;
-  return html`<figure class="hm-pleine-cadre"><figcaption>${o.titre} <span>L'axe ne part pas de zéro.</span>${second.length ? html`
+  return html`<figure class="hm-pleine-cadre"><figcaption>${o.titre}${second.length ? html`
     <span class="hm-pleine-cles"><i style=${`border-color:${C.trait}`}></i>${o.double.nomA} <i style=${`border-color:${C.second}`}></i>${o.double.nomB} : ${chiffre(second.at(-1).v)} en ${fmtMonthFR(second.at(-1).date)} <i class="hm-cle-normale" style=${`border-color:${C.gris}`}></i>Moyenne 2010-19 ${o.double.deQuoi} : ${chiffre(normale)}</span>` : ""}</figcaption>${fig}</figure>`;
 }

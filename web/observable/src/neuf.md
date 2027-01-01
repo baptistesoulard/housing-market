@@ -310,7 +310,7 @@ display(marketChart({rows: filterYears(neuf.main_series.rows, rangeN), meta: neu
   reperes: FFB ? [{court: FFB.court, annee: FFB.annee, v: FFB.lo}] : [],
   width, filename: "marche-neuf", height: 400,
   titre: `Logements autorisés et commencés sur douze mois${CH ? ", et prévision des chantiers" : ""}`,
-  sousTitre: "En milliers, corrigés des variations saisonnières · l'axe ne part pas de zéro",
+  sousTitre: "En milliers, corrigés des variations saisonnières",
   legende: legendStatic([...neuf.main_series.meta, ...(CH ? [{name: "Prévision des chantiers et sa fourchette", color: donnees.prevision, dash: true}] : [])]),
   source: neuf.main_series.source + ", séries CVS-CJO"}));
 ```
